@@ -1061,6 +1061,31 @@ def fp2s_tests():
        cs(as_of='1863-06-04/1863-06-11', offset=588253, field='arms') == ['FP2S_EARLY_SPAN_10_JUNE'] and not cs(as_of='1863-06-04/1863-06-11', offset=588253, field='arms', anchor=[{'text': 'The official tri-monthly report of my division of the 10th of June, made at this place,', 'offset': 586631}]))
 
 
+def fp2c3_tests():
+    import kit_evidence_fp2c3 as Q
+    import kit_evidence_rules as RU
+    ok('FP4 lane C3: the nine rules are in the contract and the rule codes, at the level of FP4C3_WARNING_CODES',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP4C3_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'us-5c:9000', 'source_id': 'OR27-1', 'printed_page': 161, 'quote': 'x', 'note': 'x', 'value': {}}
+    def cs(**kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw))})
+    ok('FP4C3_NOTE_OCR_MISPRINTS_UNNAMED / FP4C3_NOTE_EDIT_HISTORY fire on their sentence only',
+       cs(note='The OCR misprints part of the line; the corrected quote was read from the scan (p. 161).') == ['FP4C3_NOTE_OCR_MISPRINTS_UNNAMED']
+       and not cs(note='The text layer prints "Stkes." for "Sykes."; the corrected quote was read from the scan (p. 161).')
+       and cs(note="The earlier note's 'left Philadelphia' was wrong: the regiment left Erie.") == ['FP4C3_NOTE_EDIT_HISTORY'] and not cs(note='the regiment left Erie for Pittsburgh'))
+    ok('FP4C3_PAGE_END_MISSING: the running head of the next page in the quote without printed_page_end is a hit, with it it is not',
+       cs(quote='armed with spurious THE FIFTH ARMY CORPS. 162 Enfield rifles') == ['FP4C3_PAGE_END_MISSING'] and not cs(quote='armed with spurious THE FIFTH ARMY CORPS. 162 Enfield rifles', printed_page_end=162)
+       and not cs(quote='THIRD ARMY CORPS. 2 killed and wounded'))
+    hd = dict(quote_mode='image_row', quote='Third Brigade. Col. P. Keqis de Trobriahd.')
+    ok('FP4C3_HEADING_NAMES_SILENT: the layer\'s misprint of a heading name in the quote needs the word in the note',
+       cs(note='the quote is the heading of the brigade block', **hd) == ['FP4C3_HEADING_NAMES_SILENT'] and not cs(note='the OCR prints "Keqis de Trobriahd"; the scan prints "P. Regis de Trobriand"', **hd))
+    ok('FP4C3_UNIT_ONLY_HEADING_FALSE: the sentence with an anchor that prints the designation is a hit',
+       cs(note='the unit is named only by the report heading', anchor=[{'text': 'the Second Regiment U. S. Infantry in the battle', 'offset': 1}]) == ['FP4C3_UNIT_ONLY_HEADING_FALSE']
+       and not cs(note='the unit is named only by the report heading', anchor=[{'text': 'the battle of July 2', 'offset': 1}]))
+    ok('FP4C3_FALSE_SENTENCE: the 600 dpi claim of the 302 ppi scan is a hit',
+       cs(note='The last digit of this aggregate (15,513) is read on the scan at 600 dpi (open 3)') == ['FP4C3_FALSE_SENTENCE'] and not cs(note='the last digit reads 3 or 8 on the 302 ppi scan'))
+
+
 def fp2z_tests():
     import kit_evidence_fp2z as Q
     import kit_evidence_rules as RU
@@ -1103,6 +1128,26 @@ def fp2c5_tests():
     ok('FP2C5_FALSE_SENTENCE: a rewritten false sentence is a hit, its true rewrite is not',
        cs(note="the chapter counts the days of the battle ('On the 3d'), so the second day is 2 July") == ['FP2C5_FALSE_SENTENCE'] and cs(waive_rules={'ASOF_ENDPOINT': "'at early dawn of the 15th' stands 12,100 characters before the quote"}) == ['FP2C5_FALSE_SENTENCE']
        and not cs(note="the chapter's ordinals are not a calendar count; 2 July is read from Lang's letter"))
+def fp2c2_tests():
+    import kit_evidence_fp2c2 as Q
+    import kit_evidence_rules as RU
+    ok('FP4 lane C2: the four rules are in the contract and the rule codes; two stand at warning while other lanes hold hits, the page and false-sentence rules at error',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP2C2_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'us-2c-2d3d:0900', 'source_id': 'MN-1ST-1916', 'printed_page': 346, 'quote': 'x', 'note': 'x', 'value': {}}
+    def cs(**kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw))})
+    ok('FP2C2_OCR_NO_IMAGE_READ: a corrected officer quote of the casualty list without the scan reading is a hit, with it or on another report it is not',
+       cs(report_id='OR27-1-R013', field='officer', quote_mode='ocr_corrected') == ['FP2C2_OCR_NO_IMAGE_READ']
+       and not cs(report_id='OR27-1-R013', field='officer', quote_mode='ocr_corrected', image_read={'pdf_page': 212}) and not cs(report_id='OR27-1-R009', field='officer', quote_mode='ocr_corrected'))
+    ok('FP2C2_PAGE_NULL_HELD: a null page on a line of a held source of the two groups is a hit, a page or another source is not',
+       cs(printed_page=None) == ['FP2C2_PAGE_NULL_HELD'] and not cs(printed_page=346) and not cs(printed_page=None, source_id='us-2c-2d3d:0001'))
+    ok('FP2C2_LAYER_LETTER_SILENT: a quote that keeps the layer Begiment is a hit unless a note names it',
+       cs(printed_page=1, quote='Commanding Begiment.') == ['FP2C2_LAYER_LETTER_SILENT'] and not cs(printed_page=1, quote='Commanding Begiment.', note="the layer prints 'Begiment' where the scan prints 'Regiment'")
+       and not cs(printed_page=1, quote='the first of July 1 was placed', note='x'))
+    ok('FP2C2_FALSE_SENTENCE: the double-dagger template and the unprinted evening are hits, their rewrites are not',
+       cs(printed_page=1, note='a dagger wounded, a double dagger captured, ** killed in a subsequent battle (the key is printed under each page; x)') == ['FP2C2_FALSE_SENTENCE']
+       and cs(printed_page=1, note="commencing fire in the evening of 2 July") == ['FP2C2_FALSE_SENTENCE']
+       and not cs(printed_page=1, note="the key printed under p. 141 reads '*Killed at Gettysburg.' and halting after about 5 o'clock on 2 July"))
 
 def fp2aa_tests():
     import kit_evidence_fp2aa as Q
@@ -1553,7 +1598,9 @@ def main():
     fp2s_tests()
     fp2v_tests()
     fp2z_tests()
+    fp2c3_tests()
     fp2aa_tests()
+    fp2c2_tests()
     fp2c4_tests()
     fp2y_tests()
     fp2c5_tests()

@@ -1,0 +1,532 @@
+{
+ "_doc": "Lines of us-2c-2d3d and us-2c-1d as origin/main-2hmypf 44237019 held them before the FP4 fixes of lane C2",
+ "lines": {
+  "FP2C2_OCR_NO_IMAGE_READ": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0240",
+   "unit_id": "us-2c-2d-harrow-1mn",
+   "field": "officer",
+   "value": {
+    "name": "Waldo Farrar",
+    "rank": "Lieutenant",
+    "role": "company",
+    "rank_printed": "Lieut.",
+    "event": "killed",
+    "company": null,
+    "note": "List of officers killed (OR27-1-R013 p. 188). Printed under Minnesota (the OCR reads \"Ist\")."
+   },
+   "basis": "casualty_list",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 188,
+   "offset": 611436,
+   "quote": "Lieut. Waldo Farrar, 1st Infantry.",
+   "note": "The quote prints the regiment's number ('1st Infantry') and the anchor, 100 characters before it, the heading of the list ('MINNESOTA'), which gives the state. The line is inferred because the list prints no day. as_of is 2 July: the list gives no day for the officer, but Coates's report of the First Minnesota (OR27-1-R102 pp. 424-425: the opening 'About 3 o'clock on the morning of July 2' and 'about 5 p.m.' are on p. 424, the advance and the officers named on p. 425) puts the advance in which the regiment lost more than two-thirds of the men engaged 'about 5 p.m.' of 2 July (the report opens 'About 3 o'clock on the morning of July 2') and names the officer there ('Lieutenant Farrar, of Company I' among those killed there), before the night and the 'daybreak the next morning'; the unit was not engaged on 1 July: the reports of the Second and Third Divisions begin their movements and fighting on 2 July (Gibbon, OR27-1-R098: the corps 'arrived upon the ground on the morning of the 2d'; Harrow, R099: the division 'arrived upon the battle-field on the morning of the 2d'; Hays's supplement, R115: on 1 July the division marched to within about 3 miles of Gettysburg and 'On July 2, moved to Gettysburg'; Smyth, R123: encamped about 3 miles from the town on 1 July and placed in position at 4 a.m. on the 2d), and none reports an engagement or a loss of 1 July. The text layer misprints this line (Ldeut. Waldo Farrar, Ist Infantry); the quote is the line as the scanned page (pdf page 212) prints it. Company I stays out of value.company because neither the quote nor an anchor of this line prints it.",
+   "anchor": [
+    {
+     "text": "MINNESOTA. Capt. Nathan S. Messick, 1st Infantry. Capt. Louis Muller, 1st Infantry.",
+     "offset": 611336
+    }
+   ],
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 212,
+    "dpi": 150
+   }
+  },
+  "FP2C2_PAGE_NULL_HELD": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0553",
+   "unit_id": "us-2c-2d-harrow",
+   "field": "commander",
+   "value": {
+    "name": "Francis E. Heath",
+    "rank": "Colonel",
+    "rank_printed": "Colonel",
+    "order": 2,
+    "role": "colonel commanding the brigade in Harrow's place"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "MN-1ST-1916",
+   "report_id": null,
+   "offset": 661943,
+   "quote": "General Gibbon now directly commanded the Second Corps. General Harrow commanded the division and Colonel Heath, of the Nineteenth Maine, was temporarily in command of the old Gorman Brigade.",
+   "note": "History of the First Minnesota (1916), the account of the second day: Colonel Heath of the Nineteenth Maine 'was temporarily in command of the old Gorman Brigade' (the First Brigade of the Second Division) while Harrow commanded the division. The page head before the passage is 'THE SECOND DAY'S BATTLE' and the passage follows the wounding of Sickles, which the history places on the second day, so as_of is 2 July. The quote prints the surname; the full name Francis E. Heath is first printed by the same book at the anchor, some 9,000 characters after this passage. This line refines the table's order 2 (Heath named second in the brigade heading of the organization table, OR27-1 p. 158), which it supersedes.",
+   "anchor": [
+    {
+     "text": "The Nineteenth Maine, Col. Francis E. Heath, went down to the left to support Brown's Rhode Island battery",
+     "offset": 671095
+    }
+   ],
+   "supersedes": "us-2c-2d3d:0020"
+  },
+  "FP2C2_LAYER_LETTER_SILENT": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0207",
+   "unit_id": "us-2c-2d-hall-7mi",
+   "field": "commander",
+   "value": {
+    "name": "Sylvanus W. Curtis",
+    "rank": "Major",
+    "rank_printed": "Maj.",
+    "order": 2,
+    "change": {
+     "event": "assumed_command",
+     "detail": "signs the report as commanding the regiment; the date of the report is the day of the signature, not the day the command passed to him"
+    }
+   },
+   "basis": "report_signature",
+   "tier": "inferred",
+   "as_of": "1863-08-06",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R112",
+   "printed_page": 450,
+   "offset": 1580036,
+   "quote": "S. W. CURTIS, Major, Commanding Begiment.",
+   "derived_from": [
+    "us-2c-2d3d:0056"
+   ],
+   "note": "Name, rank and order are those of the organization table (OR27-1 p. 158); this line adds what the passage says happened. The unit is named by an anchor ('and Nineteenth Massachusetts, Seventh Michigan, and Fifty-ninth New', 14106 characters before the quote), the man by the quote: two passages, so the line is inferred. as_of is 6 August 1863: the line is the signature 'Major, Commanding Regiment' of the report that opens 'August 6, 1863, General:'; the report does not say on which day the command passed to Curtis. Role: major commanding the regiment after Steele was killed. The succession itself falls in the assault of 3 July, when Lieutenant-Colonel Steele fell (the line of Steele's death carries 3 July); this line keeps the date of the report whose signature it quotes.",
+   "anchor": [
+    {
+     "text": "Ko. 112. Reports of Maj. Sylvanus W. Curtis, Seventh Michigan Infantry. Camp in Pleasant Valley, Md., July",
+     "offset": 1565532
+    },
+    {
+     "text": "and Nineteenth Massachusetts, Seventh Michigan, and Fifty-ninth New",
+     "offset": 1565930
+    }
+   ],
+   "waive_rules": {
+    "ASOF_SIGNATURE": "R112 holds two reports of Maj. Curtis: the one headed 'July 16, 1863' (Pleasant Valley) and a second headed 'August 6, 1863, General:' (p. 449); the signature quoted closes the second, so as_of is 6 August 1863. The rule reads the first dateline of the report and the heading of the next report (Mallon, July 16)."
+   }
+  }
+ },
+ "false_sentences": [
+  {
+   "type": "evidence",
+   "id": "us-2c-1d:0371",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "value": {
+    "name": "William McCallister",
+    "rank": "Captain",
+    "role": "company",
+    "rank_printed": "Captain",
+    "company": "I",
+    "event": "wounded",
+    "note": "Regimental roster, July 1-3, 1863. The narrative lists Captain McCallister, Company I, among the wounded."
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 141,
+   "offset": 345665,
+   "quote": "Captain, fWilliam McCallister.",
+   "note": "The roster prints a mark before a name: * killed at Gettysburg, a dagger wounded, a double dagger captured, ** killed in a subsequent battle (the key is printed under each page; the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |). Tier inferred: the roster line names the person under his company; the 140th Pennsylvania and the days July 1, 2, 3, 1863 are named only by the roster heading (anchor). as_of is 2 July 1863 (inferred): the roster prints no day of the man's event; Fraser (OR27-1-R088 p. 395) dates the regiment's action 'at the commencement of the action on July 2' and says that the artillery fire of 3 July 'did no harm to any one in the regiment', and the regiment was not on the field on 1 July. Stewart's Roster of Company I (p. 490) prints 'wounded at Gettysburg July 2, 1863' in his row, and the narrative (p. 106) lists Captain McCallister of Company I among the wounded.",
+   "anchor": [
+    {
+     "text": "COMPANY I. Captain,",
+     "offset": 345652
+    },
+    {
+     "text": "ROSTER. One Hundred and Fortieth Regiment, Pennsylvania Volunteers, July 1, 2, 3, 1863. FIELD AND STAFF OFFICERS.",
+     "offset": 329956
+    }
+   ],
+   "waive_rules": {
+    "ASOF_NARROW": "The roster of the regiment is headed 'July 1, 2, 3, 1863' and the line's value note says so: that is the span of the roster, not of this man's event. The line carries the day of his event, 2 July: Fraser (OR27-1-R088 p. 395) dates the regiment's action 'on July 2' and says the artillery fire of 3 July 'did no harm to any one in the regiment', and the regiment was not on the field on 1 July."
+   }
+  },
+  {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0156",
+   "unit_id": "us-2c-2d-harrow-1mn",
+   "field": "strength",
+   "value": {
+    "low": 0,
+    "high": 330,
+    "men": "officers_and_men",
+    "text_figure": "less than 330 men and officers engaged",
+    "note": "an upper bound only"
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "MN-1ST-1916",
+   "report_id": null,
+   "offset": 713587,
+   "quote": "Captain Coates says the regiment had \"less than 330 men and officers engaged.\"",
+   "conflict": {
+    "key": "us-2c-2d-harrow-1mn|strength|taken_into_action",
+    "alt": "B"
+   },
+   "note": "History of the First Minnesota (1916) quotes Coates's report of the battle; the sentence is not in the version printed in the Official Records (OR27-1-R102). \"Less than 330\" is an upper bound: high 330 is the printed figure and low 0 is the floor of the range (no lower end is stated); the wording is kept in text_figure. as_of is 2 to 3 July: the History quotes Coates's report 'of the battle' and the second sentence after the quote (the one between gives the strength at the end of July) says that 232 officers and men were killed and wounded 'in the two days of battle'; the regiment reached the field on the morning of 2 July (Coates, OR27-1-R102) and the 'day before the battle began' of the same paragraph belongs to the muster figure of the passage on MN-1ST-1916, not to this one.",
+   "anchor": [
+    {
+     "text": "remnants of the First Minnesota came out in",
+     "offset": 712657
+    }
+   ],
+   "hedge": {
+    "word": "less than",
+    "bound": "upper"
+   },
+   "waive_numbers": "the printed figure is the bound ('less than 330 men and officers engaged'); low 0 is the floor of the range, the source gives no lower end"
+  },
+  {
+   "type": "evidence",
+   "id": "us-2c-1d:0329",
+   "unit_id": "us-2c-1d-kelly-116pa",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "the \"old pattern musket\", loaded with a ball (calibre 69) and three buckshot",
+      "weapon_id": "smoothbore_69_musket_unspecified",
+      "caliber_in": 0.69,
+      "share": "all",
+      "note": "the arm 'furnished to the command', calibre 69 as printed"
+     },
+     {
+      "printed": "a ball (calibre 69) and three buckshot",
+      "weapon_id": "buck_and_ball_load",
+      "caliber_in": 0.69,
+      "share": "all"
+     }
+    ],
+    "note": "the passage dates the drawing of ammunition and camp equipage to 6 September 1862; the arm 'furnished' is undated and was in the regiment's hands on or before that day"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-09-06",
+   "source_id": "us-2c-1d:0271",
+   "printed_page": 8,
+   "offset": 53948,
+   "quote": "September 6th, returned to Washington and drew ammunition and camp equipage. The arm furnished to the command was the \"old pattern musket\", that was loaded with a ball (calibre 69) and three buckshot.",
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The first sentence of the quote dates only the drawing of ammunition and camp equipage to 6 September (the sentence before the quote is the Fort Craig sentence); the 'old pattern musket' is the arm furnished to the command and is entered on or before that day. The page prints no year (its running head is 'The First Taste of Camp Life'): 1862 is read from the chapter, the regiment's first camp in Virginia, and the next sentence prints 'Sunday morning, September 7th', which fell on a Sunday in 1862."
+  },
+  {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0562",
+   "unit_id": "us-2c-2d-harrow-1mn",
+   "field": "dress",
+   "kit_field": "pack_state",
+   "value": {
+    "items": [
+     {
+      "printed": "many threw away blankets, haversacks and canteens to run the race to Ricketts' Battery",
+      "item_id": null,
+      "share": "some"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1861-07-21",
+   "source_id": "MN-1ST-1916",
+   "report_id": null,
+   "offset": 93795,
+   "quote": "IMany of the men threw away blankets, haversacks, and even their indispensible canteens in order to run with swiftness the race set before them.",
+   "note": "History of the First Minnesota (1916), the chapter on Bull Run: the narrative runs from 'General Tyler's big division next morning, Sunday, July 21, made another demonstration' (p. 43) through the crossing at the ford at 11 a. m. to the First Minnesota's march to the support of Ricketts's battery (p. 44), with no new day heading between; 'under a Virginia midsummer sun' the regiment passed in front of the enemy's line at quick and double-quick time, and 'Many of the men threw away blankets, haversacks, and even their indispensible canteens' (Gorman). The quote and its anchors print only 'a July day'; the day of the narrative is printed on the page before (21 July 1861, a Sunday), so as_of is that day and the line is inferred; the year 1861 is printed in the same chapter (the account of Manassas Junction, 'In 1861 it was the junction'). The statement is of 1861 and says nothing of 1863. 'Many of the men' is of the regiment by the context, so the share is 'some'.",
+   "anchor": [
+    {
+     "text": "It was a July day under a Virginia midsummer sun",
+     "offset": 93695
+    },
+    {
+     "text": "it was ordered by both Colonels Franklin and Heintzelman to the support of Ricketts' Battery.",
+     "offset": 93361
+    }
+   ],
+   "waive_rules": {
+    "NAME_TOKEN_MISREAD_HELD": "the quote is the text layer's own: it prints \"IMany\" and the scan of the held volume (the PDF of MN-1ST-1916, leaf 64, printed page 44) prints \"Many\" there; the word is not what the line's value rests on (it is a misprint of the layer in a word of the passage, kept as printed by the layer)",
+    "SHARE_NOT_PRINTED": "the quote prints 'IMany of the men' (the text layer joins a stray I to the page's word 'Many'); 'Many' is the printed word of quantity for share some"
+   },
+   "as_of_basis": [
+    {
+     "day": "1861-07-21",
+     "offset": 91036,
+     "text": "next morning, Sunday, July 21",
+     "context": {
+      "offset": 77716,
+      "text": "In 1861 it was the junction"
+     }
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0386",
+   "unit_id": "us-2c-2d-webb-69pa",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "enlisted": 39
+    },
+    "wounded": {
+     "enlisted": 80
+    },
+    "missing": {
+     "enlisted": 16
+    },
+    "total": null,
+    "period": "1863-07-02/1863-07-03",
+    "scope": "non-commissioned officers and privates (the aggregate of 151 includes the officers)"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "us-2c-2d3d:0009",
+   "report_id": null,
+   "offset": 78398,
+   "quote": "Of the non-commissioned officers and privates there were 39 killed, 80 wounded, and 16 taken prisoners, making an aggregate loss of 151, while the aggregate strength of the regiment on entering the field the morning of July 2d was 258.",
+   "conflict": {
+    "key": "us-2c-2d-webb-69pa|casualties|total-loss-at-gettysburg",
+    "alt": "C"
+   },
+   "note": "McDermott, the adjutant (1889): the men only; the aggregate loss of 151 includes the officers (the colonel and lieutenant colonel, 4 line officers killed, 6 wounded and 2 lieutenants taken, the major and adjutant wounded, read from the text before the quoted sentence). The enlisted figures are set against the 36, 76 and 16 of Banes. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. Source conflict: another line of this unit gives a different figure for the same losses (shared conflict key); carried with no default.",
+   "anchor": [
+    {
+     "text": "The morning of the 3d was passed inactively, except the firing of the pickets in our front, which was sometimes very sharp.",
+     "offset": 69067
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-2c-1d:0177",
+   "unit_id": "us-2c-1d-brooke-145pa",
+   "field": "strength",
+   "value": {
+    "low": 228,
+    "high": 228,
+    "men": "officers_and_men",
+    "scope": "regiment"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "PA-GB-1914-v2",
+   "report_id": "PA2-S013",
+   "printed_page": 708,
+   "offset": 387259,
+   "quote": "The One hundred and forty-fifth Regiment went into the battle witli two hundred and twenty-eight officers and men.",
+   "conflict": {
+    "key": "us-2c-1d-brooke-145pa|strength|taken_into_action",
+    "alt": "A"
+   },
+   "note": "Address at the dedication of the monument (Pennsylvania at Gettysburg vol. 2); the casualties that follow (killed and mortally wounded 3 officers and 21 men, wounded 6 and 50, missing 10) add to the return's 90. The quote names the regiment by number ('The One hundred and forty-fifth Regiment') without its state; the volume is Pennsylvania at Gettysburg, so the line is inferred. The quote does not state the day; as_of is 2 July 1863, the day the regiment went into the battle: the regiment's own report (Reynolds, OR27-1-R096 pp. 413-415) has it on the march on 1 July, moving forward into the wheat-field and commencing fire in the evening of 2 July, and for 3 July only intrenching under artillery fire and a picket detail with one man wounded; the address (p. 708) has the regiment, on 'the third day's fight', with the brigade 'preparing to resist the greatest charge', which implies that its earlier fight was on the 2d; the page prints no 'second day' (the preceding page, 707, is unreadable in the held scan), and the 2 July date is the regiment's own report cited above."
+  },
+  {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0359",
+   "unit_id": "us-2c-3d-carroll-14in",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "fixed bayonets",
+      "weapon_id": "socket_bayonet",
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R117",
+   "printed_page": 459,
+   "offset": 1609331,
+   "quote": "I immediately formed my regiment into line, and advanced upon them with fixed bayonets",
+   "note": "Coons's report: the advance at Ricketts' battery on the evening of 2 July.",
+   "anchor": [
+    {
+     "text": "Col. John Coons, Fourteenth Indiana Infantry. Near Gettysburg,",
+     "offset": 1607885
+    },
+    {
+     "text": "The regiment was moved forward with our brigade on July 2, to support Woodruff's battery, which was in position near the center of our line of battle.",
+     "offset": 1608127
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0362",
+   "unit_id": "us-2c-2d-harrow-1mn",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "leveled bayonets",
+      "weapon_id": "socket_bayonet",
+      "share": null
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "MN-1ST-1916",
+   "report_id": null,
+   "offset": 677412,
+   "quote": "with leveled bayonets at full speed rushed upon it",
+   "note": "History of the First Minnesota (1916), Lochren's account of the charge on the evening of 2 July.",
+   "anchor": [
+    {
+     "text": "regiment is this?\" \"First Minnesota,\" replied Colvill. \"Charge",
+     "offset": 676226
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 673271,
+     "text": "Company F was sent on skirmish duty in 342 POSITIONS OF FEDERAL AND CONFEDERATE FORCES, JULY 2, AT DUSK ^ 15 •J / ''CHARGE\" THAT MADE MINNESOTA FAMOUS",
+     "context": {
+      "offset": 672269,
+      "text": "Lochren says : \"On July 1st, 1863, our army was seek"
+     }
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0194",
+   "unit_id": "us-2c-2d-harrow-1mn",
+   "field": "commander",
+   "value": {
+    "name": "Nathan S. Messick",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 2,
+    "role": "captain",
+    "change": {
+     "event": "killed",
+     "date": "1863-07-03"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R102",
+   "printed_page": 425,
+   "offset": 1490171,
+   "quote": "Capt. Nathan S. Messick, while gallantly leading the regiment, fell early in the action.",
+   "supersedes": "us-2c-2d3d:0029",
+   "derived_from": [
+    "us-2c-2d3d:0029"
+   ],
+   "note": "Coates's report (OR27-1-R102 p. 425); the list of officers killed prints him (OR27-1-R013 p. 188), and the organization table (OR27-1 p. 158) prints him as the second commander of the regiment. The quoted passage does not by itself tie the named person to the unit (the unit is named only by the report heading, anchor), so the line is inferred. as_of is 3 July 1863: he fell 'early in the action' that follows 'At daybreak the next morning' (command of the regiment had devolved on him on the evening of the 2d, after Colvill, Adams and Downie fell; that is another statement). The History of the First Regiment Minnesota Volunteer Infantry (1916) puts the loss of Captain Messick in 'the fighting on July 3' (its list of the regiment's loss of that day: 3 officers, Captain Messick, Captain Farrell and Lieutenant Mason) and prints 'the Regiment had one officer, Captain Messick, and 11 men killed outright July 3'; the report of the quote prints no day token for his fall, so the day is that of the sequence 'At daybreak the next morning'.",
+   "anchor": [
+    {
+     "text": "Coates, First Minnesota Infantry, Near Ellis'",
+     "offset": 1486573
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-2c-1d:0051",
+   "unit_id": "us-2c-1d-brooke-27ct",
+   "field": "commander",
+   "value": {
+    "name": "James H. Coburn",
+    "rank": "Major",
+    "rank_printed": "Maj.",
+    "order": 2,
+    "role": "major"
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 157,
+   "offset": 542285,
+   "quote": "27th Connecticut (two companies) : Lieut. Col. Henry C. Merwin. Maj. James H. Coburn.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 181,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 181,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+    "pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-1d-0051.png",
+     "sha256": "dab28bf91476ae81c708db4925dd5a18f1aaef51c9a5d0c862520ccfacbe5736",
+     "box": [
+      851,
+      1697,
+      1435,
+      1823
+     ]
+    },
+    "ocr_reading": "27th Connecticut (two companies) : Lieut. Col. Henry C. Merwin. Maj. James H. Cobum.",
+    "printed_reading": "27th Connecticut (two companies) : Lieut. Col. Henry C. Merwin. Maj. James H. Coburn.",
+    "changes": [
+     {
+      "ocr": "Cobum.",
+      "printed": "Coburn.",
+      "kind": "name"
+     }
+    ]
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"Cobum\"; the scan reads Coburn. The quote prints the row; the line is inferred because the text layer breaks the surname of this man (\"Cobum\" for the scan's \"Coburn\"), the convention for a damaged name."
+  },
+  {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0155",
+   "unit_id": "us-2c-2d-harrow-1mn",
+   "field": "strength",
+   "value": {
+    "low": 262,
+    "high": 262,
+    "men": "officers_and_men",
+    "scope": "the eight companies that made the charge on 2 July",
+    "text_figure": "262 officers and men"
+   },
+   "basis": "taken_into_action",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "MN-1ST-1916",
+   "report_id": null,
+   "offset": 680514,
+   "quote": "he gives the strength of the eight companies making the charge at 262 officers and men.",
+   "conflict": {
+    "key": "us-2c-2d-harrow-1mn|strength|taken_into_action",
+    "alt": "A"
+   },
+   "note": "History of the First Minnesota (1916): Lieutenant Lochren, who acted as adjutant, gives the strength of the eight companies making the charge. Companies F (skirmishers) and L (the sharpshooters) were detached (OR27-1-R102) and Company C was at division headquarters (the same volume). as_of is 2 July 1863: the scope of this line names the day.",
+   "anchor": [
+    {
+     "text": "flanks 345 THE FIRST MINNESOTA as they gradually",
+     "offset": 679805
+    },
+    {
+     "text": "Early the next morning Captain Ball brought Company F, the Red , Wing company, back from down Little Round Top way, where it had been on skirmish line nearly all day of the 2nd and had three men badly wounded.",
+     "offset": 683039
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "_doc": "FP4 fix lane C2: ids of groups that lane C2 does not own that carry a fault of a family found in us-2c-2d3d and us-2c-1d (probe over every line of the 26 groups at the working tree of origin/main-2hmypf 44237019 with the rules of tools/bt/kit_evidence_fp2c2.py). Not edited by lane C2.",
+ "families": {
+  "FP2C2_OCR_NO_IMAGE_READ: an officer line of the casualty list OR27-1-R013 whose quote corrects the text layer (rank word, name letter, regiment ordinal) and carries no image_read": {
+   "ids": [
+    "us-1c:0317",
+    "us-3c-1d:0162",
+    "us-3c-1d:0169",
+    "us-3c-1d:0170",
+    "us-3c-1d:0171",
+    "us-3c-1d:0172",
+    "us-6c:0116"
+   ],
+   "rule_level": "warning (ADVISORY)"
+  },
+  "FP2C2_LAYER_LETTER_SILENT: a quote that keeps the layer's letter error and no note names it": {
+   "ids": [
+    "cs-pender:0125",
+    "us-11c:0099"
+   ],
+   "rule_level": "warning (ADVISORY)",
+   "what": "'tlie' for the in the quote; the notes name other damage or none"
+  },
+  "printed_page null although the scan is held (the 63 lines of held volumes in us-2c-2d3d that the stem-matched probe of FP3 lane Z missed were read by lane C2; the 50 lines of the two groups in the page lanes PG3 and PG4 are theirs)": {
+   "ids": [],
+   "note": "no further id outside the two groups was probed by lane C2; FP2C2_PAGE_NULL_HELD has no hit once the page lanes have landed"
+  },
+  "FP2C2_FALSE_SENTENCE (11 rewritten sentences) and the roster-key template \"a double dagger captured\"": {
+   "ids": [],
+   "note": "no hit in the other 24 groups"
+  }
+ }
+}
