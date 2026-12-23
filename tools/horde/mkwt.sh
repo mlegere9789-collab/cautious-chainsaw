@@ -7,5 +7,5 @@ git worktree add --detach "$D" "$B" >/dev/null
 cd "$D"; git sparse-checkout init --cone >/dev/null
 git sparse-checkout set docs/battle-theatre/kit docs/battle-theatre/GOVERNANCE docs/battle-theatre/history docs/battle-theatre/library docs/battle-theatre/BIBLE tools tests/governance >/dev/null
 ln -s /home/user/cautious-chainsaw/tmp tmp 2>/dev/null || true
-git ls-files tmp | xargs -r git update-index --skip-worktree   # the symlink hides the 14 tracked files under tmp/: without this the tree is dirty and rebase/stash refuse
+git ls-files tmp | xargs -r git update-index --assume-unchanged --skip-worktree   # the symlink hides the 14 tracked files under tmp/: without this the tree is dirty and rebase/stash refuse
 echo "worktree ready: $D at $(git rev-parse --short HEAD), $(git ls-files | wc -l) files in the cone"
