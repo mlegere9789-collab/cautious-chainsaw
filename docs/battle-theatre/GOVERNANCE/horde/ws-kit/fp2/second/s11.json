@@ -1,0 +1,536 @@
+[
+ {
+  "id": "cs-pender:0186",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pender:0186",
+   "unit_id": "cs-3c-pender-lane-18nc",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "bayonets (fixed)",
+      "weapon_id": null,
+      "share": null
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-13/1863-07-14",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R558",
+   "printed_page": 667,
+   "offset": 2487664,
+   "quote": "I at once ordered my command to fix bayonets",
+   "note": "Lane's report of the retreat from Hagerstown on the night of the 13th: 'I at once ordered my command to fix bayonets, as our guns were generally unloaded'; the brigade had bayonets on that night, after the battle. The quoted passage does not name the unit by itself; the unit is read from the report heading, so the line is inferred. The quoted passage and its anchors give no single day; 13 July 1863 and 14 July 1863 are the ends of the span the statement describes, not a day the report prints near the quotation.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "Lane's report names the retreat from Hagerstown 'the night of the 13th' without the month; the report is the narrative of the July retreat, so the 13th is 13 July 1863 and the order to fix bayonets followed in the night, on the 13th or the early morning of the 14th"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-pender:0186",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "note_unit_scope",
+    "what_is_wrong": "Value is assigned to the 18th North Carolina (a regiment) but the note says 'the unit is read from the report heading' and 'the brigade had bayonets on that night'; the heading names Lane's brigade, not the regiment, and the note does not say that the regiment is inferred to share its brigade's order (siblings 0185, 0187-0189 do the same for each regiment of the brigade).",
+    "proposed_correction": "Add the sentence that the order was given to Lane's whole command ('my command') and that the 18th NC is inferred to share it (the report places it later as skirmishers under Colonel Barry).",
+    "source_passage_evidence": "OR27-2 R558 p.667 (pdf 673) 300 dpi: 'The retreat from Hagerstown the night of the 13th was even worse than that from Gettysburg... I at once ordered my command to fix bayonets, as our guns were generally unloaded' (13th confirmed on the scan; month not printed). 'The Eighteenth Regiment, under Colonel Barry, was deployed to the right as skirmishers.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0206",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0206",
+   "unit_id": "cs-cav-hampton-2sc",
+   "field": "strength",
+   "value": {
+    "low": 220,
+    "high": 220,
+    "men": "not_stated",
+    "scope": "regiment that left camp on 9 June",
+    "text_figure": "220 men"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-06-09",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R570",
+   "printed_page": 729,
+   "offset": 2705155,
+   "quote": "Second Reicinieiil South Carolina Cavalry, coinmanded by Col. M. C. Butler, left eami) on the morning of June U. with \"220 mea.",
+   "note": "Lipscomb's report: the regiment left camp on the morning of 9 June with 220 men; 30 of them were then sent to picket. The OCR of this line is garbled (Reicinieiil, coinmanded, eami), June U, mea); the scan reads: The Second Regiment South Carolina Cavalry, commanded by Col. M. C. Butler, left camp on the morning of June 9, with 220 men.",
+   "waive_rules": {
+    "ASOF_SRC_DAY": "The report says 'left camp on the morning of June 9' on the scan; the OCR prints 'June U.' (garbled, as the note says), so the rule finds no token of 9 June."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0206",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "quote_ocr_garbage_no_correction",
+    "what_is_wrong": "The stored quote is the garbled text layer ('Reicinieiil', 'coinmanded', 'eami)', 'June U.', '\"220 mea') with quote_mode exact and no image_read crop; the day (9) and the figure (220) that decide the line come only from the note's scan reading, which DEC-FP1C-DIGITS says must enter through an ocr_corrected line with image_read.",
+    "proposed_correction": "Make the quote ocr_corrected with image_read (crop of the located line, ocr_reading vs printed_reading '9' and '220 men') and drop the ASOF_SRC_DAY waiver.",
+    "source_passage_evidence": "OR27-2 R570 p.729 (pdf 735) 300 dpi: 'The Second Regiment South Carolina Cavalry, commanded by Col. M. C. Butler, left camp on the morning of June 9, with 220 men. After sending 30 men, commanded by Captain [L.] Williams, to picket'. Value, day, tier right."
+   }
+  ]
+ },
+ {
+  "id": "cs-mclaws:0165",
+  "line": {
+   "type": "evidence",
+   "id": "cs-mclaws:0165",
+   "unit_id": "cs-1c-mclaws-wofford-18ga",
+   "field": "commander",
+   "value": {
+    "name": "S. Z. Ruff",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-31",
+   "source_id": "OR27-3",
+   "part": 3,
+   "report_id": "OR27-3-D2062",
+   "printed_page": 1058,
+   "offset": 2904954,
+   "quote": "18th Georgia, Lieut. Col. S. Z. Ruff.",
+   "anchor": [
+    {
+     "text": "Organization of the Army of Northern Virginia, commanded by General",
+     "offset": 2904621
+    },
+    {
+     "text": "E. Lee, C. S. Army, July 31, 1863.",
+     "offset": 2904707
+    }
+   ],
+   "note": "Organization of the Army of Northern Virginia as printed in OR27-3 (Correspondence, pp. 1058-1063), headed 'commanded by General Robert E. Lee, C. S. Army, July 31, 1863': Wofford's brigade, the Eighteenth Georgia of McLaws' division prints the colonel here. The table is dated 31 July 1863, after the battle; the organization table of OR27-2 (R424, p. 283) prints the battle-day commanders. Printed forms kept."
+  },
+  "first_readings": [
+   {
+    "id": "cs-mclaws:0165",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "note_rank_word",
+    "what_is_wrong": "The note says 'the Eighteenth Georgia of McLaws' division prints the colonel here', but the table prints 'Lieut. Col. S. Z. Ruff' (the value and rank_printed are right; the note names the wrong rank).",
+    "proposed_correction": "Replace 'prints the colonel here' by 'prints Lieut. Col. S. Z. Ruff'.",
+    "source_passage_evidence": "OR27-3 p.1058 (pdf 1064) 300 dpi: Wofford's Brigade '18th Georgia, Lieut. Col. S. Z. Ruff.'; heading 'Organization of the Army of Northern Virginia, commanded by General Robert E. Lee, C. S. Army, July 31, 1863'."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0199",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0199",
+   "unit_id": "US.SUP.MUSICIAN",
+   "field": "roster",
+   "value": {
+    "designation": "musicians",
+    "kind": "group",
+    "place": "the Army of the Potomac",
+    "engaged": "not_stated",
+    "detail": "two musicians, one wagoner, two cooks and one bugler"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-06-25",
+   "source_id": "army-hq:0172",
+   "report_id": null,
+   "offset": 369955,
+   "quote": "number of Company K started on the march, June 25th, and in this estimate two musicians, one wagoner, two cooks and one bugler is included.",
+   "note": "Pictorial History of the Thirteenth Vermont (1910), on the strength of the regiment on the march into Maryland: the morning report of Company K showed 3 officers and 70 of the rank and file present for duty, 'and not over that number of Company K started on the march, June 25th, and in this estimate two musicians, one wagoner, two cooks and one bugler is included'. Inferred. Scope of the passage: one company, Company K of the Thirteenth Vermont."
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0199",
+    "sample": "ctl",
+    "verdict": "defect",
+    "class": "value_scope_wrong",
+    "what_is_wrong": "value.place says 'the Army of the Potomac' and detail lists 'two musicians, one wagoner, two cooks and one bugler' as if they were the army's musician group, but the quote (Pictorial History of the Thirteenth Vermont p.119) is about Company K of one regiment: the morning report showed 3 officers and 70 of the rank and file present, 'and not over that number of Company K started on the march, June 25th, and in this estimate two musicians, one wagoner, two cooks and one bugler is included'. The six men are part of the 73, not a roster of musicians of the army; only the musicians and the bugler are musicians. The note admits the one-company scope but the value does not carry it, so a reader of the value takes a company's count for the army's.",
+    "proposed_correction": "Set place to '13th Vermont, Company K, on the march from Camp Occoquan, 25 June 1863' (or withdraw the line from the generic US.SUP.MUSICIAN unit) and put the scope in value.detail: 'included in the 70 rank and file of Company K: two musicians, one bugler, one wagoner, two cooks'.",
+    "source_passage_evidence": "army-hq:0172 Pictorial History 13th Vermont (offset 369955): 'The morning report of Company K on this date reported three officers of the Line and 70 of the Rank and File present for duty, and not over that number of Company K started on the march, June 25th, and in this estimate two musicians, one wagoner, two cooks and one bugler is included. I assume that the other companies were about the same in number.' (scan not held; text layer clean.)"
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0187",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0187",
+   "unit_id": "cs-cav-div",
+   "field": "strength",
+   "value": {
+    "low": 9536,
+    "high": 9536,
+    "men": "not_stated",
+    "scope": "five brigades and the horse artillery",
+    "text_figure": "an effective total of 9,536"
+   },
+   "basis": "effective_total",
+   "tier": "documented",
+   "as_of": "1863-05-31",
+   "source_id": "cs-cav:0001",
+   "report_id": null,
+   "offset": 687054,
+   "quote": "On the monthly return for May 31, 1863, these five brigades and the horse artillery reported an effective total of 9,536.",
+   "note": "McClellan on the cavalry at Brandy Station: five brigades and the horse artillery. The cavalry rows of the abstracts of 20 and 31 July (OR27-2 pp. 291-292) are blank; the monthly return of July says 'Not reported on original'.",
+   "anchor": [
+    {
+     "text": "Stuart's adjutant -general. Stuart did lose his",
+     "offset": 686189
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0187",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "caveat_dropped",
+    "what_is_wrong": "McClellan's 'effective total of 9,536' is the Enlisted-men column of the same 31 May return as Taylor prints it (SHSP-05 p.241: Cavalry 9,536 enlisted, 756 officers, 10,292 'Effective total'), so the quoted 'effective total' and the return's own effective total (10,292) differ; the line stays men 'not_stated' and carries no conflict key or note sentence on it, although the sibling cs-cav:0189 holds the 756 officers.",
+    "proposed_correction": "Add a note sentence that Taylor's table prints 9,536 as enlisted men present for duty and 10,292 as effective total (OFFICERS 756), and set value.men to 'enlisted_only' with McClellan's wording kept as text_figure, or add a conflict key with cs-cav:0189.",
+    "source_passage_evidence": "cs-cav:0001 McClellan p.293 (pdf 339): 'On the monthly return for May 31, 1863, these five brigades and the horse artillery reported an effective total of 9,536.' SHSP-05 p.241 (pdf 251) 300 dpi table as quoted in cs-cav:0189."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0207",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0207",
+   "unit_id": "cs-2c-early-gordon-60ga",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "bayonets, about one-third of the men without them",
+      "weapon_id": null,
+      "share": "majority",
+      "note": "about one-third of the men of his division were without bayonets; the deficiency existed in the rest of the army"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588253,
+   "quote": "about one-third of the men were without bayonets, and this deficiency existed in the rest of the army",
+   "note": "Army-wide statement of Early: the brigade inspection reports of his division show about one-third of the men without bayonets, and the deficiency existed in the rest of the army. Not a statement about this regiment; the regiment is inferred to share it. No statement of the bayonets of this regiment was found (see the gap line).",
+   "anchor": [
+    {
+     "text": "On the 4th of June, Ewell's corps took up its line of march towards Culpeper Court-House - ^my division moving by the way of Spottsylvania Court-House, followed by Johnson's and Eodes' by the way of Chancellorsville.",
+     "offset": 585150
+    },
+    {
+     "text": "On the 11th of June, Swell's corps resumed the march, taking the road from the lower Shenandoah Valley across the Blue Ridge at Chester Gap.",
+     "offset": 588857
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0207",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "note_missing_printed_day",
+    "what_is_wrong": "The sentence prints no day, but the page before it prints the division's report 'of the 10th of June, made at this place' and 'the brigade inspection reports of the same date'; DEC-FP1H-EARLYSPAN gave the 101 lines of cs-johnson, cs-pender and cs-rodes a note sentence and a 10 June anchor for this, while the 17 cs-early lines of the same sentence (cs-early:0192-0208) carry only the 4 June and 11 June anchors and no sentence on the 10 June reports.",
+    "proposed_correction": "Add the 10 June anchor and the DEC-FP1H-EARLYSPAN note sentence (the sentence prints no day; the 10 June reports are probably those it cites; why the span stands) to cs-early:0192-0208.",
+    "source_passage_evidence": "Early, Autobiographical Sketch pp.237-238 (cs-early:0131 text): 'The brigade inspection reports in my division show that about one-third of the men were without bayonets, and this deficiency existed in the rest of the army'; preceding page 'The brigade inspection reports of the same date show about the same number of effectives present'. Value, share, tier right."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0330",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0330",
+   "unit_id": "us-2c-1d-kelly-116pa",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "the pieces loaded with the large ball (calibre 69) and three buck shot",
+      "weapon_id": "smoothbore_69_musket_unspecified",
+      "caliber_in": 0.69,
+      "share": "all",
+      "note": "the sentence compares the \"small rifle balls of the South Carolina men\" with the 116th's load"
+     },
+     {
+      "printed": "the large ball (calibre 69) and three buck shot",
+      "weapon_id": "buck_and_ball_load",
+      "caliber_in": 0.69,
+      "share": "all"
+     }
+    ],
+    "note": "Mulholland describes the fire of the regiment at the Rose Woods on 2 July against the South Carolina brigade"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "us-2c-1d:0271",
+   "printed_page": 126,
+   "offset": 292531,
+   "quote": "The large ball (calibre 69) and three buck shot with which the pieces were loaded, although a wretched ammunition for distant firing, was just right for close hand-to-hand work, and so, on this occasion the fire of the Regiment was terrible in its effect",
+   "note": "Mulholland, who commanded the 116th at Gettysburg, writes of the regiment's own fire on 2 July. The passage says the pieces were loaded with the large ball (calibre 69) and three buck shot, which is the regiment's own load. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "fire of the Regiment was terrible in its effect, while the small rifle balls of the South Carolina men went whistling over the heads of the",
+     "offset": 292773
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0330",
+    "sample": "ctl",
+    "verdict": "defect",
+    "class": "note_unprinted_fact",
+    "what_is_wrong": "value.note says Mulholland describes the fire 'at the Rose Woods on 2 July'. 'Rose Woods' (or Rose's woods) is not printed anywhere in Mulholland's book (text-layer search of the whole volume finds only 'Rose farm' and 'Rose farm house and barn'); the quote and anchor print only 'the small rifle balls of the South Carolina men', and the day 2 July is printed in the chapter ('early on the morning of the 2d') but in neither the quote nor the anchor and the line note does not say where it is read. Quote, 'calibre 69' and printed page 126 confirmed on the scan (pdf leaf 199, 150 dpi, read by eye).",
+    "proposed_correction": "value.note: 'the fire of the regiment on the crest near the Rose farm against the South Carolina men (Kershaw's Brigade, named on p.125)'; line note: add that 2 July is read from the chapter opening on p.123 ('arrived near the field late on the evening of July 1st, and early on the morning of the 2d moved on to the line of Cemetery Ridge'); tier inferred stays.",
+    "source_passage_evidence": "Mulholland p.123 'arrived near the field late on the evening of July 1st, and early on the morning of the 2d'; p.125 'The Regiment had met and fought the men of Kershaw's Brigade'; p.126 'the Rose farm house and barn'; no 'Rose Woods' string in the whole text layer"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0366",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0366",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "value": {
+    "name": "Henry H. Bingham",
+    "rank": "Captain",
+    "role": "company",
+    "rank_printed": "Captain",
+    "company": "G",
+    "event": "wounded",
+    "note": "Regimental roster, July 1-3, 1863. Detached on staff (the roster says so; the Official Records name Captain H. H. Bingham on the staff of the Second Corps, the statement on OR27-1 p. 376)."
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 139,
+   "offset": 341850,
+   "quote": "Captain, f Henry H. Bingham, detached on staff.",
+   "note": "The roster prints a mark before a name: * killed at Gettysburg, a dagger wounded, a double dagger captured or missing, ** killed in a subsequent battle (the key is printed under each page; the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |). Tier inferred: the roster line names the person under his company; the 140th Pennsylvania and the days July 1, 2, 3, 1863 are named only by the roster heading (anchor).",
+   "anchor": [
+    {
+     "text": "ROSTER. One Hundred and Fortieth Regiment, Pennsylvania Volunteers, July 1, 2, 3, 1863. FIELD AND STAFF OFFICERS.",
+     "offset": 329956
+    },
+    {
+     "text": "Alvin L Greenlee and J. P. Small; effectives July 5, 33. COMPANY G. Captain, f Henry H. Bingham, detached on staff. First Lieutenant, |Wilson",
+     "offset": 341766
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0366",
+    "sample": "ctl",
+    "verdict": "defect",
+    "class": "day_too_wide",
+    "what_is_wrong": "as_of 1863-07-01/1863-07-03 (the roster heading span) for the event 'wounded'. The held text of the same unit (Stewart, 140th Pa., Personal Sketches p.387, scan leaf 452 read by eye at 300 dpi) prints 'He was wounded at Gettysburg, July 3, 1863, at the storming of the salient at Spottsylvania, May 12, 1864, and again at Farmville in 1865', and the previous page says he 'was detached from his company as a member of his [Hancock's] staff'. DEC-QC19-LISTDAY / DEC-QC20-LISTDAY require the day that a held text of the unit gives for the man and event (inferred, note naming the passage). The sibling line us-2c-1d:0209 (Hancock's report, same man, same event) already starts on 2 July with the reason that no held text puts him on the field on 1 July, and the sibling roster line us-2c-1d:0367 (Paxton, same page) carries 2 July with 'the regiment was not on the field on 1 July'; 1 July for Bingham contradicts both. Mark, name, page 139 and the dagger before 'Henry H. Bingham' confirmed on the scan (leaf 173).",
+    "proposed_correction": "as_of 1863-07-03, tier inferred, note adds: 'Stewart, History of the 140th (1912), Personal Sketches p.387: \"He was wounded at Gettysburg, July 3, 1863\"; Hancock's report (OR27-1-R076 p.376) says slightly wounded with no day'; keep the key sentence; if the second reader prefers to keep the span, narrow at least to 1863-07-02/1863-07-03 as in 0209.",
+    "source_passage_evidence": "Stewart 140th Pa p.387: 'He was wounded at Gettysburg, July 3, 1863'; p.386-387: 'detached from his company as a member of his staff'; OR27-1 p.376 Hancock: 'Capt. H. H. Bingham, judge-advocate, slightly wounded' (no day); us-2c-1d:0209 as_of 2-3 July"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0375",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0375",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "value": {
+    "name": "Alexander Sweeney",
+    "rank": "First Lieutenant",
+    "role": "company",
+    "rank_printed": "First Lieutenant",
+    "company": "K",
+    "note": "Regimental roster, July 1-3, 1863."
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 143,
+   "offset": 347711,
+   "quote": "First Lieutenant, Alexander Sweeney.",
+   "note": "The roster prints a mark before a name: * killed at Gettysburg, a dagger wounded, a double dagger captured or missing, ** killed in a subsequent battle (the key is printed under each page; the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |). The unit is named by the roster heading (the last anchor), not by the quote, so the line is inferred. The roster is headed 'July 1, 2, 3, 1863' (the last anchor): the line carries that printed span for a man listed without an event; Fraser (OR27-1-R088 p. 395) dates the regiment's action to July 2.",
+   "anchor": [
+    {
+     "text": "Wise captured at Gettysburg; all but latter died in prison. COMPANY K. Captain, William A. F. Stockton. \u2666Killed at Gettysburg. fWounded at Gettysburg. ^Captured at Gettysburg. **Killed in subsequent battle. THE HIGH WATER MARK ON CEMETERY HILL 143 First Lieutenant, Alexander Sweeney. Second Lieutenant, JWilliam B. Cook. First",
+     "offset": 347409
+    },
+    {
+     "text": "ROSTER. One Hundred and Fortieth Regiment, Pennsylvania Volunteers, July 1, 2, 3, 1863. FIELD AND STAFF OFFICERS.",
+     "offset": 329956
+    }
+   ],
+   "waive_rules": {
+    "NAME_TOKEN_MISREAD_HELD": "the anchor is the text layer's own: it prints \"JWilliam\" and the scan of the held volume (the PDF of us-2c-1d:0272, leaf 177, printed page 143) prints \"William\" there; the word is not what the line's value rests on (it is a misprint of the layer in a word of the passage, kept as printed by the layer)"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0375",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "asof_span_arrival_not_in_note",
+    "what_is_wrong": "The man is listed without an event and the line carries the roster heading span 1-3 July. The 140th did not reach the field until the morning of 2 July (sibling us-2c-1d:0367 says 'the regiment was not on the field on 1 July'; Chapman, OR27-1-R090 p.396, Third Brigade 'did not arrive on the scene of action until the morning of July 2'), and DEC-QC19-HEADING says the note of a heading-span line states that the unit reached the field on 2 July. This note says only that Fraser dates the action to July 2 and does not say the regiment arrived on 2 July. Also the template sentence glosses the double dagger as 'captured or missing' while the key printed on p.143 reads 'Captured at Gettysburg' (shared template, no effect here). Name, rank, company K, no mark, printed page 143 confirmed on scan (leaf 177); the waiver text 'the scan prints William there' omits that the scan prints a double dagger before William (the layer's 'J'), harmless.",
+    "proposed_correction": "Add to the note that the regiment reached the field on the morning of 2 July (Third Brigade, Chapman OR27-1-R090 p.396) and so the heading span's 1 July holds no service of the man; or start as_of on 2 July as 0367 does.",
+    "source_passage_evidence": "Stewart p.143 scan: 'First Lieutenant, Alexander Sweeney.' no mark; key under the page: '*Killed at Gettysburg. \u2020Wounded at Gettysburg. \u2021Captured at Gettysburg. **Killed in subsequent battle.'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0342",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0342",
+   "unit_id": "us-2c-3d-smyth-14ct",
+   "field": "ammunition",
+   "value": {
+    "note": "a large supply of cartridges laid out in rows beside the men; the rear rank loaded the spare muskets for the front rank"
+   },
+   "basis": "report_text",
+   "basis_note": "regimental history (Seville, 1884), not a report",
+   "tier": "documented",
+   "as_of": "1863-07-03",
+   "source_id": "us-2c-2d3d:0002",
+   "report_id": null,
+   "offset": 160629,
+   "quote": "cartridges, and laid them in rows beside them, and the men in the rear rank loaded the muskets as fast as those in front could fire them",
+   "note": "Seville (1884): \"the men of the First Delaware, Fourteenth Connecticut, and Twelfth New Jersey had collected all the spare guns, had prepared a large supply of cartridges, and laid them in rows beside them\". The running head of the page (\"82 FIRST DELAWARE REGIMENT. [1863\") interrupts the sentence in the text.",
+   "anchor": [
+    {
+     "text": "the First Delaware, Fourteenth Connecticut, and Twelfth New",
+     "offset": 160431
+    },
+    {
+     "text": "Hill, at our right. On the morning of the 3d a dropping fire of skirmishers began at daylight,",
+     "offset": 158682
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0342",
+    "sample": "ctl",
+    "verdict": "defect",
+    "class": "documented_value_beyond_quote_and_anchors",
+    "what_is_wrong": "tier documented, but value.note says 'a large supply of cartridges' and 'the spare muskets'. The words 'large supply' and 'spare' stand in the sentence before the quote (Seville p.81: 'had collected all the spare guns, had prepared a large supply of'); this line's quote begins at 'cartridges, and laid them in rows beside them' and its anchors print only 'the First Delaware, Fourteenth Connecticut, and Twelfth New' and 'On the morning of the 3d a dropping fire of skirmishers began at daylight'. 'Large', 'supply' and 'spare' are therefore in neither quote nor anchor (DEC-QC19-TIER / DEC-QC21-TIER: a documented line carries what quote or anchors print). Same for siblings 0341 and 0343 (their anchors carry other halves of the sentence). Day 3 July and the unit named by the anchor are right. Seville's scan (history of the First Delaware) is not held (only the text layer, tmp/kit-us-2c-2d3d/lib/de1.txt, and the archive djvu text in tmp/library/rosters/REG); no digit decides this line beyond '3d', read in the text layer with the same sentence ('the charge that followed', 'high-water mark') so the day is not in doubt.",
+    "proposed_correction": "Add an anchor that prints 'had col- lected all the spare guns, had prepared a large supply of' (offset about 160440-160560, p.81 of Seville), or reword value.note to what the quote prints (cartridges laid in rows beside them; the men in the rear rank loaded the muskets as fast as those in front could fire them) and leave 'large supply' and 'spare' to the line note; apply to 0341, 0342, 0343 alike.",
+    "source_passage_evidence": "de1.txt: '...Fourteenth Connecticut, and Twelfth New Jersey had collected all the spare guns, had prepared a large supply of [page break: 82 FIRST DELAWARE REGIMENT. [1863] cartridges, and laid them in rows beside them, and the men in the rear rank loaded the muskets as fast as those in front could fire them'"
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0370",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0370",
+   "unit_id": "us-3c-1d-ward-1ussharpshooters",
+   "field": "dress",
+   "kit_field": "accoutrements",
+   "value": {
+    "items": [
+     {
+      "printed": "a large amount of green clothing, with overcoats (which were the regulation blue) and blankets formerly turned in, received and distributed",
+      "item_id": null,
+      "note": "at the camp near Culpeper on 17 September 1863; the book does not say when the clothing, overcoats and blankets had been turned in"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-09-17",
+   "source_id": "us-3c-1d:0333",
+   "report_id": null,
+   "offset": 830092,
+   "quote": "At this camp a large amount of green clothing, with overcoats (which were the regulation blue) and blankets formerly turned in, were received and distributed.",
+   "note": "Stevens (1892) p. 354: the 1st Regiment on the march from Rappahannock Station; \"formerly turned in\" suggests the three things were without the regiment for a time, which the book does not date. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "officers, so they didn't have to divide. On the 17th marching beyond Culpeper two and one-half miles west,",
+     "offset": 829906
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0370",
+    "sample": "ctl",
+    "verdict": "defect",
+    "class": "note_unprinted_place",
+    "what_is_wrong": "Note says 'Stevens (1892) p. 354: the 1st Regiment on the march from Rappahannock Station'. Page 354 (scan pdf leaf 426 read by eye) opens 'On Sept. 15th at six p. m. we broke camp ... resting in a cornfield near Culpeper, having forded the Hedgeman and Hazel forks of the Rappahannock'; no 'Rappahannock Station' stands within 12,000 characters either side (the nearest mention is 35,000 characters later, another event), and the camp the regiment left is, on p.352-353, 'the vicinity of White Sulphur Springs' where it stayed 'over six weeks'. The origin named in the note is not printed. In addition the narrative is of both Sharpshooter regiments (the next sentences: 'the First Sharpshooters left Ward's 2d brigade ... the Second Sharpshooters remaining with Ward'), and 'we broke camp' / 'At this camp ... were received and distributed' is not restricted to the 1st Regiment; the line says only 'the 1st Regiment'. Quote, page 354, '17th' and 1863 confirmed.",
+    "proposed_correction": "Note: 'Stevens (1892) p. 354, Seventh Campaign: the Sharpshooters broke camp on 15 September at six p.m. and on the 17th encamped beyond Culpeper, where at this camp green clothing, overcoats and blankets formerly turned in were received and distributed; the history does not say whether the passage names one or both regiments (the 1st left Ward's brigade at this camp, the 2d stayed)'; drop 'from Rappahannock Station'.",
+    "source_passage_evidence": "Stevens pp.352-354: 'encamped in the vicinity of White Sulphur Springs ... In this camp they remained over six weeks'; p.354 'On Sept. 15th at six p. m. we broke camp ... On the 17th marching beyond Culpeper two and one-half miles west, they encamped ... At this camp a large amount of green clothing, with overcoats (which were the regulation blue) and blankets formerly turned in, were received and distributed. While here the First Sharpshooters left Ward's 2d brigade'"
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0383",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0383",
+   "unit_id": "us-3c-1d-ward-124ny",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Austrian rifles, with sword-bayonets",
+      "weapon_id": null,
+      "note": "the pattern of the rifle is not named; the sword-bayonets are named in the same words"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-09-01/1862-09-30",
+   "source_id": "us-3c-1d:0374",
+   "report_id": null,
+   "offset": 89967,
+   "quote": "Our guns - Austrian rifles, with sword-bayonets - were very heavy",
+   "note": "Weygant (1877) p. 33, on the departure from New York to Philadelphia in September 1862 (the table of contents says \"Armed with Austrian rifles\"); the same book calls the old arm \"old Belgians\" at Fredericksburg in December 1862 (p. 71) and in the diary of 10 January 1863, which it does not reconcile with \"Austrian rifles\". The quoted passage and its anchors give no day; 1 September 1862 and 30 September 1862 are the span the statement describes, not a day the report prints near the quotation.",
+   "anchor": [
+    {
+     "text": "than with the 124th New York Volunteers;, the most",
+     "offset": 89550
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0383",
+    "sample": "ctl",
+    "verdict": "defect",
+    "class": "day_too_wide_and_note_no_day",
+    "what_is_wrong": "as_of 1862-09-01/1862-09-30 with the note 'The quoted passage and its anchors give no day; 1 September 1862 and 30 September 1862 are the span the statement describes'. Weygant prints the day sequence immediately before the passage: p.31-32 'at one o'clock P. M., on Saturday, September 6, 1862, we bid adieu to our first camp ... without arms ... we were on our way'; Park barracks, New York; p.33 'Sunday morning we were visited by numbers of Orange County New Yorkers, and in the afternoon took cars for Philadelphia. Our guns - Austrian rifles, with sword-bayonets - were very heavy, and before leaving the barracks, many a knapsack was lightened'. The statement belongs to Sunday 7 September 1862 (scan pdf leaf 81 printed p.33 read by eye; Sept 6 1862 was a Saturday) and the regiment left Goshen 'without arms', so the rifles were in hand only from the New York barracks. A span of the whole month contradicts what the book prints 300-900 characters earlier; the note's 'no day' is true only of quote and anchors. Rest of the note (table of contents 'Armed with Austrian rifles', 'old Belgians' p.71 and the 10 January 1863 diary) verified.",
+    "proposed_correction": "as_of 1862-09-07 (tier inferred); note: 'the day is the Sunday of the departure: p.31 \"Saturday, September 6, 1862\" (left Goshen without arms), p.33 \"Sunday morning ... in the afternoon took cars for Philadelphia. Our guns - Austrian rifles ...\"'; keep the Belgians remark.",
+    "source_passage_evidence": "historyofonehund00weyg.pdf leaf 81 (printed 33) and leaf 77 (printed 31): 'on Saturday, September 6, 1862', 'Sunday morning', 'Our guns - Austrian rifles, with sword-bayonets'; Belgians: p.71 'destroying several old Belgians', 10 January diary 'Farewell, old Belgians, welcome Enfields'"
+   }
+  ]
+ }
+]

@@ -1,0 +1,875 @@
+[
+ {
+  "id": "us-1c:0252",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0252",
+   "unit_id": "us-1c-2d-paul-94ny",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "a complete equipment of Enfield rifles",
+      "weapon_id": null,
+      "share": "all",
+      "note": "pattern not stated"
+     }
+    ],
+    "note": "New York at Gettysburg, vol. 2, history of the 94th: at Madison Barracks, between the arrival of Colonel Viele on 14 January and the march out on 14 March 1862. The 105th New York, armed with Austrian rifles in April 1862, was consolidated with the 94th on 17 March 1863 (p. 722)."
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1862-01-14/1862-03-14",
+   "source_id": "NY-GB-1900-v2",
+   "part": null,
+   "report_id": "NY2-S020",
+   "printed_page": 728,
+   "offset": 806004,
+   "quote": "The Ninetyfimrth wan compHuicnted with a complete equipment of Enfield rifles, clothing",
+   "note": "New York at Gettysburg, vol. 2, history of the 94th: at Madison Barracks, between the arrival of Colonel Viele on 14 January and the march out on 14 March 1862. The 105th New York, armed with Austrian rifles in April 1862, was consolidated with the 94th on 17 March 1863 (history p. 722; the monument inscription says 19 March).",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The start 14 January 1862 is the arrival of Colonel Viele at Madison Barracks, which the note takes from the history's earlier text, outside the span the rule reads; the end 14 March is printed 'March 14' (OCR year garbled) about 700 characters after the quote."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0252",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "quote_ocr_garble_undeclared",
+    "what_is_wrong": "The stored quote keeps text-layer garbage (\"The Ninetyfimrth wan compHuicnted with a complete equipment of Enfield rifles, clothing\") with no quote_mode ocr_corrected / image read and no note sentence giving the printed words; the scan (p.728 leaf 293) prints \"The Ninety-fourth was complimented with a complete equipment of Enfield rifles, clothing and equipage\". Facts (Enfield rifles; Colonel Viele arrived January 14th; marched out March 14, 1862) are right, so only the quote/note need correcting.",
+    "proposed_correction": "Set quote to the printed words (quote_mode ocr_corrected with the scan crop) or add the printed reading to the note.",
+    "source_passage_evidence": "scan p.728: \"Colonel Viele arrived in camp January 14th ... The Ninety-fourth was complimented with a complete equipment of Enfield rifles, clothing and equipage ... In splendid form the Ninety-fourth marched out of Madison Barracks, March 14, 1862\""
+   }
+  ]
+ },
+ {
+  "id": "us-12c:0237",
+  "line": {
+   "type": "evidence",
+   "id": "us-12c:0237",
+   "unit_id": "us-12c-2d-greene-137ny",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "white star (Second Division)",
+      "item_id": "badge_XII_div2nd",
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "NY-GB-1902-v3",
+   "report_id": "NY3-S002",
+   "printed_page": 940,
+   "offset": 21904,
+   "quote": "Soon after this we received white stars cut .out of flannel to wear upon our hats or caps. The star was the badge of the Twelfth Corps, and the color designated the Second Division, that of the First being red.",
+   "derived_from": [
+    "us-12c:0211"
+   ],
+   "note": "The issue of April 1863 is stated and nothing in the volume says the badge was dropped before July; Fox, Regimental Losses (quoted in Brevet Capt. John O. Foering's address at the dedication of the monument of the 28th Pennsylvania, Pennsylvania at Gettysburg, vol. 1, 1904, p. 206) says that the divisions of Williams and Geary wore their star badges through the Atlanta campaign. The passage places the issue between its entries of the 14th and of the 25th of April 1863 (after the move expected on the morning of the 15th was stopped by rain, \"Soon after this\") and names no camp for it: it prints the review at Stafford Court House on 10 April and, for 26 April, a night's halt six and one-half miles northwest of Stafford Court House; it says nothing of July; that the badge was still worn on 1 to 3 July is inferred, because no later change of badge is named, so as_of is the days of the battle, 1 to 3 July 1863; the April evidence stays in this note.",
+   "waive_rules": {
+    "ASOF_SIBLING": "This line is the 137th New York's state line: the star as worn from the issue (15 April 1863) to the end of the battle, 3 July, inferred as the note says; line 0211 is the same regiment's receipt of the stars, 15 to 25 April. The sentence is the same, the as_of is the day of the issue in 0211 and the span of the state here."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-12c:0237",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "waiver_not_printed",
+    "what_is_wrong": "waive_rules.ASOF_SIBLING says the star was worn 'from the issue (15 April 1863)'; the passage dates the issue only as after the rain of the 15th and before the 25th (sibling 0211 and this note's own text say 15 to 25 April). 15 April is not the issue day.",
+    "proposed_correction": "Reword the waiver: 'the star as worn from its issue, between 15 and 25 April 1863, to 3 July' (or drop the parenthetical day).",
+    "source_passage_evidence": "NY at Gettysburg vol. 3 p. 940 read on the 300 dpi scan (pdf p. 18; header 940): \"Soon after this we received white stars cut ,out of flannel ... the color designated the Second Division, that of the First being red\"; \"April 10th we marched to Stafford Court House\" (scan), \"On the 14th we received orders\", \"On the 25th the surgeon\", \"The next day we broke camp, and stopped for the night six and one-half miles northwest of Stafford Court House\". Division of the regiment checked against OR27-1 organization table (XII Corps: McDougall 5th/20th CT, 3d MD, 123d/145th NY, 46th PA; Colgrove 27th IN, 2d MA, 107th NY, 3d WI = First Division; Candy, Kane, Greene = Second). Fox/Foering (PA-GB-1904 vol.1 p. 206, header 206, 28th PA address) confirmed: divisions of Williams and Geary wore star badges through the Atlanta campaign."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0193",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0193",
+   "unit_id": "US.SUP.SUTLER",
+   "field": "roster",
+   "value": {
+    "designation": "sutlers",
+    "kind": "group",
+    "place": "the Army of the Potomac",
+    "engaged": "not_stated",
+    "detail": "sutlers, hostlers, visitors, etc., were scurrying to the rear"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "source_id": "NY-GB-1902-v3",
+   "report_id": "NY3-S002",
+   "printed_page": 942,
+   "offset": 29892,
+   "quote": "All the loose elements of the army, sutlers, hostlers, visitors, etc., were scurrying to the rear as fast as their legs or horses could carry them.",
+   "note": "New York at Gettysburg (1902), vol. 3 (p. 942), in the narrative of a New York regiment of the Twelfth Corps on Culp's Hill: the breastworks were completed 'about noon of the 2d of July' and 'From that time until 4 p. m.' the troops were resting quietly 'when suddenly an artillery duel ... burst upon us' ('nearly 100 cannon'); the writer saw 'all the loose elements of the army, sutlers, hostlers, visitors, etc.' scurrying to the rear. The line carries no date: the writer's own reckoning puts the duel at about 4 p. m. on the 2d, but no sentence beside the quote dates it and the writer's reckoning may not agree with the record of the cannonades of 2 and 3 July. Inferred."
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0193",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "note_false_or_undated",
+    "what_is_wrong": "Note says 'no sentence beside the quote dates it', but the same paragraph prints 'The breastworks were completed about noon of the 2d of July. From that time until 4 p. m. ... when suddenly an artillery duel ... burst upon us' and the quote follows within the paragraph; the note itself reports that reckoning. as_of is null although DEC-FP1E-UNDATED/DEC-QC26B-NULLASOF ask for a printed day by sequence to be dated.",
+    "proposed_correction": "Date the line 1863-07-02 inferred with the writer's own reckoning named and the conflict with the 3 July cannonade of the record carried in the note, or say the day is the writer's (not 'no sentence dates it').",
+    "source_passage_evidence": "NY at Gettysburg vol. 3 p. 942 (scan pdf p. 20; header 942 read on the 300 dpi crop; text layer prints 943): quote and 2d-of-July/4 p. m. sentences in one paragraph."
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0228",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0228",
+   "unit_id": "us-11c",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "crescent",
+      "item_id": null,
+      "share": null,
+      "note": "\"the flying crescent\", the name given in jest to the Eleventh Corps after Chancellorsville"
+     }
+    ],
+    "statement": "the Eleventh Corps was jeered by officers and men of other corps as 'the flying crescent' (read as its crescent badge)"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-05-02/1863-06-30",
+   "source_id": "NY-GB-1902-v3",
+   "report_id": "NY3-S010",
+   "printed_page": 1059,
+   "offset": 436034,
+   "quote": "spoke of it as \" the flying crescent.\"",
+   "note": "New York at Gettysburg, vol. 3, the sketch of the 157th New York: officers and men of other corps, after Chancellorsville, \"jeeringly spoke of it [the Eleventh Corps] as the flying crescent\". The passage names the shape, not the colours. The sketch names the jeer as one heard after Chancellorsville (the rout of the Eleventh Corps was on 2 May) and gives no day; as_of runs from 2 May to the end of June 1863. Tier inferred: the end 30 June is the month edge, not a day the sketch gives for the jeer. The sketch does not say 'badge' or 'emblem' or that the whole corps wore the crescent: the jeer is read as the corps badge, the crescent, and the line says no more.",
+   "anchor": [
+    {
+     "text": "defeat, charged the Eleventh Corps with cowardice, and",
+     "offset": 435916
+    }
+   ],
+   "waive_rules": {
+    "ASOF_WIDE": "The only day the checker finds near the quote is \"the first day's fight\" in the sentence after it, which is the first day at Gettysburg (1 July 1863), outside this line's range of 2 May to 30 June; the sketch gives no day for the jeer, so the range stays.",
+    "ASOF_ENDPOINT": "The end 30 June 1863 is a declared bound, the last day before the battle (the passage goes on to the first day's fight); the sketch gives no day for the jeer. The start 2 May is the day of the rout at Chancellorsville the note names."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0228",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "wrong_source_type",
+    "what_is_wrong": "Note and waiver call the source 'the sketch of the 157th New York' / 'the sketch gives no day'; the page prints 'DEDICATION OF MONUMENT. 157th regiment INFANTRY. September 8, 1886. Address by Col. James C. Carmichael' (the passage is an address to the comrades, 'Some of you remember ... We are gathered on this spot').",
+    "proposed_correction": "Say 'Col. Carmichael's address at the dedication of the 157th New York monument (8 September 1886)' in note and waivers; value unchanged.",
+    "source_passage_evidence": "NY at Gettysburg vol. 3 p. 1059 scan (pdf p. 155): quote and May 2d sentences read; header printed in the layer at offset 429586 (p. 1058 heading of the address)."
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0255",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0255",
+   "unit_id": "us-art-reserve-taft-5ny",
+   "field": "commander",
+   "value": {
+    "name": "J. P. Denike",
+    "rank": "First Lieutenant",
+    "order": 2,
+    "rank_printed": "First Lieut.",
+    "role": "commanded the battery while Taft commanded the brigade"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-06-05/1864-02-29",
+   "source_id": "NY-GB-1902-v3",
+   "report_id": "NY3-S026",
+   "printed_page": 1297,
+   "offset": 1256950,
+   "quote": "during which time the battery was commanded by First Lieut. J. P. Denike",
+   "note": "New York at Gettysburg, the sketch of the Fifth Battery: from 5 June 1863 to February 1864 Taft commanded the brigade and Denike the battery. The sketch prints no day for February 1864, so the span ends on the last day of that month, 29 February 1864. The span 5 June 1863 to February 1864 is the sketch's own; for 1 to 3 July it stands against the organization table (Taft commanding the battery) and Taft's own report of 19 July 1863 ('the battery commanded by me', OR27-1-R325 p. 891): the statements are alternatives and no default is chosen. The unit is named by an anchor in the same paragraph as the quote ('5, 1863, Captain Taft was assigned to', 182 characters before the quote), the man by the quote: two passages, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "5, 1863, Captain Taft was assigned to",
+     "offset": 1256768
+    }
+   ],
+   "conflict": {
+    "key": "us-art-reserve-taft-5ny|commander|battery-command-1-3-july",
+    "alt": "B"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0255",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "note_anchor_claim",
+    "what_is_wrong": "Note says 'the unit is named by an anchor in the same paragraph as the quote'; the anchor ('5, 1863, Captain Taft was assigned to') names Captain Taft, not the Fifth Battery, and the paragraph does not print the battery's designation; the unit comes from the section heading.",
+    "proposed_correction": "Say the anchor names Captain Taft (the battery's captain) and the unit is read from the section of the Fifth Battery; tier inferred stays.",
+    "source_passage_evidence": "NY at Gettysburg vol. 3 p. 1297 scan (pdf p. 437): \"On June 5, 1863, Captain Taft was assigned to the command of the Second Brigade, Artillery Reserve ... until February, 1864, during which time the battery was commanded by First Lieut. J. P. Denike.\"; OR27-1 p. 891 scan: Taft report dated July 19, 1863, \"the battery commanded by me (Fifth New York Independent)\"."
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0212",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0212",
+   "unit_id": "cs-cav-flee-chambliss",
+   "field": "strength",
+   "value": {
+    "low": 2700,
+    "high": 2700,
+    "men": "not_stated",
+    "scope": "Fitz. Lee's and W. H. F. Lee's brigades",
+    "note": "sum of the two estimates of one sentence"
+   },
+   "basis": "derived",
+   "tier": "inferred",
+   "as_of": "1863-03-31",
+   "derived_from": [
+    "cs-cav:0210",
+    "cs-cav:0211"
+   ],
+   "note": "1,500 for Fitz. Lee's brigade plus 1,200 for W. H. F. Lee's brigade (McClellan, end of March 1863); McClellan elsewhere speaks of 'General Fitzhugh Lee's 2,700 men'. McClellan calls the estimate probably an over-estimate (it rests on the monthly report of 31 March 1863) and, applying to it the discount he finds for the Federal cavalry, reduces the 2,700 to about 2,000; the 2,700 is carried as Fitz. Lee's estimate, not a count."
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0212",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "note_wording",
+    "what_is_wrong": "Note says 'McClellan elsewhere speaks of General Fitzhugh Lee's 2,700 men'; the 2,700 is the last sentence of the same footnote that holds the 1,500 and 1,200 (same passage, not elsewhere).",
+    "proposed_correction": "Say 'the same footnote speaks of General Fitzhugh Lee's 2,700 men'.",
+    "source_passage_evidence": "McClellan, Life and campaigns of Stuart, p. 225 footnote 1 (layer offset 529802-530700): \"General Fitzhugh Lee estimated his own brigade at 1,500 men, and that of W. H. F. Lee at 1,200 men ... probably an over-estimate ... General Fitzhugh Lee's 2,700 men will be reduced to about 2,000\"; 1,500+1,200=2,700."
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0269",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0269",
+   "unit_id": "us-11c-3d-krzyzanowski-26wi",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "enlisted": 24
+    },
+    "wounded": {
+     "enlisted": 118
+    },
+    "missing": {
+     "enlisted": 60
+    },
+    "total": null,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "regiment, enlisted men only"
+   },
+   "basis": "derived",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-04",
+   "derived_from": [
+    "us-11c:0145"
+   ],
+   "conflict": {
+    "key": "us-11c-3d-krzyzanowski-26wi|casualties|enlisted-loss-at-gettysburg",
+    "alt": "B"
+   },
+   "note": "The enlisted cells of the return row of the 26th Wisconsin (OR27-1 p. 183: 24 killed, 118 wounded, 60 captured or missing), added up as 202 for comparison with Colonel Jacobs's 200 enlisted men (OR27-1 p. 746); the officers' cells (2, 11, 2) are left out. Alternative B of a source conflict, carried with no default. The row carries the span of the heading of the return, 1 to 4 July, because the title footnote of the return says that it also includes losses in skirmishes of 4 July (OR27-1-R013, p. 173)."
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0269",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "source_caveat_dropped",
+    "what_is_wrong": "Note compares the return with 'Colonel Jacobs's 200 enlisted men' but omits that Jacobs's report itself carries the editorial footnote '*But see revised statement, p. 183' on the sentence 'The loss of enlisted men is an aggregate of 200 killed, wounded, and missing' (the return of p. 183 is the revised statement); also '200 enlisted men' reads as a strength, the print is a loss of 200 killed, wounded and missing.",
+    "proposed_correction": "Add the footnote and say '200 enlisted men killed, wounded and missing (OR27-1 p. 746, footnote: But see revised statement, p. 183)'; conflict set stays open, no default. Sibling us-11c:0199 (alt A) has the same omission.",
+    "source_passage_evidence": "OR27-1 p. 746 text; p. 183 scan: 26th Wisconsin 2/24, 11/118, 2/60, 217; 24+118+60=202 ok; p. 173 scan: title asterisk \"Also includes losses in skirmishes, July 4\" is the title footnote (1-4 July as_of ok)."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0494",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0494",
+   "unit_id": "us-2c-2d-harrow",
+   "field": "strength",
+   "value": {
+    "low": 1201,
+    "high": 1374,
+    "men": "not_stated",
+    "scope": "First Brigade (the four regiments of the table), men taken into action"
+   },
+   "basis": "derived",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "derived_from": [
+    "us-2c-2d3d:0431",
+    "us-2c-2d3d:0152",
+    "us-2c-2d3d:0153",
+    "us-2c-2d3d:0154",
+    "us-2c-2d3d:0155",
+    "us-2c-2d3d:0156",
+    "us-2c-2d3d:0157",
+    "us-2c-2d3d:0163",
+    "us-2c-2d3d:0164",
+    "us-2c-2d3d:0165"
+   ],
+   "note": "No source states the brigade's strength as one figure from the regiments' own reports (Fox, FOX-1889 p. 121, states 1,246 for the four regiments). The sum of the regimental figures: lowest 400 (19th Maine, an estimate in Smith) + 239 (15th Massachusetts) + 262 (1st Minnesota, the eight companies of the charge) + 300 (82d New York) = 1201; highest 440 (19th Maine, Fox) + 239 + 330 (1st Minnesota, Coates: less than 330) + 365 (82d New York, Fox) = 1374. The figures differ in what they count (the regiments' alternatives are in conflict sets); the muster figure 405 of the 19th Maine lies inside its range and is not used.",
+   "register_proposal": "us-2c-2d3d-01.md",
+   "waive_numbers": "sum of the lowest and of the highest regimental figures of the kinds taken into action and estimate"
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0494",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "note_self_contradiction",
+    "what_is_wrong": "First sentence 'No source states the brigade's strength as one figure from the regiments' own reports (Fox ... states 1,246 for the four regiments)'; Fox does print one brigade figure and the file carries it as us-2c-2d3d:0536 (1,246). Line is superseded by 0538, so weight is low.",
+    "proposed_correction": "Remove or rephrase to 'the regiments' own reports give no brigade figure; Fox (p. 121) prints 1,246 (line 0536)'.",
+    "source_passage_evidence": "FOX-1889 p. 121 scan (pdf p. 133): \"The four regiments took 1,246 officers and men into action\"; sums 400+239+262+300=1201 and 440+239+330+365=1374 correct against parents 0431,0152-0157,0163-0165."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0538",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0538",
+   "unit_id": "us-2c-2d-harrow",
+   "field": "strength",
+   "value": {
+    "low": 1201,
+    "high": 1374,
+    "men": "not_stated",
+    "scope": "First Brigade (the four regiments of the table), men taken into action"
+   },
+   "basis": "derived",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "supersedes": "us-2c-2d3d:0494",
+   "derived_from": [
+    "us-2c-2d3d:0431",
+    "us-2c-2d3d:0152",
+    "us-2c-2d3d:0153",
+    "us-2c-2d3d:0154",
+    "us-2c-2d3d:0155",
+    "us-2c-2d3d:0156",
+    "us-2c-2d3d:0157",
+    "us-2c-2d3d:0163",
+    "us-2c-2d3d:0164",
+    "us-2c-2d3d:0165"
+   ],
+   "note": "The sum of the regimental figures (no source states the brigade's strength as one figure; Fox states 1,246 for the four regiments, FOX-1889 p. 121): lowest 400 (19th Maine, an estimate in Smith) + 239 (15th Massachusetts) + 262 (1st Minnesota, the eight companies of the charge) + 300 (82d New York) = 1201; highest 440 (19th Maine, Fox) + 239 + 330 (1st Minnesota, Coates: less than 330) + 365 (82d New York, Fox) = 1374. The figures differ in what they count (the regiments' alternatives are in conflict sets); Fox's 1,246 lies inside the range.",
+   "register_proposal": "us-2c-2d3d-01.md",
+   "waive_numbers": "sum of the lowest and of the highest regimental figures of the kinds taken into action and estimate"
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0538",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_self_contradiction",
+    "what_is_wrong": "The active line's note says '(no source states the brigade's strength as one figure; Fox states 1,246 for the four regiments, FOX-1889 p. 121)': the two halves contradict, and Fox's 1,246 is itself a printed brigade-level figure carried as line 0536.",
+    "proposed_correction": "Rewrite: 'no regimental report gives a brigade total; Fox (p. 121) prints 1,246 officers and men for the four regiments (line 0536), inside this derived range'. Value 1201-1374 unchanged.",
+    "source_passage_evidence": "FOX-1889 p. 121 scan (pdf p. 133, header 121): \"The four regiments took 1,246 officers and men into action\"; arithmetic of both sums checked; page now 121 correct."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0179",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0179",
+   "unit_id": "us-3c-2d-burling-5nj",
+   "field": "strength",
+   "value": {
+    "low": 188,
+    "high": 188,
+    "men": "not_stated",
+    "scope": "regiment"
+   },
+   "basis": "derived",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "derived_from": [
+    "us-3c-2d:0131"
+   ],
+   "note": "Monument inscription of the 5th New Jersey (NJ-FINAL-1891): \"total, 94 \u2014 being one-half the number engaged\"; twice 94 is 188. An inference from the inscription, not a printed figure. The 94 is the total of the inscription, alternative C of its conflict set; the other two alternatives (the return of casualties and Woolsey's report) print the same total 94 with another split of killed and wounded, so the figure 188 does not depend on the alternative. Woolsey's report prints that the loss 'was very nearly 50 per cent. of the whole number engaged', so the number engaged is 188 or slightly more; no upper bound is printed and none is carried."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0179",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "derived_from_mismatch",
+    "what_is_wrong": "The fix changed derived_from from us-3c-2d:0134 (the monument inscription) to us-3c-2d:0131 (Woolsey's report), but the figure 188 and the note rest on the inscription's 'total, 94 - being one-half the number engaged', printed only in 0134's quote; 0131 prints 'Total 13 65 16 94' and the 'very nearly 50 per cent' sentence is in its note, not its quote. The note still says 'The 94 is the total of the inscription, alternative C'.",
+    "proposed_correction": "derived_from [us-3c-2d:0134, us-3c-2d:0131] (0134 for 'one-half the number engaged', 0131 for Woolsey's 'very nearly 50 per cent'); value 188 and note otherwise ok.",
+    "source_passage_evidence": "Line 0134 quote: \"Losses, killed, 18 ; wounded, 60 ; missing, 16 ; total, 94 - being one-half the number engaged.\" (NJ-FINAL-1891); line 0131: Woolsey report OR27-1 p. 576."
+   }
+  ]
+ },
+ {
+  "id": "us-cav:0275",
+  "line": {
+   "type": "evidence",
+   "id": "us-cav:0275",
+   "unit_id": "us-cav",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "no badge",
+      "item_id": null,
+      "share": "all",
+      "note": "the cavalry, the Eighth Infantry and the Ninety-third New York Volunteers on duty at headquarters, and the Provisional Brigade at Aquia and on the railroad, are the troops without badges"
+     }
+    ],
+    "statement": "the cavalry wore no corps badge"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-05-12",
+   "source_id": "OR-25-1",
+   "report_id": null,
+   "printed_page": null,
+   "offset": 1199733,
+   "quote": "The only troops without badges are the cavalry, the Eighth Infantry, and Ninety-third New Yor Volunteers, on duty at headquarters, and the Provisional Brigade at Aquia and on the railroad.",
+   "note": "General Orders No. 53 of Army of the Potomac headquarters, Camp near Falmouth, 12 May 1863 (Official Records, series I, volume 25, Union correspondence; local text OR-25-1, no page model), paragraph on the badges: 'The only troops without badges are the cavalry, the Eighth Infantry, and Ninety-third New York Volunteers, on duty at headquarters, and the Provisional Brigade at Aquia and on the railroad'; other troops found without badges are to be arrested as stragglers. The corps badges of the circular of 21 March 1863 therefore did not include the cavalry. The text layer drops the k of 'York' in the quote.",
+   "anchor": [
+    {
+     "text": "Camp near Falmouth, Va., May 12, 1863.",
+     "offset": 1193306
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-cav:0275",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "anchor_points_to_other_order",
+    "what_is_wrong": "The anchor 'Camp near Falmouth, Va., May 12, 1863.' sits at offset 1193306, which is the date line of General Orders No. 50 (offset 1193248 'GENERAL ORDERS ... No. 50.'), not of General Orders No. 53, the order the note names and the quote belongs to (its date line is at about offset 1194347, heading at 1194285). The words and the day are the same, so value and as_of stand; the anchor does not belong to the quoted order.",
+    "proposed_correction": "Point the anchor at the date line of General Orders No. 53: offset about 1194347 ('No. 53 } Camp near Falmouth, Va., May 12, 1863.').",
+    "source_passage_evidence": "OR-25-1 text: offset 1193248 'GENERAL ORDERS ... No. 50. Camp near Falmouth, Va., May 12, 1863.'; 1194285 'GENERAL ORDERS ... No. 53 } Camp near Falmouth, Va., May 12, 1863.'; quote at 1199733 inside No. 53 (ends 1200061 'By command of Major-General Hooker')."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-1c:0122",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-1c:0122",
+   "unit_id": "CS.ART.Hampden",
+   "field": "strength",
+   "value": {
+    "low": 84,
+    "high": 84,
+    "men": "officers_and_men",
+    "officers": 2,
+    "enlisted": 82,
+    "scope": "battery, present at the inspection"
+   },
+   "basis": "aggregate_present",
+   "tier": "inferred",
+   "as_of": "1863-02-20",
+   "source_id": "OR-25-1",
+   "part": null,
+   "offset": 1681811,
+   "quote": "2 officers and 82 men present",
+   "note": "Inspection report of the artillery of the Second Army Corps by Lieutenant E. P. Dandridge, inspector of artillery (Official Records vol. 25, part 2, Chap. XXXVII, p. 635): 'Captain Caskie's battery' stands among the batteries of Trimble's division with 2 officers and 82 men present, 7 men on detached service, 17 absent sick and 57 absent without leave, and 50 horses 'very indifferent'. The report names the battery by its captain only. The organization table of the army at Gettysburg (Official Records vol. 27, part 2, report R424, p. 284) prints 'Hampden (Virginia) Artillery, Capt. W. H. Caskie' in Dearing's battalion, and no other Caskie stands in that table, so the battery is read as the Hampden Artillery; the line is inferred. The statement is of February 1863, 131 days before the first day of the battle, and says nothing of July 1863. The text prints the line 'Hdqrs. Artillery Corps, February 20, 1863' after the inspector's signature; the figures are of a tour of inspection on days the report does not print, before that dateline, and as_of is the report's own date.",
+   "anchor": [
+    {
+     "text": "Captain Caskie's batteryw-Has present one 10-pounder Parrott",
+     "offset": 1681535
+    },
+    {
+     "text": "Hpqrs. ARTILLERY Corps, February 20, 1863",
+     "offset": 1694044
+    }
+   ],
+   "printed_page": 635
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-1c:0122",
+    "sample": "chg",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "Decisive figures '2 officers and 82 men present' and the dateline 'February 20, 1863' rest on the text layer of OR-25-1 (vol. 25 pt. 2); the scan is not held and the archive.org data host is refused by the proxy (403), so the digits cannot be read by eye. Everything checkable in the text is consistent: p. 635 (Caskie's battery under 'Batteries of General Trimble's division', after the page head 635), signer First Lieutenant Edmund P. Dandridge, inspector of artillery (index p. 634), dateline Feb 20 fits the sequence (Crutchfield letter Feb 19, next document Feb 21), OR27-2 R424 p. 284 'Hampden (Virginia) Artillery, Capt. W. H. Caskie' in Dearing's battalion (index: Caskie 284). Same recorded-unreadable convention as DEC-FP1A-UNREAD.",
+    "proposed_correction": "none proposed; read '2 officers and 82 men present' and 'February 20, 1863' on a scan of OR-25-1 p. 635/637 if it becomes available. (Optionally add GO 20 of 15 Feb 1863, OR-25-1 p. 626, 'Caskie's (Virginia) battery (Hampden Artillery)' as an anchor for the unit identification.)",
+    "source_passage_evidence": "OR-25-1 offsets 1681811, 1694044; no scan held (tmp/digits2, tmp/kit-plan hold no OR-25 volume)."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-1c:0126",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-1c:0126",
+   "unit_id": "CS.ART.Branch_NC",
+   "field": "horses",
+   "value": {
+    "serviceable": 71,
+    "note": "71 horses serviceable"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-02-20",
+   "source_id": "OR-25-1",
+   "part": null,
+   "offset": 1683219,
+   "quote": "71 horses serviceable",
+   "note": "Same report, same battery and same reading of the captain's name: of 'Captain Latham's battery' 71 horses are serviceable (the report gives no number of unserviceable horses for it). February 1863, 131 days before the first day of the battle; as_of is the dateline that follows the report's signature, the report's own date; the figures are of a tour of inspection on days the report does not print, before that date. The line is inferred because the report names the battery by its captain only.",
+   "anchor": [
+    {
+     "text": "Captain Latham's battery.-Has present two Napoleons in good order",
+     "offset": 1683122
+    },
+    {
+     "text": "Hpqrs. ARTILLERY Corps, February 20, 1863",
+     "offset": 1694044
+    }
+   ],
+   "printed_page": 635
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-1c:0126",
+    "sample": "chg",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "Decisive figure '71 horses serviceable' (and dateline 'February 20, 1863') rest on the OR-25-1 text layer only; scan not held and not obtainable (proxy 403 on the archive.org data host). Text checks consistent (Latham's battery under 'Batteries of General A. P. Hill's division', p. 635, no unserviceable figure printed).",
+    "proposed_correction": "none proposed; confirm 71 on a scan of OR-25-1 p. 635 if obtainable.",
+    "source_passage_evidence": "OR-25-1 offset 1683219."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-1c:0124",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-1c:0124",
+   "unit_id": "CS.ART.Branch_NC",
+   "field": "strength",
+   "value": {
+    "low": 118,
+    "high": 118,
+    "men": "officers_and_men",
+    "officers": 4,
+    "enlisted": 114,
+    "scope": "battery, present at the inspection"
+   },
+   "basis": "aggregate_present",
+   "tier": "inferred",
+   "as_of": "1863-02-20",
+   "source_id": "OR-25-1",
+   "part": null,
+   "offset": 1683293,
+   "quote": "4 officers and 114 men present",
+   "note": "Inspection report of the artillery of the Second Army Corps (Official Records vol. 25, part 2, p. 635), among the batteries of General A. P. Hill's division: 'Captain Latham's battery' has present two Napoleons, 71 serviceable horses, 4 officers and 114 men present, 2 men absent with and 1 without leave, 9 on detached service and 39 sick. The report names the battery by its captain only. The organization table of the army at Gettysburg (Official Records vol. 27, part 2, report R424, p. 285) prints 'Branch (North Carolina) Artillery, Capt. A. C. Latham' in Henry's battalion, no other Latham stands in that table, and the order of battle of 30 April 1863 in the same volume prints 'Latham's battery, four guns' in the First Corps artillery; the battery is read as the Branch Artillery and the line is inferred. The statement is of February 1863, 131 days before the first day of the battle, and says nothing of July 1863. as_of is the dateline 'February 20, 1863' that follows the inspector's signature, the report's own date (the report prints no day for its figures, which are of a tour of inspection on days it does not name, before that date).",
+   "anchor": [
+    {
+     "text": "Captain Latham's battery.-Has present two Napoleons in good order",
+     "offset": 1683122
+    },
+    {
+     "text": "Hpqrs. ARTILLERY Corps, February 20, 1863",
+     "offset": 1694044
+    }
+   ],
+   "printed_page": 635
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-1c:0124",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_names_unprinted_source",
+    "what_is_wrong": "Note says 'the order of battle of 30 April 1863 in the same volume prints \"Latham's battery, four guns\" in the First Corps artillery'. OR-25-1 prints no order of battle of 30 April 1863 for the Army of Northern Virginia (the only 30 April 1863 organization in the text is the Army of Western Virginia). The words 'Latham's battery, four guns' occur once, in Pendleton's 'Proposed organization of artillery, Army of Northern Virginia' (p. 618, Battalion H, First Corps), a proposal and not an order of battle; Special Orders No. 100 of 16 April 1863 prints 'Latham's battery.' in Henry's Battalion without a gun count. Decisive digits 4/114 and the dateline cannot be read on a scan (OR-25-1 scan not held; archive.org data host refused by the proxy); the text layer reads as the line has them and the dateline Feb 20 fits the sequence (Crutchfield letter Feb 19, next document Feb 21).",
+    "proposed_correction": "Replace the sentence by what the volume prints: General Orders No. 20, Army of Northern Virginia, 15 February 1863 (OR-25-1 pp. 625-626, 'Organization of the Artillery of the Army of Northern Virginia, February 15, 1863') prints in Kemper's Battalion of the First Corps 'Latham's (North Carolina) battery (Branch Artillery)'; Pendleton's proposed organization (p. 618) lists 'Latham's battery, four guns' in Battalion H and says Latham's, 'a North Carolina battery, heretofore attached to General A. P. Hill's division', is placed with Hood's division (p. 615); Special Orders No. 100 of 16 April 1863 puts Latham's battery in Henry's Battalion. Drop 'order of battle of 30 April 1863'.",
+    "source_passage_evidence": "OR-25-1 text offsets 1631324 (proposed organization, p. 618), 1618024 (p. 615 Latham's, North Carolina battery, A. P. Hill's division to Hood's), 1652995 (GO 20 of 15 Feb 1863, Kemper's Battalion, Latham's (North Carolina) battery (Branch Artillery)), 1967539 (SO 100 of 16 April 1863, Henry's Battalion, Latham's battery); no 'Organization of the Army of Northern Virginia, April 30' in the file (searched 'four guns', 'Organization of')."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0190",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0190",
+   "unit_id": "US.SUP.SUTLER",
+   "field": "roster",
+   "value": {
+    "designation": "sutlers",
+    "kind": "group",
+    "place": "the Army of the Potomac",
+    "engaged": "no",
+    "detail": "sutlers were notified to go to the rear with their goods and teams, as they were not to be permitted to follow the army when on the move"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "source_id": "OR-29-1",
+   "report_id": null,
+   "offset": 102332,
+   "quote": "at which time sutlers were notified to go to the rear with their goods and teams, as they were not to be permitted to follow the army when on the move",
+   "note": "Letter of Captain W. W. Beckwith, aide-de-camp, from the Office of the Provost-Marshal-General, 13 August 1863, to Colonel G. H. Sharpe, deputy provost-marshal-general, reporting in brief how goods were brought to the Army of the Potomac by sutlers and traders in General Patrick's time: the system of invoices and manifests 'continued in effect until the army moved from [the place the OCR prints DPA ATO] in June last, at which time sutlers were notified to go to the rear with their goods and teams, as they were not to be permitted to follow the army when on the move.' A statement made in August of the order of June; the place of the army's camp is garbled in the OCR and is not carried. The line carries no day: the order is that of June 1863. Inferred."
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0190",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "value_not_in_quote",
+    "what_is_wrong": "value.engaged is 'no', but the quote (Beckwith, 13 Aug 1863) says only that in June, when the army moved, sutlers were told to go to the rear and not follow the army on the move; it says nothing of the sutlers being absent from the fight, and the sibling sutler lines use 'not_stated' (army-hq:0191, 0192 'not allowed to come out from Washington', 0194); army-hq:0193 even has sutlers 'scurrying to the rear' at the Culp's Hill fight. Also the note dates the order to 'June 1863' ('in June last' is printed just before the quote) while the line has no as_of, though it says 'carries no day' (a month is printed).",
+    "proposed_correction": "engaged: 'not_stated' (or keep 'no' only with a quote/anchor that states absence from the battle); consider as_of as the span 1863-06-01/1863-06-30 with the note saying that the month, not a day, is printed.",
+    "source_passage_evidence": "OR-29-1 offset 102332: 'the army moved from the DPA ATO in June last, at which time sutlers were notified to go to the rear with their goods and teams, as they were not to be permitted to follow the army when on the move.' Signed W. W. Beckwith, Captain and Aide-de-Camp, dated August 13, 1863 (text layer)."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0142",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0142",
+   "unit_id": "us-2c",
+   "field": "strength",
+   "value": {
+    "low": 11436,
+    "high": 11436,
+    "men": "enlisted_only",
+    "officers": 927,
+    "scope": "infantry present for duty equipped, 30 June",
+    "row": [
+     968,
+     12088,
+     14373,
+     927,
+     11436,
+     3,
+     79,
+     14,
+     587,
+     24
+    ],
+    "row_columns": [
+     "present_for_duty_officers",
+     "present_for_duty_men",
+     "aggregate_present",
+     "equipped_infantry_officers",
+     "equipped_infantry_men",
+     "equipped_cavalry_officers",
+     "equipped_cavalry_men",
+     "equipped_artillery_officers",
+     "equipped_artillery_men",
+     "pieces_of_artillery"
+    ],
+    "label_read": "Second Army Corps (Hancock)"
+   },
+   "basis": "effective_total",
+   "tier": "documented",
+   "as_of": "1863-06-30",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R008",
+   "printed_page": 151,
+   "offset": 525930,
+   "quote": "Second Army Corps (Hancock)",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 175,
+    "dpi": 300
+   },
+   "note": "Abstract from returns of the Army of the Potomac, 30 June 1863 (OR27-1-R008 p. 151): columns present for duty (officers, men), aggregate present, present for duty equipped (infantry, cavalry, artillery: officers, men) and pieces of artillery; figures read from the scan. The infantry columns of \"present for duty equipped\": 927 officers and 11,436 men. The artillery-men cell of this row (587) is the cell declared unresolved on the present-for-duty line of the same row (587 or 537 on the scan, the halftone blurs it; the column adds to 6,548 with 587 and to the printed 6,498 with 537); neither is chosen.",
+   "anchor": [
+    {
+     "text": "JUNE 30, 1863.",
+     "offset": 525516
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0142",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "true_fact_dropped",
+    "what_is_wrong": "The cell row[8] (artillery men, 587) is carried as unresolved 587 or 537 'neither chosen', but p. 154 of the same volume prints Hunt's 'Artillery in the Army of the Potomac' table of 30 June 1863 (present for duty equipped, enlisted men): Second Army Corps 14 officers, 537 men (cell blurred but reads 537), and that table's other cells (598, 658, 547, 1,006, 629, 384, 831, 2,139) add to its printed total 7,329 only with 537 (with 587 they give 7,379). The note and the check list do not mention this second print.",
+    "proposed_correction": "Add to value.note/note (and to the open-gap wording) that Hunt's table on p. 154 prints 537 for the Second Corps and sums to its printed 7,329 only with 537, keeping the eye's reading of the abstract cell as the DEC-QC22-UNREADCELL rule requires; owner may then decide the cell.",
+    "source_passage_evidence": "OR27-1 p.154 (pdf 178), lower table 'Artillery in the Army of the Potomac, ... JUNE 30, 1863': Second Army Corps 4 batteries, 14 officers, 537; Total 69 / 217 / 7,329; 598+537+658+547+1,006+629+384+831+2,139 = 7,329."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0029",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0029",
+   "unit_id": "US.SUP.ENGINEER",
+   "field": "roster",
+   "value": {
+    "designation": "Engineer Brigade, Army of the Potomac (pioneers and engineers)",
+    "kind": "group",
+    "place": "General headquarters",
+    "engaged": "no",
+    "detail": "the footnote of the heading prints not engaged; the exception of the regular battalion belongs to the order in the second sentence of the footnote, and not to the first sentence"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 155,
+   "offset": 535807,
+   "quote": "ENGINEER BRIGADE.^ Brig. Gen. Henry W. Benham. 15th New York (three companies), Maj. Walter L. Cassin. 50th New York, Col. William H. Pettes.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The Engineer Brigade heading carries a double dagger; the footnote (p. 155) reads: 'Not engaged. With exception of the regular battalion, it was, July 1, and while at Beaver Dam Creek, Md., ordered to Washington, D. C., where it arrived July 3.' The anchor carries the footnote of the heading; the footnote says 'Not engaged' and adds that, with the exception of the regular battalion, the brigade was ordered to Washington on 1 July and arrived there on 3 July, so the value says no and does not say that the regular battalion was engaged.",
+   "waive_rules": {
+    "TIER_UNIT": "the quote prints the unit's own heading, ENGINEER BRIGADE, which is the unit; the plan's name 'Engineer Brigade' has no further token to match"
+   },
+   "anchor": [
+    {
+     "text": "Not engaged. With exception of the regular battalion",
+     "offset": 537236
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0029",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "unprinted_gloss",
+    "what_is_wrong": "value.designation 'Engineer Brigade, Army of the Potomac (pioneers and engineers)' on a documented table line: the table prints 'ENGINEER BRIGADE.' with Brig. Gen. Henry W. Benham; '(pioneers and engineers)' is printed nowhere on p. 155.",
+    "proposed_correction": "Drop '(pioneers and engineers)' from the designation (or say in the note that it is the kit's gloss, not printed).",
+    "source_passage_evidence": "OR27-1 p.155 (pdf 179): 'ENGINEER BRIGADE.\u2021 Brig. Gen. Henry W. Benham. 15th New York (three companies), Maj. Walter L. Cassin. 50th New York, Col. William H. Pettes. United States Battalion, Capt. George H. Mendell.'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0255",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0255",
+   "unit_id": null,
+   "unit_name": "6th New York Cavalry, Companies D and K (Second Corps headquarters escort)",
+   "parent_unit_id": "us-2c",
+   "field": "commander",
+   "value": {
+    "name": "Riley Johnson",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1,
+    "role": "commanding Companies D and K"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 157,
+   "offset": 540973,
+   "quote": "6th New York Cavalry, Companies D and K, Capt. Riley Johnson.",
+   "note": "As printed in the organization table. The table prints no word 'escort'; the companies are the corps headquarters escort in Walker's History of the Second Army Corps (pp. 213 and 259, as the note of the sibling line gives them)."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0255",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "note_points_at_other_line",
+    "what_is_wrong": "The note ends 'as the note of the sibling line gives them': it points to another line's note instead of stating what Walker prints (the pointer class DEC-FP1D-NOTEPOINTER refuses). The unit_name also carries 'headquarters escort', which the table does not print (the note says so).",
+    "proposed_correction": "State the Walker passages in this note (p. 213 list of the corps at Chancellorsville 'Escort: Companies D and K, Sixth New York Cavalry, Captain Riley Johnson'; p. 259 'the commander of the corps headquarters' escort') instead of pointing at the sibling line.",
+    "source_passage_evidence": "OR27-1 p.157 (pdf 181): '6th New York Cavalry, Companies D and K, Capt. Riley Johnson.' under SECOND ARMY CORPS, GENERAL HEADQUARTERS; the word escort is not printed. us-2c-1d:0254 note carries the Walker pages."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0034",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0034",
+   "unit_id": "us-2c-2d-webb",
+   "field": "roster",
+   "value": {
+    "designation": "Second Brigade, Second Division, Second Army Corps",
+    "kind": "brigade",
+    "place": "Second Division, Second Army Corps",
+    "engaged": "not_stated",
+    "detail": "Read from the table entries that follow the heading (each regiment has its own line in this group), not from the quoted words: Regiments: 69th, 71st, 72d and 106th Pennsylvania (the Philadelphia Brigade; the table does not use that name)."
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 158,
+   "offset": 544035,
+   "quote": "Second Brigcule. Brig. Gen. Alexander S. Webb.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"Brigcule\"; the scan (p. 158) reads \"Brigade\". as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (Gibbon, OR27-1-R098, has the corps arriving on the morning of 2 July; Harrow, R099 p. 419, has the division arriving 'upon the battle-field on the morning of the 2d'). The table does not print the name 'Philadelphia Brigade'; that is the name that Banes, History of the Philadelphia Brigade (1876), and Pennsylvania at Gettysburg (1914) p. 557 give this brigade."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0034",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "quote_misprint_in_designation",
+    "what_is_wrong": "Documented line whose value.designation says 'Second Brigade, ...' while the quote is the layer's 'Second Brigcule.'; the quote (no ocr_corrected, no image_read) does not print the word Brigade that the value states (the note says the scan reads Brigade; the commander Webb is clean).",
+    "proposed_correction": "Make the quote ocr_corrected ('Second Brigade. Brig. Gen. Alexander S. Webb.') with the scan reading recorded, or keep it and say the layer's word is damaged.",
+    "source_passage_evidence": "OR27-1 p.158 (pdf 182): 'Second Brigade.' (italic) over 'Brig. Gen. ALEXANDER S. WEBB.'; layer offset 544035 'Second Brigcule.'"
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0049",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0049",
+   "unit_id": "us-3c-2d-brewster-120ny",
+   "field": "commander",
+   "value": {
+    "name": "John R. Tappen",
+    "rank": "Major",
+    "rank_printed": "Maj.",
+    "order": 2
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 160,
+   "offset": 549472,
+   "quote": "120th New York: Lieut. Col. Cornelius D. Westbrook. ^. \u2022\u2022'\"Maj. John B. Tappen.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The quote is the OCR text, which reads \"John B. Tappen\"; the scan reads \"John R. Tappen\" (the address of Maj. Gen. George H. Sharpe at the dedication of the monument of the 120th New York, 25 June 1889, New York at Gettysburg vol. 2, p. 819, prints \"succeeded in command by that fearless soldier, John Rudolph Tappen\")."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0049",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "name_initial_uncorrected",
+    "what_is_wrong": "value.name 'John R. Tappen' and the line is documented, but the quote is the text layer's \"Maj. John B. Tappen.\" (quote_mode absent, no image_read, no crop): the initial the value states (R) is not printed by the quote or the anchor; the scan prints R. (DEC-FP1A-NAMELETTER asks for image_read where the value states the name; DEC-QC22-INITIALS: an initial counts as printed only where the quote or an anchor prints that letter.)",
+    "proposed_correction": "Make the quote ocr_corrected ('...Westbrook. Maj. John R. Tappen.') with image_read (pdf p.184, p.160, kind name, changes B.->R.) and a 300 dpi crop of the row, as for us-1c:0076; or, failing that, make the line inferred. The note already names the layer's 'B'.",
+    "source_passage_evidence": "OR27-1 p.160 (pdf 184), 300 dpi: 120th New York: 'Lieut. Col. Cornelius D. West-/brook.' then 'Maj. John R. Tappen.' (R clear at 2.2x). Layer at offset 549472 reads 'Maj. John B. Tappen.'"
+   }
+  ]
+ }
+]

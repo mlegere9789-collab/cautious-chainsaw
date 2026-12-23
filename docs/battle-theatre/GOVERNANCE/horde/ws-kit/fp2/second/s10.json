@@ -1,0 +1,981 @@
+[
+ {
+  "id": "us-5c:0249",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0249",
+   "unit_id": "us-5c-3d-mccandless-13pareserves",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "strips of buck hide (\"tails\") mounted in the caps of the men",
+      "item_id": null,
+      "share": null,
+      "note": "the origin of the name \"Bucktails\", 1861: those around Kane's headquarters at Smethport cut the strips and mounted them; the passage does not say that every man of the regiment did so"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-04-18/1861-04-23",
+   "source_id": "us-5c:0245",
+   "report_id": null,
+   "offset": 34629,
+   "quote": "the hide cut into strips resembling tails, and the strips mounted in the caps of the men.",
+   "note": "Thomson (1906), the recruiting of the regiment at Smethport in the spring of 1861; the dedication of the book speaks of \"the men who wore the Bucktail in their caps\". The passage is of 1861 and does not state the dress of July 1863. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The passage prints no day for the adoption of the insignia: it was adopted 'While at Smethport', where Kane had his headquarters and held the meeting 'on the evening of the 18th' (the OCR spaces it '1 8th'), and the oath was given 'On the afternoon of the 22nd' and the march began 'On the morning of the 23rd'; 18 and 23 April 1861 are the days the book prints before and after, declared as the bounds of the span. The scan of the book is not held; the days are read from the text layer.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The days 18 and 23 April are printed in the same chapter ('on the evening of the 18th' about 5,300 characters before the quote, 'On the morning of the 23rd' about 150 after); the line is inferred and names them in the note."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0249",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "asof_start_wide",
+    "what_is_wrong": "The insignia was adopted by Landregan of the McKean County Rifles, a company whose men reached Smethport on the evening of 21 April (printed about 1,000 characters before the quote); the line starts the window on 18 April (the Smethport meeting, 5,300 characters before) so the window is wider than the page prints for this event. Digits 18/21/22/23 come from the text layer only (i8, 2ist; scan not held), which the note states.",
+    "proposed_correction": "as_of 1861-04-21/1861-04-23 (or keep 04-18 only with a reason that the incident could precede the arrival of the McKean men).",
+    "source_passage_evidence": "Thomson pp.9-11 (text layer; scan not held): Smethport meeting \"on the evening of the 18th\" (p.9); McKean County Rifles collected \"by the evening of the 21st, 34 men went with them to Smethport\" (p.11), Landregan \"who had enlisted in the McKean County Rifles\" cuts the tail (p.11); oath \"On the afternoon of the 22nd\", march \"On the morning of the 23rd\""
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0289",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0289",
+   "unit_id": "us-art-reserve-mcgilvery-5ma",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "an American flag of silk and the guidon of red and white with golden cannons and the number of the Battery, unfurled at dress parade at Washington",
+      "item_id": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-12-29",
+   "source_id": "us-art-reserve-horse:0001",
+   "report_id": null,
+   "printed_page": null,
+   "offset": 26727,
+   "quote": "one an American flag of silk, and the guidon of red and white with golden cannons, and the number of the Battery",
+   "note": "History of the Fifth Massachusetts Battery, the journal of D. Henry Grows (a member of the battery) for Sunday 29 December 1861, camp on Pennsylvania Avenue, Washington: at dress parade the Ensign and Right Guide were uncovered and 'our colors were loosed to the breeze'; the next paragraph prints 'They are handsome flags, one an American flag of silk, and the guidon of red and white with golden cannons, and the number of the Battery'. The same page (p. 5), immediately above the journal, prints the issue of 1861 (Amory's report): one silk guidon with staff and socket, one silk national flag with staff and socket, four camp colors with staves and two bugles.",
+   "anchor": [
+    {
+     "text": "Fifth Mass. Battery",
+     "offset": 26057
+    },
+    {
+     "text": "Journal of D. Henry Grows",
+     "offset": 26254
+    },
+    {
+     "text": "on Pennsylvania Avenue, Washington, about 8 or 10 minutes' walk from the Capitol",
+     "offset": 26295
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0289",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "source_caveat_dropped",
+    "what_is_wrong": "The line records the state flags of December 1861 for a battery whose kit is wanted for July 1863. The same source, one page earlier (about 2,000 characters before the quote), says both state flags were worn out in the Seven Days and sent back to the state at Harrison's Landing (1862) and that afterwards only the regular U. S. Artillery guidons were carried. The note quotes p.5 (Amory's issue) but omits this caveat, so a reader of the line cannot see that the flags were not carried in 1863.",
+    "proposed_correction": "Add to the note: \"p.4: both state flags were sent back to the state from Harrison's Landing in 1862; afterwards only the regular U. S. Artillery guidons were carried\" (and keep as_of 1861-12-29).",
+    "source_passage_evidence": "Fifth Mass. Battery history p.5 \"THE FLAGS UNFURLED. Journal of D. Henry Grows. Camp on Pennsylvania Avenue, Washington ... Sunday morning, Dec. 29, 1861 ... our colors were loosed to the breeze. They are handsome flags, one an American flag of silk, and the guidon of red and white with golden cannons, and the number of the Battery\"; p.4 (the preceding page): the two state flags were \"so badly used up in the campaign that ... at Harrison's Landing the flags were sent back to the state. The only flags we ever carried after this were the regular U. S. Artillery guidons\""
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0422",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0422",
+   "unit_id": "us-2c-1d-kelly-63ny",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "the Stars and Stripes",
+      "item_id": "national_color_us",
+      "share": "all",
+      "note": "\"the two flags they had already followed through so many battlefields\""
+     },
+     {
+      "printed": "the old Green Flag of Erin",
+      "item_id": "flag_green_irish",
+      "share": "all",
+      "note": "stated for the brigade"
+     }
+    ],
+    "statement": "the brigade advanced carrying the national flag and the green flag"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S003",
+   "printed_page": 479,
+   "offset": 83606,
+   "quote": "advanced, carrying the Stars and Stripes and the old Green Flag of Erin",
+   "note": "Oration of Gen. Denis F. Burke (who commanded the 88th New York at Gettysburg) at the dedication of the brigade's monument, 1888 (vol. 2, p. 479): the statement is of the brigade; it is entered for each of its five regiments as an inference, no passage names the colors of this regiment alone. as_of is 2 July 1863: the address is of the brigade at the Wheatfield on 2 July.",
+   "anchor": [
+    {
+     "text": "the Stars and Stripes and the old Green Flag of Erin - the two flags they had already followed through so many battlefields. On and through",
+     "offset": 83627
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 78135,
+     "text": "is necessary for me to give a synopsis of its achievements from the time of its organization until it arrived on the held of battle, July 2, 1863. \u2022(,'\u2666 N'l.W \\oUK .VI ilhl lASr.lRU."
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0422",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "note_other_wording",
+    "what_is_wrong": "Note calls the occasion 'the dedication of the brigade's monument'. Burke's oration (p.477, p.479) is at the unveiling of a monument that the State of New York erected for 'those three regiments' (63d, 69th, 88th New York); the five-regiment brigade is not the monument's subject. The note also adds that Burke commanded the 88th (true by the OR27-1 p.157 table, but not in the quote, anchors or note citation).",
+    "proposed_correction": "Say: oration of Gen. Denis F. Burke at the unveiling of the monument of the 63d, 69th and 88th New York (vol. 2, pp. 477-479); keep the statement as the brigade's.",
+    "source_passage_evidence": "NY2 scan leaf 41 p.479: 'the Irish Brigade advanced, carrying the Stars and Stripes and the old Green Flag of Erin \u2014 the two flags they had already followed through so many battlefields'; oration of Gen. Denis F. Burke begins p.477 ('July 2, 1863' on that page); Burke is the 'Capt. Denis F. Burke' of the 88th NY in the OR27-1 p.157 table; Burke's text says the monument honours 'those three regiments' (63d, 69th, 88th NY), not the five-regiment brigade"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0177",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0177",
+   "unit_id": "us-2c-3d-smyth-108ny",
+   "field": "strength",
+   "value": {
+    "low": 200,
+    "high": 200,
+    "men": "not_stated",
+    "text_figure": "200 strong"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S023",
+   "printed_page": 783,
+   "offset": 975824,
+   "quote": "Our regiment, winch went into that engagement 200 strong, lost in killed and wounded 113 of its members.",
+   "note": "New York at Gettysburg, vol. 2, the monument address of the 108th New York. The OCR reads \"winch\". Smyth's report says the casualties were \"about half of the regiment in action\" (OR27-1-R123). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The address prints no day: the narrative before the sentence is of the repulse of 3 July. as_of is 2 to 3 July, the window of the regiment's monument tablet (New York at Gettysburg vol. 2, pp. 780-781: 'occupied this position July 2 & 3, 1863 ... Number engaged, 200'). The same sentence's 113 killed and wounded is a rival of the return's 102 (3 + 13 + 10 + 76) and the tablet's 16 + 86 = 102, carried here in the note only."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0177",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "asof_span_wider_than_engagement",
+    "what_is_wrong": "as_of 2-3 July is the tablet's window, but the sentence says the regiment 'went into that engagement 200 strong' and the note itself states that the narrative before the sentence is the repulse of 3 July; the figure is for that engagement, not for the two days. The tablet (a separate documented line 0447) already carries 2-3 July.",
+    "proposed_correction": "as_of 1863-07-03 (basis: the address's own narrative), or keep the span and say in the note that the figure is the tablet's 'Number engaged' for 2 and 3 July, not the address's engagement.",
+    "source_passage_evidence": "NY2 scan leaf 355 p.783 at 300 dpi: 'Our regiment, which went into that engagement 200 strong, lost in killed and wounded 113 of its members' (layer 'winch'); the whole preceding page-and-a-half narrates Lee's charge repulsed on Cemetery Ridge (3 July); tablet text p.780: 'occupied this position July 2 & 3, 1863 ... Number engaged, 200 ... Killed 16, Wounded 86; Total, 102'; Smyth R123 p.465 'about half of the regiment in action'; R013 row 3+13+10+76=102"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0182",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0182",
+   "unit_id": "us-2c-3d-willard-111ny",
+   "field": "strength",
+   "value": {
+    "low": 350,
+    "high": 350,
+    "men": "not_stated",
+    "text_figure": "350 men"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S024",
+   "printed_page": 802,
+   "offset": 1036753,
+   "quote": "so that it is safe to say, you took into battle 350 men.",
+   "conflict": {
+    "key": "us-2c-3d-willard-111ny|strength|taken_into_action",
+    "alt": "C"
+   },
+   "note": "New York at Gettysburg, vol. 2, the monument address of the 111th New York: the address says the rolls showed, when the regiment reached Gettysburg, 390 present for duty (\"That included men on extra duty\", the commissary and quartermaster department, the ambulance corps and non-combatants generally), so \"it is safe to say\" 350 went into battle. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quoted passage and its anchors give no day; 2 July 1863 and 3 July 1863 are the span the statement describes, not a day the report prints near the quotation.",
+   "waive_rules": {
+    "ASOF_REPORT_DAY": "The quoted figure is what the address says the regiment took into battle, a figure for the whole part of the unit in the battle, not one day's, and the sentence names no day. The only day of the range the probe found (the second) is a token in the heading of the monument address, about 13,600 characters before the quote, which dates the address's own matter, not this figure; so as_of stays the span 2 to 3 July."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0182",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "asof_span_wider_than_page_context",
+    "what_is_wrong": "Note says the passage and anchors give no day and fixes 2-3 July. p.802 prints, in the same page and paragraph, the narrative of Pickett's charge and a footnote that Pettigrew's Division attacked 'the position where the One hundred and eleventh New York stood', and the 249 who fell are the losses of that fight (3 July). 390 present on arrival is a different moment.",
+    "proposed_correction": "as_of 1863-07-03 for the 350 taken into battle; say that the 390 on the rolls at arrival is the earlier figure (2 July).",
+    "source_passage_evidence": "NY2 scan leaf 375 p.802 300 dpi: 'Your rolls showed when you reached Gettysburg present for duty, 390 men ... so that it is safe to say, you took into battle 350 men. Of that number there fell upon this fateful field 249'; same page narrates Pickett's charge and the repulse (3 July) with the footnote 'It was Pettigrew's Division that attacked the position where the One hundred and eleventh New York stood'"
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0186",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0186",
+   "unit_id": "us-11c-2d-smith-136ny",
+   "field": "strength",
+   "value": {
+    "low": 552,
+    "high": 552,
+    "men": "officers_and_men",
+    "enlisted": 529,
+    "scope": "regiment at the general muster of 30 June 1863, including noncombatants",
+    "text_figure": "23 officers and 529 men present for duty",
+    "officers": 23
+   },
+   "basis": "present_for_duty",
+   "tier": "documented",
+   "as_of": "1863-06-30",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S030",
+   "printed_page": 931,
+   "offset": 1431644,
+   "quote": "reported 23 officers and 529 men present for duty, including noncombatants",
+   "note": "New York at Gettysburg, vol. 2, the oration and sketch of the 136th New York: at the general muster of the army on 30 June (the paragraph is dated by the march to Emmitsburg on 29 June) the regiment reported \"23 officers and 529 men present for duty, including noncombatants\". The text layer prints the officers figure as \"2^\"; the scanned page prints 23.",
+   "anchor": [
+    {
+     "text": "as the One hundred and thirty-sixth New York Volunteers. It was",
+     "offset": 1429733
+    },
+    {
+     "text": "On the 30th there was a general muster of the army, at which the One hundred and thirty-si-xth reported 2^ officers and 529 men present for duty, including noncombatants.",
+     "offset": 1431529
+    }
+   ],
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 516,
+    "dpi": 400
+   },
+   "waive_numbers": "552 is the sum of the printed 23 officers and 529 men"
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0186",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "note_day_printed",
+    "what_is_wrong": "Note says the paragraph is dated 'by the march to Emmitsburg on 29 June'; the same sentence prints the day: 'On the 30th there was a general muster of the army, at which the One hundred and thirty-sixth reported 23 officers and 529 men'. Value, as_of and the anchor are right; only the note understates what is printed.",
+    "proposed_correction": "Note: 'the sentence prints the day: on the 30th (June) there was a general muster ...'.",
+    "source_passage_evidence": "NY2 scan leaf 516 p.931 at 300 dpi: 'On the 30th there was a general muster of the army, at which the One hundred and thirty-sixth reported 23 officers and 529 men present for duty, including noncombatants' (layer '2^' is 23); the day '30th' is printed in the same sentence"
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0442",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0442",
+   "unit_id": "us-3c-1d-ward-20in",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "diamond of the Third Corps, red for the First Division",
+      "item_id": "badge_III_red",
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "derived",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "derived_from": [
+    "us-3c-1d:0437"
+   ],
+   "note": "Inferred: the system of corps badges gives the officers and men of every regiment of the First Division of the Third Corps the red diamond (the line of the corps); the regiment belonged to that division (organization table, OR27-1-R009 p. 159). No source read says that this regiment wore it on 2 July 1863. as_of is 2 July 1863, the day the regiment first fought: a declared choice of the day on which the derived state is stated, not a day any source gives for the badge."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0442",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "derived_from_incomplete",
+    "what_is_wrong": "The note rests the division membership on the organization table (OR27-1-R009 p.159) but derived_from lists only the badge-system line us-3c-1d:0437; the roster line us-3c-1d:0031 (20th Indiana, Second Brigade, First Division) is not listed. (us-6c:0243 lists its roster premise 0095.)",
+    "proposed_correction": "derived_from: ['us-3c-1d:0437','us-3c-1d:0031']",
+    "source_passage_evidence": "OR27-1 p.159 (leaf 183): 20th Indiana in Second Brigade (Ward), First Division, Third Army Corps; badge circular is in us-3c-1d:0437 (History of the 57th Pa.); note declares that no source says the regiment wore it on 2 July. derived_from does not list the roster line us-3c-1d:0031 that supplies the division"
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0124",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0124",
+   "unit_id": "default.union.infantry",
+   "field": "dress",
+   "kit_field": "pack_state",
+   "value": {
+    "items": [
+     {
+      "printed": "eight days' marching rations, three cooked in the haversacks and five of hard bread, coffee and sugar in the knapsacks",
+      "item_id": null,
+      "share": "all"
+     }
+    ],
+    "statement": "eight days of marching rations: three cooked in the haversacks; five of hard bread, coffee and sugar in the knapsacks"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "source_id": "OR-25-1",
+   "report_id": null,
+   "offset": 1428971,
+   "quote": "In accordance with orders from headquarters Army of the Potomac, the troops carried 40 rounds of ammunition in their boxes and 20 about their persons. In addition to this, they carried an eight days\u2019 supply \u2018of marching rations, three of cooked in their haversacks, and five of hard bread, coffee, and sugar in their knapsacks\u2014fresh beef being supplied on the hoof as it was required.",
+   "note": "Report of the chief quartermaster of the Third Corps, 24 May 1863, on the marches of the Chancellorsville campaign: eight days of marching rations, three cooked in the haversacks and five of hard bread, coffee and sugar in the knapsacks. The troops of the Army of the Potomac were so ordered; the report speaks of the Third Corps. Inferred; the campaign is that of April and May 1863. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen. as_of runs from 29 April 1863, the first day the report prints for the corps' movement ('Wednesday, the 29th ultimo', the report being dated 24 May), to 24 May 1863, the date of the report, a bound that the line declares; the volume is held as a text layer only (no scan), so the day tokens are the layer's reading.",
+   "conflict": {
+    "key": "default.union.infantry|dress|pack-state|sources",
+    "alt": "A"
+   },
+   "as_of": "1863-04-29/1863-05-24",
+   "as_of_basis": [
+    {
+     "day": "1863-05-24",
+     "offset": 1426593,
+     "text": "May 24, 1863"
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0124",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "asof_report_date_bound",
+    "what_is_wrong": "as_of ends on 24 May, the date of the quartermaster's report; the inclosure prints no event day after 29-30 April (trains moved Wednesday 29th; corps ordered Thursday afternoon). The 29 April start is the date of the trains' move, not the troops'. The upper bound is declared but is the report date, not a day of the carrying.",
+    "proposed_correction": "as_of 1863-04-29/1863-04-30 (the days the report prints), or state in the note that no later day is printed and the bound is the report date.",
+    "source_passage_evidence": "OR-25-1 text layer (volume not held as scan): Inclosure C, 'Office chief quartermaster Third Army Corps, May 24, 1863'; 'Wednesday, 29th' (trains); 'Thursday afternoon following' the corps ordered to move; the quoted rations sentence; no other event day is printed in the inclosure, the upper as_of bound 24 May is the report date"
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0014",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0014",
+   "unit_id": "us-5c-1d-vincent",
+   "field": "roster",
+   "value": {
+    "designation": "Third Brigade, First Division, Fifth Army Corps",
+    "kind": "brigade",
+    "place": "First Division",
+    "engaged": "not_stated",
+    "detail": "Read from the table entries that follow the heading (each regiment has its own line in this group), not from the quoted words: 20th Maine, 16th Michigan, 44th New York, 83d Pennsylvania."
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 161,
+   "offset": 551527,
+   "quote": "Col. Strong Vincent: Col. James C. Rice.",
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle.",
+   "anchor": [
+    {
+     "text": "Col. James Gwyn. Third Brigade.",
+     "offset": 551487
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0014",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "value_detail_not_in_quote",
+    "what_is_wrong": "Value designation 'Third Brigade, First Division, Fifth Army Corps' and detail (20th Maine, 16th Michigan, 44th New York, 83d Pennsylvania) are not in the quote ('Col. Strong Vincent: Col. James C. Rice.') or the anchor ('Col. James Gwyn. Third Brigade.'); the detail says so itself, but the line is tier documented.",
+    "proposed_correction": "Add anchors for 'FIRST DIVISION' / 'FIFTH ARMY CORPS' headings and the four regiment lines, or mark inferred.",
+    "source_passage_evidence": "OR27-1 p.161 (leaf 185): Third Brigade 'Col. Strong Vincent. Col. James C. Rice.' with 20th Maine, 16th Michigan, 44th New York, 83d Pennsylvania below; the scan prints a period after Vincent (layer colon). First Division/Fifth Corps are headings elsewhere on the page, not in the quote or the anchor"
+   }
+  ]
+ },
+ {
+  "id": "us-12c:0002",
+  "line": {
+   "type": "evidence",
+   "id": "us-12c:0002",
+   "unit_id": "us-12c",
+   "field": "commander",
+   "value": {
+    "name": "Henry W. Slocum",
+    "rank": "Major General",
+    "rank_printed": "Maj. Gen.",
+    "order": 1,
+    "role": "corps commander"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 165,
+   "offset": 561681,
+   "quote": "TWELFTH ARMY CORPS. Maj. Gen. Henry W. Slocum.*",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The asterisk footnote reads \"Exercised command of the right wing of the army during a part of the battle.\""
+  },
+  "first_readings": [
+   {
+    "id": "us-12c:0002",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "note drops a printed source caveat of the footnote it quotes",
+    "what_is_wrong": "The note says the asterisk footnote 'reads' the first sentence only; the scan prints it complete: '* Exercised command of the right wing of the army during a part of the battle. But see Slocum to Meade, December 30, 1863, p. 763, and Meade to Slocum, February 25, 1864, p. 769.' The 'But see' caveat qualifies the very claim the role 'corps commander' / right-wing command rests on.",
+    "proposed_correction": "Quote the whole footnote in the note (or say the footnote continues with 'But see Slocum to Meade, December 30, 1863, p. 763, and Meade to Slocum, February 25, 1864, p. 769.').",
+    "source_passage_evidence": "scan OR27-1 p.165 (pdf 189, 300 dpi crop y 1200-1420): footnote text as above."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0175",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0175",
+   "unit_id": "us-3c-1d-trobriand-17me",
+   "field": "officer",
+   "value": {
+    "name": "Almon L. Fogg",
+    "rank": "Captain",
+    "role": "company",
+    "rank_printed": "Capt.",
+    "company": null,
+    "event": "mortally_wounded"
+   },
+   "basis": "casualty_list",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 191,
+   "offset": 620659,
+   "quote": "Capt. Almon L. Fogg, 17th Infantry. Capt. Milton M. Young, 17th Infantry.",
+   "note": "The list of officers mortally wounded of the return (OR27-1-R013 p. 191, by state and regiment) Merrill: \"Captain Fogg, Company H, was carried from the field mortally wounded\" (OR27-1-R153 p. 523). The quote prints the regiment's number and arm ('17th Infantry') but not its state, which the heading of the list above the entries gives; the line is inferred. as_of is 2 July: the list gives no day for the officer; the report of the 17th Maine (OR27-1) prints, in the sentence that dates Lieutenant Dyer's death to 'the engagement on the 2d', that 'Captain Fogg, Company H, was carried from the field mortally wounded'. The list prints no company, so value.company stays empty; the company H is printed by Merrill's report (above), not by this list.  The list prints no company; Merrill's report (OR27-1-R153 p. 523) names Company H, so value.company stays null on this line, whose quote and anchors print none."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0175",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "note is a garbled run-on with a duplicated sentence (no factual error)",
+    "what_is_wrong": "The note joins the list description and the Merrill citation without a verb or full stop ('...by state and regiment) Merrill: \"Captain Fogg...\"') and then says twice that the list prints no company and that Company H comes from Merrill. Facts are right (Merrill R153 p.523 prints 'Dyer ... killed in the engagement on the 2d, while Captain Fogg, Company H, was carried from the field mortally wounded').",
+    "proposed_correction": "Rewrite: 'The list of officers mortally wounded of the return (OR27-1-R013 p. 191, by state and regiment) prints Capt. Almon L. Fogg and Capt. Milton M. Young, 17th Infantry; the heading Maine above them gives the state, so the line is inferred. Merrill (OR27-1-R153 p. 523) prints \"Captain Fogg, Company H, was carried from the field mortally wounded\" in the sentence that dates Lieutenant Dyer's death to \"the engagement on the 2d\"; the list prints no company, so value.company stays null.'",
+    "source_passage_evidence": "scan p.191 list; held text R153 p.523."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0137",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0137",
+   "unit_id": "us-2c",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": 4323,
+    "period": "1863-07-02/1863-07-03",
+    "scope": "corps",
+    "row": [
+     null,
+     null,
+     null,
+     4323
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "missing",
+     "aggregate"
+    ],
+    "label_read": "corps"
+   },
+   "basis": "report_statement",
+   "tier": "documented",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R076",
+   "printed_page": 375,
+   "offset": 1315050,
+   "quote": "The losses of the corps during the action at Gettysburg amounted to 4,323 officers and men killed, wounded, and missing.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 399,
+    "dpi": 200
+   },
+   "checks": [
+    "the aggregate 4323 was read from the scan of p. 375"
+   ],
+   "note": "Hancock's report; its footnote says the detailed statement is \"embodied in revised statement, pp. 175-177\", which totals 4,369 (the return row of the corps). The OCR prints the figure as 4,323. Hancock's report has the corps at Taneytown on 1 July, so the action it lost men in is 2 to 3 July.",
+   "waive_numbers": "the report states only the aggregate (4323): killed, wounded and missing are not split, so the figures cannot add up to it",
+   "anchor": [
+    {
+     "text": "Gibbon, commanding Second Division,",
+     "offset": 1314169
+    }
+   ],
+   "conflict": {
+    "key": "us-2c|casualties|total-loss-at-gettysburg",
+    "alt": "B"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0137",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "note: 'Hancock's report has the corps at Taneytown on 1 July' is not what the report prints",
+    "what_is_wrong": "Hancock p.368-369 prints that the Second Corps 'had marched from Taneytown toward Gettysburg at 1.30 p. m., and bivouacked for the night about 3 miles in rear of the town', the march resumed at daylight and the corps arriving on the field about 7 a. m. of the 2d. The 2-3 July span is right; the sentence about Taneytown is imprecise. The sentence 'The OCR prints the figure as 4,323' is also idle: the scan prints 4,323 as well, so there is nothing to correct.",
+    "proposed_correction": "Replace with: 'Hancock's report has the corps marching from Taneytown at 1.30 p. m. on 1 July and bivouacking about 3 miles in rear of Gettysburg, arriving on the field about 7 a. m. of the 2d, so the action it lost men in is 2 to 3 July.' Drop the OCR sentence.",
+    "source_passage_evidence": "held text OR27-1 R076 p.368-369 (offsets ~1287100-1287700); scan p.375 reads 4,323."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0084",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0084",
+   "unit_id": "us-3c-1d-ward-124ny",
+   "field": "commander",
+   "value": {
+    "name": "A. Van Horne Ellis",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1,
+    "role": "colonel",
+    "change": {
+     "event": "killed",
+     "date": null,
+     "detail": "shot through the head while leading a charge"
+    }
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R135",
+   "printed_page": 494,
+   "offset": 1722451,
+   "quote": "The One hundred and Twenty-fourth New York lost its colonel and major (both shot through the head).",
+   "supersedes": "us-3c-1d:0042",
+   "note": "Ward's report (OR27-1-R135 p. 494); the list of officers killed prints \"Col. A. Van Horne Ellis, 124th Infantry\" and \"Maj. James Cromwell, 124th Infantry\" (OR27-1-R013 p. 189; the OCR reads 134th). as_of is 2 July: Ward's report (OR27-1-R135) narrates only the action of 2 July (arrival 'about dark' on 1 July, bivouac, then 'On the morning of the 2d'; 'the action of the brigade on the succeeding day will be included in the report of Colonel Berdan'); the sentence is inside that narrative.",
+   "anchor": [
+    {
+     "text": "On the morning of the 2d, by direction of Major-Genera,l Birney, the brigade took a temporary position about 1 mile in rear of the Emmitsburg road, which was subsequently changed to a position at right angles with the Emmitsburg road, the left resting on a rocky eminence near Round",
+     "offset": 1717004
+    },
+    {
+     "text": "hundred and Twenty-fourth New York lost its colonel and major (both shot through the head). Col. A. Van Home Ellis",
+     "offset": 1722461
+    },
+    {
+     "text": "A. Van Home Ellis was one of",
+     "offset": 1722574
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0084",
+    "sample": "ctl",
+    "verdict": "defect",
+    "class": "fact in value (documented tier) not in the quote or an anchor",
+    "what_is_wrong": "value.change.detail says 'shot through the head while leading a charge'. The quote ('lost its colonel and major (both shot through the head)') and the three anchors (ending 'A. Van Home Ellis was one of') print the head wound but not 'leading a charge'; that is the next printed sentence ('He fell while gallantly leading his men in a charge'), outside every stored text, and the note does not mention it. The line is tier documented.",
+    "proposed_correction": "Either extend an anchor to 'He fell while gallantly leading his men in a charge.' (Ward, OR27-1-R135 p.494, offset ~1722700) or trim change.detail to 'shot through the head' and keep the charge in the note as read from the next sentence.",
+    "source_passage_evidence": "held text R135 p.494: 'Col. A. Van Home Ellis was one of those dashing and chivalrous spirits ... He fell while gallantly leading his men in a charge.'"
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0469",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0469",
+   "unit_id": "us-3c-1d-ward-4me",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "Sergt. Henry O. Ripley, color sergeant of the Fourth Maine",
+      "item_id": null
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R135",
+   "printed_page": 495,
+   "offset": 1724707,
+   "quote": "Sergt. Henry O. Ripley, color sergeant, Fourth Maine",
+   "note": "Report of Brig. Gen. J. H. Hobart Ward (dated 4 August 1863), naming 'a few gallant non-commissioned officers' of his brigade whose bravery and example inspired all in their vicinity, among them Sergt. Henry O. Ripley, color sergeant of the Fourth Maine. The report is of the brigade's action at Gettysburg (2 July). It says that the regiment had a color sergeant, so that it carried colors; it says nothing of the flag itself, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "Beports of Brig. Gen. J. H. Hobart Ward, U. S. Army, commanding Second Brigade and First Division.",
+     "offset": 1716181
+    },
+    {
+     "text": "For nearly two hours my brigade was opposed to at least 10,000 of the enemy",
+     "offset": 1723646
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0469",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "value.items[0].printed is not the printed words",
+    "what_is_wrong": "printed reads 'Sergt. Henry O. Ripley, color sergeant of the Fourth Maine' but the scan prints 'Sergt. Henry O. Ripley, color sergeant, Fourth Maine' (no 'of the').",
+    "proposed_correction": "Set printed to 'Sergt. Henry O. Ripley, color sergeant, Fourth Maine'.",
+    "source_passage_evidence": "scan OR27-1 p.495 (pdf 519, 300 dpi): 'Sergt. Henry O. Ripley, color sergeant, Fourth Maine, Sergt. H. M. Munsell...'"
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0466",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0466",
+   "unit_id": "us-3c-1d-trobriand-40ny",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "the color guard under Sergt. Andrew J. Wadleigh, which raised the noble ensign",
+      "item_id": null
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R156",
+   "printed_page": 528,
+   "offset": 1839937,
+   "quote": "They were foremost in th\u00ab advance, and raised the noble ensign defiantly.",
+   "note": "Report of Col. Thomas W. Egan, Fortieth New York Infantry, written on 1 August 1863. The two sentences end the report: 'The color guard, under Sergt. Andrew J. Wadleigh, well sustained the former reputation of that corps. They were foremost in th\u00ab advance, and raised the noble ensign defiantly.' A page break stands between the two (the quote is the second sentence, the first is the anchor). The report does not date the sentence; it describes the regiment's part in the action at Gettysburg (2 July), so as_of is that day, and the 'ensign' is the colors of the color guard by the sense of the sentence, not by its words: inferred.",
+   "anchor": [
+    {
+     "text": "The color guard, under Sergt. Andrew J. Wadleigh, well sustained",
+     "offset": 1839746
+    },
+    {
+     "text": "Report of Col. Thomas W. Egan, Fortieth New York Infantry",
+     "offset": 1832130
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 1832295,
+     "text": "following acconnt of the part taken by the Fortieth Regiment New York Volunteers in the battle of Gettysburg, Pa. : On the morning of July 2, after a prolonged and tedious march of many days, my command, following",
+     "context": {
+      "offset": 1832210,
+      "text": "Springs, Va., August 1, 1863. Captain: I have"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0466",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "note_layer_misprint_in_quotation",
+    "what_is_wrong": "Note puts 'They were foremost in th\u00ab advance' inside quotation marks as the report's words; the scan (p.528, 300 dpi) prints 'the advance' and the text layer's 'th\u00ab' is a misprint the note does not say is the layer's (DEC-QC24A-SCANNOTE/DEC-FP1C-NOTES: a quotation of a damaged line says the layer is damaged). Quote itself matches the layer exactly; Wadleigh 'Andrew J. Wadleigh' and page 528 confirmed on scan.",
+    "proposed_correction": "Add 'the text layer misprints the as th\u00ab; the scan prints the advance' to the note (or quote with image_read name/word correction).",
+    "source_passage_evidence": "OR27-1 p.527-528 scan pdf 551/552: 'The color guard, under Sergt. Andrew J. Wadleigh, well sustained' | p.528 'the former reputation of that corps. They were foremost in the advance, and raised the noble ensign defiantly.'; Egan 'On the morning of July 2'"
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0109",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0109",
+   "unit_id": "cs-2c-rodes-iverson",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 130
+    },
+    "wounded": {
+     "total": 328
+    },
+    "missing": {
+     "total": 308
+    },
+    "total": 820,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "brigade",
+    "row": [
+     130,
+     328,
+     308,
+     820
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "missing",
+     "aggregate"
+    ],
+    "label_read": "Total (Iverson)"
+   },
+   "basis": "corrected_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 342,
+   "offset": 1272309,
+   "quote": "Iverson''s Bmgade.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 348,
+    "dpi": 250
+   },
+   "note": "The Addenda compilation (columns killed, wounded, captured or missing, aggregate). Its preface says that where the sum of the regimental losses does not tally with the brigade totals, the difference is due to disagreement between the detailed statement of the medical director, Surg. L. Guild, and the numbers reported by the brigade and other superior commanders, that the grand total generally adopts the commanders' figures, and that the compilation can only be regarded as approximative. Total as printed 130, 328, 308 (820). The row does not add up as printed; the figures are given as printed and the printed aggregate (820) agrees with Appendix A. The OCR of this page lacks this row label or misreads it; the quote is the nearest printed label and the row is read from the scan. Where the print does not add: the printed row does not add: 130+328+308 is 766, the printed aggregate is 820; the Appendix A of Rodes report (p. 562) prints the brigade as 12+118 killed, 33+349 wounded, 20+288 missing, aggregate 820, so the wounded are 382 and the printed 328 is a transposition.",
+   "waive_numbers": "the printed row does not add: 130+328+308 is 766, the printed aggregate is 820; the Appendix A of Rodes report (p. 562) prints the brigade as 12+118 killed, 33+349 wounded, 20+288 missing, aggregate 820, so the wounded are 382 and the printed 328 is a transposition",
+   "conflict": {
+    "key": "cs-2c-rodes-iverson|casualties|loss-1863-07-01_to_1863-07-03",
+    "alt": "B"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0109",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "note_asserts_inference",
+    "what_is_wrong": "The note states as fact that 'the wounded are 382 and the printed 328 is a transposition'. The Addenda row prints 130 | 328 | 308 | 820 (confirmed on the scan) and the source nowhere says the 328 is a transposition; Appendix A (p.562) prints wounded 33+349 (=382), which supports 382 as an alternative reading but the preface itself says brigade totals follow the commanders' figures and disagreements 'cannot be explained'.",
+    "proposed_correction": "Say that Appendix A of Rodes' report (p.562) prints 12+118 killed, 33+349 wounded, 20+288 missing, aggregate 820 and that 328 may be a misprint of 382, without stating it as established; keep the printed 328 as the value.",
+    "source_passage_evidence": "OR27-2 p.342 (pdf 348) 300 dpi: Iverson's Brigade 5th NC 31/112/143, 12th 10/46/56, 20th 29/93/122, 23d 41/93/134, Total 130 | 328 | 308 | 820. p.562 (pdf 568) 300 dpi: Iverson's brigade killed 12+118, wounded 33+349, missing 20+288, aggregate 820 (digits confirmed)."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0121",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0121",
+   "unit_id": "cs-2c-early-hoke",
+   "field": "commander",
+   "value": {
+    "name": "Isaac E. Avery",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1,
+    "change": {
+     "event": "mortally_wounded",
+     "date": "1863-07-02"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R470",
+   "printed_page": 471,
+   "offset": 1753526,
+   "quote": "Colonel Avery, of the Sixth North Carolina Regiment, commanding Hoke's brigade, was mortally wounded. With this affair the fighting on July 2 terminated.",
+   "note": "Early's report. General Hoke was absent, wounded at Fredericksburg on 4 May; Avery commanded in his place. The sentence that follows the quoted one reads \"With this affair the fighting on July 2 terminated\" (included in the quote). Commanding Hoke's brigade, mortally wounded in the attack on Cemetery Hill. The quote prints the name without the given name Isaac; the full name Isaac E. Avery is printed in another passage of the same source. The line is inferred: the given name Isaac is read from another passage, not from the quote or an anchor.",
+   "supersedes": "cs-early:0029",
+   "anchor": [
+    {
+     "text": "operations that evening, Hoke's brigade, under the command of Colonel [I. E.] Avery, of the Sixth North Carolina Regiment, which had been ordered",
+     "offset": 1710538
+    }
+   ],
+   "derived_from": [
+    "cs-early:0029"
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0121",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "note_wording",
+    "what_is_wrong": "Note says 'The sentence that follows the quoted one reads \"With this affair the fighting on July 2 terminated\" (included in the quote)', which contradicts itself; the Hoke-absent/wounded-at-Fredericksburg sentence is printed elsewhere in the report (final paragraph) and is in neither the quote nor the anchor.",
+    "proposed_correction": "Reword: the quote's second sentence is the one that dates the wound to 2 July; name where Early prints that General Hoke was 'severely wounded in the action of May 4, at Fredericksburg' (R470 p.473).",
+    "source_passage_evidence": "OR27-2 R470 p.471 prints 'In this attack, Colonel Avery, of the Sixth North Carolina Regiment, commanding Hoke's brigade, was mortally wounded. With this affair the fighting on July 2 terminated.'; final paragraph 'the absence of the gallant Brigadier-General Hoke, who was severely wounded in the action of May 4, at Fredericksburg ... his place was worthily filled by Colonel Avery'. 'Col. Isaac E. Avery.' p.286 org table; the report's final paragraph is on p.473. Value/tier/day right."
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0245",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0245",
+   "unit_id": "cs-2c-rodes-iverson-23nc",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "minority",
+      "note": "nearly one-half of the men and many officers"
+     }
+    ],
+    "statement": "nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-06-12/1863-07-22",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R506",
+   "printed_page": 561,
+   "offset": 2092749,
+   "quote": "When the division reached Darkesville, neaily one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.",
+   "note": "Statement of Rodes about the whole division when it reached Darkesville after the campaign, not about this regiment: nearly one-half of the men and many officers were barefooted and fully one-fourth had been so since the division crossed the Blue Ridge; the regiment is inferred to share it. The OCR prints neaily for nearly. Day range read from Rodes' report: the barefooted state is 'when the division reached Darkesville' (the report gives no day of arrival; it says the division remained near Darkesville until July 22) and a fourth of the men had been so 'since we crossed the Blue Ridge' (June 12 in the same report), so as_of is 12 June to 22 July 1863.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The start 12 June 1863 is the day the division crossed the Blue Ridge, printed in the same report of Rodes at its head ('since we crossed the Blue Ridge', June 12 in the report, as the note says), far before the quote; the end 22 July is the day the report says the division remained near Darkesville until. Neither is a token beside the quote."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0245",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "asof_entry_moment_wide",
+    "what_is_wrong": "The statement is dated 'When the division reached Darkesville' (an entry moment), but as_of runs 1863-06-12/07-22, ending on the day the division left the camp. The same report prints that 'the Second Corps fell back to Williamsport, and forded the river' on 'the night of July 14', so the arrival lies after 14 July; the note says the report gives no day of arrival and does not mention that bound.",
+    "proposed_correction": "Keep the start 12 June (since we crossed the Blue Ridge) and say in the note that the arrival at Darkesville follows the night of 14 July (R506 p.558) and precedes the departure on 22 July; or narrow the end to a stated bound.",
+    "source_passage_evidence": "OR27-2 R506 p.561 prints 'When the division reached Darkesville, nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge'; 'On June 12 ... my command crossed the Blue Ridge through Chester Gap'; 'On the memorable night of July 14, the Second Corps fell back to Williamsport, and forded the river'; 'remained quietly in camp near Darkesville ... until July 22'. Value, tier and unit (inferred from a division statement) are right."
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0251",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0251",
+   "unit_id": "cs-2c-rodes-ramseur-14nc",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "minority",
+      "note": "nearly one-half of the men and many officers"
+     }
+    ],
+    "statement": "nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-06-12/1863-07-22",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R506",
+   "printed_page": 561,
+   "offset": 2092749,
+   "quote": "When the division reached Darkesville, neaily one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.",
+   "note": "Statement of Rodes about the whole division when it reached Darkesville after the campaign, not about this regiment: nearly one-half of the men and many officers were barefooted and fully one-fourth had been so since the division crossed the Blue Ridge; the regiment is inferred to share it. The OCR prints neaily for nearly. Day range read from Rodes' report: the barefooted state is 'when the division reached Darkesville' (the report gives no day of arrival; it says the division remained near Darkesville until July 22) and a fourth of the men had been so 'since we crossed the Blue Ridge' (June 12 in the same report), so as_of is 12 June to 22 July 1863.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The start 12 June 1863 is the day the division crossed the Blue Ridge, printed in the same report of Rodes at its head ('since we crossed the Blue Ridge', June 12 in the report, as the note says), far before the quote; the end 22 July is the day the report says the division remained near Darkesville until. Neither is a token beside the quote."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0251",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "asof_entry_moment_wide",
+    "what_is_wrong": "Same as cs-rodes:0245 (same quote and note): an entry-moment statement ('When the division reached Darkesville') with as_of ending on the departure day 22 July; the report's 'night of July 14' crossing bound is not mentioned.",
+    "proposed_correction": "As cs-rodes:0245.",
+    "source_passage_evidence": "See cs-rodes:0245 (OR27-2 R506 pp.559-561)."
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0261",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0261",
+   "unit_id": "cs-2c-rodes-oneal-12al",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "minority",
+      "note": "nearly one-half of the men and many officers"
+     }
+    ],
+    "statement": "nearly one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-06-12/1863-07-22",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R506",
+   "printed_page": 561,
+   "offset": 2092749,
+   "quote": "When the division reached Darkesville, neaily one-half of the men and many officers were barefooted, and fully one-fourth had been so since we crossed the Blue Ridge.",
+   "note": "Statement of Rodes about the whole division when it reached Darkesville after the campaign, not about this regiment: nearly one-half of the men and many officers were barefooted and fully one-fourth had been so since the division crossed the Blue Ridge; the regiment is inferred to share it. The OCR prints neaily for nearly. Day range read from Rodes' report: the barefooted state is 'when the division reached Darkesville' (the report gives no day of arrival; it says the division remained near Darkesville until July 22) and a fourth of the men had been so 'since we crossed the Blue Ridge' (June 12 in the same report), so as_of is 12 June to 22 July 1863.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The start 12 June 1863 is the day the division crossed the Blue Ridge, printed in the same report of Rodes at its head ('since we crossed the Blue Ridge', June 12 in the report, as the note says), far before the quote; the end 22 July is the day the report says the division remained near Darkesville until. Neither is a token beside the quote."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0261",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "asof_entry_moment_wide",
+    "what_is_wrong": "Same as cs-rodes:0245 (same quote and note).",
+    "proposed_correction": "As cs-rodes:0245.",
+    "source_passage_evidence": "See cs-rodes:0245 (OR27-2 R506 pp.559-561)."
+   }
+  ]
+ }
+]

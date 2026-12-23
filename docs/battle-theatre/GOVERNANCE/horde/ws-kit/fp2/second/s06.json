@@ -1,0 +1,927 @@
+[
+ {
+  "id": "cs-cav:0231",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0231",
+   "unit_id": "CS.CAV.6VA",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 3
+    },
+    "wounded": {
+     "total": 17
+    },
+    "missing": {},
+    "total": null,
+    "period": "1863-07-03"
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "cs-cav:0003",
+   "report_id": null,
+   "offset": 297692,
+   "quote": "The Seventh Virginia lost three killed and twenty-one wounded. The Sixth Virginia lost three killed and seventeen wounded.",
+   "note": "History of the Laurel Brigade on the fight at Fairfield, Pa., against the 6th United States Cavalry; the passage dates the fight by the artillery 'supporting Pickett in his desperate charge' two sentences later, which is 3 July 1863. The figure is that one day's fight, a component of the return for 1 to 3 July (OR27-2 p. 346), not a rival value of it. The Pickett words are not in the next sentence: two sentences later, at the head of the next page (p. 157), the text prints 'The roar of the artillery supporting Pickett in his desperate charge was still reverberating'; the sentence between them has Lee's attempt on Cemetery Hill.",
+   "anchor": [
+    {
+     "text": "Colonel Flournoy at the head",
+     "offset": 295566
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0231",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "note_not_rival_claim",
+    "what_is_wrong": "Note says the Laurel Brigade figure is 'a component of the return for 1 to 3 July (OR27-2 p. 346), not a rival value of it'. The OR27-2 p.346 row (scan read) gives 6th Va killed 4, wounded 19, captured/missing 5, and 7th Va 8/21/1 (12/40/6 totals); McClellan's 30 for the 7th (29 + 1 captured) equals 8+21+1, so the return counts the one fight at Fairfield (the brigade reached Cashtown on 3 July) and the Laurel Brigade's 3 killed (7th) and 3k/17w (6th) are rival figures for the same fight, not components",
+    "proposed_correction": "State in the note that the OR27-2 p.346 row (6th Va 4 killed, 19 wounded, 5 missing) and the Laurel Brigade statement may measure the same fight (the 7th Va aggregate 8+21+1 = 30 equals McClellan's thirty), and either add the OR row to the conflict key or drop 'not a rival value'; value (3 killed, 17 wounded) matches the print",
+    "source_passage_evidence": "Laurel Brigade p.156 (pdf 192, scan read): 'The Seventh Virginia lost three killed and twenty-one wounded. The Sixth Virginia lost three killed and seventeen wounded.'; Pickett words on p.157 (note right); OR27-2 p.346 scan (pdf 352) read by eye"
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0232",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0232",
+   "unit_id": "CS.CAV.7VA",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 3
+    },
+    "wounded": {
+     "total": 21
+    },
+    "missing": {},
+    "total": null,
+    "period": "1863-07-03"
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "cs-cav:0003",
+   "report_id": null,
+   "offset": 297692,
+   "quote": "The Seventh Virginia lost three killed and twenty-one wounded. The Sixth Virginia lost three killed and seventeen wounded.",
+   "conflict": {
+    "key": "cs.cav.7va|casualties|fairfield-3-july",
+    "alt": "A"
+   },
+   "note": "History of the Laurel Brigade on the fight at Fairfield, Pa., against the 6th United States Cavalry (the day is that of Pickett's charge, which the text gives two sentences later, at the head of the next page, p. 157). McClellan gives the 7th Virginia a loss of thirty men, one of them captured. The passage dates the fight by the artillery 'supporting Pickett in his desperate charge' two sentences later, which is 3 July 1863.",
+   "anchor": [
+    {
+     "text": "Marshall's Report. 156 A",
+     "offset": 295927
+    }
+   ],
+   "distinct_basis": "This line and the statement on OR27-2 p. 346 count different things (period 1863-07-03 against 1863-07-01/1863-07-03; kinds ['killed', 'wounded'] against ['killed', 'wounded', 'missing']), so their figures are not rival values of one quantity."
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0232",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "note_not_rival_claim",
+    "what_is_wrong": "distinct_basis says the OR27-2 p.346 statement counts a different thing (period 1-3 July, kinds incl. missing) so the figures are 'not rival values'. The p.346 scan row for the 7th Va prints killed 8, wounded 21, captured/missing 1 (total 30 = McClellan's thirty): the wounded figure (21) is identical to the Laurel Brigade's and the aggregate equals McClellan's figure for the Fairfield fight, so the killed figures 3 (Laurel Brigade) and 8 (OR) are rival values of one fight",
+    "proposed_correction": "Add the OR27-2 p.346 row (7th Va 8 killed, 21 wounded, 1 missing, total 30) to conflict key cs.cav.7va|casualties|fairfield-3-july as a third alternative or rewrite distinct_basis; value (3 killed, 21 wounded) matches the print",
+    "source_passage_evidence": "Laurel Brigade p.156 (pdf 192, scan read) three killed and twenty-one wounded; OR27-2 p.346 (pdf 352 scan crop): 7th Virginia 8 / 21 / 1, Jones' Brigade total 12 / 40 / 6"
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0172",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0172",
+   "unit_id": "cs-cav-jenkins-14va",
+   "field": "commander",
+   "value": {
+    "name": "James Cochrane",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1,
+    "note": "the volume spells the name Cochrane"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "cs-cav:0009",
+   "report_id": null,
+   "offset": 2153719,
+   "quote": "the Fourteenth Virginia cavalry regiment. Col. James Cochrane. This regiment was part of Jenkins' brigade",
+   "note": "Confederate Military History vol. 3, sketch of Captain E. E. Bouldin; the page is not given by the text file. The quote does not state the day; as_of is the span of the battle, 1 to 3 July 1863. The sketch does not date Colonel Cochrane's command: 1 to 3 July is the span of the battle read from outside the quote, and on 3 July the same sketch has Captain Bouldin commanding the regiment; the line is inferred. The text layer prints a full stop after 'regiment' where the scan (CMH vol. 3, pdf p. 803) prints a comma ('Fourteenth Virginia cavalry regiment, Col. James Cochrane.'); the quote keeps the layer's full stop.",
+   "waive_rules": {
+    "ASOF_WIDE": "the only day near the quote is July 3, 1863, for Captain Bouldin's command in the next sentence; the quote gives no day for Colonel Cochrane's command, so the range of the battle is kept"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0172",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "note_page_claim",
+    "what_is_wrong": "Note says 'the page is not given by the text file'. The text layer prints the running heads (the quote lies after the head 745 and before '746 CONFEDERATE MILITARY HISTORY'), and the scan (pdf 803) prints folio 745 at the head of the page that carries the quote. Value, tier and as_of are right (name, 'Col.', Cochrane read by eye on the scan; 3 July for Bouldin printed)",
+    "proposed_correction": "Replace the sentence by 'printed p. 745 (running head 745; pdf p. 803)'",
+    "source_passage_evidence": "CMH vol. 3 scan pdf 803 read at 300 dpi: 'the Fourteenth Virginia cavalry regiment, Col. James Cochrane.' (comma after regiment as the note says); 'On July 3, 1863, he commanded his regiment' (Bouldin); folio 745"
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0176",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0176",
+   "unit_id": "cs-cav-hampton-2sc",
+   "field": "commander",
+   "value": {
+    "name": "Lipscomb",
+    "rank": "Major",
+    "rank_printed": "Maj.",
+    "order": 2
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-06-09",
+   "source_id": "cs-cav:0011",
+   "report_id": null,
+   "offset": 600502,
+   "quote": "Major Lipscomb took command and drew off slowly toward Brandy Station",
+   "note": "Confederate Military History vol. 5 (South Carolina) on Brandy Station; Lipscomb signs the regiment's report of 11 June. The page before the quote (p. 259) prints 'On the morning of June 9th, Jones' cavalry brigade was covering Beverly ford' and p. 260 names the Second South Carolina, Col. M. C. Butler, with Major Lipscomb beside him; the quote names Major Lipscomb only, so the day and the regiment are read from that earlier text (and the regiment from Lipscomb's own report, OR27-2 R570). The sentence directly before the quote is the death of Farley ('he expired on the field'). as_of is 9 June (Brandy Station).",
+   "anchor": [
+    {
+     "text": "leaving the Second South Carolina, Col. M. C. Butler, to guard the station",
+     "offset": 596460
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0176",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_wrong_page",
+    "what_is_wrong": "Note: 'The page before the quote (p. 259) prints \"On the morning of June 9th ...\" and p. 260 names the Second South Carolina, Col. M. C. Butler, with Major Lipscomb beside him'. The quote is on p. 261 (scan pdf 275, folio 261); p. 259 is two pages before it, not 'the page before'. The Second South Carolina with 'Col. M. C. Butler' is named on p. 259 (the anchor, pdf 273), not p. 260; p. 260 (pdf 274) prints 'Colonel Butler's regiment' and 'Butler and Major Lipscomb resisted the attack', without the words Second South Carolina",
+    "proposed_correction": "Rewrite: quote on p. 261; p. 259 prints 'On the morning of June 9th' and 'leaving the Second South Carolina, Col. M. C. Butler, to guard the station' (the anchor); p. 260 prints 'Colonel Butler's regiment' and 'Butler and Major Lipscomb'; value (Major Lipscomb, order 2, 9 June) stands",
+    "source_passage_evidence": "CMH vol. 5 scan: pdf 273 head 259 (June 9th; 'leaving the Second South Carolina, Col. M. C. Butler'), pdf 274 head 260 (Butler and Major Lipscomb; no 'Second South Carolina'), pdf 275 head 261 (quote). Lipscomb report OR27-2 R570 p.731 'Near Brandy Station, Va., June 11, 1863' (checked)"
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0137",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0137",
+   "unit_id": "cs-2c-early-hays-5la",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "indifferently shod",
+      "item_id": null,
+      "share": null
+     },
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "a large number of the men being indifferently shod, and some barefooted"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588602,
+   "quote": "a large number of the men being indifferently shod, and some barefooted.",
+   "note": "Early, Autobiographical Sketch, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863: the sentence follows his remark on the brigade inspection reports of his own division (about one-third of the men without bayonets, 'and this deficiency existed in the rest of the army') and opens 'There was a very great deficiency in shoes for the infantry'. It names neither the division nor the army; it is read as the infantry of the army at the start of the campaign. It is not about this regiment; the regiment is inferred to share it.",
+   "waive_rules": {
+    "ASOF_WIDE": "the statement gives no day of its own; the days printed near it are 31 May (the return, four days before the movement began), 10 June (the division's report and the brigade inspection reports, p. 237) and 11 June (the next paragraph, when the march resumed); none dates the shortage, so the declared span 4 to 11 June (p. 236 to p. 238) is kept"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0137",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "waiver_wrong_page",
+    "what_is_wrong": "waive_rules.ASOF_WIDE ends '... so the declared span 4 to 11 June (p. 236 to p. 238) is kept'. The 4 June sentence ('On the 4th of June, Ewell's corps took up its line of march') is on p. 237 (scan pdf 285, folio 237); p. 236 is the chapter-opening page (pdf 284), which holds no 4 June sentence (it prints 'On the 30th of the month [May]'). The span is p. 237 to p. 238 (the shoes sentence is on p. 238, folio 238 read on the scan)",
+    "proposed_correction": "Change '(p. 236 to p. 238)' to '(p. 237 to p. 238)' in the waiver; value, tier and as_of are right (the quote 'a large number of the men being indifferently shod, and some barefooted' read on the scan, p.238)",
+    "source_passage_evidence": "Early scan pdf 284 (folio 236, chapter XXI head, no 4 June), pdf 285 (folio 237: 4th of June, 10th of June, 31st), pdf 286 (folio 238: bayonets, shoes, 11th of June); text layer misprints folios as '23C' and '233'"
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0140",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0140",
+   "unit_id": "cs-2c-early-hays-6la",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "indifferently shod",
+      "item_id": null,
+      "share": null
+     },
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "a large number of the men being indifferently shod, and some barefooted"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588602,
+   "quote": "a large number of the men being indifferently shod, and some barefooted.",
+   "note": "Early, Autobiographical Sketch, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863: the sentence follows his remark on the brigade inspection reports of his own division (about one-third of the men without bayonets, 'and this deficiency existed in the rest of the army') and opens 'There was a very great deficiency in shoes for the infantry'. It names neither the division nor the army; it is read as the infantry of the army at the start of the campaign. It is not about this regiment; the regiment is inferred to share it.",
+   "waive_rules": {
+    "ASOF_WIDE": "the statement gives no day of its own; the days printed near it are 31 May (the return, four days before the movement began), 10 June (the division's report and the brigade inspection reports, p. 237) and 11 June (the next paragraph, when the march resumed); none dates the shortage, so the declared span 4 to 11 June (p. 236 to p. 238) is kept"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0140",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "waiver_wrong_page",
+    "what_is_wrong": "waive_rules.ASOF_WIDE ends '... so the declared span 4 to 11 June (p. 236 to p. 238) is kept'. The 4 June sentence ('On the 4th of June, Ewell's corps took up its line of march') is on p. 237 (scan pdf 285, folio 237); p. 236 is the chapter-opening page (pdf 284), which holds no 4 June sentence (it prints 'On the 30th of the month [May]'). The span is p. 237 to p. 238 (the shoes sentence is on p. 238, folio 238 read on the scan)",
+    "proposed_correction": "Change '(p. 236 to p. 238)' to '(p. 237 to p. 238)' in the waiver; value, tier and as_of are right (the quote 'a large number of the men being indifferently shod, and some barefooted' read on the scan, p.238)",
+    "source_passage_evidence": "Early scan pdf 284 (folio 236, chapter XXI head, no 4 June), pdf 285 (folio 237: 4th of June, 10th of June, 31st), pdf 286 (folio 238: bayonets, shoes, 11th of June); text layer misprints folios as '23C' and '233'"
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0143",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0143",
+   "unit_id": "cs-2c-early-hays-7la",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "indifferently shod",
+      "item_id": null,
+      "share": null
+     },
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "a large number of the men being indifferently shod, and some barefooted"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588602,
+   "quote": "a large number of the men being indifferently shod, and some barefooted.",
+   "note": "Early, Autobiographical Sketch, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863: the sentence follows his remark on the brigade inspection reports of his own division (about one-third of the men without bayonets, 'and this deficiency existed in the rest of the army') and opens 'There was a very great deficiency in shoes for the infantry'. It names neither the division nor the army; it is read as the infantry of the army at the start of the campaign. It is not about this regiment; the regiment is inferred to share it.",
+   "waive_rules": {
+    "ASOF_WIDE": "the statement gives no day of its own; the days printed near it are 31 May (the return, four days before the movement began), 10 June (the division's report and the brigade inspection reports, p. 237) and 11 June (the next paragraph, when the march resumed); none dates the shortage, so the declared span 4 to 11 June (p. 236 to p. 238) is kept"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0143",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "waiver_wrong_page",
+    "what_is_wrong": "waive_rules.ASOF_WIDE ends '... so the declared span 4 to 11 June (p. 236 to p. 238) is kept'. The 4 June sentence ('On the 4th of June, Ewell's corps took up its line of march') is on p. 237 (scan pdf 285, folio 237); p. 236 is the chapter-opening page (pdf 284), which holds no 4 June sentence (it prints 'On the 30th of the month [May]'). The span is p. 237 to p. 238 (the shoes sentence is on p. 238, folio 238 read on the scan)",
+    "proposed_correction": "Change '(p. 236 to p. 238)' to '(p. 237 to p. 238)' in the waiver; value, tier and as_of are right (the quote 'a large number of the men being indifferently shod, and some barefooted' read on the scan, p.238)",
+    "source_passage_evidence": "Early scan pdf 284 (folio 236, chapter XXI head, no 4 June), pdf 285 (folio 237: 4th of June, 10th of June, 31st), pdf 286 (folio 238: bayonets, shoes, 11th of June); text layer misprints folios as '23C' and '233'"
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0146",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0146",
+   "unit_id": "cs-2c-early-hays-8la",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "indifferently shod",
+      "item_id": null,
+      "share": null
+     },
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "a large number of the men being indifferently shod, and some barefooted"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588602,
+   "quote": "a large number of the men being indifferently shod, and some barefooted.",
+   "note": "Early, Autobiographical Sketch, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863: the sentence follows his remark on the brigade inspection reports of his own division (about one-third of the men without bayonets, 'and this deficiency existed in the rest of the army') and opens 'There was a very great deficiency in shoes for the infantry'. It names neither the division nor the army; it is read as the infantry of the army at the start of the campaign. It is not about this regiment; the regiment is inferred to share it.",
+   "waive_rules": {
+    "ASOF_WIDE": "the statement gives no day of its own; the days printed near it are 31 May (the return, four days before the movement began), 10 June (the division's report and the brigade inspection reports, p. 237) and 11 June (the next paragraph, when the march resumed); none dates the shortage, so the declared span 4 to 11 June (p. 236 to p. 238) is kept"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0146",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "waiver_wrong_page",
+    "what_is_wrong": "waive_rules.ASOF_WIDE ends '... so the declared span 4 to 11 June (p. 236 to p. 238) is kept'. The 4 June sentence ('On the 4th of June, Ewell's corps took up its line of march') is on p. 237 (scan pdf 285, folio 237); p. 236 is the chapter-opening page (pdf 284), which holds no 4 June sentence (it prints 'On the 30th of the month [May]'). The span is p. 237 to p. 238 (the shoes sentence is on p. 238, folio 238 read on the scan)",
+    "proposed_correction": "Change '(p. 236 to p. 238)' to '(p. 237 to p. 238)' in the waiver; value, tier and as_of are right (the quote 'a large number of the men being indifferently shod, and some barefooted' read on the scan, p.238)",
+    "source_passage_evidence": "Early scan pdf 284 (folio 236, chapter XXI head, no 4 June), pdf 285 (folio 237: 4th of June, 10th of June, 31st), pdf 286 (folio 238: bayonets, shoes, 11th of June); text layer misprints folios as '23C' and '233'"
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0149",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0149",
+   "unit_id": "cs-2c-early-hays-9la",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "indifferently shod",
+      "item_id": null,
+      "share": null
+     },
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "a large number of the men being indifferently shod, and some barefooted"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588602,
+   "quote": "a large number of the men being indifferently shod, and some barefooted.",
+   "note": "Early, Autobiographical Sketch, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863: the sentence follows his remark on the brigade inspection reports of his own division (about one-third of the men without bayonets, 'and this deficiency existed in the rest of the army') and opens 'There was a very great deficiency in shoes for the infantry'. It names neither the division nor the army; it is read as the infantry of the army at the start of the campaign. It is not about this regiment; the regiment is inferred to share it.",
+   "waive_rules": {
+    "ASOF_WIDE": "the statement gives no day of its own; the days printed near it are 31 May (the return, four days before the movement began), 10 June (the division's report and the brigade inspection reports, p. 237) and 11 June (the next paragraph, when the march resumed); none dates the shortage, so the declared span 4 to 11 June (p. 236 to p. 238) is kept"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0149",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "waiver_wrong_page",
+    "what_is_wrong": "waive_rules.ASOF_WIDE ends '... so the declared span 4 to 11 June (p. 236 to p. 238) is kept'. The 4 June sentence ('On the 4th of June, Ewell's corps took up its line of march') is on p. 237 (scan pdf 285, folio 237); p. 236 is the chapter-opening page (pdf 284), which holds no 4 June sentence (it prints 'On the 30th of the month [May]'). The span is p. 237 to p. 238 (the shoes sentence is on p. 238, folio 238 read on the scan)",
+    "proposed_correction": "Change '(p. 236 to p. 238)' to '(p. 237 to p. 238)' in the waiver; value, tier and as_of are right (the quote 'a large number of the men being indifferently shod, and some barefooted' read on the scan, p.238)",
+    "source_passage_evidence": "Early scan pdf 284 (folio 236, chapter XXI head, no 4 June), pdf 285 (folio 237: 4th of June, 10th of June, 31st), pdf 286 (folio 238: bayonets, shoes, 11th of June); text layer misprints folios as '23C' and '233'"
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0152",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0152",
+   "unit_id": "cs-2c-early-smith-31va",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "indifferently shod",
+      "item_id": null,
+      "share": null
+     },
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "a large number of the men being indifferently shod, and some barefooted"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588602,
+   "quote": "a large number of the men being indifferently shod, and some barefooted.",
+   "note": "Early, Autobiographical Sketch, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863: the sentence follows his remark on the brigade inspection reports of his own division (about one-third of the men without bayonets, 'and this deficiency existed in the rest of the army') and opens 'There was a very great deficiency in shoes for the infantry'. It names neither the division nor the army; it is read as the infantry of the army at the start of the campaign. It is not about this regiment; the regiment is inferred to share it.",
+   "waive_rules": {
+    "ASOF_WIDE": "the statement gives no day of its own; the days printed near it are 31 May (the return, four days before the movement began), 10 June (the division's report and the brigade inspection reports, p. 237) and 11 June (the next paragraph, when the march resumed); none dates the shortage, so the declared span 4 to 11 June (p. 236 to p. 238) is kept"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0152",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "waiver_wrong_page",
+    "what_is_wrong": "waive_rules.ASOF_WIDE ends '... so the declared span 4 to 11 June (p. 236 to p. 238) is kept'. The 4 June sentence ('On the 4th of June, Ewell's corps took up its line of march') is on p. 237 (scan pdf 285, folio 237); p. 236 is the chapter-opening page (pdf 284), which holds no 4 June sentence (it prints 'On the 30th of the month [May]'). The span is p. 237 to p. 238 (the shoes sentence is on p. 238, folio 238 read on the scan)",
+    "proposed_correction": "Change '(p. 236 to p. 238)' to '(p. 237 to p. 238)' in the waiver; value, tier and as_of are right (the quote 'a large number of the men being indifferently shod, and some barefooted' read on the scan, p.238)",
+    "source_passage_evidence": "Early scan pdf 284 (folio 236, chapter XXI head, no 4 June), pdf 285 (folio 237: 4th of June, 10th of June, 31st), pdf 286 (folio 238: bayonets, shoes, 11th of June); text layer misprints folios as '23C' and '233'"
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0155",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0155",
+   "unit_id": "cs-2c-early-smith-49va",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "indifferently shod",
+      "item_id": null,
+      "share": null
+     },
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "a large number of the men being indifferently shod, and some barefooted"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588602,
+   "quote": "a large number of the men being indifferently shod, and some barefooted.",
+   "note": "Early, Autobiographical Sketch, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863: the sentence follows his remark on the brigade inspection reports of his own division (about one-third of the men without bayonets, 'and this deficiency existed in the rest of the army') and opens 'There was a very great deficiency in shoes for the infantry'. It names neither the division nor the army; it is read as the infantry of the army at the start of the campaign. It is not about this regiment; the regiment is inferred to share it.",
+   "waive_rules": {
+    "ASOF_WIDE": "the statement gives no day of its own; the days printed near it are 31 May (the return, four days before the movement began), 10 June (the division's report and the brigade inspection reports, p. 237) and 11 June (the next paragraph, when the march resumed); none dates the shortage, so the declared span 4 to 11 June (p. 236 to p. 238) is kept"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0155",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "waiver_wrong_page",
+    "what_is_wrong": "waive_rules.ASOF_WIDE ends '... so the declared span 4 to 11 June (p. 236 to p. 238) is kept'. The 4 June sentence ('On the 4th of June, Ewell's corps took up its line of march') is on p. 237 (scan pdf 285, folio 237); p. 236 is the chapter-opening page (pdf 284), which holds no 4 June sentence (it prints 'On the 30th of the month [May]'). The span is p. 237 to p. 238 (the shoes sentence is on p. 238, folio 238 read on the scan)",
+    "proposed_correction": "Change '(p. 236 to p. 238)' to '(p. 237 to p. 238)' in the waiver; value, tier and as_of are right (the quote 'a large number of the men being indifferently shod, and some barefooted' read on the scan, p.238)",
+    "source_passage_evidence": "Early scan pdf 284 (folio 236, chapter XXI head, no 4 June), pdf 285 (folio 237: 4th of June, 10th of June, 31st), pdf 286 (folio 238: bayonets, shoes, 11th of June); text layer misprints folios as '23C' and '233'"
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0158",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0158",
+   "unit_id": "cs-2c-early-smith-52va",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "indifferently shod",
+      "item_id": null,
+      "share": null
+     },
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "a large number of the men being indifferently shod, and some barefooted"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588602,
+   "quote": "a large number of the men being indifferently shod, and some barefooted.",
+   "note": "Early, Autobiographical Sketch, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863: the sentence follows his remark on the brigade inspection reports of his own division (about one-third of the men without bayonets, 'and this deficiency existed in the rest of the army') and opens 'There was a very great deficiency in shoes for the infantry'. It names neither the division nor the army; it is read as the infantry of the army at the start of the campaign. It is not about this regiment; the regiment is inferred to share it.",
+   "waive_rules": {
+    "ASOF_WIDE": "the statement gives no day of its own; the days printed near it are 31 May (the return, four days before the movement began), 10 June (the division's report and the brigade inspection reports, p. 237) and 11 June (the next paragraph, when the march resumed); none dates the shortage, so the declared span 4 to 11 June (p. 236 to p. 238) is kept"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0158",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "waiver_wrong_page",
+    "what_is_wrong": "waive_rules.ASOF_WIDE ends '... so the declared span 4 to 11 June (p. 236 to p. 238) is kept'. The 4 June sentence ('On the 4th of June, Ewell's corps took up its line of march') is on p. 237 (scan pdf 285, folio 237); p. 236 is the chapter-opening page (pdf 284), which holds no 4 June sentence (it prints 'On the 30th of the month [May]'). The span is p. 237 to p. 238 (the shoes sentence is on p. 238, folio 238 read on the scan)",
+    "proposed_correction": "Change '(p. 236 to p. 238)' to '(p. 237 to p. 238)' in the waiver; value, tier and as_of are right (the quote 'a large number of the men being indifferently shod, and some barefooted' read on the scan, p.238)",
+    "source_passage_evidence": "Early scan pdf 284 (folio 236, chapter XXI head, no 4 June), pdf 285 (folio 237: 4th of June, 10th of June, 31st), pdf 286 (folio 238: bayonets, shoes, 11th of June); text layer misprints folios as '23C' and '233'"
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0161",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0161",
+   "unit_id": "cs-2c-early-hoke-6nc",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "indifferently shod",
+      "item_id": null,
+      "share": null
+     },
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "a large number of the men being indifferently shod, and some barefooted"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588602,
+   "quote": "a large number of the men being indifferently shod, and some barefooted.",
+   "note": "Early, Autobiographical Sketch, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863: the sentence follows his remark on the brigade inspection reports of his own division (about one-third of the men without bayonets, 'and this deficiency existed in the rest of the army') and opens 'There was a very great deficiency in shoes for the infantry'. It names neither the division nor the army; it is read as the infantry of the army at the start of the campaign. It is not about this regiment; the regiment is inferred to share it.",
+   "waive_rules": {
+    "ASOF_WIDE": "the statement gives no day of its own; the days printed near it are 31 May (the return, four days before the movement began), 10 June (the division's report and the brigade inspection reports, p. 237) and 11 June (the next paragraph, when the march resumed); none dates the shortage, so the declared span 4 to 11 June (p. 236 to p. 238) is kept"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0161",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "waiver_wrong_page",
+    "what_is_wrong": "waive_rules.ASOF_WIDE ends '... so the declared span 4 to 11 June (p. 236 to p. 238) is kept'. The 4 June sentence ('On the 4th of June, Ewell's corps took up its line of march') is on p. 237 (scan pdf 285, folio 237); p. 236 is the chapter-opening page (pdf 284), which holds no 4 June sentence (it prints 'On the 30th of the month [May]'). The span is p. 237 to p. 238 (the shoes sentence is on p. 238, folio 238 read on the scan)",
+    "proposed_correction": "Change '(p. 236 to p. 238)' to '(p. 237 to p. 238)' in the waiver; value, tier and as_of are right (the quote 'a large number of the men being indifferently shod, and some barefooted' read on the scan, p.238)",
+    "source_passage_evidence": "Early scan pdf 284 (folio 236, chapter XXI head, no 4 June), pdf 285 (folio 237: 4th of June, 10th of June, 31st), pdf 286 (folio 238: bayonets, shoes, 11th of June); text layer misprints folios as '23C' and '233'"
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0164",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0164",
+   "unit_id": "cs-2c-early-hoke-21nc",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "indifferently shod",
+      "item_id": null,
+      "share": null
+     },
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "a large number of the men being indifferently shod, and some barefooted"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588602,
+   "quote": "a large number of the men being indifferently shod, and some barefooted.",
+   "note": "Early, Autobiographical Sketch, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863: the sentence follows his remark on the brigade inspection reports of his own division (about one-third of the men without bayonets, 'and this deficiency existed in the rest of the army') and opens 'There was a very great deficiency in shoes for the infantry'. It names neither the division nor the army; it is read as the infantry of the army at the start of the campaign. It is not about this regiment; the regiment is inferred to share it.",
+   "waive_rules": {
+    "ASOF_WIDE": "the statement gives no day of its own; the days printed near it are 31 May (the return, four days before the movement began), 10 June (the division's report and the brigade inspection reports, p. 237) and 11 June (the next paragraph, when the march resumed); none dates the shortage, so the declared span 4 to 11 June (p. 236 to p. 238) is kept"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0164",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "waiver_wrong_page",
+    "what_is_wrong": "waive_rules.ASOF_WIDE ends '... so the declared span 4 to 11 June (p. 236 to p. 238) is kept'. The 4 June sentence ('On the 4th of June, Ewell's corps took up its line of march') is on p. 237 (scan pdf 285, folio 237); p. 236 is the chapter-opening page (pdf 284), which holds no 4 June sentence (it prints 'On the 30th of the month [May]'). The span is p. 237 to p. 238 (the shoes sentence is on p. 238, folio 238 read on the scan)",
+    "proposed_correction": "Change '(p. 236 to p. 238)' to '(p. 237 to p. 238)' in the waiver; value, tier and as_of are right (the quote 'a large number of the men being indifferently shod, and some barefooted' read on the scan, p.238)",
+    "source_passage_evidence": "Early scan pdf 284 (folio 236, chapter XXI head, no 4 June), pdf 285 (folio 237: 4th of June, 10th of June, 31st), pdf 286 (folio 238: bayonets, shoes, 11th of June); text layer misprints folios as '23C' and '233'"
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0167",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0167",
+   "unit_id": "cs-2c-early-hoke-57nc",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "indifferently shod",
+      "item_id": null,
+      "share": null
+     },
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "a large number of the men being indifferently shod, and some barefooted"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588602,
+   "quote": "a large number of the men being indifferently shod, and some barefooted.",
+   "note": "Early, Autobiographical Sketch, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863: the sentence follows his remark on the brigade inspection reports of his own division (about one-third of the men without bayonets, 'and this deficiency existed in the rest of the army') and opens 'There was a very great deficiency in shoes for the infantry'. It names neither the division nor the army; it is read as the infantry of the army at the start of the campaign. It is not about this regiment; the regiment is inferred to share it.",
+   "waive_rules": {
+    "ASOF_WIDE": "the statement gives no day of its own; the days printed near it are 31 May (the return, four days before the movement began), 10 June (the division's report and the brigade inspection reports, p. 237) and 11 June (the next paragraph, when the march resumed); none dates the shortage, so the declared span 4 to 11 June (p. 236 to p. 238) is kept"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0167",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "waiver_wrong_page",
+    "what_is_wrong": "waive_rules.ASOF_WIDE ends '... so the declared span 4 to 11 June (p. 236 to p. 238) is kept'. The 4 June sentence ('On the 4th of June, Ewell's corps took up its line of march') is on p. 237 (scan pdf 285, folio 237); p. 236 is the chapter-opening page (pdf 284), which holds no 4 June sentence (it prints 'On the 30th of the month [May]'). The span is p. 237 to p. 238 (the shoes sentence is on p. 238, folio 238 read on the scan)",
+    "proposed_correction": "Change '(p. 236 to p. 238)' to '(p. 237 to p. 238)' in the waiver; value, tier and as_of are right (the quote 'a large number of the men being indifferently shod, and some barefooted' read on the scan, p.238)",
+    "source_passage_evidence": "Early scan pdf 284 (folio 236, chapter XXI head, no 4 June), pdf 285 (folio 237: 4th of June, 10th of June, 31st), pdf 286 (folio 238: bayonets, shoes, 11th of June); text layer misprints folios as '23C' and '233'"
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0170",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0170",
+   "unit_id": "cs-2c-early-gordon-13ga",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "indifferently shod",
+      "item_id": null,
+      "share": null
+     },
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "a large number of the men being indifferently shod, and some barefooted"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588602,
+   "quote": "a large number of the men being indifferently shod, and some barefooted.",
+   "note": "Early, Autobiographical Sketch, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863: the sentence follows his remark on the brigade inspection reports of his own division (about one-third of the men without bayonets, 'and this deficiency existed in the rest of the army') and opens 'There was a very great deficiency in shoes for the infantry'. It names neither the division nor the army; it is read as the infantry of the army at the start of the campaign. It is not about this regiment; the regiment is inferred to share it.",
+   "waive_rules": {
+    "ASOF_WIDE": "the statement gives no day of its own; the days printed near it are 31 May (the return, four days before the movement began), 10 June (the division's report and the brigade inspection reports, p. 237) and 11 June (the next paragraph, when the march resumed); none dates the shortage, so the declared span 4 to 11 June (p. 236 to p. 238) is kept"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0170",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "waiver_wrong_page",
+    "what_is_wrong": "waive_rules.ASOF_WIDE ends '... so the declared span 4 to 11 June (p. 236 to p. 238) is kept'. The 4 June sentence ('On the 4th of June, Ewell's corps took up its line of march') is on p. 237 (scan pdf 285, folio 237); p. 236 is the chapter-opening page (pdf 284), which holds no 4 June sentence (it prints 'On the 30th of the month [May]'). The span is p. 237 to p. 238 (the shoes sentence is on p. 238, folio 238 read on the scan)",
+    "proposed_correction": "Change '(p. 236 to p. 238)' to '(p. 237 to p. 238)' in the waiver; value, tier and as_of are right (the quote 'a large number of the men being indifferently shod, and some barefooted' read on the scan, p.238)",
+    "source_passage_evidence": "Early scan pdf 284 (folio 236, chapter XXI head, no 4 June), pdf 285 (folio 237: 4th of June, 10th of June, 31st), pdf 286 (folio 238: bayonets, shoes, 11th of June); text layer misprints folios as '23C' and '233'"
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0173",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0173",
+   "unit_id": "cs-2c-early-gordon-26ga",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "indifferently shod",
+      "item_id": null,
+      "share": null
+     },
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "a large number of the men being indifferently shod, and some barefooted"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588602,
+   "quote": "a large number of the men being indifferently shod, and some barefooted.",
+   "note": "Early, Autobiographical Sketch, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863: the sentence follows his remark on the brigade inspection reports of his own division (about one-third of the men without bayonets, 'and this deficiency existed in the rest of the army') and opens 'There was a very great deficiency in shoes for the infantry'. It names neither the division nor the army; it is read as the infantry of the army at the start of the campaign. It is not about this regiment; the regiment is inferred to share it.",
+   "waive_rules": {
+    "ASOF_WIDE": "the statement gives no day of its own; the days printed near it are 31 May (the return, four days before the movement began), 10 June (the division's report and the brigade inspection reports, p. 237) and 11 June (the next paragraph, when the march resumed); none dates the shortage, so the declared span 4 to 11 June (p. 236 to p. 238) is kept"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0173",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "waiver_wrong_page",
+    "what_is_wrong": "waive_rules.ASOF_WIDE ends '... so the declared span 4 to 11 June (p. 236 to p. 238) is kept'. The 4 June sentence ('On the 4th of June, Ewell's corps took up its line of march') is on p. 237 (scan pdf 285, folio 237); p. 236 is the chapter-opening page (pdf 284), which holds no 4 June sentence (it prints 'On the 30th of the month [May]'). The span is p. 237 to p. 238 (the shoes sentence is on p. 238, folio 238 read on the scan)",
+    "proposed_correction": "Change '(p. 236 to p. 238)' to '(p. 237 to p. 238)' in the waiver; value, tier and as_of are right (the quote 'a large number of the men being indifferently shod, and some barefooted' read on the scan, p.238)",
+    "source_passage_evidence": "Early scan pdf 284 (folio 236, chapter XXI head, no 4 June), pdf 285 (folio 237: 4th of June, 10th of June, 31st), pdf 286 (folio 238: bayonets, shoes, 11th of June); text layer misprints folios as '23C' and '233'"
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0176",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0176",
+   "unit_id": "cs-2c-early-gordon-31ga",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "indifferently shod",
+      "item_id": null,
+      "share": null
+     },
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "a large number of the men being indifferently shod, and some barefooted"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588602,
+   "quote": "a large number of the men being indifferently shod, and some barefooted.",
+   "note": "Early, Autobiographical Sketch, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863: the sentence follows his remark on the brigade inspection reports of his own division (about one-third of the men without bayonets, 'and this deficiency existed in the rest of the army') and opens 'There was a very great deficiency in shoes for the infantry'. It names neither the division nor the army; it is read as the infantry of the army at the start of the campaign. It is not about this regiment; the regiment is inferred to share it.",
+   "waive_rules": {
+    "ASOF_WIDE": "the statement gives no day of its own; the days printed near it are 31 May (the return, four days before the movement began), 10 June (the division's report and the brigade inspection reports, p. 237) and 11 June (the next paragraph, when the march resumed); none dates the shortage, so the declared span 4 to 11 June (p. 236 to p. 238) is kept"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0176",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "waiver_wrong_page",
+    "what_is_wrong": "waive_rules.ASOF_WIDE ends '... so the declared span 4 to 11 June (p. 236 to p. 238) is kept'. The 4 June sentence ('On the 4th of June, Ewell's corps took up its line of march') is on p. 237 (scan pdf 285, folio 237); p. 236 is the chapter-opening page (pdf 284), which holds no 4 June sentence (it prints 'On the 30th of the month [May]'). The span is p. 237 to p. 238 (the shoes sentence is on p. 238, folio 238 read on the scan)",
+    "proposed_correction": "Change '(p. 236 to p. 238)' to '(p. 237 to p. 238)' in the waiver; value, tier and as_of are right (the quote 'a large number of the men being indifferently shod, and some barefooted' read on the scan, p.238)",
+    "source_passage_evidence": "Early scan pdf 284 (folio 236, chapter XXI head, no 4 June), pdf 285 (folio 237: 4th of June, 10th of June, 31st), pdf 286 (folio 238: bayonets, shoes, 11th of June); text layer misprints folios as '23C' and '233'"
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0179",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0179",
+   "unit_id": "cs-2c-early-gordon-38ga",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "indifferently shod",
+      "item_id": null,
+      "share": null
+     },
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "a large number of the men being indifferently shod, and some barefooted"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588602,
+   "quote": "a large number of the men being indifferently shod, and some barefooted.",
+   "note": "Early, Autobiographical Sketch, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863: the sentence follows his remark on the brigade inspection reports of his own division (about one-third of the men without bayonets, 'and this deficiency existed in the rest of the army') and opens 'There was a very great deficiency in shoes for the infantry'. It names neither the division nor the army; it is read as the infantry of the army at the start of the campaign. It is not about this regiment; the regiment is inferred to share it.",
+   "waive_rules": {
+    "ASOF_WIDE": "the statement gives no day of its own; the days printed near it are 31 May (the return, four days before the movement began), 10 June (the division's report and the brigade inspection reports, p. 237) and 11 June (the next paragraph, when the march resumed); none dates the shortage, so the declared span 4 to 11 June (p. 236 to p. 238) is kept"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0179",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "waiver_wrong_page",
+    "what_is_wrong": "waive_rules.ASOF_WIDE ends '... so the declared span 4 to 11 June (p. 236 to p. 238) is kept'. The 4 June sentence ('On the 4th of June, Ewell's corps took up its line of march') is on p. 237 (scan pdf 285, folio 237); p. 236 is the chapter-opening page (pdf 284), which holds no 4 June sentence (it prints 'On the 30th of the month [May]'). The span is p. 237 to p. 238 (the shoes sentence is on p. 238, folio 238 read on the scan)",
+    "proposed_correction": "Change '(p. 236 to p. 238)' to '(p. 237 to p. 238)' in the waiver; value, tier and as_of are right (the quote 'a large number of the men being indifferently shod, and some barefooted' read on the scan, p.238)",
+    "source_passage_evidence": "Early scan pdf 284 (folio 236, chapter XXI head, no 4 June), pdf 285 (folio 237: 4th of June, 10th of June, 31st), pdf 286 (folio 238: bayonets, shoes, 11th of June); text layer misprints folios as '23C' and '233'"
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0182",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0182",
+   "unit_id": "cs-2c-early-gordon-60ga",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "indifferently shod",
+      "item_id": null,
+      "share": null
+     },
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "a large number of the men being indifferently shod, and some barefooted"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588602,
+   "quote": "a large number of the men being indifferently shod, and some barefooted.",
+   "note": "Early, Autobiographical Sketch, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863: the sentence follows his remark on the brigade inspection reports of his own division (about one-third of the men without bayonets, 'and this deficiency existed in the rest of the army') and opens 'There was a very great deficiency in shoes for the infantry'. It names neither the division nor the army; it is read as the infantry of the army at the start of the campaign. It is not about this regiment; the regiment is inferred to share it.",
+   "waive_rules": {
+    "ASOF_WIDE": "the statement gives no day of its own; the days printed near it are 31 May (the return, four days before the movement began), 10 June (the division's report and the brigade inspection reports, p. 237) and 11 June (the next paragraph, when the march resumed); none dates the shortage, so the declared span 4 to 11 June (p. 236 to p. 238) is kept"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0182",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "waiver_wrong_page",
+    "what_is_wrong": "waive_rules.ASOF_WIDE ends '... so the declared span 4 to 11 June (p. 236 to p. 238) is kept'. The 4 June sentence ('On the 4th of June, Ewell's corps took up its line of march') is on p. 237 (scan pdf 285, folio 237); p. 236 is the chapter-opening page (pdf 284), which holds no 4 June sentence (it prints 'On the 30th of the month [May]'). The span is p. 237 to p. 238 (the shoes sentence is on p. 238, folio 238 read on the scan)",
+    "proposed_correction": "Change '(p. 236 to p. 238)' to '(p. 237 to p. 238)' in the waiver; value, tier and as_of are right (the quote 'a large number of the men being indifferently shod, and some barefooted' read on the scan, p.238)",
+    "source_passage_evidence": "Early scan pdf 284 (folio 236, chapter XXI head, no 4 June), pdf 285 (folio 237: 4th of June, 10th of June, 31st), pdf 286 (folio 238: bayonets, shoes, 11th of June); text layer misprints folios as '23C' and '233'"
+   }
+  ]
+ }
+]

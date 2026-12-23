@@ -1,0 +1,1113 @@
+[
+ {
+  "id": "us-art-corps:0208",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0208",
+   "unit_id": "us-5c-art-5usi",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": null,
+    "period": "1863-07-02",
+    "scope": "battery",
+    "combined": [
+     {
+      "kinds": [
+       "killed",
+       "wounded",
+       "missing"
+      ],
+      "total": 22,
+      "officers": 1,
+      "enlisted": 21
+     }
+    ]
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R221",
+   "printed_page": 661,
+   "offset": 2318082,
+   "quote": "The battery lost in killed, wounded, and missing, 1 officer and 21 men, a list of which is herewith inclosed;",
+   "note": "Captain Martin's report; the return gives 22, the same total. The quote gives no day for the loss. Martin prints Battery I, Fifth United States, 'placed in position by some unknown officer of the Third Corps', its commander wounded 'in the opening of the engagement' (p. 660), and, for the 3d instant, only that the battery 'was reported unserviceable' and sent to Westminster (p. 661); the report prints no fight of the battery on the 3d, so the day, 2 July 1863, is read from those passages and the line is inferred.",
+   "anchor": [
+    {
+     "text": "Md., where Lieutenant MacConnell received orders from",
+     "offset": 2317913
+    },
+    {
+     "text": "On the 3d instant, the section in reserve was posted on the slope of the hill between Battery D, Fifth U.",
+     "offset": 2319259
+    },
+    {
+     "text": "Revised report of casualties in the Artillery Brigade, Fifth Corps, at the battle of Gettysburg, Pa., July 2 and 3: Killed, 9; wounded, 33, and missing, 2.",
+     "offset": 2320777
+    }
+   ],
+   "waive_rules": {
+    "ASOF_NARROW": "The anchor 'July 2 and 3' heads the revised casualty total of the whole artillery brigade, not this battery's day; Martin prints the battery placed in position and its commander wounded on the 2d and, for the 3d, only that it was reported unserviceable and sent away."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0208",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "anchor_other_unit",
+    "what_is_wrong": "The second anchor ('On the 3d instant, the section in reserve was posted on the slope of the hill between Battery D, Fifth U. S.', offset 2319259) is the sentence of the paragraph of Battery L, First Ohio Artillery (Capt. Gibbs), not of Battery I, Fifth United States; the sentence on Battery I's 3 July ('On the 3d instant [layer 'tlieSd'], the battery was reported unserviceable') stands before the quote and is what the note cites. The anchor was evidently chosen because the layer misprints 'tlieSd'. A sentence of another unit stands as an anchor of this line. Value, tier, day and note are right (Battery I's engagement on 2 July, Watson wounded 'in the opening of the engagement', unserviceable on the 3d, 1 officer and 21 men = the return's 22).",
+    "proposed_correction": "Drop the Battery L anchor; anchor the Battery I sentence on the 3d with the scan's reading (layer 'tlieSd' needs an image_read or a waiver) or state in the note that the layer misprints it.",
+    "source_passage_evidence": "OR27-1-R221 pp. 660-661: offsets 2317643 ('On tlieSd instant, the battery was reported unserviceable') and 2318300-2319500 (Battery L, First Ohio paragraph containing the anchor)."
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0230",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0230",
+   "unit_id": "us-5c-art-5usi",
+   "field": "horses",
+   "value": {
+    "present": null,
+    "serviceable": null,
+    "unserviceable": null,
+    "lost": 41,
+    "killed": null,
+    "note": "the report says the battery lost 41 horses without saying killed or wounded"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R221",
+   "printed_page": 661,
+   "offset": 2318211,
+   "quote": "also 41 horses.",
+   "note": "Captain Martin's report on Battery I, Fifth United States. The quote gives no day for the loss. Martin prints the battery 'placed in position by some unknown officer of the Third Corps', its commander wounded 'in the opening of the engagement' (p. 660), and, for the 3d instant, only that the battery 'was reported unserviceable' and sent to Westminster (p. 661); the report prints no fight of the battery on the 3d, so the day, 2 July 1863, is read from those passages and the line is inferred.",
+   "anchor": [
+    {
+     "text": "Md., where Lieutenant MacConnell received orders from",
+     "offset": 2317913
+    },
+    {
+     "text": "On the 3d instant, the section in reserve was posted on the slope of the hill between Battery D, Fifth U.",
+     "offset": 2319259
+    },
+    {
+     "text": "Revised report of casualties in the Artillery Brigade, Fifth Corps, at the battle of Gettysburg, Pa., July 2 and 3: Killed, 9; wounded, 33, and missing, 2.",
+     "offset": 2320777
+    }
+   ],
+   "waive_rules": {
+    "ASOF_NARROW": "The anchor 'July 2 and 3' heads the revised casualty total of the whole artillery brigade, not this battery's day; Martin prints the battery placed in position and its commander wounded on the 2d and, for the 3d, only that it was reported unserviceable and sent away."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0230",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "anchor_other_unit",
+    "what_is_wrong": "Same fault as us-art-corps:0208: the second anchor (offset 2319259, 'On the 3d instant, the section in reserve was posted ... between Battery D, Fifth U. S.') is a sentence of Battery L, First Ohio Artillery's paragraph, not of Battery I, Fifth United States. Value, tier, day and note otherwise match the print.",
+    "proposed_correction": "Drop that anchor (see 0208).",
+    "source_passage_evidence": "OR27-1-R221 p. 661 offsets 2317643 and 2318300-2319500; 'also 41 horses' at 2318211."
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0209",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0209",
+   "unit_id": "us-5c-art-1ohl",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {
+     "total": 2
+    },
+    "missing": {},
+    "total": null,
+    "period": "1863-07-02/1863-07-03",
+    "scope": "battery"
+   },
+   "basis": "report_statement",
+   "tier": "documented",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R221",
+   "printed_page": 661,
+   "offset": 2319580,
+   "quote": "The battery lost 2 men severely wounded;",
+   "note": "Captain Martin's report; the return gives 2, the same.",
+   "anchor": [
+    {
+     "text": "tered the field between 4 and 5 p. m. on the 2d instant, three batteries in rear of the First Divi",
+     "offset": 2312134
+    },
+    {
+     "text": "Capt. F. C. Gibbs, moved up to",
+     "offset": 2318377
+    },
+    {
+     "text": "This battery did not open upon the enemy on the 3d instant, they being out of range of light 12-pounder guns.",
+     "offset": 2319449
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0209",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "day_too_wide",
+    "what_is_wrong": "as_of 1863-07-02/07-03, documented. The sentence immediately before the quote reads 'On the 3d instant, the section in reserve was posted ... This battery did not open upon the enemy on the 3d instant, they being out of range of light 12-pounder guns', and the only engagement printed for the battery is the two sections that 'opened upon the enemy, when he advanced upon our lines' on the 2d. Four sibling lines of the same report (us-art-corps:0207, 0208, 0228, 0230: Batteries C Massachusetts and I Fifth United States) were narrowed to 2 July on the same kind of evidence; this battery's lines were left at the span 2-3 July. A careful historian would carry the loss on 2 July (or state why 3 July stays).",
+    "proposed_correction": "Narrow as_of to 1863-07-02 (inferred, the day from 'when he advanced upon our lines' on the 2d and the printed non-firing of the 3d), or keep the span and say in the note that the report prints the battery's fire only on the 2d.",
+    "source_passage_evidence": "OR27-1-R221 p. 661 offsets 2318377-2319700: 'Battery L, First Ohio Artillery, Capt. F. C. Gibbs, moved up to the field ... The two sections posted in front opened upon the enemy, when he advanced upon our lines ... On the 3d instant ... This battery did not open upon the enemy on the 3d instant ... The battery lost 2 men severely wounded; also 1 horse killed and 4 wounded.'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0229",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0229",
+   "unit_id": "us-5c-art-1ohl",
+   "field": "horses",
+   "value": {
+    "present": null,
+    "serviceable": null,
+    "unserviceable": null,
+    "lost": null,
+    "killed": 1,
+    "note": "4 horses wounded"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R221",
+   "printed_page": 661,
+   "offset": 2319628,
+   "quote": "also 1 horse killed and 4 wounded.",
+   "note": "Captain Martin's report. The quote names neither the battery nor a day: the anchors name the arrival of the Fifth Corps artillery on 'the 2d instant' and the battery's position on the 3d, and the unit is named in the opening words of the battery's paragraph ('Battery L, First Ohio Artillery, Capt. F. C. Gibbs, moved up to the field in rear of the Second Division', about 1,240 characters before the quote); the unit and the days are read from other sentences of the report, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "tered the field between 4 and 5 p. m. on the 2d instant, three batteries in rear of the First Divi",
+     "offset": 2312134
+    },
+    {
+     "text": "C. Gibbs, moved up to",
+     "offset": 2318388
+    },
+    {
+     "text": "This battery did not open upon the enemy on the 3d instant, they being out of range of light 12-pounder guns.",
+     "offset": 2319449
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0229",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "day_too_wide",
+    "what_is_wrong": "Same as us-art-corps:0209 (same paragraph, same sentence pair): the span 2-3 July of the horses of Battery L, First Ohio, although the report prints that the battery did not fire on the 3d and only the 2d's action; siblings narrowed to 2 July.",
+    "proposed_correction": "Narrow to 1863-07-02 or state in the note that the report prints the fire only on the 2d.",
+    "source_passage_evidence": "OR27-1-R221 p. 661 offsets 2318377-2319700."
+   }
+  ]
+ },
+ {
+  "id": "us-12c:0167",
+  "line": {
+   "type": "evidence",
+   "id": "us-12c:0167",
+   "unit_id": "us-12c-2d-greene-60ny",
+   "field": "strength",
+   "value": {
+    "low": 255,
+    "high": 255,
+    "men": "enlisted_only",
+    "scope": "regiment",
+    "enlisted": 255,
+    "officers": 18
+   },
+   "basis": "taken_into_action",
+   "tier": "documented",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R308",
+   "printed_page": 861,
+   "offset": 3032299,
+   "quote": "There was occasional firing by our regimental line until the break of day, July 3, when, with the exception of a reply to rebel sharpshooters, the firing ceased. We could then see large numbers of theenemy's dead within less than 50 feet of our line. My men numbered 255 and 16 line officers, 1 adjutant, 1 field officer (Lieutenant-Colonel Redington on July 2 being brigade officer of the day, but after the picket and skirmishers came in did not report tome during the engagement, only",
+   "note": "Godard's report: 255 men, 16 line officers, the adjutant and one field officer (Lieutenant-Colonel Redington, who was brigade officer of the day, did not report to him during the engagement). The report is headed \"at the battle of Gettysburg, Pa., July 2 and 3\" and begins with the regiment in line of battle on July 2 at about 6 a.m.; the sentence gives the men who numbered at that time, so as_of is 2 to 3 July 1863. The officers entered are the 16 line officers, the adjutant and one field officer.",
+   "anchor": [
+    {
+     "text": "condition of the Sixtieth Regiment New York Volunteers, under my",
+     "offset": 3029065
+    }
+   ],
+   "waive_numbers": "18 is the sum of the 16 line officers, 1 adjutant and 1 field officer that the report prints apart; it states no total of officers"
+  },
+  "first_readings": [
+   {
+    "id": "us-12c:0167",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "basis_kind_not_printed",
+    "what_is_wrong": "basis is taken_into_action although the quote prints only 'My men numbered 255 ...' (no 'went into action'/'entered the engagement'); DEC-QC27B-BASISKIND types a 'numbered' statement that does not name its kind as estimate_in_report with a note that the kind is not named (cf. us-11c:0170 whose sentence prints 'entered the engagement'). The note also omits the rest of the parenthesis ('only being at the rear of the regiment late in the morning of the 3d') and the quote reads 'tome' for the print 'to me' (line-break join).",
+    "proposed_correction": "basis estimate_in_report (or an anchor with the printed kind) and a value.note/note saying the report does not name the kind of figure; keep as_of 2-3 July; note to say Redington was at the rear of the regiment late in the morning of the 3d",
+    "source_passage_evidence": "Scan p.861 read: 'My men numbered 255 and 16 line officers, 1 adjutant, 1 field officer (Lieutenant-Colonel Redington on July 2 being brigade officer of the day, but after the picket and skirmishers came in did not report to me during the engagement, only being at the rear of the regiment late in the morning of the 3d).' Report heading 'at the battle of Gettysburg, Pa., July 2 and 3' (Godard, No. 308, July 4). Figures read correctly; the sentence says 'numbered' and never says the men were taken into action."
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0211",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0211",
+   "unit_id": "us-art-reserve-mcgilvery-pac",
+   "field": "horses",
+   "value": {
+    "present": null,
+    "serviceable": null,
+    "unserviceable": null,
+    "lost": 18,
+    "killed": null,
+    "note": "killed and wounded together; one more horse, the captain's, was shot under him"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R323",
+   "printed_page": 890,
+   "offset": 3141169,
+   "quote": "Had also 1 horse shot under me, and 18 more killed and wounded.",
+   "note": "Thompson's report for 2 July: his own horse and 18 more. The figure is Thompson's one count for Batteries C and F together, signed for the command; it stands on the lines of both batteries and is not additive.",
+   "anchor": [
+    {
+     "text": "of Capt. James Thompson, Batteries C and",
+     "offset": 3139065
+    },
+    {
+     "text": "who, when the 4 lead horses of one of the guns were killed, 1 wheel horse' badly wounded, and drivers also wounded, assisted me to disengage the traces of the dead leaders, under a heavy musketry fire (in action of the 2d instant), and he mounted the wheel horses, and took the gun oflE the field, thereby saving it, and I recommend that a medal be granted him for his conduct on this occasion and subsequent good conduct on the 3d instant.",
+     "offset": 3141869
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0211",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "tier_day_from_sequence",
+    "what_is_wrong": "tier is documented and as_of 1863-07-02 although neither the quote nor an anchor prints the day of this horse loss; the day is read from the position of the sentence at the close of the 2 July narrative (before the 3 July entry), which DEC-QC19-TIER makes inferred (cf. us-12c:0091, 0092 that carry as_of_basis and inferred).",
+    "proposed_correction": "tier inferred with an as_of_basis (the 'on the 2d instant' of the narrative) or an anchor that prints the day; value and as_of unchanged",
+    "source_passage_evidence": "Scan p.890 read: 'Casualties as follows.* Had also 1 horse shot under me, and 18 more killed and wounded.' in Thompson's report (Batteries C and F, July 4, 1863; narrative 'at about 5 p. m. of the 2d instant ... ordered into park until morning', then 'At about 5 a. m. July 3, was placed in position ...'). The quote prints no day; the anchors print 'in action of the 2d instant' only of Private Carlisle's act."
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0212",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0212",
+   "unit_id": "us-art-reserve-mcgilvery-paf",
+   "field": "horses",
+   "value": {
+    "present": null,
+    "serviceable": null,
+    "unserviceable": null,
+    "lost": 18,
+    "killed": null,
+    "note": "killed and wounded together; one more horse, the captain's, was shot under him"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R323",
+   "printed_page": 890,
+   "offset": 3141169,
+   "quote": "Had also 1 horse shot under me, and 18 more killed and wounded.",
+   "note": "Thompson's report for 2 July: his own horse and 18 more. The figure is Thompson's one count for Batteries C and F together, signed for the command; it stands on the lines of both batteries and is not additive.",
+   "anchor": [
+    {
+     "text": "of Capt. James Thompson, Batteries C and",
+     "offset": 3139065
+    },
+    {
+     "text": "who, when the 4 lead horses of one of the guns were killed, 1 wheel horse' badly wounded, and drivers also wounded, assisted me to disengage the traces of the dead leaders, under a heavy musketry fire (in action of the 2d instant), and he mounted the wheel horses, and took the gun oflE the field, thereby saving it, and I recommend that a medal be granted him for his conduct on this occasion and subsequent good conduct on the 3d instant.",
+     "offset": 3141869
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0212",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "tier_day_from_sequence",
+    "what_is_wrong": "tier is documented and as_of 1863-07-02 although neither the quote nor an anchor prints the day of this horse loss; the day is read from the position of the sentence at the close of the 2 July narrative (before the 3 July entry), which DEC-QC19-TIER makes inferred (cf. us-12c:0091, 0092 that carry as_of_basis and inferred).",
+    "proposed_correction": "tier inferred with an as_of_basis (the 'on the 2d instant' of the narrative) or an anchor that prints the day; value and as_of unchanged",
+    "source_passage_evidence": "Scan p.890 read: 'Casualties as follows.* Had also 1 horse shot under me, and 18 more killed and wounded.' in Thompson's report (Batteries C and F, July 4, 1863; narrative 'at about 5 p. m. of the 2d instant ... ordered into park until morning', then 'At about 5 a. m. July 3, was placed in position ...'). The quote prints no day; the anchors print 'in action of the 2d instant' only of Private Carlisle's act."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-1c:0017",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-1c:0017",
+   "unit_id": "CS.ART.Pulaski_GA",
+   "field": "commander",
+   "value": {
+    "name": "W. J. Furlong",
+    "rank": "Lieutenant",
+    "rank_printed": "Lieut.",
+    "order": 2
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 283,
+   "offset": 1088423,
+   "quote": "Lieut. W. J. Furlong.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The text layer prints this line 'Lieut.  W.J.  FuiJong.'; the scanned page (pdf page 289, read at 300 dpi) prints 'Lieut. W. J. Furlong.' under 'Pulaski (Georgia) Artillery : Capt. J. C. Fraser.'. The battery's name stands two printed lines above the quote (Capt. J. C. Fraser's line is between) and is the anchor, in the text layer's reading; the quote and the name are three lines of one entry, so the line is inferred.",
+   "quote_mode": "ocr_corrected",
+   "image_read": {
+    "pdf_page": 289,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+    "pdf_sha256": "fc7939064160129461ba31ab152fceb3dc2ea458c6025d441da8edee1db2519c",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-1c-0017.png",
+     "sha256": "906432fbd31eeb3ed695cc284e2145ea3b5b0a46f13d75db99c4c239f5437767",
+     "box": [
+      395,
+      1982,
+      775,
+      2013
+     ]
+    },
+    "ocr_reading": "Lieut. W.J. FuiJong.",
+    "printed_reading": "Lieut. W. J. Furlong.",
+    "changes": [
+     {
+      "ocr": "W.J. FuiJong.",
+      "printed": "W. J. Furlong.",
+      "kind": "name"
+     }
+    ]
+   },
+   "image": {
+    "pdf_page": 289,
+    "dpi": 300
+   },
+   "anchor": [
+    {
+     "text": "Pulaski (Geormai Artillery :",
+     "offset": 1088365
+    }
+   ],
+   "waive_rules": {
+    "CROP_TOKEN_MISSING": "The stored crop shows the line's own row ('Lieut. W. J. Furlong.'), read by eye at 300 dpi; the print of the page is faint.",
+    "CROP_TOKEN_ABSENT": "the crop was viewed at 300 dpi: it shows 'Lieut. W. J. Furlong.' (the upper third of the letters is clipped; the initial J. is legible); neither engine reads the initial"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-1c:0017",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "stored_crop_clipped",
+    "what_is_wrong": "digit-reads/cs-art-1c-0017.png is 380x31 px (box y 1982-2013): the upper third of the letters of 'Lieut. W. J. Furlong.' is cut off (the line's own waiver says so), so the stored crop alone does not show the corrected initials; the full page render at 300 dpi (read here) shows 'Lieut. W.: J. Furlong.' in faint print and the name is read correctly.",
+    "proposed_correction": "re-store the crop with a margin (about y 1965-2030) so the whole row and the initials W. J. show; value and quote unchanged",
+    "source_passage_evidence": "Scan OR27-2 p.283 read: 'Pulaski (Georgia) Artillery: / Capt. J. C. Fraser. / Lieut. W. J. Furlong.' (text layer 'FuiJong'); second name in order of succession; battery name two printed lines above, so inferred as declared."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-2c:0062",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-2c:0062",
+   "unit_id": "CS.ART.2nd_and_3rd_Richmond_Howitzers",
+   "field": "roster",
+   "value": {
+    "designation": "Richmond (Virginia) Howitzers",
+    "kind": "battery",
+    "place": "First Virginia Artillery",
+    "engaged": "not_stated",
+    "detail": "Read from the table entries that follow the heading (each regiment has its own line in this group), not from the quoted words: Two batteries on one kit record, the 2d and the 3d Richmond (Virginia) Howitzers: the 2d (Capt. David Watson; its numeral is misread in the text layer, the scan reads 2d) and the 3d (Capt. B. H. Smith, jr.)."
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 288,
+   "offset": 1099794,
+   "quote": "Richmond (Virginia) Howitzers, Capt. David Watson. 3d Richmond (Virginia) Howitzers, Capt. B. H. Smith, jr.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 294,
+    "dpi": 150
+   },
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 288) prints the unit with its commander. The row reads \"2d Richmond (Virginia) Howitzers\" on the scan (p. 288, read at 150 dpi); the text layer misreads the numeral as \"2(1\", so the quote starts after it; the quote is the layer's text with its misprints Riclimond and Capt, corrected, and with the comma that the scan prints after Howitzers in the 3d row where the layer prints a full stop."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-2c:0062",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "value.detail template clause false",
+    "what_is_wrong": "value.detail opens with a template sentence that does not fit this line: 'Read from the table entries that follow the heading (each regiment has its own line in this group), not from the quoted words'. The quote is the two table entries themselves (it prints 'Richmond (Virginia) Howitzers ... 3d Richmond (Virginia) Howitzers'), there is no heading in the quote, the units are batteries not regiments, and this group has one roster line for the two batteries (0062), not one per battery. The facts after the colon (two batteries, 2d Capt. David Watson, 3d Capt. B. H. Smith, jr.) are right.",
+    "proposed_correction": "Replace value.detail with a clause that says what the print gives: 'Two batteries on one kit record: the 2d Richmond (Virginia) Howitzers, Capt. David Watson (the text layer misreads the numeral 2d), and the 3d Richmond (Virginia) Howitzers, Capt. B. H. Smith, jr., both in the left column, First Virginia Artillery (Capt. Willis J. Dance), of the Artillery Reserve (Col. J. Thompson Brown).'",
+    "source_passage_evidence": "pdf p.294 (288) 300 dpi: '2d Richmond (Virginia) Howitzers, Capt. David Watson. / 3d Richmond (Virginia) Howitzers, Capt. B. H. Smith, jr.' in the left (First Virginia Artillery) column; commas read; facts right. Only fault: value.detail opens with a template clause that is false here (see what_is_wrong).",
+    "siblings": "same template clause on roster lines of other groups where the quote is a heading (us-11c, us-2c-1d, us-2c-2d3d, us-3c-1d, us-3c-2d, us-5c, us-6c, us-cav, cs-rodes:0202); there it describes entries below a heading and may be true"
+   }
+  ]
+ },
+ {
+  "id": "cs-hood:0084",
+  "line": {
+   "type": "evidence",
+   "id": "cs-hood:0084",
+   "unit_id": "cs-1c-hood-benning-15ga",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 8
+    },
+    "wounded": {
+     "total": 64
+    },
+    "missing": {},
+    "total": 72,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "regiment",
+    "row": [
+     8,
+     64,
+     72
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "15th Georgia"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 330,
+   "offset": 1251801,
+   "quote": "15th Georgia",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 336,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return of the killed and wounded (columns killed, wounded, total; no figure for the missing). The footnote says it differs from Guild's report only in arrangement and adds totals, and points to the official compilation in the Addenda, pp. 338-346. The unit was not engaged on 1 July: Hood's division got within nearly the same distance of the town (4 miles from Gettysburg) 'about 12 o'clock at night' on 1 July and 'was moved on farther to our right, and got into position' on 2 July (Longstreet's report, OR27-2-R430 p. 358); Benning's report says that at about 2 or 3 p. m. on 2 July he was informed by Hood that the division was about to attack and that his brigade would follow Law's (OR27-2-R458 p. 414), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+   "conflict": {
+    "key": "cs-1c-hood-benning-15ga|casualties|total-loss-at-gettysburg",
+    "alt": "D"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-hood:0084",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "conflict_member_note_silent",
+    "what_is_wrong": "Line carries conflict key ...|total-loss-at-gettysburg alt D but the note does not say what the alternatives are: the Addenda row (p.340, aggregate 72 starred) and the footnote of p.340 giving the regimental reports' loss of the Fifteenth Georgia as 171 (the sibling line cs-hood:0107 says so; cs-hood:0066 does for the Fourth Alabama). A reader of this line cannot see why it is in a conflict set.",
+    "proposed_correction": "Add one sentence: the Addenda (p.340) prints the same 72 with a star, and its footnote puts the Fifteenth Georgia's loss at 171 according to regimental reports; the figures are carried as alternatives in one conflict set.",
+    "source_passage_evidence": "Scan p.340 (pdf 346): '*72' for 15th Georgia; footnote 'According to regimental reports, the loss was: Fifteenth Georgia, 171; Twentieth Georgia, 121.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-hood:0086",
+  "line": {
+   "type": "evidence",
+   "id": "cs-hood:0086",
+   "unit_id": "cs-1c-hood-benning-20ga",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 21
+    },
+    "wounded": {
+     "total": 83
+    },
+    "missing": {},
+    "total": 104,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "regiment",
+    "row": [
+     21,
+     83,
+     104
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "20th Georgia"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 330,
+   "offset": 1251943,
+   "quote": "20th (Jeorgia",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 336,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return of the killed and wounded (columns killed, wounded, total; no figure for the missing). The footnote says it differs from Guild's report only in arrangement and adds totals, and points to the official compilation in the Addenda, pp. 338-346. The unit was not engaged on 1 July: Hood's division got within nearly the same distance of the town (4 miles from Gettysburg) 'about 12 o'clock at night' on 1 July and 'was moved on farther to our right, and got into position' on 2 July (Longstreet's report, OR27-2-R430 p. 358); Benning's report says that at about 2 or 3 p. m. on 2 July he was informed by Hood that the division was about to attack and that his brigade would follow Law's (OR27-2-R458 p. 414), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+   "conflict": {
+    "key": "cs-1c-hood-benning-20ga|casualties|total-loss-at-gettysburg",
+    "alt": "D"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-hood:0086",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "conflict_member_note_silent",
+    "what_is_wrong": "Same as cs-hood:0084 for the Twentieth Georgia: conflict key (alt D) present, note silent on the alternatives (Addenda p.340 aggregate '*104' and footnote 121 by regimental reports).",
+    "proposed_correction": "Add one sentence naming the Addenda row (104, starred) and the footnote figure 121 as the alternatives in the conflict set.",
+    "source_passage_evidence": "Scan p.340: '*104' for 20th Georgia; footnote '... Twentieth Georgia, 121.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-hood:0087",
+  "line": {
+   "type": "evidence",
+   "id": "cs-hood:0087",
+   "unit_id": "cs-1c-hood-benning",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 69
+    },
+    "wounded": {
+     "total": 288
+    },
+    "missing": {},
+    "total": 357,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "brigade",
+    "row": [
+     69,
+     288,
+     357
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "Total (Benning)"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 330,
+   "offset": 1251966,
+   "quote": "Total 69 288 357",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 336,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return of the killed and wounded (columns killed, wounded, total; no figure for the missing). The footnote says it differs from Guild's report only in arrangement and adds totals, and points to the official compilation in the Addenda, pp. 338-346. The four regiments add to the brigade total: 25+8+15+21=69 killed; 66+64+75+83=288 wounded; 91+72+90+104=357. The unit was not engaged on 1 July: Hood's division got within nearly the same distance of the town (4 miles from Gettysburg) 'about 12 o'clock at night' on 1 July and 'was moved on farther to our right, and got into position' on 2 July (Longstreet's report, OR27-2-R430 p. 358); Benning's report says that at about 2 or 3 p. m. on 2 July he was informed by Hood that the division was about to attack and that his brigade would follow Law's (OR27-2-R458 p. 414), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+   "conflict": {
+    "key": "cs-1c-hood-benning|casualties|loss-1863-07-01_to_1863-07-03",
+    "alt": "A"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-hood:0087",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "conflict_member_note_silent",
+    "what_is_wrong": "Benning's brigade total (Guild, 69 | 288 | 357) is in conflict set loss-1863-07-01_to_1863-07-03 alt A but the note does not mention the other figure: the Addenda prints the brigade total 76 | 299 | 122 | 497 on p.340 (cs-hood:0110, alt B).",
+    "proposed_correction": "Add one sentence: the Addenda (p.340) prints 76, 299, 122 (497) for the same brigade; both are carried as alternatives.",
+    "source_passage_evidence": "Scan p.340: Benning's Brigade Total 76 | 299 | 122 | 497; scan p.330: Total 69 | 288 | 357."
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0086",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0086",
+   "unit_id": "cs-2c-rodes-doles",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 22
+    },
+    "wounded": {
+     "total": 135
+    },
+    "missing": {},
+    "total": 157,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "brigade",
+    "row": [
+     22,
+     135,
+     157
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "Total (Doles)"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 332,
+   "offset": 1254864,
+   "quote": "Doles' Brigade.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 338,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return of the killed and wounded (columns killed, wounded, total; no figure for the missing). The footnote says it differs from Guild's report only in arrangement and adds totals, and points to the official compilation in the Addenda, pp. 338-346. The four rows add to the brigade total: 9+4+9=22 killed; 34+34+12+55=135 wounded; 43+38+12+64=157. The OCR of this page lacks this row label or misreads it; the quote is the nearest printed label and the row is read from the scan. The text layer reads the killed cell of the total as 23; the value 22 is the sum of the column (9+4+9), which the printed total 157 (22+135) confirms.",
+   "conflict": {
+    "key": "cs-2c-rodes-doles|casualties|loss-at-gettysburg",
+    "alt": "A"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0086",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "digit_glyph_degraded_not_disclosed",
+    "what_is_wrong": "Killed cell of the Doles' Brigade total is a smudged glyph: at pixel level it reads '23' (first digit 2, second digit closed on the right like a 3); the text layer reads 23. The line stores 22 (column sum 9+4+0+9, 22+135=157, Rodes' division total 362 = 135+111+22+20+69+5). Value 22 is right by arithmetic, but the note says the row's figures 'were read from the scan' and does not say the scan glyph is degraded/prints 23; it only says the text layer reads 23. Other smudged cells of the group are disclosed as smudged.",
+    "proposed_correction": "Add to the note: the killed cell of the total is smudged on the scan and reads 23 (as does the text layer); 22 is taken from the column sum, the printed total 157 and the division total 362. No change of value.",
+    "source_passage_evidence": "300 dpi crop p.332 (pdf 338): Doles' Brigade rows 4th Georgia 9|34|43; 12th 4|34|38; 21st -|12|12; 44th 9|55|64; Total [22/23]|135|157; Total Rodes' division 362|1,684|2,046."
+   }
+  ]
+ },
+ {
+  "id": "cs-anderson:0093",
+  "line": {
+   "type": "evidence",
+   "id": "cs-anderson:0093",
+   "unit_id": "cs-3c",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 273
+    },
+    "wounded": {
+     "total": 1384
+    },
+    "missing": {},
+    "total": 1657,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "corps",
+    "row": [
+     273,
+     1384,
+     1657
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "Total Hill's corps"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 334,
+   "offset": 1258469,
+   "quote": "Artillerv Third Corns 14 101 115 273 1,384",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 340,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return of the killed and wounded (columns killed, wounded, total; no figure for the missing). The footnote says it differs from Guild's report only in arrangement and adds totals, and points to the official compilation in the Addenda, pp. 338-346. The row stands below Pender's division (259, 1,383, 1,542) and Artillery Third Corps (14, 101, 115) and equals their sum in killed (273) and in total (1,657), and in wounded it follows the sum of Pender's four brigades (477 + 348 + 136 + 322 = 1,283, plus the artillery's 101 = 1,384), so the printed 1,383 of the Pender's-division row is 100 above its own brigades; it does not include Anderson's or Heth's division. The figures are carried as printed; the row is not a total of the corps.",
+   "conflict": {
+    "key": "cs-3c|casualties|loss-in-the-campaign",
+    "alt": "A"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-anderson:0093",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "scope_label_contradicts_note",
+    "what_is_wrong": "value.scope='corps' and label_read 'Total Hill's corps' while the note (rewritten by the FP1 lane) says the row equals Pender's division plus Artillery Third Corps, does not include Anderson's or Heth's division, and 'is not a total of the corps'. The value still presents the figures as the Third Corps casualty total (unit cs-3c, scope corps). Figures and arithmetic are right: scan p.334 prints Total Pender's division 259 | 1.383 | 1,542, Artillery Third Corps 14|101|115, Total Hill's corps 273|1,384|1,657; Pender's brigades 477+348+136+322=1,283 (so the printed 1,383 is 100 high; the corps row follows 1,283).",
+    "proposed_correction": "Give value.scope a label that does not claim a whole corps (e.g. 'as printed: Total Hill's corps = Pender's division + artillery'), or keep 'corps' and say in the note in one sentence that this is the printed label and that the row omits Anderson's and Heth's divisions.",
+    "source_passage_evidence": "300 dpi crop p.334 (pdf 340): rows 259|1.383|1,542; 14|101|115; 273|1,384|1,657; McGowan 100|477|577 on p.333, Lane 41|348|389, Thomas 16|136|152, Scales 102|322|424."
+   }
+  ]
+ },
+ {
+  "id": "cs-hood:0166",
+  "line": {
+   "type": "evidence",
+   "id": "cs-hood:0166",
+   "unit_id": "cs-1c-hood-anderson-9ga",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": 189,
+    "period": "1863-07-02/1863-07-03",
+    "scope": "regiment"
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 339,
+   "offset": 1267726,
+   "quote": "Ninth Georgia, 189",
+   "note": "Footnote of the Addenda return (p. 339): 'According to regimental reports, the total loss was' (killed, wounded and missing together; no division by kind). The list names the Ninth Georgia with 189. The footnote prints no day; the span is read from the regiment's own report (Capt. George Hillyer, OR27-2-R449 pp. 399-401): the regiment's loss was 'total, 189' in the battle of 2 July ('the 2d instant'), and on 3 July ('On the next day (3d instant)') it was detached from the brigade and, in 'much hard marching and fighting', charged the enemy's cavalry; the report prints the loss in its account of the 2d ('darkness soon closing the scene' stands just before it), and the section on the 3d prints no loss figure; the report prints no action of 1 July.",
+   "conflict": {
+    "key": "cs-1c-hood-anderson-9ga|casualties|total-loss-at-gettysburg",
+    "alt": "B"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-hood:0166",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "asof_span_wider_than_report_day",
+    "what_is_wrong": "as_of/period 1863-07-02/1863-07-03 for the Ninth Georgia's 189, but the note itself shows Hillyer's report prints 'total, 189' in the account of 2 July (before 'On the next day (3d instant)') and no loss figure for the 3d; the sibling line cs-hood:0167 (same footnote, same kind of statement) is dated 1863-07-02 only. Treatment of the two is inconsistent; the 3d-day span is justified only by 'no loss printed for the 3d', which is the reason to date it 2 July.",
+    "proposed_correction": "Either date as 1863-07-02 like cs-hood:0167 (loss figure printed in the account of the 2d), or state explicitly why 3 July is kept (the footnote says 'total loss' for the battle, so a 3 July loss cannot be excluded) and apply the same to the Eleventh Georgia, whose own report prints a slight loss on the 3d.",
+    "source_passage_evidence": "Hillyer, OR27-2-R449 p.400: '...1 officer and 31 men missing; total, 189.' then 'On the next day (3d instant), the regiment was detached...' with no figure; McDaniel R450 p.403: 'Our loss was very slight' (3d)."
+   }
+  ]
+ },
+ {
+  "id": "cs-pender:0139",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pender:0139",
+   "unit_id": "cs-3c-pender-lane",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": 660,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "Lane's brigade"
+   },
+   "basis": "report_statement",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 344,
+   "offset": 1277495,
+   "quote": "General Lane reports his entire loss at 660.",
+   "note": "Footnote of the Addenda return against Lane's brigade total (41 killed, 348 wounded, 389 in the rows): General Lane reports his entire loss at 660. His report says 660 out of an effective total of 1,355 (R548, p. 667), our loss on the 1st and 2d being but slight. Neither prints a division by kind; that the 660 includes the missing is the compiler's inference (660 less 389 is 271).",
+   "conflict": {
+    "key": "cs-3c-pender-lane|casualties|total-loss-at-gettysburg",
+    "alt": "B"
+   },
+   "waive_rules": {
+    "ASOF_REPORT_DAY": "The quoted figure is a footnote of the Addenda return (a table of casualties of the whole battle) and names no day. The only day of the range the probe found is the dateline 'July 2U' of the report that holds the table (the OCR prints 'July 2U', a day in the twenties, which the probe takes for July 2); it dates the report, not the footnote, and no day lies in the 6,000 characters before the footnote, so as_of stays the span 1 to 3 July."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-pender:0139",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "wrong_report_id_in_note",
+    "what_is_wrong": "Note says Lane's own report is 'R548, p. 667'. R548 is Maj. John Lane's report of the Sumter Artillery Battalion; the quoted passage (660 out of an effective total of 1,355; our loss on the 1st and 2d being but slight) is in Brig. Gen. James H. Lane's report, OR27-2-R558 p. 667. Page and quoted words are right, the report id is wrong.",
+    "proposed_correction": "Change 'R548, p. 667' to 'R558, p. 667' (Brig. Gen. James H. Lane). Optional: say the report itself says the loss on the 1st and 2d was slight, which bears on the 1-3 July span.",
+    "source_passage_evidence": "Scan p. 667 (pdf 673, 300 dpi): 'mand-660 out of an effective total of 1,355, including ambulance corps and rear guard, our loss on the 1st and 2d being but slight.*' with footnote 'For casualties July 1-3, see p. 344'; or27_find: [OR27-2-R558 Brig. Gen. James H. Lane, p. 667]; text of No. 548 is Maj. John Lane's Sumter Artillery report."
+   }
+  ]
+ },
+ {
+  "id": "cs-pickett:0056",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pickett:0056",
+   "unit_id": "cs-1c-pickett-garnett",
+   "field": "commander",
+   "value": {
+    "name": "Charles S. Peyton",
+    "rank": "Major",
+    "rank_printed": "Maj.",
+    "order": 2,
+    "role": "Nineteenth Virginia, commanding the brigade",
+    "change": {
+     "event": "other",
+     "date": null,
+     "detail": "signs the report as commanding Garnett's brigade; the heading prints no word of his taking command"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R441",
+   "printed_page": 385,
+   "offset": 1423808,
+   "quote": "Report of Maj. Charles S. Peyton, Nineteenth Virginia Infantry, commanding Garnetfs brigade, Pickett's division.",
+   "supersedes": "cs-pickett:0008",
+   "note": "Heading of the report; the table prints him second under Garnett.  The heading names the man, his regiment and his command ('commanding Garnett's brigade, Pickett's division'); the line is inferred because the day he assumed command, and that Garnett fell, are read from the report text (p. 387: Garnett 'was shot from his horse while near the center of the brigade'), not stated in the heading. The report states that it covers the battle of July 3 in the sentence after the heading; as_of is that day.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-03",
+     "offset": 1424026,
+     "text": "uctions from division headquarters, I have the honor to report the part taken by this brigade in the late battle near Gettysburg, Pa., July 3.",
+     "context": {
+      "offset": 1423950,
+      "text": "Williamsport, Md., Jidy 9, 1863. Major : In compliance"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-pickett:0056",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "quote_misprint_name",
+    "what_is_wrong": "The quote is the text layer's 'Garnetfs brigade'; the scan prints 'Garnett's brigade' (heading of No. 441, p.385, 300 dpi crop). The misprinted name letter is kept in a quote that is not ocr_corrected and has no image_read.",
+    "proposed_correction": "Set quote_mode ocr_corrected with image_read (kind name, ocr 'Garnetfs' -> printed 'Garnett's'), 300 dpi crop of the heading, and the corrected quote 'Report of Maj. Charles S. Peyton, Nineteenth Virginia Infantry, commanding Garnett's brigade, Pickett's division.'",
+    "source_passage_evidence": "Scan pdf p.391 (printed 385), heading 'Report of Maj. Charles S. Peyton, Nineteenth Virginia Infantry, commanding Garnett's brigade, Pickett's division.' prints Garnett's with a t"
+   }
+  ]
+ },
+ {
+  "id": "cs-pickett:0055",
+  "line": {
+   "type": "evidence",
+   "id": "cs-pickett:0055",
+   "unit_id": "cs-1c-pickett-garnett",
+   "field": "commander",
+   "value": {
+    "name": "R. B. Garnett",
+    "rank": "Brigadier General",
+    "rank_printed": "Brig. Gen.",
+    "order": 1,
+    "change": {
+     "event": "killed",
+     "date": "1863-07-03",
+     "detail": "shot from his horse within about 25 paces of the stone wall"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R441",
+   "printed_page": 387,
+   "offset": 1431350,
+   "quote": "He was shot from his horse while near the center of the brigade, within about 25 paces of the stone wall.",
+   "supersedes": "cs-pickett:0007",
+   "note": "Peyton's report, after his remarks on General Garnett; it prints that Garnett was shot from his horse but not that he was killed, which General Lee's report prints (OR27-2 p. 321: 'Generals Armistead and [R. B.] Garnett were killed'). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. Peyton's report states that it covers the battle near Gettysburg of July 3 (the report is dated July 9, 1863); as_of is that day. The quote prints the surname; the full name R. B. Garnett is that of the organization table (OR27-2 p. 284: \"Brig. Gen. R. B. Garnett\").",
+   "anchor": [
+    {
+     "text": "bearing of General riarnett, who, totally devoid",
+     "offset": 1431075
+    },
+    {
+     "text": "the late battle near Gettysburg, Pa., July 3.",
+     "offset": 1424142
+    }
+   ],
+   "derived_from": [
+    "cs-pickett:0007"
+   ],
+   "waive_rules": {
+    "NAME_TOKEN_MISREAD": "The anchor is cited for the name of the general: the scan (p. 387, read on a 300 dpi crop, note_readings qc25b-name-pickett-0055-garnett) prints 'General Garnett' where the text layer prints 'riarnett'; the name is printed by no other place of the passage."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-pickett:0055",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_states_what_source_does_not",
+    "what_is_wrong": "The note says 'The quote prints the surname' (Garnett). The quote 'He was shot from his horse while near the center of the brigade, within about 25 paces of the stone wall.' prints no name; the surname 'General Garnett' is in the anchor ('bearing of General Garnett', text layer 'riarnett') in the sentence before.",
+    "proposed_correction": "Say that the quote prints no name and that the surname is printed in the anchor (scan: 'General Garnett'); the full name R. B. Garnett is that of the organization table.",
+    "source_passage_evidence": "p.387: 'the cool and handsome bearing of General Garnett, who, totally devoid of excitement or rashness, rode ... He was shot from his horse while near the center of the brigade, within about 25 paces of the stone wall.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-hood:0133",
+  "line": {
+   "type": "evidence",
+   "id": "cs-hood:0133",
+   "unit_id": "cs-1c-hood-anderson-7ga",
+   "field": "commander",
+   "value": {
+    "name": "W. W. White",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1,
+    "change": {
+     "event": "assumed_command",
+     "date": null,
+     "detail": "signs as commanding the brigade; the date of the report is the day of the signature, not the day the command passed to him"
+    }
+   },
+   "basis": "report_signature",
+   "tier": "inferred",
+   "as_of": "1863-08-08",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R448",
+   "printed_page": 398,
+   "offset": 1471160,
+   "quote": "WHITE, Colonel, Commanding Brigade.",
+   "note": "The brigade's report (No. 448, headed 'Reports of Col. W. W. White, Seventh Georgia Infantry, commanding Anderson's Brigade') is signed by Colonel White as commanding the brigade, dated Headquarters Anderson's Brigade, August 8, 1863; it prints that he was not present at Gettysburg, his regiment having been detached. The report does not say when he took command; as_of is the date of the report, 8 August 1863 and the change date is left empty.",
+   "anchor": [
+    {
+     "text": "behaved so well. I am, major, very respectfully, your obedient servant, W. W. WHITE, Colonel, Commanding Brigade. Maj. W. H. Sellers, Assistant",
+     "offset": 1471067
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-hood:0133",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "value_change_event_wrong_unit",
+    "what_is_wrong": "Unit is the 7th Georgia. The line carries change.event assumed_command (detail 'signs as commanding the brigade') on the regiment's commander line, with as_of 8 August 1863. Signing as commanding the brigade is a brigade command, not the assumption of the regiment's command; the sibling line cs-hood:0126 already states it for the brigade. The quote ('Commanding Brigade') prints nothing of the 7th Georgia (only the heading 'Seventh Georgia Infantry' does). Same convention as DEC-FP1G-NEWLINES (brigade command that is not the regiment's is not carried on the regiment's line).",
+    "proposed_correction": "Drop the assumed_command change from the 7th Georgia line (state only that he is its colonel, from the heading 'Col. W. W. White, Seventh Georgia Infantry, commanding Anderson's Brigade', and that the report says his regiment was detached), keep the brigade command on cs-hood:0126.",
+    "source_passage_evidence": "p.396 heading 'Reports of Col. W. W. White, Seventh Georgia Infantry, commanding Anderson's Brigade'; p.396 text 'my regiment (Seventh Georgia) having been detached'; p.398 signature 'Colonel, Commanding Brigade'"
+   }
+  ]
+ },
+ {
+  "id": "cs-hood:0149",
+  "line": {
+   "type": "evidence",
+   "id": "cs-hood:0149",
+   "unit_id": "cs-1c-hood-anderson-9ga",
+   "field": "strength",
+   "value": {
+    "low": 340,
+    "high": 340,
+    "men": "not_stated",
+    "scope": "regiment, carried into the field",
+    "text_figure": "340 carried into the field",
+    "note": "the loss of 189 out of 340"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R449",
+   "printed_page": 400,
+   "offset": 1478773,
+   "quote": "loss of 189 out of 340 carried into the field will testify",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 406,
+    "dpi": 300
+   },
+   "note": "Captain Hillyer; the OCR prints 3-1:0 and the scan reads 340. The quote does not state the day; the report is of the battle on 'the 2d instant' and the days after it ('both that day and the next'), so as_of is 2 July 1863: the strength is that of the day of entry (the sentence puts the entry at about 4 o'clock in the afternoon of the 2d instant), and the loss of 189 in the same sentence sums up the loss of the report. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "image_read": {
+    "pdf_page": 406,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+    "pdf_sha256": "fc7939064160129461ba31ab152fceb3dc2ea458c6025d441da8edee1db2519c",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-hood-0149.png",
+     "sha256": "605c865930139e559b128badadcc50d22658b9abcecb15081185cd71d41d0120",
+     "box": [
+      99,
+      1008,
+      1419,
+      1142
+     ]
+    },
+    "ocr_reading": "loss of 189 out of 3-1:0 carried into the field will testify",
+    "printed_reading": "loss of 189 out of 340 carried into the field will testify",
+    "changes": [
+     {
+      "ocr": "3-1:0",
+      "printed": "340"
+     }
+    ]
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-hood:0149",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_states_what_source_does_not",
+    "what_is_wrong": "Note says 'the sentence puts the entry at about 4 o'clock in the afternoon of the 2d instant'. The quoted sentence ('loss of 189 out of 340 carried into the field will testify') prints no hour. The report's first sentence (p.399) prints that about 4 o'clock in the afternoon of the 2d, after officers senior to Hillyer had fallen (Mounger killed 'soon after the advance commenced'), the command devolved on him: that is the hour of Hillyer's taking command, not of the regiment's entry.",
+    "proposed_correction": "Replace the clause by what the report prints: about 4 o'clock p.m. on the 2d the command devolved on Captain Hillyer, after the advance had begun; the hour of entry is not printed.",
+    "source_passage_evidence": "p.399 'about 4 o'clock in the afternoon during the battle of Gettysburg, on the 2d instant, all officers senior to me having fallen, the command of this regiment devolved upon me'; 'Lieutenant-Colonel Mounger was killed ... soon after the advance commenced'"
+   }
+  ]
+ }
+]
