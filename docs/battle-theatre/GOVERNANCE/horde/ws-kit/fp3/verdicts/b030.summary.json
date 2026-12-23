@@ -1,0 +1,27 @@
+{
+ "batch": "b030",
+ "lines": 68,
+ "ok": 62,
+ "defect": 1,
+ "borderline": 4,
+ "unreadable": 1,
+ "defect_ids": [
+  "us-cav:0278"
+ ],
+ "borderline_ids": [
+  "us-6c:0188",
+  "us-3c-2d:0041",
+  "us-6c:0100",
+  "us-cav:0076"
+ ],
+ "unreadable_ids": [
+  "us-cav:0283"
+ ],
+ "unreadable_detail": "us-cav:0283: Revised Roster of Vermont Volunteers (1892) is held only as a hocr text layer, no scan PDF, so 95 horses / 82 men / 1 April 1863 could not be read by eye (layer clear and consistent). us-cav:0278 (defect on the note) has the same limit for 225/68/73 (Rodenbough 1875, no scan held). The Annals of the Sixth Pennsylvania Cavalry (us-cav:0273, 0274) and Rodenbough (us-cav:0277) are also text-layer only; their day tokens (13th, 21st) are clear in the layer and were read there, recorded ok with that caveat.",
+ "notes": [
+  "All 54 OR27-1-R009 organization-table lines, the four OR27-1-R008 return rows and us-3c-2d:0134, cs-art-2c:0093, us-cav:0293/0295 were read on 110-400 dpi renders of the held scans (OR27-1 pdf leaf = printed page + 24 at pp. 152-167; Benedict, Alexander, NJ Final Report; OR27-2 leaf 464 for Gregory p. 458).",
+  "Cited reports checked with or27_find: Harrow R099 p. 419, Gibbon R098 p. 416, Hays R115 p. 455, Birney R133 p. 482, Humphreys R158 pp. 530-532, Carr R160 p. 543, Brewster R169 p. 558.",
+  "us-6c:0188: the aggregate 15,513 of value.row ends in a blotted digit (3 vs 8); the officers and men columns (the claimed figures) close with the printed totals.",
+  "Lines us-2c-1d:0053 and us-3c-2d:0041 correct a digit of an ordinal (3d to 2d; 7Sd to 72d) with ocr_corrected and an image record at 150-170 dpi but no stored crop; the readings are right on the scan, so not flagged as defects."
+ ]
+}
