@@ -59,6 +59,18 @@
     "us-12c:0268",
     "us-12c:0269"
    ]
+  },
+  "c00b4f13560d70c05099e33f237cabecca3815453f95ab31e1b6de5966f9a7d5": {
+   "title": "Confederate Military History: a library of Confederate States history, in twelve volumes, ed. Gen. Clement A. Evans. Vol. XI (Texas), Trent University copy",
+   "edition": "Atlanta: Confederate Publishing Company, 1899 (title page read on the held scan: 'VOL. XI.'; copyright 1899). This is the 12-volume original, not the 17-volume extended edition that lines cs-hood:0224 and 0226 name (confederatemilit0000unse_i3u2).",
+   "source_url": "https://archive.org/details/confederatemilit0011unse (identifier printed on the scan's own colophon; not fetched in this session)",
+   "host": "archive.org (Internet Archive PDF)",
+   "date_acquired": "2026-12-20 (held at tmp/digits2/pdf/confederatemilit0011unse.pdf; found held and recorded 2026-12-24)",
+   "local_path": "tmp/digits2/pdf/confederatemilit0011unse.pdf (gitignored)",
+   "pages": 514,
+   "bytes": 21389798,
+   "licence_note": "public domain (published before 1929)",
+   "note": "Held scan with page images and text layer. Printed p. 215 is PDF leaf 229; rendered at 300 dpi and read: 'On November 14, 1862, it appeared from the report of the adjutant-general of the army that two-thirds of the three Texas regiments were badly clothed and shod, and 180 were barefooted.' This is the passage of cs-hood:0224 (digits 14, 1862, 180 legible). Pagination of the 12-volume edition (p. 215) agrees with the p. 215 the line cites. cs-hood:0226 not checked against this scan here."
   }
  },
  "failures": [
@@ -97,6 +109,42 @@
    "query": "PDF titles Forty-First / 141 / Craft",
    "date": "2026-12-23",
    "result": "no matching file"
+  },
+  {
+   "host": "Google Drive (owner's connector)",
+   "query": "title 'Confederate Military History'/'confederatemilit'; fullText 'Confederate Military History' (pdf)",
+   "date": "2026-12-24",
+   "result": "no Evans volume (only the owner's own research PDFs)"
+  },
+  {
+   "host": "babel.hathitrust.org",
+   "url": "https://babel.hathitrust.org/cgi/ls?q1=Confederate+military+history+Alabama",
+   "date": "2026-12-24",
+   "result": "HTTP 403 'Blocked from HathiTrust' (final); catalog.hathitrust.org refused by proxy, 403 (final)"
+  },
+  {
+   "host": "www.loc.gov",
+   "url": "https://www.loc.gov/books/?q=... (title/author searches, JSON)",
+   "date": "2026-12-24",
+   "result": "200 but no Confederate Military History (Evans) item in results; one search 503, one 520, not retried"
+  },
+  {
+   "host": "www.gutenberg.org",
+   "url": "https://www.gutenberg.org/ebooks/search/?query=...",
+   "date": "2026-12-24",
+   "result": "only 'Confederate Military History - Volume 5 (of 12)' (text, not Alabama or Texas, no page images); Alabama search: no records"
+  },
+  {
+   "host": "ehistory.osu.edu",
+   "url": "https://ehistory.osu.edu/search?...",
+   "date": "2026-12-24",
+   "result": "HTTP 403 Cloudflare 'Just a moment' challenge (final)"
+  },
+  {
+   "host": "www.npshistory.com",
+   "url": "https://www.npshistory.com/cgi-bin/search.cgi?q=...",
+   "date": "2026-12-24",
+   "result": "404; no search endpoint; no CMH volume known there"
   }
  ]
 }
