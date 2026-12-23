@@ -1288,6 +1288,32 @@ def fp2d3_tests():
        and Q.total_label_printed('Total \n\n7 \n\n9', 0, '10th Georgia', [7, 9]) is None)
 
 
+def fp2e3_tests():
+    import kit_evidence_fp2e3 as Q
+    import kit_evidence_rules as RU
+    ok('FP6 lane E3: the seven rules are in the contract and the rule codes; FP6E3_PRINTED_NOT_IN_QUOTE is a warning (two lines of other groups hold a hit), the others errors',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP6E3_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'cs-x:0900', 'source_id': 'OR27-2', 'quote': 'x', 'note': 'x', 'value': {}}
+    def cs(**kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw))})
+    ok('FP6E3_CORPS_TOTAL_LABEL: the Total row of a corps is not explained by the lacking division labels; a division row is not read',
+       cs(quote_mode='image_row', value={'label_read': 'Total Third Army Corps'}, note='The OCR of these pages lacks most division labels: the quote is a heading.') == ['FP6E3_CORPS_TOTAL_LABEL']
+       and not cs(quote_mode='image_row', value={'label_read': "Anderson's division"}, note='The OCR of these pages lacks most division labels: the quote is a heading.'))
+    ok('FP6E3_RANK_PRINTED_LT: Lt. Col. is a hit on a line of OR27-2, Lieut. Col. is not',
+       cs(value={'rank_printed': 'Lt. Col.'}) == ['FP6E3_RANK_PRINTED_LT'] and not cs(value={'rank_printed': 'Lieut. Col.'}))
+    ok('FP6E3_MISPRINT_QUOTE_SILENT: the layer\'s misprint kept in a quote needs the layer\'s reading in the note',
+       cs(quote='abandon two rifled pieces behwiging to Captain') == ['FP6E3_MISPRINT_QUOTE_SILENT'] and not cs(quote='abandon two rifled pieces behwiging to Captain', note='the text layer prints "behwiging" for "belonging"'))
+    ok('FP6E3_PRINTED_NOT_IN_QUOTE: a printed word that neither the quote nor an anchor prints is a hit',
+       cs(field='guns', basis='report_text', quote='with six of my rifled pieces', value={'pieces': [{'printed': 'six of the battalion rifled pieces'}]}) == ['FP6E3_PRINTED_NOT_IN_QUOTE']
+       and not cs(field='guns', basis='report_text', quote='with six of my rifled pieces', value={'pieces': [{'printed': 'six of my rifled pieces'}]}))
+    ok('FP6E3_FALSE_SENTENCE fires on a rewritten false sentence and not on its true rewrite',
+       cs(note="the OCR prints howitzer>s") == ['FP6E3_FALSE_SENTENCE'] and not cs(note="the text layer breaks the word at the line end ('howitz-' and 'ers')"))
+    ok('FP6E3_TOTAL_LABEL_IN_BLOCK: the label Total in the block of the brigade against a note that says the label is lacking; a quote that is another brigade\'s heading is not read',
+       Q.total_in_block('Mahone\'s Brigade. 6th Virginia 3 12 Total 7 1 60 Wright\'s Brigade.', 0, "Mahone's Brigade.", 'Total (Mahone)') is not None
+       and Q.total_in_block('Doles\' Brigade. 9 4 Total 23 167 2d North Carolina 4', 0, "Doles' Brigade.", 'Total (Ramseur)') is None
+       and Q.total_in_block('Mahone\'s Brigade. 6th Virginia 3 12 11 Wright\'s Brigade. Total', 0, "Mahone's Brigade.", 'Total (Mahone)') is None)
+
+
 def fp2c4_tests():
     import kit_evidence_fp2c4 as Q
     import kit_evidence_rules as RU
@@ -1714,6 +1740,7 @@ def main():
     fp2d1_tests()
     fp2aa_tests()
     fp2d3_tests()
+    fp2e3_tests()
     fp2c2_tests()
     fp2c4_tests()
     fp2y_tests()
