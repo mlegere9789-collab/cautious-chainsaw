@@ -1,0 +1,62 @@
+{
+ "lane": "X",
+ "base": "origin/main-2hmypf d89d61b3 plus lane X",
+ "_doc": "Remaining hits of the advisory rules and of the ENFORCE_ALL read of kit_evidence_fp1f.py in the 13 groups outside lane S (army-hq, us-11c, us-12c, us-1c, us-2c-1d, us-2c-2d3d, us-3c-1d, us-3c-2d, us-5c, us-6c, us-art-corps, us-art-reserve-horse, us-cav), probed one group at a time with kit_evidence_check.py --strict and ENFORCE_ALL = True. The cs-* groups belong to lane S and were not probed.",
+ "no_hit_in_the_13_groups": [
+  "BASIS_KIND_NOT_NAMED",
+  "NOTE_LINE_ID_POINTER",
+  "SHARE_NOT_PRINTED",
+  "NOTE_LINE_POINTER",
+  "COMBINED_KINDS_UNPRINTED",
+  "DAMAGED_QUOTE_NOTE_SILENT",
+  "DOC_HISTORY_YEAR_UNPRINTED",
+  "SAME_FIGURE_TWO_UNITS",
+  "NOTE_HEADING_OF_PART",
+  "FP2S_SURNAME_NOT_IN_QUOTE",
+  "WAIVER_SCAN_HELD",
+  "QUOTE_MODE_NO_CORRECTION",
+  "NOTE_BADGE_TEMPLATE_OFF_FIELD",
+  "DETAIL_COMPANIES_PRESENT",
+  "KIND_TOTAL_WITH_RANK",
+  "AS_OF_CONTEXT_CIRCULAR"
+ ],
+ "errors_with_ENFORCE_ALL": 0,
+ "advisory_by_design_still_warnings": {
+  "CONTEXT_DAYTOKEN_MISREAD (DEC-QC24B-CONTEXTQUOTE)": [
+   "us-11c:0109",
+   "us-11c:0199",
+   "us-1c:0028",
+   "us-1c:0029",
+   "us-1c:0148",
+   "us-3c-1d:0073"
+  ],
+  "CONTEXT_FIGURE_MISREAD (DEC-QC24B-CONTEXTQUOTE)": [
+   "army-hq:0030",
+   "us-11c:0109",
+   "us-11c:0199",
+   "us-1c:0028",
+   "us-1c:0029",
+   "us-1c:0148",
+   "us-3c-1d:0073",
+   "us-3c-1d:0120",
+   "us-3c-1d:0147",
+   "us-3c-1d:0210"
+  ],
+  "ASOF_NOTE_DAY_ONLY (a count of inferred lines whose day rests on the note)": {
+   "army-hq": 27,
+   "us-11c": 29,
+   "us-12c": 34,
+   "us-2c-1d": 78,
+   "us-2c-2d3d": 88,
+   "us-3c-1d": 83,
+   "us-3c-2d": 50,
+   "us-5c": 37,
+   "us-6c": 26,
+   "us-art-corps": 45,
+   "us-art-reserve-horse": 46,
+   "us-cav": 21,
+   "us-1c": 55
+  }
+ },
+ "promotion": "ENFORCE_ALL of kit_evidence_fp1f.py can be set True: the 13 groups hold no hit of its six rules after lane X (us-2c-2d3d:0262 and 0269 were the last two). BASIS_KIND_NOT_NAMED, NOTE_LINE_ID_POINTER, SHARE_NOT_PRINTED, COMBINED_KINDS_UNPRINTED, DAMAGED_QUOTE_NOTE_SILENT, DOC_HISTORY_YEAR_UNPRINTED, SAME_FIGURE_TWO_UNITS, NOTE_HEADING_OF_PART and FP2S_SURNAME_NOT_IN_QUOTE hold no hit in the 13 groups: promotable once lane S confirms the same for the cs-* groups (not probed by lane X). Not promoted by lane X."
+}

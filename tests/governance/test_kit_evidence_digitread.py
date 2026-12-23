@@ -229,6 +229,7 @@ BRYAN = line('cs-mclaws:0174')
 LUSE = line('cs-mclaws:0175')
 HIGGINS = line('us-3c-1d:0040')
 NUMW = [line('us-1c:0500'), line('us-2c-2d3d:0167'), line('us-3c-1d:0382')]
+NUMW[1].pop('waive_rules', None)     # a group rule: it needs the arrival lines of the unit, which a line that stands alone in a file has not (FP2 lane X waives it in the group, us-2c-2d3d:0167)
 
 
 def setq(o, quote):
