@@ -1,0 +1,38 @@
+{
+ "_doc": "Manifest of scans held under tmp/ (not committed), keyed by sha256. Scans are not committed; only this record.",
+ "scans": {
+  "c96909b26efd040e5cec697b316d94f62e33f74f98cb1474edd25d3ee3dfc55f": {
+   "title": "The Artillerist's Manual (Gibbon, John, comp.), Digitized by Google, Harvard College Library copy",
+   "edition": "New York: D. Van Nostrand, 1860 (copyright 1859 by John Gibbon; title page read on the held scan; the imprint line is damaged in OCR)",
+   "source_url": "https://archive.org/details/bub_gb_8FEkwTZd9FMC (identifier from the PDF's own metadata keywords; not fetched in this session)",
+   "host": "archive.org (Internet Archive PDF of a Google Books scan)",
+   "date_acquired": "2026-12-20 (held at tmp/q14rev/gibbon.pdf; checked and recorded 2026-12-24)",
+   "local_path": "tmp/q14rev/gibbon.pdf (gitignored)",
+   "pages": 603,
+   "bytes": 39033364,
+   "licence_note": "public domain (published before 1929)",
+   "note": "This is the volume the Q05.5 'Gibbon p. 393' citation (DEC-CIN15-6) points to: printed page 393 is PDF leaf 420, heading 'INSPECTION OF CONVOYS'. It is NOT Gibbon's 'Personal Recollections of the Civil War' (1928); that book was not found on any allowed host and is not what the line needs.",
+   "digit_read": {
+    "passage": "The most rapid rate at which a well-harnessed convoy can travel, marching at a slow trot, is 5 miles an hour. (p. 393; the usual rate printed just above: about 2 1/2 miles an hour)",
+    "reading": "5",
+    "leaf": 420,
+    "method": "300 dpi render of the leaf (embedded mask 2500x4025), digit cropped at 6x and compared with the '5' of '15 or 20 minutes' on the same page",
+    "confidence": "read on the scan: flat top bar with a left stroke, as the 5 of '15' on the same page; a 3 would have a rounded top. The scan is a thresholded Google image and the glyph is broken, so this is a reading, not a clean print; the owner may wish to confirm by eye (crop reproducible: pdftoppm -f 420 -l 420 -r 300, region x1100-1450 y2214-2324)."
+   }
+  }
+ },
+ "failures": [
+  {
+   "host": "babel.hathitrust.org",
+   "url": "https://babel.hathitrust.org/cgi/ls?q1=...(phrase search for the passage)",
+   "date": "2026-12-24",
+   "result": "HTTP 403 'Blocked from HathiTrust' (final for this host)"
+  },
+  {
+   "host": "Google Drive (owner's connector)",
+   "query": "titles/text Gibbon, Personal Recollections, Recollections of the Civil War (pdf)",
+   "date": "2026-12-24",
+   "result": "no matching file"
+  }
+ ]
+}
