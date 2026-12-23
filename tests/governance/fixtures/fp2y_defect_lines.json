@@ -1,0 +1,401 @@
+{
+ "lines": {
+  "FP2Y_OCR_CORRECTED_GLITCH": {
+   "type": "evidence",
+   "id": "cs-rodes:0049",
+   "unit_id": "cs-2c-rodes-ramseur-2nc",
+   "field": "commander",
+   "value": {
+    "name": "James T. Scales",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 2
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 287,
+   "offset": 1098118,
+   "quote": "2d North Carolina ; Maj, D. W, Hurtt, Capt. James T. Scales.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 293,
+    "dpi": 130
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR of this page is corrected from the scan."
+  },
+  "FP2Y_QUOTE_CARRIES_UNQUOTED": {
+   "type": "evidence",
+   "id": "cs-cav:0240",
+   "unit_id": "cs-cav-jenkins-14va",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Enfield musket",
+      "weapon_id": null,
+      "share": "all",
+      "note": "the pattern is not stated; the catalog has the P1853 and the P1856/58 short Enfield"
+     }
+    ],
+    "note": "Stuart's statement is about the whole brigade on 3 July 1863."
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R565",
+   "printed_page": 697,
+   "offset": 2600238,
+   "quote": "although armed with the most approved Enfield musket",
+   "note": "Stuart's report on Jenkins' brigade on 3 July; the regiment is inferred to share the brigade's arm. The quote carries the sentence beginning 'My command was increased by the addition of Jenkins' brigade'."
+  },
+  "FP2Y_NOTE_KIT_RECKONS": {
+   "type": "evidence",
+   "id": "cs-hood:0213",
+   "unit_id": "cs-1c-hood",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "note": "Hood's division was not armed with Enfield and Springfield rifles, as the rest of the army was; its own pattern is not named",
+      "printed": "with the exception of Hood's division, was armed with Enfield and Springfield rifles",
+      "share": null,
+      "weapon_id": null
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-26/1863-07-04",
+   "source_id": "cs-hood:0201",
+   "part": null,
+   "offset": 172596,
+   "quote": "In Pennsylvania, Lee's army, with the exception of Hood's division, was armed with Enfield and Springfield rifles.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "the passage names no day: Ross writes 'In Pennsylvania', the campaign; the bounds are the first day of the army's infantry at Gettysburg and the day of its retreat, as the note says"
+   },
+   "note": "Ross, who travelled with the army in 1863, in his chapter on small-arms: in Pennsylvania Lee's army was armed with Enfield and Springfield rifles with the exception of Hood's division, which therefore had other arms (the pattern is not stated). The passage names the division, not its regiments; the span is the army's stay in Pennsylvania as the kit reckons it, from 26 June (the day Early's division was at Gettysburg, OR27-2 report of Early) to 4 July (the retreat); the passage prints no day, so the line is inferred and this note is the basis of the days.",
+   "anchor": [
+    {
+     "text": "The principal small-arms in use are the smooth-bore musket, 0.69",
+     "offset": 172310
+    }
+   ]
+  },
+  "FP2Y_BASIS_KIND_LEFT_CAMP": {
+   "type": "evidence",
+   "id": "cs-cav:0206",
+   "unit_id": "cs-cav-hampton-2sc",
+   "field": "strength",
+   "value": {
+    "low": 220,
+    "high": 220,
+    "men": "not_stated",
+    "scope": "regiment that left camp on 9 June",
+    "text_figure": "220 men"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-06-09",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R570",
+   "printed_page": 729,
+   "offset": 2705155,
+   "quote": "Second Reicinieiil South Carolina Cavalry, coinmanded by Col. M. C. Butler, left eami) on the morning of June U. with \"220 mea.",
+   "note": "Lipscomb's report: the regiment left camp on the morning of 9 June with 220 men; 30 of them were then sent to picket. The OCR of this line is garbled (Reicinieiil, coinmanded, eami), June U, mea); the scan reads: The Second Regiment South Carolina Cavalry, commanded by Col. M. C. Butler, left camp on the morning of June 9, with 220 men.",
+   "waive_rules": {
+    "ASOF_SRC_DAY": "The report says 'left camp on the morning of June 9' on the scan; the OCR prints 'June U.' (garbled, as the note says), so the rule finds no token of 9 June.; the page prints 'June 9' (read on the scan at 300 dpi, p. 729, beside the blotted 'men.')"
+   }
+  }
+ },
+ "false_sentences": [
+  {
+   "type": "evidence",
+   "id": "cs-cav:0168",
+   "unit_id": "cs-cav-jenkins",
+   "field": "commander",
+   "value": {
+    "name": "A. G. Jenkins",
+    "rank": "Brigadier General",
+    "rank_printed": "Brig. Gen.",
+    "order": 1,
+    "change": {
+     "event": "wounded",
+     "date": "1863-07-02"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R565",
+   "printed_page": 698,
+   "offset": 2602346,
+   "quote": "that officer was wounded the day previous, before reporting to me, and his brigade was now commanded by Colonel [M. J.] Ferguson, Sixteenth Virginia Cavalry",
+   "note": "Stuart's report of 3 July: that officer is Jenkins, named in the same sentence ('the falling back of Jenkins' men'). The sentence is in the account of the fight of 3 July and says 'wounded the day previous', so the wounding is 2 July 1863; as_of is that day. The quote speaks of 'that officer' and Jenkins' men without initials; the initials A. G. are not printed in this passage, so the identification rests on the surname and the brigade. The quote names him as 'that officer'; the anchor prints the surname ('Jenkins' men'); the full name A. G. Jenkins is that of the organization table (OR27-2 p. 290: \"Brig. Gen. A. G. JENKINS\").",
+   "supersedes": "cs-cav:0051",
+   "anchor": [
+    {
+     "text": "falling back of Jenkins' men (",
+     "offset": 2602311
+    },
+    {
+     "text": "brigades on tlie Cashtown road, under General Fitz. Lee, and tlie remainder (Jenkins' and Chambliss'), under my immediate command, was directed",
+     "offset": 2609175
+    }
+   ],
+   "waive_rules": {
+    "ASOF_SIBLING": "One passage, two statements: 'that officer was wounded the day previous' dates the wounding of Jenkins to 2 July (line 0168, inferred from the sentence's own words), and 'his brigade was now commanded by Colonel Ferguson' states the command on 3 July (lines 0169 and 0170, the day of the action the report narrates). Each line carries its own part of the sentence, so the as_of days differ."
+   },
+   "derived_from": [
+    "cs-cav:0051"
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "cs-cav:0169",
+   "unit_id": "cs-cav-jenkins",
+   "field": "commander",
+   "value": {
+    "name": "M. J. Ferguson",
+    "rank": "Colonel",
+    "rank_printed": "Colonel",
+    "order": 2,
+    "role": "Sixteenth Virginia Cavalry",
+    "change": {
+     "event": "other",
+     "date": null
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R565",
+   "printed_page": 698,
+   "offset": 2602346,
+   "quote": "that officer was wounded the day previous, before reporting to me, and his brigade was now commanded by Colonel [M. J.] Ferguson, Sixteenth Virginia Cavalry",
+   "note": "Stuart's report of 3 July. The sentence says Jenkins was wounded 'the day previous' and that his brigade 'was now commanded' by Colonel Ferguson in the action of 3 July; it gives no day on which Ferguson took command, so change.date is null.",
+   "supersedes": "cs-cav:0052",
+   "anchor": [
+    {
+     "text": "Jenkins' men (that officer was wounded the day previous, before reporting to me, and his brigade was now commanded by Colonel [M. J.] Ferguson,",
+     "offset": 2602330
+    }
+   ],
+   "waive_rules": {
+    "ASOF_SIBLING": "One passage, two statements: 'that officer was wounded the day previous' dates the wounding of Jenkins to 2 July (line 0168, inferred from the sentence's own words), and 'his brigade was now commanded by Colonel Ferguson' states the command on 3 July (lines 0169 and 0170, the day of the action the report narrates). Each line carries its own part of the sentence, so the as_of days differ."
+   }
+  },
+  {
+   "type": "evidence",
+   "id": "cs-cav:0172",
+   "unit_id": "cs-cav-jenkins-14va",
+   "field": "commander",
+   "value": {
+    "name": "James Cochrane",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1,
+    "note": "the volume spells the name Cochrane"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "cs-cav:0009",
+   "report_id": null,
+   "offset": 2153719,
+   "quote": "the Fourteenth Virginia cavalry regiment. Col. James Cochrane. This regiment was part of Jenkins' brigade",
+   "note": "Confederate Military History vol. 3, sketch of Captain E. E. Bouldin; printed p. 745 (running head 745; pdf p. 803 of cu31924092914450). The quote does not state the day; as_of is the span of the battle, 1 to 3 July 1863. The sketch does not date Colonel Cochrane's command: 1 to 3 July is the span of the battle read from outside the quote, and on 3 July the same sketch has Captain Bouldin commanding the regiment; the line is inferred. The text layer prints a full stop after 'regiment' where the scan (CMH vol. 3, pdf p. 803) prints a comma ('Fourteenth Virginia cavalry regiment, Col. James Cochrane.'); the quote keeps the layer's full stop.",
+   "waive_rules": {
+    "ASOF_WIDE": "the only day near the quote is July 3, 1863, for Captain Bouldin's command in the next sentence; the quote gives no day for Colonel Cochrane's command, so the range of the battle is kept"
+   }
+  },
+  {
+   "type": "evidence",
+   "id": "cs-cav:0232",
+   "unit_id": "CS.CAV.7VA",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 3
+    },
+    "wounded": {
+     "total": 21
+    },
+    "missing": {},
+    "total": null,
+    "period": "1863-07-03"
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "cs-cav:0003",
+   "report_id": null,
+   "offset": 297692,
+   "quote": "The Seventh Virginia lost three killed and twenty-one wounded. The Sixth Virginia lost three killed and seventeen wounded.",
+   "conflict": {
+    "key": "cs.cav.7va|casualties|fairfield-3-july",
+    "alt": "A"
+   },
+   "note": "History of the Laurel Brigade on the fight at Fairfield, Pa., against the 6th United States Cavalry (the day is that of Pickett's charge, which the text gives two sentences later, at the head of the next page, p. 157). McClellan gives the 7th Virginia a loss of thirty men, one of them captured. The passage dates the fight by the artillery 'supporting Pickett in his desperate charge' two sentences later, which is 3 July 1863. The return row for the 7th Virginia (OR27-2 p. 346: 8 killed, 21 wounded, 1 missing, 30 in all) equals McClellan's thirty and shares the 21 wounded with this line, so the figures differ only in killed (3 against 8); the three are alternatives of one key, none chosen.",
+   "anchor": [
+    {
+     "text": "Marshall's Report. 156 A",
+     "offset": 295927
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "cs-hood:0150",
+   "unit_id": "cs-1c-hood-anderson-9ga",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "officers": 2,
+     "enlisted": 25
+    },
+    "wounded": {
+     "officers": 11,
+     "enlisted": 119
+    },
+    "missing": {
+     "officers": 1,
+     "enlisted": 31
+    },
+    "total": 189,
+    "period": "1863-07-02/1863-07-03",
+    "scope": "regiment"
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R449",
+   "printed_page": 400,
+   "offset": 1478256,
+   "quote": "The regiment lost 2 officers (Lieutenant-Colonel Mounger and Lieutenant [E. W. ] Bowen) killed, and 11 officers wounded ; also 25 enlisted men killed and 119 men wounded, and 1 officer and 31 men missing ; total, 189.",
+   "note": "Captain Hillyer's report. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quoted passage and its anchors give no day; 2 July 1863 and 3 July 1863 are the days of the report's own narrative that the loss sums up, not a day the report prints near the quotation. The loss paragraph follows the account of the 2d ('darkness soon closing the scene'); the next paragraph begins 'On the next day (3d instant)' and prints no loss.",
+   "conflict": {
+    "key": "cs-1c-hood-anderson-9ga|casualties|total-loss-at-gettysburg",
+    "alt": "C"
+   }
+  },
+  {
+   "type": "evidence",
+   "id": "cs-hood:0213",
+   "unit_id": "cs-1c-hood",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "note": "Hood's division was not armed with Enfield and Springfield rifles, as the rest of the army was; its own pattern is not named",
+      "printed": "with the exception of Hood's division, was armed with Enfield and Springfield rifles",
+      "share": null,
+      "weapon_id": null
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-26/1863-07-04",
+   "source_id": "cs-hood:0201",
+   "part": null,
+   "offset": 172596,
+   "quote": "In Pennsylvania, Lee's army, with the exception of Hood's division, was armed with Enfield and Springfield rifles.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "the passage names no day: Ross writes 'In Pennsylvania', the campaign; the bounds are the first day of the army's infantry at Gettysburg and the day of its retreat, as the note says"
+   },
+   "note": "Ross, who travelled with the army in 1863, in his chapter on small-arms: in Pennsylvania Lee's army was armed with Enfield and Springfield rifles with the exception of Hood's division, which therefore had other arms (the pattern is not stated). The passage names the division, not its regiments; the span is the army's stay in Pennsylvania as the kit reckons it, from 26 June (the day Early's division was at Gettysburg, OR27-2 report of Early) to 4 July (the retreat); the passage prints no day, so the line is inferred and this note is the basis of the days.",
+   "anchor": [
+    {
+     "text": "The principal small-arms in use are the smooth-bore musket, 0.69",
+     "offset": 172310
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "cs-johnson:0191",
+   "unit_id": "cs-2c-johnson-nicholls-10la",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "indifferently shod",
+      "item_id": null,
+      "share": null
+     },
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "a large number of the men being indifferently shod, and some barefooted"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-johnson:0148",
+   "report_id": null,
+   "offset": 588602,
+   "quote": "a large number of the men being indifferently shod, and some barefooted.",
+   "note": "Early, Autobiographical Sketch, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, the paragraph on the shortage of his division (the brigade inspection reports in his division, which are probably those of 10 June that the page before prints, though the sentence does not say so): 'There was a very great deficiency in shoes for the infantry, a large number of the men being indifferently shod, and some barefooted.' The sentence names no unit; only the bayonet sentence before it is extended to the rest of the army. The 10th Louisiana stood in Johnson's division, not Early's, so the statement is applied to the regiment by inference. The sentence prints no day of its own; the page prints 10 June before it (p. 237: the division's tri-monthly report 'of the 10th of June, made at this place' and 'The brigade inspection reports of the same date'), the camps of 8 and 9 June earlier, and 11 June after it (p. 238: 'On the 11th of June, Ewell's corps resumed the march').",
+   "anchor": [
+    {
+     "text": "On the 4th of June, Ewell's corps took up its line of march towards Culpeper Court-House — ^my division moving by the way of Spottsylvania Court-House, followed by Johnson's and Eodes' by the way of Chancellorsville.",
+     "offset": 585150
+    },
+    {
+     "text": "The official tri-monthly report of my division of the 10th of June, made at this place,",
+     "offset": 586631
+    },
+    {
+     "text": "On the 11th of June, Swell's corps resumed the march, taking the road from the lower Shenandoah Valley across the Blue Ridge at Chester Gap.",
+     "offset": 588857
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "cs-johnson:0220",
+   "unit_id": "cs-2c-johnson-steuart-3nc",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "bayonets (\"Charge bayonets!\")",
+      "weapon_id": null,
+      "share": null,
+      "note": "the order of Steuart to his brigade, the regiments named in the line of battle"
+     }
+    ],
+    "note": "Steuart ordered \"Charge bayonets!\" and led the brigade forward on foot over the breastworks; the regiment is named in the order of the line."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "SHSP-05",
+   "report_id": null,
+   "offset": 937999,
+   "quote": "Then drawing his sword, he gave the command, \"Charge bayonets ! \" and moved forward on foot with his men into the jaws of death. On swept the little gallant brigade, the Third North Carolina on the right of the line, next the Second Maryland, then the three Virginia regiments (Tenth, Twenty-third and Thirty-seventh), with the First North Carolina on the extreme left.",
+   "note": "The Southern Historical Society Papers on the charge of Steuart's brigade over the breastworks on Culp's Hill after six hours of fighting that morning (3 July 1863): Steuart gave the command \"Charge bayonets!\" and the regiments, named in their order, moved forward on foot. The order is the brigade's; each named regiment is inferred to have carried bayonets. The day is that of the charge; it is not printed beside the passage."
+  }
+ ]
+}
