@@ -1,0 +1,48 @@
+{
+ "batch": "b007",
+ "lines": 68,
+ "counts": {
+  "ok": 54,
+  "defect": 5,
+  "borderline": 7,
+  "unreadable": 2
+ },
+ "defect_ids": [
+  "us-2c-2d3d:0349",
+  "us-3c-2d:0186",
+  "us-3c-2d:0187",
+  "us-3c-2d:0183",
+  "us-5c:0229"
+ ],
+ "borderline_ids": [
+  "us-2c-2d3d:0432",
+  "us-3c-1d:0372",
+  "us-3c-1d:0370",
+  "us-3c-1d:0387",
+  "us-3c-2d:0194",
+  "us-5c:0249",
+  "us-art-reserve-horse:0289"
+ ],
+ "unreadable": [
+  {
+   "id": "us-2c-2d3d:0565",
+   "reason": "The day of the band's organization is printed 'i8th' in the text layer; the scan of Seville (archive id historyoffirstre00sevi) is not held (not in tmp/digits2/pdf or tmp/kit-*/pdf) and the archive page-image host is refused (HTTP 403), so the digit cannot be read by eye."
+  },
+  {
+   "id": "us-3c-1d:0393",
+   "reason": "The decisive digit group after 'two hundred and' is damaged in the text layer ('two hundred and o men with cjms lor duty'); the scan of Craft (historyofonehund00craf) is not held and the archive host is refused, so 216 cannot be read by eye. 216 - 16 = 200 is arithmetic, not a reading. The quote field itself ('The morning of (he second I ordered') carries a layer misprint."
+  }
+ ],
+ "scans_not_held": [
+  "Bruce 20th Mass (twentiethregimen00bruc)",
+  "Seville 1st Delaware (historyoffirstre00sevi)",
+  "Ward 106th PA (historyofonehund00wardj)",
+  "Simons 125th NY (reghistonehun00simorich)",
+  "Craft 141st PA (historyofonehund00craf)",
+  "Houghton 17th Maine (campaignssevent00houggoog)",
+  "Parker 22nd Mass (davidhkimblediar00mich)",
+  "Thomson Bucktails (historybucktails00thomrich)",
+  "Bigelow Chancellorsville 1910"
+ ],
+ "method": "every quote located in the held text layer; scan crops read by eye where the scan is held (Hall, Page, Sawyer, Smith, Floyd, Brown, Judson, Alexander, BL3); lines on a scan not held were judged on the text layer, with decisive damaged digits marked unreadable; archive page-image host refused (HTTP 403), not circumvented."
+}
