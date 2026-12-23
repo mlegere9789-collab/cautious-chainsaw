@@ -1,0 +1,23 @@
+{
+ "batch": "b022",
+ "lines": 68,
+ "sample": "all ctl (untouched control lines)",
+ "counts": {
+  "ok": 63,
+  "defect": 1,
+  "borderline": 4,
+  "unreadable": 0
+ },
+ "defect_ids": [
+  "us-3c-1d:0084"
+ ],
+ "borderline_ids": {
+  "us-12c:0002": "note drops a printed source caveat of the footnote it quotes",
+  "us-3c-1d:0175": "note is a garbled run-on with a duplicated sentence (no factual error)",
+  "us-2c-1d:0137": "note: 'Hancock's report has the corps at Taneytown on 1 July' is not what the report prints",
+  "us-3c-1d:0469": "value.items[0].printed is not the printed words"
+ },
+ "unreadable": [],
+ "method": "every quote located in the held OR27-1 text layer (leaf map) and read on a 300 dpi render of the held scan (tmp/kit-plan/or27-pdf/cu31924077699761.pdf); every casualty row re-added against its printed aggregate and its brigade/division totals; cross-citations in notes (R006, R028, R029, R033, R039, R052, R056, R060, R064, R069, R076, R079, R084, R087, R092, R098, R099, R101, R103, R114, R115, R123, R128, R133, R135, R139, R153, R239, R271, R272, R293, R315, R317, R325) checked in the held text and, where a digit or day decides, on the scan; non-OR sources of lines 35-36 (ME-GB-1898, Smith 1909 hOCR, NY-GB-1900, Hussey & Todd) checked in the held texts; stored crop digit-reads/us-1c-0453.png viewed.",
+ "note": "scan renders were kept in the private scratchpad and deleted; all 68 lines are OR27-1 lines whose scan is held"
+}
