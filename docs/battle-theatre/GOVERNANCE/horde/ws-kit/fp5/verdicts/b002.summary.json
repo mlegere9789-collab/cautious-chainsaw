@@ -1,0 +1,23 @@
+{
+ "batch": "b002",
+ "lines": 68,
+ "ok": 64,
+ "defect": 1,
+ "borderline": 3,
+ "unreadable": 0,
+ "defect_ids": [
+  "us-art-corps:0084"
+ ],
+ "borderline_ids": [
+  "us-art-corps:0083",
+  "us-6c:0006",
+  "us-5c:0101"
+ ],
+ "unreadable_ids": [],
+ "method": "All 68 lines are OR27-1-R009 organization-table rows on printed pp. 162-166 (pdf pages 186-190, cu31924077699761.pdf). Each page was rendered at 300 dpi and read by eye; every quote was aligned against the text layer at its offset (token diff against image_read.changes); the stored crops were viewed (hashes match, boxes match crop sizes, each shows the located row and the corrected token); unit, rank, order, page, tier and as_of were checked; the Torbert full-name and Schurz R253 p. 730 citations were checked in the layer.",
+ "notes": [
+  "Known family seen: us-art-corps:0084 (and 0083) layer ordinal 2a for 2d not named, no crop.",
+  "No wrong-unit, wrong-page, misread-name or false-note-sentence line found; the Schurz R253 p. 730 quotation in us-11c:0099 is printed as cited.",
+  "Minor: the 28th Pennsylvania row prints a point after Pennsylvania where the quotes carry a comma (us-12c:0065/0066); judged immaterial."
+ ]
+}
