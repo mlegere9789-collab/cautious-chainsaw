@@ -890,6 +890,27 @@ def fp1b_tests():
        and not Q.line_findings(dict(cb, quote='4 officers and 65 men killed and wounded')))
 
 
+def fp2u_tests():
+    import kit_evidence_fp2u as Q
+    import kit_evidence_rules as RU
+
+    def cs(**kw):
+        o = {'type': 'evidence', 'id': 'us-1c:0900'}
+        o.update(kw)
+        return [c for c, _m in Q.line_findings(o)]
+    ok('FP3 lane U: the five rules are in the contract and the rule codes; the two that still have hits in another lane\'s lines are warnings, the others errors',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP2U_WARNING_CODES else 'error') for c in Q.CODES))
+    ok('FP2U_SCOPE_NAMES_DAY / FP2U_NOTE_LINE_ORDER fire on their sentence only',
+       cs(note='as_of is 1 July 1863: the scope of this line names the day.') == ['FP2U_SCOPE_NAMES_DAY'] and not cs(note='as_of is 1 July 1863: the passage describes the retreat of the first day.')
+       and cs(value={'note': 'the line before in the file, 0076, carries the table'}) == ['FP2U_NOTE_LINE_ORDER'] and not cs(value={'note': 'the table of OR27-1 p. 156 prints the name'}))
+    ok('FP2U_NAME_WAIVER_JOHN: the waiver that says the scan prints john is a hit, the capital-J reading is not',
+       cs(waive_rules={'NAME_TOKEN_MISREAD': "the scan prints 'john' where the text layer prints 'fJohn'"}) == ['FP2U_NAME_WAIVER_JOHN']
+       and not cs(waive_rules={'NAME_TOKEN_MISREAD': "the scan prints '[John' where the text layer prints 'fJohn'"}))
+    ok('FP2U_MARKER_CALLED_MONUMENT / FP2U_FALSE_SENTENCE fire on their sentence only',
+       cs(note='inscription of the monument on the Mummasburg road') == ['FP2U_MARKER_CALLED_MONUMENT'] and not cs(note='inscription of the position marker near the Mummasburg Road')
+       and cs(note='Doubleday, OR27-1-R029 pp. 245-257') == ['FP2U_FALSE_SENTENCE'] and not cs(note='Doubleday, OR27-1-R029 pp. 243-257'))
+
+
 def fp2s_tests():
     import kit_evidence_fp2s as Q
     import kit_evidence_rules as RU
@@ -1263,6 +1284,7 @@ def main():
     fp1a_tests()
     fp1h_tests()
     fp2s_tests()
+    fp2u_tests()
     fp2q_tests()
     fp2r_tests()
     fp1b_tests()
