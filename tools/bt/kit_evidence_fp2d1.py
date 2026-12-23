@@ -27,7 +27,7 @@ import kit_evidence_lib as K
 CODES = ('FP5D1_CHECK_SUM_FALSE', 'FP5D1_SCAN_NOT_HELD_VOLUME', 'FP5D1_FALSE_SENTENCE', 'FP5D1_ROLE_BATTALION_UNPRINTED', 'FP5D1_OCR_CORRECTION_UNNAMED')
 LINE_CODES = CODES
 GROUP_CODES = ()
-FP5D1_WARNING_CODES = ('FP5D1_ROLE_BATTALION_UNPRINTED', 'FP5D1_OCR_CORRECTION_UNNAMED')          # hits outside the five groups of lane D1 (fp5/fix/FAMILIES-OTHER-D1.json): warnings until their groups are fixed; the coordinator promotes them
+FP5D1_WARNING_CODES = ()          # promoted to error by the coordinator after FP5 (DEC-FP5-PROMOTE)
 
 WSKIT = os.path.join(K.ROOT, 'docs', 'battle-theatre', 'GOVERNANCE', 'horde', 'ws-kit')
 HELD_INVENTORY = os.path.join(WSKIT, 'qc25', 'HELD-INVENTORY.json')

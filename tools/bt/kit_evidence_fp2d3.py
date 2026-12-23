@@ -21,7 +21,7 @@ import re
 CODES = ('FP2D3_NOTE_GENERIC_OCR', 'FP2D3_ORG31_RANGE', 'FP2D3_WAIVER_YOUNG_RANK', 'FP2D3_FALSE_SENTENCE', 'FP2D3_TOTAL_LABEL_PRINTED', 'FP2D3_HEADING_MISPRINT_SILENT')
 LINE_CODES = CODES
 GROUP_CODES = ()
-FP2D3_WARNING_CODES = ('FP2D3_TOTAL_LABEL_PRINTED',)          # warning: cs-art-1c:0070 (another lane's group) is a hit, listed in fp5/fix/FAMILIES-OTHER-D3.json; the coordinator promotes it by emptying this tuple and the ADVISORY entry of kit_evidence_rules.py
+FP2D3_WARNING_CODES = ()          # promoted to error by the coordinator after FP5 (DEC-FP5-PROMOTE)
 
 GENERIC = 'The OCR of this page is corrected from the scan.'
 ORG31 = re.compile(r'OR27-3 \(Correspondence, pp\. 1058-(\d+)\)')

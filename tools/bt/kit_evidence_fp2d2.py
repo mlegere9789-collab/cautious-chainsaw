@@ -18,7 +18,7 @@ import re
 CODES = ('FP2D2_FALSE_SENTENCE', 'FP2D2_QUOTE_LAYER_WORD_SILENT', 'FP2D2_AGGREGATE_CELL_BLOT', 'FP2D2_ROSTER_ROW_DAY_UNNAMED')
 LINE_CODES = CODES
 GROUP_CODES = ()
-FP2D2_WARNING_CODES = ()
+FP2D2_WARNING_CODES = ()          # promoted to error by the coordinator after FP5 (DEC-FP5-PROMOTE)
 
 # the layer's damaged words that exact-mode quotes of the eight groups kept: the word and the word the page prints
 LAYER_WORDS = {'hrigade': 'Brigade', 'oflBcer': 'officer', 'inarches': 'marches', 'tbe': 'the', 'Eichmond': 'Richmond'}
