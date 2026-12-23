@@ -88,6 +88,18 @@ def source_map(pdfs):
         cand = stems.get(aid) or [v[0] for s, v in stems.items() if s and (s in lp)]
         if cand:
             out[sid] = (D.archive_id(r) or os.path.splitext(os.path.basename(cand[0]))[0], cand[0], r.get('local_path'))
+    # a scan of another digitisation of the same volume (a different archive identifier or no text stem in common): the manifest names the sources it serves
+    # (docs/battle-theatre/GOVERNANCE/library/acquired-scans.json, key 'serves_sources'); the line then reads against that scan like any held volume
+    man = os.path.join(ROOT, 'docs', 'battle-theatre', 'GOVERNANCE', 'library', 'acquired-scans.json')
+    if os.path.isfile(man):
+        for _sha, e in (json.load(open(man, encoding='utf-8')).get('scans') or {}).items():
+            rel = re.sub(r'\s*\(.*$', '', e.get('local_path') or '').strip()
+            if not rel or not os.path.isfile(os.path.join(ROOT, rel)):
+                continue
+            for sid in e.get('serves_sources') or []:
+                r = recs.get(sid)
+                if sid in cnt and r and sid not in out:
+                    out[sid] = (os.path.splitext(os.path.basename(rel))[0], rel, r.get('local_path'))
     return out, cnt, recs
 
 

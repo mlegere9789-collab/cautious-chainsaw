@@ -1106,6 +1106,25 @@ def fp5p_tests():
        and not Q.line_findings(dict(base, unit_ids=['us-2c-1d-zook'], note='the heading of the Third Brigade of the First Division')))
 
 
+def fp6p_tests():
+    import kit_evidence_fp6p as Q
+    import kit_evidence_rules as RU
+    ok('FP6 probe lane: the seven rules are in the contract and the rule codes, at the level of FP6P_WARNING_CODES',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP6P_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'cs-hood:0900', 'source_id': 'OR27-2', 'quote_mode': 'image_row', 'value': {}, 'note': 'x'}
+    def cs(**kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw))})
+    ok('FP6P_MISPRINT_TOKEN_SILENT: a quote that keeps the layer misprint Lonffstreet is a hit unless a text of the line names it',
+       cs(quote='First Army Corps, Lonffstreet') == ['FP6P_MISPRINT_TOKEN_SILENT'] and not cs(quote='First Army Corps, Lonffstreet', note='The text layer prints "Lonffstreet" for "Longstreet"') and not cs(quote='First Army Corps, Longstreet'))
+    ok('FP6P_ORDINAL_DAMAGED_SILENT: a damaged ordinal at the head of the quote with an ordinal label_read is a hit, a clean ordinal and a named one are not',
+       cs(quote='(iOth Georgia', value={'label_read': '60th Georgia'}) == ['FP6P_ORDINAL_DAMAGED_SILENT'] and not cs(quote='60th Georgia', value={'label_read': '60th Georgia'})
+       and not cs(quote='(iOth Georgia', value={'label_read': '60th Georgia'}, note='the OCR prints (iOth'))
+    ok('FP6P_MOST_LABELS_PRINTED: lacks most row labels on a page that prints most of them is a hit, another page is not',
+       cs(printed_page=714, note='The OCR of this page lacks most row labels;') == ['FP6P_MOST_LABELS_PRINTED'] and not cs(printed_page=345, note='The OCR of this page lacks most row labels;'))
+    ok('FP6P_FALSE_SENTENCE: the sentence about the evening of the final assault is a hit',
+       cs(note='The succession is the evening of the final assault.') == ['FP6P_FALSE_SENTENCE'] and not cs(note='The succession is that of the final assault of 3 July.'))
+
+
 def fp2d1_tests():
     import kit_evidence_fp2d1 as Q
     import kit_evidence_rules as RU
@@ -1761,6 +1780,7 @@ def main():
     fp2v_tests()
     fp2z_tests()
     fp5p_tests()
+    fp6p_tests()
     fp2c3_tests()
     fp2d1_tests()
     fp2aa_tests()

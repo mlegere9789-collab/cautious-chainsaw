@@ -1,6 +1,6 @@
 # FP6 fix lane E2: us-2c-1d, us-3c-1d, us-3c-2d, us-5c, us-6c, us-12c, army-hq
 
-Ids: fp6/fix/IDS-E2.json (9 confirmed defects, 13 confirmed borderline, 0 unreadable). Record: this file, `CHANGED-IDS-E2.json` (68 lines changed, none added or withdrawn), `APPLIED-E2-VERIFY.jsonl` (68 rows, one per changed id, each re-read against the source after the edit), `APPLIED-E2-KEPT.jsonl` (4 rows), `FAMILIES-OTHER-E2.json`. Decisions: DEC-FP6E2-REPORTS, -HEADINGS, -BLOT, -HOUR, -BIRNEY, -KEEP, -SIBLINGS, -HELD, -RULES. Rules: tools/bt/kit_evidence_fp2e2.py. Crops: 28 files `digit-reads/fp6e2-*.png`, each recorded in `digit-scan-record.json` (note_readings, 300 dpi, box, lines, sha256).
+Ids: fp6/fix/IDS-E2.json (9 confirmed defects, 13 confirmed borderline, 0 unreadable). Record: this file, `CHANGED-IDS-E2.json` (76 lines changed, none added or withdrawn), `APPLIED-E2-VERIFY.jsonl` (76 rows, one per changed id, each re-read against the source after the edit), `APPLIED-E2-KEPT.jsonl` (4 rows), `FAMILIES-OTHER-E2.json`. Decisions: DEC-FP6E2-REPORTS, -HEADINGS, -BLOT, -HOUR, -BIRNEY, -KEEP, -SIBLINGS, -HELD, -RULES. On the 14 lines that the probe lane of FP6 also changed (the same layer-word sentences) the E2 note was kept. Rules: tools/bt/kit_evidence_fp2e2.py. Crops: 36 files `digit-reads/fp6e2-*.png`, each recorded in `digit-scan-record.json` (note_readings, 300 dpi, box, lines, sha256).
 
 ## Defects (9, all fixed)
 - army-hq:0093: the quote stands in Chapter XLV 'THE FIRST MINNESOTA ON THE THIRD DAY' (anchor offset 712509), the chapter after 'THE THIRD DAY'S BATTLE'; no page is stated for the heading (the layer's folio puts it on p. 363, the second reader's p. 362 is not used).
@@ -21,7 +21,7 @@ Kept as stated (1): us-3c-1d:0121 (APPLIED-E2-KEPT.jsonl: printed_reading is the
 | 'the sentence lies inside the narrative of 2 July' on Birney's closing summary | 5 (0071, 0076, 0128, 0145, 0180) | 5 | 0 | 0 (us-3c-1d:0065 and 0069 stand before 'toward dusk': true) |
 | the text layer's day misprint given as the print (R095 'July 3') | 1 (us-2c-1d:0229) | 1 | 0 | 0 |
 | July 31 and July 20 abstract checks that assert a sum the scan does not support | 2 (0445, 0441) | 2 | 0 | 0 |
-| 'scan not held' waivers | 20 sentences read against the held volumes; two volumes (Craft 1885, Maryland 1891) were acquired during the round | 2 volumes: us-3c-1d:0390 to 0393 (216 now read on the scan; printed_page set on 0386 to 0393) and us-12c:0279 (page 56) | 0 | see FAMILIES-OTHER-E2.json |
+| 'scan not held' waivers | 20 sentences read against the held volumes; four volumes were acquired during the round | 4 volumes (Craft 1885, Maryland 1891, Bachelder 1870, OR vol. 25 part 2): us-3c-1d:0390 to 0393 (216 now read on the scan; printed_page set on 0386 to 0393), us-12c:0268 to 0270, 0279, 0288 (pages 30, 31, 50, 56, 75), us-5c:0278 (page 8), army-hq:0123 to 0125 (page 550) | 0 | see FAMILIES-OTHER-E2.json |
 | 'lost row label' where the layer prints it | 38 claims tested | 1 (us-5c:0149) | 0 | 0 |
 | 'the layer prints X' with X not in the layer | 523 claims tested | 0 | 0 | 0 |
 | name-letter misprints I./J. | 68 quotes | 0 (Dominick I. Connally read on p. 388: I.) | 0 | 0 |
