@@ -1,0 +1,150 @@
+{
+ "_doc": "Manifest of scans held under tmp/ (not committed), keyed by sha256. Scans are not committed; only this record.",
+ "scans": {
+  "c96909b26efd040e5cec697b316d94f62e33f74f98cb1474edd25d3ee3dfc55f": {
+   "title": "The Artillerist's Manual (Gibbon, John, comp.), Digitized by Google, Harvard College Library copy",
+   "edition": "New York: D. Van Nostrand, 1860 (copyright 1859 by John Gibbon; title page read on the held scan; the imprint line is damaged in OCR)",
+   "source_url": "https://archive.org/details/bub_gb_8FEkwTZd9FMC (identifier from the PDF's own metadata keywords; not fetched in this session)",
+   "host": "archive.org (Internet Archive PDF of a Google Books scan)",
+   "date_acquired": "2026-12-20 (held at tmp/q14rev/gibbon.pdf; checked and recorded 2026-12-24)",
+   "local_path": "tmp/q14rev/gibbon.pdf (gitignored)",
+   "pages": 603,
+   "bytes": 39033364,
+   "licence_note": "public domain (published before 1929)",
+   "note": "This is the volume the Q05.5 'Gibbon p. 393' citation (DEC-CIN15-6) points to: printed page 393 is PDF leaf 420, heading 'INSPECTION OF CONVOYS'. It is NOT Gibbon's 'Personal Recollections of the Civil War' (1928); that book was not found on any allowed host and is not what the line needs.",
+   "digit_read": {
+    "passage": "The most rapid rate at which a well-harnessed convoy can travel, marching at a slow trot, is 5 miles an hour. (p. 393; the usual rate printed just above: about 2 1/2 miles an hour)",
+    "reading": "5",
+    "leaf": 420,
+    "method": "300 dpi render of the leaf (embedded mask 2500x4025), digit cropped at 6x and compared with the '5' of '15 or 20 minutes' on the same page",
+    "confidence": "read on the scan: flat top bar with a left stroke, as the 5 of '15' on the same page; a 3 would have a rounded top. The scan is a thresholded Google image and the glyph is broken, so this is a reading, not a clean print; the owner may wish to confirm by eye (crop reproducible: pdftoppm -f 420 -l 420 -r 300, region x1100-1450 y2214-2324)."
+   }
+  },
+  "7375b4c2a85bca962d603f9875843e26830a72e40a88c270df6a52355cfbc521": {
+   "title": "History of the One Hundred and Forty-First Regiment, Pennsylvania Volunteers, 1862-1865 (David Craft, Chaplain of the Regiment)",
+   "edition": "Towanda, Pa.: Reporter-Journal Printing Company, 1885 (title page read on the scan, pdf p. 9)",
+   "source_url": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/historyofonehund00craf/historyofonehund00craf.pdf (Library of Congress; catalogue record https://www.loc.gov/item/02015698/ named by the www.loc.gov search result; the item page itself was not fetched)",
+   "host": "tile.loc.gov",
+   "archive_identifier": "historyofonehund00craf",
+   "date_acquired": "2026-12-24",
+   "local_path": "tmp/digits2/pdf/historyofonehund00craf.pdf (gitignored)",
+   "pages": 308,
+   "bytes": 74258347,
+   "licence_note": "public domain (published before 1929)",
+   "note": "Page images (999x1600 embedded JPEGs) with a rough OCR text layer. Printed page = pdf page minus 18. Checked on the scan: pdf p. 130 (printed p. 112) shows the Adjutant's returns with the columns Apr. 30 and June 30: officers for duty 25 and 13, enlisted for duty 477 and 270, extra duty 7 and 3, total present 506 and 273; pdf p. 145 (printed p. 127) prints Madill's roll-call of the morning of the second: 'two hundred and sixteen men with guns for duty', 'sixteen of them had disappeared' by three o'clock. Acquisition only: the lines us-3c-1d:0390 to 0393 are to be re-read against this scan by their lane.",
+   "lines_unblocked": [
+    "us-3c-1d:0390",
+    "us-3c-1d:0391",
+    "us-3c-1d:0392",
+    "us-3c-1d:0393"
+   ]
+  },
+  "da44df91819c9e85d073a27367024d4c8d1998b22e421b86e42a3d2574193a01": {
+   "title": "Report of the State of Maryland Gettysburg Monument Commission to His Excellency E. E. Jackson, Governor of Maryland, June 17th, 1891",
+   "edition": "Baltimore: Printed by W. K. Boyle & Son, 1891 (title page read on the scan; LCCN 12031593; LOC call number E475.53 .M39; printed pagination 80, 80 A-D, 81-144 p. as catalogued)",
+   "source_url": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/reportofstateofm00mary/reportofstateofm00mary.pdf (item page https://www.loc.gov/item/12031593/)",
+   "host": "tile.loc.gov (Library of Congress, Digitized Books, gdcmassbookdig)",
+   "date_acquired": "2026-12-24",
+   "local_path": "tmp/digits2/pdf/reportofstateofm00mary.pdf (gitignored; same bytes also at tmp/library/md-report-1891/reportofstateofm00mary.pdf)",
+   "pages": 174,
+   "bytes": 29886301,
+   "licence_note": "public domain (published before 1929); the host item page lists no access restriction",
+   "note": "This is the same volume as the archive.org item reportofstateofm00mary whose OCR text is source us-12c:0267 (held as text only until now); the LOC scan carries page images and its own text layer. It is the volume cited by evidence lines us-12c:0268 (1st Eastern Shore Maryland monument inscription: 'Effective strength July 3d, 1863. 583. Casualties: Killed 5. Wounded 18. Missing 2. Total 25.') and us-12c:0269 (1st Potomac Home Brigade monument inscription: 'On left side: Effective strength 739. Casualties: Killed 23. Wounded 80. Missing 1. Total 104.').",
+   "checks": {
+    "page_images": "rendered at 300 dpi (about 3900 x 6700 px); PDF leaf 1 is the cloth cover and leaf 9 the title page; leaves 40 and 41 legible",
+    "passages_confirmed_on_page_images": "PDF leaf 40 (printed page 30, running head 'REPORT OF THE STATE OF MARYLAND') prints the Eastern Shore inscription with the figure 583 and 5/18/2/25; PDF leaf 41 (printed page 31) prints the Potomac Home Brigade inscription with 'Effective strength 739.' and 23/80/1/104. The first word of the 583 line is clean in the image, so the OCR damage ('Etiective') of us-12c:0267's text is a defect of that OCR only.",
+    "text_layer": "pdftotext gives 272,767 characters over 174 leaves; the same two passages are found on leaves 40 and 41"
+   },
+   "lines_unblocked": [
+    "us-12c:0268",
+    "us-12c:0269"
+   ]
+  },
+  "c00b4f13560d70c05099e33f237cabecca3815453f95ab31e1b6de5966f9a7d5": {
+   "title": "Confederate Military History: a library of Confederate States history, in twelve volumes, ed. Gen. Clement A. Evans. Vol. XI (Texas), Trent University copy",
+   "edition": "Atlanta: Confederate Publishing Company, 1899 (title page read on the held scan: 'VOL. XI.'; copyright 1899). This is the 12-volume original, not the 17-volume extended edition that lines cs-hood:0224 and 0226 name (confederatemilit0000unse_i3u2).",
+   "source_url": "https://archive.org/details/confederatemilit0011unse (identifier printed on the scan's own colophon; not fetched in this session)",
+   "host": "archive.org (Internet Archive PDF)",
+   "date_acquired": "2026-12-20 (held at tmp/digits2/pdf/confederatemilit0011unse.pdf; found held and recorded 2026-12-24)",
+   "local_path": "tmp/digits2/pdf/confederatemilit0011unse.pdf (gitignored)",
+   "pages": 514,
+   "bytes": 21389798,
+   "licence_note": "public domain (published before 1929)",
+   "note": "Held scan with page images and text layer. Printed p. 215 is PDF leaf 229; rendered at 300 dpi and read: 'On November 14, 1862, it appeared from the report of the adjutant-general of the army that two-thirds of the three Texas regiments were badly clothed and shod, and 180 were barefooted.' This is the passage of cs-hood:0224 (digits 14, 1862, 180 legible). Pagination of the 12-volume edition (p. 215) agrees with the p. 215 the line cites. cs-hood:0226 not checked against this scan here."
+  }
+ },
+ "failures": [
+  {
+   "host": "babel.hathitrust.org",
+   "url": "https://babel.hathitrust.org/cgi/ls?q1=...(phrase search for the passage)",
+   "date": "2026-12-24",
+   "result": "HTTP 403 'Blocked from HathiTrust' (final for this host)"
+  },
+  {
+   "host": "Google Drive (owner's connector)",
+   "query": "titles/text Gibbon, Personal Recollections, Recollections of the Civil War (pdf)",
+   "date": "2026-12-24",
+   "result": "no matching file"
+  },
+  {
+   "host": "babel.hathitrust.org",
+   "url": "https://babel.hathitrust.org/cgi/ls?q1=...(phrase search for Craft's 141st)",
+   "date": "2026-12-23",
+   "result": "HTTP 403 'Blocked from HathiTrust' (final for this host)"
+  },
+  {
+   "host": "catalog.hathitrust.org",
+   "url": "catalogue page",
+   "date": "2026-12-23",
+   "result": "connection rejected by the session proxy, HTTP 403 (host not allowed; final)"
+  },
+  {
+   "host": "www.loc.gov",
+   "url": "https://www.loc.gov/item/02015698/?fo=json",
+   "date": "2026-12-23",
+   "result": "HTTP 429 with a Cloudflare 'Just a moment' challenge (one request after a search request that answered 200); final for the www.loc.gov item pages, not retried. The scan was then fetched from tile.loc.gov, a separate allowed host, by one plain GET."
+  },
+  {
+   "host": "Google Drive (owner's connector)",
+   "query": "PDF titles Forty-First / 141 / Craft",
+   "date": "2026-12-23",
+   "result": "no matching file"
+  },
+  {
+   "host": "Google Drive (owner's connector)",
+   "query": "title 'Confederate Military History'/'confederatemilit'; fullText 'Confederate Military History' (pdf)",
+   "date": "2026-12-24",
+   "result": "no Evans volume (only the owner's own research PDFs)"
+  },
+  {
+   "host": "babel.hathitrust.org",
+   "url": "https://babel.hathitrust.org/cgi/ls?q1=Confederate+military+history+Alabama",
+   "date": "2026-12-24",
+   "result": "HTTP 403 'Blocked from HathiTrust' (final); catalog.hathitrust.org refused by proxy, 403 (final)"
+  },
+  {
+   "host": "www.loc.gov",
+   "url": "https://www.loc.gov/books/?q=... (title/author searches, JSON)",
+   "date": "2026-12-24",
+   "result": "200 but no Confederate Military History (Evans) item in results; one search 503, one 520, not retried"
+  },
+  {
+   "host": "www.gutenberg.org",
+   "url": "https://www.gutenberg.org/ebooks/search/?query=...",
+   "date": "2026-12-24",
+   "result": "only 'Confederate Military History - Volume 5 (of 12)' (text, not Alabama or Texas, no page images); Alabama search: no records"
+  },
+  {
+   "host": "ehistory.osu.edu",
+   "url": "https://ehistory.osu.edu/search?...",
+   "date": "2026-12-24",
+   "result": "HTTP 403 Cloudflare 'Just a moment' challenge (final)"
+  },
+  {
+   "host": "www.npshistory.com",
+   "url": "https://www.npshistory.com/cgi-bin/search.cgi?q=...",
+   "date": "2026-12-24",
+   "result": "404; no search endpoint; no CMH volume known there"
+  }
+ ]
+}
