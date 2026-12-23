@@ -939,6 +939,26 @@ def fp2x2_tests():
        and cs(field='strength', note='188 or slightly more; no upper bound is printed', value={'low': 188, 'high': None}) == [])
     ok('FP3 lane X2: gap and source lines are not read',
        Q.line_findings({'type': 'gap', 'id': 'x:1', 'note': 'fell out later'}) == [] and Q.line_findings({'type': 'source', 'id': 'x:2', 'note': 'fell out later'}) == [])
+def fp2w_tests():
+    import kit_evidence_fp2w as Q
+    import kit_evidence_rules as RU
+    ok('FP3 lane W: the four rules are in the contract and the rule codes; the two with hits in groups of other lanes are warnings, the others errors',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP3W_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'us-3c-1d:0900', 'source_id': 'OR27-1', 'quote': 'Capt. Hem-y V. Fuller, 64th Infantry.', 'note': 'x', 'value': {'name': 'Henry V. Fuller', 'rank_printed': 'Capt.'}}
+    def cs(**kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw))})
+    ok('FP3W_NAME_QUOTE_LAYER: a layer misprint of a stated name kept in the quote is a hit; corrected with image_read, or a misprint of a word the line does not state, it is not',
+       cs(note='the OCR reads "Hem-y"') == ['FP3W_NAME_QUOTE_LAYER'] and not cs(note='the OCR reads "Hem-y"', quote_mode='ocr_corrected', image_read={'x': 1}) and not cs(note='the OCR reads "WiUis"', quote='Capt. WiUis G. Babcock'))
+    ok('FP3W_SPLIT_DIGIT_TOKEN: a figure split by the layer in a text quote is a hit; the corrected quote and an image row are not',
+       cs(quote='On the 1 8th of January, two days before') == ['FP3W_SPLIT_DIGIT_TOKEN'] and not cs(quote='On the 18th of January, two days before') and not cs(quote='On the 1 8th of January, two days before', quote_mode='image_row'))
+    ok('FP3W_FALSE_SENTENCE: a rewritten false sentence is a hit in a note and in a waiver',
+       cs(note='Address (a 1900 volume): x') == ['FP3W_FALSE_SENTENCE'] and cs(waive_rules={'ASOF_NOTE_DAY_UNPROVEN': 'the day 2 July is printed only in the sentence that names the three days of the battle together'}) == ['FP3W_FALSE_SENTENCE']
+       and not cs(note='Address (vol. 2, printed 1902): x'))
+    old = {'id': 'us-2c-1d:0081', 'type': 'evidence', 'field': 'commander', 'value': {'change': {'event': 'other', 'date': '1863-07-02'}}}
+    new = {'id': 'us-2c-1d:0386', 'type': 'evidence', 'field': 'commander', 'value': {'change': {'event': 'assumed_command', 'date': '1863-06-30'}}, 'supersedes': 'us-2c-1d:0081', 'quote': 'x', 'note': 'x'}
+    ok('FP3W_SUPERSEDE_OTHER_EVENT: a commander line that supersedes another event of the man is a hit, the same event or no event is not',
+       [c for c, _m in Q.line_findings(new, {old['id']: old, new['id']: new})] == ['FP3W_SUPERSEDE_OTHER_EVENT']
+       and not Q.line_findings(dict(new, value={'change': {'event': 'other'}}), {old['id']: old, new['id']: new}) and not Q.line_findings(new, {new['id']: new}))
 
 
 def fp2s_tests():
@@ -1358,6 +1378,7 @@ def main():
     fp2s_tests()
     fp2x2_tests()
     fp2u_tests()
+    fp2w_tests()
     fp2q_tests()
     fp2r_tests()
     fp1b_tests()
