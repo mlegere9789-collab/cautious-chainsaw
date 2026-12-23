@@ -302,6 +302,10 @@ def main(argv):
     oob, bat = build(a.ev_dir, a.out_dir)
     print('verified_oob: %s' % json.dumps(oob['totals']))
     print('verified_batteries: %s' % json.dumps(bat['totals']))
+    t = oob['totals']; n = t['evidence_lines_used'] + t['rejected_lines']
+    if t['verified'] == 0 or t['rejected_lines'] > 0.05 * max(n, 1):   # a tree without tmp/ (the held source texts) rejects nearly every line and used to write a garbage table with exit 0
+        print('FAIL: %d of %d lines rejected, %d units verified: the held source texts are probably missing (symlink tmp/, see tools/horde/mkwt.sh); the tables just written are not valid' % (t['rejected_lines'], n, t['verified']), file=sys.stderr)
+        return 1
     return 0
 
 

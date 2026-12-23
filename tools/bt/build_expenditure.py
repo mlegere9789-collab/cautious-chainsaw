@@ -39,6 +39,8 @@ def build():
             continue
         R = C.check_group(g['id'], p)
         files[g['id']] = K.sha256_file(p)[:16]
+        if os.environ.get('KIT_LOW_MEM'):                       # dry-run helper: drop the held source texts after each group (they are re-read when the next group needs them), peak RSS stays under the 6 GB the OOM killer allows
+            K._SRC.clear()
         for lid in sorted(R.accepted):
             o = R.lines[lid]
             accepted.append(o)

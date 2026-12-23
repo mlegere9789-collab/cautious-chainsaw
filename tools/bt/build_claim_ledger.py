@@ -133,7 +133,11 @@ class Finder:
             self.bad[sid] = LookupError('source %s is NOT HELD (its page changed upstream; adopted as %s on 2026-12-20, DEC-LIB-ADOPT); the quotation of the old id is not re-read' % (sid, nh[sid]))
             raise self.bad[sid]
         try:
-            return K.get_source(sid, dict(adoption()[0], **self.declared))
+            src = K.get_source(sid, dict(adoption()[0], **self.declared))
+            lim = int(os.environ.get('KIT_LOW_MEM') or 0)       # dry-run helper: keep at most KIT_LOW_MEM held source texts (oldest dropped, re-read on need); the output does not change, the peak RSS does (unbounded otherwise: over 9 GB)
+            while lim and len(K._SRC) > lim:
+                K._SRC.pop(next(iter(K._SRC)))
+            return src
         except KeyError:
             e = LookupError('source id %s is in no registry or declared source' % sid)
         except FileNotFoundError:
