@@ -1,0 +1,285 @@
+{
+ "_doc": "Lines of the evidence files as origin/main-2hmypf (bce5329c) held them before the FP3 fix lane AA edits: one pre-fix line per rule of tools/bt/kit_evidence_fp2aa.py (lines) and one per sentence of FALSE_SENTENCES (false_sentences).",
+ "lines": {
+  "FP2AA_FALSE_SENTENCE": {
+   "type": "evidence",
+   "id": "cs-pender:0142",
+   "unit_id": "cs-3c-pender-scales",
+   "field": "strength",
+   "value": {
+    "low": 0,
+    "high": 800,
+    "men": "not_stated",
+    "text_figure": "not numbering in all 800 guns"
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R561",
+   "printed_page": 672,
+   "offset": 2503456,
+   "quote": "The two brigades (now reduced to mere squads, not numbering in all 800 guns)",
+   "note": "Lowrance's report on the advance of 3 July. The figure is an upper bound ('not numbering') for the two brigades together; the OCR prints guns where the history of the 33rd North Carolina quotes the same sentence with men (Clark vol. 2). Low is 0 because the passage gives no lower figure. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+  },
+  "FP2AA_DESIGNATION_ORDINAL": {
+   "type": "evidence",
+   "id": "cs-art-2c:0062",
+   "unit_id": "CS.ART.2nd_and_3rd_Richmond_Howitzers",
+   "field": "roster",
+   "value": {
+    "designation": "Richmond (Virginia) Howitzers",
+    "kind": "battery",
+    "place": "First Virginia Artillery",
+    "engaged": "not_stated",
+    "detail": "Two batteries on one kit record: Richmond (Virginia) Howitzers, Capt. David Watson, and 3d Richmond (Virginia) Howitzers, Capt. B. H. Smith, jr., both in the left column under the First Virginia Artillery."
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 288,
+   "offset": 1099794,
+   "quote": "Richmond (Virginia) Howitzers, Capt. David Watson. 3d Richmond (Virginia) Howitzers, Capt. B. H. Smith, jr.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 294,
+    "dpi": 150
+   },
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 288) prints the unit with its commander. The row reads \"2d Richmond (Virginia) Howitzers\" on the scan (p. 288, read at 150 dpi); the text layer misreads the numeral as \"2(1\", so the quote starts after it; the quote is the layer's text with its misprints Riclimond and Capt, corrected, and with the comma that the scan prints after Howitzers in the 3d row where the layer prints a full stop. The table prints the two rows under the heading 'First Virginia Artillery, Capt. Willis J. Dance' (the heading is damaged in the text layer and read on the scan), in the Artillery Reserve, Col. J. Thompson Brown."
+  },
+  "FP2AA_ANDREWS_LIST_DAY": {
+   "type": "evidence",
+   "id": "cs-art-2c:0128",
+   "unit_id": "CS.ART.Chesapeake",
+   "field": "horses",
+   "value": {
+    "lost": 9,
+    "note": "killed or permanently disabled"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R505",
+   "printed_page": 544,
+   "offset": 2023129,
+   "quote": "10 wounded ; 9 horses killed or permanently disabled.",
+   "note": "Andrews' report on the Chesapeake battery, 2 July; the passage that precedes the quote gives '4 men killed' (the text layer prints it -1; the Addenda return gives 4 killed), and the quote stops short of that figure. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+  },
+  "FP2AA_FIGURE_DROPPED": {
+   "type": "evidence",
+   "id": "cs-anderson:0229",
+   "unit_id": "cs-3c-anderson-wright",
+   "field": "strength",
+   "value": {
+    "low": 1932,
+    "high": 1932,
+    "men": "not_stated",
+    "scope": "brigade, taken into the battle (the attack of 2 July)",
+    "text_figure": "1,932"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "cs-anderson:0144",
+   "part": null,
+   "offset": 1904748,
+   "quote": "Wright's brigade took into this battle 1,932 men and came out with 613 fit for duty.",
+   "conflict": {
+    "key": "cs-3c-anderson-wright|strength|taken-into-action-at-gettysburg",
+    "alt": "B"
+   },
+   "note": "Confederate Military History (Alabama volume, in the biography of D. D. Updegraff of the Second Georgia Battalion, Wright's brigade): 'At Gettysburg, on the second day of the great battle, Wright's brigade drove the enemy from a part of Cemetery Hill ... Next day Pickett and Pettigrew made their famous and unsuccessful attempt ... Wright's brigade took into this battle 1,932 men and came out with 613 fit for duty.' The compilers' third-person biographical sketch of Corporal D. D. Updegraff in the Alabama volume of 1899, which does not say that it is his recollection. The sketch dates only the brigade's own action, to the second day; its sentence on Pickett and Pettigrew is about those divisions, and the sentence of the figure says only 'this battle'. The held texts have the brigade quiet on 3 July (Confederate Military History vol. XI p. 155: 'On the 3d Wright was not engaged'; Wright's report, OR27-2-R539 p. 625: 'During the morning of Friday (the 3d), my brigade remained quietly in its original line of battle'), so as_of is 2 July, the day of the brigade's attack. The two figures of the brigade's strength (about 1800 in Alexander's narrative, 1,932 here) are alternatives of one conflict set; neither is preferred. The digits 1,932 and 613 are read on the text layer only: no scan of the Alabama volume is held.",
+   "anchor": [
+    {
+     "text": "At Gettysburg, on the second day of the great battle, Wright's brigade drove the enemy from a part of Cemetery Hill",
+     "offset": 1904428
+    },
+    {
+     "text": "Next day Pickett and Pettigrew made their famous and unsuccessful attempt to gain the same position.",
+     "offset": 1904645
+    }
+   ]
+  },
+  "FP2AA_ROW_ORDINAL_UNDISCLOSED": {
+   "type": "evidence",
+   "id": "cs-mclaws:0105",
+   "unit_id": "cs-1c-mclaws-wofford-24ga",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 4
+    },
+    "wounded": {
+     "total": 32
+    },
+    "missing": {},
+    "total": 36,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "regiment",
+    "row": [
+     4,
+     32,
+     null,
+     36
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "missing",
+     "aggregate"
+    ],
+    "label_read": "24th Georgia"
+   },
+   "basis": "corrected_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 338,
+   "offset": 1265116,
+   "quote": "34th Georgia",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 344,
+    "dpi": 170
+   },
+   "note": "The Addenda compilation (columns killed, wounded, captured or missing, aggregate). Its preface says that where the sum of the regimental losses does not tally with the brigade totals, the difference is due to disagreement between the detailed statement of the medical director, Surg. L. Guild, and the numbers reported by the brigade and other superior commanders, that the grand total generally adopts the commanders' figures, and that the compilation can only be regarded as approximative. The unit was not engaged on 1 July: McLaws's division reached Marsh Creek, 4 miles from Gettysburg, 'a little after dark' on 1 July and got into position opposite the enemy's left 'about 4 p. m.' on 2 July (Longstreet's report, OR27-2-R430 p. 358), so no loss of it is dated 1 July; as_of and period are the span the table prints, as on every row of the return, which dates no loss of any unit."
+  }
+ },
+ "false_sentences": [
+  {
+   "type": "evidence",
+   "id": "cs-pender:0142",
+   "unit_id": "cs-3c-pender-scales",
+   "field": "strength",
+   "value": {
+    "low": 0,
+    "high": 800,
+    "men": "not_stated",
+    "text_figure": "not numbering in all 800 guns"
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R561",
+   "printed_page": 672,
+   "offset": 2503456,
+   "quote": "The two brigades (now reduced to mere squads, not numbering in all 800 guns)",
+   "note": "Lowrance's report on the advance of 3 July. The figure is an upper bound ('not numbering') for the two brigades together; the OCR prints guns where the history of the 33rd North Carolina quotes the same sentence with men (Clark vol. 2). Low is 0 because the passage gives no lower figure. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+  },
+  {
+   "type": "evidence",
+   "id": "cs-early:0200",
+   "unit_id": "cs-2c-early-hoke-6nc",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "bayonets, about one-third of the men without them",
+      "weapon_id": null,
+      "share": "majority",
+      "note": "about one-third of the men of his division were without bayonets; the deficiency existed in the rest of the army"
+     }
+    ],
+    "note": "Army-wide statement of Early about the whole army at the start of the Pennsylvania campaign, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, not about this regiment; the regiment is inferred to share it."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-early:0131",
+   "report_id": null,
+   "offset": 588253,
+   "quote": "about one-third of the men were without bayonets, and this deficiency existed in the rest of the army",
+   "note": "Army-wide statement of Early: the brigade inspection reports of his division show about one-third of the men without bayonets, and the deficiency existed in the rest of the army. Not a statement about this regiment; the regiment is inferred to share it. The only statement of the bayonets of this regiment in the held texts is Tate's report of the charge of the evening of 2 July (OR27-2-R474, p. 486: 'with bayonet, clubbed musket, sword, and pistol'), a use in the fight, not the equipment of June; this regiment is not named in the gap that lists the units whose bayonets are not stated. The sentence prints no day of its own; the page before it (p. 237) prints the division's tri-monthly report 'of the 10th of June, made at this place' and 'The brigade inspection reports of the same date', which are probably the 'brigade inspection reports in my division' that the sentence cites, though it does not say so; the window is that of Early's account of the march and the stay at Culpeper, 4 June (the march out) to 11 June ('On the 11th of June, Ewell's corps resumed the march').",
+   "anchor": [
+    {
+     "text": "On the 4th of June, Ewell's corps took up its line of march towards Culpeper Court-House — ^my division moving by the way of Spottsylvania Court-House, followed by Johnson's and Eodes' by the way of Chancellorsville.",
+     "offset": 585150
+    },
+    {
+     "text": "The official tri-monthly report of my division of the 10th of June, made at this place,",
+     "offset": 586631
+    },
+    {
+     "text": "On the 11th of June, Swell's corps resumed the march, taking the road from the lower Shenandoah Valley across the Blue Ridge at Chester Gap.",
+     "offset": 588857
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "cs-pender:0145",
+   "unit_id": "cs-3c-pender-lane-18nc",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Enfield rifles",
+      "weapon_id": null,
+      "share": null,
+      "note": "the pattern of Enfield is not stated"
+     }
+    ],
+    "note": "Supplied in the autumn of 1862, before the second crossing of the Potomac and the fight at Sharpsburg."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "cs-pender:0002",
+   "report_id": null,
+   "offset": 176330,
+   "quote": "After being supplied with Enfield rifles",
+   "note": "The history of the 18th North Carolina (Clark vol. 2) says the regiment was supplied with Enfield rifles in 1862, of which it stood in great need; no later change of arms appears, so the Enfield is inferred for July 1863. The quote does not state the day; as_of is the span of the battle, 1 to 3 July 1863."
+  },
+  {
+   "type": "evidence",
+   "id": "cs-heth:0197",
+   "unit_id": "cs-3c-heth-archer-7tn",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "3 color-bearers shot down, the last at the works, and the flag saved by Captain Norris tearing it from the staff",
+      "item_id": null
+     }
+    ],
+    "statement": "the regiment's color-bearers were shot down at the works in the charge"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R552",
+   "printed_page": 647,
+   "offset": 2408648,
+   "quote": "The Seventh Tennessee lost 3 color-bearers, the last of whom was at the en(>my's works, and the flag was only saved by Gajjlain [A. D. ] ISTorris tearing it away from tlie staff",
+   "note": "Archer's brigade, charge of 3 July beside Pickett's division, in the report of Lieut. Col. S. G. Shepard, Seventh Tennessee (OR27-2-R552, p. 647; 10 August 1863), who was not in command of the brigade and writes 'upon my own observation and the testimony of the officers of each of the regiments': 'Every flag in the brigade excepting one was captured at or within the works of the enemy', with the colors of each regiment: the Seventh Tennessee 'The Seventh Tennessee lost 3 color-bearers, the last of whom was at the enemy's works, and the flag was only saved by Captain [A. D.] Norris tearing it away from the staff.' The line says that the regiment carried its colors in the charge; it describes no pattern. The passage names the regiment; the day is the 'engagement of the 3d' that the report prints in an anchor paragraph before the quote, so the line is inferred. The text layer of the quote is damaged: it prints en(>my's for enemy's, Gajjlain for Captain, ISTorris for Norris and tlie for the; the scan of p. 647 prints enemy's, Captain, Norris and the.",
+   "anchor": [
+    {
+     "text": "In tlie engagement of the 3d. the brigade was on the right of our division",
+     "offset": 2406033
+    },
+    {
+     "text": "The First Tennessee had 3 color-bearers shot down",
+     "offset": 2408307
+    }
+   ],
+   "waive_rules": {
+    "PRINTED_NAMES": "The text layer of OR27-2 p. 647 prints the captain's name as 'ISTorris' (the capital N read as 'IST'; its title reads 'Gajjlain'); the scan of that page prints 'Captain [A. D.] Norris', viewed at 170 dpi, so the value's 'Captain Norris' is the printed name."
+   }
+  }
+ ]
+}

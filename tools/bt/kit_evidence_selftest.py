@@ -1009,6 +1009,34 @@ def fp2s_tests():
        cs(as_of='1863-06-04/1863-06-11', offset=588253, field='arms') == ['FP2S_EARLY_SPAN_10_JUNE'] and not cs(as_of='1863-06-04/1863-06-11', offset=588253, field='arms', anchor=[{'text': 'The official tri-monthly report of my division of the 10th of June, made at this place,', 'offset': 586631}]))
 
 
+def fp2aa_tests():
+    import kit_evidence_fp2aa as Q
+    import kit_evidence_rules as RU
+    ok('FP3 lane AA: the five rules are in the contract and the rule codes; the two that still have hits in other groups are warnings, the others errors',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP2AA_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'cs-pender:0900', 'source_id': 'OR27-2', 'quote': 'x', 'note': 'x', 'value': {}}
+    def cs(**kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw))})
+    ok('FP2AA_FALSE_SENTENCE fires on a rewritten false sentence (note, value statement) and not on its true rewrite',
+       cs(note='the OCR prints guns where the history of the 33rd North Carolina quotes the same sentence with men') == ['FP2AA_FALSE_SENTENCE']
+       and cs(value={'statement': "the regiment's color-bearers were shot down at the works in the charge"}) == ['FP2AA_FALSE_SENTENCE']
+       and cs(note='The only statement of the bayonets of this regiment in the held texts is Tate') == ['FP2AA_FALSE_SENTENCE']
+       and not cs(note="The Official Records print '800 guns'; Clark vol. 2 quotes the sentence with 'men'") and not cs(value={'statement': 'the regiment lost 3 color-bearers in the charge, the last at the works'}))
+    ok('FP2AA_DESIGNATION_ORDINAL: a designation without the ordinal that the detail prints for the same name elsewhere is a hit',
+       cs(field='roster', value={'designation': 'Richmond (Virginia) Howitzers', 'detail': 'Two batteries: Richmond (Virginia) Howitzers, Capt. A, and 3d Richmond (Virginia) Howitzers, Capt. B'}) == ['FP2AA_DESIGNATION_ORDINAL']
+       and not cs(field='roster', value={'designation': '2d Richmond (Virginia) Howitzers', 'detail': 'Two batteries: 2d Richmond (Virginia) Howitzers, Capt. A, and 3d Richmond (Virginia) Howitzers, Capt. B'}))
+    ok('FP2AA_ANDREWS_LIST_DAY: a one-day line of the casualty list of R505 without a basis is a hit, with one it is not',
+       cs(report_id='OR27-2-R505', printed_page=544, as_of='1863-07-02') == ['FP2AA_ANDREWS_LIST_DAY']
+       and not cs(report_id='OR27-2-R505', printed_page=544, as_of='1863-07-02', as_of_basis=[{'day': '1863-07-02'}]) and not cs(report_id='OR27-2-R505', printed_page=543, as_of='1863-07-02'))
+    ok('FP2AA_FIGURE_DROPPED: the second figure of the sentence outside the value is a hit, inside the value note it is not',
+       cs(field='strength', quote='took into this battle 1,932 men and came out with 613 fit for duty', value={'low': 1932, 'high': 1932}) == ['FP2AA_FIGURE_DROPPED']
+       and not cs(field='strength', quote='took into this battle 1,932 men and came out with 613 fit for duty', value={'low': 1932, 'high': 1932, 'note': "came out with 613"}))
+    ok('FP2AA_ROW_ORDINAL_UNDISCLOSED: a quote ordinal other than the label ordinal and named by the note is no hit, silent it is',
+       cs(quote_mode='image_row', quote='34th Georgia', value={'label_read': '24th Georgia'}) == ['FP2AA_ROW_ORDINAL_UNDISCLOSED']
+       and not cs(quote_mode='image_row', quote='34th Georgia', note='the OCR prints 34th; the scan reads 24th', value={'label_read': '24th Georgia'})
+       and not cs(quote_mode='image_row', quote='24th Georgia', value={'label_read': '24th Georgia'}))
+
+
 def fp2q_tests():
     import kit_evidence_fp2q as Q
     import kit_evidence_rules as RU
@@ -1399,6 +1427,7 @@ def main():
     fp1a_tests()
     fp1h_tests()
     fp2s_tests()
+    fp2aa_tests()
     fp2y_tests()
     fp2x2_tests()
     fp2u_tests()

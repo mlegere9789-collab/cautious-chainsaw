@@ -2727,6 +2727,45 @@ Authority: the task of 2026-12-23 (fp2/FIX-PROMPT.md, lane R). Evidence: horde/w
 ### DEC-FP3U-RULES. Five rules of tools/bt/kit_evidence_fp2u.py; one is at warning
 - FP2U_NOTE_LINE_ORDER, FP2U_NAME_WAIVER_JOHN, FP2U_MARKER_CALLED_MONUMENT and FP2U_FALSE_SENTENCE (a table of eight sentences that the second readers found false) stand at error with no hit in the 26 groups; FP2U_SCOPE_NAMES_DAY stands at warning (FP2U_WARNING_CODES and RU.ADVISORY) because us-2c-2d3d:0155, a line of another lane, holds the sentence (FAMILIES-OTHER-U.json). The fixture of pre-fix lines is tests/governance/fixtures/fp2u_defect_lines.json. Reversible: yes. Basis: Law cl. 4 and 8.
 
+### DEC-FP3AA-ROWLABEL. A row line whose quote is the text layer's damaged own label says so in the sentence of the convention
+- Context: FP3 second readers ruled cs-early:0064, cs-mclaws:0090 and cs-pickett:0110 borderline (the note does not say that the quote is the row's own label as the layer reads it, DEC-QC21-ROWLABEL) and cs-mclaws:0105 a defect (the layer's '34th Georgia' is a plausible wrong ordinal for the 24th, undisclosed). Probe over every image_row line of the eight groups: 19 lines have a damaged regimental label in the quote and a note without the sentence (cs-mclaws 11, cs-early 5, cs-pickett 3).
+- Position taken under the delegation (DEC-DELEG-K; reversible by the owner; not an owner decision): each of the 19 notes gets 'The quote is the OCR of this row's own label, which the OCR prints as X where the scan reads Y; the row's figures were read from the scan.' Every label and row of the 19 was re-read on the 300 dpi renders of OR27-2 pp. 329, 330, 331, 338, 339 and 340 (pdf 335, 336, 337, 344, 345, 346). cs-mclaws:0090 also says that its wounded cell (98) is smeared on the scan and is given by the row and the brigade column; cs-mclaws:0105 says that the layer's 34th is a misprint of 24th. No value, tier or day changed.
+- Reversible: yes. Basis: Law cl. 4, 7.
+
+### DEC-FP3AA-ANDREWSDAY. The casualty list of Andrews' report is dated by the report's one day of action
+- Context: cs-art-2c:0128 and 0129 (borderline): the list prints no day, the lines carried 2 July with no as_of_basis and no reason in the note; the second reader found the report's own day (the narrative has the battalion in action on the morning of 2 July until near night; for 3 July it prints parking, replenishing the chests and 'The same evening' an order to the front, no fire and no loss).
+- Position taken under the delegation: 2 July kept, tier inferred; the five lines of the list (cs-art-2c:0124, 0127, 0128, 0129, 0130) carry the as_of_basis item of the report ('About 4 o'clock the following morning, July 2.') and a note sentence that gives the reasoning; cs-art-2c:0129 also says that the layer prints 'permanentlydisablerl' where the scan prints 'permanently disabled' (read at 300 dpi on OR27-2 p. 544). Rule FP2AA_ANDREWS_LIST_DAY.
+- Reversible: yes. Basis: Law cl. 3, 4.
+
+### DEC-FP3AA-LANGDAY. The wounds of Major Moore and Captain Gardner are dated 2 July by Lang's own account
+- Context: cs-anderson:0173 (borderline): the line kept the span 2 to 3 July under an ASOF_WIDE waiver, but the held Confederate Military History vol. XI p. 152 prints Colonel Lang's letter of 19 July 1863, in which 'In this charge Major Moore and Captain Ballantine were wounded and left on the field ... Captain Gardner also lost an arm, but got off the field ... This charge ended the fighting for the day', the charge being the brigade's attack of 2 July (about 4:30 p. m.).
+- Position taken under the delegation: as_of and change.date of cs-anderson:0173 and of its sibling cs-anderson:0172 (Moore) are 1863-07-02, tier inferred (the day comes from a second passage), both ASOF_WIDE waivers dropped; the notes cite Lang's letter and the chapter's sentences that do not fit it ('first day' for Moore).
+- Reversible: yes. Basis: Law cl. 4.
+
+### DEC-FP3AA-ARCHERFLAGS. The color-bearer statements of Shepard's report say only what it prints
+- Context: cs-heth:0197 (defect): the line said that the Seventh Tennessee's color-bearers were shot down at the works; the scan of OR27-2 p. 647 prints 'lost 3 color-bearers, the last of whom was at the enemy's works, and the flag was only saved by Captain [A. D.] Norris tearing it away from the staff' ('shot down' is printed for the First and Fourteenth Tennessee and the Thirteenth Alabama only, and only the last bearer is placed at the works).
+- Position taken under the delegation: value.items[0].printed and value.statement of 0197 follow the print; the siblings cs-heth:0194, 0195 and 0196 get statements that put 'the last' at the works and not all the bearers (the second reader named them). The statement of 0197 carries no name, because the layer's 'ISTorris' stands in the quote (the rule that the value's claims are in the quote).
+- Reversible: yes. Basis: Law cl. 4.
+
+### DEC-FP3AA-18NCARMS. The arm supplied to the 18th North Carolina after Harper's Ferry is a conflict set with no default
+- Context: cs-pender:0145 (defect): Sutton's Additional Sketch (Clark vol. 2 p. 71) prints 'supplied with Enfield rifles'; McLaurin's main sketch of the same regiment (p. 32) prints that the raw recruits received 'Up-to-date Springfield rifles' that replaced 'our smooth-bores'; no line carried the second.
+- Position taken under the delegation: new line cs-pender:0214 (Springfield, inferred, span 1 to 3 July 1863 as 0145); both lines carry the conflict key cs-3c-pender-lane-18nc|arms|rifle-supplied-after-harpers-ferry (alt A Enfield, alt B Springfield); neither is preferred (Law cl. 6); the false 'no later change of arms appears' is gone from 0145's note and the note says that the arm is inferred from 1862.
+- Reversible: yes. Basis: Law cl. 4, 6.
+
+### DEC-FP3AA-KEPT. cs-pickett:0055 is kept as it stands
+- Context: confirmed borderline: the value's 'killed' is General Lee's word (OR27-2 p. 321), Peyton prints 'shot from his horse'.
+- Position taken under the delegation: kept; the line is inferred and its note names Lee's page and sentence (DEC-QC19-TIER); an added anchor is 'reasonable, not required' (second reader). Row in fp3/fix/APPLIED-AA-KEPT.jsonl.
+- Reversible: yes. Basis: Law cl. 4.
+
+### DEC-FP3AA-UNREADABLE. Seven lines of lane AA are unreadable on a scan and stay as they are
+- Context: cs-art-1c:0124 (OR vol. 25 pt. 2, Latham's battery, p. 635), cs-art-1c:0152 to 0156 (Owen 1885, the inspection of 25 July 1863) and cs-pender:0193 (the Company K, Fourteenth South Carolina pamphlet): no PDF or scan of these volumes is held (qc25/HELD-INVENTORY.json), archive.org data hosts are refused by the proxy; the second readers read the text layers and found no defect there.
+- Position taken under the delegation: unreadable, not claimed as read; the digits are text-layer only and the notes say so (fp3/fix/UNREADABLE-AA.json). The twelve Owen lines cs-art-1c:0140 to 0151 are in the same state.
+- Reversible: yes (a later scan closes them). Basis: Law cl. 4 (a failed lookup is recorded as failed).
+
+### DEC-FP3AA-RULES. Five rules of lane AA, three at error and two at warning
+- Context: families probed over every line of the 26 groups.
+- Position taken under the delegation: tools/bt/kit_evidence_fp2aa.py: FP2AA_FALSE_SENTENCE (four rewritten sentences), FP2AA_DESIGNATION_ORDINAL, FP2AA_ANDREWS_LIST_DAY stand at error with 0 hits in the 26 groups; FP2AA_FIGURE_DROPPED (1 hit: us-12c:0165) and FP2AA_ROW_ORDINAL_UNDISCLOSED (9 hits: cs-cav:0161, us-1c:0175, 0190, 0199, 0204, 0214, us-2c-2d3d:0113, 0126, 0127) stand at warning because the hits are in groups of other lanes (fp3/fix/FAMILIES-OTHER-AA.json); the coordinator promotes them by emptying FP2AA_WARNING_CODES and the ADVISORY entry of kit_evidence_rules.py once the lines are fixed.
+- Reversible: yes. Basis: Law cl. 8.
 ### DEC-FP3X2-WRONGUNIT. us-12c:0263 (the flag count of Barnum's report) is withdrawn from the 137th New York and handed to the 149th as us-12c:0299
 - Context: FP3 second reading: the quote 'Twice was our flag shot down ... eighty-one balls through its field and stripes and seven in its staff' is printed in No. 313, Report of Col. Henry A. Barnum, One hundred and forty-ninth New York Infantry (OR27-1 p. 868); the 137th's report is No. 312 (Ireland, pp. 866-867), which prints no flag count.
 - Position taken under the delegation: us-12c:0263 is removed; us-12c:0299 carries the passage for the 149th (Barnum, R313, as_of 3 July, inferred, the note says the count is the flag's record of the contest and that the sentence does not say whether it also covers the evening of the 2d). The (137th New York, dress) pair stays covered by the badge lines; the (137th, flag_or_instrument) kit-field pair holds no line and no stamped gap: the gap tools (kit_gap_open.py, the corpus scan) were not run by this lane, and the 137th's own section prints no flag design or state (it names its colour-bearers and a flag 'carried in advance'). Reversible: yes. Basis: Law cl. 4, 7 (DEC-FP1C-WRONGUNIT, DEC-FP1A-WRONGUNIT).

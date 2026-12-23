@@ -1082,3 +1082,10 @@ ERRORS.update([
     ('SHARE_NOT_PRINTED', 'a dress or arms item whose share is some, minority, few or rare where the quote prints no word of quantity: the share is the line\'s reading, not the source\'s, and a share the source does not print is null (army-hq:0105, 0106, 0108 to 0111, 0141, 0142, 0146; DEC-FP2R-SHARE; advisory while other groups hold hits)'),
     ('DOC_NOTE_SEQUENCE_DAY', 'a documented line whose note says that its day is read from the sequence of the report: a day read from the sequence is inferred (us-art-corps:0142, us-art-reserve-horse:0211, 0212; DEC-QC19-TIER, DEC-FP2R-SEQUENCE; waive_rules)'),
 ])
+ERRORS.update([
+    ('FP2AA_FALSE_SENTENCE', 'a note, value note, value statement or waiver that holds a sentence that the second readers of FP3 found false and that was rewritten (the table FALSE_SENTENCES of tools/bt/kit_evidence_fp2aa.py names each and what the source prints; FP3 fix lane AA)'),
+    ('FP2AA_DESIGNATION_ORDINAL', 'a roster line whose value.designation is a unit name without its printed ordinal where value.detail prints the same name with an ordinal elsewhere (2d and 3d Richmond Howitzers): carry the printed ordinal (FP3 fix lane AA)'),
+    ('FP2AA_ANDREWS_LIST_DAY', "a line of Andrews' report (OR27-2-R505, p. 544) from the casualty list, which prints no day, with one day as_of and no as_of_basis: the day is the report's one day of action; give the basis item and say so in the note (FP3 fix lane AA)"),
+    ('FP2AA_FIGURE_DROPPED', "a strength line whose quote prints 'came out with N' in the sentence of its figure where the value carries no N: carry it in value.note (DEC-QC27B-VALUES; FP3 fix lane AA; warning while us-12c:0165 holds a hit)"),
+    ('FP2AA_ROW_ORDINAL_UNDISCLOSED', "an image_row line whose quote begins with a regimental ordinal other than that of value.label_read and whose note names not both: the text layer's misread ordinal is said (DEC-QC21-ROWLABEL; FP3 fix lane AA; warning while other groups hold hits)"),
+])
