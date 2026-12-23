@@ -1,0 +1,49 @@
+{
+ "batch": "b013",
+ "lines": 68,
+ "counts": {
+  "ok": 60,
+  "defect": 4,
+  "borderline": 4,
+  "unreadable": 0
+ },
+ "defect_ids": [
+  "cs-pickett:0056",
+  "cs-pickett:0055",
+  "cs-hood:0133",
+  "cs-hood:0149"
+ ],
+ "borderline_ids": [
+  "cs-johnson:0143",
+  "cs-rodes:0188",
+  "cs-art-3c:0015",
+  "cs-anderson:0183"
+ ],
+ "unreadable": [],
+ "unreadable_note": "none: every scan page cited by the batch is held (OR27-2, tmp/kit-plan/or27-pdf/cu31924077728255.pdf) and was read; digits that decide a claim were read on 300-400 dpi crops",
+ "samples": {
+  "chg": 68
+ },
+ "classes": {
+  "quote_misprint_name": 1,
+  "note_states_what_source_does_not": 2,
+  "value_change_event_wrong_unit": 1,
+  "basis_token": 1,
+  "tier_day_support": 1,
+  "field_value_vs_note": 1,
+  "true_fact_dropped": 1
+ },
+ "method": "every line read against the OR27-2 text layer at its offset and the scan page (130 dpi page view; 300-400 dpi crops for figures, names, days, table cells); note claims about other pages/reports checked in the text layer (or27_find / raw offsets) and, where a digit decided, on the scan; token tables qc24/DAYTOKENS, qc25/FIGURETOKENS and NAMETOKENS consulted per line",
+ "defect_summary": {
+  "cs-pickett:0056": "quote keeps the layer misprint Garnetfs (scan: Garnett's) with no image_read and no note",
+  "cs-pickett:0055": "note says the quote prints the surname; the quote prints no name (surname is in the anchor)",
+  "cs-hood:0133": "brigade command (signs as commanding the brigade) carried as assumed_command on the 7th Georgia line",
+  "cs-hood:0149": "note says the sentence puts the entry at about 4 p.m.; the report prints 4 p.m. as the hour the command devolved on Hillyer, no hour of entry"
+ },
+ "borderline_summary": {
+  "cs-johnson:0143": "basis report_signature on a narrative sentence (as_of 4 July vs dateline 15 Aug)",
+  "cs-rodes:0188": "documented/span 1-3 July rests on words before the quote start and on no anchor",
+  "cs-art-3c:0015": "commander line (order 2) for Cutts whose note says the report does not print him as commander",
+  "cs-anderson:0183": "anchor prints 6 or 8 severely wounded, value/note drop it"
+ }
+}
