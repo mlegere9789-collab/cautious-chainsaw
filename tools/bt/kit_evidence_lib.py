@@ -459,6 +459,15 @@ ERRORS.update([
     ('FP2X2_NAME_INITIAL_FOR_FULL', "a commander or officer line whose value.name has a middle initial where the quote prints the whole name ('John R. Tappen' for 'John Rudolph Tappen'): a value follows what the quote prints (us-3c-2d:0083; DEC-QC25C-VALUES; waive_rules)"),
     ('FP2X2_POINT_VALUE_OPEN_NOTE', "a strength line with low equal to high whose note says the figure is 'or slightly more' or that no upper bound is printed: the range is open above, high null (us-3c-2d:0179; waive_rules)"),
 ])
+ERRORS.update([
+    ('FP4C1_PAGE_NULL_SCAN_HELD', 'a line of us-1c whose source is a volume held as a scan (the table HELD_SOURCES_C1 of tools/bt/kit_evidence_fp2c1.py) with printed_page null: read the folio or the running head of the scan (DEC-FP3Z-PAGES; FP4 lane C1)'),
+    ('FP4C1_BRACKET_MISREAD_SILENT', "a quote that keeps the text layer's reading of the printed brackets of a given name ('[Clinton H.J Meneely', '[Robert C]') where no note or value note says that the layer prints it so and what the scan prints (DEC-QC24A-SCANNOTE; FP4 lane C1; warning while cs-cav and cs-rodes hold a hit)"),
+    ('FP4C1_RANK_ABBR_LAYER_SILENT', "a quote that keeps the layer's 'Gten.' or 'Gren.' for the rank 'Gen.' of the order of battle where no note names the layer's word (DEC-FP1A-NAMELETTER; FP4 lane C1)"),
+    ('FP4C1_DITTO_PRINTED_AS_RANK', "a roll row whose rank cell is a ditto (the quote gives 'do. [As. Sur.]') and whose note says that the roll prints him as that rank without saying that the cell is a ditto (FP4 lane C1)"),
+    ('FP4C1_LABEL_OF_OTHER_ROW', "a row of the casualty return of Stone's brigade (OR27-1 p. 174) whose quote opens with the damaged label of the 143d Pennsylvania and whose notes do not say whose label it is (FP4 lane C1)"),
+    ('FP4C1_SHARE_ALL_BAYONET_CHARGE', "a bayonet item with share 'all' on a quote that prints only a bayonet charge of a regiment: no share of the men who carried bayonets is printed (DEC-FP2R-SHARE; FP4 lane C1)"),
+    ('FP4C1_FALSE_SENTENCE', 'a note, value note or waiver that holds a sentence that the second readers of FP4 found false and that was rewritten (the table FALSE_SENTENCES of tools/bt/kit_evidence_fp2c1.py names each) (FP4 lane C1)'),
+])
 WARNINGS = collections.OrderedDict([
     ('CONTEXT_DAYTOKEN_MISREAD', 'an as_of_basis context that quotes a dateline whose day the text layer misprints (qc24/DAYTOKENS.json marks it misread): the context is there for the month and the year of a bare day, the day of the dateline is not used; a context cannot be corrected with image_read, so the line carries the warning (DEC-QC24B-CONTEXTQUOTE)'),
     ('CONTEXT_FIGURE_MISREAD', 'an as_of_basis context that holds a figure of the text layer that qc25/FIGURETOKENS.json marks misread (a dateline whose day or year the layer misprints): the context is there for the month and the year of a bare day, the figure of the dateline is not used; a context cannot be corrected with image_read, so the line carries the warning (DEC-QC25A-FIGURETOKENS)'),

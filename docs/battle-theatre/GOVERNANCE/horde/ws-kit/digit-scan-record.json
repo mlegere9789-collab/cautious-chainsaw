@@ -3252,17 +3252,25 @@
    "method": "read by eye on a 400 dpi render of the scanned page (archive.org item histhundreddiff00chamrich, PDF page 343) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print"
   },
   "us-1c:0486": {
-   "sha": "eef3a5358fe8ff07",
-   "page": null,
+   "sha": "d3d7ff9dc025553d",
+   "page": 119,
    "source_id": "us-1c:0473",
-   "archive_id": "histhundreddiff00chamrich",
+   "pdf_page": 147,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
    "numbers": [
-    "5"
+    "150"
    ],
-   "leaf": 147,
-   "reading": "visual+tesseract",
-   "verdict": "agree",
-   "method": "read by eye on a 400 dpi render of the scanned page (archive.org item histhundreddiff00chamrich, PDF page 147) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print"
+   "corrections": [
+    {
+     "ocr": "i5Oth",
+     "printed": "150th"
+    }
+   ],
+   "crop_sha256": "f2dc6e84fe151d855a57fe71d18e079376c32fbb826da86098a3f819f93caf25",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0486.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 147 of histhundreddiff00chamrich.pdf, printed p. 119; crop kept in digit-reads): the page prints 'Company B of the 150th was detailed for this duty' in old-style figures where the text layer prints 'i5Oth'; DEC-FP1C-DIGITS, DEC-OCR-DIGIT"
   },
   "us-1c:0496": {
    "sha": "e8d74d2123827c34",
@@ -16161,6 +16169,188 @@
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0301.png",
    "method": "FP3 lane V: read by eye on a 300 dpi render of the scanned page (pdf page 474, printed p. 450): 'Our loss was 12 killed and 34 wounded, making the loss in both actions 21 killed and 44 wounded.' where the text layer prints 31 killed (reader b008 of FP3 found the same)"
   },
+  "us-1c:0003": {
+   "sha": "18deb6f17e066cfe",
+   "page": 155,
+   "source_id": "OR27-1",
+   "pdf_page": 179,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Gten.",
+     "printed": "Gen.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "7f372892b1f3a26ff8a457b150e5d4766858d66bc7445c5b79870531fbad82f9",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0003.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 179 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'FIRST DIVISION. Brig. Gen. JAMES S. WADSWORTH.' where the text layer prints 'Brig. Gten. James'; DEC-OCR-NAME, DEC-FP4C1-NAMETOKENS"
+  },
+  "us-1c:0013": {
+   "sha": "d5059231c6f29455",
+   "page": 155,
+   "source_id": "OR27-1",
+   "pdf_page": 179,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Lysandbr",
+     "printed": "Lysander",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "85b4cb101390e2988a0a4ce27a94a3b9f6a98ee1c772e83ae1ea139143e58970",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0013.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 179 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Second Brigade. Brig. Gen. LYSANDER CUTLER.' where the text layer prints 'Lysandbr'; DEC-OCR-NAME, DEC-FP2Q-NAMEQUOTE, DEC-FP4C1-NAMETOKENS"
+  },
+  "us-1c:0022": {
+   "sha": "977ba4937e58a8c7",
+   "page": 156,
+   "source_id": "OR27-1",
+   "pdf_page": 180,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Heney",
+     "printed": "Henry",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "b2ff5f1261d7358a95e32a84fd4967f0bc4eac15e4300c9bdb3dbaae164c1a95",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0022.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 180 of cu31924077699761.pdf, printed p. 156; crop kept in digit-reads): the page prints the quote as corrected where the text layer prints the misread token; DEC-OCR-NAME, DEC-OCR-DIGIT, DEC-FP4C1-NAMETOKENS"
+  },
+  "us-1c:0039": {
+   "sha": "ed41fd7ec91adbc6",
+   "page": 155,
+   "source_id": "OR27-1",
+   "pdf_page": 179,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "2"
+   ],
+   "corrections": [
+    {
+     "ocr": "3d",
+     "printed": "2d"
+    }
+   ],
+   "crop_sha256": "aa8cc2f0b9b3ac9020b21946852c9d03d57dd58a084e7fbd37172559c8c098bb",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0039.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 179 of cu31924077699761.pdf, printed p. 155; crop kept in digit-reads): the page prints the quote as corrected where the text layer prints the misread token; DEC-OCR-NAME, DEC-OCR-DIGIT, DEC-FP4C1-NAMETOKENS"
+  },
+  "us-1c:0042": {
+   "sha": "ed41fd7ec91adbc6",
+   "page": 155,
+   "source_id": "OR27-1",
+   "pdf_page": 179,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "2"
+   ],
+   "corrections": [
+    {
+     "ocr": "3d",
+     "printed": "2d"
+    }
+   ],
+   "crop_sha256": "aa8cc2f0b9b3ac9020b21946852c9d03d57dd58a084e7fbd37172559c8c098bb",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0042.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 179 of cu31924077699761.pdf, printed p. 155; crop kept in digit-reads): the page prints the quote as corrected where the text layer prints the misread token; DEC-OCR-NAME, DEC-OCR-DIGIT, DEC-FP4C1-NAMETOKENS"
+  },
+  "us-1c:0073": {
+   "sha": "0b390c503efe9263",
+   "page": 156,
+   "source_id": "OR27-1",
+   "pdf_page": 180,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "104"
+   ],
+   "corrections": [
+    {
+     "ocr": "Gilbeft",
+     "printed": "Gilbert",
+     "kind": "name"
+    },
+    {
+     "ocr": "PreyC",
+     "printed": "Prey.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "4eaa56d74947211ef03aabe7771cad4d9696707fc90c42b2f04dd1c36af2e02e",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0073.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 180 of cu31924077699761.pdf, printed p. 156; crop kept in digit-reads): the page prints the quote as corrected where the text layer prints the misread token; DEC-OCR-NAME, DEC-OCR-DIGIT, DEC-FP4C1-NAMETOKENS"
+  },
+  "us-1c:0128": {
+   "sha": "ba980cc2e47ca5c0",
+   "page": 156,
+   "source_id": "OR27-1",
+   "pdf_page": 180,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "15"
+   ],
+   "corrections": [
+    {
+     "ocr": "Vermont,!",
+     "printed": "Vermont,†"
+    },
+    {
+     "ocr": "Redfleld",
+     "printed": "Redfield",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "46980b667c7dad5937f644b8dc18aef23e334bd7d8bf202f6a8464480d59cd02",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0128.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 180 of cu31924077699761.pdf, printed p. 156; crop kept in digit-reads): the page prints the quote as corrected where the text layer prints the misread token; DEC-OCR-NAME, DEC-OCR-DIGIT, DEC-FP4C1-NAMETOKENS"
+  },
+  "us-1c:0317": {
+   "sha": "2951716d2076f717",
+   "page": 188,
+   "source_id": "OR27-1",
+   "pdf_page": 212,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "12"
+   ],
+   "corrections": [
+    {
+     "ocr": "Ldeut.",
+     "printed": "Lieut.",
+     "kind": "name"
+    },
+    {
+     "ocr": "RusseU,",
+     "printed": "Russell,",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "05d96307e7dee273fd282c6bb555722d5f3b82518d69697a83439b5ba01fa59d",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0317.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 212 of cu31924077699761.pdf, printed p. 188; crop kept in digit-reads): the page prints the quote as corrected where the text layer prints the misread token; DEC-OCR-NAME, DEC-OCR-DIGIT, DEC-FP4C1-NAMETOKENS"
+  },
   "us-5c:0002": {
    "sha": "d29475c300266569",
    "page": 161,
@@ -17743,7 +17933,8 @@
    "lines": [
     "us-1c:0634",
     "us-1c:0636",
-    "us-1c:0637"
+    "us-1c:0637",
+    "us-1c:0633"
    ],
    "what_the_scan_prints": "the page prints 'Ramsay' where the text layer prints 'Ramsaj'",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc25b-name-1-884184.png",
@@ -17766,7 +17957,8 @@
    "lines": [
     "us-1c:0634",
     "us-1c:0636",
-    "us-1c:0637"
+    "us-1c:0637",
+    "us-1c:0633"
    ],
    "what_the_scan_prints": "the page prints '[John' (capital J, opening bracket) where the text layer prints 'fJohn'",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/qc25b-name-1-884356.png",
@@ -19974,6 +20166,338 @@
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp3v-fox-p121-wounded-footnote.png",
    "crop_sha256": "abe5b4b8bc69e1fa66783ffa23a23306c4b712a11b599ab8d489a316d600bbc2",
    "about": "FP3 lane V: a scan reading that the notes state (the footnote of the wounded column); read by eye on the crop at 300 dpi"
+  },
+  "fp4c1-or27p1-p282-officers": {
+   "source": "OR27-1",
+   "page": 282,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 306,
+   "dpi": 300,
+   "box": [
+    230,
+    905,
+    1450,
+    1010
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-1c:0155"
+   ],
+   "what_the_scan_prints": "Cutler's report prints '207 out of 380 men and officers within half an hour' (a speck stands between 'and' and 'officers'; the text layer reads \"and'ofiicers\")",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp4c1-or27p1-p282-officers.png",
+   "crop_sha256": "e94fdf59fa87f3555115974dc035c75d490e55090a269f75dec40d5193f98b48",
+   "about": "FP4 lane C1 (DEC-FP4C1-SCANNOTE, DEC-QC24A-SCANNOTE): a scan reading that a note states; read by eye on the crop at 300 dpi"
+  },
+  "fp4c1-or27p1-p256-corps-staff": {
+   "source": "OR27-1",
+   "page": 256,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 280,
+   "dpi": 300,
+   "box": [
+    200,
+    760,
+    1550,
+    1345
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-1c:0604",
+    "us-1c:0605",
+    "us-1c:0606",
+    "us-1c:0607",
+    "us-1c:0608",
+    "us-1c:0609",
+    "us-1c:0610",
+    "us-1c:0611",
+    "us-1c:0612"
+   ],
+   "what_the_scan_prints": "the page prints '[Henry C.] Bankhead', '[Charles E.] Livingston', '[Edward C.] Baird', '[Harry C.] Egbert' and 'aide-de-/camp' (the text layer prints '[Henry C]', a double quotation mark for the closing bracket of '[Charles E.]', '[Edward C. Baird', '[Harry C]' and 'aide-decamp')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp4c1-or27p1-p256-corps-staff.png",
+   "crop_sha256": "8bb253e1ad676e5479256807543cd46d917fdae300c193b22e781053231660d4",
+   "about": "FP4 lane C1 (DEC-FP4C1-SCANNOTE, DEC-QC24A-SCANNOTE): a scan reading that a note states; read by eye on the crop at 300 dpi"
+  },
+  "fp4c1-or27p1-p256-jones-slagle": {
+   "source": "OR27-1",
+   "page": 256,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 280,
+   "dpi": 300,
+   "box": [
+    200,
+    1300,
+    1550,
+    1445
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-1c:0613",
+    "us-1c:0614"
+   ],
+   "what_the_scan_prints": "the page prints 'Lieutenant [Meredith L.] Jones, acting aide-de-camp' (the text layer prints '[Meredith L.J Jones')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp4c1-or27p1-p256-jones-slagle.png",
+   "crop_sha256": "3ae113e3b9220e85887bf21123eed99f114cb2c9b7a88a9e38653f3cc1781786",
+   "about": "FP4 lane C1 (DEC-FP4C1-SCANNOTE, DEC-QC24A-SCANNOTE): a scan reading that a note states; read by eye on the crop at 300 dpi"
+  },
+  "fp4c1-or27p1-p256-wadsworth-staff": {
+   "source": "OR27-1",
+   "page": 256,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 280,
+   "dpi": 300,
+   "box": [
+    200,
+    1470,
+    1550,
+    1775
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-1c:0623",
+    "us-1c:0624",
+    "us-1c:0625",
+    "us-1c:0626",
+    "us-1c:0627",
+    "us-1c:0628",
+    "us-1c:0629"
+   ],
+   "what_the_scan_prints": "the page prints '[Clinton H.] Meneely, aide-de-camp;' and 'assistant inspector-/general' (the text layer prints '[Clinton H.J Meneely', a bullet after 'aide-de-camp' and 'inspectorgeneral')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp4c1-or27p1-p256-wadsworth-staff.png",
+   "crop_sha256": "9b5ffb520142678129d746b86eb8e21510220efb030e3ec94e7bea3eff671105",
+   "about": "FP4 lane C1 (DEC-FP4C1-SCANNOTE, DEC-QC24A-SCANNOTE): a scan reading that a note states; read by eye on the crop at 300 dpi"
+  },
+  "fp4c1-or27p1-p343-partic": {
+   "source": "OR27-1",
+   "page": 343,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 367,
+   "dpi": 300,
+   "box": [
+    200,
+    2400,
+    1550,
+    2490
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-1c:0670"
+   ],
+   "what_the_scan_prints": "the page prints 'as having partic-' at the foot of p. 343, and 'ularly distinguished himself' at the head of p. 344 (the text layer prints 'particularljT')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp4c1-or27p1-p343-partic.png",
+   "crop_sha256": "d9eb3341fbe82006e0a560791a08737d21fa7e7d1cde08d6c4195899bb5dba63",
+   "about": "FP4 lane C1 (DEC-FP4C1-SCANNOTE, DEC-QC24A-SCANNOTE): a scan reading that a note states; read by eye on the crop at 300 dpi"
+  },
+  "fp4c1-or27p1-p344-gallantly": {
+   "source": "OR27-1",
+   "page": 344,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 368,
+   "dpi": 300,
+   "box": [
+    200,
+    215,
+    1550,
+    345
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-1c:0670"
+   ],
+   "what_the_scan_prints": "the page prints 'he gallantly' at the end of a line and 'keeping the field after losing an arm' at the start of the next (the text layer joins them as 'gallantlykeeping')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp4c1-or27p1-p344-gallantly.png",
+   "crop_sha256": "017831e9a0ef4f9299f50195502b54b8b35e6a02a78c646e7c715d47c6304ecd",
+   "about": "FP4 lane C1 (DEC-FP4C1-SCANNOTE, DEC-QC24A-SCANNOTE): a scan reading that a note states; read by eye on the crop at 300 dpi"
+  },
+  "fp4c1-or27p1-p156-paul": {
+   "source": "OR27-1",
+   "page": 156,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 180,
+   "dpi": 300,
+   "box": [
+    290,
+    420,
+    1000,
+    620
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-1c:0014"
+   ],
+   "what_the_scan_prints": "the page prints 'Brig. Gen. Gabriel R. Paul.' at the head of the First Brigade of the Second Division (the text layer prints 'Brig. Gren.')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp4c1-or27p1-p156-paul.png",
+   "crop_sha256": "6ad9e575a0d7bb6d8d66931596b6a815b5b84c8fb5a9fe567d86073d053d1821",
+   "about": "FP4 lane C1 (DEC-FP4C1-SCANNOTE, DEC-QC24A-SCANNOTE): a scan reading that a note states; read by eye on the crop at 300 dpi"
+  },
+  "fp4c1-or27p1-p308-knaggs": {
+   "source": "OR27-1",
+   "page": 308,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 332,
+   "dpi": 300,
+   "box": [
+    200,
+    760,
+    1550,
+    1030
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-1c:0538",
+    "us-1c:0539"
+   ],
+   "what_the_scan_prints": "the page prints 'Lieutenant [Francis] Thomas, acting assistant inspector-/general, and Lieutenant [Robert C.] Knaggs, aide-de-camp' (the text layer prints 'inspectorgeneral' and '[Robert C]')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp4c1-or27p1-p308-knaggs.png",
+   "crop_sha256": "217c9dc262ca9919f33e851b8080d111dedd19948e1e57558b99438d04f2d08a",
+   "about": "FP4 lane C1 (DEC-FP4C1-SCANNOTE, DEC-QC24A-SCANNOTE): a scan reading that a note states; read by eye on the crop at 300 dpi"
+  },
+  "fp4c1-nps2-p344-saugerties": {
+   "source": "NPS-COMMON-PRIDE-2",
+   "page": 344,
+   "pdf": "tmp/library/web/nps/NPS-COMMON-PRIDE-2/NPS-COMMON-PRIDE-2.pdf",
+   "pdf_page": 127,
+   "dpi": 300,
+   "box": [
+    480,
+    2190,
+    2150,
+    2370
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-1c:0759"
+   ],
+   "what_the_scan_prints": "the caption prints 'Presented by the ladies of Saugerties.' (the bold photocopy prints the final s of 'ladies' and of 'Saugerties' alike; the text layer reads 'Saugsrtiea.')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp4c1-nps2-p344-saugerties.png",
+   "crop_sha256": "dc1b7718f289c84ea7f08d5b8ecbe2429b61e4692d28fd0fcdc656608ea48352",
+   "about": "FP4 lane C1 (DEC-FP4C1-SCANNOTE, DEC-QC24A-SCANNOTE): a scan reading that a note states; read by eye on the crop at 300 dpi"
+  },
+  "fp4c1-us-1c-0069": {
+   "source": "OR27-1",
+   "page": 156,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 180,
+   "dpi": 300,
+   "box": [
+    225,
+    868,
+    840,
+    975
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-1c:0069"
+   ],
+   "what_the_scan_prints": "the page prints 'Maj. Samuel A. Moffett.' (the text layer prints 'MoSett.')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp4c1-us-1c-0069.png",
+   "crop_sha256": "902ea57bc6e4180baba0b6d5ef8b9503b47d5e89a1ed9e9a20c6a4e8fd5657b9",
+   "about": "FP4 lane C1 (DEC-FP4C1-SCANNOTE, DEC-FP2Q-NAMEQUOTE): the scan reading of a token that the line states in a corrected quote but that image_read cannot record; read by eye on the crop at 300 dpi"
+  },
+  "fp4c1-us-1c-0072": {
+   "source": "OR27-1",
+   "page": 156,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 180,
+   "dpi": 300,
+   "box": [
+    215,
+    960,
+    870,
+    1010
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-1c:0072"
+   ],
+   "what_the_scan_prints": "the page prints '104th New York, Col. Gilbert G. Prey.' (the text layer prints 'Gilbeft G. PreyC')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp4c1-us-1c-0072.png",
+   "crop_sha256": "4eaa56d74947211ef03aabe7771cad4d9696707fc90c42b2f04dd1c36af2e02e",
+   "about": "FP4 lane C1 (DEC-FP4C1-SCANNOTE, DEC-FP2Q-NAMEQUOTE): the scan reading of a token that the line states in a corrected quote but that image_read cannot record; read by eye on the crop at 300 dpi"
+  },
+  "fp4c1-us-1c-0096": {
+   "source": "OR27-1",
+   "page": 156,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 180,
+   "dpi": 300,
+   "box": [
+    215,
+    1495,
+    870,
+    1575
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-1c:0096",
+    "us-1c:0097"
+   ],
+   "what_the_scan_prints": "the page prints '80th New York (20th Militia), Col. Theodore B. Gates.', with 'Theo-' at the end of one line and 'dore B. Gates.' at the start of the next (the text layer prints 'MiUtia)' for 'Militia)')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp4c1-us-1c-0096.png",
+   "crop_sha256": "b99e48f4e669c76cca9f6022572f9359bca648c97bc7c903c29e9299df1ced3c",
+   "about": "FP4 lane C1 (DEC-FP4C1-SCANNOTE, DEC-FP2Q-NAMEQUOTE): the scan reading of a token that the line states in a corrected quote but that image_read cannot record; read by eye on the crop at 300 dpi"
+  },
+  "fp4c1-us-1c-0127": {
+   "source": "OR27-1",
+   "page": 156,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 180,
+   "dpi": 300,
+   "box": [
+    540,
+    2130,
+    1100,
+    2175
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-1c:0127"
+   ],
+   "what_the_scan_prints": "the page prints '12th Vermont,† Col. Asa P. Blunt.' with the dagger (the text layer prints '13th Vermont.t')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp4c1-us-1c-0127.png",
+   "crop_sha256": "1c5fa760ac2c9a243dfc427801524db85241218e53df2633227aa888427b7309",
+   "about": "FP4 lane C1 (DEC-FP4C1-SCANNOTE, DEC-FP2Q-NAMEQUOTE): the scan reading of a token that the line states in a corrected quote but that image_read cannot record; read by eye on the crop at 300 dpi"
+  },
+  "fp4c1-us-1c-0130": {
+   "source": "OR27-1",
+   "page": 244,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 268,
+   "dpi": 300,
+   "box": [
+    195,
+    470,
+    1565,
+    690
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-1c:0130"
+   ],
+   "what_the_scan_prints": "the page prints 'Sickles' (Third) corps' (the text layer prints \"Sieves'\")",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp4c1-us-1c-0130.png",
+   "crop_sha256": "41c9aa5bdfbfb4f2bc46d01de5314bdcf3b3be3f2137936c1e81be7840c5a452",
+   "about": "FP4 lane C1 (DEC-FP4C1-SCANNOTE, DEC-FP2Q-NAMEQUOTE): the scan reading of a token that the line states in a corrected quote but that image_read cannot record; read by eye on the crop at 300 dpi"
+  },
+  "fp4c1-us-1c-0132": {
+   "source": "OR27-1",
+   "page": 261,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 285,
+   "dpi": 300,
+   "box": [
+    215,
+    280,
+    1560,
+    470
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-1c:0132"
+   ],
+   "what_the_scan_prints": "the page prints 'July 2.—In obedience to an order from Headquarters Army of the Potomac' (the text layer prints 'July 3. —')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp4c1-us-1c-0132.png",
+   "crop_sha256": "73cdb678e11d00768548850e4629cdb40d6e49705df6585797ef20273f4983d0",
+   "about": "FP4 lane C1 (DEC-FP4C1-SCANNOTE, DEC-FP2Q-NAMEQUOTE): the scan reading of a token that the line states in a corrected quote but that image_read cannot record; read by eye on the crop at 300 dpi"
   }
  }
 }
