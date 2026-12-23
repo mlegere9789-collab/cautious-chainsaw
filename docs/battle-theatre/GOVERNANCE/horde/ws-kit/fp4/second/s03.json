@@ -1,0 +1,1403 @@
+[
+ {
+  "id": "us-art-reserve-horse:0071",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0071",
+   "unit_id": "us-art-reserve-huntington-1pag",
+   "field": "roster",
+   "value": {
+    "designation": "1st Pennsylvania Light, Batteries F and G (Battery G)",
+    "kind": "battery",
+    "place": "Third Volunteer Brigade",
+    "engaged": "not_stated",
+    "detail": "Third Volunteer Brigade, Artillery Reserve; the table prints Batteries F and G as one entry under one commander"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 168,
+   "offset": 570271,
+   "quote": "1st Pennsylvania Light, Batteries F and G, Capt. R. Bruce Ricketts.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 192,
+    "dpi": 150
+   },
+   "note": "Organization table of the Army of the Potomac at Gettysburg (OR27-1-R009, p. 168). The designation is as the table prints it. The OCR misprints part of the line; the corrected quote was read from the scan (p. 168)."
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0071",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "ocr_corrected_no_crop_decisive_letter",
+    "what_is_wrong": "Corrected token decides the battery letter: layer 'Batteries F and Gr,' -> printed 'Batteries F and G' (scan p. 168 reads 'F and G, Capt. R. Bruce Ricketts.'); ocr_corrected with image dpi 150, no stored 300 dpi crop (known FP3 family). Reading is right.",
+    "proposed_correction": "Convert to image_read with a crop kept under digit-reads/ (kind name) or record the reading dpi.",
+    "source_passage_evidence": "p.168 scan: '1st Pennsylvania Light, Batteries F and G, Capt. R. Bruce Ricketts.'"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0209",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0209",
+   "unit_id": "us-1c-3d-stone-149pa",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "officers": 1,
+     "enlisted": 52
+    },
+    "wounded": {
+     "officers": 14,
+     "enlisted": 158
+    },
+    "missing": {
+     "officers": 4,
+     "enlisted": 107
+    },
+    "total": 336,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "149th Pennsylvania",
+    "row": [
+     1,
+     52,
+     14,
+     158,
+     4,
+     107,
+     336
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "149th Pennsylvania",
+    "note": "The OCR scrambles the columns of the return (labels and figures come apart); the figures were read from the scanned page and the six cells add to the printed aggregate. The label is lost in the OCR; the quote is the first run of figures of the brigade."
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 174,
+   "offset": 582317,
+   "quote": "]4-3tl Pennsylvania 1 1 20 52 33 11 14 10 130",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 198,
+    "dpi": 260
+   },
+   "checks": [
+    "the six cells add to 336"
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0209",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "quote_label_of_other_row_note_says_label_lost",
+    "what_is_wrong": "Value is the 149th Pennsylvania (second row of Stone's brigade) but the quote's own label ']4-3tl Pennsylvania' is the layer's reading of the FIRST row, 143d Pennsylvania; the note says 'The label is lost in the OCR', which is not so: the surviving label is the 143d's. Figures checked on the scan: 149th = 1, 52, 14, 158, 4, 107 = 336 (brigade 4/105/35/430/8/271/853 adds).",
+    "proposed_correction": "Note should say: the quote is the layer's first run of the brigade; its label ']4-3tl' is the first row (143d Pennsylvania); the 149th row is the second row, read from the scan.",
+    "source_passage_evidence": "p.174: Stone's brigade rows 143d / 149th / 150th Pennsylvania; 149th row 1, 52, 14, 158, 4, 107 = 336."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0126",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0126",
+   "unit_id": "us-2c-2d-hall-42ny",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "enlisted": 15
+    },
+    "wounded": {
+     "officers": 6,
+     "enlisted": 49
+    },
+    "missing": {
+     "enlisted": 4
+    },
+    "total": 74,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "regiment",
+    "row": [
+     null,
+     15,
+     6,
+     49,
+     null,
+     4,
+     74
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "42d New York"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 176,
+   "offset": 586298,
+   "quote": "48d New Yorli",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 200,
+    "dpi": 300
+   },
+   "checks": [
+    "the 4 figures add to the printed aggregate 74"
+   ],
+   "note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 p. 176); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR scrambles the columns of this table, so the figures were read from the scan (pdf page 200, 300 dpi).  The OCR prints the label as \"48d New Yorli\". as_of and period are the span the return prints (the heading prints July 1-3 for the whole army and its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the reports of the Second and Third Divisions begin their movements and fighting on 2 July (Gibbon, OR27-1-R098: the corps 'arrived upon the ground on the morning of the 2d'; Harrow, R099: the division 'arrived upon the battle-field on the morning of the 2d'; Hays's supplement, R115: on 1 July the division marched to within about 3 miles of Gettysburg and 'On July 2, moved to Gettysburg'; Smyth, R123: encamped about 3 miles from the town on 1 July and placed in position at 4 a.m. on the 2d), and none reports an engagement or a loss of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the day on which those reports begin the fighting, 2 July, is not entered as as_of on a row of the return."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0126",
+    "sample": "fam",
+    "verdict": "borderline",
+    "class": "blot_cell_not_said",
+    "what_is_wrong": "The wounded-enlisted cell of the 42d New York row (printed 49) and the missing-enlisted cell (4) are halftone blots on the scan (the wounded cell reads 4? with the second digit blotted, 40 or 49); the value 49 is settled only by the sums (row 15+6+49+4 = 74; column of the Third Brigade 52+86+41+49+25 = 253). The note says the figures were read from the scan but, unlike DEC-QC23-BLOTCELL lines, does not say that the cell is blotted or that the figure rests on the sums.",
+    "proposed_correction": "Add a sentence to the note: the wounded-enlisted cell is a blot on the scan; the legible cells and the printed aggregate 74 and brigade total 253 give 49.",
+    "source_passage_evidence": "OR27-1 p.176 (pdf p.200) at 300 and 600 dpi: 42d New York row . | 15 | 6 | 4? (blot) | . | 4 (blot) | 74; Total Third Brigade 6 | 75 | 29 | 253 | . | 14 | 377."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0089",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0089",
+   "unit_id": "us-3c-1d-graham-57pa",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "officers": 2,
+     "enlisted": 9
+    },
+    "wounded": {
+     "officers": 9,
+     "enlisted": 37
+    },
+    "missing": {
+     "officers": 3,
+     "enlisted": 55
+    },
+    "total": 115,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "regiment",
+    "row": [
+     2,
+     9,
+     9,
+     37,
+     3,
+     55,
+     115
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "57th Pennsylvania"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 177,
+   "offset": 588457,
+   "quote": "First Brigade. Brig. Gen. Chables K. Gbaham. Col. AlTOBEW H. TiPPIN.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 201,
+    "dpi": 400
+   },
+   "checks": [
+    "the six figures add to the printed aggregate 115"
+   ],
+   "note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 177-178); a footnote says it also includes losses in skirmishes of 4 July. The OCR scrambles this table, so the figures were read from the scan and the rows were added up. The OCR lost the row label \"57th Pennsylvania\"; the quote is the heading of the brigade block. as_of and period are the span the return prints (the heading prints July 1-3 for the whole army and its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the First Division's reports begin the fighting on the morning of 2 July (Birney, OR27-1-R133: two brigades reached Gettysburg at 5.30 p.m. on 1 July, the Third Brigade rejoined about 9 a.m. on 2 July; Ward R135: arrived about dark, bivouacked; the regimental reports of the 57th, 63rd, 68th, 105th, 114th, 141st PA and the 20th IN, 3rd ME, 86th NY, 99th PA start their action on 2 July), and none reports an engagement or a loss of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the day on which those reports begin the fighting, 2 July, is not entered as as_of on a row of the return. The aggregate (115) cell of this row is degraded (smeared) on the scan; the figure is read on the scan and it is checked against the sums: 2 + 9 + 9 + 37 + 3 + 55 = 115.",
+   "conflict": {
+    "key": "us-3c-1d-graham-57pa|casualties|address_statement",
+    "alt": "D"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0089",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "damaged_heading_quote_note_silent",
+    "what_is_wrong": "The quote is a brigade heading whose names the layer misprints ('Chables K. Gbaham. Col. AlTOBEW H. TiPPIN.', 'J. H. Hobabt Wabd. Col. HiBAU Bebdan.', 'Keqis de Trobriahd.'); the note says the quote is the heading of the block but does not say the names are misprints or what the scan prints (the sibling lines us-3c-1d:0095 and 0112 do say it). Figures, label_read and sums verified on the scan.",
+    "proposed_correction": "Add one sentence naming the misprints and the scan's reading (Charles K. Graham, Andrew H. Tippin / J. H. Hobart Ward, Hiram Berdan / P. Regis de Trobriand).",
+    "source_passage_evidence": "Scan p.177-178 rows verified: 57th PA [2,9,9,37,3,55,115]; 141st [.,25,6,97,.,21,149]; 3d Maine [1,17,2,57,.,45,122]; 124th NY [4,24,3,54,.,5,90]; 99th PA [1,17,4,77,.,11,110]; 17th Maine [1,17,7,105,.,3,133]; 110th PA [.,8,6,39,.,.,53]."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0094",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0094",
+   "unit_id": "us-3c-1d-graham-141pa",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "enlisted": 25
+    },
+    "wounded": {
+     "officers": 6,
+     "enlisted": 97
+    },
+    "missing": {
+     "enlisted": 21
+    },
+    "total": 149,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "regiment",
+    "row": [
+     null,
+     25,
+     6,
+     97,
+     null,
+     21,
+     149
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "141st Pennsylvania"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 177,
+   "offset": 588457,
+   "quote": "First Brigade. Brig. Gen. Chables K. Gbaham. Col. AlTOBEW H. TiPPIN.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 201,
+    "dpi": 400
+   },
+   "checks": [
+    "the four figures add to the printed aggregate 149"
+   ],
+   "note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 177-178); a footnote says it also includes losses in skirmishes of 4 July. The OCR scrambles this table, so the figures were read from the scan and the rows were added up. The OCR lost the row label \"141st Pennsylvania\"; the quote is the heading of the brigade block. as_of and period are the span the return prints (the heading prints July 1-3 for the whole army and its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the First Division's reports begin the fighting on the morning of 2 July (Birney, OR27-1-R133: two brigades reached Gettysburg at 5.30 p.m. on 1 July, the Third Brigade rejoined about 9 a.m. on 2 July; Ward R135: arrived about dark, bivouacked; the regimental reports of the 57th, 63rd, 68th, 105th, 114th, 141st PA and the 20th IN, 3rd ME, 86th NY, 99th PA start their action on 2 July), and none reports an engagement or a loss of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the day on which those reports begin the fighting, 2 July, is not entered as as_of on a row of the return. The killed enlisted (25) and wounded officers (6) cells of this row are degraded (smeared) on the scan; the figures are read on the scan and they are checked against the sums: 25 + 6 + 97 + 21 = 149.",
+   "conflict": {
+    "key": "us-3c-1d-graham-141pa|casualties|report_statement_1863_07_02",
+    "alt": "E"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0094",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "damaged_heading_quote_note_silent",
+    "what_is_wrong": "The quote is a brigade heading whose names the layer misprints ('Chables K. Gbaham. Col. AlTOBEW H. TiPPIN.', 'J. H. Hobabt Wabd. Col. HiBAU Bebdan.', 'Keqis de Trobriahd.'); the note says the quote is the heading of the block but does not say the names are misprints or what the scan prints (the sibling lines us-3c-1d:0095 and 0112 do say it). Figures, label_read and sums verified on the scan.",
+    "proposed_correction": "Add one sentence naming the misprints and the scan's reading (Charles K. Graham, Andrew H. Tippin / J. H. Hobart Ward, Hiram Berdan / P. Regis de Trobriand).",
+    "source_passage_evidence": "Scan p.177-178 rows verified: 57th PA [2,9,9,37,3,55,115]; 141st [.,25,6,97,.,21,149]; 3d Maine [1,17,2,57,.,45,122]; 124th NY [4,24,3,54,.,5,90]; 99th PA [1,17,4,77,.,11,110]; 17th Maine [1,17,7,105,.,3,133]; 110th PA [.,8,6,39,.,.,53]."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0098",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0098",
+   "unit_id": "us-3c-1d-ward-3me",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "officers": 1,
+     "enlisted": 17
+    },
+    "wounded": {
+     "officers": 2,
+     "enlisted": 57
+    },
+    "missing": {
+     "enlisted": 45
+    },
+    "total": 122,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "regiment",
+    "row": [
+     1,
+     17,
+     2,
+     57,
+     null,
+     45,
+     122
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "3d Maine"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 177,
+   "offset": 588847,
+   "quote": "Second Brigade. Brig. Gen. J. H. Hobabt Wabd. Col. HiBAU Bebdan.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 201,
+    "dpi": 400
+   },
+   "checks": [
+    "the five figures add to the printed aggregate 122"
+   ],
+   "note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 177-178); a footnote says it also includes losses in skirmishes of 4 July. The OCR scrambles this table, so the figures were read from the scan and the rows were added up. The OCR lost the row label \"3d Maine\"; the quote is the heading of the brigade block. as_of and period are the span the return prints (the heading prints July 1-3 for the whole army and its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the First Division's reports begin the fighting on the morning of 2 July (Birney, OR27-1-R133: two brigades reached Gettysburg at 5.30 p.m. on 1 July, the Third Brigade rejoined about 9 a.m. on 2 July; Ward R135: arrived about dark, bivouacked; the regimental reports of the 57th, 63rd, 68th, 105th, 114th, 141st PA and the 20th IN, 3rd ME, 86th NY, 99th PA start their action on 2 July), and none reports an engagement or a loss of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the day on which those reports begin the fighting, 2 July, is not entered as as_of on a row of the return. The missing enlisted (45) cell of this row is degraded (smeared) on the scan; the figure is read on the scan and it is checked against the sums: 1 + 17 + 2 + 57 + 45 = 122.",
+   "conflict": {
+    "key": "us-3c-1d-ward-3me|casualties|maine_volume",
+    "alt": "C"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0098",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "damaged_heading_quote_note_silent",
+    "what_is_wrong": "The quote is a brigade heading whose names the layer misprints ('Chables K. Gbaham. Col. AlTOBEW H. TiPPIN.', 'J. H. Hobabt Wabd. Col. HiBAU Bebdan.', 'Keqis de Trobriahd.'); the note says the quote is the heading of the block but does not say the names are misprints or what the scan prints (the sibling lines us-3c-1d:0095 and 0112 do say it). Figures, label_read and sums verified on the scan.",
+    "proposed_correction": "Add one sentence naming the misprints and the scan's reading (Charles K. Graham, Andrew H. Tippin / J. H. Hobart Ward, Hiram Berdan / P. Regis de Trobriand).",
+    "source_passage_evidence": "Scan p.177-178 rows verified: 57th PA [2,9,9,37,3,55,115]; 141st [.,25,6,97,.,21,149]; 3d Maine [1,17,2,57,.,45,122]; 124th NY [4,24,3,54,.,5,90]; 99th PA [1,17,4,77,.,11,110]; 17th Maine [1,17,7,105,.,3,133]; 110th PA [.,8,6,39,.,.,53]."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0101",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0101",
+   "unit_id": "us-3c-1d-ward-124ny",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "officers": 4,
+     "enlisted": 24
+    },
+    "wounded": {
+     "officers": 3,
+     "enlisted": 54
+    },
+    "missing": {
+     "enlisted": 5
+    },
+    "total": 90,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "regiment",
+    "row": [
+     4,
+     24,
+     3,
+     54,
+     null,
+     5,
+     90
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "124th New York"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 177,
+   "offset": 588847,
+   "quote": "Second Brigade. Brig. Gen. J. H. Hobabt Wabd. Col. HiBAU Bebdan.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 201,
+    "dpi": 400
+   },
+   "checks": [
+    "the five figures add to the printed aggregate 90"
+   ],
+   "note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 177-178); a footnote says it also includes losses in skirmishes of 4 July. The OCR scrambles this table, so the figures were read from the scan and the rows were added up. The OCR lost the row label \"124th New York\"; the quote is the heading of the brigade block. as_of and period are the span the return prints (the heading prints July 1-3 for the whole army and its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the First Division's reports begin the fighting on the morning of 2 July (Birney, OR27-1-R133: two brigades reached Gettysburg at 5.30 p.m. on 1 July, the Third Brigade rejoined about 9 a.m. on 2 July; Ward R135: arrived about dark, bivouacked; the regimental reports of the 57th, 63rd, 68th, 105th, 114th, 141st PA and the 20th IN, 3rd ME, 86th NY, 99th PA start their action on 2 July), and none reports an engagement or a loss of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the day on which those reports begin the fighting, 2 July, is not entered as as_of on a row of the return. The wounded enlisted (54) cell of this row is degraded (smeared) on the scan; the figure is read on the scan and it is checked against the sums: 4 + 24 + 3 + 54 + 5 = 90.",
+   "conflict": {
+    "key": "us-3c-1d-ward-124ny|casualties|new_york_volume",
+    "alt": "F"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0101",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "damaged_heading_quote_note_silent",
+    "what_is_wrong": "The quote is a brigade heading whose names the layer misprints ('Chables K. Gbaham. Col. AlTOBEW H. TiPPIN.', 'J. H. Hobabt Wabd. Col. HiBAU Bebdan.', 'Keqis de Trobriahd.'); the note says the quote is the heading of the block but does not say the names are misprints or what the scan prints (the sibling lines us-3c-1d:0095 and 0112 do say it). Figures, label_read and sums verified on the scan.",
+    "proposed_correction": "Add one sentence naming the misprints and the scan's reading (Charles K. Graham, Andrew H. Tippin / J. H. Hobart Ward, Hiram Berdan / P. Regis de Trobriand).",
+    "source_passage_evidence": "Scan p.177-178 rows verified: 57th PA [2,9,9,37,3,55,115]; 141st [.,25,6,97,.,21,149]; 3d Maine [1,17,2,57,.,45,122]; 124th NY [4,24,3,54,.,5,90]; 99th PA [1,17,4,77,.,11,110]; 17th Maine [1,17,7,105,.,3,133]; 110th PA [.,8,6,39,.,.,53]."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0102",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0102",
+   "unit_id": "us-3c-1d-ward-99pa",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "officers": 1,
+     "enlisted": 17
+    },
+    "wounded": {
+     "officers": 4,
+     "enlisted": 77
+    },
+    "missing": {
+     "enlisted": 11
+    },
+    "total": 110,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "regiment",
+    "row": [
+     1,
+     17,
+     4,
+     77,
+     null,
+     11,
+     110
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "99th Pennsylvania"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 177,
+   "offset": 588847,
+   "quote": "Second Brigade. Brig. Gen. J. H. Hobabt Wabd. Col. HiBAU Bebdan.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 201,
+    "dpi": 400
+   },
+   "checks": [
+    "the five figures add to the printed aggregate 110"
+   ],
+   "note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 177-178); a footnote says it also includes losses in skirmishes of 4 July. The OCR scrambles this table, so the figures were read from the scan and the rows were added up. The OCR lost the row label \"99th Pennsylvania\"; the quote is the heading of the brigade block. as_of and period are the span the return prints (the heading prints July 1-3 for the whole army and its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the First Division's reports begin the fighting on the morning of 2 July (Birney, OR27-1-R133: two brigades reached Gettysburg at 5.30 p.m. on 1 July, the Third Brigade rejoined about 9 a.m. on 2 July; Ward R135: arrived about dark, bivouacked; the regimental reports of the 57th, 63rd, 68th, 105th, 114th, 141st PA and the 20th IN, 3rd ME, 86th NY, 99th PA start their action on 2 July), and none reports an engagement or a loss of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the day on which those reports begin the fighting, 2 July, is not entered as as_of on a row of the return. The wounded officers (4) cell of this row is degraded (smeared) on the scan; the figure is read on the scan and it is checked against the sums: 1 + 17 + 4 + 77 + 11 = 110.",
+   "conflict": {
+    "key": "us-3c-1d-ward-99pa|casualties|magnin_counts",
+    "alt": "C"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0102",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "damaged_heading_quote_note_silent",
+    "what_is_wrong": "The quote is a brigade heading whose names the layer misprints ('Chables K. Gbaham. Col. AlTOBEW H. TiPPIN.', 'J. H. Hobabt Wabd. Col. HiBAU Bebdan.', 'Keqis de Trobriahd.'); the note says the quote is the heading of the block but does not say the names are misprints or what the scan prints (the sibling lines us-3c-1d:0095 and 0112 do say it). Figures, label_read and sums verified on the scan.",
+    "proposed_correction": "Add one sentence naming the misprints and the scan's reading (Charles K. Graham, Andrew H. Tippin / J. H. Hobart Ward, Hiram Berdan / P. Regis de Trobriand).",
+    "source_passage_evidence": "Scan p.177-178 rows verified: 57th PA [2,9,9,37,3,55,115]; 141st [.,25,6,97,.,21,149]; 3d Maine [1,17,2,57,.,45,122]; 124th NY [4,24,3,54,.,5,90]; 99th PA [1,17,4,77,.,11,110]; 17th Maine [1,17,7,105,.,3,133]; 110th PA [.,8,6,39,.,.,53]."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0107",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0107",
+   "unit_id": "us-3c-1d-trobriand-17me",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "officers": 1,
+     "enlisted": 17
+    },
+    "wounded": {
+     "officers": 7,
+     "enlisted": 105
+    },
+    "missing": {
+     "enlisted": 3
+    },
+    "total": 133,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "regiment",
+    "row": [
+     1,
+     17,
+     7,
+     105,
+     null,
+     3,
+     133
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "17th Maine"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 178,
+   "offset": 589685,
+   "quote": "Third Brigade. Col. P. Keqis de Trobriahd.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 202,
+    "dpi": 400
+   },
+   "checks": [
+    "the five figures add to the printed aggregate 133"
+   ],
+   "note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 177-178); a footnote says it also includes losses in skirmishes of 4 July. The OCR scrambles this table, so the figures were read from the scan and the rows were added up. The OCR lost the row label \"17th Maine\"; the quote is the heading of the brigade block. as_of and period are the span the return prints (the heading prints July 1-3 for the whole army and its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the First Division's reports begin the fighting on the morning of 2 July (Birney, OR27-1-R133: two brigades reached Gettysburg at 5.30 p.m. on 1 July, the Third Brigade rejoined about 9 a.m. on 2 July; Ward R135: arrived about dark, bivouacked; the regimental reports of the 57th, 63rd, 68th, 105th, 114th, 141st PA and the 20th IN, 3rd ME, 86th NY, 99th PA start their action on 2 July), and none reports an engagement or a loss of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the day on which those reports begin the fighting, 2 July, is not entered as as_of on a row of the return. The missing enlisted (3) and aggregate (133) cells of this row are degraded (smeared) on the scan; the figures are read on the scan and they are checked against the sums: 1 + 17 + 7 + 105 + 3 = 133.",
+   "conflict": {
+    "key": "us-3c-1d-trobriand-17me|casualties|total-loss-at-gettysburg",
+    "alt": "A"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0107",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "damaged_heading_quote_note_silent",
+    "what_is_wrong": "The quote is a brigade heading whose names the layer misprints ('Chables K. Gbaham. Col. AlTOBEW H. TiPPIN.', 'J. H. Hobabt Wabd. Col. HiBAU Bebdan.', 'Keqis de Trobriahd.'); the note says the quote is the heading of the block but does not say the names are misprints or what the scan prints (the sibling lines us-3c-1d:0095 and 0112 do say it). Figures, label_read and sums verified on the scan.",
+    "proposed_correction": "Add one sentence naming the misprints and the scan's reading (Charles K. Graham, Andrew H. Tippin / J. H. Hobart Ward, Hiram Berdan / P. Regis de Trobriand).",
+    "source_passage_evidence": "Scan p.177-178 rows verified: 57th PA [2,9,9,37,3,55,115]; 141st [.,25,6,97,.,21,149]; 3d Maine [1,17,2,57,.,45,122]; 124th NY [4,24,3,54,.,5,90]; 99th PA [1,17,4,77,.,11,110]; 17th Maine [1,17,7,105,.,3,133]; 110th PA [.,8,6,39,.,.,53]."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0108",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0108",
+   "unit_id": "us-3c-1d-trobriand-3mi",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "enlisted": 7
+    },
+    "wounded": {
+     "officers": 3,
+     "enlisted": 28
+    },
+    "missing": {
+     "enlisted": 7
+    },
+    "total": 45,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "regiment",
+    "row": [
+     null,
+     7,
+     3,
+     28,
+     null,
+     7,
+     45
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "3d Michigan"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 178,
+   "offset": 589685,
+   "quote": "Third Brigade. Col. P. Keqis de Trobriahd.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 202,
+    "dpi": 400
+   },
+   "checks": [
+    "the four figures add to the printed aggregate 45"
+   ],
+   "note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 177-178); a footnote says it also includes losses in skirmishes of 4 July. The OCR scrambles this table, so the figures were read from the scan and the rows were added up. The OCR lost the row label \"3d Michigan\"; the quote is the heading of the brigade block. as_of and period are the span the return prints (the heading prints July 1-3 for the whole army and its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the First Division's reports begin the fighting on the morning of 2 July (Birney, OR27-1-R133: two brigades reached Gettysburg at 5.30 p.m. on 1 July, the Third Brigade rejoined about 9 a.m. on 2 July; Ward R135: arrived about dark, bivouacked; the regimental reports of the 57th, 63rd, 68th, 105th, 114th, 141st PA and the 20th IN, 3rd ME, 86th NY, 99th PA start their action on 2 July), and none reports an engagement or a loss of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the day on which those reports begin the fighting, 2 July, is not entered as as_of on a row of the return. The wounded officers (3) and wounded enlisted (28) cells of this row are degraded (smeared) on the scan; the figures are read on the scan and they are checked against the sums: 7 + 3 + 28 + 7 = 45."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0108",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_false_row_label_lost",
+    "what_is_wrong": "Note says 'The OCR lost the row label' ('3d Michigan' / '5th Michigan' / '40th New York'); the text layer of p.178 prints those three labels (offset ~589,6xx: '3d   Michigan', '5th  Michigan', '40th  New  York'); only '17th Maine' ('mh Maine') and '110th Pennsylvania' ('Iinth Pfinnfgrlvflnia') are damaged. The quote is the brigade heading with misprinted names ('Keqis de Trobriahd') that the note does not mention. Figures verified on the scan.",
+    "proposed_correction": "Quote the label printed in the layer ('3d Michigan' etc., as the row label), or say that the label is printed in the layer apart from its figures; and say the heading's names are misprinted.",
+    "source_passage_evidence": "or27 part 1 text near offset 589400-589900: 'Third Brigade. Col. P. Keqis de Trobriahd. mh Maine ... 183 3d Michigan 45. 5th Michigan 2 1 109 40th New York 150 Iinth Pfinnfgrlvflnia. 63 Tntal Thirrt Rn'gnHo 4 71 28 366 21 490'. Scan p.178 rows: 3d Mich [.,7,3,28,.,7,45]; 5th Mich [2,17,8,78,.,4,109]; 40th NY [1,22,4,116,.,7,150]."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0109",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0109",
+   "unit_id": "us-3c-1d-trobriand-5mi",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "officers": 2,
+     "enlisted": 17
+    },
+    "wounded": {
+     "officers": 8,
+     "enlisted": 78
+    },
+    "missing": {
+     "enlisted": 4
+    },
+    "total": 109,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "regiment",
+    "row": [
+     2,
+     17,
+     8,
+     78,
+     null,
+     4,
+     109
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "5th Michigan"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 178,
+   "offset": 589685,
+   "quote": "Third Brigade. Col. P. Keqis de Trobriahd.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 202,
+    "dpi": 400
+   },
+   "checks": [
+    "the five figures add to the printed aggregate 109"
+   ],
+   "note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 177-178); a footnote says it also includes losses in skirmishes of 4 July. The OCR scrambles this table, so the figures were read from the scan and the rows were added up. The OCR lost the row label \"5th Michigan\"; the quote is the heading of the brigade block. as_of and period are the span the return prints (the heading prints July 1-3 for the whole army and its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the First Division's reports begin the fighting on the morning of 2 July (Birney, OR27-1-R133: two brigades reached Gettysburg at 5.30 p.m. on 1 July, the Third Brigade rejoined about 9 a.m. on 2 July; Ward R135: arrived about dark, bivouacked; the regimental reports of the 57th, 63rd, 68th, 105th, 114th, 141st PA and the 20th IN, 3rd ME, 86th NY, 99th PA start their action on 2 July), and none reports an engagement or a loss of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the day on which those reports begin the fighting, 2 July, is not entered as as_of on a row of the return. The aggregate (109) cell of this row is degraded (smeared) on the scan; the figure is read on the scan and it is checked against the sums: 2 + 17 + 8 + 78 + 4 = 109."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0109",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_false_row_label_lost",
+    "what_is_wrong": "Note says 'The OCR lost the row label' ('3d Michigan' / '5th Michigan' / '40th New York'); the text layer of p.178 prints those three labels (offset ~589,6xx: '3d   Michigan', '5th  Michigan', '40th  New  York'); only '17th Maine' ('mh Maine') and '110th Pennsylvania' ('Iinth Pfinnfgrlvflnia') are damaged. The quote is the brigade heading with misprinted names ('Keqis de Trobriahd') that the note does not mention. Figures verified on the scan.",
+    "proposed_correction": "Quote the label printed in the layer ('3d Michigan' etc., as the row label), or say that the label is printed in the layer apart from its figures; and say the heading's names are misprinted.",
+    "source_passage_evidence": "or27 part 1 text near offset 589400-589900: 'Third Brigade. Col. P. Keqis de Trobriahd. mh Maine ... 183 3d Michigan 45. 5th Michigan 2 1 109 40th New York 150 Iinth Pfinnfgrlvflnia. 63 Tntal Thirrt Rn'gnHo 4 71 28 366 21 490'. Scan p.178 rows: 3d Mich [.,7,3,28,.,7,45]; 5th Mich [2,17,8,78,.,4,109]; 40th NY [1,22,4,116,.,7,150]."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0110",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0110",
+   "unit_id": "us-3c-1d-trobriand-40ny",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "officers": 1,
+     "enlisted": 22
+    },
+    "wounded": {
+     "officers": 4,
+     "enlisted": 116
+    },
+    "missing": {
+     "enlisted": 7
+    },
+    "total": 150,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "regiment",
+    "row": [
+     1,
+     22,
+     4,
+     116,
+     null,
+     7,
+     150
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "40th New York"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 178,
+   "offset": 589685,
+   "quote": "Third Brigade. Col. P. Keqis de Trobriahd.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 202,
+    "dpi": 400
+   },
+   "checks": [
+    "the five figures add to the printed aggregate 150"
+   ],
+   "note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 177-178); a footnote says it also includes losses in skirmishes of 4 July. The OCR scrambles this table, so the figures were read from the scan and the rows were added up. The OCR lost the row label \"40th New York\"; the quote is the heading of the brigade block. as_of and period are the span the return prints (the heading prints July 1-3 for the whole army and its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the First Division's reports begin the fighting on the morning of 2 July (Birney, OR27-1-R133: two brigades reached Gettysburg at 5.30 p.m. on 1 July, the Third Brigade rejoined about 9 a.m. on 2 July; Ward R135: arrived about dark, bivouacked; the regimental reports of the 57th, 63rd, 68th, 105th, 114th, 141st PA and the 20th IN, 3rd ME, 86th NY, 99th PA start their action on 2 July), and none reports an engagement or a loss of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the day on which those reports begin the fighting, 2 July, is not entered as as_of on a row of the return. The wounded officers (4) cell of this row is degraded (smeared) on the scan; the figure is read on the scan and it is checked against the sums: 1 + 22 + 4 + 116 + 7 = 150.",
+   "conflict": {
+    "key": "us-3c-1d-trobriand-40ny|casualties|new_york_volume",
+    "alt": "C"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0110",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_false_row_label_lost",
+    "what_is_wrong": "Note says 'The OCR lost the row label' ('3d Michigan' / '5th Michigan' / '40th New York'); the text layer of p.178 prints those three labels (offset ~589,6xx: '3d   Michigan', '5th  Michigan', '40th  New  York'); only '17th Maine' ('mh Maine') and '110th Pennsylvania' ('Iinth Pfinnfgrlvflnia') are damaged. The quote is the brigade heading with misprinted names ('Keqis de Trobriahd') that the note does not mention. Figures verified on the scan.",
+    "proposed_correction": "Quote the label printed in the layer ('3d Michigan' etc., as the row label), or say that the label is printed in the layer apart from its figures; and say the heading's names are misprinted.",
+    "source_passage_evidence": "or27 part 1 text near offset 589400-589900: 'Third Brigade. Col. P. Keqis de Trobriahd. mh Maine ... 183 3d Michigan 45. 5th Michigan 2 1 109 40th New York 150 Iinth Pfinnfgrlvflnia. 63 Tntal Thirrt Rn'gnHo 4 71 28 366 21 490'. Scan p.178 rows: 3d Mich [.,7,3,28,.,7,45]; 5th Mich [2,17,8,78,.,4,109]; 40th NY [1,22,4,116,.,7,150]."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0111",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0111",
+   "unit_id": "us-3c-1d-trobriand-110pa",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "enlisted": 8
+    },
+    "wounded": {
+     "officers": 6,
+     "enlisted": 39
+    },
+    "missing": {},
+    "total": 53,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "regiment",
+    "row": [
+     null,
+     8,
+     6,
+     39,
+     null,
+     null,
+     53
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "110th Pennsylvania"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 178,
+   "offset": 589685,
+   "quote": "Third Brigade. Col. P. Keqis de Trobriahd.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 202,
+    "dpi": 400
+   },
+   "checks": [
+    "the three figures add to the printed aggregate 53"
+   ],
+   "note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 177-178); a footnote says it also includes losses in skirmishes of 4 July. The OCR scrambles this table, so the figures were read from the scan and the rows were added up. The OCR lost the row label \"110th Pennsylvania\"; the quote is the heading of the brigade block. as_of and period are the span the return prints (the heading prints July 1-3 for the whole army and its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the First Division's reports begin the fighting on the morning of 2 July (Birney, OR27-1-R133: two brigades reached Gettysburg at 5.30 p.m. on 1 July, the Third Brigade rejoined about 9 a.m. on 2 July; Ward R135: arrived about dark, bivouacked; the regimental reports of the 57th, 63rd, 68th, 105th, 114th, 141st PA and the 20th IN, 3rd ME, 86th NY, 99th PA start their action on 2 July), and none reports an engagement or a loss of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the day on which those reports begin the fighting, 2 July, is not entered as as_of on a row of the return. The wounded enlisted (39) cell of this row is degraded (smeared) on the scan; the figure is read on the scan and it is checked against the sums: 8 + 6 + 39 = 53 (and the Third Brigade column of wounded enlisted, 366, is smeared too: 105 + 28 + 78 + 116 + 39 = 366)."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0111",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "damaged_heading_quote_note_silent",
+    "what_is_wrong": "The quote is a brigade heading whose names the layer misprints ('Chables K. Gbaham. Col. AlTOBEW H. TiPPIN.', 'J. H. Hobabt Wabd. Col. HiBAU Bebdan.', 'Keqis de Trobriahd.'); the note says the quote is the heading of the block but does not say the names are misprints or what the scan prints (the sibling lines us-3c-1d:0095 and 0112 do say it). Figures, label_read and sums verified on the scan.",
+    "proposed_correction": "Add one sentence naming the misprints and the scan's reading (Charles K. Graham, Andrew H. Tippin / J. H. Hobart Ward, Hiram Berdan / P. Regis de Trobriand).",
+    "source_passage_evidence": "Scan p.177-178 rows verified: 57th PA [2,9,9,37,3,55,115]; 141st [.,25,6,97,.,21,149]; 3d Maine [1,17,2,57,.,45,122]; 124th NY [4,24,3,54,.,5,90]; 99th PA [1,17,4,77,.,11,110]; 17th Maine [1,17,7,105,.,3,133]; 110th PA [.,8,6,39,.,.,53]."
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0114",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0114",
+   "unit_id": "us-5c-1d-sweitzer-62pa",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "officers": 4,
+     "enlisted": 24
+    },
+    "wounded": {
+     "officers": 10,
+     "enlisted": 97
+    },
+    "missing": {
+     "enlisted": 40
+    },
+    "total": 175,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "regiment",
+    "row": [
+     4,
+     24,
+     10,
+     97,
+     null,
+     40,
+     175
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "62d Pennsylvania"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 179,
+   "offset": 592344,
+   "quote": "Col. Jacob B. SwEir^Ea.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 203,
+    "dpi": 400
+   },
+   "checks": [
+    "the figures add to the printed aggregate 175"
+   ],
+   "note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, Fifth Army Corps on pp. 179-180); a footnote says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 400 dpi and the rows were added up. The killed-enlisted cell (24) and the missing-enlisted cell (40) of the 62d Pennsylvania row are halftone blots on the scan (p. 179): their figures are given by the aggregate (4 + 24 + 10 + 97 + 40 = 175) and by the printed Second Brigade totals (killed enlisted 61 = 1 + 12 + 24 + 24; missing enlisted 120 = 5 + 75 + 40). The OCR lost the row label of 62d Pennsylvania; the quote is the printed heading of the block it belongs to. The unit was not engaged on 1 July: the Fifth Corps reached the field by 2 July (Meade's report: 'The Fifth Corps, pending the arrival of the Sixth, was held in reserve', and 'the Fifth Corps most fortunately arrived and took position on the left of the Third' when the assault of 2 July began), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0114",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "damaged_quote_note_silent",
+    "what_is_wrong": "Quote 'Col. Jacob B. SwEir^Ea.' keeps layer damage (caret, capitals) and neither note nor value note says the layer misprints Sweitzer's name or what the scan prints ('Col. JACOB B. SWEITZER.'); the note calls it 'the printed heading'.",
+    "proposed_correction": "Say that the layer prints 'SwEir^Ea' for the scan's 'Sweitzer' (DEC-FP1G-DAMAGE), or quote the intact words.",
+    "source_passage_evidence": "Scan p.179 heading 'Col. JACOB B. SWEITZER.' above 9th Mass, 32d Mass, 4th Mich, 62d PA; 62d PA row [4,24,10,97,.,40,175] verified, sums 175."
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0138",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0138",
+   "unit_id": "us-5c-2d-weed",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "officers": 2,
+     "enlisted": 38
+    },
+    "wounded": {
+     "officers": 11,
+     "enlisted": 131
+    },
+    "missing": {
+     "enlisted": 18
+    },
+    "total": 200,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "brigade",
+    "row": [
+     2,
+     38,
+     11,
+     131,
+     null,
+     18,
+     200
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "Total Third Brigade"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 180,
+   "offset": 594192,
+   "quote": "Total IThird Brigade",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 204,
+    "dpi": 400
+   },
+   "checks": [
+    "the four regiment rows and the staff row add to the brigade row 2, 38, 11, 131, -, 18, 200",
+    "the figures add to the printed aggregate 200"
+   ],
+   "note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, Fifth Army Corps on pp. 179-180); a footnote says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 400 dpi and the rows were added up. The wounded-enlisted (131), missing-enlisted (18) and aggregate (200) cells of this total row are halftone blots on the scan (p. 180): the rows above give them (84 + 22 + 14 + 11 = 131; 18; 1 of the Staff row + 133 + 28 + 19 + 19 = 200). The brigade row includes a printed Staff row (1 killed officer). The unit was not engaged on 1 July: the Fifth Corps reached the field by 2 July (Meade's report: 'The Fifth Corps, pending the arrival of the Sixth, was held in reserve', and 'the Fifth Corps most fortunately arrived and took position on the left of the Third' when the assault of 2 July began), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+   "anchor": [
+    {
+     "text": "Gen. Stephen H. Weed. Col. Eenkeb Gasrakd.",
+     "offset": 593993
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0138",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "damaged_quote_note_silent",
+    "what_is_wrong": "Quote 'Total IThird Brigade' keeps a stray letter; the note does not say the layer misprints the label (scan: 'Total Third Brigade'). Figures [2,38,11,131,.,18,200] verified.",
+    "proposed_correction": "Say the layer reads 'IThird' for 'Third'.",
+    "source_passage_evidence": "Scan p.180 Total Third Brigade 2|38|11|131|.|18|200; rows add up."
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0191",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0191",
+   "unit_id": "us-11c-art-4usg",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "officers": 1,
+     "enlisted": 1
+    },
+    "wounded": {
+     "enlisted": 11
+    },
+    "missing": {
+     "enlisted": 4
+    },
+    "total": 17,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "battery",
+    "row": [
+     1,
+     1,
+     null,
+     11,
+     null,
+     4,
+     17
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "4th United States, Battery G"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 183,
+   "offset": 600308,
+   "quote": "^th TTnited States Batterv G",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 207,
+    "dpi": 300
+   },
+   "checks": [
+    "the figures of the row add to the printed aggregate 17"
+   ],
+   "note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, p. 183); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 300 dpi and added up."
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0191",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "damaged_label_silent_note",
+    "what_is_wrong": "Quote '^th TTnited States Batterv G' is the OCR of the row's own label and the note does not say what the layer prints or what the scan reads (4th United States, Battery G). Figures are right (1/1, 11, 4 = 17; brigade 1/6, 3/50, 9 = 69).",
+    "proposed_correction": "Add the DEC-QC21-ROWLABEL sentence: the quote is the OCR of this row's own label, which prints '^th TTnited States Batterv G' where the scan reads '4th United States, Battery G'; figures read from the scan.",
+    "source_passage_evidence": "p.183: 4th United States, Battery G 1/1, -/11, -/4 = 17."
+   }
+  ]
+ },
+ {
+  "id": "us-12c:0126",
+  "line": {
+   "type": "evidence",
+   "id": "us-12c:0126",
+   "unit_id": "us-12c-2d-kane",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "officers": 2,
+     "enlisted": 21
+    },
+    "wounded": {
+     "officers": 1,
+     "enlisted": 65
+    },
+    "missing": {
+     "enlisted": 9
+    },
+    "total": 98,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "brigade",
+    "row": [
+     2,
+     21,
+     1,
+     65,
+     null,
+     9,
+     98
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "Total Second Brigade"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 184,
+   "offset": 602380,
+   "quote": "isa 2 21 1 65 9 98",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 208,
+    "dpi": 330
+   },
+   "checks": [
+    "killed officers 2; killed enlisted 13 + 3 + 5 = 21; wounded officers 1; wounded enlisted 43 + 6 + 16 = 65; missing enlisted 8 + 1 = 9",
+    "the figures of the row add to the printed aggregate 98 (66 + 10 + 22)"
+   ],
+   "note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it \"also includes losses in skirmishes, July 4\". The OCR scrambles this table, so the figures were read from the scan (p. 184) and the rows were added up against the printed totals. The unit was not engaged on 1 July: the Twelfth Corps 'was moved to Two Taverns' on the morning of 1 July and marched on when 'information was received that the First and Eleventh Corps were engaged at Gettysburg', the First Division taking position on the right of the line near Rock Creek and the Second Division on the left, and 'The corps remained in this position until the following morning' (Slocum's report, OR27-1-R271 pp. 758-759); Geary's report has the Second Division reaching Two Taverns at 11 a. m. and advancing on 1 July, 'at about 2 p. m. advanced rapidly on the road to the town' (the scan reads 2 p. m.; the text layer prints 3) (OR27-1-R293 p. 825), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+   "anchor": [
+    {
+     "text": "Gen. Thomas L. Kane. Col. Geoboe a.",
+     "offset": 602227
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-12c:0126",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "damaged_label_silent_note",
+    "what_is_wrong": "Quote 'isa 2 21 1 65 9 98' begins with the layer's damaged reading ('isa') of the row label 'Total Second Brigade' (label_read is right); the note does not say so. Figures verified on the scan (2, 21, 1, 65, -, 9 = 98; 29th PA 66 + 109th 10 + 111th 22).",
+    "proposed_correction": "Add the sentence that the quote is the OCR of the row's own label ('isa' for 'Total Second Brigade') and the figures were read from the scan.",
+    "source_passage_evidence": "p.184: Total Second Brigade 2/21/1/65/-/9/98."
+   }
+  ]
+ },
+ {
+  "id": "us-cav:0149",
+  "line": {
+   "type": "evidence",
+   "id": "us-cav:0149",
+   "unit_id": "us-cav-1d-merritt",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "enlisted": 13
+    },
+    "wounded": {
+     "officers": 6,
+     "enlisted": 49
+    },
+    "missing": {
+     "officers": 6,
+     "enlisted": 217
+    },
+    "total": 291,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "brigade (includes the 242 of the 6th United States lost at Fairfield, Pa.)",
+    "row": [
+     null,
+     13,
+     6,
+     49,
+     6,
+     217,
+     291
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "Total Reserve Brigade"
+   },
+   "basis": "casualty_return",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 185,
+   "offset": 603935,
+   "quote": "Beaenie Brigade. Brig. Gen. Wesley MBBBrrr.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 209,
+    "dpi": 300
+   },
+   "checks": [
+    "3+1+3+0+6 = 13 killed enlisted; 1+5 = 6 wounded officers; 7+9+6+4+23 = 49; 1+5 = 6 missing officers; 2+5+6+1+203 = 217; 12+15+17+5+242 = 291"
+   ],
+   "note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 173-187); a footnote of the title says it also includes losses in skirmishes of 4 July. The OCR scrambles this table and loses many row labels, so the figures were read from the scan (p. 185, 300 dpi) and the rows were added up against the printed totals.  The OCR lost this row label; the quote is the nearest legible heading of the block and the label was read from the scan. This is the Total Reserve Brigade row. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The unit was not on the field on 1 July: Merritt's report has the Reserve Brigade picketing and scouting from Mechanicstown after the 29th ultimo, and 'On the 2d instant, we marched to Emmitsburg' (OR27-1-R340 p. 943), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit. This total includes the losses of the 6th United States at Fairfield, Pa. (242 of the 291: the row of the 6th United States, 6 | 5 | 23 | 5 | 203 | 242, carries the footnote '* Losses occurred at Fairfield, Pa.' on the scan, p. 185).",
+   "waive_rules": {
+    "QUOTE_NAMES_UNIT": "the quote is 'Beaenie Brigade. Brig. Gen. Wesley MBBBrrr.' (a row of the return of casualties); the report OR27-1-R013 prints no undamaged name of the unit (Merritt's) in the 25,233 characters from its start to the quotation; and none in the 21,154 characters after it",
+    "CLAIM_TOKENS_IN_SUPPORT": "the Fairfield caveat is the footnote printed at the foot of the page (p. 185 of the return, read on the scan), outside the quoted row label of this image-read row: the scope names it so that the total is not read as the unit's own losses at Gettysburg proper"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-cav:0149",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "damaged_quote_note_silent",
+    "what_is_wrong": "Quote 'Beaenie Brigade. Brig. Gen. Wesley MBBBrrr.' is called 'the nearest legible heading'; the note does not say the layer misprints 'Reserve' and 'Merritt'. Figures verified (13, 6/49, 6/217, 291; the 6th US row 6|5|23|5|203|242).",
+    "proposed_correction": "Name the misprints and the scan's reading (Reserve Brigade; Brig. Gen. Wesley Merritt).",
+    "source_passage_evidence": "Scan p.185; Merritt R340 p.943 verified."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0228",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0228",
+   "unit_id": "us-2c-2d-harrow-19me",
+   "field": "officer",
+   "value": {
+    "name": "George D. Smith",
+    "rank": "Captain",
+    "role": "company",
+    "rank_printed": "Capt.",
+    "event": "killed",
+    "company": null,
+    "note": "List of officers killed (OR27-1-R013 p. 188). Printed under Maine. The 19th Maine's own roll (ME-GB-1898) names him as Company I's captain."
+   },
+   "basis": "casualty_list",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 188,
+   "offset": 609287,
+   "quote": "Capt. George D. Smith, 19th Infantry.",
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is 2 July: the list gives no day for the officer; Smith's history of the 19th Maine (1909), its roll of the regiment's losses, prints 'Captain George D. Smith, mortally wounded, July 2nd; died at 1 a. m. July 3rd', and Maine at Gettysburg (1898) prints 'George D. Smith, killed in battle of Gettysburg, July 2, 1863'; the list prints him among the killed and the day is that of the wound. Company I stays out of value.company because neither the quote nor an anchor of this line prints it."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0228",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "note_cites_source_not_held_here",
+    "what_is_wrong": "Quote, name, rank, page verified and ME-GB-1898 (held) prints 'George D. Smith, killed in battle of Gettysburg, July 2, 1863' and lists him captain of Company I; but the note's quotation from Smith's History of the 19th Maine (1909) cannot be checked: that volume is not in this checkout (tmp/library). Day 2 July is supported by the held source.",
+    "proposed_correction": "Second reader with the 1909 volume to confirm the quoted sentence; otherwise cite ME-GB-1898 only.",
+    "source_passage_evidence": "ME-GB-1898 p.323 (held): 'George D. Smith, killed in battle of Gettysburg, July 2, 1863'."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0230",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0230",
+   "unit_id": "us-2c-2d-harrow-15ma",
+   "field": "officer",
+   "value": {
+    "name": "Hans P. Jorgenson",
+    "rank": "Captain",
+    "role": "company",
+    "rank_printed": "Capt.",
+    "event": "killed",
+    "note": "List of officers killed (OR27-1-R013 p. 188). Printed under Massachusetts."
+   },
+   "basis": "casualty_list",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 188,
+   "offset": 610012,
+   "quote": "Capt. Hans P. Jorgenson, 15th Infantry.",
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is 2 to 3 July: the return prints the span of the battle (the list gives no day for the officer) and the unit was not engaged on 1 July: the reports of the Second and Third Divisions begin their movements and fighting on 2 July (Gibbon, OR27-1-R098: the corps 'arrived upon the ground on the morning of the 2d'; Harrow, R099: the division 'arrived upon the battle-field on the morning of the 2d'; Hays's supplement, R115: on 1 July the division marched to within about 3 miles of Gettysburg and 'On July 2, moved to Gettysburg'; Smyth, R123: encamped about 3 miles from the town on 1 July and placed in position at 4 a.m. on the 2d), and none reports an engagement or a loss of 1 July. Two held texts of the regiment print different days for him and no source puts the event on one day: the history's list of those killed and mortally wounded gives 'Capt. Hans P. Jorgensen, July 3' (it says the dates are those of death 'as far as known') and its narrative has him fall 'in the movement to the right' at the assault of the afternoon of 3 July, while the roster has him commanding Company A 'as capt. March 22, '63-July 2, '63; wd. B. B.; k. Gett.'; the span of the unit's days stays. Captain Murkland, who fell 'a little after' in the same movement, carries 3 July because no held text puts him on another day. Company A stays out of value.company because neither the quote nor an anchor of this line prints it."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0230",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "note_cites_source_not_held_here",
+    "what_is_wrong": "Quote/name/page verified (scan p.188: 'Capt. Hans P. Jorgenson, 15th Infantry.'). The day span 2-3 July rests on the 15th Massachusetts history (Ford) and roster passages that are not in this checkout, so the quotations in the note could not be verified here; the OR27 reports cited for 'not engaged on 1 July' (R098, R099, R115, R123) were verified.",
+    "proposed_correction": "Second reader with the regiment history to confirm the quoted lists and pages.",
+    "source_passage_evidence": "R099 p.419, R098 p.416, R115 p.455, R123 p.464 verified."
+   }
+  ]
+ }
+]

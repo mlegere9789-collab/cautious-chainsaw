@@ -1,0 +1,828 @@
+[
+ {
+  "id": "us-3c-2d:0033",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0033",
+   "unit_id": "us-3c-2d-carr-26pa",
+   "field": "commander",
+   "value": {
+    "name": "Robert L. Bodine",
+    "rank": "Major",
+    "rank_printed": "Maj.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 160,
+   "offset": 549060,
+   "quote": "26th Pennsylvania, Maj. Robert L. Bodine.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 184,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The text layer of the row prints '26th Peimsylvania, Maj. Robert L. Bodine'; the page (p. 160) prints '26th Pennsylvania, Maj. Robert L. Bodine.'. The OCR reads an asterisk after \"Bodine\"; the scan shows a speck, and the only asterisk of the page is after \"84th Pennsylvania,\". as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (the head of the division, the First and Second Brigades, reached the field in the night of 1 to 2 July: Humphreys, OR27-1-R158 p. 531, 'bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg'; Carr, R160 p. 543, 'bivouac at 1.30 a. m.' on July 2; Brewster, R169 p. 558, 'Marched to a point near Gettysburg, passing through Emmitsburg, reaching there about midnight' (the sentence does not name the place that 'there' stands for; read with Humphreys' and Carr's bivouac hours it is the point near Gettysburg))."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0033",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "ocr_corrected_no_300dpi_image_read",
+    "what_is_wrong": "quote_mode ocr_corrected (name/initial/letter corrections: Peimsylvania, Bodine*->Bodine., 0pp->Opp, Bums->Burns, Stephen B.->R., Franoine->Francine) but the line carries no image_read block and no stored 300 dpi crop (image dpi 170 only); the note states what 'the page prints' without a stored read. Values and quotes agree with the scan as I read it (p.160), so only the evidence of the read is missing.",
+    "proposed_correction": "Add image_read (300 dpi crop under digit-reads/, hashes, changes with kind name) per DEC-OCR-DIGIT / DEC-FP1G-CORRECTION, or drop the correction claim.",
+    "source_passage_evidence": "pdf p.184 (printed 160) at 300 dpi: 26th Pennsylvania, Maj. Robert L. Bo-dine(blot); 84th Pennsylvania,* Lieut. Col. Milton Opp.; 73d New York, Maj. Michael W. Burns.; 6th New Jersey, Lieut. Col. Stephen R. Gilkyson.; 7th New Jersey: Col. Louis R. Francine. Maj. Frederick Cooper. Layer: 'Peimsylvania', '0pp.', 'Bums', 'Stephen B.', 'Franoine'. Arrival sentences verified: R158 p.530-531, R160 p.543, R169 p.558."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0034",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0034",
+   "unit_id": "us-3c-2d-carr-84pa",
+   "field": "roster",
+   "value": {
+    "designation": "84th Pennsylvania Infantry",
+    "kind": "regiment",
+    "place": "First Brigade",
+    "engaged": "no",
+    "detail": "The row carries an asterisk; the footnote of the page reads \"Guarding corps trains, and not engaged in the battle.\" (carried as a line of its own)."
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 160,
+   "offset": 549111,
+   "quote": "84th Pennsylvania,* Lieut. Col. Milton Opp.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 184,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The text layer of the row prints '84th Pennsylvania,* Lieut. Col. Milton 0pp.'; the page (p. 160) prints '84th Pennsylvania,* Lieut. Col. Milton Opp.'. as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (the head of the division, the First and Second Brigades, reached the field in the night of 1 to 2 July: Humphreys, OR27-1-R158 p. 531, 'bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg'; Carr, R160 p. 543, 'bivouac at 1.30 a. m.' on July 2; Brewster, R169 p. 558, 'Marched to a point near Gettysburg, passing through Emmitsburg, reaching there about midnight' (the sentence does not name the place that 'there' stands for; read with Humphreys' and Carr's bivouac hours it is the point near Gettysburg)).",
+   "anchor": [
+    {
+     "text": "Guarding corps trains, and not engaged in the battle.",
+     "offset": 550034
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0034",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "ocr_corrected_no_300dpi_image_read",
+    "what_is_wrong": "quote_mode ocr_corrected (name/initial/letter corrections: Peimsylvania, Bodine*->Bodine., 0pp->Opp, Bums->Burns, Stephen B.->R., Franoine->Francine) but the line carries no image_read block and no stored 300 dpi crop (image dpi 170 only); the note states what 'the page prints' without a stored read. Values and quotes agree with the scan as I read it (p.160), so only the evidence of the read is missing.",
+    "proposed_correction": "Add image_read (300 dpi crop under digit-reads/, hashes, changes with kind name) per DEC-OCR-DIGIT / DEC-FP1G-CORRECTION, or drop the correction claim.",
+    "source_passage_evidence": "pdf p.184 (printed 160) at 300 dpi: 26th Pennsylvania, Maj. Robert L. Bo-dine(blot); 84th Pennsylvania,* Lieut. Col. Milton Opp.; 73d New York, Maj. Michael W. Burns.; 6th New Jersey, Lieut. Col. Stephen R. Gilkyson.; 7th New Jersey: Col. Louis R. Francine. Maj. Frederick Cooper. Layer: 'Peimsylvania', '0pp.', 'Bums', 'Stephen B.', 'Franoine'. Arrival sentences verified: R158 p.530-531, R160 p.543, R169 p.558."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0035",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0035",
+   "unit_id": "us-3c-2d-carr-84pa",
+   "field": "commander",
+   "value": {
+    "name": "Milton Opp",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 160,
+   "offset": 549111,
+   "quote": "84th Pennsylvania,* Lieut. Col. Milton Opp.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 184,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The text layer of the row prints '84th Pennsylvania,* Lieut. Col. Milton 0pp.'; the page (p. 160) prints '84th Pennsylvania,* Lieut. Col. Milton Opp.'. The footnote of the page (p. 160) reads 'Guarding corps trains, and not engaged in the battle.' as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (the head of the division, the First and Second Brigades, reached the field in the night of 1 to 2 July: Humphreys, OR27-1-R158 p. 531, 'bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg'; Carr, R160 p. 543, 'bivouac at 1.30 a. m.' on July 2; Brewster, R169 p. 558, 'Marched to a point near Gettysburg, passing through Emmitsburg, reaching there about midnight' (the sentence does not name the place that 'there' stands for; read with Humphreys' and Carr's bivouac hours it is the point near Gettysburg))."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0035",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "ocr_corrected_no_300dpi_image_read",
+    "what_is_wrong": "quote_mode ocr_corrected (name/initial/letter corrections: Peimsylvania, Bodine*->Bodine., 0pp->Opp, Bums->Burns, Stephen B.->R., Franoine->Francine) but the line carries no image_read block and no stored 300 dpi crop (image dpi 170 only); the note states what 'the page prints' without a stored read. Values and quotes agree with the scan as I read it (p.160), so only the evidence of the read is missing.",
+    "proposed_correction": "Add image_read (300 dpi crop under digit-reads/, hashes, changes with kind name) per DEC-OCR-DIGIT / DEC-FP1G-CORRECTION, or drop the correction claim.",
+    "source_passage_evidence": "pdf p.184 (printed 160) at 300 dpi: 26th Pennsylvania, Maj. Robert L. Bo-dine(blot); 84th Pennsylvania,* Lieut. Col. Milton Opp.; 73d New York, Maj. Michael W. Burns.; 6th New Jersey, Lieut. Col. Stephen R. Gilkyson.; 7th New Jersey: Col. Louis R. Francine. Maj. Frederick Cooper. Layer: 'Peimsylvania', '0pp.', 'Bums', 'Stephen B.', 'Franoine'. Arrival sentences verified: R158 p.530-531, R160 p.543, R169 p.558."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0043",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0043",
+   "unit_id": "us-3c-2d-brewster-73ny",
+   "field": "roster",
+   "value": {
+    "designation": "73d New York Infantry",
+    "kind": "regiment",
+    "place": "Second Brigade",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 160,
+   "offset": 549378,
+   "quote": "73d New York, Maj. Michael W. Burns.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 184,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The text layer of the row prints '73d New York, Maj. Michael W. Bums.'; the page (p. 160) prints '73d New York, Maj. Michael W. Burns.'. as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (the head of the division, the First and Second Brigades, reached the field in the night of 1 to 2 July: Humphreys, OR27-1-R158 p. 531, 'bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg'; Carr, R160 p. 543, 'bivouac at 1.30 a. m.' on July 2; Brewster, R169 p. 558, 'Marched to a point near Gettysburg, passing through Emmitsburg, reaching there about midnight' (the sentence does not name the place that 'there' stands for; read with Humphreys' and Carr's bivouac hours it is the point near Gettysburg)). The table prints \"73d New York\" and no nickname; the nickname of the regiment, the 4th Excelsior, is read from another report (OR27-1-R158 p. 532: \"the Seventy-third New York (Fourth Excelsior)\", and R169 p. 558), so it is left out of the designation (DEC-QC24C-TABLEHEADING)."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0043",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "ocr_corrected_no_300dpi_image_read",
+    "what_is_wrong": "quote_mode ocr_corrected (name/initial/letter corrections: Peimsylvania, Bodine*->Bodine., 0pp->Opp, Bums->Burns, Stephen B.->R., Franoine->Francine) but the line carries no image_read block and no stored 300 dpi crop (image dpi 170 only); the note states what 'the page prints' without a stored read. Values and quotes agree with the scan as I read it (p.160), so only the evidence of the read is missing.",
+    "proposed_correction": "Add image_read (300 dpi crop under digit-reads/, hashes, changes with kind name) per DEC-OCR-DIGIT / DEC-FP1G-CORRECTION, or drop the correction claim.",
+    "source_passage_evidence": "pdf p.184 (printed 160) at 300 dpi: 26th Pennsylvania, Maj. Robert L. Bo-dine(blot); 84th Pennsylvania,* Lieut. Col. Milton Opp.; 73d New York, Maj. Michael W. Burns.; 6th New Jersey, Lieut. Col. Stephen R. Gilkyson.; 7th New Jersey: Col. Louis R. Francine. Maj. Frederick Cooper. Layer: 'Peimsylvania', '0pp.', 'Bums', 'Stephen B.', 'Franoine'. Arrival sentences verified: R158 p.530-531, R160 p.543, R169 p.558."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0044",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0044",
+   "unit_id": "us-3c-2d-brewster-73ny",
+   "field": "commander",
+   "value": {
+    "name": "Michael W. Burns",
+    "rank": "Major",
+    "rank_printed": "Maj.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 160,
+   "offset": 549378,
+   "quote": "73d New York, Maj. Michael W. Burns.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 184,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The text layer of the row prints '73d New York, Maj. Michael W. Bums.'; the page (p. 160) prints '73d New York, Maj. Michael W. Burns.'. as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (the head of the division, the First and Second Brigades, reached the field in the night of 1 to 2 July: Humphreys, OR27-1-R158 p. 531, 'bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg'; Carr, R160 p. 543, 'bivouac at 1.30 a. m.' on July 2; Brewster, R169 p. 558, 'Marched to a point near Gettysburg, passing through Emmitsburg, reaching there about midnight' (the sentence does not name the place that 'there' stands for; read with Humphreys' and Carr's bivouac hours it is the point near Gettysburg))."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0044",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "ocr_corrected_no_300dpi_image_read",
+    "what_is_wrong": "quote_mode ocr_corrected (name/initial/letter corrections: Peimsylvania, Bodine*->Bodine., 0pp->Opp, Bums->Burns, Stephen B.->R., Franoine->Francine) but the line carries no image_read block and no stored 300 dpi crop (image dpi 170 only); the note states what 'the page prints' without a stored read. Values and quotes agree with the scan as I read it (p.160), so only the evidence of the read is missing.",
+    "proposed_correction": "Add image_read (300 dpi crop under digit-reads/, hashes, changes with kind name) per DEC-OCR-DIGIT / DEC-FP1G-CORRECTION, or drop the correction claim.",
+    "source_passage_evidence": "pdf p.184 (printed 160) at 300 dpi: 26th Pennsylvania, Maj. Robert L. Bo-dine(blot); 84th Pennsylvania,* Lieut. Col. Milton Opp.; 73d New York, Maj. Michael W. Burns.; 6th New Jersey, Lieut. Col. Stephen R. Gilkyson.; 7th New Jersey: Col. Louis R. Francine. Maj. Frederick Cooper. Layer: 'Peimsylvania', '0pp.', 'Bums', 'Stephen B.', 'Franoine'. Arrival sentences verified: R158 p.530-531, R160 p.543, R169 p.558."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0015",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0015",
+   "unit_id": "us-3c-2d-burling",
+   "field": "commander",
+   "value": {
+    "name": "George C. Burling",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1,
+    "role": "commanding the brigade"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 160,
+   "offset": 549571,
+   "quote": "Third Brigade. Col. George C. Burling.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 184,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"TTiird\" and \"Geobqe\"; the scan (p. 160) reads \"Third\" and \"George\". as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (the table prints no arrival: the Third Brigade was left on the Waynesborough pike on 1 July and joined the division at 9 a.m. on 2 July, the other two brigades bivouacking about 1 a.m. on 2 July (Humphreys, OR27-1-R158), so as_of is the table's span only)."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0015",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "ocr_corrected_no_300dpi_crop",
+    "what_is_wrong": "The value names George C. Burling; the quote corrects layer 'Geobqe' to 'George' (and 'TTiird' to 'Third') on a 170 dpi image block with no 300 dpi image_read crop. The reading matches the scan; the note's Humphreys statements (Third Brigade left on the Waynesborough pike, joined at 9 a.m. on 2 July; the other two brigades bivouacking at 1 a.m. on 2 July) are printed in R158 (OR27-1 pp. 530-532).",
+    "proposed_correction": "Add an image_read crop at 300 dpi (kind name).",
+    "source_passage_evidence": "OR27-1 p.160 (pdf p.184): 'Third Brigade. Col. GEORGE C. BURLING.'"
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0056",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0056",
+   "unit_id": "us-3c-2d-burling-6nj",
+   "field": "roster",
+   "value": {
+    "designation": "6th New Jersey Infantry",
+    "kind": "regiment",
+    "place": "Third Brigade",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 160,
+   "offset": 549774,
+   "quote": "6th New Jersey, Lieut. Col. Stephen R. Gilkyson.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 184,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The text layer of the row prints '6th New Jersey, Lieut. Col. Stephen B. Gilkyson.'; the page (p. 160) prints '6th New Jersey, Lieut. Col. Stephen R. Gilkyson.'. as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (the table prints no arrival: the Third Brigade was left on the Waynesborough pike on 1 July and joined the division at 9 a.m. on 2 July, the other two brigades bivouacking about 1 a.m. on 2 July (Humphreys, OR27-1-R158), so as_of is the table's span only)."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0056",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "ocr_corrected_no_300dpi_image_read",
+    "what_is_wrong": "quote_mode ocr_corrected (name/initial/letter corrections: Peimsylvania, Bodine*->Bodine., 0pp->Opp, Bums->Burns, Stephen B.->R., Franoine->Francine) but the line carries no image_read block and no stored 300 dpi crop (image dpi 170 only); the note states what 'the page prints' without a stored read. Values and quotes agree with the scan as I read it (p.160), so only the evidence of the read is missing.",
+    "proposed_correction": "Add image_read (300 dpi crop under digit-reads/, hashes, changes with kind name) per DEC-OCR-DIGIT / DEC-FP1G-CORRECTION, or drop the correction claim.",
+    "source_passage_evidence": "pdf p.184 (printed 160) at 300 dpi: 26th Pennsylvania, Maj. Robert L. Bo-dine(blot); 84th Pennsylvania,* Lieut. Col. Milton Opp.; 73d New York, Maj. Michael W. Burns.; 6th New Jersey, Lieut. Col. Stephen R. Gilkyson.; 7th New Jersey: Col. Louis R. Francine. Maj. Frederick Cooper. Layer: 'Peimsylvania', '0pp.', 'Bums', 'Stephen B.', 'Franoine'. Arrival sentences verified: R158 p.530-531, R160 p.543, R169 p.558."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0057",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0057",
+   "unit_id": "us-3c-2d-burling-6nj",
+   "field": "commander",
+   "value": {
+    "name": "Stephen R. Gilkyson",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 160,
+   "offset": 549774,
+   "quote": "6th New Jersey, Lieut. Col. Stephen R. Gilkyson.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 184,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The text layer of the row prints '6th New Jersey, Lieut. Col. Stephen B. Gilkyson.'; the page (p. 160) prints '6th New Jersey, Lieut. Col. Stephen R. Gilkyson.'. as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (the table prints no arrival: the Third Brigade was left on the Waynesborough pike on 1 July and joined the division at 9 a.m. on 2 July, the other two brigades bivouacking about 1 a.m. on 2 July (Humphreys, OR27-1-R158), so as_of is the table's span only)."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0057",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "ocr_corrected_no_300dpi_image_read",
+    "what_is_wrong": "quote_mode ocr_corrected (name/initial/letter corrections: Peimsylvania, Bodine*->Bodine., 0pp->Opp, Bums->Burns, Stephen B.->R., Franoine->Francine) but the line carries no image_read block and no stored 300 dpi crop (image dpi 170 only); the note states what 'the page prints' without a stored read. Values and quotes agree with the scan as I read it (p.160), so only the evidence of the read is missing.",
+    "proposed_correction": "Add image_read (300 dpi crop under digit-reads/, hashes, changes with kind name) per DEC-OCR-DIGIT / DEC-FP1G-CORRECTION, or drop the correction claim.",
+    "source_passage_evidence": "pdf p.184 (printed 160) at 300 dpi: 26th Pennsylvania, Maj. Robert L. Bo-dine(blot); 84th Pennsylvania,* Lieut. Col. Milton Opp.; 73d New York, Maj. Michael W. Burns.; 6th New Jersey, Lieut. Col. Stephen R. Gilkyson.; 7th New Jersey: Col. Louis R. Francine. Maj. Frederick Cooper. Layer: 'Peimsylvania', '0pp.', 'Bums', 'Stephen B.', 'Franoine'. Arrival sentences verified: R158 p.530-531, R160 p.543, R169 p.558."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0058",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0058",
+   "unit_id": "us-3c-2d-burling-7nj",
+   "field": "roster",
+   "value": {
+    "designation": "7th New Jersey Infantry",
+    "kind": "regiment",
+    "place": "Third Brigade",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 160,
+   "offset": 549837,
+   "quote": "7th New Jersey: Col. Louis R. Francine. Maj. Frederick Cooper.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 184,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The text layer of the row prints '7th New Jersey: Col. Louis R. Franoine. Maj. Frederick Cooper.'; the page (p. 160) prints '7th New Jersey: Col. Louis R. Francine. Maj. Frederick Cooper.'. as_of is the span printed in the heading of the table ('at the battle of Gettysburg, July 1-3, 1863'); the row states the unit and its commander in the army's order of battle and dates no arrival (the table prints no arrival: the Third Brigade was left on the Waynesborough pike on 1 July and joined the division at 9 a.m. on 2 July, the other two brigades bivouacking about 1 a.m. on 2 July (Humphreys, OR27-1-R158), so as_of is the table's span only)."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0058",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "ocr_corrected_no_300dpi_image_read",
+    "what_is_wrong": "quote_mode ocr_corrected (name/initial/letter corrections: Peimsylvania, Bodine*->Bodine., 0pp->Opp, Bums->Burns, Stephen B.->R., Franoine->Francine) but the line carries no image_read block and no stored 300 dpi crop (image dpi 170 only); the note states what 'the page prints' without a stored read. Values and quotes agree with the scan as I read it (p.160), so only the evidence of the read is missing.",
+    "proposed_correction": "Add image_read (300 dpi crop under digit-reads/, hashes, changes with kind name) per DEC-OCR-DIGIT / DEC-FP1G-CORRECTION, or drop the correction claim.",
+    "source_passage_evidence": "pdf p.184 (printed 160) at 300 dpi: 26th Pennsylvania, Maj. Robert L. Bo-dine(blot); 84th Pennsylvania,* Lieut. Col. Milton Opp.; 73d New York, Maj. Michael W. Burns.; 6th New Jersey, Lieut. Col. Stephen R. Gilkyson.; 7th New Jersey: Col. Louis R. Francine. Maj. Frederick Cooper. Layer: 'Peimsylvania', '0pp.', 'Bums', 'Stephen B.', 'Franoine'. Arrival sentences verified: R158 p.530-531, R160 p.543, R169 p.558."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0059",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0059",
+   "unit_id": "us-3c-2d-burling-7nj",
+   "field": "commander",
+   "value": {
+    "name": "Louis R. Francine",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 160,
+   "offset": 549837,
+   "quote": "7th New Jersey: Col. Louis R. Francine. Maj. Frederick Cooper.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 184,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The text layer of the row prints '7th New Jersey: Col. Louis R. Franoine. Maj. Frederick Cooper.'; the page (p. 160) prints '7th New Jersey: Col. Louis R. Francine. Maj. Frederick Cooper.'."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0059",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "ocr_corrected_no_300dpi_image_read",
+    "what_is_wrong": "quote_mode ocr_corrected (name/initial/letter corrections: Peimsylvania, Bodine*->Bodine., 0pp->Opp, Bums->Burns, Stephen B.->R., Franoine->Francine) but the line carries no image_read block and no stored 300 dpi crop (image dpi 170 only); the note states what 'the page prints' without a stored read. Values and quotes agree with the scan as I read it (p.160), so only the evidence of the read is missing.",
+    "proposed_correction": "Add image_read (300 dpi crop under digit-reads/, hashes, changes with kind name) per DEC-OCR-DIGIT / DEC-FP1G-CORRECTION, or drop the correction claim.",
+    "source_passage_evidence": "pdf p.184 (printed 160) at 300 dpi: 26th Pennsylvania, Maj. Robert L. Bo-dine(blot); 84th Pennsylvania,* Lieut. Col. Milton Opp.; 73d New York, Maj. Michael W. Burns.; 6th New Jersey, Lieut. Col. Stephen R. Gilkyson.; 7th New Jersey: Col. Louis R. Francine. Maj. Frederick Cooper. Layer: 'Peimsylvania', '0pp.', 'Bums', 'Stephen B.', 'Franoine'. Arrival sentences verified: R158 p.530-531, R160 p.543, R169 p.558."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0060",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0060",
+   "unit_id": "us-3c-2d-burling-7nj",
+   "field": "commander",
+   "value": {
+    "name": "Frederick Cooper",
+    "rank": "Major",
+    "rank_printed": "Maj.",
+    "order": 2
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 160,
+   "offset": 549837,
+   "quote": "7th New Jersey: Col. Louis R. Francine. Maj. Frederick Cooper.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 184,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The text layer of the row prints '7th New Jersey: Col. Louis R. Franoine. Maj. Frederick Cooper.'; the page (p. 160) prints '7th New Jersey: Col. Louis R. Francine. Maj. Frederick Cooper.'."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0060",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "ocr_corrected_no_300dpi_image_read",
+    "what_is_wrong": "quote_mode ocr_corrected (name/initial/letter corrections: Peimsylvania, Bodine*->Bodine., 0pp->Opp, Bums->Burns, Stephen B.->R., Franoine->Francine) but the line carries no image_read block and no stored 300 dpi crop (image dpi 170 only); the note states what 'the page prints' without a stored read. Values and quotes agree with the scan as I read it (p.160), so only the evidence of the read is missing.",
+    "proposed_correction": "Add image_read (300 dpi crop under digit-reads/, hashes, changes with kind name) per DEC-OCR-DIGIT / DEC-FP1G-CORRECTION, or drop the correction claim.",
+    "source_passage_evidence": "pdf p.184 (printed 160) at 300 dpi: 26th Pennsylvania, Maj. Robert L. Bo-dine(blot); 84th Pennsylvania,* Lieut. Col. Milton Opp.; 73d New York, Maj. Michael W. Burns.; 6th New Jersey, Lieut. Col. Stephen R. Gilkyson.; 7th New Jersey: Col. Louis R. Francine. Maj. Frederick Cooper. Layer: 'Peimsylvania', '0pp.', 'Bums', 'Stephen B.', 'Franoine'. Arrival sentences verified: R158 p.530-531, R160 p.543, R169 p.558."
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0051",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0051",
+   "unit_id": "us-3c-art-4ny",
+   "field": "roster",
+   "value": {
+    "designation": "New York Light, 4th Battery",
+    "kind": "battery",
+    "place": "Artillery Brigade, Third Army Corps",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 161,
+   "offset": 550388,
+   "quote": "New York Light, 4th Battery, Capt. James B. Smith.",
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle. The table gives the battery as a member of the artillery brigade of the corps and does not state whether it was engaged.",
+   "waive_rules": {
+    "NAME_TOKEN_MISREAD": "The quote is the layer's run of the row and is cited as the layer prints it: the scan (OR27-1 p. 161, read on a 300 dpi crop, note_readings qc25b-name-1-550436) prints the initial E in 'Capt. James E. Smith' where the text layer prints B."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0051",
+    "sample": "ctl",
+    "verdict": "defect",
+    "class": "damaged_quote_silent_note",
+    "what_is_wrong": "The quote 'Capt. James B. Smith' is the text layer's reading; the scan prints 'Capt. James E. Smith' (300 dpi crop read by eye). The note says nothing about the misprint (only a rule waiver in the line does); DEC-FP1A-NAMELETTER wants the letter named in the note where the value does not state the name.",
+    "proposed_correction": "Add to the note: 'The OCR reads \"James B. Smith\"; the scan (p. 161) reads \"James E. Smith\".' (or correct the quote with image_read kind name).",
+    "source_passage_evidence": "OR27-1 p.161 (pdf p.185, 300 dpi crop): 'New York Light, 4th Battery, Capt. James E. Smith.'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0054",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0054",
+   "unit_id": "us-3c-art-1rie",
+   "field": "commander",
+   "value": {
+    "name": "John K. Bucklyn",
+    "rank": "Lieutenant",
+    "rank_printed": "Lieut.",
+    "order": 1,
+    "role": "commanding the battery"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 161,
+   "offset": 550490,
+   "quote": "Lieut. John K. Bucklyn.",
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle."
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0054",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "unit_unanchored",
+    "what_is_wrong": "The quote 'Lieut. John K. Bucklyn.' carries no anchor and does not name the battery; the attribution to the 1st Rhode Island Light, Battery E (us-3c-art-1rie) rests on the offset alone. The scan does print Bucklyn first under 'Battery E' (correct).",
+    "proposed_correction": "Add an anchor 'Battery E: Lieut. John K. Bucklyn.' (the sister commander lines of the group carry one).",
+    "source_passage_evidence": "OR27-1 p.161 (pdf p.185): '1st Rhode Island Light, Battery E: Lieut. John K. Bucklyn. Lieut. Benjamin Freeborn.'"
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0065",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0065",
+   "unit_id": "us-5c-2d-day-14us",
+   "field": "commander",
+   "value": {
+    "name": "Grotius R. Giddings",
+    "rank": "Major",
+    "rank_printed": "Maj.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 161,
+   "offset": 552244,
+   "quote": "14th United States (eight companies), Maj. Grotius R. Giddings.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 185,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle. The OCR misprints part of the line; the corrected quote was read from the scan (p. 161)."
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0065",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "note_names_no_token",
+    "what_is_wrong": "ocr_corrected quote; note says 'The OCR misprints part of the line' without naming the token (layer prints \"eig'ht\" for 'eight'). Value and scan agree.",
+    "proposed_correction": "Name the token in the note ('eig'ht' -> 'eight').",
+    "source_passage_evidence": "OR27-1 p.161 (pdf p.185): '14th United States (eight companies), Maj. Grotius R. Giddings.'"
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0091",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0091",
+   "unit_id": "us-5c-3d-mccandless-6pareserves",
+   "field": "roster",
+   "value": {
+    "designation": "6th Pennsylvania Reserves",
+    "kind": "regiment",
+    "place": "First Brigade, Third Division",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 162,
+   "offset": 553438,
+   "quote": "6th Pennsylvania Reserves, Lieut. Col. Wellington H. Ent.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 186,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle. The OCR misprints part of the line; the corrected quote was read from the scan (p. 162)."
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0091",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "note_names_no_token",
+    "what_is_wrong": "ocr_corrected quote; note says 'The OCR misprints part of the line' without naming the token (layer 'WeUington' for 'Wellington'). Value and scan agree.",
+    "proposed_correction": "Name the token in the note ('WeUington' -> 'Wellington').",
+    "source_passage_evidence": "OR27-1 p.162 (pdf p.186): '6th Pennsylvania Reserves, Lieut. Col. Wellington H. Ent.'"
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0095",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0095",
+   "unit_id": "us-5c-3d-mccandless-13pareserves",
+   "field": "commander",
+   "value": {
+    "name": "William R. Hartshorne",
+    "rank": "Major",
+    "rank_printed": "Maj.",
+    "order": 2
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 162,
+   "offset": 553504,
+   "quote": "13th Pennsylvania Reserves ; Col. Charles F. Taylor. Maj. William R. Hartshorne.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 186,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle. The OCR misprints part of the line; the corrected quote was read from the scan (p. 162), which prints the unit, its colonel and then Major Hartshorne under it; the quote runs from the unit designation through his name (the OCR's semicolon after \"Reserves\" is kept so the quote lines up with the text).",
+   "anchor": [
+    {
+     "text": "H. Ent. 13th Pennsylvania Reserves ; Col.",
+     "offset": 553494
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0095",
+    "sample": "fam",
+    "verdict": "defect",
+    "class": "ocr_corrected_name_without_image_read_crop; quote_punctuation_not_scan",
+    "what_is_wrong": "Quote corrects the layer name Hartshome to Hartshorne by plain ocr_corrected with only an image block (pdf_page 186, dpi 170): no image_read (kind name), no 300 dpi crop under digit-reads, no digit-scan-record entry, although DEC-FP2Q-NAMEQUOTE/DEC-FP1A-NAMELETTER put such a corrected name token (stated in value.name) on image_read. The quote also keeps the layer semicolon after \"Reserves\" while the scan prints a colon (\"13th Pennsylvania Reserves :\"); the note says the quote was read from the scan and says the semicolon is kept to line up with the text, but does not say the scan prints a colon.",
+    "proposed_correction": "Make the correction an image_read (kind name, Hartshome -> Hartshorne) with the 300 dpi crop and scan-record entry, or leave the quote at the layer reading with a note naming both words; print the colon of the scan (or say the scan prints a colon where the quote keeps the layer semicolon).",
+    "source_passage_evidence": "OR27-1 p.162 (pdf p.186) 300 dpi crop: \"13th Pennsylvania Reserves : / Col. Charles F. Taylor. / Maj. William R. Hartshorne.\" (colon, not semicolon). Layer: \"Reserves ; Col. Charles F. Taylor. Maj. William R. Hartshome.\""
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0014",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0014",
+   "unit_id": "us-6c-art",
+   "field": "roster",
+   "value": {
+    "designation": "Artillery Brigade, Sixth Army Corps",
+    "kind": "artillery_brigade",
+    "place": "Sixth Army Corps",
+    "engaged": "not_stated",
+    "detail": "Artillery Brigade, Sixth Army Corps; the table lists the batteries under the brigade commander"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 163,
+   "offset": 557600,
+   "quote": "Col. Charles H. Tompkins.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 187,
+    "dpi": 150
+   },
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle. The heading ARTILLERY BRIGADE stands above the commander line quoted; the table gives no footnote on the engagement of the brigade.",
+   "anchor": [
+    {
+     "text": "artillery brigade.",
+     "offset": 557578
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0014",
+    "sample": "ctl",
+    "verdict": "defect",
+    "class": "damaged_quote_silent_note",
+    "what_is_wrong": "quote_mode ocr_corrected: the quote 'Col. Charles H. Tompkins.' corrects the layer's 'Col. Charles H. Tompmns.' but the note is silent about it (it says only that the heading stands above the line and that there is no footnote on engagement). The corrected name token is not named and no 300 dpi crop is kept.",
+    "proposed_correction": "Add to the note: 'The OCR reads \"Tompmns\"; the scan (p. 163) reads \"Tompkins\".' and keep a 300 dpi crop (image_read kind name) or say that the quote is the layer.",
+    "source_passage_evidence": "OR27-1 p.163 (pdf p.187): 'ARTILLERY BRIGADE. Col. CHARLES H. TOMPKINS.'"
+   }
+  ]
+ },
+ {
+  "id": "us-12c:0065",
+  "line": {
+   "type": "evidence",
+   "id": "us-12c:0065",
+   "unit_id": "us-12c-2d-candy-28pa",
+   "field": "roster",
+   "value": {
+    "designation": "28th Pennsylvania Infantry",
+    "kind": "regiment",
+    "place": "First Brigade, Second Division",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 165,
+   "offset": 563207,
+   "quote": "28th Pennsylvania, Capt. Jolm Flynn.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle."
+  },
+  "first_readings": [
+   {
+    "id": "us-12c:0065",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "damaged_quote_silent_note",
+    "what_is_wrong": "The quote '28th Pennsylvania, Capt. Jolm Flynn.' is the text layer's misprint (scan prints 'Capt. John Flynn.'); quote_mode is exact and the note says nothing of the misprint. Value (28th PA, First Brigade, Second Division) is right.",
+    "proposed_correction": "Make the quote ocr_corrected ('Capt. John Flynn.') with the scan read, or add the sentence: the layer prints 'Jolm', the scan reads 'John'.",
+    "source_passage_evidence": "p.165: scan prints 'Capt. John Flynn.'; layer 'Jolm'."
+   }
+  ]
+ },
+ {
+  "id": "us-12c:0021",
+  "line": {
+   "type": "evidence",
+   "id": "us-12c:0021",
+   "unit_id": "us-12c-2d-kane",
+   "field": "roster",
+   "value": {
+    "designation": "Second Brigade, Second Division",
+    "kind": "brigade",
+    "place": "Second Division, Twelfth Corps",
+    "engaged": "not_stated",
+    "detail": "Commanders printed in order: Cobham, Kane, Cobham."
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 165,
+   "offset": 563801,
+   "quote": "Second Brigade. Col. George A. Cobham, Jr. Brig. Gen. Thomas L. Kane.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle."
+  },
+  "first_readings": [
+   {
+    "id": "us-12c:0021",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "value_detail_beyond_quote",
+    "what_is_wrong": "value.detail says 'Commanders printed in order: Cobham, Kane, Cobham.' but the quote and the line carry only Cobham and Kane; the third entry (Col. George A. Cobham, Jr., printed on the next line, p. 165) is in neither quote nor anchor.",
+    "proposed_correction": "Extend the quote to '... Brig. Gen. Thomas L. Kane. Col. George A. Cobham, Jr.' or add the third line as an anchor (layer offset follows 563801).",
+    "source_passage_evidence": "p.165: Second Brigade heading prints Cobham, Kane, Cobham."
+   }
+  ]
+ },
+ {
+  "id": "us-cav:0070",
+  "line": {
+   "type": "evidence",
+   "id": "us-cav:0070",
+   "unit_id": "us-cav-2d-mcintosh-1ma",
+   "field": "commander",
+   "value": {
+    "name": "Greely S. Curtis",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 166,
+   "offset": 566170,
+   "quote": "1st Massachusetts,* Lieut. Col. Greely S. Curtis.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 190,
+    "dpi": 150
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The footnote of the page says: \"Served with the Sixth Army Corps, and on the right flank.\" The OCR reads \"Greely 8.\"; the scan reads S. The regiment is marked with an asterisk; the footnote (p. 166) reads 'Served with the Sixth Army Corps, and on the right flank.'"
+  },
+  "first_readings": [
+   {
+    "id": "us-cav:0070",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "ocr_corrected_no_crop_decisive_letter",
+    "what_is_wrong": "Corrected token is a name initial that decides the name: layer 'Greely 8.' -> printed 'Greely S. Curtis' (I read it on the 300 dpi render: 'S.'); the line has quote_mode ocr_corrected with image dpi 150 and no stored crop (known FP3 family). The reading itself is right; the footnote text 'Served with the Sixth Army Corps, and on the right flank.' is printed as quoted.",
+    "proposed_correction": "Convert to image_read (kind name) with a 300 dpi crop under digit-reads/, or state in the note the dpi at which the scan was read.",
+    "source_passage_evidence": "p.166 scan: '1st Massachusetts,* Lieut. Col. Greely S. Curtis.'"
+   }
+  ]
+ }
+]

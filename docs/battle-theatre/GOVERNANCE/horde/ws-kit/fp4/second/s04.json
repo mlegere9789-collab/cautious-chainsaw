@@ -1,0 +1,962 @@
+[
+ {
+  "id": "us-2c-2d3d:0231",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0231",
+   "unit_id": "us-2c-2d-harrow-15ma",
+   "field": "officer",
+   "value": {
+    "name": "John Murkland",
+    "rank": "Captain",
+    "role": "company",
+    "rank_printed": "Capt.",
+    "event": "killed",
+    "note": "List of officers killed (OR27-1-R013 p. 188). Printed under Massachusetts. The OCR runs the ranks of several entries together before this name"
+   },
+   "basis": "casualty_list",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 188,
+   "offset": 610149,
+   "quote": "John Murkland, 15th Infantry.",
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is 3 July: the list gives no day for the officer, and the regiment's history puts his fall in the assault of 3 July: after Joslin's report and the Adjutant-General's account ('At about three p. m. the rebel infantry moved to the assault') it prints 'It was in the movement to the right that Captain Jorgensen, and a little after, Captain Murkland fell' (Ford pp. 275-276); the history's list of those killed and mortally wounded prints 'Company G - Capt. John Murkland, July 4' and says that its dates 'are dates of death as far as known' (p. 283), and its roster of Company G ends his service 'July 3, '63'. No held text puts him on 2 July, so the day of the wound is 3 July (the 4 July of the list is the day of death). The reports of the division begin its fighting on 2 July (Harrow, R099: the division 'arrived upon the battle-field on the morning of the 2d'; Smyth, R123: placed in position at 4 a.m. on the 2d), so 1 July is excluded; Captain Jorgensen of the same movement keeps the span of 2 to 3 July in his own entry because the roster of his company ends his service on 2 July. The text layer prints the ranks of this list in a column apart from the names; the anchor is the rank column at this row (entry 1 of 9), and the scanned page (pdf page 212) prints \"Capt.\" on the line of the name. Company G stays out of value.company because neither the quote nor an anchor of this line prints it.",
+   "anchor": [
+    {
+     "text": "Capt \n\nCapt.",
+     "offset": 610060
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0231",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "note_cites_source_not_held_here",
+    "what_is_wrong": "Quote/name/page verified (scan p.188 'Capt. John Murkland, 15th Infantry.'; the anchor is the layer's rank column 'Capt Capt.'). The day 3 July rests on Ford pp.275-276 and p.283, not held in this checkout; unverified here.",
+    "proposed_correction": "Second reader with the history to confirm quotations and pages.",
+    "source_passage_evidence": "Scan p.188 Massachusetts right column first entry."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0240",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0240",
+   "unit_id": "us-2c-2d-harrow-1mn",
+   "field": "officer",
+   "value": {
+    "name": "Waldo Farrar",
+    "rank": "Lieutenant",
+    "role": "company",
+    "rank_printed": "Lieut.",
+    "event": "killed",
+    "company": null,
+    "note": "List of officers killed (OR27-1-R013 p. 188). Printed under Minnesota (the OCR reads \"Ist\")."
+   },
+   "basis": "casualty_list",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 188,
+   "offset": 611436,
+   "quote": "Lieut. Waldo Farrar, 1st Infantry.",
+   "note": "The quote prints the regiment's number ('1st Infantry') and the anchor, 100 characters before it, the heading of the list ('MINNESOTA'), which gives the state. The line is inferred because the list prints no day. as_of is 2 July: the list gives no day for the officer, but Coates's report of the First Minnesota (OR27-1-R102 pp. 424-425: the opening 'About 3 o'clock on the morning of July 2' and 'about 5 p.m.' are on p. 424, the advance and the officers named on p. 425) puts the advance in which the regiment lost more than two-thirds of the men engaged 'about 5 p.m.' of 2 July (the report opens 'About 3 o'clock on the morning of July 2') and names the officer there ('Lieutenant Farrar, of Company I' among those killed there), before the night and the 'daybreak the next morning'; the unit was not engaged on 1 July: the reports of the Second and Third Divisions begin their movements and fighting on 2 July (Gibbon, OR27-1-R098: the corps 'arrived upon the ground on the morning of the 2d'; Harrow, R099: the division 'arrived upon the battle-field on the morning of the 2d'; Hays's supplement, R115: on 1 July the division marched to within about 3 miles of Gettysburg and 'On July 2, moved to Gettysburg'; Smyth, R123: encamped about 3 miles from the town on 1 July and placed in position at 4 a.m. on the 2d), and none reports an engagement or a loss of 1 July. The text layer misprints this line (Ldeut. Waldo Farrar, Ist Infantry); the quote is the line as the scanned page (pdf page 212) prints it. Company I stays out of value.company because neither the quote nor an anchor of this line prints it.",
+   "anchor": [
+    {
+     "text": "MINNESOTA. Capt. Nathan S. Messick, 1st Infantry. Capt. Louis Muller, 1st Infantry.",
+     "offset": 611336
+    }
+   ],
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 212,
+    "dpi": 150
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0240",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "ocr_corrected_no_300dpi_image_read",
+    "what_is_wrong": "ocr_corrected quote ('Ldeut.' -> 'Lieut.', 'Ist' -> '1st' Infantry: an ordinal that decides the regiment) with image dpi 150 and no image_read / stored 300 dpi crop; the note says the quote is 'the line as the scanned page prints it' with no stored read.",
+    "proposed_correction": "Add image_read (300 dpi crop, hashes, changes) or keep the layer's words in the quote with the correction in the note.",
+    "source_passage_evidence": "pdf p.212 (188) MINNESOTA: 'Lieut. Waldo Farrar, 1st Infantry.' (layer 'Ldeut. Waldo Farrar, Ist Infantry.'). Coates R102 p.425: 'Lieutenant Farrar, of Company I' killed after the 5 p.m. advance of July 2."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0241",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0241",
+   "unit_id": "us-2c-3d-smyth-12nj",
+   "field": "officer",
+   "value": {
+    "name": "Charles K. Horsfall",
+    "rank": "Captain",
+    "role": "company",
+    "rank_printed": "Capt.",
+    "event": "killed",
+    "note": "List of officers killed (OR27-1-R013 p. 189). Printed under New Jersey. The OCR reads \"HorsfaU, 13th\"; the scan reads \"Horsfall, 12th\"."
+   },
+   "basis": "casualty_list",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 189,
+   "offset": 612065,
+   "quote": "Capt. Charles K. Horsfall, 12th Infantry.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 213,
+    "dpi": 220
+   },
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is 2 July: the list gives no day for the officer, but the regiment's report and its history put his death in the attack on the barn on the 2d (Hill, OR27-1-R126 p. 470: 'At 5 p. m. on the 2d instant, four companies (B, H, E, and G) were detailed to take a large barn ... losing in the attack 2 officers and 40 men'; the attack of 7.30 a. m. of the 3d was made by companies D, C, K, F and A, and Company E was not in it; Toombs, NJ-TOOMBS-1888 pp. 255-256: 'Captain Horsfalls, of Company E, was killed, and 40 men out of the 200 were stricken down'; the roster of the regiment's casualties, p. 306, Company E, lists him killed, with no other day). No held text puts his death on another day. The unit was not engaged on 1 July: the reports of the Second and Third Divisions begin their movements and fighting on 2 July (Gibbon, OR27-1-R098: the corps 'arrived upon the ground on the morning of the 2d'; Harrow, R099: the division 'arrived upon the battle-field on the morning of the 2d'; Hays's supplement, R115: on 1 July the division marched to within about 3 miles of Gettysburg and 'On July 2, moved to Gettysburg'; Smyth, R123: encamped about 3 miles from the town on 1 July and placed in position at 4 a.m. on the 2d), and none reports an engagement or a loss of 1 July. Company E stays out of value.company because neither the quote nor an anchor of this line prints it."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0241",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "ocr_corrected_no_300dpi_image_read",
+    "what_is_wrong": "ocr_corrected quote corrects the regiment number (layer 'Capt. Charles K. HorsfaU, 13th Infantry' -> scan 'Horsfall, 12th Infantry'), a digit that decides the unit, with image dpi 220 and no image_read block or stored 300 dpi crop (only the value note states it).",
+    "proposed_correction": "Add image_read at >=300 dpi with the changes (kind digit), as the DEC-OCR-DIGIT contract requires.",
+    "source_passage_evidence": "pdf p.213 (189) NEW JERSEY right column: 'Capt. Charles K. Horsfall, 12th Infantry.' / 'Lieut. Richard Townsend, 12th Infantry.'; layer anchor shows ', 13th Infantry. Lieut. Richard Townsend, 12th'. Day basis verified: Hill R126 p.470, Toombs pp.256, 306."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0266",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0266",
+   "unit_id": "us-2c-2d-webb-69pa",
+   "field": "officer",
+   "value": {
+    "name": "Charles F. Kelly",
+    "rank": "Lieutenant",
+    "role": "company",
+    "rank_printed": "Lieut.",
+    "event": "killed",
+    "note": "List of officers killed (OR27-1-R013 p. 190). Printed under Pennsylvania (the OCR reads \"F.KeUy\")."
+   },
+   "basis": "casualty_list",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 190,
+   "offset": 617605,
+   "quote": "Lieut. Charles F.Kelly, 69th Infantry.",
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The list prints no day for the officer (the OCR reads \"F.KeUy\"); the day is read from the held histories of the regiment: Banes (History of the Philadelphia Brigade, p. 184), after the repulse of Wright's brigade, 'The Sixty-Ninth Regiment lost, on this day, Captain Michael Duffy, Company I, and Lieutenant Charles Kelly, killed', McDermott (A Brief History of the 69th ..., p. 29), 'This closed the work of the regiment on the 2d of July ... Capt. M. Duffy, of Company I, and Lieut. Charles Kelly ... were among the killed', and Banes's summary of the regiment's loss in the battle (p. 193) names him without a day. No company is printed for Lieutenant Kelly (Company I is Captain Duffy's): the company stays out of value.company because neither the quote nor an anchor of this line prints it.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 214,
+    "dpi": 150
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0266",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "ocr_corrected_no_300dpi_crop; quote not the printed text",
+    "what_is_wrong": "quote_mode ocr_corrected, image only {pdf_page 214, dpi 150} and no image_read crop. The quote reads \"Charles F.Kelly\" (no space) while the scan prints \"Charles F. Kelly\"; the layer misprint \"KeUy\" was corrected but the layer's missing space stays, so the quote is neither the layer nor the print.",
+    "proposed_correction": "Add an image_read (300 dpi crop of the Kelly row of p.190, kind name) and set the quote to the printed \"Lieut. Charles F. Kelly, 69th Infantry.\"; value, day (2 July: Banes p.184, McDermott p.29) and note are right.",
+    "source_passage_evidence": "p.190 300 dpi: \"Lieut. Charles F. Kelly, 69th Infantry.\" with a space after F."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0268",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0268",
+   "unit_id": "us-2c-2d-webb-71pa",
+   "field": "officer",
+   "value": {
+    "name": "John M. Steffan",
+    "rank": "Captain",
+    "role": "company",
+    "rank_printed": "Capt.",
+    "event": "killed",
+    "note": "List of officers killed (OR27-1-R013 p. 190). Printed under Pennsylvania (the OCR reads \"Steflfan\"; the scan reads \"Steffan\")."
+   },
+   "basis": "casualty_list",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 190,
+   "offset": 617691,
+   "quote": "Capt. John M. Steffan, 71st Infantry.",
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is 3 July: the list gives no day for the officer; Bates, History of Pennsylvania Volunteers (1869), vol. 2, Seventy-first Regiment (p. 798 by the page numbers of the text layer; no PDF of that volume is held), prints in the paragraph that follows the 3 July assault 'The regiment lost one-half of its effective strength. Captains John M. Steffan and William H. Dull were among the killed', and its Company A roll prints of Steffan, promoted to first lieutenant and captain on 5 June 1863 (the remarks of the roll stand beside the names in the text layer, aligned with them by order; the digits are the layer's, no scan of the volume is held), 'killed at Gettysburg, Pa., July 3, 1863'; Banes, History of the Philadelphia Brigade (p. 193), prints that Captains Steffan and Dull were killed with no day. Company A stays out of value.company because neither the quote nor an anchor of this line prints it. The OCR reads \"John M. Steflfan\"; the scan (p. 190) reads \"John M. Steffan\".",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 214,
+    "dpi": 130
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0268",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "ocr_corrected_no_300dpi_crop",
+    "what_is_wrong": "quote_mode ocr_corrected with image {pdf_page 214, dpi 130} and no image_read: the correction of the layer's \"Steflfan\" to the printed \"Steffan\" has no stored 300 dpi crop of the located row (the note says what the scan reads).",
+    "proposed_correction": "Add an image_read (300 dpi crop of the Steffan row, p.190, kind name) with the ocr/printed readings; value and day (3 July: Bates \"killed at Gettysburg, Pa., July 3, 1863\", Co. A remark) are right.",
+    "source_passage_evidence": "p.190 300 dpi: \"Capt. John M. Steffan, 71st Infantry.\""
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0158",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0158",
+   "unit_id": "us-3c-1d-graham-105pa",
+   "field": "officer",
+   "value": {
+    "name": "George W. Crossley",
+    "rank": "Lieutenant",
+    "role": "company",
+    "rank_printed": "Lieut.",
+    "event": "killed"
+   },
+   "basis": "casualty_list",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 190,
+   "offset": 618170,
+   "quote": "Lieut. George W. Crossley, 105th Infantry.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 214,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 214,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+    "pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-1d-0158.png",
+     "sha256": "3b74fb9775a40cd1362238f6e8ae5c8fa098d2414819f61280057c97f892513d",
+     "box": [
+      890,
+      540,
+      1535,
+      630
+     ]
+    },
+    "ocr_reading": "Lieut. Greorge W.Crossley, 105th Infantry.",
+    "printed_reading": "Lieut. George W. Crossley, 105th Infantry.",
+    "changes": [
+     {
+      "ocr": "Greorge W.Crossley,",
+      "printed": "George W. Crossley,",
+      "kind": "name"
+     }
+    ]
+   },
+   "note": "The list of officers killed of the return (OR27-1-R013 p. 190, by state and regiment) The text layer of the list has \"Greorge W.Crossley\"; the scan prints \"George W. Crossley\" (the entry breaks at the line end as \"Infan-/try.\"). The quote prints the regiment's number and arm ('105th Infantry') but not its state, which the heading of the list above the entries gives; the line is inferred. as_of is 2 July: the list gives no day for the officer, but the regiment's own report is of one day of fight (Craig, OR27-1-R139 pp. 500-502: the advance to the brick house on the Emmitsburg road on the 2d, the loss under the enemy's artillery and the recovery of the ground; on 3 July the regiment 'occupied a position in the third line of battle' and then formed 'in the rear of the batteries' at the center, and the report prints no fight and no loss of the 3d), and no held text puts his death on another day. The unit was not engaged on 1 July: the First Division's reports begin the fighting on the morning of 2 July (Birney, OR27-1-R133: two brigades reached Gettysburg at 5.30 p.m. on 1 July, the Third Brigade rejoined about 9 a.m. on 2 July; Ward R135: arrived about dark, bivouacked; the regimental reports of the 57th, 63rd, 68th, 105th, 114th, 141st PA and the 20th IN, 3rd ME, 86th NY, 99th PA start their action on 2 July), and none reports an engagement or a loss of 1 July."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0158",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "day_basis_omits_held_roll",
+    "what_is_wrong": "as_of 2 July is right but the note rests it on the regiment report alone and says \"no held text puts his death on another day\"; held Bates vol.3 p.817 (scan held, historyofpennsyl03bate.pdf, Company H of the 105th) prints for \"Geo. W. Crossly, 2d Lt.\" \"Promoted from 1st Sergt., Jan. 1, 1863 \u2014 killed at Gettysburg, Pa., July 2, 1863\".",
+    "proposed_correction": "Name Bates vol.3 p.817 (surname printed Crossly) as the day source per DEC-FP1A-LISTDAY.",
+    "source_passage_evidence": "Bates vol.3 scan p.817: Geo. W. Crossly, 2d Lt., \"killed at Gettysburg, Pa., July 2. 1863\". Craig R139 p.501 \"The next morning, July 3 ... occupied a position in the third line of battle ... formed line of battle in the rear of the batteries\"; loss \"1 officer killed\"."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0272",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0272",
+   "unit_id": "us-2c-3d-smyth-1de",
+   "field": "officer",
+   "value": {
+    "name": "Martin W. B. Ellegood",
+    "rank": "Captain",
+    "role": "company",
+    "rank_printed": "Capt.",
+    "event": "mortally_wounded",
+    "company": null,
+    "note": "List of officers mortally wounded (OR27-1-R013 p. 191). Printed under Delaware (the OCR reads \"Ist\")."
+   },
+   "basis": "casualty_list",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 191,
+   "offset": 620509,
+   "quote": "Capt. Martin W. B. Ellegood, Ist Infantry.",
+   "note": "The quote prints the regiment's number without its state (the OCR reads 'Ist' for 1st); the heading of the list above the entry prints the state (anchor: 'DELAWABE', the OCR for Delaware), and the list prints no day, so the line is inferred. as_of is 2 July: the list gives no day for the officer; the report of the regiment (Dent, OR27-1-R125 p. 469) puts the loss of Captain Ellegood, killed on the skirmish line, in the paragraph of 2 July ('During the day the regiment lost in commissioned officers 1 killed (Capt. M. W. B. Ellegood)') for 3 July Dent prints that Lieut. William Smith, commanding the regiment, fell in the countercharge (OR27-1-R125 p. 469), and does not place Captain Ellegood on that day. Dent's report: \"Capt. M. W. B. Ellegood, Company E, who fell on the skirmish line\". Company E stays out of value.company because neither the quote nor an anchor of this line prints it.",
+   "anchor": [
+    {
+     "text": "OFFICERS MORTALLY WOUNDED. DELAWABE.",
+     "offset": 620467
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0272",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "ordinal_layer_misprint_in_quote",
+    "what_is_wrong": "The quote carries the text layer's \"Ist Infantry\"; the scan of p.191 prints \"Capt. Martin W. B. Ellegood, 1st Infantry.\" The ordinal decides the unit attribution (1st Delaware) and the line has no image_read (quote_mode exact, no crop); DEC-FP1C-DIGITS says a layer-misprinted digit/ordinal enters a line only through the scan reading. The note admits the layer reading but does not correct it.",
+    "proposed_correction": "Set quote_mode ocr_corrected with an image_read (300 dpi crop of the Ellegood entry, p.191, ocr \"Ist\" printed \"1st\", kind ordinal) and quote the printed \"Capt. Martin W. B. Ellegood, 1st Infantry.\"; day (2 July, Dent R125 p.469) and value are right.",
+    "source_passage_evidence": "p.191 scan: DELAWARE. Capt. Martin W. B. Ellegood, 1st Infantry. Dent R125 p.469: \"During the day [2 July] the regiment lost in commissioned officers 1 killed (Capt. M. W. B. Ellegood)\" and \"Capt. M. W. B. Ellegood, Company E, who fell on the skirmish line\"."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0032",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0032",
+   "unit_id": "US.SUP.TEAMSTER",
+   "field": "roster",
+   "value": {
+    "designation": "Wagon trains of the Army of the Potomac (teamsters and wagoners)",
+    "kind": "group",
+    "place": "trains assembled at Westminster, Md.",
+    "engaged": "no"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R024",
+   "printed_page": 221,
+   "offset": 725492,
+   "quote": "The wagon trains and all im,pedimenta had been assembled at Westminster",
+   "note": "Ingalls's report of 28 August 1864, the second extract of OR27-1-R024 (p. 221; the extract is dated 'Office of Chief Quartermaster, Armies operating against Richmond, City Point, Va.' and opens its Gettysburg paragraph 'On July 1, the headquarters remained at that point [Taneytown, Md.]'): the wagon trains were parked at Westminster during the battle; it names no teamsters as such. The quote prints 'The wagon trains' but not 'of the Army of the Potomac' nor 'teamsters and wagoners'; the army is the one the paragraph describes ('the army was being concentrated at Gettysburg'). The quote names the wagon trains; the line is inferred because the sentence states no day and the trains 'had been assembled' at Westminster by an unstated time. The quote prints the wagon trains of the army, not the men who drove them: the unit, the teamsters and wagoners, is read from Ingalls's report on the trains (OR27-1-R024 p. 221), which names the trains and no man.",
+   "waive_rules": {
+    "ASOF_WIDE": "The quote states no day; the July 1 of the preceding sentences dates the headquarters and the opening of the battle, while the trains \"had been assembled\" at Westminster by an unstated time and stayed there, so as_of stays the span of the battle."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0032",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "damaged_quote_silent_note",
+    "what_is_wrong": "The quote carries the text layer's glitch \"im,pedimenta\" (quote_mode exact, no image_read); the scan of p.221 prints the italic word \"impedimenta\" and a full line \"The wagon trains and all impedimenta had been assembled at Westminster\". The note says nothing about the layer misprint (a damaged quote with a silent note). The note also says the trains were parked at Westminster \"during the battle\" and the waiver says they \"stayed there\"; the quoted sentence prints only that they \"had been assembled at Westminster\" in the paragraph of 1 July (the same page adds that a portion of the ammunition wagons and ambulances was brought up).",
+    "proposed_correction": "Correct the quote with image_read (300 dpi crop, p.221, ocr \"im,pedimenta\", printed \"impedimenta\") and quote_mode ocr_corrected, or say in the note what the layer prints; drop \"during the battle\"/\"stayed there\" or tie them to a printed sentence.",
+    "source_passage_evidence": "OR27-1 p.221 scan (300 dpi, read by eye): \"On July 1, the headquarters remained at that point [Taneytown, Md.] ... The wagon trains and all impedimenta had been assembled at Westminster, on the pike and railroad leading to Baltimore, at a distance of about 25 miles in rear of the army.\" Report dated City Point, Va., August 28, 1864."
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0157",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0157",
+   "unit_id": "us-11c-art-13ny",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "three 3-inch",
+      "count": 3,
+      "type_id": null,
+      "type_candidates": [
+       "3inch_ordnance_rifle",
+       "3inch_navy_rifle"
+      ]
+     }
+    ],
+    "total": 3,
+    "state": "present",
+    "scope": "battery"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R028",
+   "printed_page": 233,
+   "offset": 767671,
+   "quote": "Wheeler's, Thirteenth New York, three 3-inch)",
+   "note": "Hunt, on the Cemetery Hill batteries of 2 July (one gun dismounted on 1 July). Osborn's own report says one piece dismounted."
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0157",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "note_facts_not_anchored",
+    "what_is_wrong": "Note states '(one gun dismounted on 1 July). Osborn's own report says one piece dismounted' but neither fact is in the quote or an anchor. Hunt's own earlier passage (p. 230, offset 753229) prints Wheeler's as 'four 3-inch' with 'one piece of Wheeler's dismounted' on 1 July, which is what explains 'three 3-inch' on p. 233; Osborn's report (R264) does print 'one piece of Wheeler's battery dismounted' and 'Wheeler ... four 3-inch guns'. The day 2 July has no as_of_basis anchor.",
+    "proposed_correction": "Add anchors for Hunt p. 230 (four 3-inch, one piece dismounted) and for the day ('At or near daylight' / 'reached Gettysburg about 2 a. m. of the 2d'), or drop the parenthesis from the note.",
+    "source_passage_evidence": "p.233 (pdf 257) prints \"Wheeler's, Thirteenth New York, three 3-inch)\"; p.230 prints four 3-inch with one piece dismounted."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0605",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0605",
+   "unit_id": "us-1c",
+   "field": "officer",
+   "value": {
+    "name": "Thomas H. Bache",
+    "rank": "Surgeon",
+    "rank_printed": "Surgeons",
+    "role": "surgeon",
+    "company": null,
+    "event": "other",
+    "note": "surgeon; stayed with the wounded in Gettysburg as a prisoner until the enemy left; the given names are in brackets in the print"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R029",
+   "printed_page": 256,
+   "offset": 866612,
+   "quote": "Colonel Wainwright, chief of artillery, was unremitting in the discharge of his duties; Lieutenant-Colonel [Henry C] Bankhead, inspector-general, rendered most valuable services in carrying orders and reconnoitering the enemy's movements; Surgeons Heard and [Thomas H.] Bache refused to leave our wounded, and remained with them as prisoners at Gettysburg until the retreat of the enemy released and restored them to duty.",
+   "anchor": [
+    {
+     "text": "of commendation Ca^ptain Reynolds, whose heroism was",
+     "offset": 866232
+    }
+   ],
+   "note": "The quoted passage does not name the unit; the unit is named only by the report heading or the table heading, so the line is inferred. The quote and the text around it state no day; as_of is the span of the battle, 1 to 3 July 1863. Newton's report (OR27-1-R030 p. 263) prints 'Surg. T. H. Bache, medical inspector'; the quoted sentence and the anchor do not, and the line does not carry the post."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0605",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "as_of_end_before_event_end",
+    "what_is_wrong": "The event is that Surgeons Heard and Bache \"remained with them as prisoners at Gettysburg until the retreat of the enemy released and restored them\" (Newton p.263: \"remained in the town of Gettysburg during its occupation by the enemy\"; the report then continues \"July 4, the troops maintained ...\"). The enemy left the town on the night of 3/4 July, so the stated state runs past 3 July; as_of 1-3 July ends a day early for this event (the note says \"the span of the battle\").",
+    "proposed_correction": "Either widen as_of to 1863-07-01/1863-07-04 (or end at the release, unstated) or say in the note that the release date is unprinted and the line states only the span of the battle.",
+    "source_passage_evidence": "OR27-1 p.256: \"Surgeons Heard and [Thomas H.] Bache refused to leave our wounded, and remained with them as prisoners at Gettysburg until the retreat of the enemy released and restored them to duty.\" p.263 Newton: \"remained in the town of Gettysburg during its occupation by the enemy\"."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0606",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0606",
+   "unit_id": "us-1c",
+   "field": "officer",
+   "value": {
+    "name": "Charles E. Livingston",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieutenant-Colonel",
+    "role": "staff",
+    "company": null,
+    "event": "other",
+    "note": "acting assistant inspector-general; the given names are in brackets in the print"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R029",
+   "printed_page": 256,
+   "offset": 867102,
+   "quote": "Lieutenant-Colonel [Charles E.\" Livingston, acting assistant inspector-general; Captain [Edward C. Baird, assistant adjutant-general; Captain [Eminel P.] Halstead, assistant adjutant-general; Lieutenants [Henry T.] Lee and [Benjamin T.] Marten, aides-de-camp; Lieutenant [Harry C] Egbert, commissary of musters; Lieutenant [Frank H.] Cowdrey, assistant commissary of musters; Lieutenant [Harrison] Lambdin, acting aide-decamp, all distinguished on other fields of battle, were equally distinguished on the present occasion.",
+   "anchor": [
+    {
+     "text": "commendation Ca^ptain Reynolds, whose heroism was",
+     "offset": 866236
+    }
+   ],
+   "note": "The quoted passage does not name the unit; the unit is named only by the report heading or the table heading, so the line is inferred. The quote and the text around it state no day. The passage is the staff commendation that closes Doubleday's report of the First Corps (OR27-1-R029 pp. 243-257), a commendation of the whole action ('all distinguished on other fields of battle, were equally distinguished on the present occasion'; the report speaks of the third day in the same pages: General Rowley's horse 'on the third day' was killed). as_of is the span of the battle, 1 to 3 July 1863. Doubleday's second report (p. 260), which mentions his staff 'in my report of the operations of the corps on the 1st', has Lieutenant-Colonel Livingston, his acting assistant inspector-general, with the Third Division on the third day; that sentence is the competing reading (the staff of the first day only) and does not exclude 2 and 3 July."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0606",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "damaged_quote_silent_note",
+    "what_is_wrong": "The quote is the text layer verbatim and carries glitches the scan does not print: \"[Charles E.\\\" Livingston\" (scan \"[Charles E.] Livingston\"), \"Captain [Edward C. Baird\" (scan \"[Edward C.] Baird\"), \"[Harry C]\" (scan \"[Harry C.]\"), \"aide-decamp\" (scan \"aide-de-camp\"); the note does not say so, although the glitch stands at the brackets round the very name the line states.",
+    "proposed_correction": "Correct the quote to the printed text with an image_read (kind name) or add a sentence naming the layer's misprints; value, as_of (1-3 July) and the p.260 competing-reading sentence are right.",
+    "source_passage_evidence": "p.256 scan (300 dpi, by eye): \"Lieutenant-Colonel [Charles E.] Livingston, acting assistant inspector-general; Captain [Edward C.] Baird ... Lieutenant [Harry C.] Egbert ... acting aide-de-camp, all distinguished on other fields of battle, were equally distinguished on the present occasion.\" p.260: \"my acting assistant inspector-general, Lieutenant-Colonel [C. E.] Livingston\" on the third day."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0623",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0623",
+   "unit_id": "us-1c-1d",
+   "field": "officer",
+   "value": {
+    "name": "John A. Kress",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieutenant-Colonel",
+    "role": "staff",
+    "company": null,
+    "event": "other",
+    "note": "assistant inspector-general on Wadsworth's staff; the given names are in brackets in the print"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R029",
+   "printed_page": 256,
+   "offset": 867946,
+   "quote": "General Wadsworth has furnished me the following list of his staff, all of whom were distinguished for intrepidity and intelligent action : Lieutenant-Colonel [John A.] Kress, assistant inspectorgeneral ; Major [Clinton H.J Meneely, aide-de-camp \u2022 Lieutenant [Earl M.] Rogers, provost-marshal; Lieutenant [Edward] Carrington, aide-de-camp; Captain [Charles H.] Ford, acting aide-de-camp; Captain [Timothy E. ] Ellsworth, aide-de-camp, and Captain [Charles] McClure, commissary of subsistence.",
+   "note": "The quote and the text around it state no day; as_of is the span of the battle, 1 to 3 July 1863. Mansfield's report (OR27-1-R034 p. 273) has Colonel Kress acting as aide-de-camp of the division commander on 1 July: a separate statement of another report, carried by its own line, which this line does not replace."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0623",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "tier_documented_without_printed_unit_or_day",
+    "what_is_wrong": "Tier documented although the quote prints neither the division (it names \"General Wadsworth ... his staff\"; the First Division is read from the organization table) nor any day (as_of is the span of the battle by default, no as_of_basis); DEC-QC19-TIER makes a unit or day read from another passage inferred. The sibling staff lines of the corps list (us-1c:0604-0614) are inferred. The quote also keeps layer glitches (\"[Clinton H.J Meneely\", \"aide-de-camp \u2022\") with a silent note, though not at Kress's own tokens.",
+    "proposed_correction": "Make it inferred (or add an anchor that prints the division and the days), or state the convention in the note.",
+    "source_passage_evidence": "p.256 scan: \"General Wadsworth has furnished me the following list of his staff ... Lieutenant-Colonel [John A.] Kress, assistant inspector-general; Major [Clinton H.] Meneely, aide-de-camp;\"."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0633",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0633",
+   "unit_id": "us-1c-3d",
+   "field": "officer",
+   "value": {
+    "name": "George M. Ramsay",
+    "rank": "Surgeon",
+    "rank_printed": "Dr.",
+    "role": "surgeon",
+    "company": null,
+    "event": "other",
+    "note": "chief surgeon of the division on Doubleday's staff; the given names are in brackets in the print"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R029",
+   "printed_page": 260,
+   "offset": 884165,
+   "quote": "Dr. [George M.] Ramsay, chief surgeon of the division, is entitled to my thanks for his valuable services. Captain [Chandler] Hall, assistant quartermaster; Captain [John D.] Adair, commissary of subsistence; Lieutenant [Charles T.] Shaw, ordnance officer, and Lieutenant [George R.] Snowden, of the ambulance corps, were all zealous and efficient in the discharge of their duties.",
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The OCR reads \"[George M.] Ramsaj'-, chief\"; the scan (p. 260) reads \"[George M.] Ramsay, chief\"; the layer also reads \"fJohn D.]\" where the scan prints \"[John D.]\" (both corrections are made in the quote).",
+   "anchor": [
+    {
+     "text": "Toward twilight on the evening of the 2d, I received orders from the corps commander to form my men at once, and go to the assistance of Hancock's corps, which had been driven in by a desperate charge of the enemy.",
+     "offset": 873835
+    },
+    {
+     "text": "on the 3d, the enemy opened a furious cannonade upon our left \u25a0center, which continued about two hoiirs.",
+     "offset": 880532
+    }
+   ],
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 284,
+    "dpi": 130
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0633",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "ocr_corrected_no_300dpi_crop",
+    "what_is_wrong": "quote_mode ocr_corrected corrects two name tokens (\"Ramsaj'-\" to \"Ramsay,\", \"fJohn D.]\" to \"[John D.]\") but the line carries only an image record at 130 dpi and no image_read crop; the 300 dpi name readings of p.260 (qc25b-name-1-884184/884356) list us-1c:0634, 0636 and 0637 and not this line. The note says what the scan reads.",
+    "proposed_correction": "Add an image_read (300 dpi crop of the Ramsay and Adair rows, p.260, kind name) to us-1c:0633, or cite the existing qc25b crops in its scan record.",
+    "source_passage_evidence": "p.260 scan (300 dpi, by eye): \"Dr. [George M.] Ramsay, chief surgeon of the division, is entitled to my thanks ... Captain [John D.] Adair, commissary of subsistence\"."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0155",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0155",
+   "unit_id": "us-1c-1d-cutler-147ny",
+   "field": "strength",
+   "value": {
+    "low": 380,
+    "high": 380,
+    "men": "officers_and_men",
+    "scope": "147th New York, first day (the loss quoted is that of the first half hour)",
+    "text_figure": "207 out of 380 men and officers",
+    "note": "Cutler, 9 July 1863 (p. 282); Doubleday quotes it as 207 killed and wounded out of 380."
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R037",
+   "printed_page": 282,
+   "offset": 963887,
+   "quote": "207 out of 380 men and'ofiicers within half an hour",
+   "anchor": [
+    {
+     "text": "York Volunteers, One hundred and forty-seventh New York Volunteers, and the",
+     "offset": 961982
+    },
+    {
+     "text": "the rear - moved from camp early on the 1st instant (being the leading brigade of the corps)",
+     "offset": 961505
+    }
+   ],
+   "note": "Cutler, 9 July 1863 (OR27-1-R037 p. 282): the sentence that holds the quote opens 'The loss of this gallant regiment', and the regiment is the 147th New York named in the sentence before it ('The One hundred and forty-seventh did not receive the order ...'); neither the quote nor an anchor names the regiment alone (the anchors are the brigade's list of regiments and the opening of the report), so the line is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0155",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "damaged_quote_silent_note",
+    "what_is_wrong": "The quote is the layer verbatim, \"207 out of 380 men and'ofiicers within half an hour\"; the scan of p.282 (300 dpi, read by eye) prints \"207 out of 380 men and officers within half an hour\" (a speck between \"and\" and \"officers\"). The figures are right (2+10 officers, 42+153 men = 207; 380); the note does not say that the quote carries the layer's apostrophe and \"ofiicers\".",
+    "proposed_correction": "Correct the quote with an image_read (kind name or note) or add one sentence naming the layer's misprint.",
+    "source_passage_evidence": "p.282 scan: \"The loss of this gallant regiment was fearful at this point, being 2 officers killed and 10 wounded, 42 men killed and 153 wounded\u2014207 out of 380 men and officers within half an hour.\" The sentence before names Major Harney bringing off \"the remainder of his regiment\" (147th NY)."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0084",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0084",
+   "unit_id": "us-1c-2d-baxter-97ny",
+   "field": "commander",
+   "value": {
+    "name": "Charles Northrup",
+    "rank": "Major",
+    "rank_printed": "Maj.",
+    "order": 2,
+    "role": "commanding the regiment",
+    "from": null
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R053",
+   "printed_page": 310,
+   "offset": 1064013,
+   "quote": "The regiment was under command of Maj. Charles Northrup after my capture.",
+   "anchor": [
+    {
+     "text": "to charge. The Ninety-seventh New York \"Volunteers succeeded in",
+     "offset": 1062708
+    }
+   ],
+   "note": "The unit is named by an anchor, not by the quote, so the line is inferred. The quote and the text around it state no day; as_of is the span of the battle, 1 to 3 July 1863."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0084",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "note_day_statement",
+    "what_is_wrong": "Note says 'The quote and the text around it state no day'. The sentence before the quote prints 'I cannot give a detailed account of the second and third days, as I was not present', and the capture is narrated in the 1 July retreat through the village ('many being taken prisoners, myself included'); the report thus puts Wheelock's capture on 1 July and Northrup's command on the 2nd and 3rd.",
+    "proposed_correction": "Keep inferred and the 1-3 July span, but reword the note: the report prints 'the second and third days' just before the quote and narrates the capture in the 1 July retreat, so the command of Maj. Northrup 'after my capture' covers the evening of 1 July and 2-3 July; it does not print a day for the change itself.",
+    "source_passage_evidence": "OR27-1 p.310 scan: '...I cannot give a detailed account of the second and third days, as I was not present... The regiment was under command of Maj. Charles Northrup after my capture.' Name Northrup, 'Charles' read on scan; first paragraph of p.309-310 narrates the 1 July fight and 'the whole line fell back and through the village, many being taken prisoners, myself included'."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0670",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0670",
+   "unit_id": "us-1c-3d-stone-149pa",
+   "field": "officer",
+   "value": {
+    "name": "Brice H. Blair",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "role": "company",
+    "company": "I",
+    "event": "wounded",
+    "note": "kept the field after losing an arm until loss of blood compelled him to retire"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R065",
+   "printed_page": 343,
+   "printed_page_end": 344,
+   "offset": 1191695,
+   "quote": "I would also mention Capt. Brice H. Blair, of Company I, as having particularljT distinguished himself for bravery and coolness, he gallantlykeeping the field after losing an arm, until loss of blood compelled him to retire.",
+   "anchor": [
+    {
+     "text": "by the One hundred and forty-ninth Regiment Pennsylvania Volunteers at the",
+     "offset": 1179736
+    }
+   ],
+   "note": "The unit is named by an anchor, not by the quote, so the line is inferred. as_of is 1 July 1863: the report of the regiment names the first day for these losses ('after the first day', 'wounded in the head the first day'; the later fighting cost the regiment few).",
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 1179787,
+     "text": "Pennsylvania Volunteers at the late battle of Gettysburg, I have the honor to submit the following report of tho first day : Wednesday, July 1, as we were moving on Gettysburg from. th\u00ab Emmitsburg direction, and within",
+     "context": {
+      "offset": 1179654,
+      "text": "Volunteers, September 13, 1863. Colonel: Relative"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0670",
+    "sample": "fam",
+    "verdict": "defect",
+    "class": "damaged_quote_silent_note",
+    "what_is_wrong": "The quote carries two layer artefacts that the note never mentions: \"particularljT\" (the scan prints \"partic-\" at the foot of p. 343 and \"ularly\" at the head of p. 344) and \"gallantlykeeping\" (the scan prints \"gallantly\" at the line end and \"keeping\" on the next line, no hyphen). The quote is presented as the passage, the note is silent about the layer misprint (DEC-QC24A-SCANNOTE).",
+    "proposed_correction": "Add to the note that the text layer prints \"particularljT\" and \"gallantly- keeping\" where the scan prints \"particularly\" (split partic-/ularly across the page break) and \"gallantly keeping\"; or quote the passage from the scan reading.",
+    "source_passage_evidence": "OR27-1 p.343 foot (pdf 367): \"...Capt. Brice H. Blair, of Company I, as having partic-\"; p.344 head (pdf 368): \"ularly distinguished himself for bravery and coolness, he gallantly keeping the field after losing an arm, until loss of blood compelled him to retire.\""
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0513",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0513",
+   "unit_id": "us-2c-2d-webb",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {
+     "enlisted": 47
+    },
+    "total": null,
+    "period": "1863-07-02/1863-07-03",
+    "scope": "brigade",
+    "combined": [
+     {
+      "kinds": [
+       "killed",
+       "wounded"
+      ],
+      "total": 525,
+      "officers": 43,
+      "enlisted": 482
+     }
+    ]
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R104",
+   "printed_page": 428,
+   "offset": 1501237,
+   "quote": "The loss of the brigade on the 2d and 3d was 43 commissioned officers and 482 enlisted men. *\" But 47 enlisted men are missing.",
+   "note": "Webb's report of 12 July (OR27-1-R104 p. 428); 525 is 43 plus 482. The next sentence says \"But 47 enlisted men are missing\" (a footnote refers to the revised statement, which has 491 in all for the brigade, the statement on OR27-1 p. 176); the reading taken is that the 47 are beside the 482 (the word 'But' sets them against it), so the 525 is entered as killed and wounded and the 47 enlisted men as missing; the printed text does not say that the 482 holds no missing, and the revised return (p. 176) has 491 in all for the brigade, which fits neither reading, so the alternative C of the conflict set keeps the doubt open (the loss of the brigade 'on the 2d and 3d' is the passage's own wording, and neither figure is the printed total of the return). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. Source conflict: another statement of the same losses gives a different figure (alternatives of one conflict set); carried with no default. The kinds (killed and wounded, and missing) rest on the word 'But' of the next sentence alone: the sentence prints no kinds. The brigade's row in the return of casualties (OR27-1 p. 176) gives 452 killed and wounded (9 + 105 killed, 27 + 311 wounded) and 491 in all, so 525 read as killed and wounded agrees with neither; the split rests on the word 'But' alone.",
+   "conflict": {
+    "key": "us-2c-2d-webb|casualties|total-loss-at-gettysburg",
+    "alt": "C"
+   },
+   "waive_numbers": "525 = 43 + 482; the 47 enlisted missing is the number printed in the next sentence, entered beside the 482 on the reading of the word 'But'"
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0513",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "damaged_quote_silent_note",
+    "what_is_wrong": "The quote carries a quotation mark after the footnote asterisk (men. *\" But) that the scan does not print (scan: \"enlisted men.* But 47 enlisted men are missing.\"); the note discloses neither the stray mark nor the spacing, although it discloses the report date and footnote. Values (43, 482, 47, 525) and the 12 July date (layer prints 13) are right.",
+    "proposed_correction": "Add to the note a sentence that the text layer prints a quotation mark after the asterisk and a space before it, which the scan does not (the scan prints \"men.*\"; the asterisk is the footnote \"But see revised statement, p. 176\"), or restate the quote form.",
+    "source_passage_evidence": "Webb p.428 (pdf 452) scan: \"The loss of the brigade on the 2d and 3d was 43 commissioned officers and 482 enlisted men.* But 47 enlisted men are missing.\"; header p.427 (pdf 451) \"July 12, 1863\" (layer 13); p.176 row Total Second Brigade 9/105/27/311/5/84/491."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0291",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0291",
+   "unit_id": "us-2c-2d-hall-19ma",
+   "field": "officer",
+   "value": {
+    "name": "Wass",
+    "rank": "Lieutenant Colonel",
+    "role": "field",
+    "rank_printed": "Lieutenant-Colonel",
+    "event": "wounded",
+    "note": "Hall's report (OR27-1-R109; the OCR prints \"Kice\" for Rice)."
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R109",
+   "printed_page": 440,
+   "offset": 1540279,
+   "quote": "Lieutenant-Colonel Wass and Major Kice, Nineteenth Massachusetts Volunteers, were severely wounded.",
+   "note": "The quote does not state the day. as_of is 3 July 1863: Hall's sentence (p. 440) prints no day, and it lists the regimental commanders lost in the two days; the day is read from the Massachusetts roll, Massachusetts Soldiers, Sailors, and Marines in the Civil War (1931), vol. 2, field and staff of the Nineteenth Infantry, which prints of Ansel D. Wass, Lieut. Colonel, \"wounded July 3, 1863, at Gettysburg, Penna.\" (a text layer; the digit is the layer's, no scan of the volume is held, and the layer is known to misprint 2 and 3). Devereux's report (OR27-1-R110 pp. 442-444) prints the regiment's advance at 5 p. m. and its later fight and names no wound of his; Walker (1886) lists 'Lieutenant-Colonel Wass and Major Rice' with no day.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-03",
+     "offset": 1529247,
+     "text": "V Nothing more than occasional skirmishing occurred until the \\^ afternoon of the 3d.",
+     "context": {
+      "offset": 1523340,
+      "text": "Corps, Pleasant Valley, Md., July 17, 1863. Captain: I have"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0291",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "single_layer_digit_day",
+    "what_is_wrong": "as_of is the single day 3 July although the only support is the digit of a text layer of a volume whose scan is not held, which the note itself says misprints 2 and 3; Hall's sentence and Devereux print no day (Devereux: advance of 5 p.m., later fight). DEC-QC23-SCANGAP wants a digit that is not settled carried as an open gap.",
+    "proposed_correction": "Carry 1863-07-02/1863-07-03 (or a stamped open gap naming the roll page that settles 2 vs 3) instead of the single day 3 July.",
+    "source_passage_evidence": "Mass. Soldiers vol.2 searchtext (held layer only) prints \"wounded July 3, 1863, at Gettysburg, Penna.\"; Hall p.440 (pdf 464) scan prints \"Lieutenant-Colonel Wass and Major Rice ... were severely wounded\" (layer Kice)."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0207",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0207",
+   "unit_id": "us-2c-2d-hall-7mi",
+   "field": "commander",
+   "value": {
+    "name": "Sylvanus W. Curtis",
+    "rank": "Major",
+    "rank_printed": "Maj.",
+    "order": 2,
+    "change": {
+     "event": "assumed_command",
+     "detail": "signs the report as commanding the regiment; the date of the report is the day of the signature, not the day the command passed to him"
+    }
+   },
+   "basis": "report_signature",
+   "tier": "inferred",
+   "as_of": "1863-08-06",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R112",
+   "printed_page": 450,
+   "offset": 1580036,
+   "quote": "S. W. CURTIS, Major, Commanding Begiment.",
+   "derived_from": [
+    "us-2c-2d3d:0056"
+   ],
+   "note": "Name, rank and order are those of the organization table (OR27-1 p. 158); this line adds what the passage says happened. The unit is named by an anchor ('and Nineteenth Massachusetts, Seventh Michigan, and Fifty-ninth New', 14106 characters before the quote), the man by the quote: two passages, so the line is inferred. as_of is 6 August 1863: the line is the signature 'Major, Commanding Regiment' of the report that opens 'August 6, 1863, General:'; the report does not say on which day the command passed to Curtis. Role: major commanding the regiment after Steele was killed. The succession itself falls in the assault of 3 July, when Lieutenant-Colonel Steele fell (the line of Steele's death carries 3 July); this line keeps the date of the report whose signature it quotes.",
+   "anchor": [
+    {
+     "text": "Ko. 112. Reports of Maj. Sylvanus W. Curtis, Seventh Michigan Infantry. Camp in Pleasant Valley, Md., July",
+     "offset": 1565532
+    },
+    {
+     "text": "and Nineteenth Massachusetts, Seventh Michigan, and Fifty-ninth New",
+     "offset": 1565930
+    }
+   ],
+   "waive_rules": {
+    "ASOF_SIGNATURE": "R112 holds two reports of Maj. Curtis: the one headed 'July 16, 1863' (Pleasant Valley) and a second headed 'August 6, 1863, General:' (p. 449); the signature quoted closes the second, so as_of is 6 August 1863. The rule reads the first dateline of the report and the heading of the next report (Mallon, July 16)."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0207",
+    "sample": "fam",
+    "verdict": "defect",
+    "class": "damaged_quote_silent_note",
+    "what_is_wrong": "The quote prints the text layer's \"Begiment\" (\"S. W. CURTIS, Major, Commanding Begiment.\"); the scan prints \"Commanding Regiment.\" The note speaks of the signature \"Major, Commanding Regiment\" and never says the layer misprints it (compare us-2c-2d3d:0197, which names \"JRegiment\").",
+    "proposed_correction": "Add to the note that the text layer prints \"Begiment\" where the scan prints \"Regiment\" (or quote the scan reading with image_read).",
+    "source_passage_evidence": "OR27-1 p.450 (pdf 474) 300 dpi: \"S. W. CURTIS, / Major, Commanding Regiment.\" followed by Brig. Gen. Lorenzo Thomas; p.451 begins No. 113."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0148",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0148",
+   "unit_id": "us-3c-1d-ward-86ny",
+   "field": "strength",
+   "value": {
+    "low": 268,
+    "high": 268,
+    "men": "not_stated",
+    "scope": "regiment, 6 a.m. on 2 July"
+   },
+   "basis": "taken_into_action",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R146",
+   "printed_page": 511,
+   "offset": 1782604,
+   "quote": "at 6 a. m. July 2 my regiment left camp with 268 men for line of battle",
+   "note": "Higgins's report (OR27-1-R146 p. 511): \"left camp with 268 men for line of battle\" (the OCR reads \"carap\"); whether officers are counted is not said. The OCR text prints 368; the scanned page (p. 511, read at 400 dpi) reads 268.",
+   "anchor": [
+    {
+     "text": "Benjamin L. Higgins, Eighty-sixth New York Infantry. Hdqrs. Eighty-sixth",
+     "offset": 1782427
+    }
+   ],
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 535,
+    "dpi": 400
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0148",
+    "sample": "ctl",
+    "verdict": "defect",
+    "class": "ocr_corrected_digit_no_image_read",
+    "what_is_wrong": "quote_mode ocr_corrected corrects the layer's '368' to '268' (and 'carap' to 'camp') but the line carries only an image block (dpi 400) and no image_read with a stored 300 dpi crop and no digit-scan-record entry of its own; the digit that decides the figure is not backed by a stored crop. The value 268 itself is right.",
+    "proposed_correction": "Add image_read (pdf_page 535, dpi>=300, crop of 'left camp with 268 men for line of battle', ocr_reading '368' / printed_reading '268', changes 368->268) and the scan-record entry, or keep the layer's 368 in the quote with the note. Value 268, tier and day unchanged.",
+    "source_passage_evidence": "OR27-1 p.511 scan (pdf 535) at 300 dpi: 'Sir: I have the honor to report that at 6 a. m. July 2 my regiment left camp with 268 men for line of battle' (the '2' of 268 is the same glyph as the '2' of 'July 2'); layer prints 368. DIGIT-RECHECK-2026-12-05 also reads 268."
+   }
+  ]
+ }
+]

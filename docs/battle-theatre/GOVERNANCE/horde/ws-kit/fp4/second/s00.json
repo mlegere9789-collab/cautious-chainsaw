@@ -1,0 +1,944 @@
+[
+ {
+  "id": "cs-art-1c:0131",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-1c:0131",
+   "unit_id": "cs-1c-res-art-alexander",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": null,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "artillery battalion",
+    "combined": [
+     {
+      "kinds": [
+       "killed",
+       "wounded"
+      ],
+      "total": 138
+     }
+    ]
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "ALEXANDER-1907",
+   "part": null,
+   "offset": 1148921,
+   "quote": "Serving the 26 guns of Alexander's battalion, 138 men and 116 horses, or over 5 men and 4 horses per gun, were killed or wounded.",
+   "conflict": {
+    "key": "cs-1c-res-art-alexander|casualties|total-loss-at-gettysburg",
+    "alt": "C"
+   },
+   "note": "Alexander, Military Memoirs of a Confederate (1907), p. 435 (the running head 'GETTYSBURG: THIRD DAY 435' stands in the paragraph), his own summary of the losses of the artillery at Gettysburg: after the figures for the corps of Ewell and Hill, 'serving the 26 guns of Alexander's battalion, 138 men and 116 horses, or over 5 men and 4 horses per gun, were killed or wounded', the greater part from artillery fire. The memoir is a narrative written long after and gives one figure for killed and wounded together; it gives no period of its own, so the battle (the three days) is taken and the line is inferred. It differs from the two returns of the battalion (122 killed and wounded; 139 with the missing) and is carried beside them as a third reading. The 116 horses killed or wounded have no field in the line of the casualties and are named here only.",
+   "waive_rules": {
+    "ASOF_BEFORE_LEDGER_ARRIVAL": "The sentence sums up the losses of the artillery at Gettysburg (Alexander's own memoir, the chapter 'Gettysburg: third day', p. 435) and prints no day of its own: the line carries the span of the battle, the default window of a statement of the battle; the battalion's gate in the arrival ledger is its arrival on the field on 2 July, and no presence on the field on 1 July is claimed."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-1c:0131",
+    "sample": "ctl",
+    "verdict": "defect",
+    "class": "printed_page_null_scan_held",
+    "what_is_wrong": "The line carries no printed_page although the scan of Alexander (militarymemoirso00alex.pdf, pdf p.463) is held and prints the whole quote under the running head \"GETTYSBURG: THIRD DAY 435\"; the note itself cites p. 435. Value, quote, tier and conflict-set role are right.",
+    "proposed_correction": "Set printed_page 435.",
+    "source_passage_evidence": "Alexander, Military Memoirs (1907) p.435 scan 300 dpi: \"...a total of 627 lost in the campaign, with 77 guns. Serving the / 26 guns of Alexander's battalion, 138 men and 116 horses, or / over 5 men and 4 horses per gun, were killed or wounded.\" (running head at the top of the page, paragraph begins on p.434). cs-art-1c:0062 (122) and 0071 (139) read."
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0278",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0278",
+   "unit_id": "us-5c-1d-sweitzer-4mi",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "the colors of the 4th Michigan, which Colonel Jeffers was defending when he was bayoneted",
+      "item_id": null
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "BACH-REPULSE-1870",
+   "part": null,
+   "offset": 67351,
+   "quote": "(that of the death of Colonel JEFFERS, of the Fourth Michigan volunteers, bayo neted while defending his colors against the attack of WOF- FORD'S brigade, on the evening of July 2)",
+   "note": "Bachelder, Descriptive key to the painting of the repulse (1870): the author names the only case of a man bayoneted that occurs to him, 'on record, in the reports of the battle of Gettysburg'. The book prints 'Jeffers' where the official reports print 'Jeffords' (OR27-1-R189 pp. 602 and 604: 'Colonel Jeffords, commanding the Fourth Michigan'); the quote keeps Bachelder's spelling, which is the text layer's, the scan of the 1870 book not being held. The words say that the regiment's colors were defended by its colonel against Wofford's brigade on the evening of 2 July; they say nothing of the design of the colors. The year of the day is not printed beside the sentence: the book is the key to the painting of the repulse of Longstreet's command 'on the afternoon of July 3, 1863' (the key's account of the painting, about 44,000 characters before this sentence), so 1863 is read from the subject of the book and the line is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0278",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "note_citation",
+    "what_is_wrong": "Note says OR27-1-R189 'pp. 602 and 604' print 'Colonel Jeffords, commanding the Fourth Michigan'. Only p. 602 prints that phrase (text layer 'command.ing'); p. 604 prints 'Colonel Jeffords, of the Fourth Michigan Volunteers'. A phrase inside quotation marks is thus attributed to a page that prints other words. Rest (quote, evening of July 2, year from subject of book, scan not held, ~44.6k chars to 'afternoon of July 3, 1863') checks.",
+    "proposed_correction": "Say: p. 602 'Colonel Jeffords, commanding the Fourth Michigan' and p. 604 'Colonel Jeffords, of the Fourth Michigan Volunteers'.",
+    "source_passage_evidence": "OR27-1 offsets 2110986 (p.602) and 2122062 (p.604); Bachelder text offset 22723 vs 67351"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0287",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0287",
+   "unit_id": "us-1c-1d-meredith",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 162
+    },
+    "wounded": {
+     "total": 724
+    },
+    "missing": {
+     "total": 267
+    },
+    "total": 1153,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "Iron Brigade, five regiments",
+    "note": "Fox, Regimental Losses: killed 162, wounded 724, missing 267, as against the return 158 + 13, 666 + 54, 249 + 13 (the same 1,153)."
+   },
+   "basis": "state_volume",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "FOX-1889",
+   "part": null,
+   "report_id": "FOX-S002",
+   "printed_page": 117,
+   "offset": 463515,
+   "quote": "losing 162 killed, 724 wounded, and 267 missing ; a total of 1,153 casual ties",
+   "anchor": [
+    {
+     "text": "At Gettysburg, General Meredith commanding, the five",
+     "offset": 463426
+    }
+   ],
+   "conflict": {
+    "key": "us-1c-1d-meredith|casualties|iron-brigade-by-kind",
+    "alt": "B"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0287",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "source_caveat_dropped",
+    "what_is_wrong": "Fox's sentence continues \"Most of the missing at Gettysburg were killed or wounded.\" The value and its note carry the 267 missing as a plain figure with no trace of Fox's own qualification of the missing (DEC-FP1C-CAVEAT / DEC-QC25C-VALUES: a source's caveat travels with its figure). Figures, page (117), unit and span are right.",
+    "proposed_correction": "Add Fox's caveat on the missing to value.note.",
+    "source_passage_evidence": "Fox, Regimental Losses (1889) p.117 scan 300 dpi: \"At Gettysburg, General Meredith commanding, the five regiments were engaged, losing 162 killed, 724 wounded, and 267 missing; a total of 1,153 casualties, out of 1,883 engaged, or 61 per cent. Most of the missing at Gettysburg were killed or wounded.\""
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0539",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0539",
+   "unit_id": "us-2c-2d-harrow-1mn",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 51
+    },
+    "wounded": {
+     "total": 173
+    },
+    "missing": {},
+    "total": 224,
+    "period": "1863-07-02/1863-07-03",
+    "scope": "regiment"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "FOX-1889",
+   "report_id": "FOX-S214",
+   "printed_page": 402,
+   "offset": 1478301,
+   "quote": "its casualties at Gettysburg aggregating 51 killed, and 173 wounded; total, 224",
+   "conflict": {
+    "key": "us-2c-2d-harrow-1mn|casualties|total-loss-at-gettysburg",
+    "alt": "B"
+   },
+   "note": "Fox (1889), sketch of the 1st Minnesota: \"its casualties at Gettysburg aggregating 51 killed, and 173 wounded; total, 224\" (the text layer prints \"5 i\" for the 51 of the page). Fox's table of Harrow's brigade (FOX-1889 p. 121) gives 50 killed, 173 wounded (its wounded column includes the mortally wounded) and 1 missing, 224 in all, for the regiment; the revised statement has 224 (3 + 47 killed, 14 + 159 wounded, 1 missing: the statement on OR27-1 p. 176). Source conflict: another statement of the same losses gives a different figure (alternatives of one conflict set); carried with no default. The quoted passage and its anchors give no day; 2 July 1863 and 3 July 1863 are declared endpoints, the first and last days of the battle on which the unit was on the field, not days printed beside the quotation.",
+   "anchor": [
+    {
+     "text": "hand was the First Minnesota. Hancock, desiring to",
+     "offset": 1477680
+    }
+   ],
+   "waive_rules": {
+    "ASOF_REPORT_DAY": "The quoted figure is the regiment's total for the battle: the paragraph before it puts the charge on 'the afternoon of the second day' and says the regiment 'was in action again on the following day, its casualties at Gettysburg aggregating' 51 killed and 173 wounded, so the sentence covers the two days, 2 and 3 July, and as_of is that span."
+   },
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 414,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 414,
+    "dpi": 300,
+    "pdf": "tmp/digits2/pdf/reglossescivilwar00foxwrich.pdf",
+    "pdf_sha256": "6b24a0e74eea8c06bb989a55f11bf90481cddef13a41044481c6f7af9567f0dd",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-2d3d-0539.png",
+     "sha256": "03893eb5994d86700d9998f66e01cf3922f602a18bb0d61386e1dbbf0ca3a73d",
+     "box": [
+      332,
+      3470,
+      2309,
+      3616
+     ]
+    },
+    "ocr_reading": "its casualties at Gettysburg aggregating 5 i killed, and 173 wounded; total, 224",
+    "printed_reading": "its casualties at Gettysburg aggregating 51 killed, and 173 wounded; total, 224",
+    "changes": [
+     {
+      "ocr": "5 i",
+      "printed": "51"
+     }
+    ]
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0539",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "note_day",
+    "what_is_wrong": "Crop and corrected token fine (51 read at 300 dpi; 51+173=224). But the note says 'The quoted passage and its anchors give no day; 2 July and 3 July are declared endpoints ... not days printed beside the quotation', while the line's own waiver (and the source) print 'on the afternoon of the second day' and 'in action again on the following day, its casualties at Gettysburg aggregating 51 killed' immediately before the quote. The note's generic day sentence contradicts the printed day sentence.",
+    "proposed_correction": "Replace the generic last sentence with the printed basis: 'afternoon of the second day' (2 July) and 'the following day' (3 July), as the waiver says.",
+    "source_passage_evidence": "Fox p.402 text before quote (offset ~1477900-1478301)"
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0087",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0087",
+   "unit_id": "default.confederate.infantry",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "a bayonet",
+      "weapon_id": null,
+      "share": null,
+      "note": "named by General Lee, by report, beside the Enfield rifle and sixty rounds of ammunition"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-06-22",
+   "source_id": "FREMANTLE-1864",
+   "report_id": null,
+   "offset": 360122,
+   "quote": "Gentlemen, I think you will find an Enfield rifle, a bayonet, and sixty rounds of ammunition",
+   "note": "Fremantle, 22nd June (Monday) entry: the remark he reports as General Lee's about the arms of the infantry, 'said to have' been made; a hearsay of the diary, reported of the time 'When they first turned out' (the sentence before the quote), for which no day is printed; 22 June is the date of the diary entry that reports it. It names the bayonet beside the Enfield rifle and says nothing of the pattern of the bayonet. Inferred."
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0087",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "asof_report_date",
+    "what_is_wrong": "as_of 1863-06-22 is the date of the diary entry, not of the remark: the sentence before the quote dates the remark to 'When they first turned out' (early war), and the note itself says 'no day is printed; 22 June is the date of the diary entry that reports it'. The remark (a hearsay, 'is said to have mildly remarked') is no observation of 22 June; DEC-FP3Y-NOSPAN: a statement that no sentence dates carries no as_of (only the same entry's 'now entirely armed with ... Enfields' is of the day).",
+    "proposed_correction": "Drop as_of (and say in the note that the passage gives no day for the remark; the entry of 22 June is only where Fremantle reports it), or date the line by the observed sentence 'The Confederate troops are now entirely armed with excellent rifles, mostly Enfields'.",
+    "source_passage_evidence": "Fremantle offset 360122: '22d June (Monday)' entry; 'When they first turned out they were in the habit of wearing numerous revolvers and bowie-knives. General Lee is said to have mildly remarked: Gentlemen, I think you will find an Enfield rifle, a bayonet, and sixty rounds'"
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0149",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0149",
+   "unit_id": "default.union.infantry",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "proper uniform, but clothes badly fitted",
+      "item_id": null,
+      "share": "all"
+     }
+    ],
+    "statement": "dressed in proper uniform, but their clothes are badly fitted"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-09",
+   "source_id": "FREMANTLE-1864",
+   "report_id": null,
+   "offset": 472359,
+   "quote": "they are certainly dressed in proper uniform, but their clothes are badly fitted, and they are often round-shouldered, dirty, and slovenly in appearance ; in fact, bad imitations of soldiers.",
+   "note": "Fremantle, 9th July (Thursday) entry at Hancock: of the 8,000 to 10,000 Federals on the hills there, 'certainly dressed in proper uniform, but their clothes are badly fitted' and the men dirty and slovenly. The entry is headed 9th July (Thursday) and prints no year; 1863 is the year of the journey the diary records and 9 July 1863 was a Thursday, so as_of is that day. The body is the force at Hancock, not the Army of the Potomac; inferred as a default of the Union infantry.",
+   "waive_rules": {
+    "ASOF_SRC_DAY": "Fremantle's diary entry is headed '9th July (Thursday)' (the OCR prints \"9^A July (Thursday)\") before the quote; the garbled heading is not matched by the rule. The year 1863 is that of the campaign the book narrates (April to June 1863 in the title); the entry is the journey from Hagerstown to Hancock after the battle. 9 July 1863 was a Thursday."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0149",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "page_null_scan_held",
+    "what_is_wrong": "Content verified at the scan (heading '9th July (Thursday)', pdf p.298; quote on printed p.293 at Hancock: 'from 8,000 to 10,000 Federals there'). Only fault: printed_page null although the Fremantle scan is held (also army-hq:0087, 0108, 0109, 0110).",
+    "proposed_correction": "Set printed_page 293.",
+    "source_passage_evidence": "Fremantle scan pdf p.298 heading; text layer header '293 THE NORTHERN SOLDIERS' before the quote"
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0108",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0108",
+   "unit_id": "default.confederate.infantry",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "bare feet",
+      "item_id": null,
+      "share": null
+     }
+    ],
+    "statement": "the Confederate has no ambition to imitate the regular soldier; in spite of his bare feet, his ragged clothes, his old rug and tooth-brush in his button-hole he looks self-confident"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-09",
+   "source_id": "FREMANTLE-1864",
+   "report_id": null,
+   "offset": 472595,
+   "quote": "Confederate has no ambition to imitate the regular soldier at all ; he looks the genuine rebel ; but in spite of his bare feet, his ragged clothes, his old rug, and tooth-brush stuck like a rose in his button-hole",
+   "note": "Fremantle, entry headed 9th July (Thursday), at Hancock on the Potomac after the retreat: he sets the Confederate against the Northern troops he saw there; bare feet, ragged clothes, an old rug and a tooth-brush in the button-hole. The entry is headed 9th July (Thursday) and prints no year; 1863 is the year of the journey the diary records and 9 July 1863 was a Thursday, so as_of is that day. The speaker names 'the Confederate' as a type, not a body; inferred.",
+   "waive_rules": {
+    "ASOF_SRC_DAY": "Fremantle's diary entry is headed '9th July (Thursday)' (the OCR prints \"9^A July (Thursday)\") before the quote; the garbled heading is not matched by the rule. The year 1863 is that of the campaign the book narrates (April to June 1863 in the title); the entry is the journey from Hagerstown to Hancock after the battle. 9 July 1863 was a Thursday."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0108",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "value_beyond_quote",
+    "what_is_wrong": "value.statement says 'he looks self-confident', but the quote ends at 'tooth-brush stuck like a rose in his button-hole'; 'self-confident look' is printed in the next clause ('he has a sort of devil-may-care, reckless, self-confident look'), outside the quote. Also as_of 1863-07-09 is the date of the entry for a generalisation about 'the Confederate' (type) not seen at Hancock (borderline, see army-hq:0109).",
+    "proposed_correction": "Drop 'he looks self-confident' from value.statement (or extend the quote through 'self-confident look'); say in the note that the generalisation is not of an observed body.",
+    "source_passage_evidence": "Fremantle offset 472595 + ~230 chars: 'in his button-hole,* he has a sort of devil-may-care, reckless, self-confident look'"
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0109",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0109",
+   "unit_id": "default.confederate.infantry",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "ragged clothes",
+      "item_id": null,
+      "share": null
+     }
+    ],
+    "statement": "ragged clothes"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-09",
+   "source_id": "FREMANTLE-1864",
+   "report_id": null,
+   "offset": 472595,
+   "quote": "Confederate has no ambition to imitate the regular soldier at all ; he looks the genuine rebel ; but in spite of his bare feet, his ragged clothes, his old rug, and tooth-brush stuck like a rose in his button-hole",
+   "note": "Fremantle, 9th July (Thursday) entry at Hancock: the Confederate 'in spite of his bare feet, his ragged clothes, his old rug'; the garment is not named. Inferred.",
+   "waive_rules": {
+    "ASOF_SRC_DAY": "Fremantle's diary entry is headed '9th July (Thursday)' (the OCR prints \"9^A July (Thursday)\") before the quote; the garbled heading is not matched by the rule. The year 1863 is that of the campaign the book narrates (April to June 1863 in the title); the entry is the journey from Hagerstown to Hancock after the battle. 9 July 1863 was a Thursday."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0109",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "asof_report_date",
+    "what_is_wrong": "The quote is Fremantle's general characterisation of 'the Confederate' (present tense, type) written in the entry of 9 July after seeing Northern troops at Hancock; no Confederates are said to be seen on 9 July at Hancock, so as_of 9 July is the entry's date rather than a dated observation (compare DEC-FP3Y-NOSPAN). Entry heading itself read at scan: '9th July (Thursday)'.",
+    "proposed_correction": "Either say in the note that the day is the entry's and the observation general, or drop as_of.",
+    "source_passage_evidence": "Fremantle scan pdf p.301/298"
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0110",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0110",
+   "unit_id": "default.confederate.infantry",
+   "field": "dress",
+   "kit_field": "pack_state",
+   "value": {
+    "items": [
+     {
+      "printed": "an old rug",
+      "item_id": null,
+      "share": null,
+      "note": "a blanket or rug carried; no knapsack named"
+     }
+    ],
+    "statement": "old rug and tooth-brush in the button-hole"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-09",
+   "source_id": "FREMANTLE-1864",
+   "report_id": null,
+   "offset": 472595,
+   "quote": "Confederate has no ambition to imitate the regular soldier at all ; he looks the genuine rebel ; but in spite of his bare feet, his ragged clothes, his old rug, and tooth-brush stuck like a rose in his button-hole",
+   "note": "Fremantle, 9th July (Thursday) entry at Hancock: the Confederate soldier's 'old rug' beside bare feet and ragged clothes; the passage names no knapsack. Inferred.",
+   "waive_rules": {
+    "ASOF_SRC_DAY": "Fremantle's diary entry is headed '9th July (Thursday)' (the OCR prints \"9^A July (Thursday)\") before the quote; the garbled heading is not matched by the rule. The year 1863 is that of the campaign the book narrates (April to June 1863 in the title); the entry is the journey from Hagerstown to Hancock after the battle. 9 July 1863 was a Thursday."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0110",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "asof_report_date",
+    "what_is_wrong": "Same as army-hq:0109 (general characterisation in the entry of 9 July). Also value.items[0].note says 'a blanket or rug carried', but the quote prints only 'his old rug' (no 'carried'; 'rug' as blanket is the reader's gloss).",
+    "proposed_correction": "Say 'old rug' and that the passage does not say it is carried or what it is; same as_of remark as 0109.",
+    "source_passage_evidence": "Fremantle offset 472595"
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0285",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0285",
+   "unit_id": "us-3c-1d-ward-20in",
+   "field": "officer",
+   "value": {
+    "name": "William C. L. Taylor",
+    "rank": "Colonel",
+    "role": "field",
+    "rank_printed": "colonel (mustered 3 July)",
+    "event": "other"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "IN-1913",
+   "report_id": null,
+   "offset": 167921,
+   "quote": "William C. L. Taylor succeeded to the command of the regiment, being mustered as colonel on the 3d of July, 1863.",
+   "note": "Indiana at the fiftieth anniversary (1913), p. 100: Taylor succeeded to the command of the regiment; the OR table and his report of 1863 call him Lieutenant Colonel; he was mustered as colonel on 3 July. The first anchor, the book's list of the Union commands (far from the quote), prints 'Twentieth Indiana, Col. John Wheeler, Lieut. Col. William C. L. Taylor'; the second anchor, from the book's general address (far from the sketch), names Wheeler and Taylor with the regiment, and the third anchor ('his Twentieth Indiana must miss him', pp. 99-100) is the sentence of the sketch itself that names the Twentieth; the quote names the man but not the regiment, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "Twentieth Indiana, Col. John Wheeler, Lieut. Col. William C. L. Taylor.",
+     "offset": 110249
+    },
+    {
+     "text": "Colonel Wheeler the Twentieth, and after he was killed, Lieutenant-Colonel Taylor",
+     "offset": 87847
+    },
+    {
+     "text": "charming gentleman, his Twentieth Indiana must miss him.",
+     "offset": 166985
+    }
+   ],
+   "waive_rules": {
+    "CLAIM_TOKENS_IN_SUPPORT": "the quote prints 'being mustered as colonel on the 3d of July, 1863' of William C. L. Taylor; the checker reads the lower-case 'colonel' of that sentence as no rank beside the name, and the anchors print the rank he held before ('Lieut. Col. William C. L. Taylor')"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0285",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "page_null_scan_held",
+    "what_is_wrong": "printed_page null although the scan is held (indianaatfiftiet00pick.pdf pdf p.116 = printed p.100; the note names p.100). Everything else checks at 300 dpi: '3d of July, 1863', 'William C. L. Taylor', 'mustered as colonel'.",
+    "proposed_correction": "Set printed_page 100.",
+    "source_passage_evidence": "IN-1913 scan pdf p.116: 'William C. L. Taylor succeeded to the command of the regiment, being mustered as colonel on the 3d of July, 1863'; pdf p.115 = p.99 prints 'his Twentieth Indiana must miss him'"
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0069",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0069",
+   "unit_id": "US.SUP.AMBULANCE",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "flags with the distinctive mark of each corps in red, white and blue by division, carried at the head of each division train of ambulances on the march and raised over the division hospitals",
+      "item_id": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "source_id": "LETTERMAN-1866",
+   "report_id": null,
+   "offset": 281095,
+   "quote": "I purchased flags, having the distinctive mark of each corps in red, white, and blue, according to division. These were carried at the head of each division train of ambulances on the march, and were raised over the division hospitals when in camp, or on the battle-field.",
+   "note": "Letterman, Medical Recollections of the Army of the Potomac (1866), p. 179, on the reorganization of the ambulance system: 'I purchased flags, having the distinctive mark of each corps in red, white, and blue, according to division. These were carried at the head of each division train of ambulances on the march, and were raised over the division hospitals when in camp, or on the battle-field. Small flags were provided for each Medical Director.' The passage does not give the date of the purchase: the paragraph follows Letterman's text of the Act of 11 March 1864 and his remark on 'the spring of 1864', opens 'In addition to the revision of the ambulance system' (the revision whose General Orders No. 85 of 24 August 1863 he prints earlier in the book) and is followed by 'On the 3d of September I carefully revised the supply table' (no year printed); by its place in the narrative the purchase is not shown to precede 1 July 1863, so no date is given; the flags are of the division trains of ambulances and the division hospitals, not of the corps as a body of men, and the passage does not describe the design beyond the corps mark and the division colours. The passage does not name the Ambulance Corps itself (it speaks of the ambulance system and the division trains of ambulances), so the line is inferred.",
+   "anchor": [
+    {
+     "text": "In addition to the revision of the ambulance system, I arranged with Brigadier-General Ingalls, Chief Quartermaster",
+     "offset": 280305
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0069",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "note_text",
+    "what_is_wrong": "Note says the flag passage is the paragraph that 'opens In addition to the revision of the ambulance system'. On the scan (p.179) 'I purchased flags' begins its own indented paragraph, after the paragraph (pp.178-179) that opens 'In addition to the revision of the ambulance system ... independent in its transportation.'; the anchor belongs to the preceding paragraph. The sequence argument for no date still holds. Also printed_page null although the Letterman scan is held (p.179).",
+    "proposed_correction": "Say 'the paragraph that follows the one opening ...' and set printed_page 179.",
+    "source_passage_evidence": "Letterman scan pdf p.183 (printed 179): '...in a great measure, independent in its transportation.' / new paragraph 'I purchased flags'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0562",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0562",
+   "unit_id": "us-2c-2d-harrow-1mn",
+   "field": "dress",
+   "kit_field": "pack_state",
+   "value": {
+    "items": [
+     {
+      "printed": "many threw away blankets, haversacks and canteens to run the race to Ricketts' Battery",
+      "item_id": null,
+      "share": "some"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1861-07-21",
+   "source_id": "MN-1ST-1916",
+   "report_id": null,
+   "offset": 93795,
+   "quote": "IMany of the men threw away blankets, haversacks, and even their indispensible canteens in order to run with swiftness the race set before them.",
+   "note": "History of the First Minnesota (1916), the chapter on Bull Run: the narrative runs from 'General Tyler's big division next morning, Sunday, July 21, made another demonstration' (p. 43) through the crossing at the ford at 11 a. m. to the First Minnesota's march to the support of Ricketts's battery (p. 44), with no new day heading between; 'under a Virginia midsummer sun' the regiment passed in front of the enemy's line at quick and double-quick time, and 'Many of the men threw away blankets, haversacks, and even their indispensible canteens' (Gorman). The quote and its anchors print only 'a July day'; the day of the narrative is printed on the page before (21 July 1861, a Sunday), so as_of is that day and the line is inferred; the year 1861 is printed in the same chapter (the account of Manassas Junction, 'In 1861 it was the junction'). The statement is of 1861 and says nothing of 1863. 'Many of the men' is of the regiment by the context, so the share is 'some'.",
+   "anchor": [
+    {
+     "text": "It was a July day under a Virginia midsummer sun",
+     "offset": 93695
+    },
+    {
+     "text": "it was ordered by both Colonels Franklin and Heintzelman to the support of Ricketts' Battery.",
+     "offset": 93361
+    }
+   ],
+   "waive_rules": {
+    "NAME_TOKEN_MISREAD_HELD": "the quote is the text layer's own: it prints \"IMany\" and the scan of the held volume (the PDF of MN-1ST-1916, leaf 64, printed page 44) prints \"Many\" there; the word is not what the line's value rests on (it is a misprint of the layer in a word of the passage, kept as printed by the layer)",
+    "SHARE_NOT_PRINTED": "the quote prints 'IMany of the men' (the text layer joins a stray I to the page's word 'Many'); 'Many' is the printed word of quantity for share some"
+   },
+   "as_of_basis": [
+    {
+     "day": "1861-07-21",
+     "offset": 91036,
+     "text": "next morning, Sunday, July 21",
+     "context": {
+      "offset": 77716,
+      "text": "In 1861 it was the junction"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0562",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "page_null_scan_held",
+    "what_is_wrong": "Content checks (scan pdf p.64 = printed p.44 prints 'Many of the men threw away blankets...'). Only fault: printed_page is null although the scan of MN-1ST-1916 is held; the quote stands on printed p.44.",
+    "proposed_correction": "Set printed_page 44.",
+    "source_passage_evidence": "MN-1ST-1916 scan pdf p.64"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0327",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0327",
+   "unit_id": "US.MN_CO_L",
+   "field": "roster",
+   "value": {
+    "designation": "2d Company Minnesota Sharpshooters (Company L, 1st Minnesota)",
+    "kind": "company",
+    "place": "First Brigade, Second Division, Second Army Corps (attached to the 1st Minnesota)",
+    "engaged": "not_stated",
+    "detail": "known as Company L of the 1st Minnesota"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1862-09-02",
+   "source_id": "MN-1ST-1916",
+   "report_id": null,
+   "offset": 354210,
+   "quote": "Capt. W. F. Russell's Company of the Second Minnesota Sharpshooters - known as Company L, First Minnesota - had been attached to the Regiment since Fair Oaks",
+   "note": "History of the First Minnesota (1916): the identity of the company named in the footnote of the organization table. The same book calls it \"Captain Berger's (formerly Russell's) Second Minnesota Sharpshooters (attached to the First Minnesota and often called Company L)\" at Gettysburg. The quote names the company ('Capt. W. F. Russell's Company of the Second Minnesota Sharpshooters - known as Company L, First Minnesota'). The line is inferred because its day comes from other passages of the same chapter: the sentence says the company 'was present at Flint Hill', and the book dates Flint Hill to Tuesday, Sept. 2 ('The regiment spent Tuesday, Sept. 2 ... in camp near Chantilly'; Stuart's report printed just before the quote: 'The next day, (Sept. 2) ... Flint Hill'). The year 1862 is not printed in those sentences."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0327",
+    "sample": "ctl",
+    "verdict": "defect",
+    "class": "printed_page_null_scan_held",
+    "what_is_wrong": "printed_page is null although the scan of History of the First Minnesota (historyoffirstre00minn.pdf, pdf p.202) is held and prints the quote on p. 178 (folio at the foot of the page, same page as the sentence about Russell's company). Value, tier and as_of (1862-09-02, inferred, from the Flint Hill passage and Stuart's \"(Sept. 2)\") are supported.",
+    "proposed_correction": "Set printed_page 178.",
+    "source_passage_evidence": "History of the First Minnesota (1916) scan 300 dpi, page with folio 178: \"Capt. W. F. Russell's Company of the Second Minnesota Sharpshooters\u2014known as Company L, First Minnesota\u2014had been attached to the Regiment since Fair Oaks, and was present at Flint Hill.\"; p.177 prints Stuart's \"The next day, (Sept. 2) ... Flint Hill\"; layer p.176 \"The regiment spent Tuesday, Sept. 2 ... near Chantilly\"."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0564",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0564",
+   "unit_id": "us-2c-2d-harrow-19me",
+   "field": "dress",
+   "kit_field": "pack_state",
+   "value": {
+    "items": [
+     {
+      "printed": "knapsacks stuffed and tied with articles; the overcoats, the extra blankets and the trousers thrown away on the march",
+      "item_id": null,
+      "share": null
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1862-10-30",
+   "source_id": "MN-1ST-1916",
+   "report_id": null,
+   "offset": 461040,
+   "quote": "As the march progressed the burdens grew heavier, and finally, in order to lighten them so as to be able to march at all, the men began throwing their clothing away to the sides of the road. First the overcoats went, then the extra blankets, then trousers, etc., until finally the men were in good sensible marching order.",
+   "note": "History of the First Minnesota (1916), the march of 30 October 1862 from Harper's Ferry: 'The Nineteenth Maine, inexperienced in campaigning ... Its men were newly recruited and had large outfits of clothing. Their knapsacks were stuffed on the inside and covered ... with articles strapped and tied on the outside'; as the burdens grew the men threw their clothing away: 'First the overcoats went, then the extra blankets, then trousers'. The sentences before the quote name the regiment (anchor: 'The Nineteenth Maine, inexperienced in campaigning, had an uncomfortable experience.'). The line is inferred because the day is not printed in the quote or the anchor: the history dates the march before it ('crossed the Shenandoah at Harper's Ferry, October 30'; 'This first day of the march was very hot'), and the year is that of the chapter, From Antietam to Loudoun Valley. 'The men' is of the whole regiment by the text; the text prints no share ('the men'), so the share is null. The statement is of 1862.",
+   "anchor": [
+    {
+     "text": "The Nineteenth Maine, inexperienced in campaigning, had an uncomfortable experience.",
+     "offset": 460708
+    },
+    {
+     "text": "Their knapsacks were stuffed on the inside and covered",
+     "offset": 460878
+    },
+    {
+     "text": "with articles strapped and tied on the outside.",
+     "offset": 460984
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0564",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "page_null_scan_held",
+    "what_is_wrong": "Content checks against the held text (30 October 1862, 19th Maine named by the anchor, 'First the overcoats went, then the extra blankets, then trousers'). Only fault: printed_page null although the scan of MN-1ST-1916 is held; the quote stands after the folio 231, i.e. on printed p.232 (header THE FIRST MINNESOTA).",
+    "proposed_correction": "Set printed_page 232 and say it in the note.",
+    "source_passage_evidence": "MN-1ST-1916 text offset 461040, folio 231 precedes"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0553",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0553",
+   "unit_id": "us-2c-2d-harrow",
+   "field": "commander",
+   "value": {
+    "name": "Francis E. Heath",
+    "rank": "Colonel",
+    "rank_printed": "Colonel",
+    "order": 2,
+    "role": "colonel commanding the brigade in Harrow's place"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "MN-1ST-1916",
+   "report_id": null,
+   "offset": 661943,
+   "quote": "General Gibbon now directly commanded the Second Corps. General Harrow commanded the division and Colonel Heath, of the Nineteenth Maine, was temporarily in command of the old Gorman Brigade.",
+   "note": "History of the First Minnesota (1916), the account of the second day: Colonel Heath of the Nineteenth Maine 'was temporarily in command of the old Gorman Brigade' (the First Brigade of the Second Division) while Harrow commanded the division. The page head before the passage is 'THE SECOND DAY'S BATTLE' and the passage follows the wounding of Sickles, which the history places on the second day, so as_of is 2 July. The quote prints the surname; the full name Francis E. Heath is first printed by the same book at the anchor, some 9,000 characters after this passage. This line refines the table's order 2 (Heath named second in the brigade heading of the organization table, OR27-1 p. 158), which it supersedes.",
+   "anchor": [
+    {
+     "text": "The Nineteenth Maine, Col. Francis E. Heath, went down to the left to support Brown's Rhode Island battery",
+     "offset": 671095
+    }
+   ],
+   "supersedes": "us-2c-2d3d:0020"
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0553",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "page_null_scan_held",
+    "what_is_wrong": "Content verified: MN-1ST-1916 'General Gibbon now directly commanded the Second Corps. General Harrow commanded the division and Colonel Heath, of the Nineteenth Maine, was temporarily in command of the old Gorman Brigade' after the wounding of Sickles on the page headed THE SECOND DAY'S BATTLE; anchor names Col. Francis E. Heath. Only fault: printed_page null although the volume scan is held (quote follows folio 336, i.e. printed p.337).",
+    "proposed_correction": "Set printed_page 337.",
+    "source_passage_evidence": "MN-1ST-1916 offset 661943"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0555",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0555",
+   "unit_id": "us-2c-2d-harrow",
+   "field": "commander",
+   "value": {
+    "name": "Francis E. Heath",
+    "rank": "Colonel",
+    "rank_printed": "Colonel",
+    "order": 2,
+    "role": "colonel commanding the brigade in Harrow's place"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "MN-1ST-1916",
+   "report_id": null,
+   "offset": 699855,
+   "quote": "General Gibbon had been commanding the Corps, General Harrow the Division, and Colonel Heath, of the Nineteenth Maine, had temporary command of the Brigade, but at 1 o'clock General Hancock resumed",
+   "note": "History of the First Minnesota (1916), the account of the charge: Colonel Heath of the Nineteenth Maine 'had temporary command of the Brigade' while Harrow commanded the division and Gibbon the corps, until Hancock resumed the corps at 1 o'clock and Harrow went back to the First Brigade (the sentence runs across a page head and the quote stops before it). The quote stands in Chapter XLIV, headed 'THE THIRD DAY'S BATTLE' (the first anchor; the sentence begins at the foot of p. 356 and ends at the head of p. 357); the heading prints 'third day', not a date, and the sentence names no day, so the day is read from the heading; the quote says 'the Brigade' without naming it, and the brigade is read from the sentence before the quote ('Harrow's First Brigade, to which the Minnesotians belonged', p. 356) and from the words after it ('General Harrow to the First Brigade', p. 357), so the line is inferred. The quote prints the surname; the full name Francis E. Heath is printed earlier in the same book (the second anchor, 'The Nineteenth Maine, Col. Francis E. Heath, ...'). The next sentence of the book (p. 357) reads 'Later in the day, when Hancock was wounded, the commanders again exchanged'; it names no commander, so no later period is entered for Heath.",
+   "anchor": [
+    {
+     "text": "THE THIRD DAY'S BATTLE.",
+     "offset": 687372
+    },
+    {
+     "text": "The Nineteenth Maine, Col. Francis E. Heath, went down to the left to support Brown's Rhode Island battery",
+     "offset": 671095
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0555",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "page_null_scan_held",
+    "what_is_wrong": "Content verified (sentence 'General Gibbon had been commanding the Corps, General Harrow the Division, and Colonel Heath ... temporary command of the Brigade, but at 1 o'clock General Hancock resumed' runs from the foot of p.356 to the head of p.357, as the note says). Only fault: printed_page null (quote starts on p.356) although the scan is held; printed_page_end 357.",
+    "proposed_correction": "Set printed_page 356, printed_page_end 357.",
+    "source_passage_evidence": "MN-1ST-1916 offset 699855, folio 356 inside the sentence"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0156",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0156",
+   "unit_id": "us-2c-2d-harrow-1mn",
+   "field": "strength",
+   "value": {
+    "low": 0,
+    "high": 330,
+    "men": "officers_and_men",
+    "text_figure": "less than 330 men and officers engaged",
+    "note": "an upper bound only"
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "MN-1ST-1916",
+   "report_id": null,
+   "offset": 713587,
+   "quote": "Captain Coates says the regiment had \"less than 330 men and officers engaged.\"",
+   "conflict": {
+    "key": "us-2c-2d-harrow-1mn|strength|taken_into_action",
+    "alt": "B"
+   },
+   "note": "History of the First Minnesota (1916) quotes Coates's report of the battle; the sentence is not in the version printed in the Official Records (OR27-1-R102). \"Less than 330\" is an upper bound: high 330 is the printed figure and low 0 is the floor of the range (no lower end is stated); the wording is kept in text_figure. as_of is 2 to 3 July: the History quotes Coates's report 'of the battle' and the second sentence after the quote (the one between gives the strength at the end of July) says that 232 officers and men were killed and wounded 'in the two days of battle'; the regiment reached the field on the morning of 2 July (Coates, OR27-1-R102) and the 'day before the battle began' of the same paragraph belongs to the muster figure of the passage on MN-1ST-1916, not to this one.",
+   "anchor": [
+    {
+     "text": "remnants of the First Minnesota came out in",
+     "offset": 712657
+    }
+   ],
+   "hedge": {
+    "word": "less than",
+    "bound": "upper"
+   },
+   "waive_numbers": "the printed figure is the bound ('less than 330 men and officers engaged'); low 0 is the floor of the range, the source gives no lower end"
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0156",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "page_null_scan_held",
+    "what_is_wrong": "Quote verified at the scan (printed p.363): 'Captain Coates says the regiment had less than 330 men and officers engaged.' Only fault: printed_page null though the scan is held. (Minor: the note's 'regiment reached the field on the morning of 2 July (Coates, OR27-1-R102)' glosses Coates's 'About 3 o'clock on the morning of July 2, we were ordered into position'; the History also quotes the figure on its p.~416 from Coates's report 'made July 5', which the note does not mention.)",
+    "proposed_correction": "Set printed_page 363.",
+    "source_passage_evidence": "MN-1ST-1916 pdf p.400 = printed 363; pdf p.418 'out of less than 330 men and officers engaged; this report was made July 5'"
+   }
+  ]
+ },
+ {
+  "id": "us-6c:0211",
+  "line": {
+   "type": "evidence",
+   "id": "us-6c:0211",
+   "unit_id": "us-6c-1d-torbert-1nj",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "Greek cross, red for the First Division",
+      "item_id": "badge_VI_red",
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-06-05/1863-07-31",
+   "source_id": "NJ-TOOMBS-1888",
+   "report_id": null,
+   "offset": 111906,
+   "quote": "Sixth Ar?ny Coips Badge - Greek Cross. First Division: Red. First, Second, Third, Fourth and Fifteenth New Jersey Regiments.",
+   "note": "Toombs, New Jersey Troops in the Gettysburg Campaign (1888), the list of corps badges of the New Jersey regiments in the campaign (the OCR reads \"Ar?ny Coips\" for Army Corps). The text volume has no page model; the book prints the list in its chapter on the organization of the army (p. 72). The list is in a book on the New Jersey troops in the Gettysburg campaign and gives no day; as_of is June and July 1863. The quoted list names the regiments by ordinal (First, Second, Third, Fourth and Fifteenth New Jersey Regiments), so the unit is read from the list; the line is inferred. The quoted passage and its anchors give no day; 5 June 1863 and 31 July 1863 are the days that the title of the book prints for the campaign it treats ('from June 5 to July 31, 1863'), declared as the bounds of the line, not days that the list prints.",
+   "waive_rules": {
+    "NAME_TOKEN_MISREAD_HELD": "the quote is the text layer's own: it prints \"Coips\" and the scan of the held volume (the PDF of NJ-TOOMBS-1888, leaf 94, printed page 72) prints \"Corps\" there; the word is not what the line's value rests on (it is a misprint of the layer in a word of the passage, kept as printed by the layer)",
+    "ASOF_ENDPOINT": "The days 5 June and 31 July 1863 are printed on the title page of the volume ('FROM JUNE 5 TO JULY 31, 1863', offset 182), far from the quoted list in the chapter on the organization; the line is inferred and names them in the note."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-6c:0211",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "page_null_scan_held",
+    "what_is_wrong": "Quote and value verified on the scan (NJ-TOOMBS-1888 pdf p.94 = printed p.72: 'Sixth Army Corps Badge\u2014Greek Cross. First Division: Red. First, Second, Third, Fourth and Fifteenth New Jersey Regiments.'). Only fault: printed_page null although the scan is held (note says p.72).",
+    "proposed_correction": "Set printed_page 72.",
+    "source_passage_evidence": "NJ-TOOMBS-1888 scan pdf p.94"
+   }
+  ]
+ },
+ {
+  "id": "us-6c:0212",
+  "line": {
+   "type": "evidence",
+   "id": "us-6c:0212",
+   "unit_id": "us-6c-1d-torbert-2nj",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "Greek cross, red for the First Division",
+      "item_id": "badge_VI_red",
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-06-05/1863-07-31",
+   "source_id": "NJ-TOOMBS-1888",
+   "report_id": null,
+   "offset": 111906,
+   "quote": "Sixth Ar?ny Coips Badge - Greek Cross. First Division: Red. First, Second, Third, Fourth and Fifteenth New Jersey Regiments.",
+   "note": "Toombs, New Jersey Troops in the Gettysburg Campaign (1888), the list of corps badges of the New Jersey regiments in the campaign (the OCR reads \"Ar?ny Coips\" for Army Corps). The text volume has no page model; the book prints the list in its chapter on the organization of the army (p. 72). The badge list is in a book on the New Jersey troops in the Gettysburg campaign and gives no day; as_of is 5 June to 31 July 1863, the days that the book's title prints for the campaign ('from June 5 to July 31, 1863'), not days the book prints for the badges.",
+   "waive_rules": {
+    "NAME_TOKEN_MISREAD_HELD": "the quote is the text layer's own: it prints \"Coips\" and the scan of the held volume (the PDF of NJ-TOOMBS-1888, leaf 94, printed page 72) prints \"Corps\" there; the word is not what the line's value rests on (it is a misprint of the layer in a word of the passage, kept as printed by the layer)",
+    "ASOF_ENDPOINT": "The days 5 June and 31 July 1863 are printed on the title page of the volume ('FROM JUNE 5 TO JULY 31, 1863', offset 182), far from the quoted list in the chapter on the organization; the line is inferred and names them in the note."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-6c:0212",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "page_null_scan_held",
+    "what_is_wrong": "Same as us-6c:0211 (scan p.72 verified; printed_page null although scan held).",
+    "proposed_correction": "Set printed_page 72.",
+    "source_passage_evidence": "NJ-TOOMBS-1888 scan pdf p.94"
+   }
+  ]
+ },
+ {
+  "id": "us-6c:0213",
+  "line": {
+   "type": "evidence",
+   "id": "us-6c:0213",
+   "unit_id": "us-6c-1d-torbert-3nj",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "Greek cross, red for the First Division",
+      "item_id": "badge_VI_red",
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-06-05/1863-07-31",
+   "source_id": "NJ-TOOMBS-1888",
+   "report_id": null,
+   "offset": 111906,
+   "quote": "Sixth Ar?ny Coips Badge - Greek Cross. First Division: Red. First, Second, Third, Fourth and Fifteenth New Jersey Regiments.",
+   "note": "Toombs, New Jersey Troops in the Gettysburg Campaign (1888), the list of corps badges of the New Jersey regiments in the campaign (the OCR reads \"Ar?ny Coips\" for Army Corps). The text volume has no page model; the book prints the list in its chapter on the organization of the army (p. 72). The badge list is in a book on the New Jersey troops in the Gettysburg campaign and gives no day; as_of is 5 June to 31 July 1863, the days that the book's title prints for the campaign ('from June 5 to July 31, 1863'), not days the book prints for the badges.",
+   "waive_rules": {
+    "NAME_TOKEN_MISREAD_HELD": "the quote is the text layer's own: it prints \"Coips\" and the scan of the held volume (the PDF of NJ-TOOMBS-1888, leaf 94, printed page 72) prints \"Corps\" there; the word is not what the line's value rests on (it is a misprint of the layer in a word of the passage, kept as printed by the layer)",
+    "ASOF_ENDPOINT": "The days 5 June and 31 July 1863 are printed on the title page of the volume ('FROM JUNE 5 TO JULY 31, 1863', offset 182), far from the quoted list in the chapter on the organization; the line is inferred and names them in the note."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-6c:0213",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "page_null_scan_held",
+    "what_is_wrong": "Same as us-6c:0211 (scan p.72 verified; printed_page null although scan held).",
+    "proposed_correction": "Set printed_page 72.",
+    "source_passage_evidence": "NJ-TOOMBS-1888 scan pdf p.94"
+   }
+  ]
+ }
+]
