@@ -1,0 +1,923 @@
+[
+ {
+  "id": "cs-johnson:0191",
+  "line": {
+   "type": "evidence",
+   "id": "cs-johnson:0191",
+   "unit_id": "cs-2c-johnson-nicholls-10la",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "indifferently shod",
+      "item_id": null,
+      "share": null
+     },
+     {
+      "printed": "barefooted",
+      "item_id": null,
+      "share": "some"
+     }
+    ],
+    "statement": "a large number of the men being indifferently shod, and some barefooted"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-04/1863-06-11",
+   "source_id": "cs-johnson:0148",
+   "report_id": null,
+   "offset": 588602,
+   "quote": "a large number of the men being indifferently shod, and some barefooted.",
+   "note": "Early, Autobiographical Sketch, in his account of the march of 4 June and the stay at Culpeper to 11 June 1863, the paragraph on the shortage of his division (the brigade inspection reports in his division, which are probably those of 10 June that the page before prints, though the sentence does not say so): 'There was a very great deficiency in shoes for the infantry, a large number of the men being indifferently shod, and some barefooted.' The sentence names no unit; only the bayonet sentence before it is extended to the rest of the army. The 10th Louisiana stood in Johnson's division, not Early's, so the statement is applied to the regiment by inference. The sentence prints no day of its own; the page prints 10 June before it (p. 237: the division's tri-monthly report 'of the 10th of June, made at this place' and 'The brigade inspection reports of the same date'), the camps of 8 and 9 June earlier, and 11 June after it (p. 238: 'On the 11th of June, Ewell's corps resumed the march').",
+   "anchor": [
+    {
+     "text": "On the 4th of June, Ewell's corps took up its line of march towards Culpeper Court-House \u2014 ^my division moving by the way of Spottsylvania Court-House, followed by Johnson's and Eodes' by the way of Chancellorsville.",
+     "offset": 585150
+    },
+    {
+     "text": "The official tri-monthly report of my division of the 10th of June, made at this place,",
+     "offset": 586631
+    },
+    {
+     "text": "On the 11th of June, Swell's corps resumed the march, taking the road from the lower Shenandoah Valley across the Blue Ridge at Chester Gap.",
+     "offset": 588857
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-johnson:0191",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "note_reading_inconsistent_with_sibling_lines",
+    "what_is_wrong": "Value, quote, offset, as_of, p. 237/238 and the scan (pdf 285-286, 300 dpi) verify. The note reads the shoes sentence as 'the paragraph on the shortage of his division' applied to the 10th Louisiana 'by inference' because it stood in Johnson's division 'not Early's'; the 17 Early-division siblings (same quote) read the same sentence as 'the infantry of the army at the start of the campaign' and say it 'names neither the division nor the army'. The paragraph is about the army (Early gives 65,000 for Lee's infantry, 150 guns, bayonets 'in the rest of the army'), not a 'shortage of his division'. One sentence is read two ways across lines of one pass; whether the 10th Louisiana is covered 'by inference' or by the army-wide reading changes the stated basis of the line.",
+    "proposed_correction": "Use one reading for all 18 lines (the army-wide reading the siblings give, or state the division-only reading everywhere) and delete 'the paragraph on the shortage of his division'.",
+    "source_passage_evidence": "Early p. 238 scan: 'There was a very great deficiency in shoes for the infantry, a large number of the men being indifferently shod, and some barefooted.'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0451",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0451",
+   "unit_id": "us-2c-1d-brooke-2de",
+   "field": "strength",
+   "value": {
+    "low": 250,
+    "high": 250,
+    "men": "not_stated",
+    "scope": "regiment, January 1863",
+    "text_figure": "about two hundred and fifty effective men",
+    "note": "a contemporary newspaper's figure for the regiment before Chancellorsville; no figure of men taken into action on 2 July was found for this regiment"
+   },
+   "basis": "estimate_in_report",
+   "tier": "documented",
+   "as_of": "1863-01-13",
+   "source_id": "us-2c-1d:0268",
+   "offset": 22390,
+   "quote": "this gallant regiment, now reduced to about two hundred and fifty effective men",
+   "note": "Smith (1909) quotes the New York Times of 13 January 1863 on the regiment and Colonel Baily; the OCR of the history runs the words together after \"regiment,\". as_of is the date of the New York Times that Smith quotes (13 January 1863), not a day of count: the figure is as of the writing, after Fredericksburg (13 December 1862) and on or before that date.",
+   "anchor": [
+    {
+     "text": "register as the 'Second Delaware,' but more familiarly",
+     "offset": 21730
+    },
+    {
+     "text": "It was the last to leave the field at the Bloody Fight at Gaines' Mill, and at Fredericksburg, it led the charge of Zook's Brigade and laid its dead nearer the rebel works than any other regiment.\" - New York Times y January 13th, 1863.",
+     "offset": 22590
+    }
+   ],
+   "hedge": {
+    "word": "about",
+    "bound": "approx"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0451",
+    "sample": "rsk",
+    "verdict": "defect",
+    "class": "note false statement; as_of is the report date",
+    "what_is_wrong": "(1) The note says 'the OCR of the history runs the words together after \"regiment,\"'; the layer (raw offset 22390 and the scan) prints 'regiment, now reduced to about two hundred' with normal spacing, so the sentence is untrue. (2) as_of is the single day 1863-01-13, the date of the newspaper that Smith quotes; the note itself says that is 'not a day of count' and that the figure is 'after Fredericksburg (13 December 1862) and on or before that date': the as_of is the report date instead of the stated window.",
+    "proposed_correction": "Delete the sentence on the OCR; carry as_of as the declared window 1862-12-13/1863-01-13 (after Fredericksburg, on or before the NYT date) with the note saying what bounds the window, or state in the note that 13 January is only the upper bound.",
+    "source_passage_evidence": "Scan briefaccountofse53smit.pdf pdf 26 (printed p.14), 300 dpi: 'this gallant regiment, now reduced to about two hundred and fifty effective men ... -New York Times, January 13th, 1863.' Figure and date read on the scan. The text layer prints 'regiment, now reduced' with ordinary spaces; no run-together words anywhere in the quote or its neighbours.",
+    "unit_id": "us-2c-1d-brooke-2de",
+    "field": "strength"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0329",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0329",
+   "unit_id": "us-2c-1d-kelly-116pa",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "the \"old pattern musket\", loaded with a ball (calibre 69) and three buckshot",
+      "weapon_id": "smoothbore_69_musket_unspecified",
+      "caliber_in": 0.69,
+      "share": "all",
+      "note": "the arm 'furnished to the command', calibre 69 as printed"
+     },
+     {
+      "printed": "a ball (calibre 69) and three buckshot",
+      "weapon_id": "buck_and_ball_load",
+      "caliber_in": 0.69,
+      "share": "all"
+     }
+    ],
+    "note": "the passage dates the drawing of ammunition and camp equipage to 6 September 1862; the arm 'furnished' is undated and was in the regiment's hands on or before that day"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-09-06",
+   "source_id": "us-2c-1d:0271",
+   "printed_page": 8,
+   "offset": 53948,
+   "quote": "September 6th, returned to Washington and drew ammunition and camp equipage. The arm furnished to the command was the \"old pattern musket\", that was loaded with a ball (calibre 69) and three buckshot.",
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The sentence before the quote dates only the drawing of ammunition and camp equipage to 6 September; the 'old pattern musket' is the arm furnished to the command and is entered on or before that day."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0329",
+    "sample": "rsk",
+    "verdict": "borderline",
+    "class": "note misplaces a sentence",
+    "what_is_wrong": "The note says 'The sentence before the quote dates only the drawing of ammunition ... to 6 September', but that sentence ('September 6th, returned to Washington and drew ammunition and camp equipage.') is the first sentence of the quote itself; the sentence before the quote is the Fort Craig sentence.",
+    "proposed_correction": "Say 'The first sentence of the quote dates only the drawing of ammunition and camp equipage to 6 September; ...'.",
+    "source_passage_evidence": "Scan storythregiment00mulhgoog.pdf pdf 45 (printed p.8, header '8'), 300 dpi: 'September 6th, returned to Washington and drew ammunition and camp equipage. The arm furnished to the command was the \"old pattern musket\", that was loaded with a ball (calibre 69) and three buckshot. Sixty rounds were given' (page break after 'given'). 6th and calibre 69 read on the scan. No year on the page; tier inferred is right.",
+    "unit_id": "us-2c-1d-kelly-116pa",
+    "field": "arms"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0336",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0336",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "new Springfield rifles",
+      "weapon_id": "springfield_model_unspecified",
+      "caliber_in": null,
+      "share": null,
+      "note": "a supply of new Springfield rifles; no model year or calibre named; the quote gives no share word"
+     }
+    ],
+    "exchange": "received in exchange for the old Vincennes muskets on 18 January, two days before the beginning of the movement the history is describing (the quote prints neither the year, 1863, which is read from the context, nor the name of the movement)"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-01-18",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 31,
+   "offset": 78068,
+   "quote": "On the 1 8th of January, two days before the beginning of this movement, the Regiment received a supply of new 32 THE ONE HUNDRED AND FORTIETH REGIMENT Springfield rifles in exchange for the old Vincennes muskets.",
+   "printed_page_end": 32,
+   "note": "Stewart: \"the \"shoulder cannon,\" as they were termed, had become a reproach as well as a burden\"; the quotation runs across the page break (the running head of p. 32 stands in it). The quote names the regiment by number in the running head of the book ('THE ONE HUNDRED AND FORTIETH REGIMENT') without its state; the book is the history of the 140th Pennsylvania, so the line is inferred. The quoted passage and its anchors give no day; the quotation prints \"On the 1 8th of January\" (the OCR splits the figure of 18th) and no year."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0336",
+    "sample": "rsk",
+    "verdict": "defect",
+    "class": "note says no day is printed; split digit kept from the layer",
+    "what_is_wrong": "The note says 'The quoted passage and its anchors give no day' and then that the quotation prints 'On the 1 8th of January'; the scan prints 'On the 18th of January', so a day is printed, and as_of 1863-01-18 rests on a token that the layer splits ('1 8th'). DEC-FP1C-DIGITS: a digit the layer misprints enters a line only through the scan reading (image_read), which this line does not carry.",
+    "proposed_correction": "Correct the quote to 'On the 18th of January' through image_read (pdf 53, 300 dpi crop, change '1 8th' -> '18th') and say in the note that the passage prints the day 18th and no year (1863 is read from the preceding paragraph's 20th of January order); drop 'give no day'.",
+    "source_passage_evidence": "Scan pdf 53 (printed p.31) and 54 (p.32), 300 dpi: 'On the 18th of January, two days before the beginning of this movement, the Regiment received a supply of new [running head 32 THE ONE HUNDRED AND FORTIETH REGIMENT] Springfield rifles in exchange for the old Vincennes muskets.' The scan prints 18th; the layer prints '1 8th'. The preceding paragraph prints 'on the 20th of January a general order' (Burnside, so 1863).",
+    "unit_id": "us-2c-1d-zook-140pa",
+    "field": "arms"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0386",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0386",
+   "unit_id": "us-2c-1d-cross-148pa",
+   "field": "commander",
+   "value": {
+    "name": "H. Boyd McKeen",
+    "rank": "Colonel",
+    "rank_printed": "Colonel",
+    "order": 2,
+    "from": "1863-06-30",
+    "change": {
+     "event": "assumed_command",
+     "date": "1863-06-30",
+     "detail": "informed the company commanders at Uniontown, Maryland, on the evening of 30 June that he had come \"by order of Colonel Cross to assume command of it\""
+    },
+    "role": "colonel of the 81st Pennsylvania, assigned to the regiment by Colonel Cross"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-06-30",
+   "source_id": "us-2c-1d:0273",
+   "printed_page": 883,
+   "offset": 2284778,
+   "quote": "on the evening of the 30th of June, 1863, while in bivouac at Uniontown, Maryland, the company commanders were called together to meet Colonel McKeen, and were by him informed that he had come to the Regiment by order of Colonel Cross to assume command of it.",
+   "supersedes": "us-2c-1d:0081",
+   "note": "Major R. H. Forster's address at the dedication of the regiment's monument, printed in Muffly (p. 883); it dates what McKeen's own report (\"at this time I was in command of the One hundred and forty-eighth Pennsylvania Volunteers\") says without a date. The quoted passage prints the evening of 30 June; the end of his command of the regiment is not dated by it. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The first anchor, from another chapter of the volume, prints that Colonel Cross assigned Col. H. B. McKeen of the 81st Pennsylvania.",
+   "anchor": [
+    {
+     "text": "Cross, of the 5 ill New Hampshire, commanding the Brigade, assigned Col. H. B. McKeen, of the 81st Pennsylvania, to command our Regiment, relieving",
+     "offset": 614895
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0386",
+    "sample": "rsk",
+    "verdict": "borderline",
+    "class": "superseding line drops a datum of the superseded line",
+    "what_is_wrong": "The line supersedes us-2c-1d:0081, whose own datum (McKeen in command of the 148th when the brigade went into the wheat-field, 2 July, OR27-1 p.381) is a second printed fact; this line carries only the start (30 June) and says the end 'is not dated'. DEC-FP1A-SUPERSEDE / DEC-FP2P-SUPERSEDE: a line that states another fact of the same man does not supersede. After the supersession no active line carries McKeen commanding the regiment on 2 July.",
+    "proposed_correction": "Remove the supersedes link (keep both lines), or keep it and add the 2 July datum to the note and as_of (1863-06-30/1863-07-02).",
+    "source_passage_evidence": "Scan pdf 997 (printed p.883, header before the quote), 300 dpi: 'on the evening of the 30th of June, 1863, while in bivouac at Uniontown, Maryland, the company commanders were called together to meet Colonel McKeen, and were by him informed that he had come to the Regiment by order of Colonel Cross to assume command of it.' Forster's address (Major R. H. Forster, 'Pennsylvania Days', 1889) verified at offset 2250265. Anchor (offset 614895) prints 'Col. H. B. McKeen, of the 81st Pennsylvania'; the full name 'H. Boyd McKeen' is carried from us-2c-1d:0081 (OR27-1 report); neither the quote nor the anchor prints 'Boyd', which is why the line is inferred.",
+    "unit_id": "us-2c-1d-cross-148pa",
+    "field": "commander"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0463",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0463",
+   "unit_id": "us-2c",
+   "field": "commander",
+   "value": {
+    "name": "William Hays",
+    "rank": "Brigadier General",
+    "rank_printed": "General",
+    "order": 4,
+    "role": "commanding the corps",
+    "change": {
+     "event": "assumed_command",
+     "date": "1863-07-03",
+     "detail": "Hays had the corps through the 4th"
+    }
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-04",
+   "source_id": "us-2c-1d:0276",
+   "printed_page": 308,
+   "offset": 645708,
+   "quote": "That body of troops, Brigadier-General William Hays temporarily assigned to the command, remained through the 4th upon the ridge they had so well defended",
+   "note": "Walker (1886), the paragraph on the corps after the battle (p. 308). The history says again that during all of July that followed Longstreet's charge Brigadier-General William Hays remained in command of the corps, and that General G. K. Warren was assigned to the command on 12 August while Hancock was absent (p. 313). The quote prints \"temporarily assigned\" and \"remained through the 4th\"; \"on the 4th of July, 1863\" stands 1,396 characters before it. The day of the assignment is not printed in the passage.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-04",
+     "offset": 644303,
+     "text": "on the 4th of July, 1863"
+    }
+   ],
+   "waive_rules": {
+    "ASOF_DAY_IN_SUPPORT": "The date of the assignment, 3 July, is that of the corps order printed in the passage quoted by the line of this commander that this one agrees with in value (\"of that evening\", the evening of the 3d); this passage adds only that Hays had the corps through the 4th, which the basis item proves, and prints no day for the assignment."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0463",
+    "sample": "rsk",
+    "verdict": "borderline",
+    "class": "two days in one assumed_command line",
+    "what_is_wrong": "The line carries as_of 1863-07-04 (what the quote prints: remained through the 4th) but value.change is event assumed_command dated 1863-07-03, a day that neither the quote nor the basis item prints (the waiver takes it from the sibling line us-2c-1d:0462 whose quote prints the order 'of that evening'). The line thus states an assumption of command on 3 July with an as_of of 4 July; the note admits the day of the assignment 'is not printed in the passage'.",
+    "proposed_correction": "Either make change.date null as in us-2c-1d:0068 (the passage prints only 'temporarily assigned' and 'through the 4th') and keep as_of 07-04, or make the event 'other' (held the corps through the 4th).",
+    "source_passage_evidence": "Scan pdf 346 (printed p.308, header '308 THE SECOND ARMY CORPS'), 300 dpi: 'That body of troops, Brigadier-General William Hays temporarily assigned to the command, remained through the 4th upon the ridge they had so well defended' ('the 4th' read on the scan); 'on the 4th of July, 1863' at offset 644303 (basis); p.313: 'during all of July ... Hays remained in command of the corps. On the 12th of August General G. K. Warren ... was assigned to the command while General Hancock should remain absent.' (checked at offset 655463).",
+    "unit_id": "us-2c",
+    "field": "commander"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0569",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0569",
+   "unit_id": "us-2c-3d-smyth-1de",
+   "field": "dress",
+   "kit_field": "pack_state",
+   "value": {
+    "items": [
+     {
+      "printed": "heavy knapsacks, blankets, overcoats and cartridge-boxes; a large number of overcoats and blankets left scattered by the way",
+      "item_id": null,
+      "share": "majority"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-05-10",
+   "source_id": "us-2c-2d3d:0002",
+   "report_id": null,
+   "offset": 72124,
+   "quote": "encumbered with heavy knapsacks, blankets, overcoats, and cartridge-boxes, sweltering with the heat and stifled with dust, and a laree number of overcoats and blankets were left scattered by the way.",
+   "note": "Seville, History of the First Regiment, Delaware Volunteers (1884), the chapter on the active operations: on the march of 10 May 1862 from Ocean View toward Norfolk (the order to march was received 'on the 9th', the landing at daylight 'on the 10th'), the men were 'encumbered with heavy knapsacks, blankets, overcoats, and cartridge-boxes' and 'a laree [large] number of overcoats and blankets were left scattered by the way' (the OCR prints 'laree'). The statement is of 1862 and says nothing of 1863. The share is 'majority' for the text's 'the men'.",
+   "anchor": [
+    {
+     "text": "Early in May, 1862, President Lincoln came to Fort Monroe",
+     "offset": 71471
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0569",
+    "sample": "rsk",
+    "verdict": "borderline",
+    "class": "share not printed",
+    "what_is_wrong": "value.items[0].share is 'majority' and the note says 'The share is majority for the text's the men'; the text prints neither 'majority' nor any share word for the men or the items (DEC-FP2R-SHARE: a share the source does not print is null). The 'large number' is a count of overcoats and blankets left behind, not a share of the men.",
+    "proposed_correction": "share null (statement keeps 'the men' and 'a large number of overcoats and blankets').",
+    "source_passage_evidence": "Seville, no PDF held; text layer: 'Early in May, 1862 ... On the 9th we received marching orders ... at daylight on the 10th we crossed the channel and landed at Ocean View ... encumbered with heavy knapsacks, blankets, overcoats, and cartridge-boxes ... a large number of overcoats and blankets were left scattered by the way' under the head 'i862] ACTIVE OPERATIONS. 41'.",
+    "unit_id": "us-2c-3d-smyth-1de",
+    "field": "dress"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0570",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0570",
+   "unit_id": "us-2c-3d-smyth-14ct",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "colors flying and the band playing on the march through Warrenton",
+      "item_id": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1862-11-08",
+   "source_id": "us-2c-2d3d:0004",
+   "report_id": null,
+   "offset": 130271,
+   "quote": "November 8th the march was through Warrenton, Va., with colors flying and band playing, General French at the head",
+   "note": "Page, History of the Fourteenth Regiment, Connecticut Volunteer Infantry (1906): on 8 November 1862 the regiment marched through Warrenton 'with colors flying and band playing'; the chapter's other passages give the regiment a band that played at the crossing of the Potomac, at the evening retreat call and at Fredericksburg (12 December 1862). The statement is of 1862 and says nothing of 1863. The sentence names the regiment by the chapter, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "the regiment had their first experience of snow in the South",
+     "offset": 130198
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0570",
+    "sample": "rsk",
+    "verdict": "borderline",
+    "class": "basis kind differs from the sibling lines",
+    "what_is_wrong": "basis is state_volume although the source is Page's regimental history; the other dress lines of the same source (us-2c-2d3d:0373 dress, and its four arms lines) carry regimental_history. Both kinds are in the dress schema, so this is a labelling inconsistency, not a wrong fact.",
+    "proposed_correction": "basis regimental_history.",
+    "source_passage_evidence": "Page: 'November 7th the march was resumed and the regiment had their first experience of snow in the South. November 8th the march was through Warrenton, Va., with colors flying and band playing, General French at the head ...'; the letter of 'November 12th, 1862' follows. Band passages at offsets 115831/116252 (Harper's Ferry), 124256 (retreat call) and 140139 (December) check. Scan historyoffourtee00page.pdf is held but no digit decides.",
+    "unit_id": "us-2c-3d-smyth-14ct",
+    "field": "dress"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0422",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0422",
+   "unit_id": "us-2c-3d-smyth-10nybn",
+   "field": "dress",
+   "kit_field": "headgear",
+   "value": {
+    "items": [
+     {
+      "printed": "fez",
+      "item_id": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-09-26/1861-10-19",
+   "source_id": "us-2c-2d3d:0010",
+   "report_id": null,
+   "offset": 104702,
+   "quote": "The regiment about this time received its long expected new zouave uniform, consisting of light blue trousers, dark brown jacket, red vest, white canvas leggings, and fez. The trousers and jacket were trimmed with red",
+   "note": "Cowtan (1882), Fort Monroe, October 1861 (the squad that took the Baltimore prisoners to Fort Lafayette landed on the night of the 26th of September, the sentence after the quote is of 19 October, so as_of runs from about 26 September 1861 to 19 October; the uniform is placed only 'about this time'). The same book says the boxes of Zouave uniforms were destroyed at White House Landing in June 1862. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "the squad landed at Fort Lafayette 'on the night of the 2Gth' (the OCR reads the 6 as G; the preceding paragraph begins 'On the 25th of September'), so the day 26 September stands in the text before the quote; the sentence after it is of 19 October"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0422",
+    "sample": "rsk",
+    "verdict": "borderline",
+    "class": "note_states_unprinted",
+    "what_is_wrong": "Note says the same book says the boxes of Zouave uniforms were destroyed at White House Landing in June 1862; Cowtan p.83 (leaf 171) prints only that the boxes arrived at the Landing soon after the regiment (reached 5 June, printed leaf 167) and were consigned to destruction on the hurried abandonment of the base; no month is printed for the destruction (the next sentence of the page is 13 June).",
+    "proposed_correction": "Reword to: boxes arrived at White House Landing after the regiment reached it on 5 June 1862 and were destroyed when the base was abandoned (month not printed), or drop the June 1862 claim. Value, tier and as_of stand.",
+    "source_passage_evidence": "Scan of servicesoftenthn00cowt.pdf leaf 121 (300 dpi crop) prints 'landed ... on the night of the 26th' (OCR '2Gth') and 'new zouave uniform, consisting of light blue trousers, dark brown jacket, red vest, white canvas leggings, and fez. The trousers and jacket were trimmed with red'; next paragraph 'On the 19th of October'; 'On the 25th of September' on the page before. Leaf 171: 'The boxes containing the zouave uniforms arrived at the Landing soon after the regiment, and remained there until future operations of the army necessitated a hurried abandonment of this base of supplies, when they were consigned to destruction' - no month."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0423",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0423",
+   "unit_id": "us-2c-3d-smyth-10nybn",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "dark brown jacket trimmed with red, and a red vest",
+      "item_id": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-09-26/1861-10-19",
+   "source_id": "us-2c-2d3d:0010",
+   "report_id": null,
+   "offset": 104702,
+   "quote": "The regiment about this time received its long expected new zouave uniform, consisting of light blue trousers, dark brown jacket, red vest, white canvas leggings, and fez. The trousers and jacket were trimmed with red",
+   "note": "Cowtan (1882), Fort Monroe, October 1861 (the squad that took the Baltimore prisoners to Fort Lafayette landed on the night of the 26th of September, the sentence after the quote is of 19 October, so as_of runs from about 26 September 1861 to 19 October; the uniform is placed only 'about this time'). The same book says the boxes of Zouave uniforms were destroyed at White House Landing in June 1862. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "the squad landed at Fort Lafayette 'on the night of the 2Gth' (the OCR reads the 6 as G; the preceding paragraph begins 'On the 25th of September'), so the day 26 September stands in the text before the quote; the sentence after it is of 19 October"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0423",
+    "sample": "rsk",
+    "verdict": "borderline",
+    "class": "note_states_unprinted",
+    "what_is_wrong": "Note says the same book says the boxes of Zouave uniforms were destroyed at White House Landing in June 1862; Cowtan p.83 (leaf 171) prints only that the boxes arrived at the Landing soon after the regiment (reached 5 June, printed leaf 167) and were consigned to destruction on the hurried abandonment of the base; no month is printed for the destruction (the next sentence of the page is 13 June).",
+    "proposed_correction": "Reword to: boxes arrived at White House Landing after the regiment reached it on 5 June 1862 and were destroyed when the base was abandoned (month not printed), or drop the June 1862 claim. Value, tier and as_of stand.",
+    "source_passage_evidence": "Scan of servicesoftenthn00cowt.pdf leaf 121 (300 dpi crop) prints 'landed ... on the night of the 26th' (OCR '2Gth') and 'new zouave uniform, consisting of light blue trousers, dark brown jacket, red vest, white canvas leggings, and fez. The trousers and jacket were trimmed with red'; next paragraph 'On the 19th of October'; 'On the 25th of September' on the page before. Leaf 171: 'The boxes containing the zouave uniforms arrived at the Landing soon after the regiment, and remained there until future operations of the army necessitated a hurried abandonment of this base of supplies, when they were consigned to destruction' - no month."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0424",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0424",
+   "unit_id": "us-2c-3d-smyth-10nybn",
+   "field": "dress",
+   "kit_field": "trousers",
+   "value": {
+    "items": [
+     {
+      "printed": "light blue trousers trimmed with red",
+      "item_id": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-09-26/1861-10-19",
+   "source_id": "us-2c-2d3d:0010",
+   "report_id": null,
+   "offset": 104702,
+   "quote": "The regiment about this time received its long expected new zouave uniform, consisting of light blue trousers, dark brown jacket, red vest, white canvas leggings, and fez. The trousers and jacket were trimmed with red",
+   "note": "Cowtan (1882), Fort Monroe, October 1861 (the squad that took the Baltimore prisoners to Fort Lafayette landed on the night of the 26th of September, the sentence after the quote is of 19 October, so as_of runs from about 26 September 1861 to 19 October; the uniform is placed only 'about this time'). The same book says the boxes of Zouave uniforms were destroyed at White House Landing in June 1862. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "the squad landed at Fort Lafayette 'on the night of the 2Gth' (the OCR reads the 6 as G; the preceding paragraph begins 'On the 25th of September'), so the day 26 September stands in the text before the quote; the sentence after it is of 19 October"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0424",
+    "sample": "rsk",
+    "verdict": "borderline",
+    "class": "note_states_unprinted",
+    "what_is_wrong": "Note says the same book says the boxes of Zouave uniforms were destroyed at White House Landing in June 1862; Cowtan p.83 (leaf 171) prints only that the boxes arrived at the Landing soon after the regiment (reached 5 June, printed leaf 167) and were consigned to destruction on the hurried abandonment of the base; no month is printed for the destruction (the next sentence of the page is 13 June).",
+    "proposed_correction": "Reword to: boxes arrived at White House Landing after the regiment reached it on 5 June 1862 and were destroyed when the base was abandoned (month not printed), or drop the June 1862 claim. Value, tier and as_of stand.",
+    "source_passage_evidence": "Scan of servicesoftenthn00cowt.pdf leaf 121 (300 dpi crop) prints 'landed ... on the night of the 26th' (OCR '2Gth') and 'new zouave uniform, consisting of light blue trousers, dark brown jacket, red vest, white canvas leggings, and fez. The trousers and jacket were trimmed with red'; next paragraph 'On the 19th of October'; 'On the 25th of September' on the page before. Leaf 171: 'The boxes containing the zouave uniforms arrived at the Landing soon after the regiment, and remained there until future operations of the army necessitated a hurried abandonment of this base of supplies, when they were consigned to destruction' - no month."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0425",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0425",
+   "unit_id": "us-2c-3d-smyth-10nybn",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "white canvas leggings",
+      "item_id": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-09-26/1861-10-19",
+   "source_id": "us-2c-2d3d:0010",
+   "report_id": null,
+   "offset": 104702,
+   "quote": "The regiment about this time received its long expected new zouave uniform, consisting of light blue trousers, dark brown jacket, red vest, white canvas leggings, and fez. The trousers and jacket were trimmed with red",
+   "note": "Cowtan (1882), Fort Monroe, October 1861 (the squad that took the Baltimore prisoners to Fort Lafayette landed on the night of the 26th of September, the sentence after the quote is of 19 October, so as_of runs from about 26 September 1861 to 19 October; the uniform is placed only 'about this time'). The same book says the boxes of Zouave uniforms were destroyed at White House Landing in June 1862. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "the squad landed at Fort Lafayette 'on the night of the 2Gth' (the OCR reads the 6 as G; the preceding paragraph begins 'On the 25th of September'), so the day 26 September stands in the text before the quote; the sentence after it is of 19 October"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0425",
+    "sample": "rsk",
+    "verdict": "borderline",
+    "class": "note_states_unprinted",
+    "what_is_wrong": "Note says the same book says the boxes of Zouave uniforms were destroyed at White House Landing in June 1862; Cowtan p.83 (leaf 171) prints only that the boxes arrived at the Landing soon after the regiment (reached 5 June, printed leaf 167) and were consigned to destruction on the hurried abandonment of the base; no month is printed for the destruction (the next sentence of the page is 13 June).",
+    "proposed_correction": "Reword to: boxes arrived at White House Landing after the regiment reached it on 5 June 1862 and were destroyed when the base was abandoned (month not printed), or drop the June 1862 claim. Value, tier and as_of stand.",
+    "source_passage_evidence": "Scan of servicesoftenthn00cowt.pdf leaf 121 (300 dpi crop) prints 'landed ... on the night of the 26th' (OCR '2Gth') and 'new zouave uniform, consisting of light blue trousers, dark brown jacket, red vest, white canvas leggings, and fez. The trousers and jacket were trimmed with red'; next paragraph 'On the 19th of October'; 'On the 25th of September' on the page before. Leaf 171: 'The boxes containing the zouave uniforms arrived at the Landing soon after the regiment, and remained there until future operations of the army necessitated a hurried abandonment of this base of supplies, when they were consigned to destruction' - no month."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0427",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0427",
+   "unit_id": "us-2c-3d-smyth-10nybn",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "blouse",
+      "item_id": null,
+      "share": "most",
+      "note": "the regular fatigue uniform, 'generally worn by the regiment' (the sentence goes on to except parade, guard mount and some off-duty time, after a footnote); the Zouave dress was the reserve uniform"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-05-20/1862-06-03",
+   "source_id": "us-2c-2d3d:0010",
+   "report_id": null,
+   "offset": 156397,
+   "quote": "regular fatigue uniform, consisting of blouse, pants and cap, lia<l been generally worn by the regiment",
+   "note": "Cowtan (1882), the Peninsula, spring 1862 (the passage is partly damaged in the OCR; the words quoted are intact). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is 20 May to 3 June 1862: Cowtan has the regiment go 'into camp at Portsmouth' on 'May 20th' and 'on the 3d of June orders were received to move'; the sentence is part of the account of the packing for that move (the zouave uniform packed, the fatigue uniform 'generally worn' except on parade or guard mount), so the state is dated to the Portsmouth camp; the book gives no day on which the fatigue dress began to be worn.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The end 3 June 1862 is printed in Cowtan's book as 'on the 3d of June orders were received to move' (the day-of-month form 'the 3d of June', which the rule does not read); the start 20 May is 'May 20th', into camp at Portsmouth (the note)."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0427",
+    "sample": "rsk",
+    "verdict": "defect",
+    "class": "note_states_unsupported",
+    "what_is_wrong": "Note says the words quoted are intact, but the stored quote contains the OCR misprint 'lia<l' (printed 'had'); and value.note / share 'most' / 'the Zouave dress was the reserve uniform' / the exception for parade, guard mount and off duty rest on the continuation printed on the next page (p.83, leaf 171), which is neither in the quote nor in an anchor. Same fault on 0427, 0428, 0429.",
+    "proposed_correction": "Replace the quote by the scan reading running over the page break (...consisting of blouse, pants and cap, had been generally worn by the regiment except upon parade or at guard mount and occasionally when off duty - the zouave dress being the reserve uniform) with printed_page 82 and printed_page_end 83 (or add the continuation as an anchor), and delete the sentence that the words quoted are intact (say that the OCR misprints had). Value, tier and as_of (20 May-3 June 1862, both days confirmed on the scan) stand.",
+    "source_passage_evidence": "Scan leaf 165 (May 20th, entire regiment into camp at Portsmouth), leaf 167 ('on the 3d of June orders were received to move', read by eye), leaf 169 bottom p.82: 'The regular fatigue uniform, consisting of blouse, pants and cap, had been generally worn by the regiment ex-' and leaf 171 p.83: '-cept upon parade or at guard mount and occasionally when off duty - the zouave dress being the reserve uniform.' Quote in the line ends before the break and carries the OCR misprint 'lia<l' for printed 'had'."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0428",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0428",
+   "unit_id": "us-2c-3d-smyth-10nybn",
+   "field": "dress",
+   "kit_field": "trousers",
+   "value": {
+    "items": [
+     {
+      "printed": "pants",
+      "item_id": null,
+      "share": "most",
+      "note": "the regular fatigue uniform, 'generally worn by the regiment' (the sentence goes on to except parade, guard mount and some off-duty time, after a footnote); the Zouave dress was the reserve uniform"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-05-20/1862-06-03",
+   "source_id": "us-2c-2d3d:0010",
+   "report_id": null,
+   "offset": 156397,
+   "quote": "regular fatigue uniform, consisting of blouse, pants and cap, lia<l been generally worn by the regiment",
+   "note": "Cowtan (1882), the Peninsula, spring 1862 (the passage is partly damaged in the OCR; the words quoted are intact). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is 20 May to 3 June 1862: Cowtan has the regiment go 'into camp at Portsmouth' on 'May 20th' and 'on the 3d of June orders were received to move'; the sentence is part of the account of the packing for that move (the zouave uniform packed, the fatigue uniform 'generally worn' except on parade or guard mount), so the state is dated to the Portsmouth camp; the book gives no day on which the fatigue dress began to be worn.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The end 3 June 1862 is printed in Cowtan's book as 'on the 3d of June orders were received to move' (the day-of-month form 'the 3d of June', which the rule does not read); the start 20 May is 'May 20th', into camp at Portsmouth (the note)."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0428",
+    "sample": "rsk",
+    "verdict": "defect",
+    "class": "note_states_unsupported",
+    "what_is_wrong": "Note says the words quoted are intact, but the stored quote contains the OCR misprint 'lia<l' (printed 'had'); and value.note / share 'most' / 'the Zouave dress was the reserve uniform' / the exception for parade, guard mount and off duty rest on the continuation printed on the next page (p.83, leaf 171), which is neither in the quote nor in an anchor. Same fault on 0427, 0428, 0429.",
+    "proposed_correction": "Replace the quote by the scan reading running over the page break (...consisting of blouse, pants and cap, had been generally worn by the regiment except upon parade or at guard mount and occasionally when off duty - the zouave dress being the reserve uniform) with printed_page 82 and printed_page_end 83 (or add the continuation as an anchor), and delete the sentence that the words quoted are intact (say that the OCR misprints had). Value, tier and as_of (20 May-3 June 1862, both days confirmed on the scan) stand.",
+    "source_passage_evidence": "Scan leaf 165 (May 20th, entire regiment into camp at Portsmouth), leaf 167 ('on the 3d of June orders were received to move', read by eye), leaf 169 bottom p.82: 'The regular fatigue uniform, consisting of blouse, pants and cap, had been generally worn by the regiment ex-' and leaf 171 p.83: '-cept upon parade or at guard mount and occasionally when off duty - the zouave dress being the reserve uniform.' Quote in the line ends before the break and carries the OCR misprint 'lia<l' for printed 'had'."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0429",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0429",
+   "unit_id": "us-2c-3d-smyth-10nybn",
+   "field": "dress",
+   "kit_field": "headgear",
+   "value": {
+    "items": [
+     {
+      "printed": "cap",
+      "item_id": null,
+      "share": "most",
+      "note": "the regular fatigue uniform, 'generally worn by the regiment' (the sentence goes on to except parade, guard mount and some off-duty time, after a footnote); the Zouave dress was the reserve uniform"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-05-20/1862-06-03",
+   "source_id": "us-2c-2d3d:0010",
+   "report_id": null,
+   "offset": 156397,
+   "quote": "regular fatigue uniform, consisting of blouse, pants and cap, lia<l been generally worn by the regiment",
+   "note": "Cowtan (1882), the Peninsula, spring 1862 (the passage is partly damaged in the OCR; the words quoted are intact). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. as_of is 20 May to 3 June 1862: Cowtan has the regiment go 'into camp at Portsmouth' on 'May 20th' and 'on the 3d of June orders were received to move'; the sentence is part of the account of the packing for that move (the zouave uniform packed, the fatigue uniform 'generally worn' except on parade or guard mount), so the state is dated to the Portsmouth camp; the book gives no day on which the fatigue dress began to be worn.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The end 3 June 1862 is printed in Cowtan's book as 'on the 3d of June orders were received to move' (the day-of-month form 'the 3d of June', which the rule does not read); the start 20 May is 'May 20th', into camp at Portsmouth (the note)."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0429",
+    "sample": "rsk",
+    "verdict": "defect",
+    "class": "note_states_unsupported",
+    "what_is_wrong": "Note says the words quoted are intact, but the stored quote contains the OCR misprint 'lia<l' (printed 'had'); and value.note / share 'most' / 'the Zouave dress was the reserve uniform' / the exception for parade, guard mount and off duty rest on the continuation printed on the next page (p.83, leaf 171), which is neither in the quote nor in an anchor. Same fault on 0427, 0428, 0429.",
+    "proposed_correction": "Replace the quote by the scan reading running over the page break (...consisting of blouse, pants and cap, had been generally worn by the regiment except upon parade or at guard mount and occasionally when off duty - the zouave dress being the reserve uniform) with printed_page 82 and printed_page_end 83 (or add the continuation as an anchor), and delete the sentence that the words quoted are intact (say that the OCR misprints had). Value, tier and as_of (20 May-3 June 1862, both days confirmed on the scan) stand.",
+    "source_passage_evidence": "Scan leaf 165 (May 20th, entire regiment into camp at Portsmouth), leaf 167 ('on the 3d of June orders were received to move', read by eye), leaf 169 bottom p.82: 'The regular fatigue uniform, consisting of blouse, pants and cap, had been generally worn by the regiment ex-' and leaf 171 p.83: '-cept upon parade or at guard mount and occasionally when off duty - the zouave dress being the reserve uniform.' Quote in the line ends before the break and carries the OCR misprint 'lia<l' for printed 'had'."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0431",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0431",
+   "unit_id": "us-2c-2d-harrow-19me",
+   "field": "strength",
+   "value": {
+    "low": 400,
+    "high": 400,
+    "men": "not_stated",
+    "text_figure": "about 400 men in line of battle"
+   },
+   "basis": "estimate_in_report",
+   "basis_note": "a round figure in a regimental history (Smith)",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "us-2c-2d3d:0011",
+   "report_id": null,
+   "offset": 214019,
+   "quote": "The Nineteenth had about 400 men in line of battle when the Regiment rose and delivered its deadly fire",
+   "conflict": {
+    "key": "us-2c-2d-harrow-19me|strength|battle",
+    "alt": "C"
+   },
+   "note": "Smith (1909): the regiment's line on the afternoon and evening of 2 July, in the passage the book introduces as Sergeant Silas Adams's description 'of the Regiment's experiences on the 2nd of July' (the Third Corps falling back over the regiment before the Confederates came on). Set against 405 (Maine at Gettysburg) and 440 (Fox). The quote names the regiment by number ('The Nineteenth') without its state; the book is the history of the Nineteenth Regiment of Maine, so the line is inferred.",
+   "hedge": {
+    "word": "about",
+    "bound": "approx"
+   },
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 210520,
+     "text": "on the 2nd of July: \"The Confederates made no attack in front of the position we were holding in the",
+     "context": {
+      "offset": 200732,
+      "text": "GETTYS BURG July I it 1863"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0431",
+    "sample": "rsk",
+    "verdict": "borderline",
+    "class": "note_states_unprinted",
+    "what_is_wrong": "Note dates the regiment's line to 'the afternoon and evening of 2 July'; the Adams passage prints 'This was late in the afternoon' (Humphreys' line coming back) before the rise-and-fire; no 'evening' for the 400-men line (the book's 'nearly dusk' is said of the later charge, offset 223078).",
+    "proposed_correction": "Say 'late in the afternoon of 2 July' (Adams' wording). Value 400, as_of 2 July, conflict key stand.",
+    "source_passage_evidence": "Scan of historyofninetee00smith.pdf leaf 101 (300 dpi crop) prints 'The Nineteenth had about 400 men in line of battle when the Regiment rose and delivered its deadly fire'; passage introduced as Sergeant Silas Adams 'of the Regiment's experiences on the 2nd of July' (p.70-71); 'late in the afternoon' printed; no 'evening' in 210400-218500."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0417",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0417",
+   "unit_id": "us-2c-2d-1comass",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "heavy telescopic rifles",
+      "weapon_id": null,
+      "share": "all",
+      "note": "the make is not named"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-09-02",
+   "source_id": "us-2c-2d3d:0012",
+   "report_id": null,
+   "offset": 300113,
+   "quote": "They were armed with heavy telescopic rifles and noted as marksmen.",
+   "note": "Ford (1898): the First Company of Sharpshooters (the Andrew Sharpshooters, Captain John Saunders) when mustered on 2 September 1861. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The passage ties the state to the muster: the sentence before the quote gives 'When mustered, September 2, 1861, it contained one hundred and eight men', and the quote says that they were armed with heavy telescopic rifles; as_of is the muster day, a declared reading of the day from which the arms are stated.",
+   "as_of_basis": [
+    {
+     "day": "1861-09-02",
+     "offset": 299951,
+     "text": "When mustered, September 2, 1861, it contained one hundred and eight men."
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0417",
+    "sample": "rsk",
+    "verdict": "borderline",
+    "class": "note_states_unprinted",
+    "what_is_wrong": "Note says 'the sentence before the quote gives \"When mustered, September 2, 1861, it contained one hundred and eight men\"'; on the scan that sentence is two sentences before ('Most of these came from the cities and towns in the north-eastern part of the state.' stands between).",
+    "proposed_correction": "Say 'two sentences before the quote' (or 'in the same paragraph'). Value, tier and the muster-day as_of (declared per DEC-QC22-MUSTERDAY) stand.",
+    "source_passage_evidence": "Scan leaf 154 (300 dpi crop): 'The First Company of Sharpshooters, known as the Andrew Sharpshooters, was organized by Captain John Saunders of Lynnfield. When mustered, September 2, 1861, it contained one hundred and eight men. Most of these came from ... the state. They were armed with heavy telescopic rifles and noted as marksmen.'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0575",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0575",
+   "unit_id": "us-2c-3d-smyth-1de",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "beautiful flags presented by the citizens of Wilmington, with those of the Second and Third Delaware, at Institute Hall",
+      "item_id": null,
+      "share": null
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1862-07-08",
+   "source_id": "us-2c-2d3d:0550",
+   "report_id": null,
+   "offset": 1998586,
+   "quote": "On the 8th of July in the same year the citizens of Wilmington presented to the First, Second and Third Delaware Regiments beautiful flags in Institute Hall.",
+   "note": "Scharf, History of Delaware (1888), the account of the First Delaware: 'In February, 1862 [the OCR prints 1SG2], the First Delaware Regiment was stationed at Camp Hamilton, Portress Monroe. On the 8th of July in the same year the citizens of Wilmington presented to the First, Second and Third Delaware Regiments beautiful flags in Institute Hall', Hon. George P. Fisher receiving the colors in the name of the regiments in the field. The OCR damages the year of the sentence before (1SG2) and the passage says 'in the same year'; the year is that of the February sentence. The words say that the regiment was given a flag, with the Second's and Third's; they do not describe it. The statement is of 1862.",
+   "anchor": [
+    {
+     "text": "In February, 1SG2, the First Delaware Regiment was stationed at Camp Hamilton",
+     "offset": 1998476
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0575",
+    "sample": "rsk",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "",
+    "proposed_correction": "",
+    "source_passage_evidence": "Text layer Scharf offset 1998586: 'In February, 1SG2, the First Delaware Regiment was stationed at Camp Hamilton ... On the 8th of July in the same year the citizens of Wilmington presented to the First, Second and Third Delaware Regiments beautiful flags in Institute Hall' (year OCR-damaged '1SG2'; the preceding sentence reads 1S61). Scan of Scharf (historyofdelawar11scha) is not held anywhere in the repository (only the OCR text), no second held source prints the presentation, so the year token and '8th' cannot be read by eye; the structure of the claim (1862, 8 July) follows the OCR sequence only."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0350",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0350",
+   "unit_id": "us-3c-1d-ward-2ussharpshooters",
+   "field": "officer",
+   "value": {
+    "name": "Dyer Pettijohn",
+    "rank": "Second Lieutenant",
+    "role": "company",
+    "rank_printed": "Lieut.",
+    "company": "A",
+    "event": "captured",
+    "note": "commissioned second lieutenant but not mustered; first sergeant when captured (Stevens p. 345)"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "us-3c-1d:0333",
+   "report_id": null,
+   "offset": 810683,
+   "quote": "It appears that just previous to the Gettysburg battle he had received a second lieutenant's commission, but had been unable to muster, therefore when captured was still a first sergeant.",
+   "note": "Stevens (1892) p. 345. Stoughton's report (OR27-1-R151 p. 519) prints \"Lieut. D. B. Pettijohn, Company A\" among the missing; Stevens says he was taken on the afternoon of 2 July, held to the end of the war, and that the rank of second lieutenant was allowed and paid afterward. The heading before the passage (the anchor) and Stoughton's report print 'Lieut.'. The quoted sentence says that he had received a second lieutenant's commission 'but had been unable to muster, therefore when captured was still a first sergeant', and that the claim for second lieutenant was allowed and paid afterwards: value.rank carries the commission the quote prints (second lieutenant, not mustered), value.note says that he was a first sergeant when captured, by the same sentence, and no default between the two is chosen for 2 July. The quoted sentence does not print the name; the person is identified by the report's heading or the surrounding passage. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "345 Lieut. Dyer Pettijohn, of Company A,",
+     "offset": 810396
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0350",
+    "sample": "rsk",
+    "verdict": "borderline",
+    "class": "rank_two_readings",
+    "what_is_wrong": "The quote prints that he 'had received a second lieutenant's commission, but had been unable to muster, therefore when captured was still a first sergeant'; value.rank is 'Second Lieutenant' (the commission), and the note says 'no default between the two is chosen for 2 July', but the rank field itself is the default the note disclaims; the same sentence gives the rank at capture as first sergeant.",
+    "proposed_correction": "Carry both readings explicitly (rank 'First Sergeant' with commission as second lieutenant not mustered, or two scenario alternatives with a conflict key), or reword the note to say that value.rank records the commission and value.note the muster. Name, company, 2 July afternoon (anchor), Stoughton's p.519 'Lieut. D. B. Pettijohn, Company A' (or27_find) all check.",
+    "source_passage_evidence": "Text layer Stevens p.345 (offset 810396-811000): 'Lieut. Dyer Pettijohn, of Company A, Second Regiment, who was taken prisoner on the afternoon of the 2d, remained in the hands of the enemy until the close of the war ... when captured was still a first sergeant. When he came home, the claim for second lieutenant was allowed and paid in full.'"
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0403",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0403",
+   "unit_id": "us-3c-1d-graham-63pa",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "the badge of the division (the First Division of the Third Corps: red, a diamond or lozenge), on the top of the cap",
+      "item_id": "badge_III_red",
+      "note": "the passage names the rule of the army; the colour and shape of the Third Corps' first division are in the anchors"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-04-01/1863-06-30",
+   "source_id": "us-3c-1d:0378",
+   "report_id": null,
+   "offset": 422455,
+   "quote": "All officers and enlisted men were required to wear the badge of their division upon the center of the top of their caps.",
+   "note": "Under the Red Patch (1908) p. 174: Hooker's system of corps and division badges (April 1863): \"The divisions of each corps were designated by the color of the badge, the First being red\", the Third Corps \"a lozenge or diamond\". The regiment was in the First Division of the Third Corps; the book is titled for the red patch. The history gives the badge order of Hooker's system in the spring of 1863 and no day; as_of is April to June 1863. The quoted passage and its anchors give no day.",
+   "anchor": [
+    {
+     "text": "Third Corps, a lozenge or diamond",
+     "offset": 421707
+    },
+    {
+     "text": "the color of the badge, the First being red",
+     "offset": 421942
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0403",
+    "sample": "rsk",
+    "verdict": "borderline",
+    "class": "asof_end_not_printed",
+    "what_is_wrong": "as_of runs 1 April to 30 June 1863; the book prints 'During the month of April, 1863, General Joseph Hooker ... directed in general orders' (p.174, scan leaf 200) and nothing that fixes 30 June; the note says 'as_of is April to June 1863' without saying why June, and 'no day' although the month April is printed 14 lines before the quote.",
+    "proposed_correction": "Give the printed month in the note (April 1863) and either end the span at the order's month or state the end bound as a declared reading (state held until the battle) with the waiver reason; value (red diamond, Third Corps, p.174 'the First being red', 'a lozenge or diamond') checks.",
+    "source_passage_evidence": "Scan leaf 200 (300 dpi): 'During the month of April, 1863, General Joseph Hooker ... directed ... First Corps, a circle; Second Corps, a trefoil; Third Corps, a lozenge or diamond ... the First being red, the Second white, and the Third blue ... All officers and enlisted men were required to wear the badge of their division upon the center of the top of their caps.'"
+   }
+  ]
+ }
+]
