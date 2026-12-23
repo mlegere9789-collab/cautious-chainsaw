@@ -1,0 +1,41 @@
+{
+ "batch": "b024",
+ "lines": 68,
+ "sample": "all ctl (untouched control lines)",
+ "counts": {
+  "ok": 57,
+  "defect": 1,
+  "borderline": 10,
+  "unreadable": 0
+ },
+ "defect_ids": {
+  "army-hq:0199": "value.place 'the Army of the Potomac' and the six-man detail state for the army what the 13th Vermont history prints only of Company K's 73 men on the march of 25 June 1863"
+ },
+ "borderline_ids": {
+  "cs-rodes:0109": "note states as fact that the printed wounded 328 is a transposition of 382 (Appendix A p.562 prints 33+349); the source does not say so",
+  "cs-early:0121": "note sentence contradicts itself ('follows the quoted one ... included in the quote'); Hoke's wound is printed elsewhere in the report (p.473), not in quote or anchor",
+  "cs-rodes:0245": "entry-moment statement ('When the division reached Darkesville') dated to 12 June-22 July; the report prints the night of 14 July (p.558) crossing, not mentioned",
+  "cs-rodes:0251": "same as cs-rodes:0245",
+  "cs-rodes:0261": "same as cs-rodes:0245",
+  "cs-pender:0186": "regiment line from a brigade order ('my command'); note says unit read from heading, does not say the 18th NC is inferred to share it",
+  "cs-cav:0206": "stored quote is the garbled text layer, no ocr_corrected/image_read, although day 9 and 220 come only from the scan",
+  "cs-mclaws:0165": "note says the table prints 'the colonel'; it prints Lieut. Col. S. Z. Ruff",
+  "cs-cav:0187": "McClellan's 'effective total 9,536' is the enlisted column of the 31 May return (effective total 10,292, officers 756); caveat/men field not carried",
+  "cs-early:0207": "DEC-FP1H-EARLYSPAN 10 June anchor/note sentence applied to cs-johnson, cs-pender, cs-rodes but not to the 17 cs-early lines (0192-0208)"
+ },
+ "unreadable": [],
+ "text_layer_only_ok": {
+  "note": "scan of the source not held; decisive tokens read on a clean text layer and cross-checked inside the text (weekday or neighbouring dated items), so verdict ok, not guessed",
+  "ids": [
+   "army-hq:0126 (ORSER3-v2)",
+   "us-1c:0753 (Curtis, 24th Michigan)",
+   "us-1c:0245 (Davis, 13th Mass.)",
+   "cs-hood:0219 (Polley; 15 Feb/18 Mar)",
+   "cs-cav:0255, cs-cav:0205, cs-cav:0268 (no digits decide)",
+   "army-hq:0199 (13th Vermont history)"
+  ],
+  "hood_0225": "digits read in the same sentence on the held original-edition page (confederatemilit0011unse pdf 229, p.215)"
+ },
+ "method": "every quote located in the held text layer (or27 page model / leaf map checked for printed_page and report_id of all 38 OR27 lines) and every casualty row, strength figure, gun count, initial and date that decides a claim read on a 300 dpi render of the held scan (OR27-2 pp.334-344, 356, 378, 389, 458, 489-490, 528, 562, 564, 617, 667, 675, 726, 729; OR27-3 pp.1015, 1058; PA-GB-1904 pp.197, 356, 467, 566; PA-GB-1914-v2 pp.613, 1050, 1098, 1109-1110, 1157; SHSP-05 p.241; CMH XI pp.153, 156, 215; Clark p.567; Bates pp.272, 298; NPS tables); cross-citations checked in the held texts (R430 p.358, R426 p.320, R481 pp.503-504, R488, R305, R293, R323, R424 p.289 and p.286); the two stored digit-reads crops viewed.",
+ "note": "scan renders were kept in the private scratchpad and deleted"
+}
