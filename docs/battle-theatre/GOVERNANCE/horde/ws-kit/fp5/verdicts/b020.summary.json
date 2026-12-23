@@ -1,0 +1,35 @@
+{
+ "batch": "b020",
+ "reader": "fp5 first reader",
+ "lines": 17,
+ "counts": {
+  "ok": 10,
+  "defect": 2,
+  "borderline": 5,
+  "unreadable": 0
+ },
+ "defect_ids": [
+  "cs-early:0222",
+  "us-2c-1d:0234"
+ ],
+ "borderline_ids": [
+  "army-hq:0224",
+  "cs-cav:0298",
+  "cs-cav:0299",
+  "army-hq:0221",
+  "us-2c-1d:0462"
+ ],
+ "unreadable": [],
+ "unreadable_reason": "none: every scan was held (OR27-2/3 leaf images, PA at Gettysburg vol.2, Muffly, Walker, NPS Slaughter Pen PDF) and read at 300 dpi",
+ "samples": {
+  "ctl": 17
+ },
+ "families_seen": [
+  "note names the wrong OR27-2 table page (cs-early:0222)",
+  "table page range understated, shared sentence in ~10 lines of cs-mclaws/cs-pender/cs-early/cs-cav ('pp. 1058-1063' for a table that ends p. 1065)",
+  "rival figure stated in the note with a distinct_basis that the set it stays out of contradicts (us-2c-1d:0234)",
+  "layer punctuation misprint kept in an exact quote (us-2c-1d:0462)",
+  "scope sentence of a musician line not fitting the quoted sentence (army-hq:0221)"
+ ],
+ "scratch": "private scratch subdirectory fp5-b020-16725 (renders deleted at the end)"
+}
