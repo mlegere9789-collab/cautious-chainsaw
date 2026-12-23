@@ -1,0 +1,25 @@
+{
+ "batch": "b014",
+ "reader": "fp2 first reader",
+ "lines": 68,
+ "counts": {
+  "ok": 64,
+  "defect": 0,
+  "borderline": 4,
+  "unreadable": 0
+ },
+ "defect_ids": [],
+ "borderline_ids": [
+  "cs-cav:0301",
+  "us-cav:0213",
+  "army-hq:0131",
+  "us-cav:0269"
+ ],
+ "unreadable": [],
+ "notes": [
+  "All 68 lines are sample 'chg'. Every quote was located in the held text layer; every digit-, ordinal- and name-bearing line was read on a 300 dpi render of the held scan (OR27-2/3 pdfs, pennsylvaniaatge02lcpenn, pennsylvaniaatge04penn, pennsgettysburg02reynrich, reglossescivilwar00foxwrich for the Fox cross-check).",
+  "army-hq:0131 (ORSER3-v2): the scan of this volume is not held (not in qc25/HELD-INVENTORY) and the archive.org file host is refused by the session proxy, so the day figure '18' could not be read by eye; it is flagged borderline on the text layer's own chronological evidence (the layer prints 18 for 13 in the same stretch). A reader holding the scan should settle 13 vs 18.",
+  "army-hq:0225 was first marked borderline (place 'the Army of the Potomac' for an act of Congress) and withdrawn: DEC-QC20-MUSPLACE fixes that place string and the note carries the scope.",
+  "borderlines: cs-cav:0301 (note says the withdrawal fell 'after the Sabbath's rest'; scan p.690 prints the 21st IS the Sabbath, enemy guns about 8 a.m.); us-cav:0213 (as_of 24 June, but the same letter prints 'It is now 1.15 a.m.' before the postscript that carries the quote, so the postscript is of 25 June); army-hq:0131 (day digit, see above); us-cav:0269 (condemned carbine filed under kit_field sidearm_sword; belongs under weapon)."
+ ]
+}
