@@ -1,0 +1,860 @@
+[
+ {
+  "id": "us-1c:0512",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0512",
+   "unit_id": "us-1c-3d-biddle-80ny",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Austrian rifled muskets",
+      "weapon_id": null,
+      "share": "all",
+      "note": "model not named"
+     }
+    ],
+    "exchange": "the men exchanged their old-fashioned arms for Austrian rifled muskets on 16 January 1862",
+    "note": "Gates, winter quarters of 1861-62. A search of the whole text for arms words found no later exchange of arms."
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-01-16",
+   "source_id": "us-1c:0490",
+   "part": null,
+   "printed_page": 167,
+   "offset": 416375,
+   "quote": "On the sixteenth of January the men had the pleasure of exchanging their old-fashioned arms for Austrian rifled muskets",
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0512",
+    "sample": "pgs",
+    "verdict": "borderline",
+    "class": "as_of year not stated in note",
+    "what_is_wrong": "as_of 1862-01-16 and the value's '16 January 1862': the year is printed neither in the quote nor in an anchor, and the running head of p. 167, the page of the quote, prints 1861 (the head of p. 168 prints '[1862.'). The note gives no basis for the year.",
+    "proposed_correction": "Add to the note: the year 1862 is read from 'Wednesday evening, January eighth' (8 January 1862 was a Wednesday), from 'the celebration of New Year's day' earlier on p. 167, and from the head of p. 168 ('[1862.'); the p. 167 head year 1861 is the year at the top of the page.",
+    "source_passage_evidence": "Gates p. 167: scan (pdf p. 197) head '1861.] A FLAG OF TRUCE. 167'; 'On the sixteenth of January the men had the pleasure of exchanging their old-fashioned arms for Austrian rifled muskets' on the page. The year 1862 is not printed beside the sentence: p. 167 carries the head year 1861 (p. 168 carries '[1862.'); 'Wednesday evening, January eighth' = 8 Jan 1862 and the value.note 'winter quarters of 1861-62' carry it."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0369",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0369",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "value": {
+    "name": "Austin Miller",
+    "rank": "First Lieutenant",
+    "role": "company",
+    "rank_printed": "First Lieutenant",
+    "company": "H",
+    "note": "Regimental roster, July 1-3, 1863."
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 140,
+   "offset": 343896,
+   "quote": "First Lieutenant, Austin Miller.",
+   "note": "The roster prints a mark before a name; the key printed under p. 140 of the roster reads '*Killed at Gettysburg. \u2020Wounded at Gettysburg. \u2021Captured at Gettysburg. **Killed in subsequent battle.' (the key's words for the double dagger differ from page to page; the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |). The unit is named by the roster heading (the last anchor), not by the quote, so the line is inferred. The roster is headed 'July 1, 2, 3, 1863' (the last anchor): the line carries that printed span for a man listed without an event; Fraser (OR27-1-R088 p. 395) dates the regiment's action to July 2. The roster is headed 'July 1, 2, 3, 1863': that is the span of the roster, and the 140th Pennsylvania (Third Brigade, First Division, Second Corps) reached the field on the morning of 2 July (Chapman, OR27-1-R090 p. 396, of the 57th New York: \"This brigade ... did not arrive on the scene of action until the morning of July 2\"; Fraser, R088 p. 395, dates the regiment's action to July 2), so the heading's 1 July holds no service of this man.",
+   "anchor": [
+    {
+     "text": "Total, 28. Effectives July 5, 39, details included. COMPANY H. Captain, f Samuel Campbell. First Lieutenant, Austin Miller. Second Lieutenant, John B. Vance. \u2666Killed",
+     "offset": 343787
+    },
+    {
+     "text": "ROSTER. One Hundred and Fortieth Regiment, Pennsylvania Volunteers, July 1, 2, 3, 1863. FIELD AND STAFF OFFICERS.",
+     "offset": 329956
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0369",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "asof_1july_vs_own_note",
+    "what_is_wrong": "as_of begins 1 July although the line's own note says the 140th Pennsylvania reached the field on the morning of 2 July and that the heading's 1 July 'holds no service of this man' (NOTE_DAY1_ARRIVAL pattern, DEC-QC18-DAY1; DEC-QC27B-ARRIVALLEDGER anchors the roster heading's span, so this is the declared convention colliding with the line's own sentence). The sentence that was added says one thing and as_of the opposite.",
+    "proposed_correction": "Either begin as_of on 1863-07-02 (printed span 1-3 July kept in the note) or drop 'holds no service of this man' and say that 1 July stands only as the roster heading's printed span (a waive_rules reason).",
+    "source_passage_evidence": "scan p.140: 'First Lieutenant, Austin Miller.' no mark (Company H roster p.485 'Resigned Aug. 12, 1863')."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0370",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0370",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "value": {
+    "name": "John B. Vance",
+    "rank": "Second Lieutenant",
+    "role": "company",
+    "rank_printed": "Second Lieutenant",
+    "company": "H",
+    "note": "Regimental roster, July 1-3, 1863."
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 140,
+   "offset": 343933,
+   "quote": "Second Lieutenant, John B. Vance.",
+   "note": "The roster prints a mark before a name; the key printed under p. 140 of the roster reads '*Killed at Gettysburg. \u2020Wounded at Gettysburg. \u2021Captured at Gettysburg. **Killed in subsequent battle.' (the key's words for the double dagger differ from page to page; the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |). The unit is named by the roster heading (the last anchor), not by the quote, so the line is inferred. The roster is headed 'July 1, 2, 3, 1863' (the last anchor): the line carries that printed span for a man listed without an event; Fraser (OR27-1-R088 p. 395) dates the regiment's action to July 2. The roster is headed 'July 1, 2, 3, 1863': that is the span of the roster, and the 140th Pennsylvania (Third Brigade, First Division, Second Corps) reached the field on the morning of 2 July (Chapman, OR27-1-R090 p. 396, of the 57th New York: \"This brigade ... did not arrive on the scene of action until the morning of July 2\"; Fraser, R088 p. 395, dates the regiment's action to July 2), so the heading's 1 July holds no service of this man.",
+   "anchor": [
+    {
+     "text": "Total, 28. Effectives July 5, 39, details included. COMPANY H. Captain, f Samuel Campbell. First Lieutenant, Austin Miller. Second Lieutenant, John B. Vance. \u2666Killed at Gettysburg. fWounded at Gettysburg.",
+     "offset": 343787
+    },
+    {
+     "text": "ROSTER. One Hundred and Fortieth Regiment, Pennsylvania Volunteers, July 1, 2, 3, 1863. FIELD AND STAFF OFFICERS.",
+     "offset": 329956
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0370",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "asof_1july_vs_own_note",
+    "what_is_wrong": "as_of begins 1 July although the line's own note says the 140th Pennsylvania reached the field on the morning of 2 July and that the heading's 1 July 'holds no service of this man' (NOTE_DAY1_ARRIVAL pattern, DEC-QC18-DAY1; DEC-QC27B-ARRIVALLEDGER anchors the roster heading's span, so this is the declared convention colliding with the line's own sentence). The sentence that was added says one thing and as_of the opposite.",
+    "proposed_correction": "Either begin as_of on 1863-07-02 (printed span 1-3 July kept in the note) or drop 'holds no service of this man' and say that 1 July stands only as the roster heading's printed span (a waive_rules reason).",
+    "source_passage_evidence": "scan p.140: 'Second Lieutenant, John B. Vance.' no mark; the key under p.140 is the one the anchor prints."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0372",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0372",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "value": {
+    "name": "Thomas C. Nicholson",
+    "rank": "First Lieutenant",
+    "role": "company",
+    "rank_printed": "First Lieutenant",
+    "company": "I",
+    "note": "Regimental roster, July 1-3, 1863."
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 142,
+   "offset": 345881,
+   "quote": "First Lieutenant, Thomas C. Nicholson.",
+   "note": "The roster prints a mark before a name; the key printed under p. 142 of the roster reads '*Killed at Gettysburg. \u2020Wounded at Gettysburg. \u2021Captured at Gettysburg. **Killed in subsequent battle.' (the key's words for the double dagger differ from page to page; the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |). Tier inferred: the roster line names the person under his company; the 140th Pennsylvania and the days July 1, 2, 3, 1863 are named only by the roster heading (anchor), the page of the entry printing the regiment in its running head. The roster is headed \"July 1, 2, 3, 1863\"; Fraser (OR27-1-R088 p. 395) dates the regiment's action to July 2 and the regiment reached the field on the morning of 2 July.",
+   "anchor": [
+    {
+     "text": "ROSTER. One Hundred and Fortieth Regiment, Pennsylvania Volunteers, July 1, 2, 3, 1863. FIELD AND STAFF OFFICERS.",
+     "offset": 329956
+    },
+    {
+     "text": "Alexander Flanegan \u2666Henry Ewing wounded, 9; missing, 3. COMPANY I. Captain, fWilliam McCallister. \u2666Killed at Gettysburg. fWounded at Gettysburg. |Missiag at Gettysburg. \u2666\u2666Killed in subsequent hattle. 142 THE ONE HUNDRED AND FORTIETH REGIMENT First Lieutenant, Thomas C. Nicholson. Second Lieutenant, Lewis R. Darragh. Sergeants,",
+     "offset": 345584
+    }
+   ],
+   "waive_rules": {
+    "NAME_TOKEN_MISREAD_HELD": "the anchor is the text layer's own: it prints \"Missiag\" and the scan of the held volume (the PDF of us-2c-1d:0272, leaf 175, printed page 141) prints \"Missing\" there; the word is not what the line's value rests on (it is a misprint of the layer in a word of the passage, kept as printed by the layer)"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0372",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "asof_1july_vs_own_note",
+    "what_is_wrong": "as_of begins 1 July although the line's own note says the 140th Pennsylvania reached the field on the morning of 2 July and that the heading's 1 July 'holds no service of this man' (NOTE_DAY1_ARRIVAL pattern, DEC-QC18-DAY1; DEC-QC27B-ARRIVALLEDGER anchors the roster heading's span, so this is the declared convention colliding with the line's own sentence). The sentence that was added says one thing and as_of the opposite.",
+    "proposed_correction": "Either begin as_of on 1863-07-02 (printed span 1-3 July kept in the note) or drop 'holds no service of this man' and say that 1 July stands only as the roster heading's printed span (a waive_rules reason).",
+    "source_passage_evidence": "scan p.142 (leaf 176): 'First Lieutenant, Thomas C. Nicholson.' at the head of the page; NAME_TOKEN_MISREAD_HELD waiver verified: leaf 175 prints 'Missing at Gettysburg'."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0373",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0373",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "value": {
+    "name": "Lewis R. Darragh",
+    "rank": "Second Lieutenant",
+    "role": "company",
+    "rank_printed": "Second Lieutenant",
+    "company": "I",
+    "note": "Regimental roster, July 1-3, 1863."
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 142,
+   "offset": 345926,
+   "quote": "Second Lieutenant, Lewis R. Darragh.",
+   "note": "The roster prints a mark before a name; the key printed under p. 142 of the roster reads '*Killed at Gettysburg. \u2020Wounded at Gettysburg. \u2021Captured at Gettysburg. **Killed in subsequent battle.' (the key's words for the double dagger differ from page to page; the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |). Tier inferred: the roster line names the person under his company; the 140th Pennsylvania and the days July 1, 2, 3, 1863 are named only by the roster heading (anchor), the page of the entry printing the regiment in its running head. The roster is headed \"July 1, 2, 3, 1863\"; Fraser (OR27-1-R088 p. 395) dates the regiment's action to July 2 and the regiment reached the field on the morning of 2 July.",
+   "anchor": [
+    {
+     "text": "ROSTER. One Hundred and Fortieth Regiment, Pennsylvania Volunteers, July 1, 2, 3, 1863. FIELD AND STAFF OFFICERS.",
+     "offset": 329956
+    },
+    {
+     "text": "Alexander Flanegan \u2666Henry Ewing wounded, 9; missing, 3. COMPANY I. Captain, fWilliam McCallister. \u2666Killed at Gettysburg. fWounded at Gettysburg. |Missiag at Gettysburg. \u2666\u2666Killed in subsequent hattle. 142 THE ONE HUNDRED AND FORTIETH REGIMENT First Lieutenant, Thomas C. Nicholson. Second Lieutenant, Lewis R. Darragh. Sergeants, fDavid W. Scott, :j:James H.",
+     "offset": 345584
+    }
+   ],
+   "waive_rules": {
+    "NAME_TOKEN_MISREAD_HELD": "the anchor is the text layer's own: it prints \"Missiag\" and the scan of the held volume (the PDF of us-2c-1d:0272, leaf 175, printed page 141) prints \"Missing\" there; the word is not what the line's value rests on (it is a misprint of the layer in a word of the passage, kept as printed by the layer)"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0373",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "asof_1july_vs_own_note",
+    "what_is_wrong": "as_of begins 1 July although the line's own note says the 140th Pennsylvania reached the field on the morning of 2 July and that the heading's 1 July 'holds no service of this man' (NOTE_DAY1_ARRIVAL pattern, DEC-QC18-DAY1; DEC-QC27B-ARRIVALLEDGER anchors the roster heading's span, so this is the declared convention colliding with the line's own sentence). The sentence that was added says one thing and as_of the opposite.",
+    "proposed_correction": "Either begin as_of on 1863-07-02 (printed span 1-3 July kept in the note) or drop 'holds no service of this man' and say that 1 July stands only as the roster heading's printed span (a waive_rules reason).",
+    "source_passage_evidence": "scan p.142: 'Second Lieutenant, Lewis R. Darragh.' no mark; waiver text verified (leaf 175, p.141 prints 'Missing')."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0374",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0374",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "value": {
+    "name": "William A. F. Stockton",
+    "rank": "Captain",
+    "role": "company",
+    "rank_printed": "Captain",
+    "company": "K",
+    "note": "Regimental roster, July 1-3, 1863."
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 142,
+   "offset": 347494,
+   "quote": "Captain, William A. F. Stockton.",
+   "note": "The roster prints a mark before a name; the key printed under p. 142 of the roster reads '*Killed at Gettysburg. \u2020Wounded at Gettysburg. \u2021Captured at Gettysburg. **Killed in subsequent battle.' (the key's words for the double dagger differ from page to page; the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |). The unit is named by the roster heading (the last anchor), not by the quote, so the line is inferred. The roster is headed 'July 1, 2, 3, 1863' (the last anchor): the line carries that printed span for a man listed without an event; Fraser (OR27-1-R088 p. 395) dates the regiment's action to July 2. The roster is headed 'July 1, 2, 3, 1863': that is the span of the roster, and the 140th Pennsylvania (Third Brigade, First Division, Second Corps) reached the field on the morning of 2 July (Chapman, OR27-1-R090 p. 396, of the 57th New York: \"This brigade ... did not arrive on the scene of action until the morning of July 2\"; Fraser, R088 p. 395, dates the regiment's action to July 2), so the heading's 1 July holds no service of this man.",
+   "anchor": [
+    {
+     "text": "Wise captured at Gettysburg; all but latter died in prison. COMPANY K. Captain, William A. F. Stockton. \u2666Killed at Gettysburg. fWounded at Gettysburg.",
+     "offset": 347409
+    },
+    {
+     "text": "ROSTER. One Hundred and Fortieth Regiment, Pennsylvania Volunteers, July 1, 2, 3, 1863. FIELD AND STAFF OFFICERS.",
+     "offset": 329956
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0374",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "asof_1july_vs_own_note",
+    "what_is_wrong": "as_of begins 1 July although the line's own note says the 140th Pennsylvania reached the field on the morning of 2 July and that the heading's 1 July 'holds no service of this man' (NOTE_DAY1_ARRIVAL pattern, DEC-QC18-DAY1; DEC-QC27B-ARRIVALLEDGER anchors the roster heading's span, so this is the declared convention colliding with the line's own sentence). The sentence that was added says one thing and as_of the opposite.",
+    "proposed_correction": "Either begin as_of on 1863-07-02 (printed span 1-3 July kept in the note) or drop 'holds no service of this man' and say that 1 July stands only as the roster heading's printed span (a waive_rules reason).",
+    "source_passage_evidence": "scan p.142 foot: 'COMPANY K. Captain, William A. F. Stockton.' no mark; key p.142 as the note says."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0375",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0375",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "value": {
+    "name": "Alexander Sweeney",
+    "rank": "First Lieutenant",
+    "role": "company",
+    "rank_printed": "First Lieutenant",
+    "company": "K",
+    "note": "Regimental roster, July 1-3, 1863."
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 143,
+   "offset": 347711,
+   "quote": "First Lieutenant, Alexander Sweeney.",
+   "note": "The roster prints a mark before a name; the key printed under p. 143 of the roster reads '*Killed at Gettysburg. \u2020Wounded at Gettysburg. \u2021Captured at Gettysburg. **Killed in subsequent battle.' (the key's words for the double dagger differ from page to page; the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |). The unit is named by the roster heading (the last anchor), not by the quote, so the line is inferred. The roster is headed 'July 1, 2, 3, 1863' (the last anchor): the line carries that printed span for a man listed without an event; the 140th Pennsylvania (Third Brigade, First Division, Second Corps) reached the field on the morning of 2 July (Chapman, OR27-1-R090 p. 396, of the 57th New York: \"This brigade ... did not arrive on the scene of action until the morning of July 2\"; Fraser, R088 p. 395, dates the regiment's action to July 2), so the heading's 1 July holds no service of this man.",
+   "anchor": [
+    {
+     "text": "Wise captured at Gettysburg; all but latter died in prison. COMPANY K. Captain, William A. F. Stockton. \u2666Killed at Gettysburg. fWounded at Gettysburg. ^Captured at Gettysburg. **Killed in subsequent battle. THE HIGH WATER MARK ON CEMETERY HILL 143 First Lieutenant, Alexander Sweeney. Second Lieutenant, JWilliam B. Cook. First",
+     "offset": 347409
+    },
+    {
+     "text": "ROSTER. One Hundred and Fortieth Regiment, Pennsylvania Volunteers, July 1, 2, 3, 1863. FIELD AND STAFF OFFICERS.",
+     "offset": 329956
+    }
+   ],
+   "waive_rules": {
+    "NAME_TOKEN_MISREAD_HELD": "the anchor is the text layer's own: it prints \"JWilliam\" and the scan of the held volume (the PDF of us-2c-1d:0272, leaf 177, printed page 143) prints \"William\" there; the word is not what the line's value rests on (it is a misprint of the layer in a word of the passage, kept as printed by the layer)"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0375",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "asof_1july_vs_own_note",
+    "what_is_wrong": "as_of begins 1 July although the line's own note says the 140th Pennsylvania reached the field on the morning of 2 July and that the heading's 1 July 'holds no service of this man' (NOTE_DAY1_ARRIVAL pattern, DEC-QC18-DAY1; DEC-QC27B-ARRIVALLEDGER anchors the roster heading's span, so this is the declared convention colliding with the line's own sentence). The sentence that was added says one thing and as_of the opposite.",
+    "proposed_correction": "Either begin as_of on 1863-07-02 (printed span 1-3 July kept in the note) or drop 'holds no service of this man' and say that 1 July stands only as the roster heading's printed span (a waive_rules reason).",
+    "source_passage_evidence": "scan p.143 (leaf 177): 'First Lieutenant, Alexander Sweeney.' no mark; the company heading is at the foot of p.142 and the anchor holds it, as the other notes say; waiver verified ('\u2021William' printed on leaf 177)."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0379",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0379",
+   "unit_id": "us-2c-1d-cross-148pa",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "a full supply of new .58 caliber Springfield rifles",
+      "weapon_id": "springfield_model_unspecified",
+      "caliber_in": 0.58,
+      "share": "all",
+      "note": "no model year named; Beaver: \"the Regiment is supplied with the best arms in the world\""
+     }
+    ],
+    "exchange": "the Vincennes rifles of .69 caliber were replaced before 9 February 1863"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-02-09",
+   "source_id": "us-2c-1d:0273",
+   "printed_page": 74,
+   "offset": 167570,
+   "quote": "we were fortunate, prior to the 9th of February, in securing a full supply of new .58 caliber Springfield rifles, and 1 had the satisfaction of writing, on the 9th of February, 1863 : \"We have received new arms during the past week and T now have the satisfaction of knowing that the Regiment is supplied with the best arms in the world",
+   "note": "Beaver's own account; the date is the date of his letter. A comrade says the exchange was on 8 February (p. 627), the book's itinerary lists it under February 1863 (p. 16) and a Company I account puts it about the middle of April (p. 760): the book does not say that Company I's April exchange of 'our heavy rifles' for the .58 Springfield is the same event as the winter one, so the dates are carried as a conflict set (this line alternative A, before 9 February, with the comrade's 8 February and the itinerary's February as the same reading; the Company I line alternative B, about the middle of April) and no default is chosen; all are before 2 July 1863. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The text layer prints '1 had' and 'T now' in the quote where the page prints 'I had' and 'I now'.",
+   "anchor": [
+    {
+     "text": "as our Vincennes rifles were of .69 caliber, the same as the old Harper's Ferry musket",
+     "offset": 168088
+    }
+   ],
+   "conflict": {
+    "key": "us-2c-1d-cross-148pa|arms|springfield-exchange-date",
+    "alt": "A"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0379",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "note_overstates_source",
+    "what_is_wrong": "The note says 'a Company I account puts it about the middle of April (p. 760)'. The account (offset 1976733-1977070) says 'About the middle of April the paymaster paid us his first visit ... and a few days later our overcoats and dress coats were packed ... Our A tents were exchanged for the light shelter tent, and our heavy rifles for the lighter .58 caliber Springfield rifles': mid-April dates the paymaster's visit, the rifle exchange is 'a few days later'. The alternative B date of the conflict set is therefore stated more narrowly than printed.",
+    "proposed_correction": "Say 'a few days after about the middle of April (the paymaster's visit), p. 760'; check that the alternative-B line (us-2c-1d:0380) carries the same wording.",
+    "source_passage_evidence": "scan p.74 (leaf 96): 'prior to the 9th of February, in securing a full supply of new .58 caliber Springfield rifles ... on the 9th of February, 1863' and the quoted letter verified; p.627 'February 8th ... exchanged our clumsy guns for new Springfield rifles' (layer offset 1634598, header 628 follows) verified; itinerary p.16 'Equipped with Springfield rifles in lieu of condemned Vincennes' under 1863 February verified."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0462",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0462",
+   "unit_id": "us-2c",
+   "field": "commander",
+   "value": {
+    "name": "William Hays",
+    "rank": "Brigadier General",
+    "rank_printed": "General",
+    "order": 4,
+    "role": "commanding the corps",
+    "change": {
+     "event": "assumed_command",
+     "date": "1863-07-03"
+    }
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "us-2c-1d:0276",
+   "printed_page": 300,
+   "offset": 631429,
+   "quote": "and by an order, of that evening. General Caldwell was superseded by General Will- HANCOCK - GETTYSBURG. 30I iam Hays",
+   "printed_page_end": 301,
+   "supersedes": "us-2c-1d:0068",
+   "note": "Walker (1886), the corps historian, on the evening of 3 July: Hancock, wounded, \"sent a message to General Caldwell, requesting him to assume charge of the corps\"; Meade, however, \"to disturb the natural succession according to rank\", put William Hays in command by an order of that evening. The organization table's footnote (OR27-1 p. 157) names William Hays but breaks off and gives no date. The quotation runs across the page break (the running head of p. 301 stands in it; the OCR prints \"30I\").",
+   "anchor": [
+    {
+     "text": "the history of the Second Corps. That body of troops, Brigadier-General William Hays temporarily assigned to the command, remained through the 4th",
+     "offset": 645668
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0462",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "quote_not_as_printed",
+    "what_is_wrong": "The quote reads 'of that evening. General Caldwell was superseded' (the text layer's full stop); the scan of Walker p.300 prints a comma: 'by an order, of that even-ing, General Caldwell was superseded by General Will-'. The layer misprint is kept in an exact quote and the note, which does mention the '30I' head, is silent on it. Meaning is not changed.",
+    "proposed_correction": "Mark the quote ocr_corrected with the comma, or add to the note that the layer prints a full stop where the scan prints a comma. Value, pages 300-301, day (the section 'THE THIRD DAY', 'The 3d day of July broke in splendor', precedes) and supersession stand.",
+    "source_passage_evidence": "Walker, History of the Second Army Corps p.300-301, scan (PDF pages 338-339, 300 dpi): 'then, feeling himself grow faint with loss of blood, he sent a message to General Caldwell, requesting him to assume charge of the corps. It seemed best to General Meade, however, to disturb the natural succession according to rank, and by an order, of that evening, General Caldwell was superseded by General Will- / [p.301 head HANCOCK--GETTYSBURG. 301] iam Hays, whom we saw commanding a brigade of French's (Third) division ...'; anchor (later in the chapter, offset 645668) 'Brigadier-General William Hays temporarily assigned to the command'."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0397",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0397",
+   "unit_id": "us-2c-2d-webb-72pa",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "the regulation dress, after the zouave uniform was discarded",
+      "item_id": null,
+      "share": "all",
+      "note": "the passage says \"after a few months' experience\", not when; what the regulation coat was is not stated"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-12-01/1862-12-31",
+   "source_id": "us-2c-2d3d:0007",
+   "report_id": null,
+   "offset": 14889,
+   "printed_page": 12,
+   "quote": "It was no small satisfaction to both officers and men that, after a few months' experience, the zouave uniform was discarded for the regulation dress.",
+   "supersedes": "us-2c-2d3d:0378",
+   "note": "Banes (1876). This corrects the inferred line d_72pa_c: the monument address of 1891 shows a figure in Zouave dress, but Banes says the regiment gave up the Zouave uniform for the regulation dress within months of its formation, so a Zouave coat in July 1863 is not supported. The quote says 'the regiment' and the anchor names the Seventy-Second Pennsylvania; the line is inferred because the passage prints no day for the change and both bounds of as_of are declared. The days of as_of, 1 December 1861 (four months after the recruiting began on 3 August 1861, pp. 10-11) and 31 December 1862 (the outer bound in the year after), are declared bounds, not printed days.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "Neither bound is a printed date: the passage says 'after a few months' experience' (p. 12) and prints no day for the change; the start, 1 December 1861, is a declared bound four months after the 3 August 1861 on which the book has the recruiting of the regiment begin (pp. 10-11), and the end, 31 December 1862, the outer bound in the year after; both are declared, an inference, tier inferred."
+   },
+   "anchor": [
+    {
+     "text": "the capital. The Seventy-Second Pennsylvania, known in its",
+     "offset": 10746
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0397",
+    "sample": "pgs",
+    "verdict": "borderline",
+    "class": "note misdescribes the quote",
+    "what_is_wrong": "The note says 'The quote says \"the regiment\"'. The quoted sentence reads 'It was no small satisfaction to both officers and men that, after a few months' experience, the zouave uniform was discarded for the regulation dress'; it does not contain 'the regiment'. The attribution to the 72nd rests on the anchor (p. 10-11) and the paragraph around the quote, not on the quote.",
+    "proposed_correction": "Reword: 'The quote speaks of \"both officers and men\" of the regiment whose uniform the paragraph discusses (Baxter's men, the anchor names the Seventy-Second Pennsylvania); the line is inferred because ...'.",
+    "source_passage_evidence": "Banes p. 12: scan (pdf p. 18) head '12 HISTORY OF THE PHILADELPHIA BRIGADE.'; the sentence is on p. 12; 'Recruiting was commenced on the 3d of August, 1861' on pp. 10-11. The note's sentence 'The quote says \"the regiment\"' is not what the quote says (its words are 'both officers and men')."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0357",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0357",
+   "unit_id": "us-3c-1d-ward-2ussharpshooters",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "the Sharps rifles",
+      "weapon_id": "sharps_rifle_m1859",
+      "note": "The passage names \"Sharps\" rifles of 52 caliber and does not name the year of the pattern; the catalogue has one Sharps rifle, the .52 of 1859, and the mapping to it is the catalogue's, not the source's. Inferred for 2 July 1863: no later change of arm is named in the book."
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "us-3c-1d:0333",
+   "report_id": null,
+   "offset": 407713,
+   "quote": "Returning again to Fredericksburg they exchanged their well used Colts for the Sharps rifles.",
+   "derived_from": [
+    "us-3c-1d:0356"
+   ],
+   "note": "Inferred from the exchange of 1862 and from Berdan's report, which speaks of \"about 450 rifles\" for the two regiments (OR27-1-R149 p. 516). The book says nothing of the arm of the 2d Regiment on 2 July itself.",
+   "printed_page": 163
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0357",
+    "sample": "pgs",
+    "verdict": "defect",
+    "class": "note states what the passage does not say",
+    "what_is_wrong": "value.note says 'The passage names \"Sharps\" rifles of 52 caliber'. The quoted sentence (p. 163, the 2d Regiment's return to Fredericksburg) names no caliber and nothing on p. 163 does; '52 caliber' is printed only for the Sharps rifle in general (pp. 5-6) and for the 1st Regiment's new arms (p. 75). The parent line us-3c-1d:0356 carries the same sentence.",
+    "proposed_correction": "value.note: 'The passage names \"the Sharps rifles\" and no caliber or year of the pattern; the book prints 52 caliber for the Sharps rifle of the sharpshooters at pp. 5-6 and for the 1st Regiment's rifles at p. 75; the catalogue has one Sharps rifle, the .52 of 1859, and the mapping to it is the catalogue's.' Same correction in us-3c-1d:0356.",
+    "source_passage_evidence": "Stevens p. 163: scan (pdf p. 219) head 'IN THE ARMY OF THE POTOMAC. 163'; the exchange sentence is on p. 163 before the p. 164 head. The value.note's sentence 'The passage names \"Sharps\" rifles of 52 caliber' is not true of this passage: the quote and its page print 'the Sharps rifles' and no caliber; '52 caliber' is printed only at p. 5-6 and p. 75 (1st Regiment). Berdan's 'about 450 rifles' is in OR27-1 p. 516 as the note says."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0390",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0390",
+   "unit_id": "us-3c-1d-graham-141pa",
+   "field": "strength",
+   "value": {
+    "low": 270,
+    "high": 270,
+    "men": "enlisted_only",
+    "officers": 13,
+    "scope": "regiment, \"For duty\" in the adjutant's return of 30 June 1863",
+    "row": [
+     13,
+     270,
+     3,
+     273
+    ],
+    "row_columns": [
+     "officers_for_duty",
+     "enlisted_for_duty",
+     "enlisted_extra_duty",
+     "enlisted_present_total"
+    ],
+    "identity": {
+     "sum": [
+      1,
+      2
+     ],
+     "equals": 3
+    },
+    "label_read": "return of 30 June (second column): officers For duty 13; enlisted For duty 270, Extra duty 3, Total present 273"
+   },
+   "basis": "present_for_duty",
+   "tier": "inferred",
+   "as_of": "1863-06-30",
+   "source_id": "us-3c-1d:0375",
+   "report_id": null,
+   "offset": 500284,
+   "quote": "The Adjutant's returns give the strength of the Regiment as follows, which for the sake of comparison are placed alongside those of April",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 130,
+    "dpi": 300
+   },
+   "checks": [
+    "enlisted for duty 270 plus extra duty 3 is the printed total present 273"
+   ],
+   "note": "Craft (1885) p. 112, the return printed after \"The Adjutant's returns give the strength of the Regiment as follows\"; the OCR scrambles the table, so the figures were read from the scan (pdf page 130) and checked: 270 + 3 = 273. That reading was made when the line was entered; no scan of Craft is held now and no crop of it is stored (the volume is held as text only), and the text layer corroborates the figures 270 and 13 but scrambles the table. The column of 30 April has 477 enlisted men for duty, 7 on extra duty, 19 sick, 3 in arrest, 506 present, and 25 officers for duty. The absent and aggregate cells of the enlisted table are printed in worn type (absent 263 or 287, aggregate 560 or 536) and are not entered. The quote prints only 'the Regiment' of the book, which is the regiment's own history; an anchor (an earlier passage of the book) prints its name, 'One Hundred Forty First Pennsylvania Volunteers', but stands far from the quote, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "Colonel Watkins of the One Hundred Forty First Pennsylvania Volunteers, was also severely wounded while nobly urging his men forward",
+     "offset": 369182
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0390",
+    "sample": "chg",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "The table row (13 officers for duty; 270 enlisted for duty, 3 extra duty, 273 present, column of 30 June) is stated to be read from 'the scan (pdf page 130)' of Craft p.112, image_row, 300 dpi, but no scan of Craft's History of the 141st Pennsylvania is held (only tmp/kit-us-3c-1d/lib/historyofonehund00craf text; not in qc25/HELD-INVENTORY.json; archive.org data host ia800409 refused by the session proxy, 403), no crop is stored (not in digit-scan-record.json), and the text layer scrambles the table. Which column is 30 June and whether 273 is the printed total cannot be re-read; 270 + 3 = 273 holds. Not guessed. The FP4 readers ruled the sibling lines the same way.",
+    "proposed_correction": null,
+    "source_passage_evidence": "Craft text layer offset 500284 only; no scan."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0392",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0392",
+   "unit_id": "us-3c-1d-graham-141pa",
+   "field": "strength",
+   "value": {
+    "low": 273,
+    "high": 273,
+    "men": "enlisted_only",
+    "officers": 13,
+    "scope": "regiment, all present (for duty and on extra duty) in the adjutant's return of 30 June 1863",
+    "row": [
+     13,
+     270,
+     3,
+     273
+    ],
+    "row_columns": [
+     "officers_for_duty",
+     "enlisted_for_duty",
+     "enlisted_extra_duty",
+     "enlisted_present_total"
+    ],
+    "identity": {
+     "sum": [
+      1,
+      2
+     ],
+     "equals": 3
+    },
+    "label_read": "return of 30 June (second column): officers For duty 13; enlisted For duty 270, Extra duty 3, Total present 273"
+   },
+   "basis": "aggregate_present",
+   "tier": "inferred",
+   "as_of": "1863-06-30",
+   "source_id": "us-3c-1d:0375",
+   "report_id": null,
+   "offset": 500284,
+   "quote": "The Adjutant's returns give the strength of the Regiment as follows, which for the sake of comparison are placed alongside those of April",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 130,
+    "dpi": 300
+   },
+   "checks": [
+    "enlisted for duty 270 plus extra duty 3 is the printed total present 273"
+   ],
+   "note": "Craft (1885) p. 112, the return printed after \"The Adjutant's returns give the strength of the Regiment as follows\"; the OCR scrambles the table, so the figures were read from the scan (pdf page 130) and checked: 270 + 3 = 273. That reading was made when the line was entered; no scan of Craft is held now and no crop of it is stored (the volume is held as text only), and the text layer corroborates the figures 270 and 13 but scrambles the table. The column of 30 April has 477 enlisted men for duty, 7 on extra duty, 19 sick, 3 in arrest, 506 present, and 25 officers for duty. The absent and aggregate cells of the enlisted table are printed in worn type (absent 263 or 287, aggregate 560 or 536) and are not entered. The quote prints only 'the Regiment' of the book, which is the regiment's own history; an anchor (an earlier passage of the book) prints its name, 'One Hundred Forty First Pennsylvania Volunteers', but stands far from the quote, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "Colonel Watkins of the One Hundred Forty First Pennsylvania Volunteers, was also severely wounded while nobly urging his men forward",
+     "offset": 369182
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0392",
+    "sample": "chg",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "Same row and same reason as us-3c-1d:0390 (value 273 'aggregate_present', image_row, pdf page 130 not held, no crop stored). Nothing re-readable; not guessed.",
+    "proposed_correction": null,
+    "source_passage_evidence": "as us-3c-1d:0390"
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0394",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0394",
+   "unit_id": "us-3c-1d-graham-63pa",
+   "field": "strength",
+   "value": {
+    "low": 295,
+    "high": 295,
+    "men": "officers_and_men",
+    "officers": 20,
+    "enlisted": 275,
+    "scope": "the book says the number carried into action is not recorded",
+    "note": "the book gives no date of the rolls; the next sentence reads \"The number, actually carried into action at the Battle of Gettysburg is not recorded\""
+   },
+   "basis": "present_for_duty",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "us-3c-1d:0378",
+   "report_id": null,
+   "offset": 473396,
+   "quote": "show that there were twenty officers and two hundred and seventy-five men reported for duty",
+   "note": "Under the Red Patch (1908) p. 196 (the chapter on Gettysburg); the OCR prints \"seventy-live\" and \"dvity\". The regiment's losses given in the next sentence (1 killed, 3 officers and 26 men wounded, 4 missing, 34) are those of the return. The quote prints no unit; the book is the regiment's own history, and the sentence's own subject, 'The rolls of the Sixty-third', stands immediately before the quoted words (the quote begins at 'show that'), and an anchor (an earlier passage of the book) prints 'The Sixty-third Pennsylvania'; the line is inferred because the quote is cut after the unit's name. as_of is 2 to 3 July: an undated state or tenure of the unit in the battle takes the days the unit was in action, 2 and 3 July (its own reports and Birney's begin the fighting on the morning of 2 July; the siblings of the same sentence, e.g. ME-GB-1898 p. 151-152, are 2 to 3 July). The scan (pdf page 224 of the volume, read at 300 dpi) prints seventy-five and duty, and the quote is corrected from it (two damaged words: the plain ocr_corrected mode).",
+   "anchor": [
+    {
+     "text": "day's fight, says : \"The Sixty-third Pennsylvania and the Fortieth New York suffered the most of any. The gallant Hays",
+     "offset": 375836
+    },
+    {
+     "text": "and two hundred and seventy-live men reported for dvity. The number, actually carried into action at the Battle of Gettysburg is not recorded.",
+     "offset": 473439
+    }
+   ],
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 224,
+    "dpi": 300
+   },
+   "printed_page": 196
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0394",
+    "sample": "pgs",
+    "verdict": "defect",
+    "class": "ocr_corrected number word without image_read crop",
+    "what_is_wrong": "The corrected token 'seventy-five' (layer 'seventy-live') is a spelled number that the line states (enlisted 275, low/high 295). Contract: a number word of the line corrected on the scan needs image_read with kind 'numberword', a 300 dpi crop under digit-reads/ and a 'corrected' digit-scan-record entry. The line has none (only {'pdf_page':224,'dpi':300}); digit-scan-record us-3c-1d:0394 says verdict 'agree', numbers []. This is the open FP3-U family 'ocr_corrected quote without image_read'.",
+    "proposed_correction": "Add image_read (pdf_page 224, 300 dpi, crop of the 'two hundred and seventy-five men reported for duty' line, ocr_reading 'seventy-live', printed_reading 'seventy-five', changes [{ocr:'seventy-live',printed:'seventy-five',kind:'numberword'}]) and a matching digit-scan-record 'corrected' entry; keep the note's statement of 'dvity'/'duty'.",
+    "source_passage_evidence": "Hays p. 196: scan (pdf p. 224) head '196 UNDER THE RED PATCH'; scan prints 'twenty officers and two hundred and seventy-five men reported for duty' (layer 'seventy-live', 'dvity'). The quote is ocr_corrected and the value (275, 295) rests on the corrected number word 'seventy-five', but the line carries only an 'image' block: no image_read, no 300 dpi crop under digit-reads/ and the digit-scan-record entry for the line reads verdict 'agree', numbers [] (no correction); the quote's correction is stated only in the note."
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0243",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0243",
+   "unit_id": "us-5c-1d-vincent-83pa",
+   "field": "dress",
+   "kit_field": "trousers",
+   "value": {
+    "items": [
+     {
+      "printed": "pants (blue)",
+      "item_id": null,
+      "share": "most",
+      "note": "the uniform of McLane's Erie Regiment of April 1861, the three months' regiment from which the 83rd drew; the print says \"nearly all the companies\" wore it before the departure (p. 21)"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-04-25/1861-04-29",
+   "source_id": "us-5c:0214",
+   "report_id": null,
+   "offset": 30011,
+   "quote": "nearly all the companies were clad in a handso.me uniform, consisting of a blue jacket and pants and a shirt of yellow flannel.",
+   "note": "Judson (1865), chapter I, 'McLane's Erie Regiment. Its organization at Camp Wayne': the uniform made at Erie before the regiment left for Pittsburgh, 'a sort of compromise between the Zouave and the regular uniform'. The passage is of the three months' regiment of April 1861 (the chapter speaks of 'the three months service' and 'when we came to organize and drill the men of the Eighty-Third'), not of the three-year 83rd Pennsylvania, whose organization is the next chapter; it says nothing of what the 83rd wore on 1 to 3 July 1863, and the line records only the first uniform of the Erie regiment. as_of is 25 to 29 April 1861: the call was on the 21st of April, twelve hundred men had come in four days later, the vote for colonel was on the 27th, and the regiment left for Pittsburgh the day after the informal muster (28th (read on the scan, p. 22, at 300 dpi: 'On the 28th we were informally mustered in by Lieut. Col. Grant, and on the next day ... we took the cars for Pittsburgh'; the regiment arrived at Pittsburgh early on the 30th)), so the uniform was made between the gathering and the departure ('before the day of our departure', p. 21); the end of the window is the day of departure, 29 April. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The sentence that carries the passage reads \"before the day of our departure, nearly all the companies were clad in a hand- so.me uniform, consisting of a blue jacket and pants and a shirt of yellow flannel\" (the text layer prints \"so.me\" for \"some\"); the share is therefore \"most\", of the companies. The quote joins \"hand-\" and \"so.me\" across the line end as the text layer prints them (\"handso.me\"); it begins at \"nearly all the companies\", the words that carry the share.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The window 25 to 29 April 1861 is computed from the chapter: the call of 21 April and twelve hundred men assembled four days later, the vote for colonel on 27 April (p. 21); the informal muster on the 28th and the departure for Pittsburgh 'on the next day', 29 April (p. 22, read on the scan); the uniform was made 'before the day of our departure' (p. 21), so the end is the day of departure. No bound is a day token beside the quote."
+   },
+   "anchor": [
+    {
+     "text": "before the day of our departure,",
+     "offset": 29972
+    }
+   ],
+   "printed_page": 21
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0243",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "value_adds_colour",
+    "what_is_wrong": "value.printed is 'pants (blue)'; the sentence prints 'a blue jacket and pants and a shirt of yellow flannel', where 'blue' may govern the jacket only. Neither value.note nor the note says that the colour of the pants is a reading of the adjective.",
+    "proposed_correction": "Print 'pants' and put in value.note that 'blue' is read as governing both garments (or leave the colour out).",
+    "source_passage_evidence": "scans p.21 (leaf 19 of historyofeightyt00judso.pdf) and p.22 (leaf 20) read by eye: 'took place on the 21st of April. In four days ... twelve hundred strong', 'a vote was taken ... on the 27th', 'before the day of our departure, nearly all the companies were clad in a handsome uniform, consisting of a blue jacket and pants and a shirt of yellow flannel'; p.22 'On the 28th we were informally mustered in by Lieut. Col. Grant, and on the next day ... we took the cars for Pittsburgh ... On arriving at Pittsburgh, early the next morning'; layer offset 45160 'the three months service ... organize and drill the men of the Eighty-Third'."
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0292",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0292",
+   "unit_id": "us-5c-2d-weed-140ny",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "the new zouave [uniforms] ... this style of [uniform]",
+      "item_id": null,
+      "note": "'This style of' uniform is the 'new zouave' uniform of the sentence before; no other garment is named for the 140th and no word of share is printed. The text layer prints 'imiforms' for 'uniforms'."
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-06-03",
+   "source_id": "us-5c:0216",
+   "report_id": null,
+   "offset": 239375,
+   "quote": "The One Hundred and Fortieth New York were likewise accorded the honor of wearing this style of",
+   "note": "Brainard (1915), history of the 146th New York, chapter 'From Falmouth to Frederick', p. 92: 'On June third occurred an event of great importance in the history of our regiment. That day we received the new zouave [uniforms] ... The One Hundred and Fortieth New York were likewise accorded the honor of wearing this style of [uniform], which had been so notably distinguished by the famous [Duryea] Zouaves' (the text layer prints 'imiforms', 'imiform' and 'Dtuyea'; the scan was not read, so the quote stops before the garbled word). A statement about the 140th by the writer of a sister regiment of the same brigade (Weed's), not by the 140th itself; it dates the issue to 3 June of the year of the chapter and states no garment but the zouave uniform. The year is not printed in the sentence: the chapter opens with the remainder of the month of May, 1863 after Chancellorsville and the 20 May transfers and Weed's appointment precede the passage (inferred). The description that follows (baggy blue trousers, red fez with a white turban worn for dress parade, a red sash, white leggings) is the 146th's own uniform: it is not entered for the 140th. Found by the precision search of all held texts for the (140th New York, dress) pair ; it replaces the Cribben (1911) p. 58 entry, whose passage names the regiments and no garment.",
+   "anchor": [
+    {
+     "text": "On June third occurred an event of great importance in the history of our regiment.",
+     "offset": 239171
+    },
+    {
+     "text": "That day we received the new zouave",
+     "offset": 239270
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-06-03",
+     "offset": 239171,
+     "text": "On June third occurred an event of great importance in the history of our regiment.",
+     "context": {
+      "offset": 229479,
+      "text": "Army of Northern Virginia that lasted throughout the remainder of the month of May, 1863."
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0292",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "day_of_other_unit",
+    "what_is_wrong": "as_of is the single day 3 June 1863 and the note says the sentence 'dates the issue to 3 June'. Brainard prints 'On June third ... That day we received the new zouave uniforms' of the 146th; of the 140th the sentence says only 'were likewise accorded the honor of wearing this style of uniform' and prints no day for the 140th's issue. The day belongs to the 146th.",
+    "proposed_correction": "Say that 3 June is the 146th's issue day and the 140th's is not printed (as_of a bound beginning 3 June with a declared end, or inferred 3 June with that sentence in the note).",
+    "source_passage_evidence": "layer offset 239171-239500: 'On June third occurred an event of great importance in the history of our regiment. That day we received the new zouave imiforms ... The One Hundred and Fortieth New York were likewise accorded the honor of wearing this style of imiform'; header '92 146th Regiment' at offset 238843 so p.92 holds the passage (printed_page is absent from the line); scan not held (us-5c:0216 not in HELD-INVENTORY.json), the note says so."
+   }
+  ]
+ },
+ {
+  "id": "us-cav:0309",
+  "line": {
+   "type": "evidence",
+   "id": "us-cav:0309",
+   "unit_id": "us-cav-2d-mcintosh-1ma",
+   "field": "strength",
+   "value": {
+    "low": 300,
+    "high": null,
+    "men": "not_stated",
+    "scope": "the regiment, altogether",
+    "text_figure": "altogether a little more than three hundred men",
+    "note": "a little more than: a lower bound only; no upper end is stated"
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-06-17",
+   "source_id": "us-cav:0001",
+   "report_id": null,
+   "printed_page": 152,
+   "offset": 350066,
+   "quote": "and altogether a little more than three hundred men",
+   "hedge": {
+    "word": "more than",
+    "bound": "lower"
+   },
+   "note": "Crowninshield, History of the First Regiment of Massachusetts Cavalry Volunteers (1891), p. 152, in the narrative of the action at Aldie (17 June 1863), under the side-head 'Number engaged at Aldie': 'the regiment had four squadrons, eight companies, and altogether a little more than three hundred men, nearly all of whom were well-trained and efficient.' The quoted words give the figure; the regiment, the four squadrons and the eight companies stand in the words before them, which the text layer interleaves with the side-head, so the line is inferred. The address of Major Davis (p. 477) gives another figure, 294, for the comrades engaged in the action.",
+   "distinct_basis": "'Altogether a little more than three hundred men' (p. 152) is the regiment at Aldie with its four squadrons; the 294 of the address (p. 477) are the comrades 'representing eight companies of the regiment engaged in the action': two quantities of one regiment on one day, carried as separate lines and not as rival values of one quantity."
+  },
+  "first_readings": [
+   {
+    "id": "us-cav:0309",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_false_sidehead",
+    "what_is_wrong": "The note says the words stand 'under the side-head \"Number engaged at Aldie\"'. The scan of p.152 prints the side-head 'Number engaged.' beside 'At Aldie the regiment had four squadrons, - eight companies, - and altogether a little more than three hundred men'; the words 'at Aldie' are the sentence's own, not part of a side-head (the layer prints 'Number ^^ Aldic ... engaged-', the side-head split around the first words of the sentence). The page prints no 'Number engaged at Aldie'.",
+    "proposed_correction": "Say: under the side-head 'Number engaged.' (the words 'At Aldie the regiment had four squadrons' are the sentence's own).",
+    "source_passage_evidence": "scan p.152 (leaf 242 of historyoffirstre00crow.pdf) read by eye: margin 'Number engaged.' left of 'At Aldie the regiment had four squadrons, - eight companies, - and altogether a little more than three hundred men, nearly all of whom were well-trained and efficient.'; layer offset 350066."
+   }
+  ]
+ }
+]
