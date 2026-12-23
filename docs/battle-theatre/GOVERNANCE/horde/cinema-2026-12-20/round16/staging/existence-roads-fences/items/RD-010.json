@@ -1,0 +1,60 @@
+{
+ "result": "documented",
+ "summary": "The Hagerstown road west of the borough is named by two Union reports as the road on which brigades formed on 1 July 1863.",
+ "records": [
+  {
+   "source_id": "OR27-1-R057",
+   "locator": "printed p. 320",
+   "quote": [
+    "Line of battle by brigade -was immediately formed in the Hagerstown road"
+   ],
+   "event_or_date": "1863-07-01 10-11 a. m. (1 1/4 miles west of Gettysburg)",
+   "supports": "the Hagerstown road existed 1 1/4 miles west of Gettysburg on 1 July 1863",
+   "tier": "documented",
+   "verify": {
+    "mode": "or27",
+    "report": "OR27-1-R057",
+    "page": 320
+   },
+   "source": "Official Records, Ser. I vol. 27 pt. 1, report R057: Col. Theodore B. Gates, 20th New York State Militia, Brandy Station, 30 Jan 1864",
+   "source_kind": "primary (participant report)"
+  },
+  {
+   "source_id": "OR27-1-R060",
+   "locator": "printed pp. 326-327",
+   "quote": [
+    "debouching about a mile southwest of Gettysburg on the Hagerstown road, where it formed in line of battle, at 10.30 a. m."
+   ],
+   "event_or_date": "1863-07-01 10.30",
+   "supports": "the Hagerstown road existed south-west of Gettysburg on 1 July 1863",
+   "tier": "documented",
+   "verify": {
+    "mode": "or27",
+    "report": "OR27-1-R060",
+    "page": 327
+   },
+   "source": "Official Records, Ser. I vol. 27 pt. 1, report R060: Lieut. Col. George F. McFarland, 151st Pennsylvania, 15 Mar 1864",
+   "source_kind": "primary (participant report)"
+  }
+ ],
+ "patch_period_note": "Stood in July 1863: named as the Hagerstown road, west of Gettysburg, on which Union brigades formed line of battle at 10-10.30 a. m. on 1 July 1863 (OR27-1-R057 p. 320; OR27-1-R060 pp. 326-327). The record's own note already states that the NPS Fairfield road of the ten-road list and the 1st Corps Hagerstown road are the same road.",
+ "scope_note": "Covers the road west of the borough; West Middle Street inside the borough is not addressed.",
+ "id": "RD-010",
+ "klass": "road",
+ "register_entry": "EG-0964",
+ "gate_item": "Q03/Q03.3/object/RD-010",
+ "name": "Hagerstown Road (Fairfield Road of the ten-road list; Nicholson's Gap Road), with West Middle Street in the borough",
+ "registry_file": "docs/basemap1863/features/roads-rail-water/roads.geojson",
+ "gate_check_before": {
+  "basis": null,
+  "problems": [
+   "no statement that it stood in July 1863 (no build date, no record, a note without a date)"
+  ]
+ },
+ "evidence_class": "primary report or dispatch (Official Records)",
+ "gate_check_after": {
+  "basis": "the registry note states it for 1863: built 1749 as Nicholson's Gap Road; ran generally west from the centre of town, ",
+  "problems": [],
+  "simulated_with": "tools/bt/gates/q03_structures.py start_basis on the patched properties (the schedule check is separate and stays false until R16-3)"
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "result": "documented",
+ "summary": "The Mummasburg road north-west of the borough is named in the reports of Howard, Rodes and Schurz for 1 July 1863.",
+ "records": [
+  {
+   "source_id": "OR27-1-R243",
+   "locator": "printed p. 703",
+   "quote": [
+    "the vertex being near the Mummasburg road"
+   ],
+   "event_or_date": "1863-07-01",
+   "supports": "the Mummasburg road existed and marked the junction of the First and Eleventh Corps lines on 1 July 1863",
+   "tier": "documented",
+   "verify": {
+    "mode": "or27",
+    "report": "OR27-1-R243",
+    "page": 703
+   },
+   "source": "Official Records, Ser. I vol. 27 pt. 1, report R243: Maj. Gen. Oliver O. Howard",
+   "source_kind": "primary (participant report)"
+  },
+  {
+   "source_id": "OR27-2-R506",
+   "locator": "printed p. 552",
+   "quote": [
+    "Mummasburg road, which crossed the ridge at the base of the hill I held"
+   ],
+   "event_or_date": "1863-07-01",
+   "supports": "the Mummasburg road crossed Oak Ridge on 1 July 1863",
+   "tier": "documented",
+   "verify": {
+    "mode": "or27",
+    "report": "OR27-2-R506",
+    "page": 552
+   },
+   "source": "Official Records, Ser. I vol. 27 pt. 2, report R506: Maj. Gen. R. E. Rodes",
+   "source_kind": "primary (participant report)"
+  },
+  {
+   "source_id": "OR27-1-R253",
+   "locator": "printed p. 728",
+   "quote": [
+    "returned to the Mummasburg road, where I discovered that General Barlow"
+   ],
+   "event_or_date": "1863-07-01",
+   "supports": "the Mummasburg road was Schurz's station on 1 July 1863",
+   "tier": "documented",
+   "verify": {
+    "mode": "or27",
+    "report": "OR27-1-R253",
+    "page": 728
+   },
+   "source": "Official Records, Ser. I vol. 27 pt. 1, report R253: Maj. Gen. Carl Schurz",
+   "source_kind": "primary (participant report)"
+  }
+ ],
+ "patch_period_note": "Stood in July 1863: named in the reports of Howard (OR27-1-R243 p. 703), Rodes (OR27-2-R506 p. 552) and Schurz (OR27-1-R253 p. 728) as the road near which the First and Eleventh Corps lines met and which crossed Oak Ridge on 1 July 1863. Laid out 1769 (NPS-CLI-FD p. 36, as already cited).",
+ "id": "RD-009",
+ "klass": "road",
+ "register_entry": "EG-0964",
+ "gate_item": "Q03/Q03.3/object/RD-009",
+ "name": "Mummasburg Road",
+ "registry_file": "docs/basemap1863/features/roads-rail-water/roads.geojson",
+ "gate_check_before": {
+  "basis": null,
+  "problems": [
+   "no statement that it stood in July 1863 (no build date, no record, a note without a date)"
+  ]
+ },
+ "evidence_class": "primary report or dispatch (Official Records)",
+ "gate_check_after": {
+  "basis": "the registry note states it for 1863: laid out 1769 and part of the Shippensburg-Baltimore Road; crosses Oak Ridge and",
+  "problems": [],
+  "simulated_with": "tools/bt/gates/q03_structures.py start_basis on the patched properties (the schedule check is separate and stays false until R16-3)"
+ }
+}

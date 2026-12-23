@@ -1,0 +1,88 @@
+[
+ {
+  "source_id": "OR27",
+  "locator": "Official Records Ser. I vol. 27 pts 1-3 (tmp/library/or27, 3 files): 3 files, 11369030 bytes; regex /(Codori|Trostle|Klingel|Rogers|Spangler|Bliss|McMillan|Weikert|Wigert)[^.]{0,160}(worm|rail|stone and rider|stone wall|fence)/i over whitespace-collapsed, hyphen-joined text (fence near the farms of the 27 fence lines)",
+  "date_searched": "2026-12-23",
+  "hits": 0,
+  "items": [
+   "FENCES"
+  ],
+  "result": "negative",
+  "note": "0 hits"
+ },
+ {
+  "source_id": "STATE-AND-BOOKS",
+  "locator": "state volumes and regimental/campaign books (tmp/library/misc, law2, law3, ws9 books, web/retry): 116 files, 115097577 bytes; regex /(Codori|Trostle|Klingel|Rogers|Spangler|Bliss|McMillan|Weikert|Wigert)[^.]{0,160}(worm|rail|stone and rider|stone wall|fence)/i over whitespace-collapsed, hyphen-joined text (fence near the farms of the 27 fence lines)",
+  "date_searched": "2026-12-23",
+  "hits": 9,
+  "items": [
+   "FENCES"
+  ],
+  "result": "found",
+  "note": "9 mechanical hits; richest files: ws9/prior/NY-GB-1902-v3__cu31924052145475_djvu.txt (1); ws9/OR-25-1__warofrebellionco0025unit_djvu.txt (1); ws9/NJ-TOOMBS-1888__newjerseytroopsi00toom_djvu.txt (1). A fence word within 160 characters of one of the nine farm names; the hits were NOT each read. The fence types come from the Record of Treatment installations parsed in rot_fence_installations.json (next rows); only FN-0193 carries a quoted record."
+ },
+ {
+  "source_id": "COUNTY-AND-TOWN",
+  "locator": "county and town histories and personal accounts (tmp/library/town except the newspapers, conflicts): 75 files, 83321803 bytes; regex /(Codori|Trostle|Klingel|Rogers|Spangler|Bliss|McMillan|Weikert|Wigert)[^.]{0,160}(worm|rail|stone and rider|stone wall|fence)/i over whitespace-collapsed, hyphen-joined text (fence near the farms of the 27 fence lines)",
+  "date_searched": "2026-12-23",
+  "hits": 4,
+  "items": [
+   "FENCES"
+  ],
+  "result": "found",
+  "note": "4 mechanical hits; richest files: conflicts/C-039/walker-1886_djvu.txt (2); town/LOSSING-FIELDBOOK-V3/picfieldbook03lossrich_djvu.txt (1); conflicts/C-032/rightflankat00rawl_djvu.txt (1). A fence word within 160 characters of one of the nine farm names; the hits were NOT each read. The fence types come from the Record of Treatment installations parsed in rot_fence_installations.json (next rows); only FN-0193 carries a quoted record."
+ },
+ {
+  "source_id": "NEWSPAPERS",
+  "locator": "Adams Sentinel (1850-1863, incl. every 1863 weekly of ws9) and Gettysburg Compiler (1857-1862) page texts: 90 files, 21335801 bytes; regex /(Codori|Trostle|Klingel|Rogers|Spangler|Bliss|McMillan|Weikert|Wigert)[^.]{0,160}(worm|rail|stone and rider|stone wall|fence)/i over whitespace-collapsed, hyphen-joined text (fence near the farms of the 27 fence lines)",
+  "date_searched": "2026-12-23",
+  "hits": 1,
+  "items": [
+   "FENCES"
+  ],
+  "result": "found",
+  "note": "1 mechanical hits; richest files: town/GBG-COMPILER-OTHER/gettysburg-compiler-1859-04-25_djvu.txt (1). A fence word within 160 characters of one of the nine farm names; the hits were NOT each read. The fence types come from the Record of Treatment installations parsed in rot_fence_installations.json (next rows); only FN-0193 carries a quoted record."
+ },
+ {
+  "source_id": "NPS",
+  "locator": "National Park Service texts (tmp/library/web/nps: CLR, CLI, HSR, GMP, boundary and design reports): 116 files, 16287340 bytes; regex /(Codori|Trostle|Klingel|Rogers|Spangler|Bliss|McMillan|Weikert|Wigert)[^.]{0,160}(worm|rail|stone and rider|stone wall|fence)/i over whitespace-collapsed, hyphen-joined text (fence near the farms of the 27 fence lines)",
+  "date_searched": "2026-12-23",
+  "hits": 440,
+  "items": [
+   "FENCES"
+  ],
+  "result": "found",
+  "note": "440 mechanical hits; richest files: web/nps/NPS-CLR-ROT-V1/NPS-CLR-ROT-V1.txt (304); web/nps/NPS-CLI-PCB/NPS-CLI-PCB.txt (40); web/nps/NPS-CLI-ERR/NPS-CLI-ERR.txt (29). A fence word within 160 characters of one of the nine farm names; the hits were NOT each read. The fence types come from the Record of Treatment installations parsed in rot_fence_installations.json (next rows); only FN-0193 carries a quoted record."
+ },
+ {
+  "source_id": "NPS-CLR-ROT-V1 and V2",
+  "locator": "Record of Treatment Vols. I and II: 215 fence/wall installation headings parsed (rot_fence_installations.json): GIS IDs, pdf pages, stated lengths, the sentences naming the 1863 documentation",
+  "date_searched": "2026-12-23",
+  "result": "found",
+  "items": [
+   "FN-0193"
+  ],
+  "note": "Each installation names its field boundary and GIS ID, never an OSM way; one length-and-farm match was accepted at tier inferred (FN-0193), 26 lines could not be tied to an installation (see items/FN-*.json: rot_candidates_same_farm)."
+ },
+ {
+  "source_id": "NPS-CLR-ROT drawings 1A-25A / 1B-25B",
+  "locator": "vector sheets pdf p. 438-471+ (Vol. I), Vol. II drawings",
+  "date_searched": "2026-12-23",
+  "result": "not_read",
+  "note": "the sheets draw the rebuilt fences by symbol (worm, post and rail, wire, stone); they were not georeferenced to the OSM lines. This is the route by which more lines could be typed."
+ },
+ {
+  "source_id": "NPS GIS (fence layer with GIS IDs) / OSM way table",
+  "locator": "NPS GETT GIS files",
+  "date_searched": "2026-12-23",
+  "result": "not_read",
+  "note": "not held"
+ },
+ {
+  "source_id": "NPS-TREAT-2004",
+  "locator": "Treatment Philosophy p. 69 (fence rule)",
+  "date_searched": "2026-12-23",
+  "result": "not_read",
+  "note": "not held; NPS-TPG-COMMEM (commemorative treatment philosophy, held) prints that recent rehabilitation \"prioritized 1863 fence lines\" and that the Park Commission erected wood rail fences along 1863 fence lines"
+ }
+]

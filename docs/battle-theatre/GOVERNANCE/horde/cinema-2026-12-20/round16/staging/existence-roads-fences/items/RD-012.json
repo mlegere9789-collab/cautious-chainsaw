@@ -1,0 +1,43 @@
+{
+ "result": "documented",
+ "summary": "The same NPS CLR passage prints that the farm lane later known as Herr's Ridge Road, from the Hagerstown Road north across the Chambersburg Pike and the Mummasburg Road, existed by the 1850s.",
+ "records": [
+  {
+   "source_id": "NPS-CLR-1STDAY",
+   "locator": "pdf p. 39 (printed p. 17), right column",
+   "quote": [
+    "Along the second major ridge west of Gettysburg was a farm lane later known as Herr’s Ridge Road, which extended from Hagerstown Road north across Chambersburg Pike and Mummasburg Road. These roads, which existed by the 1850s, probably originated early in the agricultural settlement of the region in the eighteenth century."
+   ],
+   "event_or_date": "pre-1863 (the 1850s at the latest)",
+   "supports": "the farm lane that became Herr's Ridge Road existed by the 1850s (documented for \"by the 1850s\")",
+   "tier": "documented",
+   "verify": {
+    "mode": "pdfcols",
+    "pdf_page": 39
+   },
+   "source": "Cultural Landscape Report for First Day - Union 1st Corps Battlefield, Gettysburg NMP (Auwaerter, NPS Olmsted Center / SUNY ESF, 2021)",
+   "source_kind": "secondary (NPS cultural landscape report)"
+  }
+ ],
+ "built": "pre-1863 (existed by the 1850s as a farm lane; NPS-CLR-1STDAY pdf p. 39)",
+ "patch_period_note": "Stood in July 1863 as a farm lane (the name Herr's Ridge Road is later): existed by the 1850s, running from the Hagerstown Road north across the Chambersburg Pike and the Mummasburg Road (NPS-CLR-1STDAY pdf p. 39). The 1895 cession of 2,000 feet of it to the park is already cited.",
+ "scope_note": "The CLR calls it a farm lane in the 1850s; \"road\" status in 1863 is not printed. No first-hand 1863 witness was found (OR27 has no \"Herr's Ridge Road\").",
+ "id": "RD-012",
+ "klass": "road",
+ "register_entry": "EG-0964",
+ "gate_item": "Q03/Q03.3/object/RD-012",
+ "name": "Herr's Ridge Road",
+ "registry_file": "docs/basemap1863/features/roads-rail-water/roads.geojson",
+ "gate_check_before": {
+  "basis": null,
+  "problems": [
+   "no statement that it stood in July 1863 (no build date, no record, a note without a date)"
+  ]
+ },
+ "evidence_class": "NPS secondary report only (cites sources that are not held)",
+ "gate_check_after": {
+  "basis": "built pre-1863 (existed by the 1850s as a farm lane; NPS-CLR-1STDA",
+  "problems": [],
+  "simulated_with": "tools/bt/gates/q03_structures.py start_basis on the patched properties (the schedule check is separate and stays false until R16-3)"
+ }
+}

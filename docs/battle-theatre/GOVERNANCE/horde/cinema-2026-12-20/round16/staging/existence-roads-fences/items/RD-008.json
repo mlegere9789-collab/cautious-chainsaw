@@ -1,0 +1,58 @@
+{
+ "result": "documented",
+ "summary": "The Carlisle road north of the borough is named in two state-commission narratives of 1 July 1863 (a battery that went out on it; a cavalry picket covering it). No OR report was found that places the Carlisle road unambiguously (Calef's \"Carlisle road/pike\" is the Chambersburg pike).",
+ "records": [
+  {
+   "source_id": "NY-GETTYSBURG-V3",
+   "locator": "printed p. 1320, history of the 13th New York Independent Battery (file line 21833)",
+   "quote": [
+    "galloped all the way to and through the town of Gettysburg, and out on the Carlisle Road, to the left of which it took position"
+   ],
+   "event_or_date": "1863-07-01",
+   "supports": "the Carlisle Road ran north out of the borough and was where Wheeler's battery deployed on 1 July 1863",
+   "tier": "documented",
+   "verify": {
+    "mode": "txt",
+    "pdf_page": null
+   },
+   "source": "New York Monuments Commission, Final Report on the Battlefield of Gettysburg, vol. 3 (Albany: J. B. Lyon, 1900), history of the 13th New York Independent Battery",
+   "source_kind": "state commission volume (regimental narrative)"
+  },
+  {
+   "source_id": "PA-GETTYSBURG-V2",
+   "locator": "printed p. 885",
+   "quote": [
+    "on picket covering the Carlisle road, were the first troops on the right of the divi sion line to receive and return the fire of General Ewell's troops"
+   ],
+   "event_or_date": "1863-07-01 sunrise (the OCR line reads \"Sunrise of July\"; the day is 1 July from the context, Ewell's advance)",
+   "supports": "the Carlisle road existed and was picketed on the morning of 1 July 1863",
+   "tier": "documented",
+   "verify": {
+    "mode": "txt",
+    "pdf_page": null
+   },
+   "source": "Pennsylvania at Gettysburg: Ceremonies at the dedication of the monuments erected by the Commonwealth, vol. II (1914), printed p. 885",
+   "source_kind": "state commission volume (dedication address)"
+  }
+ ],
+ "patch_period_note": "Stood in July 1863: named in the New York commission's history of the 13th New York Battery as the road out of the borough on which the battery took position on 1 July (New York Monuments Commission, Final Report vol. 3, 1900, p. 1320) and in Pennsylvania at Gettysburg vol. 2 p. 885 as the road a picket of the 17th Pennsylvania Cavalry covered at sunrise on 1 July 1863.",
+ "scope_note": "Both passages are published narratives of 1900 and 1914, not 1863 documents; they date the events to 1 July 1863. Calef (OR27-1-R374 pp. 1030-1032) prints \"Carlisle road\" and \"Carlisle pike\" for the road on which Hill's corps was reported advancing about 3 miles from town; it is not used because it is unclear which road he names (Hill's corps came from the west).",
+ "id": "RD-008",
+ "klass": "road",
+ "register_entry": "EG-0964",
+ "gate_item": "Q03/Q03.3/object/RD-008",
+ "name": "Carlisle Road",
+ "registry_file": "docs/basemap1863/features/roads-rail-water/roads.geojson",
+ "gate_check_before": {
+  "basis": null,
+  "problems": [
+   "no statement that it stood in July 1863 (no build date, no record, a note without a date)"
+  ]
+ },
+ "evidence_class": "published narrative of a participant or a state commission",
+ "gate_check_after": {
+  "basis": "the registry note states it for 1863: county road north of the borough Stood in July 1863: named in the New York commi",
+  "problems": [],
+  "simulated_with": "tools/bt/gates/q03_structures.py start_basis on the patched properties (the schedule check is separate and stays false until R16-3)"
+ }
+}

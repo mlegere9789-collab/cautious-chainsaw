@@ -1,0 +1,133 @@
+{
+ "id": "FN-0043",
+ "klass": "fence",
+ "register_entry": "EG-0961",
+ "gate_item": "Q03/Q03.3/object/FN-0043",
+ "name": "Fence line FN-0043",
+ "osm_way": 710894168,
+ "length_m": 154,
+ "length_ft": 505,
+ "registry_subtype": "post and rail or worm fence (NPS reconstruction mapped by OSM)",
+ "nearest_farmsteads": [
+  {
+   "farm": "Henry Spangler",
+   "distance_m": 239
+  },
+  {
+   "farm": "Joseph Sherfy",
+   "distance_m": 278
+  },
+  {
+   "farm": "Daniel Klingel",
+   "distance_m": 299
+  }
+ ],
+ "rot_candidates_same_farm": [
+  {
+   "farm": "Henry Spangler",
+   "farm_distance_m": 239,
+   "title": "Henry Spangler Field 2 North Boundary Post and Rail Fence Installation",
+   "gis": "[GIS ID 632]",
+   "vol": "V1",
+   "pdf_page": 356,
+   "type": "post and rail",
+   "feet_installed": [
+    610
+   ],
+   "length_diff_pct": 20.8,
+   "documented": [
+    "The post and rail fencing is documented as a wooden fence in the 1863 Bachelder Map and as a post and rail fence in the 1868 Warren Map, 1872 topographical survey map, and in photographs from the park’s historical collection (Figure 295)."
+   ]
+  },
+  {
+   "farm": "Henry Spangler",
+   "farm_distance_m": 239,
+   "title": "Henry Spangler Orchard Worm Fence Installation",
+   "gis": "[GIS IDs 976, 977, 978]",
+   "vol": "V1",
+   "pdf_page": 358,
+   "type": "worm",
+   "feet_installed": [
+    1209
+   ],
+   "length_diff_pct": 139.4,
+   "documented": [
+    "35 This fencing type is documented as a wooden fence in the 1863 Bachelder Map and as a worm fence in the 1868 Warren Map and 1872 topographical survey map (see Figure 297)."
+   ]
+  },
+  {
+   "farm": "Henry Spangler",
+   "farm_distance_m": 239,
+   "title": "Henry Spangler Fields 2 and 3 Worm Fence Installation",
+   "gis": "[GIS IDs 974, 975, 979]",
+   "vol": "V1",
+   "pdf_page": 357,
+   "type": "worm",
+   "feet_installed": [
+    1476
+   ],
+   "length_diff_pct": 192.3,
+   "documented": [
+    "”34  This fencing type created an obstacle to Confederate forces and is documented as a wooden fence in the 1863 Bachelder Map and as a worm fence in the 1868 Warren Map and 1872 topographical survey map (Figure 297)."
+   ]
+  },
+  {
+   "farm": "Joseph Sherfy",
+   "farm_distance_m": 278,
+   "title": "Wentz and Sherfy Field 4 South Boundary Worm Fence Installation",
+   "gis": "[GIS IDs 650, 1054]",
+   "vol": "V1",
+   "pdf_page": 360,
+   "type": "worm",
+   "feet_installed": [
+    737,
+    504
+   ],
+   "length_diff_pct": 145.7,
+   "documented": [
+    "40 This fencing type is documented in the 1868 Warren Map (Figure 303)."
+   ]
+  },
+  {
+   "farm": "Daniel Klingel",
+   "farm_distance_m": 299,
+   "title": "Klingel Field 1 South Boundary Worm Fence Installation",
+   "gis": "[GIS ID 640]",
+   "vol": "V1",
+   "pdf_page": 399,
+   "type": "worm",
+   "feet_installed": [
+    556
+   ],
+   "length_diff_pct": 10.1,
+   "documented": [
+    "21 The fence line is documented as a wooden fence in the 1863 Bachelder Map and as a worm fence in the 1868 Warren Map (Figure 338)."
+   ]
+  }
+ ],
+ "farm_level_types": [
+  "post and rail",
+  "worm"
+ ],
+ "length_agreement_all_farms": {
+  "within_1pct": 2,
+  "within_3pct": 4,
+  "installations_with_a_stated_length": 87
+ },
+ "result": "negative",
+ "records": [],
+ "negative": {
+  "date_searched": "2026-12-23",
+  "searched": "NPS-CLR-ROT-V1 and V2 (215 fence/wall installation headings parsed with GIS IDs, pdf pages and the sentences that name the 1863 documentation), NPS-CLI-ERR, NPS-CLI-PCB, NPS-CLR-1STDAY, NPS-TPG-COMMEM; OR27 and the state volumes for fences at the nearby farms",
+  "found": "Nearest farmsteads: Henry Spangler 239 m, Joseph Sherfy 278 m, Daniel Klingel 299 m. The ROT documents the 1863 fence types of the fields of those farms (types among nearby installations: post and rail, worm) but names installations by GIS ID and field, not by OSM way, so no passage can be tied to this line. The nearby installations are listed in rot_candidates_same_farm with their length difference; none is a unique match: of the 87 installations with a stated length, 4 agree with this line to 3 % and 2 to 1 % over all farms, so length alone does not identify a line.",
+  "not_read": "The OSM way to NPS GIS ID table is not held (the GIS files are not in the library); the ROT drawings 1A-25A/1B-25B (vector pages, pdf p. 438-471+ of NPS-CLR-ROT-V1, pdf of NPS-CLR-ROT-V2) show the rebuilt-fence symbology but were not georeferenced to the OSM lines in this pass (recorded as not read, not as searched); the Bachelder 1863 and Warren 1868-69 map scans were not re-read for fence types (the registry already says the sheet does not give the type); NPS-TREAT-2004 p. 69 (the registry's source) is not held."
+ },
+ "scope_note": "Stays open: the period fence type of this line is not determinable from the held sources.",
+ "gate_check_before": {
+  "basis": null,
+  "problems": [
+   "existence in July 1863 is not established (ontrol 0.44); the fence type of 1863 is NOT read from the sheet. Geometry is the modern OSM line (NPS fence); the sheet confirms a dr)"
+  ]
+ },
+ "registry_file": "docs/basemap1863/features/roads-rail-water/fences.geojson"
+}
