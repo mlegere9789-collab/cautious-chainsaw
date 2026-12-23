@@ -11,6 +11,8 @@ What it guarantees (each one is checked after the zip is written, by reading the
     packs of the same dist give the same SHA-256;
   * the dist's own build record (manifest.json next to dist/, written by tools/t0/build.py) agrees with the files: same file set, same size and sha256 per
     file, same tree digest (a dist without a manifest is packed too, and the output says that nothing was cross-checked);
+  * no name breaks on Windows (reserved device names, trailing dot or space, characters < > : \" | ? * \\, names that differ only by case, a path over 240 characters,
+    a file over 100 MB, a symbolic link): `check_portable`, the rules of tools/release/windows_zip_audit.py;
   * --staging adds `X-Robots-Tag: noindex` as the first line of the /* block of _headers (exactly the change that
     `ops/sha-list.mjs stage` makes, so a zip of a staging copy equals that copy file for file) so a throw-away test site never competes with the real one in search; the
     PRODUCTION zip never has it.
@@ -41,12 +43,32 @@ def collect(dist):
     out = {}
     for root, dirs, files in os.walk(dist):
         dirs.sort()
+        for d in dirs:
+            if os.path.islink(os.path.join(root, d)):
+                raise SystemExit('FAIL: %s is a symbolic link to a folder; a dist to pack holds real files only' % os.path.relpath(os.path.join(root, d), dist).replace(os.sep, '/'))
         for f in sorted(files):
             full = os.path.join(root, f)
             rel = os.path.relpath(full, dist).replace(os.sep, '/')
+            if os.path.islink(full):
+                raise SystemExit('FAIL: %s is a symbolic link (the pack would read the target and ship it under this name; Windows cannot extract a link); a dist to pack holds real files only' % rel)
             with open(full, 'rb') as fh:
                 out[rel] = fh.read()
     return out
+
+
+def check_portable(files):
+    """Refuse a dist whose names break on Windows or in a case-insensitive extraction (reserved device names, trailing dot or space, forbidden characters,
+    names that differ only by case, over-long paths, more than 100 MB in one file): the rules of tools/release/windows_zip_audit.py, the same code."""
+    sys.path.insert(0, os.path.join(REPO, 'tools', 'release'))
+    import windows_zip_audit as wza
+    bad = []
+    for n in sorted(files):
+        bad.extend(f for f in wza.name_findings(n) if f.sev == 'ERROR')
+        if len(files[n]) > wza.BIG_FILE:
+            bad.append(wza.Finding('ERROR', 'Z-BIG', n, '%d bytes is over 100 MB' % len(files[n])))
+    bad.extend(f for f in wza.collision_findings(sorted(files)) if f.sev == 'ERROR')
+    if bad:
+        raise SystemExit('FAIL: %d name/size problem(s) that break on Windows or a drag-and-drop upload, first: %s' % (len(bad), bad[0]))
 
 
 def staging_headers(raw):
@@ -144,6 +166,7 @@ def main():
         if isinstance(m.get('tree_sha256'), str) and m['tree_sha256'] != tree:
             raise SystemExit('FAIL: tree digest of the dist is %s, manifest.json says %s' % (tree, m['tree_sha256']))
         manifest_note = 'manifest.json agrees: %d files, same set, same sha256 and size, tree %s' % (len(files), tree[:12])
+    check_portable(files)
     if '_headers' not in files:
         raise SystemExit('FAIL: the dist has no _headers (every train ships one: the rules of the site)')
     if a.staging:
