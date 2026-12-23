@@ -1,0 +1,1232 @@
+[
+ {
+  "id": "cs-rodes:0098",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0098",
+   "unit_id": "cs-2c-rodes",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 362
+    },
+    "wounded": {
+     "total": 1684
+    },
+    "missing": {},
+    "total": 2046,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "division",
+    "row": [
+     362,
+     1684,
+     2046
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "Total Rodes' division"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 332,
+   "offset": 1254035,
+   "quote": "RODES' DIVISION.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 338,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return of the killed and wounded (columns killed, wounded, total; no figure for the missing). The footnote says it differs from Guild's report only in arrangement and adds totals, and points to the official compilation in the Addenda, pp. 338-346. The brigade totals and Carter's artillery battalion (5, 36, 41) add to the division total: 135+111+22+20+69+5=362 killed; 643+344+135+119+407+36=1,684 wounded; 778+455+157+139+476+41=2,046. The OCR of this page lacks this row label or misreads it; the quote is the nearest printed label and the row is read from the scan.",
+   "conflict": {
+    "key": "cs-2c-rodes|casualties|loss-at-gettysburg",
+    "alt": "A"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0098",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "printed_token_blotted_note_silent",
+    "what_is_wrong": "the note adds the brigade totals '135+111+22+20+69+5=362' as printed; on the scan the killed total of Doles' brigade is blotted (reads 22 or 23) and the text layer prints 23 (and 363 for the division total, where the scan prints a clear 362). 22 is what the four rows and the printed 135 / 157 require, so the figure is right, but the note does not say that this printed token is damaged and that the layer reads 23.",
+    "proposed_correction": "add: 'The killed total of Doles' brigade is blotted on the scan (the rows give 22; the layer prints 23, and 363 for the division total, which the scan prints as 362).'",
+    "source_passage_evidence": "scan pdf 338 (printed 332) at 300 dpi, enlarged: Doles' Total '2?' | 135 | 157; Total Rodes' division 362 | 1,684 | 2,046; layer: 'Total 23 lai 167', '363 1,6\u00ab 2,046'."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-2c:0103",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-2c:0103",
+   "unit_id": "cs-2c-rodes-carter",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 5
+    },
+    "wounded": {
+     "total": 36
+    },
+    "missing": {},
+    "total": 41,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "battalion",
+    "row": [
+     5,
+     36,
+     41
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "Carter's Artillery Battalion"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 332,
+   "offset": 1255501,
+   "quote": "476 5 36 41",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 338,
+    "dpi": 170
+   },
+   "conflict": {
+    "key": "cs-2c-rodes-carter|casualties|1863-07-01-1863-07-03",
+    "alt": "A"
+   },
+   "note": "Guild's return of the killed and wounded in the Army of Northern Virginia (three columns: killed, wounded, total) as printed on p. 332; the figures were read from the scan. The OCR lost the label of this row; the quote is the OCR text of the row's figures or of the first row of the block. The Addenda return gives 6 killed, 35 wounded, 24 captured or missing, 65 in all."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-2c:0103",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "note_vague_quote_includes_previous_row_figure",
+    "what_is_wrong": "the quote '476 5 36 41' begins with 476, the aggregate of the PRECEDING row (Rodes' brigade [O'Neal's] total 69/407/476), followed by Carter's three figures; the note says 'the quote is the OCR text of the row's figures or of the first row of the block', which does not say that 476 belongs to another row and does not say which of the two it is. The other sentences are true (layer has no label; Addenda p. 342 prints 6 / 35 / 24 / 65 for the Artillery Battalion of Carter's four batteries).",
+    "proposed_correction": "rewrite the sentence: 'The text layer prints the labels of neither this row nor the artillery battalion; the quote is the layer's run of the last figure of the preceding row (476, the aggregate of Rodes' brigade [O'Neal's]) and the three figures of this row (5, 36, 41), read on the scan as Carter's Artillery Battalion.'",
+    "source_passage_evidence": "scan pdf 338 (printed 332): 'Carter's Artillery Battalion 5 | 36 | 41' under the O'Neal total 69/407/476; pdf 348 (printed 342): Artillery Battalion (Carter's, Fry's, Page's, Reese's batteries) Total 6 | 35 | 24 | 65; layer 1255479 'Total 69 407 476 5 36 41'."
+   }
+  ]
+ },
+ {
+  "id": "cs-anderson:0073",
+  "line": {
+   "type": "evidence",
+   "id": "cs-anderson:0073",
+   "unit_id": "cs-3c-anderson-mahone-12va",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 2
+    },
+    "wounded": {
+     "total": 12
+    },
+    "missing": {},
+    "total": 14,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "regiment",
+    "row": [
+     2,
+     12,
+     14
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "12th Virginia"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 332,
+   "offset": 1255805,
+   "quote": "Mahone'^s Brigade.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 338,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return of the killed and wounded (columns killed, wounded, total; no figure for the missing). The footnote says it differs from Guild's report only in arrangement and adds totals, and points to the official compilation in the Addenda, pp. 338-346. The OCR of this page lacks this row label; the quote is the heading of the brigade and the row is read from the scan. The quote is the text layer's reading of the heading of the table (\"Mahone'^s Brigade.\"); the scan prints \"Mahone's Brigade.\". The unit was not engaged on 1 July: Anderson's report has the division reach Cashtown 'early in the afternoon' of 1 July, move forward to Gettysburg, take the position that Pender's division had left, and continue in it 'until the morning of the 2d', and names no action of the division on 1 July (OR27-2-R536 pp. 613-614), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+  },
+  "first_readings": [
+   {
+    "id": "cs-anderson:0073",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "note_ocr_label_overstated",
+    "what_is_wrong": "Note says 'The OCR of this page lacks this row label' for the 12th Virginia, but the layer prints it damaged as ']2t,h Virginia' (and the figures 2/12/14 are scrambled). 'Lacks' overstates; the accurate statement (as on cs-early:0051) is that the layer prints the label damaged.",
+    "proposed_correction": "Say: the OCR prints this row's label damaged (']2t,h Virginia' for '12th Virginia'); the quote is the heading of the brigade and the row is read from the scan. Figures 2/12/14 are right.",
+    "source_passage_evidence": "Scan p. 332 Mahone's Brigade: 12th Virginia 2 / 12 / 14; brigade total 7/43/50 adds. Layer: 'Mahone'^s Brigade. 6th Virginia ... ]2t,h Virginia'."
+   }
+  ]
+ },
+ {
+  "id": "cs-anderson:0077",
+  "line": {
+   "type": "evidence",
+   "id": "cs-anderson:0077",
+   "unit_id": "cs-3c-anderson-mahone",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 7
+    },
+    "wounded": {
+     "total": 43
+    },
+    "missing": {},
+    "total": 50,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "brigade",
+    "row": [
+     7,
+     43,
+     50
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "Total (Mahone)"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 332,
+   "offset": 1255805,
+   "quote": "Mahone'^s Brigade.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 338,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return of the killed and wounded (columns killed, wounded, total; no figure for the missing). The footnote says it differs from Guild's report only in arrangement and adds totals, and points to the official compilation in the Addenda, pp. 338-346. The OCR of this page lacks this row label; the quote is the heading of the brigade and the row is read from the scan. The quote is the text layer's reading of the heading of the table (\"Mahone'^s Brigade.\"); the scan prints \"Mahone's Brigade.\". The five regiments add to the brigade total: 0+2+2+1+2=7 killed; 3+12+7+11+10=43 wounded; 3+14+9+12+12=50. The unit was not engaged on 1 July: Anderson's report has the division reach Cashtown 'early in the afternoon' of 1 July, move forward to Gettysburg, take the position that Pender's division had left, and continue in it 'until the morning of the 2d', and names no action of the division on 1 July (OR27-2-R536 pp. 613-614), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+   "conflict": {
+    "key": "cs-3c-anderson-mahone|casualties|total-loss-at-gettysburg",
+    "alt": "A"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-anderson:0077",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_false_ocr_label",
+    "what_is_wrong": "The note says 'The OCR of this page lacks this row label' (or 'lacks ... or misreads it'), but the text layer of p. 332 prints the label 'Total' for this row ('61st Virginia Total 7 / 1 \u00ab / 60' (killed, wounded, total of the layer are scrambled, the label is printed)); only its figures are scrambled. The sentence is false.",
+    "proposed_correction": "Replace the sentence by what the layer prints: the layer prints the label Total for this row, followed by figures it scrambles or drops; the quote is the heading of the brigade and the row (figures, columns) is read from the scan. Value, tier, page unchanged.",
+    "source_passage_evidence": "Scan p. 332 read at 300 dpi: figures and sums in the note check. Text layer (offset of the quote): '61st Virginia Total 7 / 1 \u00ab / 60' (killed, wounded, total of the layer are scrambled, the label is printed)"
+   }
+  ]
+ },
+ {
+  "id": "cs-anderson:0082",
+  "line": {
+   "type": "evidence",
+   "id": "cs-anderson:0082",
+   "unit_id": "cs-3c-anderson-wright",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 40
+    },
+    "wounded": {
+     "total": 295
+    },
+    "missing": {},
+    "total": 335,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "brigade",
+    "row": [
+     40,
+     295,
+     335
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "Total (Wright)"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 333,
+   "offset": 1256278,
+   "quote": "Wright's Brigade,",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 339,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return of the killed and wounded (columns killed, wounded, total; no figure for the missing). The footnote says it differs from Guild's report only in arrangement and adds totals, and points to the official compilation in the Addenda, pp. 338-346. The OCR of this page lacks this row label; the quote is the text layer's reading of the heading of the brigade (\"Wright's Brigade,\"; the scan prints \"Wright's Brigade.\") and the row is read from the scan. The four rows add to the brigade total: 0+21+16+3=40 killed; 100+75+74+46=295 wounded; 100+96+90+49=335. The unit was not engaged on 1 July: Anderson's report has the division reach Cashtown 'early in the afternoon' of 1 July, move forward to Gettysburg, take the position that Pender's division had left, and continue in it 'until the morning of the 2d', and names no action of the division on 1 July (OR27-2-R536 pp. 613-614), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+   "conflict": {
+    "key": "cs-3c-anderson-wright|casualties|loss-at-gettysburg",
+    "alt": "A"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-anderson:0082",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_false_ocr_label",
+    "what_is_wrong": "The note says 'The OCR of this page lacks this row label' (or 'lacks ... or misreads it'), but the text layer of p. 333 prints the label 'Total' for this row ('3d Georgia Battalion Total Pen-ifs Brigade.'); only its figures are scrambled. The sentence is false.",
+    "proposed_correction": "Replace the sentence by what the layer prints: the layer prints the label Total for this row, followed by figures it scrambles or drops; the quote is the heading of the brigade and the row (figures, columns) is read from the scan. Value, tier, page unchanged.",
+    "source_passage_evidence": "Scan p. 333 read at 300 dpi: figures and sums in the note check. Text layer (offset of the quote): '3d Georgia Battalion Total Pen-ifs Brigade.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-anderson:0086",
+  "line": {
+   "type": "evidence",
+   "id": "cs-anderson:0086",
+   "unit_id": "cs-3c-anderson-perry",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 33
+    },
+    "wounded": {
+     "total": 217
+    },
+    "missing": {},
+    "total": 250,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "brigade",
+    "row": [
+     33,
+     217,
+     250
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "Total (Perry)"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 333,
+   "offset": 1256383,
+   "quote": "Pen-ifs Brigade.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 339,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return of the killed and wounded (columns killed, wounded, total; no figure for the missing). The footnote says it differs from Guild's report only in arrangement and adds totals, and points to the official compilation in the Addenda, pp. 338-346. The OCR of this page lacks this row label; the quote is the text layer's reading of the heading of the brigade (\"Pen-ifs Brigade.\"; the scan prints \"Perry's Brigade.\") and the row is read from the scan. The three regiments add to the brigade total: 11+12+10=33 killed; 70+63+84=217 wounded; 81+75+94=250. The unit was not engaged on 1 July: Anderson's report has the division reach Cashtown 'early in the afternoon' of 1 July, move forward to Gettysburg, take the position that Pender's division had left, and continue in it 'until the morning of the 2d', and names no action of the division on 1 July (OR27-2-R536 pp. 613-614), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+  },
+  "first_readings": [
+   {
+    "id": "cs-anderson:0086",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_false_ocr_label",
+    "what_is_wrong": "The note says 'The OCR of this page lacks this row label' (or 'lacks ... or misreads it'), but the text layer of p. 333 prints the label 'Total' for this row ('8th Florida . . Total Posey's Brigade.'); only its figures are scrambled. The sentence is false.",
+    "proposed_correction": "Replace the sentence by what the layer prints: the layer prints the label Total for this row, followed by figures it scrambles or drops; the quote is the heading of the brigade and the row (figures, columns) is read from the scan. Value, tier, page unchanged.",
+    "source_passage_evidence": "Scan p. 333 read at 300 dpi: figures and sums in the note check. Text layer (offset of the quote): '8th Florida . . Total Posey's Brigade.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-heth:0061",
+  "line": {
+   "type": "evidence",
+   "id": "cs-heth:0061",
+   "unit_id": "cs-3c-heth-brockenbrough",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 25
+    },
+    "wounded": {
+     "total": 123
+    },
+    "missing": {},
+    "total": 148,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "brigade",
+    "row": [
+     25,
+     123,
+     148
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "Total (Brockenbrough)"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 333,
+   "offset": 1256776,
+   "quote": "Broe'kenbrough^s Brigade.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 339,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return of the killed and wounded (columns killed, wounded, total; no figure for the missing). The footnote says it differs from Guild's report only in arrangement and adds totals, and points to the official compilation in the Addenda, pp. 338-346. The OCR of this page lacks this row label; the quote is the text layer's reading of the heading of the brigade (\"Broe'kenbrough^s Brigade.\"; the scan prints \"Brockenbrough's Brigade.\") and the row is read from the scan. The four rows add to the brigade total: 4+10+8+3=25 killed; 38+38+26+21=123 wounded; 42+48+34+24=148."
+  },
+  "first_readings": [
+   {
+    "id": "cs-heth:0061",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_false_ocr_label",
+    "what_is_wrong": "The note says 'The OCR of this page lacks this row label' (or 'lacks ... or misreads it'), but the text layer of p. 333 prints the label 'Total' for this row ('22d Virginia Battalion . Total . Archer's Brigade.'); only its figures are scrambled. The sentence is false.",
+    "proposed_correction": "Replace the sentence by what the layer prints: the layer prints the label Total for this row, followed by figures it scrambles or drops; the quote is the heading of the brigade and the row (figures, columns) is read from the scan. Value, tier, page unchanged.",
+    "source_passage_evidence": "Scan p. 333 read at 300 dpi: figures and sums in the note check. Text layer (offset of the quote): '22d Virginia Battalion . Total . Archer's Brigade.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-heth:0072",
+  "line": {
+   "type": "evidence",
+   "id": "cs-heth:0072",
+   "unit_id": "cs-3c-heth-davis",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 180
+    },
+    "wounded": {
+     "total": 717
+    },
+    "missing": {},
+    "total": 897,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "brigade",
+    "row": [
+     180,
+     717,
+     897
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "Total (Davis)"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 333,
+   "offset": 1257053,
+   "quote": "Davis^ Brigade.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 339,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return of the killed and wounded (columns killed, wounded, total; no figure for the missing). The footnote says it differs from Guild's report only in arrangement and adds totals, and points to the official compilation in the Addenda, pp. 338-346. The OCR of this page lacks this row label; the quote is the text layer's reading of the heading of the brigade (\"Davis^ Brigade.\"; the scan prints \"Davis' Brigade.\") and the row is read from the scan. The four rows add to the brigade total: 49+32+60+39=180 killed; 183+170+205+159=717 wounded; 232+202+265+198=897."
+  },
+  "first_readings": [
+   {
+    "id": "cs-heth:0072",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_false_ocr_label",
+    "what_is_wrong": "The note says 'The OCR of this page lacks this row label' (or 'lacks ... or misreads it'), but the text layer of p. 333 prints the label 'Total' for this row ('55th North Carolina . Total Total Heth's division'); only its figures are scrambled. The sentence is false.",
+    "proposed_correction": "Replace the sentence by what the layer prints: the layer prints the label Total for this row, followed by figures it scrambles or drops; the quote is the heading of the brigade and the row (figures, columns) is read from the scan. Value, tier, page unchanged.",
+    "source_passage_evidence": "Scan p. 333 read at 300 dpi: figures and sums in the note check. Text layer (offset of the quote): '55th North Carolina . Total Total Heth's division'"
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0120",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0120",
+   "unit_id": "CS.CAV.4NC",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 10
+    },
+    "wounded": {
+     "total": 61
+    },
+    "missing": {},
+    "total": 71,
+    "period": "1863-06-09/1863-08-01",
+    "scope": "regiment",
+    "row": [
+     10,
+     61,
+     71
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "4th North Carolina"
+   },
+   "basis": "casualty_return",
+   "tier": "inferred",
+   "as_of": "1863-06-09/1863-08-01",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 334,
+   "offset": 1258863,
+   "quote": "4th North Carolina",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 340,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return, Killed and wounded in the Cavalry Division, from June 9 to August 1, 1863, inclusive (columns killed, wounded, total; no figure for the missing); its footnote refers to the inclosure to Stuart's report. The return prints the span June 9 to August 1, 1863, inclusive, and a footnote referring to the inclosure to Stuart's report; the inclosures there (OR27-2-R565, pp. 712-714) print separate returns for June 10-24 (near Middleburg and Upperville), for the march from Rector's Cross-Roads to Gettysburg including the battle at Hanover, and for the battle of Gettysburg on July 3. The tier is inferred because the quote is the row's bare regiment label, which also names an infantry regiment: the unit is named by the table title and the brigade heading on the same page, the figures by the row (two passages)."
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0120",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "tier_inconsistent_with_siblings",
+    "what_is_wrong": "Tier inferred 'because the quote is the row's bare regiment label, which also names an infantry regiment'. The same reason holds for the documented sibling rows of the same return page (cs-cav:0123, 0125, 0130-0134, 0136-0139: bare labels '1st North Carolina', '2d Virginia', '10th Virginia' etc., also infantry names, with the same title and brigade heading). One return, two tiers for one situation; the convention (DEC-QC24C-TABLEHEADING: grouping under heading is printed structure) would make these documented, the note's reasoning would make the siblings inferred.",
+    "proposed_correction": "Decide one convention for the bare-label cavalry rows of OR27-2 pp. 334-335 (all documented under DEC-QC24C, or all inferred); figures are correct as read.",
+    "source_passage_evidence": "Scan pp. 334-335 read at 300 dpi: 4th NC 10/61/71, 5th NC 7/52/59, 6th Va 11/49/60, 7th Va 13/64/77, 11th Va 1/49/50, 12th Va 6/43/49; each brigade total adds."
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0121",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0121",
+   "unit_id": "CS.CAV.5NC",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 7
+    },
+    "wounded": {
+     "total": 52
+    },
+    "missing": {},
+    "total": 59,
+    "period": "1863-06-09/1863-08-01",
+    "scope": "regiment",
+    "row": [
+     7,
+     52,
+     59
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "5th North Carolina"
+   },
+   "basis": "casualty_return",
+   "tier": "inferred",
+   "as_of": "1863-06-09/1863-08-01",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 334,
+   "offset": 1258892,
+   "quote": "5th North Carolina",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 340,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return, Killed and wounded in the Cavalry Division, from June 9 to August 1, 1863, inclusive (columns killed, wounded, total; no figure for the missing); its footnote refers to the inclosure to Stuart's report. The return prints the span June 9 to August 1, 1863, inclusive, and a footnote referring to the inclosure to Stuart's report; the inclosures there (OR27-2-R565, pp. 712-714) print separate returns for June 10-24 (near Middleburg and Upperville), for the march from Rector's Cross-Roads to Gettysburg including the battle at Hanover, and for the battle of Gettysburg on July 3. The tier is inferred because the quote is the row's bare regiment label, which also names an infantry regiment: the unit is named by the table title and the brigade heading on the same page, the figures by the row (two passages)."
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0121",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "tier_inconsistent_with_siblings",
+    "what_is_wrong": "Tier inferred 'because the quote is the row's bare regiment label, which also names an infantry regiment'. The same reason holds for the documented sibling rows of the same return page (cs-cav:0123, 0125, 0130-0134, 0136-0139: bare labels '1st North Carolina', '2d Virginia', '10th Virginia' etc., also infantry names, with the same title and brigade heading). One return, two tiers for one situation; the convention (DEC-QC24C-TABLEHEADING: grouping under heading is printed structure) would make these documented, the note's reasoning would make the siblings inferred.",
+    "proposed_correction": "Decide one convention for the bare-label cavalry rows of OR27-2 pp. 334-335 (all documented under DEC-QC24C, or all inferred); figures are correct as read.",
+    "source_passage_evidence": "Scan pp. 334-335 read at 300 dpi: 4th NC 10/61/71, 5th NC 7/52/59, 6th Va 11/49/60, 7th Va 13/64/77, 11th Va 1/49/50, 12th Va 6/43/49; each brigade total adds."
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0141",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0141",
+   "unit_id": "CS.CAV.6VA",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 11
+    },
+    "wounded": {
+     "total": 49
+    },
+    "missing": {},
+    "total": 60,
+    "period": "1863-06-09/1863-08-01",
+    "scope": "regiment, over the whole return period (9 June to 1 August)",
+    "row": [
+     11,
+     49,
+     60
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "6th Virginia"
+   },
+   "basis": "casualty_return",
+   "tier": "inferred",
+   "as_of": "1863-06-09/1863-08-01",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 335,
+   "offset": 1259785,
+   "quote": "6th Virginia",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 341,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return, Killed and wounded in the Cavalry Division, from June 9 to August 1, 1863, inclusive (columns killed, wounded, total; no figure for the missing); its footnote refers to the inclosure to Stuart's report. The return prints the span June 9 to August 1, 1863, inclusive, and a footnote referring to the inclosure to Stuart's report; the inclosures there (OR27-2-R565, pp. 712-714) print separate returns for June 10-24 (near Middleburg and Upperville), for the march from Rector's Cross-Roads to Gettysburg including the battle at Hanover, and for the battle of Gettysburg on July 3. The tier is inferred because the quote is the row's bare regiment label, which also names an infantry regiment: the unit is named by the table title and the brigade heading on the same page, the figures by the row (two passages).",
+   "distinct_basis": "This line and the statement on OR27-2 p. 346 count different things (period 1863-06-09/1863-08-01 against 1863-07-01/1863-07-03), so their figures are not rival values of one quantity."
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0141",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "tier_inconsistent_with_siblings",
+    "what_is_wrong": "Tier inferred 'because the quote is the row's bare regiment label, which also names an infantry regiment'. The same reason holds for the documented sibling rows of the same return page (cs-cav:0123, 0125, 0130-0134, 0136-0139: bare labels '1st North Carolina', '2d Virginia', '10th Virginia' etc., also infantry names, with the same title and brigade heading). One return, two tiers for one situation; the convention (DEC-QC24C-TABLEHEADING: grouping under heading is printed structure) would make these documented, the note's reasoning would make the siblings inferred.",
+    "proposed_correction": "Decide one convention for the bare-label cavalry rows of OR27-2 pp. 334-335 (all documented under DEC-QC24C, or all inferred); figures are correct as read.",
+    "source_passage_evidence": "Scan pp. 334-335 read at 300 dpi: 4th NC 10/61/71, 5th NC 7/52/59, 6th Va 11/49/60, 7th Va 13/64/77, 11th Va 1/49/50, 12th Va 6/43/49; each brigade total adds."
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0142",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0142",
+   "unit_id": "CS.CAV.7VA",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 13
+    },
+    "wounded": {
+     "total": 64
+    },
+    "missing": {},
+    "total": 77,
+    "period": "1863-06-09/1863-08-01",
+    "scope": "regiment, over the whole return period (9 June to 1 August)",
+    "row": [
+     13,
+     64,
+     77
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "7th Virginia"
+   },
+   "basis": "casualty_return",
+   "tier": "inferred",
+   "as_of": "1863-06-09/1863-08-01",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 335,
+   "offset": 1259801,
+   "quote": "7th Virginia",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 341,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return, Killed and wounded in the Cavalry Division, from June 9 to August 1, 1863, inclusive (columns killed, wounded, total; no figure for the missing); its footnote refers to the inclosure to Stuart's report. The return prints the span June 9 to August 1, 1863, inclusive, and a footnote referring to the inclosure to Stuart's report; the inclosures there (OR27-2-R565, pp. 712-714) print separate returns for June 10-24 (near Middleburg and Upperville), for the march from Rector's Cross-Roads to Gettysburg including the battle at Hanover, and for the battle of Gettysburg on July 3. The tier is inferred because the quote is the row's bare regiment label, which also names an infantry regiment: the unit is named by the table title and the brigade heading on the same page, the figures by the row (two passages).",
+   "distinct_basis": "This line and the statement on OR27-2 p. 346 count different things (period 1863-06-09/1863-08-01 against 1863-07-01/1863-07-03), so their figures are not rival values of one quantity."
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0142",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "tier_inconsistent_with_siblings",
+    "what_is_wrong": "Tier inferred 'because the quote is the row's bare regiment label, which also names an infantry regiment'. The same reason holds for the documented sibling rows of the same return page (cs-cav:0123, 0125, 0130-0134, 0136-0139: bare labels '1st North Carolina', '2d Virginia', '10th Virginia' etc., also infantry names, with the same title and brigade heading). One return, two tiers for one situation; the convention (DEC-QC24C-TABLEHEADING: grouping under heading is printed structure) would make these documented, the note's reasoning would make the siblings inferred.",
+    "proposed_correction": "Decide one convention for the bare-label cavalry rows of OR27-2 pp. 334-335 (all documented under DEC-QC24C, or all inferred); figures are correct as read.",
+    "source_passage_evidence": "Scan pp. 334-335 read at 300 dpi: 4th NC 10/61/71, 5th NC 7/52/59, 6th Va 11/49/60, 7th Va 13/64/77, 11th Va 1/49/50, 12th Va 6/43/49; each brigade total adds."
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0143",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0143",
+   "unit_id": "CS.CAV.11VA",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 1
+    },
+    "wounded": {
+     "total": 49
+    },
+    "missing": {},
+    "total": 50,
+    "period": "1863-06-09/1863-08-01",
+    "scope": "regiment",
+    "row": [
+     1,
+     49,
+     50
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "11th Virginia"
+   },
+   "basis": "casualty_return",
+   "tier": "inferred",
+   "as_of": "1863-06-09/1863-08-01",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 335,
+   "offset": 1259817,
+   "quote": "11th Virginia",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 341,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return, Killed and wounded in the Cavalry Division, from June 9 to August 1, 1863, inclusive (columns killed, wounded, total; no figure for the missing); its footnote refers to the inclosure to Stuart's report. The return prints the span June 9 to August 1, 1863, inclusive, and a footnote referring to the inclosure to Stuart's report; the inclosures there (OR27-2-R565, pp. 712-714) print separate returns for June 10-24 (near Middleburg and Upperville), for the march from Rector's Cross-Roads to Gettysburg including the battle at Hanover, and for the battle of Gettysburg on July 3. The tier is inferred because the quote is the row's bare regiment label, which also names an infantry regiment: the unit is named by the table title and the brigade heading on the same page, the figures by the row (two passages)."
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0143",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "tier_inconsistent_with_siblings",
+    "what_is_wrong": "Tier inferred 'because the quote is the row's bare regiment label, which also names an infantry regiment'. The same reason holds for the documented sibling rows of the same return page (cs-cav:0123, 0125, 0130-0134, 0136-0139: bare labels '1st North Carolina', '2d Virginia', '10th Virginia' etc., also infantry names, with the same title and brigade heading). One return, two tiers for one situation; the convention (DEC-QC24C-TABLEHEADING: grouping under heading is printed structure) would make these documented, the note's reasoning would make the siblings inferred.",
+    "proposed_correction": "Decide one convention for the bare-label cavalry rows of OR27-2 pp. 334-335 (all documented under DEC-QC24C, or all inferred); figures are correct as read.",
+    "source_passage_evidence": "Scan pp. 334-335 read at 300 dpi: 4th NC 10/61/71, 5th NC 7/52/59, 6th Va 11/49/60, 7th Va 13/64/77, 11th Va 1/49/50, 12th Va 6/43/49; each brigade total adds."
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0144",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0144",
+   "unit_id": "CS.CAV.12VA",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 6
+    },
+    "wounded": {
+     "total": 43
+    },
+    "missing": {},
+    "total": 49,
+    "period": "1863-06-09/1863-08-01",
+    "scope": "regiment",
+    "row": [
+     6,
+     43,
+     49
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "aggregate"
+    ],
+    "label_read": "12th Virginia"
+   },
+   "basis": "casualty_return",
+   "tier": "inferred",
+   "as_of": "1863-06-09/1863-08-01",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 335,
+   "offset": 1259834,
+   "quote": "12th Virginia",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 341,
+    "dpi": 250
+   },
+   "note": "Surgeon Guild's return, Killed and wounded in the Cavalry Division, from June 9 to August 1, 1863, inclusive (columns killed, wounded, total; no figure for the missing); its footnote refers to the inclosure to Stuart's report. The return prints the span June 9 to August 1, 1863, inclusive, and a footnote referring to the inclosure to Stuart's report; the inclosures there (OR27-2-R565, pp. 712-714) print separate returns for June 10-24 (near Middleburg and Upperville), for the march from Rector's Cross-Roads to Gettysburg including the battle at Hanover, and for the battle of Gettysburg on July 3. The tier is inferred because the quote is the row's bare regiment label, which also names an infantry regiment: the unit is named by the table title and the brigade heading on the same page, the figures by the row (two passages)."
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0144",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "tier_inconsistent_with_siblings",
+    "what_is_wrong": "Tier inferred 'because the quote is the row's bare regiment label, which also names an infantry regiment'. The same reason holds for the documented sibling rows of the same return page (cs-cav:0123, 0125, 0130-0134, 0136-0139: bare labels '1st North Carolina', '2d Virginia', '10th Virginia' etc., also infantry names, with the same title and brigade heading). One return, two tiers for one situation; the convention (DEC-QC24C-TABLEHEADING: grouping under heading is printed structure) would make these documented, the note's reasoning would make the siblings inferred.",
+    "proposed_correction": "Decide one convention for the bare-label cavalry rows of OR27-2 pp. 334-335 (all documented under DEC-QC24C, or all inferred); figures are correct as read.",
+    "source_passage_evidence": "Scan pp. 334-335 read at 300 dpi: 4th NC 10/61/71, 5th NC 7/52/59, 6th Va 11/49/60, 7th Va 13/64/77, 11th Va 1/49/50, 12th Va 6/43/49; each brigade total adds."
+   }
+  ]
+ },
+ {
+  "id": "cs-mclaws:0102",
+  "line": {
+   "type": "evidence",
+   "id": "cs-mclaws:0102",
+   "unit_id": "cs-1c-mclaws-barksdale",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 105
+    },
+    "wounded": {
+     "total": 550
+    },
+    "missing": {
+     "total": 92
+    },
+    "total": 747,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "brigade",
+    "row": [
+     105,
+     550,
+     92,
+     747
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "missing",
+     "aggregate"
+    ],
+    "label_read": "Total (Barksdale)"
+   },
+   "basis": "corrected_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 338,
+   "offset": 1265051,
+   "quote": "Total. Wofford's Brigade.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 344,
+    "dpi": 170
+   },
+   "note": "The Addenda compilation (columns killed, wounded, captured or missing, aggregate). Its preface says that where the sum of the regimental losses does not tally with the brigade totals, the difference is due to disagreement between the detailed statement of the medical director, Surg. L. Guild, and the numbers reported by the brigade and other superior commanders, that the grand total generally adopts the commanders' figures, and that the compilation can only be regarded as approximative. The quote is the OCR run of the \"Total\" label of Barksdale's brigade with the heading \"Wofford's Brigade.\" that follows it on the page; the row read is the total row of Barksdale's brigade (label_read). The unit was not engaged on 1 July: McLaws's division reached Marsh Creek, 4 miles from Gettysburg, 'a little after dark' on 1 July and got into position opposite the enemy's left 'about 4 p. m.' on 2 July (Longstreet's report, OR27-2-R430 p. 358), so no loss of it is dated 1 July; as_of and period are the span the table prints, as on every row of the return, which dates no loss of any unit. The text layer runs the row label 'Total.' into the heading that follows it, so the quote names Wofford; the row is the Total row of the brigade under the heading in the anchor.",
+   "conflict": {
+    "key": "cs-1c-mclaws-barksdale|casualties|loss-1863-07-01_to_1863-07-03",
+    "alt": "B"
+   },
+   "anchor": [
+    {
+     "text": "Barksdale^s Brigade.",
+     "offset": 1264932
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-mclaws:0102",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "quote_names_other_unit",
+    "what_is_wrong": "the quote 'Total. Wofford's Brigade.' names WOFFORD'S brigade and carries no figure, while the line is the Total row of BARKSDALE'S brigade (105/550/92/747). The note explains it (layer runs the label into the following heading) and the anchor carries 'Barksdale^s Brigade.', so a reader is not misled, but the quote itself supports a Wofford claim, not this one.",
+    "proposed_correction": "quote the label only ('Total.' at offset 1265051, 6 characters) with the existing Barksdale anchor, or keep the line as is if the owner accepts the explained run-on.",
+    "source_passage_evidence": "scan pdf 344 (printed 338): Barksdale's Brigade Total 105 | 550 | 92 | 747 (above the Wofford's Brigade heading); layer 1265051 'Total.  Wofford's  Brigade.'."
+   }
+  ]
+ },
+ {
+  "id": "cs-mclaws:0107",
+  "line": {
+   "type": "evidence",
+   "id": "cs-mclaws:0107",
+   "unit_id": "cs-1c-mclaws-wofford-phillipslegion",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 4
+    },
+    "wounded": {
+     "total": 24
+    },
+    "missing": {},
+    "total": 28,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "regiment",
+    "row": [
+     4,
+     24,
+     null,
+     28
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "missing",
+     "aggregate"
+    ],
+    "label_read": "Phillips Legion"
+   },
+   "basis": "corrected_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 338,
+   "offset": 1265162,
+   "quote": "PhiUips (Georgia) Legion",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 344,
+    "dpi": 170
+   },
+   "note": "The Addenda compilation (columns killed, wounded, captured or missing, aggregate). Its preface says that where the sum of the regimental losses does not tally with the brigade totals, the difference is due to disagreement between the detailed statement of the medical director, Surg. L. Guild, and the numbers reported by the brigade and other superior commanders, that the grand total generally adopts the commanders' figures, and that the compilation can only be regarded as approximative. The unit was not engaged on 1 July: McLaws's division reached Marsh Creek, 4 miles from Gettysburg, 'a little after dark' on 1 July and got into position opposite the enemy's left 'about 4 p. m.' on 2 July (Longstreet's report, OR27-2-R430 p. 358), so no loss of it is dated 1 July; as_of and period are the span the table prints, as on every row of the return, which dates no loss of any unit."
+  },
+  "first_readings": [
+   {
+    "id": "cs-mclaws:0107",
+    "sample": "ctl",
+    "verdict": "defect",
+    "class": "layer_misprint_in_quote_note_silent",
+    "what_is_wrong": "quote 'PhiUips (Georgia) Legion' keeps the layer's misprint (UU for ll); the note says nothing of the layer's reading of the label (other lines of the batch that keep a misprinted label say it). Figures 4/24/-/28 are right.",
+    "proposed_correction": "add to the note: 'The OCR prints the label as PhiUips (Georgia) Legion; the scan reads Phillips.' (value, tier, page unchanged)",
+    "source_passage_evidence": "scan pdf 344 (printed 338): Wofford's Brigade Phillips (Georgia) Legion 4 | 24 | - | 28; text layer at 1265162 'PhiUips  (Georgia)  Legion'."
+   }
+  ]
+ },
+ {
+  "id": "cs-hood:0100",
+  "line": {
+   "type": "evidence",
+   "id": "cs-hood:0100",
+   "unit_id": "cs-1c-hood-anderson",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 105
+    },
+    "wounded": {
+     "total": 512
+    },
+    "missing": {
+     "total": 54
+    },
+    "total": 671,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "brigade",
+    "row": [
+     105,
+     512,
+     54,
+     671
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "missing",
+     "aggregate"
+    ],
+    "label_read": "Total (Anderson)"
+   },
+   "basis": "corrected_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 339,
+   "offset": 1267171,
+   "quote": "Anderson's Brigade.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 345,
+    "dpi": 250
+   },
+   "note": "The Addenda compilation (columns killed, wounded, captured or missing, aggregate). Its preface says that where the sum of the regimental losses does not tally with the brigade totals, the difference is due to disagreement between the detailed statement of the medical director, Surg. L. Guild, and the numbers reported by the brigade and other superior commanders, that the grand total generally adopts the commanders' figures, and that the compilation can only be regarded as approximative. The OCR of this page lacks this row label; the quote is the heading of the brigade and the row is read from the scan. Total as printed 105, 512, 54 (671). The unit was not engaged on 1 July: Hood's division got within nearly the same distance of the town (4 miles from Gettysburg) 'about 12 o'clock at night' on 1 July and 'was moved on farther to our right, and got into position' on 2 July (Longstreet's report, OR27-2-R430 p. 358), so no loss of it is dated 1 July; as_of and period are the span the table prints, as on every row of the return, which dates no loss of any unit. Where the print does not add: the printed brigade total (105 killed, 512 wounded, 54 captured or missing) is not the sum of the regiment rows (103, 498, none); by the preface such a difference is due to disagreement between Guild's statement and the numbers reported by the commanders, and the page does not say whose figure this brigade total is.",
+   "waive_numbers": "the printed brigade total (105 killed, 512 wounded, 54 captured or missing) is not the sum of the regiment rows (103, 498, none); by the preface such a difference is due to disagreement between Guild's statement and the numbers reported by the commanders, and the page does not say whose figure this brigade total is",
+   "conflict": {
+    "key": "cs-1c-hood-anderson|casualties|loss-1863-07-01_to_1863-07-03",
+    "alt": "B"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-hood:0100",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "note_omits_row",
+    "what_is_wrong": "Note and waive_numbers give the regiment rows as '(103, 498, none)'. 498 is the five regiment rows (15+114+115+162+92) and leaves out the 'Staff' row printed under Anderson's Brigade (1 wounded, aggregate 1); With the Staff row the brigade's rows give 103 killed and 499 wounded, so the printed total (105, 512) exceeds them by 2 killed and 13 wounded, not 14; the note does not mention the Staff row.",
+    "proposed_correction": "Say 'the five regiment rows and the Staff row give 103 killed and 499 wounded (498 without the Staff row), none missing'. The layer also misprints the 11th Georgia wounded as 102 (scan 162), which the note need not repeat.",
+    "source_passage_evidence": "Scan p.339 (300 dpi): Staff - 1 - 1; 7th Ga - 15 - 15; 8th 25/114/139; 9th 28/115/+143; 11th 32/162/+194; 59th 18/92/+110; Total 105 512 54 671. Layer prints 102 for the 11th Georgia wounded."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-1c:0070",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-1c:0070",
+   "unit_id": "cs-1c-hood-henry",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 4
+    },
+    "wounded": {
+     "total": 23
+    },
+    "missing": {},
+    "total": 27,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "artillery battalion",
+    "row": [
+     4,
+     23,
+     null,
+     27
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "missing",
+     "aggregate"
+    ],
+    "label_read": "Total (Artillery Battalion)"
+   },
+   "basis": "corrected_return",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 340,
+   "offset": 1268243,
+   "quote": "Artillery Battalion. 1 Totalt",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 346,
+    "dpi": 250
+   },
+   "note": "The Addenda compilation (columns killed, wounded, captured or missing, aggregate). Its preface says that where the sum of the regimental losses does not tally with the brigade totals, the difference is due to disagreement between the detailed statement of the medical director, Surg. L. Guild, and the numbers reported by the brigade and other superior commanders, that the grand total generally adopts the commanders' figures, and that the compilation can only be regarded as approximative. The four battery rows are blank; the total is marked 'Not reported in detail'. The OCR prints the wounded figure as 34.<r; the scan reads 23 (4+23=27). The text layer prints the label Total (as 'Totalt') for this row, followed by its figures, the wounded figure misprinted as said above; the quote is the heading 'Artillery Battalion.' with that label, because Total alone is not unique, and the row is read from the scan. The page prints only the heading 'Artillery Battalion.' above the four battery rows of Hood's division and no battalion name or commander; the battalion is Henry's by the places of its four batteries in the organization table, so the unit is read from another passage and the line is inferred. The unit was not on the field on 1 July: Henry's report has the battalion on 1 July leave camp at Fayetteville 'in the afternoon' and march 10 miles on the road to Gettysburg, and on 2 July 'took position in the afternoon' (OR27-2-R463 p. 428), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+   "waive_numbers": "the OCR scrambles the row; the figures are read from the scan and add: 4+23=27",
+   "anchor": [
+    {
+     "text": "Artillery Battalion. 1 Totalt",
+     "offset": 1268243
+    }
+   ],
+   "waive_rules": {
+    "QUOTE_NAMES_UNIT": "the page prints only the heading 'Artillery Battalion.' above the battery rows of Hood's division and no battalion name or commander; the battalion is Henry's by the places of its batteries in the organization table, which is another report, so no anchor on this page can carry the name"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-1c:0070",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "false_layer_claim",
+    "what_is_wrong": "Note says 'The OCR prints the wounded figure as 34.<r; the scan reads 23' and 'the wounded figure misprinted as said above'. The layer prints the row as 4 / 34.<r / 23 / (blank) / 27 and the wounded figure 23 is printed correctly; the stray '34.<r' is the killed figure 343 of the next row (Total Hood's division 343 1,504 442 2,289), displaced by the layer's column reading (the layer shows '1,504' and 'Ui' (442) after that label). The note also leaves out that Henry's own report (R463 p.428) prints 'lost 4 men killed and 2-'i [23] wounded' for the two days' fighting and carries the footnote 'Omitted; but see p. 340', which names this return.",
+    "proposed_correction": "Rewrite: 'The layer prints the row's figures 4, 23, 27 (with a stray 34.<r that belongs to the Total Hood's division row, 343); the scan reads 4, 23, 27.' Add that Henry's report p.428 prints 4 killed and 23 wounded and refers to p.340 (a printed pointer that could support tier documented for the unit identity; owner/second reader to decide). Waiver wording 'the OCR scrambles the row' can stay.",
+    "source_passage_evidence": "Scan p.340 (pdf 346, 300 dpi): Total\u2020 4 23 - 27 and Total Hood's division 343 1,504 442 2,289. Layer at offset 1268200-1268560: 'Totalt / 4 / 34.<r / 23 / / 27 / Total Hood's division / l,.''i04 / Ui / 2,289'. Henry R463 p.428 journal: 'lost 4 men killed and 2-'i wounded'; footnote on p.427 'Omitted; but see p. 340.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0084",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0084",
+   "unit_id": "cs-2c-early-gordon-13ga",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 20
+    },
+    "wounded": {
+     "total": 83
+    },
+    "missing": {},
+    "total": 103,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "regiment",
+    "row": [
+     20,
+     83,
+     null,
+     103
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "missing",
+     "aggregate"
+    ],
+    "label_read": "13th Georgia"
+   },
+   "basis": "corrected_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 341,
+   "offset": 1269572,
+   "quote": "13thGeorgia",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 347,
+    "dpi": 250
+   },
+   "note": "The Addenda compilation (columns killed, wounded, captured or missing, aggregate). Its preface says that where the sum of the regimental losses does not tally with the brigade totals, the difference is due to disagreement between the detailed statement of the medical director, Surg. L. Guild, and the numbers reported by the brigade and other superior commanders, that the grand total generally adopts the commanders' figures, and that the compilation can only be regarded as approximative.",
+   "conflict": {
+    "key": "cs-2c-early-gordon-13ga|casualties|loss-1863-07-01_to_1863-07-03",
+    "alt": "A"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0084",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "layer_misprint_in_quote_note_silent",
+    "what_is_wrong": "quote '13thGeorgia' keeps the layer's missing space inside the ordinal label and the note is silent about the layer's reading (same family as the two defects above, but the damage is only a lost space). Figures 20/83/-/103 are right.",
+    "proposed_correction": "add to the note: 'The OCR prints the label as 13thGeorgia (no space); the scan reads 13th Georgia.'",
+    "source_passage_evidence": "scan pdf 347 (printed 341): Gordon's Brigade 13th Georgia 20 | 83 | - | 103; text layer at 1269572 '13thGeorgia'."
+   }
+  ]
+ },
+ {
+  "id": "cs-early:0091",
+  "line": {
+   "type": "evidence",
+   "id": "cs-early:0091",
+   "unit_id": "cs-2c-early",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 156
+    },
+    "wounded": {
+     "total": 806
+    },
+    "missing": {
+     "total": 226
+    },
+    "total": 1188,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "division",
+    "row": [
+     156,
+     806,
+     226,
+     1188
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "missing",
+     "aggregate"
+    ],
+    "label_read": "Total Early's division"
+   },
+   "basis": "corrected_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 341,
+   "offset": 1269981,
+   "quote": "156 806 226",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 347,
+    "dpi": 250
+   },
+   "note": "The Addenda compilation (columns killed, wounded, captured or missing, aggregate). Its preface says that where the sum of the regimental losses does not tally with the brigade totals, the difference is due to disagreement between the detailed statement of the medical director, Surg. L. Guild, and the numbers reported by the brigade and other superior commanders, that the grand total generally adopts the commanders' figures, and that the compilation can only be regarded as approximative. The division total as printed 156, 806, 226 (1,188); the quote is the OCR of the figures, the label of the row is lost. Where the print does not add: the printed division total is the commanders' figure and includes Jones' artillery battalion (2, 6, aggregate 8) and the staff row: the brigade totals and those rows add to 807 wounded and 1,189, one more than printed.",
+   "waive_numbers": "the printed division total is the commanders' figure and includes Jones' artillery battalion (2, 6, aggregate 8) and the staff row: the brigade totals and those rows add to 807 wounded and 1,189, one more than printed",
+   "conflict": {
+    "key": "cs-2c-early|casualties|loss-1863-07-01_to_1863-07-03",
+    "alt": "B"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-early:0091",
+    "sample": "ctl",
+    "verdict": "borderline",
+    "class": "waiver_names_unit_not_printed",
+    "what_is_wrong": "waive_numbers says the division total 'includes Jones' artillery battalion (2, 6, aggregate 8)'; the Addenda page (p. 341) prints only the heading 'Artillery Battalion.' over Carrington's, Garber's, Green's and Tanner's batteries and no battalion name; the identification as Jones' comes from the organization table / Guild p. 331 ('Jones' Artillery Battalion' 3, 7, 10), which the sentence does not cite (DEC-FP5D3-ADDENDA names the batteries as printed and cites the table). The arithmetic is right: 36+35+12+71+2=156; 1+201+216+113+270+6=807; 1+313+345+142+380+8=1,189.",
+    "proposed_correction": "say 'the artillery battalion of Early's division (Carrington's, Garber's, Green's and Tanner's batteries, 2, 6, aggregate 8; Jones' by the organization table)' or cite the table.",
+    "source_passage_evidence": "scan pdf 347 (printed 341): Artillery Battalion. Carrington's/Garber's/Green's/Tanner's batteries, Total 2 | 6 | - | 8; Total Early's division 156 | 806 | 226 | 1,188; Staff on p. 340: 1 wounded, 1."
+   }
+  ]
+ }
+]
