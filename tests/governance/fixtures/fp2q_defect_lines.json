@@ -1,0 +1,132 @@
+{
+ "_doc": "Lines of us-2c-1d, us-2c-2d3d and us-3c-1d as origin/main-2hmypf (50236b68) held them before the FP2 lane Q fixes: one defective line per rule of tools/bt/kit_evidence_fp2q.py",
+ "lines": {
+  "FP2Q_KEY_CAPTURED_OR_MISSING": {
+   "type": "evidence",
+   "id": "us-2c-1d:0350",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "officer",
+   "value": {
+    "name": "Thomas B. Rodgers",
+    "rank": "Major",
+    "role": "field",
+    "rank_printed": "Major",
+    "event": "captured",
+    "note": "Regimental roster, July 1-3, 1863. The narrative (p. 106) says \"the Major, with two Lieutenants, Cook and Paxton, ... were captured by a flanking party\"."
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 133,
+   "offset": 330161,
+   "quote": "Major, ^Thomas B. Rodgers.",
+   "note": "The roster prints a mark before a name: * killed at Gettysburg, a dagger wounded, a double dagger captured or missing, ** killed in a subsequent battle (the key is printed under each page; the marks were read from the scan, the OCR prints them as *, f, -(-, ^, J, |). as_of is 2 July 1863 (inferred): the roster prints no day of the man's event; Fraser (OR27-1-R088 p. 395) dates the regiment's action 'at the commencement of the action on July 2' and says that the artillery fire of 3 July 'did no harm to any one in the regiment', and the regiment was not on the field on 1 July.",
+   "anchor": [
+    {
+     "text": "falling for a short time into the hands of the enemy; and the Major, with two Lieutenants, Cook and Paxton, of Companies K and G, were captured by a flanking party of Confederate in or near the wheatfield.",
+     "offset": 261014
+    },
+    {
+     "text": "One Hundred and Fortieth Regiment, Pennsylvania Volunteers, July 1, 2, 3, 1863. FIELD AND STAFF OFFICERS. Colonel, *Richard P. Roberts. Lieutenant-colonel, John Fraser. Major, ^Thomas B. Rodgers. Surgeon, J. Wilson Wishart. Assistant Surgeon, William W. Sharp. Adjutant, -(-William S. Shallenberger. Regimental Quartermaster, Saml. B. Bentley. Assistant Surgeon, Benjamin F. Hill.",
+     "offset": 329966
+    }
+   ],
+   "waive_rules": {
+    "ASOF_NARROW": "The roster of the regiment is headed 'July 1, 2, 3, 1863' and the line's value note says so: that is the span of the roster, not of this man's event. The line carries the day of his event, 2 July: Fraser (OR27-1-R088 p. 395) dates the regiment's action 'on July 2' and says the artillery fire of 3 July 'did no harm to any one in the regiment', and the regiment was not on the field on 1 July."
+   }
+  },
+  "FP2Q_NAME_PRINTED_AND_DENIED": {
+   "type": "evidence",
+   "id": "us-3c-1d:0326",
+   "unit_id": "us-3c-1d-ward",
+   "field": "commander",
+   "value": {
+    "name": "Hiram Berdan",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 2,
+    "role": "commanding the brigade after Ward took the division",
+    "from": "1863-07-02",
+    "change": {
+     "event": "assumed_command",
+     "date": "1863-07-02",
+     "detail": "a participant's account"
+    }
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S027",
+   "printed_page": 870,
+   "offset": 1226984,
+   "quote": "Birney now commands our corps, Ward our division, P.crdan our brigade",
+   "note": "Weygant, \"What They Did Here\", New York at Gettysburg vol. 2 (1902), p. 870: \"General Sickles has been seriously wounded. Birney now commands our corps, Ward our division, Berdan our brigade\" (the OCR reads \"P.crdan\"), on 2 July, after General Sickles was wounded. The quote does not print Hiram Berdan; it is read from the report heading or the surrounding passage.",
+   "waive_rules": {
+    "GIVEN_NAME_UNPRINTED": "the quote prints the surname only; the given names are those of line us-3c-1d:0075 of the same unit and order (a commander line the checker compares for one value), whose cited text prints them",
+    "CLAIM_TOKENS_IN_SUPPORT": "the address prints \"Berdan\" only; the rank Colonel is that of the organization table row \"Col. Hiram Berdan.\" (line us-3c-1d:0012, OR27-1-R009 p. 159)"
+   }
+  },
+  "FP2Q_STALE_UNIT_SENTENCE": {
+   "type": "evidence",
+   "id": "us-3c-1d:0171",
+   "unit_id": "us-3c-1d-ward-124ny",
+   "field": "officer",
+   "value": {
+    "name": "Isaac Nichols",
+    "rank": "Captain",
+    "role": "company",
+    "rank_printed": "Capt.",
+    "event": "killed"
+   },
+   "basis": "casualty_list",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 189,
+   "offset": 614678,
+   "quote": "Col. A. Van Horne Ellis, 124th Infantry. Maj. James Cromwell, 124th Infantry. Capt. Isaac Nichols, 124th Infantry. Lieut. Milnor Brown, 124th Infantry.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 213,
+    "dpi": 220
+   },
+   "note": "The list of officers killed of the return (OR27-1-R013 p. 189, by state and regiment) The OCR reads \"134th\" for the regiment of the first two names and several misprints; the scan (p. 189) reads 124th. The quote prints the regiment's number and arm ('124th Infantry') but not its state, which the heading of the list above the entries gives; the line is inferred. as_of is 2 July: the return's list gives no day for the officer, but New York at Gettysburg (1900), vol. 1, p. 46, in its account of the battle of the second day, prints of the 124th that 'In addition to its colonel and major, Capt. Isaac Nichols and Lieut. Milnor Brown were among the killed', and Weygant's History of the 124th New York (p. 214) prints of Lieutenant Milner Brown 'was killed at Gettysburg, Penn., July 2d, 1863'; no held text puts either man's death on another day. The unit was not engaged on 1 July (below). The unit was not engaged on 1 July: the First Division's reports begin the fighting on the morning of 2 July (Birney, OR27-1-R133: two brigades reached Gettysburg at 5.30 p.m. on 1 July, the Third Brigade rejoined about 9 a.m. on 2 July; Ward R135: arrived about dark, bivouacked; the regimental reports of the 57th, 63rd, 68th, 105th, 114th, 141st PA and the 20th IN, 3rd ME, 86th NY, 99th PA start their action on 2 July), and none reports an engagement or a loss of 1 July. No loss of this unit is dated 1 July: as_of starts on 2 July, the day the unit's own reports begin its action, not on the first day of the return's printed span."
+  },
+  "FP2Q_SHARE_DENIED_BY_NOTE": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0432",
+   "unit_id": "us-2c-2d-harrow-19me",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Springfield rifle",
+      "weapon_id": "springfield_model_unspecified",
+      "share": "some",
+      "note": "the model year is not named"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "documented",
+   "as_of": "1863-07-25",
+   "source_id": "us-2c-2d3d:0011",
+   "report_id": null,
+   "offset": 375197,
+   "quote": "Stevens deserted service July 25th, 1863, on the march from Manassas Gap to White Plains, Va. Took one Springfield rifle and set of equipments with him",
+   "note": "Smith (1909): the company-roll record against James O. Stevens, which says that he deserted on the march from Manassas Gap to White Plains on 25 July 1863 (p. 124); Smith calls the record 'an inexcusable outrage' (Stevens, in poor health since Gettysburg, collapsed on the march, was picked up by Mosby's guerrillas and died in Libby Prison on 22 February 1864). On the muster roll of 31 August 1863 the company roll records of him: \"Took one Springfield rifle and set of equipments with him, value I22.60\" (the scan, printed p. 124, prints '$22.60'; the text layer prints I22.60). It shows the issue arm of the regiment in July 1863, not the share.",
+   "anchor": [
+    {
+     "text": "captured 124 THE NINETEENTH MAINE REGIMENT by the",
+     "offset": 373435
+    }
+   ],
+   "printed_page": 124
+  }
+ }
+}

@@ -6340,20 +6340,30 @@
    "method": "second engine (tesseract 5.3.4) on a 400 dpi render of the scanned page (archive.org item maineatgettysbu01commgoog, PDF page 247): every figure of the quote agrees with the scan, or the stored digits stand among the numbers read in the located region"
   },
   "us-3c-1d:0299": {
-   "sha": "a2f0f62152355268",
-   "page": "191-192",
+   "sha": "29cf9aa04cfb73b4",
+   "page": 191,
    "source_id": "ME-GB-1898",
-   "archive_id": "maineatgettysbu01commgoog",
+   "pdf_page": 250,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
    "numbers": [
+    "132",
     "3",
     "37",
     "5",
     "87"
    ],
-   "leaf": 250,
-   "reading": "visual+tesseract",
-   "verdict": "agree",
-   "method": "read by eye on a 400 dpi render of the scanned page (archive.org item maineatgettysbu01commgoog, PDF page 250) and by a second engine (tesseract 5.3.4): every number of the quote agrees with the print"
+   "corrections": [
+    {
+     "ocr": "i32.",
+     "printed": "132.",
+     "kind": "digit"
+    }
+   ],
+   "crop_sha256": "7f439c20c923e9a7b4fe6d0f37d4ca7dd0597343e7ae452fcc50943c68b8836d",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-1d-0299.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 250 of maineatgettysbu01commgoog.pdf; crop kept in digit-reads): the legend prints 'LOSS, 132. KILLED OR MORTALLY WOUNDED, 3 OFFICERS, 37 MEN. WOUNDED, 5 OFFICERS, 87 MEN.' where the text layer prints 'i32'; DEC-OCR-DIGIT"
   },
   "us-3c-1d:0301": {
    "sha": "c739cde5f37d858d",
@@ -10190,9 +10200,9 @@
     "124",
     "124"
    ],
-   "crop_sha256": "80464f7527a6c7279bf7af53f73ecc7a35c6a0a7841b7be6e59e890739ecab0e",
+   "crop_sha256": "19ce08761b30874f5089d9227c2eb9cfd4f97b16717dda8d2dca602f179295b3",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-1d-0169.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 213 of cu31924077699761.pdf; crop kept in digit-reads): the corrected figures of the quote agree with the print; the second engine (tesseract 5.3.4) read '68', '7', '78' and was not followed: the eye reading of the crop decides"
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 213 of cu31924077699761.pdf; crop kept in digit-reads): the corrected figures of the quote agree with the print and the crop shows all four rows of the quote (Ellis, Cromwell, Nichols, Brown); the second engine (tesseract 5.3.4) read '68', '7', '78' and was not followed: the eye reading of the crop decides"
   },
   "us-3c-1d:0170": {
    "sha": "ad1b87c21d31b022",
@@ -10208,9 +10218,9 @@
     "124",
     "124"
    ],
-   "crop_sha256": "80464f7527a6c7279bf7af53f73ecc7a35c6a0a7841b7be6e59e890739ecab0e",
+   "crop_sha256": "19ce08761b30874f5089d9227c2eb9cfd4f97b16717dda8d2dca602f179295b3",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-1d-0170.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 213 of cu31924077699761.pdf; crop kept in digit-reads): the corrected figures of the quote agree with the print; the second engine (tesseract 5.3.4) read '68', '7', '78' and was not followed: the eye reading of the crop decides"
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 213 of cu31924077699761.pdf; crop kept in digit-reads): the corrected figures of the quote agree with the print and the crop shows all four rows of the quote (Ellis, Cromwell, Nichols, Brown); the second engine (tesseract 5.3.4) read '68', '7', '78' and was not followed: the eye reading of the crop decides"
   },
   "us-3c-1d:0171": {
    "sha": "ad1b87c21d31b022",
@@ -10226,9 +10236,9 @@
     "124",
     "124"
    ],
-   "crop_sha256": "80464f7527a6c7279bf7af53f73ecc7a35c6a0a7841b7be6e59e890739ecab0e",
+   "crop_sha256": "19ce08761b30874f5089d9227c2eb9cfd4f97b16717dda8d2dca602f179295b3",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-1d-0171.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 213 of cu31924077699761.pdf; crop kept in digit-reads): the corrected figures of the quote agree with the print; the second engine (tesseract 5.3.4) read '68', '7', '78' and was not followed: the eye reading of the crop decides"
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 213 of cu31924077699761.pdf; crop kept in digit-reads): the corrected figures of the quote agree with the print and the crop shows all four rows of the quote (Ellis, Cromwell, Nichols, Brown); the second engine (tesseract 5.3.4) read '68', '7', '78' and was not followed: the eye reading of the crop decides"
   },
   "us-3c-1d:0172": {
    "sha": "ad1b87c21d31b022",
@@ -10244,9 +10254,9 @@
     "124",
     "124"
    ],
-   "crop_sha256": "80464f7527a6c7279bf7af53f73ecc7a35c6a0a7841b7be6e59e890739ecab0e",
+   "crop_sha256": "19ce08761b30874f5089d9227c2eb9cfd4f97b16717dda8d2dca602f179295b3",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-1d-0172.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 213 of cu31924077699761.pdf; crop kept in digit-reads): the corrected figures of the quote agree with the print; the second engine (tesseract 5.3.4) read '68', '7', '78' and was not followed: the eye reading of the crop decides"
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 213 of cu31924077699761.pdf; crop kept in digit-reads): the corrected figures of the quote agree with the print and the crop shows all four rows of the quote (Ellis, Cromwell, Nichols, Brown); the second engine (tesseract 5.3.4) read '68', '7', '78' and was not followed: the eye reading of the crop decides"
   },
   "cs-anderson:0178": {
    "sha": "49ec8482408220ec",
@@ -15197,6 +15207,135 @@
    "crop_sha256": "13b44d7a0b7e94c7726534fca5c21b015b88bf9031f64b705c85d5880b81afac",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0603.png",
    "method": "read by eye on a 300 dpi render of the scanned page (pdf page 370 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '149th' where the text layer prints '14:9th'; DEC-OCR-DIGIT, DEC-FP2P-DIGITS"
+  },
+  "us-2c-1d:0203": {
+   "sha": "46b4ebb02d140569",
+   "page": 190,
+   "source_id": "OR27-1",
+   "pdf_page": 214,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "iSook.",
+     "printed": "Zook.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "4bceb266f7aa083f389a0efc8fa91450db8aae65aaeaff1cca4b7c1266bda135",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-1d-0203.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 214 of cu31924077699761.pdf; crop kept in digit-reads): the list of officers killed under United States Volunteers prints 'Brig. Gen. Samuel K. Zook.' where the text layer prints 'iSook'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP2Q-NAMEQUOTE"
+  },
+  "us-2c-1d:0211": {
+   "sha": "5e45ffb553a51c2e",
+   "page": 376,
+   "source_id": "OR27-1",
+   "pdf_page": 400,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Dougli,erty,",
+     "printed": "Dougherty,",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "bf532b2f25f51395adab5a545dfbdc70da37d23bea941d82aa2b720febd1532d",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-1d-0211.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 400 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Surg. A. N. Dougherty, medical director of the corps, in the per-formance of his duties gave me entire satisfaction' where the text layer prints 'Dougli,erty'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER"
+  },
+  "us-2c-1d:0283": {
+   "sha": "e28fe1ded6e38b26",
+   "page": 393,
+   "source_id": "OR27-1",
+   "pdf_page": 417,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Gbeig,",
+     "printed": "Greig,",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "96844556b7c873b2f79c7c7e8508d9a35f15172011eb62e88c9648d844c1ed17",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-1d-0283.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 417 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Capt. Theo. W. Greig, Acting Assistant Adjutant-General' under Major Mulholland's signature where the text layer prints 'Gbeig'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER"
+  },
+  "us-3c-1d:0150": {
+   "sha": "8bd65a389b1e408b",
+   "page": 190,
+   "source_id": "OR27-1",
+   "pdf_page": 214,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "57",
+    "57"
+   ],
+   "corrections": [
+    {
+     "ocr": "Cos,",
+     "printed": "Cox,",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "542de502eb3b081b5e61dd10a6d5b472e896335f52347116a1a2919e5c451f19",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-1d-0150.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 214 of cu31924077699761.pdf; crop kept in digit-reads): the list of officers killed under Pennsylvania prints 'Lieut. John F. Cox, 57th Infantry.' where the text layer prints 'Cos'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER"
+  },
+  "us-3c-1d:0152": {
+   "sha": "37d2ca7bc98d4236",
+   "page": 190,
+   "source_id": "OR27-1",
+   "pdf_page": 214,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "68",
+    "68",
+    "68"
+   ],
+   "corrections": [
+    {
+     "ocr": "McLeam,",
+     "printed": "McLearn,",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "8883fce3a9e3ef01d2648a6b5793eeab6a403775690167cfbe32f9b8e0fd1bbb",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-1d-0152.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 214 of cu31924077699761.pdf; crop kept in digit-reads): the list of officers killed under Pennsylvania prints 'Capt. George W. McLearn, 68th In-fantry.' where the text layer prints 'McLeam'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER"
+  },
+  "us-3c-2d:0049": {
+   "sha": "aab70962d966e5a5",
+   "page": 160,
+   "source_id": "OR27-1",
+   "pdf_page": 184,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "120"
+   ],
+   "corrections": [
+    {
+     "ocr": "B.",
+     "printed": "R.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "10532b3083bdc436426770ef262360d6ac2fcb7102533e5bf3cf8f3c75dda758",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-2d-0049.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 184 of cu31924077699761.pdf; crop kept in digit-reads): the Third Army Corps table prints 'Maj. John R. Tappen.' under '120th New York: Lieut. Col. Cornelius D. West-brook.' where the text layer prints 'John B. Tappen'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER"
   }
  },
  "note_readings": {
@@ -17198,6 +17337,219 @@
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp1g-or27p2-p679-july28.png",
    "crop_sha256": "85cf540ad00463942bb520e5c2f6317cac8c7784cdc758da936f6b49bd67f67f",
    "about": "FP1 lane G: a scan reading that a note states; read on the crop at 300 dpi"
+  },
+  "us-2c-1d-0120-firstbrigade": {
+   "source": "OR27-1",
+   "page": 175,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 199,
+   "dpi": 300,
+   "box": [
+    150,
+    960,
+    1300,
+    1180
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-2c-1d:0120"
+   ],
+   "what_the_scan_prints": "OR27-1 p. 175: \"First Brigade. Col. Edward E. Cross. Col. H. Boyd McKeen.\" over the Staff row (1 wounded officer, aggregate 1); the text layer reads \"Mrst Brigade\" and \"McKrrn\"",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp2q-us-2c-1d-0120-firstbrigade.png",
+   "crop_sha256": "09b51f1e67395dd9e04ee9fdfcf5c934af38baa9ee5d8ed629ca3a8f3d948cd5",
+   "about": "FP2 fix lane Q: a scan reading that a note states; read by eye on the crop at 300 dpi"
+  },
+  "us-2c-1d-0366-stewart-p387": {
+   "source": "Stewart-140PA",
+   "page": 387,
+   "pdf": "tmp/digits2/pdf/cu31924030914984.pdf",
+   "pdf_page": 452,
+   "dpi": 300,
+   "box": [
+    150,
+    540,
+    1450,
+    630
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-2c-1d:0366",
+    "us-2c-1d:0209"
+   ],
+   "what_the_scan_prints": "Stewart, History of the 140th Pennsylvania, Personal Sketches p. 387: \"He was wounded at Gettysburg, July 3, 1863, at the storming of the salient at Spottsylvania, May 12, 1864\"",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp2q-us-2c-1d-0366-stewart-p387.png",
+   "crop_sha256": "737833dd784e10efaf5118c512deb747d1dbbd0c0d7c6c6a764164824f346054",
+   "about": "FP2 fix lane Q: a scan reading that a note states; read by eye on the crop at 300 dpi"
+  },
+  "us-2c-2d3d-0371-sawyer-p104": {
+   "source": "Sawyer-8OH",
+   "page": 104,
+   "pdf": "tmp/digits2/pdf/amilitaryhistor00groogoog.pdf",
+   "pdf_page": 109,
+   "dpi": 300,
+   "box": [
+    380,
+    2080,
+    1600,
+    2190
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-2c-2d3d:0369",
+    "us-2c-2d3d:0370",
+    "us-2c-2d3d:0371"
+   ],
+   "what_the_scan_prints": "Sawyer, A Military History of the 8th Regiment Ohio Vol. Infantry, p. 104: \"On the 5th of March he reviewed the Second Corps, now in command of Gen. Couch\" (the text layer prints \"6th\")",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp2q-us-2c-2d3d-0371-sawyer-p104.png",
+   "crop_sha256": "6850bc672bea40d207864431d3540b629d94ba5895512e2b0a02bec7bf0da8d1",
+   "about": "FP2 fix lane Q: a scan reading that a note states; read by eye on the crop at 300 dpi"
+  },
+  "us-2c-2d3d-0384-mcdermott-p33": {
+   "source": "McDermott-69PA",
+   "page": 33,
+   "pdf": "tmp/digits2/pdf/briefhistoryof00mcde.pdf",
+   "pdf_page": 49,
+   "dpi": 300,
+   "box": [
+    84,
+    470,
+    1289,
+    583
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-2c-2d3d:0384"
+   ],
+   "what_the_scan_prints": "McDermott, A Brief History of the 69th Regiment Pennsylvania Volunteers, p. 33: \"while the aggregate strength of the regiment on entering the field the morning of July 2d was 258\"",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp2q-us-2c-2d3d-0384-mcdermott-p33.png",
+   "crop_sha256": "37f5c1be08adc2db08118e9cec6a3d413fba963455103fe171e83c273c75a8b1",
+   "about": "FP2 fix lane Q: a scan reading that a note states; read by eye on the crop at 300 dpi"
+  },
+  "us-2c-2d3d-0572-conlan": {
+   "source": "OR27-1",
+   "page": 462,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 486,
+   "dpi": 300,
+   "box": [
+    150,
+    1935,
+    1720,
+    2095
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-2c-2d3d:0572"
+   ],
+   "what_the_scan_prints": "OR27-1 p. 462: 'the color sergeants, [James] Con-/lan and [Romeo W.] Foster, who bore our colors (which were often struck)'; the text layer reads 'Con- Ian'",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp2q-us-2c-2d3d-0572-conlan.png",
+   "crop_sha256": "3e48b1482eccfdbe1ecf28f9ad2c05c84179f8b803e94565642d96b35efc1922",
+   "about": "FP2 fix lane Q: a scan reading that a note states; read by eye on the crop at 300 dpi"
+  },
+  "us-3c-1d-0115-birney": {
+   "source": "OR27-1",
+   "page": 177,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 201,
+   "dpi": 300,
+   "box": [
+    150,
+    1315,
+    1700,
+    1500
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-3c-1d:0115"
+   ],
+   "what_the_scan_prints": "OR27-1 p. 177: \"THIRD ARMY CORPS. Maj. Gen. Daniel E. Sickles. Maj. Gen. David B. Birney.\" over the Staff row (2 wounded officers, aggregate 2)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp2q-us-3c-1d-0115-birney.png",
+   "crop_sha256": "aa1ffcc623f7cec128d58ce4153c11153ca5c33ac68677995118cf038f0f3b88",
+   "about": "FP2 fix lane Q: a scan reading that a note states; read by eye on the crop at 300 dpi"
+  },
+  "us-3c-1d-0383-weygant-p31": {
+   "source": "Weygant-124NY",
+   "page": 31,
+   "pdf": "tmp/digits2/pdf/historyofonehund00weyg.pdf",
+   "pdf_page": 77,
+   "dpi": 300,
+   "box": [
+    200,
+    2955,
+    2250,
+    3095
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-3c-1d:0383"
+   ],
+   "what_the_scan_prints": "Weygant, History of the 124th Regiment N.Y.S.V., p. 31: \"And at one o'clock P. M., on Saturday, September 6, 1862, we bid adieu to our first camp\"",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp2q-us-3c-1d-0383-weygant-p31.png",
+   "crop_sha256": "a157694e049f56caaea485397aa511abe20157c2042d28f8020fef91f73fa2b0",
+   "about": "FP2 fix lane Q: a scan reading that a note states; read by eye on the crop at 300 dpi"
+  },
+  "us-3c-1d-0383-weygant-p33": {
+   "source": "Weygant-124NY",
+   "page": 33,
+   "pdf": "tmp/digits2/pdf/historyofonehund00weyg.pdf",
+   "pdf_page": 81,
+   "dpi": 300,
+   "box": [
+    190,
+    920,
+    2150,
+    1390
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-3c-1d:0383"
+   ],
+   "what_the_scan_prints": "Weygant p. 33: \"Sunday morning we were visited by numbers of Orange County New Yorkers, and in the afternoon took cars for Philadelphia. Our guns - Austrian rifles, with sword-bayonets - were very heavy\"",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp2q-us-3c-1d-0383-weygant-p33.png",
+   "crop_sha256": "461e81e0ffda98329f85f09658894a2da23715eb33dacde54f3ecd8e20152d44",
+   "about": "FP2 fix lane Q: a scan reading that a note states; read by eye on the crop at 300 dpi"
+  },
+  "us-3c-2d-0143-brown-p146": {
+   "source": "Brown-72NY",
+   "page": 146,
+   "pdf": "tmp/digits2/pdf/historyofthirdre00brow.pdf",
+   "pdf_page": 174,
+   "dpi": 300,
+   "box": [
+    100,
+    700,
+    1250,
+    1500
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-3c-2d:0143"
+   ],
+   "what_the_scan_prints": "Brown, History of the Third Regiment Excelsior Brigade, p. 146: the entries \"July 2 - Gettysburg, Pa.\" and \"July 3 - Gettysburg, Pa.\" stand together and the table \"Loss at Gettysburg: Killed 7, Mortally wounded 7, Wounded 72, Missing 28, Total loss 114\" follows both",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp2q-us-3c-2d-0143-brown-p146.png",
+   "crop_sha256": "1984090deb2965762f7817bc1e838a4fc18498ada19ec30023d399b819b4b22e",
+   "about": "FP2 fix lane Q: a scan reading that a note states; read by eye on the crop at 300 dpi"
+  },
+  "us-3c-2d-0182-haynes-p6": {
+   "source": "Haynes-2NH",
+   "page": 6,
+   "pdf": "tmp/digits2/pdf/historyofsecond00hayn.pdf",
+   "pdf_page": 32,
+   "dpi": 300,
+   "box": [
+    140,
+    830,
+    1420,
+    1110
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-3c-2d:0182"
+   ],
+   "what_the_scan_prints": "Haynes p. 6: \"On the 31st of May Major Seth Eastman ... began the work of mustering the men, commencing with Company A, and closing with Company K on the 8th of June. The 10th of June was held as the date of regimental muster\"",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp2q-us-3c-2d-0182-haynes-p6.png",
+   "crop_sha256": "73c4fffbf4405b01da5765bfea40a83c57c722237219cdfadff39f44df93bec7",
+   "about": "FP2 fix lane Q: a scan reading that a note states; read by eye on the crop at 300 dpi"
   }
  }
 }
