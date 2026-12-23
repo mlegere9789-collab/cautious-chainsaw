@@ -2913,3 +2913,28 @@ Authority: the task of 2026-12-23 (fp2/FIX-PROMPT.md, lane R). Evidence: horde/w
 ### DEC-FP3V-RULES. Rules FP2V_* (tools/bt/kit_evidence_fp2v.py)
 - Context: the families the second readers named and lane V probed over the 26 groups.
 - Position taken under the delegation: FP2V_NOTE_INTACT_DAMAGED_QUOTE, FP2V_FOX_TABLE_CAVEAT and FP2V_FALSE_SENTENCE (12 rewritten sentences) stand at error with no hit in the 26 groups; FP2V_COMPANY_UNDECLARED, FP2V_NOTE_NEXT_LINE_POINTER, FP2V_SHARE_MAJORITY_NOT_PRINTED and FP2V_QUOTE_OTHER_ENTRY stand at warning (FP2V_WARNING_CODES; hits only in groups of other lanes: fp3/fix/FAMILIES-OTHER-V.json); the coordinator promotes them by emptying FP2V_WARNING_CODES and the ADVISORY entry in kit_evidence_rules.py. Reversible: yes. Basis: Law cl. 4, 7, 8.
+
+### DEC-FP4C4-PAGES. The 69 lines of held volumes in army-hq, us-12c and us-cav carry the printed page
+- Context: second readers of FP4 (army-hq:0069, 0087, 0108-0110, 0149, us-12c:0210) found printed_page null although the scan is held (DEC-FP3Z-PAGES covers ten pairs only).
+- Position taken under the delegation (DEC-DELEG-K; reversible by the owner; not an owner decision): each quote was located in the pdftotext of the held volume, the page was read from the running head and checked against the neighbouring heads; where the head is damaged or absent (army-hq:0001, 0002, 0004, 0127-0129, 0133, 0134, 0199, 0205, 0210, 0228, us-12c:0196, 0197) the page strip was viewed. The rule FP2C4_PAGE_NULL_SCAN_HELD (error) lists the 25 (group, source) pairs; 750 lines of other groups on held volumes still carry a null page (FAMILIES-OTHER-C4.json).
+- Reversible: yes. Basis: Law cl. 4 and 7.
+
+### DEC-FP4C4-DAMAGE. A layer word kept in an exact quote is named in the note, with the scan reading recorded
+- Context: army-hq:0032 (im,pedimenta), us-art-corps:0204 (kiUed), 0297 (ofllicer), us-12c:0299 (Avithin) and ten more lines kept the layer's word with a note that said nothing; the generic sentence 'The OCR misprints part of the line' (47 lines) named no word; eight waived NAME_TOKEN_MISREAD lines had a generic note.
+- Position taken under the delegation: the notes say what the layer prints and what the page prints; the readings are recorded as note_readings fp4c4-* (300 dpi crops under digit-reads/); 40 generic sentences name the layer's words (7 differ only by punctuation or a symbol and stay); the waivers of seven of the eight lines are removed because the note now says it (us-art-corps:0051 keeps its waiver). image_read carries only digit and name tokens that the line states (us-art-corps:0278: 13 -> 12 only; the quote stops before the lieutenant's name). Rules FP2C4_QUOTE_GLITCH_NOTE_SILENT, FP2C4_NAME_MISREAD_NOTE_SILENT (warnings), FP2C4_LEGIBLE_HEADING_DAMAGED (error, the ten heading rows of us-cav).
+- Reversible: yes. Basis: Law cl. 4; DEC-FP1G-DAMAGE, DEC-FP1C-NOTES, DEC-FP1A-NAMELETTER.
+
+### DEC-FP4C4-LEE. The Lee heading lines are inferred
+- Context: army-hq:0036 and 0037 (second reader of 0037): the heading 'General Robert E. Lee ... commanding Army of Northern Virginia' prints no day; the span 1 to 3 July is that of the table heading of OR27-2-R424 p. 283 ('at the battle of Gettysburg, July 1-3').
+- Position taken under the delegation: the checker refuses an anchor in another report, so both lines are inferred and the note says where the span is printed (DEC-QC19-TIER). Value unchanged. Reversible: yes.
+
+### DEC-FP4C4-FIRSTPERSON. A first-person documented line carries the heading that names the unit as an anchor
+- Context: us-12c:0163 (Greene's 'My brigade 1,350'); the second reader found 14 such lines in the corpus with no unit-naming anchor and no declared convention.
+- Position taken under the delegation: the heading of the report is an anchor of the line (us-12c:0163, us-art-reserve-horse:0131 in the six groups; the other lines are listed in FAMILIES-OTHER-C4.json); the tier stays documented where the heading is an anchor. Reversible: yes. Basis: Law cl. 4; DEC-QC19-TIER.
+
+### DEC-FP4C4-ARMYHQ. army-hq:0087 carries no as_of; the Fremantle characterisations keep the date of the entry and say so
+- Context: Lee's remark 'Gentlemen, I think you will find an Enfield rifle...' is hearsay of 'When they first turned out' (army-hq:0087); the three 'the Confederate has no ambition' lines (0108-0110) are a general characterisation written in the entry of 9 July.
+- Position taken under the delegation: 0087 drops as_of (DEC-FP3Y-NOSPAN) and says that the entry of 22 June is only where Fremantle reports it; 0108-0110 keep 9 July as the date of the entry and say that it is a type, not a body seen at Hancock; army-hq:0099 splits the item (butternut or grey clothes, share null) from the clause on comfort; army-hq:0125 share most -> null (DEC-FP3V-SHARE). Reversible: yes.
+
+### DEC-FP4C4-RULES. Rules FP2C4_* (tools/bt/kit_evidence_fp2c4.py)
+- Position taken under the delegation: FP2C4_PAGE_NULL_SCAN_HELD, FP2C4_NOTE_FULLNAME_TWICE, FP2C4_FALSE_SENTENCE (the Ingalls, Letterman and Schenck sentences) and FP2C4_LEGIBLE_HEADING_DAMAGED stand at error with no hit in the 26 groups; FP2C4_QUOTE_GLITCH_NOTE_SILENT (10 lines of other groups), FP2C4_UNIT_ONLY_BY_HEADING (16) and FP2C4_NAME_MISREAD_NOTE_SILENT (35) stand at warning (FP2C4_WARNING_CODES; fp4/fix/FAMILIES-OTHER-C4.json); the coordinator promotes them by emptying FP2C4_WARNING_CODES and the ADVISORY entry in kit_evidence_rules.py. Reversible: yes. Basis: Law cl. 4, 7, 8.
