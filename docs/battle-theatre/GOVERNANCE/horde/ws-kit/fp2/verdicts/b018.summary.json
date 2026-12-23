@@ -1,0 +1,39 @@
+{
+ "batch": "b018",
+ "lines": 68,
+ "sample": "all chg (lines edited by the FP1 fix lanes)",
+ "counts": {
+  "ok": 54,
+  "defect": 6,
+  "borderline": 5,
+  "unreadable": 3
+ },
+ "defect_ids": {
+  "us-1c:0065": "as_of 3-4 July too wide: held Maine at Gettysburg (1898) pp.44 and 51 print Leavitt rejoined 'July 4th' and commanded 'on and after evening of July 4th' (ten o'clock p.m. = 4 July evening)",
+  "us-1c:0498": "value.note cites 'Warren, 1889'; the book's title page prints 1890 (declared source 'Warren, 1890')",
+  "us-1c:0755": "value.printed carries words not printed ('the brigade, of which the 12th Massachusetts was a part,'); note puts the scene 'on Oak Ridge', a name the book never prints",
+  "us-1c:0761": "note prints a quotation 'In the morning of July 3d ...' attributed to Minnesota in the Civil and Indian Wars, which is not held; NPS p.16 prints only 'Soon after sunrise ...' (same for 0762, 0763)",
+  "us-1c:0762": "same as us-1c:0761",
+  "us-1c:0763": "same as us-1c:0761"
+ },
+ "borderline_ids": {
+  "cs-rodes:0269": "as_of starts 1 Jan 1861 although the sketch prints the raising of the battalion from 'the first days of April, 1861'",
+  "us-12c:0199": "quoted sentence is a joke about 'a military man' on Banks' retreat, not the regiment's arms; kept as inferred weapon line",
+  "us-1c:0316": "rank_printed 'Lieut. Col.' but quote and anchor print 'Lieutenant-Colonel'",
+  "us-1c:0481": "given names 'Richard L.' and 'held the remnants together' are not in the quote and the line has no anchor",
+  "us-1c:0708": "stored quote keeps a stray layer symbol ('Colonel Lyle ■was') with no ocr declaration"
+ },
+ "unreadable": {
+  "us-1c:0771": "Official Army Register part VI (Indiana) scan not held; commission-date digits and footnote marks/dates on the text layer only (no defect found in the checkable parts)",
+  "us-1c:0773": "same",
+  "us-1c:0774": "same"
+ },
+ "scan_not_held_but_not_decisive": [
+  "cs-rodes:0286 (Evening Star page body: only mastheads held; 'rebels' supported by ALTO word width)",
+  "cs-rodes:0288 (Thomas Doles-Cook scan)",
+  "us-1c:0065/0316 (Small, Sixteenth Maine scan; day settled for 0065 by the held Maine at Gettysburg scan)",
+  "us-2c-1d:0407/0410 (Corby Memoirs scan; page numbers read from layer running heads)"
+ ],
+ "method": "each line located in the held text layer, then read on a 300 dpi (or 110-200 dpi where the page was legible) render of the held scan for every digit/name that decides a claim: Early leaves 285-286, Clark vols 2 and 4, Vautier p.152 (stored crops viewed), Wilson p.37, Marvin pp.97-99, Dawes pp.14, 35, 179, 'Boonesboro' letter, Cook pp.22, 101, Benedict pp.410, 418, 455, Warren p.23 and title page, Bates vol.3 pp.67, 158, 164, Roster of Wisconsin pp.540, 544, 547, 554, Gates p.450, Maine at Gettysburg pp.44, 51, 27th Conn. dedication pp.12-13, OR27-1 p.383, Conyngham p.289, Mulholland pp.76, 125, 126; cross-citations to OR27-1 (R062 p.333, R055, R061 p.331, R062 p.334, R063 p.337, R009 p.163, R013 p.188, Fox 5th NH, Quiner p.463) checked in the held texts.",
+ "note": "scan renders were kept in a private scratchpad directory and deleted"
+}
