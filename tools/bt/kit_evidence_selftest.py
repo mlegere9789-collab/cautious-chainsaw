@@ -915,6 +915,34 @@ def fp2s_tests():
        cs(as_of='1863-06-04/1863-06-11', offset=588253, field='arms') == ['FP2S_EARLY_SPAN_10_JUNE'] and not cs(as_of='1863-06-04/1863-06-11', offset=588253, field='arms', anchor=[{'text': 'The official tri-monthly report of my division of the 10th of June, made at this place,', 'offset': 586631}]))
 
 
+def fp2z_tests():
+    import kit_evidence_fp2z as Q
+    import kit_evidence_rules as RU
+    ok('FP3 lane Z: the eight rules are in the contract and the rule codes; the one that still has a hit in another group is a warning, the others errors',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP2Z_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'us-cav:0900', 'source_id': 'us-cav:0001', 'printed_page': 296, 'quote': 'x', 'note': 'x', 'value': {}}
+    def cs(**kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw))})
+    ok('FP2Z_DEDICATION_READ / FP2Z_EMPTY_QUOTED_WAIVER / FP2Z_FALSE_SENTENCE fire on their sentence only',
+       cs(note='the sketch read at the monument dedication') == ['FP2Z_DEDICATION_READ'] and not cs(note='the Historical Sketch printed in the dedication section')
+       and cs(waive_numbers="the printed figure is the bound ('')") == ['FP2Z_EMPTY_QUOTED_WAIVER'] and not cs(waive_numbers="the printed figure is the bound ('less than 900 muskets')")
+       and cs(note='a regimental history, twelve years after the war') == ['FP2Z_FALSE_SENTENCE'] and not cs(note='a regimental history, ten years after the war and twelve after the battle'))
+    ok('FP2Z_NOTE_QUOTE_PRINTS_KILLED: the claim without the word in the quote is a hit, with the word or with the denial it is not',
+       cs(note='the quote prints a corporal and a private killed') == ['FP2Z_NOTE_QUOTE_PRINTS_KILLED'] and not cs(note='the quote prints a corporal and a private killed', quote='2 men killed')
+       and not cs(note="the quote prints 'total loss' and no kinds, so killed is read"))
+    ok('FP2Z_BADGE_ASOF_START: a Toombs line that opens on 1 June is a hit, on 5 June it is not',
+       cs(source_id='NJ-TOOMBS-1888', as_of='1863-06-01/1863-07-31') == ['FP2Z_BADGE_ASOF_START'] and not cs(source_id='NJ-TOOMBS-1888', as_of='1863-06-05/1863-07-31'))
+    tot = dict(report_id='OR27-1-R013', printed_page=185, value={'label_read': 'Total First Division', 'scope': 'division'})
+    ok('FP2Z_TOTAL_FAIRFIELD_CAVEAT: a total row without the Fairfield footnote is a hit, with it in note and scope it is not',
+       cs(**tot) == ['FP2Z_TOTAL_FAIRFIELD_CAVEAT'] and not cs(note='Fairfield, Pa.', **dict(tot, value={'label_read': 'Total First Division', 'scope': 'division (includes Fairfield)'})))
+    ok('FP2Z_NAME_LETTER_QUOTE: the layer II. for the H. of the stated name is a hit, a corrected quote is not',
+       cs(field='commander', basis='organization_table', quote='Col. Frederick II. Collier.', value={'name': 'Frederick H. Collier'}) == ['FP2Z_NAME_LETTER_QUOTE']
+       and not cs(field='commander', basis='organization_table', quote='Col. Frederick H. Collier.', quote_mode='ocr_corrected', value={'name': 'Frederick H. Collier'}))
+    ok('FP2Z_PAGE_NULL_SCAN_HELD: a null page on a line of a held source is a hit, on another source it is not',
+       cs(printed_page=None) == ['FP2Z_PAGE_NULL_SCAN_HELD'] and not cs(printed_page=None, source_id='us-cav:0007'))
+
+
+
 def fp2q_tests():
     import kit_evidence_fp2q as Q
     import kit_evidence_rules as RU
@@ -1263,6 +1291,7 @@ def main():
     fp1a_tests()
     fp1h_tests()
     fp2s_tests()
+    fp2z_tests()
     fp2q_tests()
     fp2r_tests()
     fp1b_tests()
