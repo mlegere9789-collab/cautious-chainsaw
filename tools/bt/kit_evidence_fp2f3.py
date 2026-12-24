@@ -20,7 +20,7 @@ import re
 CODES = ('FP7F3_NAME_QUOTE_NO_IMAGE_READ', 'FP7F3_LAYER_TOKEN_SILENT', 'FP7F3_FALSE_SENTENCE')
 LINE_CODES = CODES
 GROUP_CODES = ()
-FP7F3_WARNING_CODES = ('FP7F3_NAME_QUOTE_NO_IMAGE_READ',)          # sixteen lines of cs-early, cs-heth and cs-mclaws (groups of other lanes) hold a hit (FAMILIES-OTHER-F3.json); the coordinator promotes the rule by emptying this tuple and the ADVISORY entry of kit_evidence_rules.py
+FP7F3_WARNING_CODES = ()          # promoted to error by FP7 lane R (DEC-FP7R-PROMOTE): the 26 groups hold no hit
 
 # the text layer's tokens found against the scan by the FP7 readers: (layer token, what the scan prints)
 LAYER_TOKENS = [

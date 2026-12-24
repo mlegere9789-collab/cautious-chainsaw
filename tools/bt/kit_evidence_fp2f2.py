@@ -22,7 +22,7 @@ import re
 CODES = ('FP7F2_FALSE_SENTENCE', 'FP7F2_NOTE_EDIT_HISTORY', 'FP7F2_ENGAGED_PRINTED', 'FP7F2_SAME_ROW_LAYER_SILENT', 'FP7F2_QUOTE_MARK_SILENT')
 LINE_CODES = CODES
 GROUP_CODES = ()
-FP7F2_WARNING_CODES = ('FP7F2_SAME_ROW_LAYER_SILENT', 'FP7F2_QUOTE_MARK_SILENT')          # six lines (SAME_ROW) and one line (QUOTE_MARK: cs-pender:0141) of other groups hold a hit (fp7/fix/FAMILIES-OTHER-F2.json); the coordinator promotes the rule by emptying this tuple and the ADVISORY entry of kit_evidence_rules.py
+FP7F2_WARNING_CODES = ()          # promoted to error by FP7 lane R (DEC-FP7R-PROMOTE): the 26 groups hold no hit
 
 # (pattern, what the source prints): sentences found false or unsupported by the second readers of FP7 and rewritten
 FALSE_SENTENCES = [

@@ -33,7 +33,7 @@ LINE_CODES = CODES
 GROUP_CODES = ()
 # a rule that fires on an id of the fix lanes E1 to E3 stays at warning until that lane has fixed the id (fp6/fix/PROBE-HANDOVER.json). Lane E3 landed (b1cb6a15) and fixed its ids: on the merged tree five rules have no hit and stand at error;
 # lane E1 landed too (e1913abd); FP6P_MISPRINT_TOKEN_SILENT still fires on three ids of lane E2 (us-2c-1d:0096, 0445, 0448) and stays at warning
-FP6P_WARNING_CODES = ('FP6P_MISPRINT_TOKEN_SILENT',)
+FP6P_WARNING_CODES = ()          # promoted to error by FP7 lane R (DEC-FP7R-PROMOTE): the 26 groups hold no hit
 
 # pages whose text layer prints most of the row labels (read on the layer pages: OR27-2 p. 714 prints 12 of the 14 rows of Inclosure No. 3, p. 346 prints 5 of the 6 regiments and the batteries, p. 716 as the reader of cs-cav:0292 found)
 MOST_LABELS_PAGES = {('OR27-2', 346), ('OR27-2', 714), ('OR27-2', 716)}

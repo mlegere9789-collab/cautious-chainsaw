@@ -27,7 +27,7 @@ CODES = ('FP7P_REPORT_UNIT_UNDESIGNATED', 'FP7P_ORGROW_MAN_ONLY', 'FP7P_WAIVER_P
 LINE_CODES = CODES
 GROUP_CODES = ()
 # the rule that fires on an id of the fix lane F1 (fp7/fix/IDS-F1.json) stays at warning until that lane has fixed the id
-FP7P_WARNING_CODES = ('FP7P_REPORT_UNIT_UNDESIGNATED',)
+FP7P_WARNING_CODES = ()          # promoted to error by FP7 lane R (DEC-FP7R-PROMOTE): the 26 groups hold no hit
 
 _UNITS = {}
 

@@ -23,7 +23,7 @@ import re
 CODES = ('FP6E3_TOTAL_LABEL_IN_BLOCK', 'FP6E3_CORPS_TOTAL_LABEL', 'FP6E3_FALSE_SENTENCE', 'FP6E3_RANK_PRINTED_LT', 'FP6E3_PRINTED_NOT_IN_QUOTE', 'FP6E3_MISPRINT_QUOTE_SILENT', 'FP6E3_OFFSET_IN_WORD')
 LINE_CODES = CODES
 GROUP_CODES = ()
-FP6E3_WARNING_CODES = ('FP6E3_PRINTED_NOT_IN_QUOTE',)          # two lines of other groups hold a hit (FAMILIES-OTHER-E3.json); the coordinator promotes the rule by emptying this tuple and the ADVISORY entry of kit_evidence_rules.py
+FP6E3_WARNING_CODES = ()          # promoted to error by FP7 lane R (DEC-FP7R-PROMOTE): the 26 groups hold no hit
 
 LOST = re.compile(r'lacks (?:this|the|most) row labels?|lacks this row label or misreads')
 DIVLOST = re.compile(r'lacks most division labels|lacks the division labels of the rows')

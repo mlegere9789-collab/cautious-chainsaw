@@ -23,7 +23,7 @@ CODES = ('FP2F1_FALSE_SENTENCE', 'FP2F1_ALT_LETTER', 'FP2F1_SIBLING_ROW_SILENT',
 LINE_CODES = CODES
 GROUP_CODES = ()
 # a rule that fires on an id of a group that lane F1 does not own stays at warning until that group's lane has read the hit (fp7/fix/FAMILIES-OTHER-F1.json: us-5c:0008)
-FP2F1_WARNING_CODES = ('FP2F1_SIBLING_ROW_SILENT',)
+FP2F1_WARNING_CODES = ()          # promoted to error by FP7 lane R (DEC-FP7R-PROMOTE): the 26 groups hold no hit
 
 # (pattern, what the source prints): sentences found false or unsupported by the second readers of FP7 and rewritten
 FALSE_SENTENCES = [
