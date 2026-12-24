@@ -1,0 +1,274 @@
+[
+ {
+  "id": "cs-art-2c:0111",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-2c:0111",
+   "unit_id": "CS.ART.Alleghany",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 5
+    },
+    "wounded": {
+     "total": 19
+    },
+    "missing": {},
+    "total": 24,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "battery",
+    "row": [
+     5,
+     19,
+     null,
+     24
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "missing",
+     "aggregate"
+    ],
+    "label_read": "Carpenter's (Virginia) battery (Alleghany Artillery)"
+   },
+   "basis": "corrected_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 341,
+   "offset": 1271166,
+   "quote": "Artillery Battalion. Staff 1 12 19 4 4 1 4 5 1 16 84 5 4",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 347,
+    "dpi": 170
+   },
+   "note": "The Addenda return of casualties in the Army of Northern Virginia at the battle of Gettysburg, July 1-3 (four columns: killed, wounded, captured or missing, aggregate) as printed on p. 341; the figures were read from the scan. The OCR lost the label of this row; the quote is the OCR text of the row's figures or of the first row of the block. The unit was not engaged on 1 July: Andrews' report has Major Latimer move the battalion from its camp near Chambersburg on 1 July and 'appeared in front of Gettysburg just before dark of the same day', park and encamp for the night (OR27-2-R505 p. 543), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-2c:0111",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity: layer misprint kept in quote, silent note",
+    "what_is_wrong": "Quote \"Artillery Battalion. Staff 1 12 19 4 4 1 4 5 1 16 84 5 4\" keeps the text layer's 84 where the scan prints 24 (Carpenter's aggregate, p. 341); the note calls the quote \"the OCR text of the row's figures\" but does not say the layer misprints 24 as 84. Value row [5,19,null,24] is right.",
+    "proposed_correction": "Add a note sentence: the text layer prints 84 for 24 in the quote (read on the scan).",
+    "source_passage_evidence": "Scan p. 341 (pdf 347, 300 dpi): Carpenter's (Virginia) battery (Alleghany Artillery) 5, 19, -, 24; staff 1, Brown 4/12/16, Dement 1/4/5, Raine 4/4; layer prints 84."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-1c:0097",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-1c:0097",
+   "unit_id": "CS.ART.1st_Richmond_Howitzers",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "two Napoleons",
+      "count": 2,
+      "type_id": "napoleon_12pdr_m1857"
+     }
+    ],
+    "total": 2,
+    "state": "engaged",
+    "scope": "section"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R435",
+   "printed_page": 375,
+   "offset": 1389610,
+   "quote": "a section of Captain McCarthy's battery (two Napoleons)",
+   "note": "Cabell's report: the Napoleon section of McCarthy's battery. as_of is 3 July 1863: the sentence follows \"next day\" after the 2 July account."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-1c:0097",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "state not in quote, note silent",
+    "what_is_wrong": "value.state \"engaged\" is not printed in the quote (\"a section of Captain McCarthy's battery (two Napoleons)\" - the sentence says the section was ordered to the left of the line); the note gives only the day basis and does not say where engagement is read from (cf. cs-art-1c:0103, whose note does).",
+    "proposed_correction": "State the basis for engaged in the note (the cannonade of about 1 p. m., p. 376) or set state present.",
+    "source_passage_evidence": "p. 375: \"Captain Carlton's battery and a section of Captain McCarthy's battery (two Napoleons) were ordered to the left of the line, in front of Pickett's division\"."
+   }
+  ]
+ },
+ {
+  "id": "cs-hood:0174",
+  "line": {
+   "type": "evidence",
+   "id": "cs-hood:0174",
+   "unit_id": "cs-1c-hood-robertson-5tx",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "the regimental flag, carried in turn by the color-bearer T. W. Fitzgerald (Company A), the color corporal J. A. Howard (Company B) and Sergt. W. S. Evans (Company F)",
+      "item_id": null
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R457",
+   "printed_page": 413,
+   "offset": 1530249,
+   "quote": "T. W. Fitzgerald, of Company A, who was color-bearer. He pressed gallantly forward, and was badly wounded far in front. J. A. Howard, of Company B, color corporal, then took the flag",
+   "note": "Rogers's report of the Fifth Texas, which is of 'the action of the 2d and 3d instant' (the OCR prints '3(1'); the passage on the color-bearers gives no day of its own, so as_of is the two days. The words state who carried the flag and not its design.",
+   "anchor": [
+    {
+     "text": "Report of Maj. J. C. Rogers, Fifth Texas Infantry.",
+     "offset": 1526653
+    },
+    {
+     "text": "Sir ; I have the honor to forward a continiiation of the report of the part taken by the Fiftli Texas Regiment in the action of the 2d and 3(1 instant, after the wounding of Colonels Powell and Bryan, when the command devolved upon me, the regiment still holding the position as left by Colonel Bryan, firing with accuracy and deadly effect.",
+     "offset": 1526760
+    },
+    {
+     "text": "Just before day on the morning of the 3d, orders reached me that brea,stworks must be thrown up, and the position held.",
+     "offset": 1529341
+    },
+    {
+     "text": "The colors were then taken by Sergt. W. S. Evans, of Company F, who planted them defiantly in the face ol the foe",
+     "offset": 1530615
+    }
+   ],
+   "waive_rules": {
+    "FIGURE_TOKEN_MISREAD": "The second anchor 'the action of the 2d and 3d instant' is cited for the two days it names; the scan prints 3d where the text layer prints '3(1' (OR27-2 p. 413): the days are the scan's."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-hood:0174",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "day too wide against same-unit source",
+    "what_is_wrong": "as_of 2 to 3 July on the ground that the passage \"gives no day of its own\". Bryan's report of the same regiment (p. 412) narrates the regiment's one advance on 2 July and Rogers's own 3 July account is breastworks and skirmishing only; the flag falling and being retaken is of the advance (2 July). cs-hood:0139 (same report) dates from this reasoning to 2 July.",
+    "proposed_correction": "as_of 1863-07-02 (or note why the 3d is kept); the second reader to decide.",
+    "source_passage_evidence": "p. 413: 3 July = \"brea,stworks must be thrown up\", \"constant skirmishing\"; the flag passage follows the 3 July account but describes the charge (\"badly wounded far in front\"; Howard \"almost instantly killed\")."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-1c:0094",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-1c:0094",
+   "unit_id": "cs-1c-res-art-washington",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "eight Napoleon guns",
+      "count": 8,
+      "type_id": "napoleon_12pdr_m1857"
+     },
+     {
+      "printed": "two 12-pounder howitzers",
+      "count": 2,
+      "type_id": "12pdr_howitzer"
+     }
+    ],
+    "total": 10,
+    "state": "present",
+    "scope": "battalion"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R466",
+   "printed_page": 434,
+   "offset": 1607646,
+   "quote": "consisting of eight Napoleon guns and two 12-pounder howitzers",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 440,
+    "dpi": 200
+   },
+   "note": "Eshleman's report on the morning of 3 July. The OCR prints consistmg and 13-pounder howitzers; the scan reads consisting and 12-pounder.",
+   "anchor": [
+    {
+     "text": "operations of the Washington Artillery Battalion under",
+     "offset": 1606149
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-1c:0094",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "fidelity: ocr_corrected digit without 300 dpi crop / image_read",
+    "what_is_wrong": "quote_mode ocr_corrected corrects the layer's \"13-pounder howitzers\" to \"12-pounder\" (a digit that decides type_id 12pdr_howitzer), but the line carries no image_read block and no stored 300 dpi crop; image is dpi 200. Listed as an open declared exception (FAMILIES-OTHER-U, damaged word beside the figure), not repaired. The correction itself is right and the note names both readings.",
+    "proposed_correction": "Add image_read (pdf p. 440, 300 dpi, crop under digit-reads/, change 13->12) or record the owner exception; value and note stand.",
+    "source_passage_evidence": "Scan p. 434 (pdf 440, 300 dpi): \"consisting of eight Napoleon guns and two 12-pounder howitzers\"; layer: \"consistmg ... 13-pounder howitzers\"."
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0262",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0262",
+   "unit_id": "CS.ART.Hart",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "a section of 12-pounder howitzers",
+      "count": null,
+      "type_id": "12pdr_howitzer",
+      "type_candidates": [
+       "12pdr_howitzer"
+      ],
+      "note": "a section; the number of pieces is not stated"
+     }
+    ],
+    "total": null,
+    "state": "engaged",
+    "scope": "section"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-06",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R466",
+   "printed_page": 437,
+   "offset": 1620702,
+   "quote": "Hart's battery a section of 12-pounder howitzer",
+   "note": "Eshleman's report on the battle of Williamsport, Md., 6 July. The text layer breaks the word at the line end ('howitz-' and 'ers'), so the quote stops at 'howitzer'; the scan prints 'howitz-ers'.",
+   "anchor": [
+    {
+     "text": ", July 4, embracing the battle of Williamsport, Md., July 6 : I moved from my bivouac near the battle-field of Gettysburg, in obedience to your order, about 9 o'clock on the morning of the 4th, and reported to General Imboden, commanding the cavalry escort to the wagon train, at Cashtown, with seven Napoleons, one",
+     "offset": 1617743
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0262",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "substantive: state engaged not in quote or anchor, tier documented",
+    "what_is_wrong": "value.state \"engaged\" (scope section) is not printed in the quote or in the anchor: the quote (\"Hart's battery a section of 12-pounder howitzer[s]\") is a list of positions before the fight (\"posted ... between these two roads, ... Hart's battery a section of 12-pounder howitzers, but with very little ammunition\"). The engagement is printed only later (\"Captains Moore's and Hart's batteries engaged their right battery, but soon exhausted their short supply of ammunition\"), not carried; the note explains only the hyphen break. Tier documented.",
+    "proposed_correction": "Add that later sentence as an anchor and say so in the note, or set state present.",
+    "source_passage_evidence": "p. 437-438 Eshleman: \"Hart's battery a section of 12-pounder howitzers, but with very little ammunition\" (positions at about 3-5 a. m.); next page \"Captains Moore's and Hart's batteries engaged their right battery\"."
+   }
+  ]
+ }
+]
