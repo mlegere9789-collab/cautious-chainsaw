@@ -1179,6 +1179,26 @@ def fp7br2_tests():
        and not cs({'type': 'evidence', 'id': 'x', 'note': 'the Second Corps is named by the report heading (anchor) and by the narrative of the report, not by the quoted sentence.'}))
 
 
+def fp8b_tests():
+    import kit_evidence_fp8b as Q
+    import kit_evidence_rules as RU
+    ok('FP8 lane B: the three rules are in the contract and the rule codes, at the level of FP8B_WARNING_CODES',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP8B_WARNING_CODES else 'error') for c in Q.CODES))
+
+    def cs(o):
+        return sorted({c for c, _m in Q.line_findings(o)})
+    ok('FP8B_STOCK_COLUMN_ORDER: the stock sentence of the cavalry table is a hit, its rewritten form is not',
+       cs({'type': 'evidence', 'id': 'x', 'note': 'The OCR of this page misprints some names and the order of its two columns; the scan was read for each line.'}) == ['FP8B_STOCK_COLUMN_ORDER']
+       and not cs({'type': 'evidence', 'id': 'x', 'note': 'The OCR of this page misprints some names; the scan was read for each line.'}))
+    row = {'type': 'evidence', 'id': 'cs-heth:9000', 'report_id': 'OR27-2-R424', 'quote': '47th Virginia, Col. Robert M. Mayo,', 'note': 'The organization table prints the units.'}
+    ok('FP8B_ORGROW_END_COMMA: an exact table quote ending on a comma is a hit, a cut quote, a note naming the comma and a corrected quote are not',
+       cs(row) == ['FP8B_ORGROW_END_COMMA'] and not cs(dict(row, quote='47th Virginia, Col. Robert M. Mayo')) and not cs(dict(row, note='The page prints a full stop where the layer prints a comma.'))
+       and not cs(dict(row, quote_mode='ocr_corrected')))
+    g = {'type': 'evidence', 'id': 'cs-cav:9000', 'field': 'guns', 'tier': 'documented', 'value': {'state': 'engaged'}, 'quote': "Hart's battery a section of 12-pounder howitzer", 'anchor': [{'text': 'with seven Napoleons, one'}]}
+    ok('FP8B_ENGAGED_NOT_CARRIED: a documented engaged guns line whose quote and anchors say nothing of fire is a hit, an anchor that says it, tier inferred and state present are not',
+       cs(g) == ['FP8B_ENGAGED_NOT_CARRIED'] and not cs(dict(g, anchor=[{'text': "Hart's batteries engaged their right battery"}])) and not cs(dict(g, tier='inferred')) and not cs(dict(g, value={'state': 'present'})))
+
+
 def fp7ba_tests():
     import kit_evidence_fp7ba as Q
     import kit_evidence_rules as RU
@@ -1964,6 +1984,7 @@ def main():
     fp7ba_tests()
     fp7bc_tests()
     fp7br2_tests()
+    fp8b_tests()
     fp2c3_tests()
     fp2d1_tests()
     fp2aa_tests()

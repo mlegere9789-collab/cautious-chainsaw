@@ -4195,3 +4195,31 @@ Lines army-hq:0136, us-2c-2d3d:0354 (reader findings) and army-hq:0135, us-2c-1d
 ### DEC-CIN16-VISUAL-5. The four patches are staged in `round16/staging/visual-d4-d7/` and applied by `freeze_apply.py` step 7.7; nothing keyed was applied to the real tree. DELEGATED DECISION, reversible.
 - Position taken: one bundle (`apply_patch.py`, `manifest.json` with the sha256 of every file after the patch, four `git diff --binary` patches against `origin/main-2hmypf` at `df16f34c`), step 7.7 after the read-only check 7.6 and before the derived builders (they read none of these files); `freeze_apply.py --from 7.7 --to 7.7` runs it alone. Every patch changes `app/src` or `render/prototype/src`: the behaviour-cache key changes with them, which is the reason they are in the one frozen commit and not a second one. Rehearsal of step 7.7 (`freeze_apply.py --from 7.7 --to 7.7`, dry run, apply, re-run, `--verify`) on two clean sparse trees at the origin tip `6bea642f` (the patches were made at `df16f34c`; the commits between touch only `scenario-defaults.mjs` of these paths): every patch applies, a second run says ALREADY for all four, and the 24 files the patches touch are byte-identical in the two trees and in the worktree they were made from (the `d4`, `d5` and `d7` tests pass in a clean tree). Scratch trees: a worktree of the base with a narrow cone (`docs/battle-theatre/app`, `render`, `sim`, `kit`, `history`, `environment`, `structures`, `library`, `life`, `assets`, `tools`, `tests`, `docs/accept`; `GOVERNANCE` and the rest linked from the main checkout) served the shots; removed at the end. Not run, by instruction: Q04, Q05, Q06 (the warm-cache gates).
 - Honest status: D5 is closed on software evidence (Canvas2D, no GPU in it); D4 is improved and its cost and look are owed on hardware; D6 and D7 are staged with a software-GL improvement shown (D7: small) and the hardware look owed; the lilac blotch of D7 is re-attributed to the effects pass and stays open. Basis: Law cl. 3, 5, 8.
+
+### DEC-FP8B-COLUMNORDER. The stock sentence about the order of the columns of the cavalry table is replaced by what the layer prints
+- Context: FP8 second readers (s009, s010) confirmed eleven lines of cs-cav as one cluster: 'The OCR of this page misprints some names and the order of its two columns' (90 lines of OR27-2-R424 pp. 290-291). The layer of p. 291 reads Jones' and W. H. F. Lee's columns in the printed order; on p. 290 the columns also run in order and only the end of the heading of Stuart's Division stands after the left-hand column.
+- Position taken under the delegation (DEC-DELEG-K; reversible by the owner; not an owner decision): p. 291 lines say 'misprints some names'; p. 290 lines name the heading split. Rule FP8B_STOCK_COLUMN_ORDER (error, 0 hits).
+- Reversible: yes. Basis: Law cl. 4, 7.
+
+### DEC-FP8B-ORGROWMARKS. A row of the organization table keeps the layer's mark only when the note names it
+- Context: the rows of OR27-2-R424 end on a full stop and mostly print a comma after the designation; the layer misprints both. Second readers confirmed cs-rodes:0046, 0067, cs-anderson:0050, 0053, cs-art-2c:0057 (the note said the scan prints a comma where it prints a full stop).
+- Position taken (delegation, reversible): a quote that ends on the layer's comma stops before the mark; a mark in the middle of an exact quote stays and the note says what the page prints (note reading with a 300 dpi crop, fp8b-*); an ocr_corrected quote that corrects the ordinal prints the page's mark too (image_read, DEC-FP3Y-OCRPUNCT). Rule FP8B_ORGROW_END_COMMA (error, 0 hits). Eight rows where the layer prints a full stop after a state name and the scan is at the limit of its resolution are left as they are and no claim is made (APPLIED-B.md).
+- Reversible: yes. Basis: Law cl. 4; DEC-FP3Y-OCRPUNCT.
+
+### DEC-FP8B-ENGAGED. A documented guns line carries the sentence that says the guns fought
+- Context: cs-cav:0262 (Hart's section at Williamsport): quote and anchor print the morning position, the fire is printed lower on the page.
+- Position taken (delegation, reversible): the sentence is anchored (cs-cav:0262, cs-art-2c:0075 with the title of Gregory's table, cs-art-3c:0075 with 'opened on a piece of woods'); inferred lines say where engaged is read from (cs-art-1c:0096, 0097). Rule FP8B_ENGAGED_NOT_CARRIED at warning: us-art-corps:0278 holds the one hit.
+- Reversible: yes. Basis: Law cl. 4, 7.
+
+### DEC-FP8B-NOTEREAD. Layer words, glyphs and spacing kept in a quote are named in the note with a 300 dpi reading
+- Context: second readers confirmed cs-art-1c:0049 ('•-'), cs-cav:0218/0219 ('Brg.'), cs-cav:0062 ('Maj.C.'), cs-cav:0211 ('W. II. F. Lee'); probes found the same in cs-johnson:0225/0226 (footnote marks), cs-cav:0030/0031, 0061, 0210, cs-art-1c:0048.
+- Position taken (delegation, reversible): the layer's quote stays and the note names the layer's token and the scan's reading; eight new note readings in digit-scan-record.json (fp8b-*, crops under digit-reads/). cs-cav:0211's initial H is not carried by image_read because the name rule reads value.name, rank, company, state and designation words only and the name stands in value.scope.
+- Reversible: yes. Basis: Law cl. 4; DEC-OCR-NAME.
+
+### DEC-FP8B-KEPT. Lines read and kept
+- cs-art-1c:0094 (consistmg and 13-pounder beside the figure: DEC-QC25A-FORMALISE lists the exception; the quote carries the eight Napoleons that the value carries); rejected: cs-anderson:0054, 0055, cs-art-2c:0111 (DEC-QC25A-IMAGEROW), cs-hood:0174 (DEC-QC23C-NOLOSSDAY), cs-art-3c:0066 (DEC-QC25A-FORMALISE).
+- Reversible: yes. Basis: Law cl. 4, 8.
+
+### DEC-FP8B-RULES. Rule module kit_evidence_fp8b.py
+- FP8B_STOCK_COLUMN_ORDER and FP8B_ORGROW_END_COMMA at error (0 hits in the 26 groups); FP8B_ENGAGED_NOT_CARRIED at warning (ADVISORY entry in kit_evidence_rules.py, FP8B_WARNING_CODES) until us-art-corps:0278 is repaired by its lane; the coordinator promotes it by emptying both.
+- Reversible: yes. Basis: Law cl. 8 (the bar is not lowered; the warning names the one open line).
