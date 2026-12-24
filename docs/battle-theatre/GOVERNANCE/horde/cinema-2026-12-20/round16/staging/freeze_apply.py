@@ -25,12 +25,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # the derived builders, in the order that is right after every data edit (each one reads what the one before wrote):
 #   build-gazetteer.mjs          its `sources` hold the hash of roads.geojson (one value changes with step 2)
+#   scan_record_roads.py         data/approach-record-scan.json: the road words around every usable arrival_road, march or movement claim (the four ledger rows of step 6 are three of those kinds: tests/claims.test.mjs re-runs it); reads tmp/library/or27
 #   build-claim-placement.mjs    claim-dispositions.json carries the curation reason rewritten by step 5; placement-claims.json carries the four ledger rows' claims and `road_conflicts` (step 6)
 #   build-sibling-approach.mjs   the Johnson records AP-52..54 (rule patch of step 5 and the review rows); `own_route_formations` (step 6)
 #   build-reconstructions.mjs    numbers its approach records after the highest sibling id (Pickett's: AP-55..57)
 #   approach-audit.mjs, history-notes.mjs   APPROACH-AUDIT.md, HISTORY-LAYER-NOTES.md (tests/sibling.test.mjs and history.test.mjs compare them byte for byte)
 #   build-structures3d.mjs       structures3d.json and structures3d-inventory.json hold the hashes of every structures file and basemap layer changed by steps 1 to 4
-DERIVED = ['build-gazetteer.mjs', 'build-claim-placement.mjs', 'build-sibling-approach.mjs', 'build-reconstructions.mjs', 'approach-audit.mjs', 'history-notes.mjs', 'build-structures3d.mjs']
+DERIVED = ['build-gazetteer.mjs', 'scan_record_roads.py', 'build-claim-placement.mjs', 'build-sibling-approach.mjs', 'build-reconstructions.mjs', 'approach-audit.mjs', 'history-notes.mjs', 'build-structures3d.mjs']
 
 
 def default_root():
@@ -53,7 +54,7 @@ def steps(root):
         (5, 'routes (review rows, curation reason, rule and audit-text patches)', py + [b('routes', 'apply_patch.py'), '--root', root], [], HERE),
         (6, 'road-conflicts (ledger rows, road_conflicts, own_route_formations)', py + [b('road-conflicts', 'apply_patch.py'), '--root', root], [], HERE),
         (7, 'tests (literal counts, cinema16-roads, cinema16-road-conflicts-data)', py + [b('tests', 'apply_tests.py'), '--root', root], [], HERE),
-    ] + [(8, 'derived: ' + t, ['node', os.path.join(root, 'docs', 'battle-theatre', 'app', 'tools', t)], None, root) for t in DERIVED]
+    ] + [(8, 'derived: ' + t, ([sys.executable, '-I'] if t.endswith('.py') else ['node']) + [os.path.join(root, 'docs', 'battle-theatre', 'app', 'tools', t)], None, root) for t in DERIVED]
 
 
 def main():

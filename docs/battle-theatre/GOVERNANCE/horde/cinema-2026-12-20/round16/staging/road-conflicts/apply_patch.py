@@ -5,7 +5,7 @@ build-claim-placement.mjs, sibling-rule.mjs, q456_lib.mjs); this script writes o
     python3 -I apply_patch.py [--root DIR]            DRY RUN (default): what would be appended / merged; writes nothing
     python3 -I apply_patch.py [--root DIR] --apply    1. history/positions/positions_D.jsonl: appends the four ledger rows (Pendleton OR27-2-R428 p. 349 and Brown OR27-2-R468 pp. 456-458, one per reserve battalion;
                                                          read on the held OCR and accepted by the reader of this round: fidelity_check passed_full_read, with the words of the read in fidelity_note)
-                                                      2. app/data/claim-curation.json: adds the key `road_conflicts` (CF-ROAD-2C-RESERVE, CF-ROAD-2C-JONES; indent 1, CRLF, final CRLF)
+                                                      2. app/data/claim-curation.json: adds the key `road_conflicts` (CF-ROAD-2C-RESERVE, CF-ROAD-2C-JONES; indent 1, CRLF, final CRLF) and the two Pendleton claims to `approach_exclude`
                                                       3. app/data/sibling-review.json: adds the keys `own_route_formations` (us-cav-3d, us-cav-art: the rule never draws them from a sibling road) and
                                                          `nearest_formation_corroborated` (us-cav-1d: the one division whose single documented sub-formation record is corroborated by the division's own reports)
 Every step is idempotent (a second run says ALREADY) and refuses to write a file that does not serialise back to itself byte for byte (so no other line is rewritten). The derived files (placement-claims.json,
@@ -74,6 +74,25 @@ def main():
         rc = rc or r
         if text is not None:
             jobs.append((path, text))
+    # the two Pendleton claims name a road in their printed words and sit on an open line: each needs its reason in approach_exclude (the audit refuses a claim that names a road and has none)
+    raw = open(CURATION, 'rb').read().decode('utf-8')
+    cdoc = json.loads(raw)
+    add = {k: v for k, v in load('curation.approach_exclude.json').items() if k not in cdoc['approach_exclude']}
+    for k, v in load('curation.approach_exclude.json').items():
+        if k in cdoc['approach_exclude'] and cdoc['approach_exclude'][k] != v:
+            print('PROBLEM  claim-curation.json approach_exclude %s exists and differs' % k)
+            rc = 1
+        elif k in cdoc['approach_exclude']:
+            print('ALREADY  claim-curation.json approach_exclude %s' % k)
+    if add and not rc:
+        for p_, t_ in list(jobs):
+            if p_ == CURATION:                                # the road_conflicts job above wrote the same file: merge into its text
+                cdoc = json.loads(t_)
+                jobs.remove((p_, t_))
+        cdoc['approach_exclude'].update(add)
+        for k in add:
+            print('ADD      claim-curation.json approach_exclude %s' % k)
+        jobs.append((CURATION, json.dumps(cdoc, indent=1, ensure_ascii=False).replace('\n', '\r\n') + '\r\n'))
     keys = load('sibling-review.keys.json')                  # two keys of one file: the second reads what the first would write
     raw = open(REVIEW, 'rb').read().decode('utf-8')
     doc = json.loads(raw)

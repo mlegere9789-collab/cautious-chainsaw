@@ -340,7 +340,7 @@ export function buildClaims({ raw = { ...loadRawFromDisk(), siblingApproach: nul
     rd.words = [...(rd.evidence || []).map(e => { const c = layer.placement.claims[e.claim]; return { source: srcOf(c), page: c.page, ref: e.claim, phrase: e.phrase }; }),
       ...(rd.basis === 'formations' ? layer.placement.roadDocs(layer.placement.rcBy.get(rc.id), rd).map(d => { const c = d.claim ? layer.placement.claims[d.claim] : null; return { source: c ? srcOf(c) : `PDF ledger row ${d.row}`, page: c ? c.page : null, ref: d.ap, phrase: d.phrase }; }).filter((w, i, a) => a.findIndex(x => x.ref === w.ref) === i) : [])];
     for (const w of rd.words) if (w.page == null) w.page = 'PDF B.2.4 ledger';
-    for (const e of rd.evidence || []) if (!/^used/.test((disp.get(e.claim) || {}).d || '')) disp.set(e.claim, { d: 'used_approach_support', reason: `evidence of the road conflict ${rc.id} (reading ${rd.key}: ${rd.road})`, entry: rc.id });
+    for (const e of rd.evidence || []) if (!/^used/.test((disp.get(e.claim) || {}).d || '')) disp.set(e.claim, { d: 'unresolved', code: 'road_conflict_evidence', reason: `evidence of the road conflict ${rc.id} (reading ${rd.key}: ${rd.road}): carried on the card with the readings, not a claim-approach record of its own` });
   }
   // what finally drives a drawn unit
   const drawn = new Set(layer.units.filter(u => u.drawn).map(u => u.id));
