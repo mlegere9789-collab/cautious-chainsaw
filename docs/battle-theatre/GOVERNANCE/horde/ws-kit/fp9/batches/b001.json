@@ -1,0 +1,2530 @@
+[
+{
+"sample": "smp",
+"id": "us-12c:0282",
+"line": {
+"type": "evidence",
+"id": "us-12c:0282",
+"unit_id": "us-12c-1d-lockwood-1mdphb",
+"field": "dress",
+"kit_field": "pack_state",
+"value": {
+"items": [
+{
+"printed": "guns, full cartridge boxes and blankets rolled and swung over the shoulders, no other incumbrance",
+"item_id": null,
+"share": "all"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "NY-GB-1902-v3",
+"report_id": "NY3-S008",
+"printed_page": 1042,
+"offset": 381907,
+"quote": "the men with no incumbrances but their guns, full cartridge boxes, and blankets rolled and swung over their shoulders",
+"note": "New York at Gettysburg, the address for the 150th New York monument: during the attack on Sickles' corps on 2 July 'we, the One hundred and fiftieth New York and the First Maryland P. H. B., were ordered from the right to the left', at the quick step and double-quick, the men carrying only their guns, full cartridge boxes and blankets rolled and swung over their shoulders.",
+"anchor": [
+{
+"text": "the One hundred and fiftieth New York and the First Maryland P. H. B., were ordered from the right to the left",
+"offset": 381550
+}
+]
+}
+},
+{
+"sample": "smp",
+"id": "us-12c:0278",
+"line": {
+"type": "evidence",
+"id": "us-12c:0278",
+"unit_id": "us-12c-1d-lockwood-150ny",
+"field": "arms",
+"kit_field": "bayonet",
+"value": {
+"weapons": [
+{
+"printed": "ordered by General Williams to form line of battle, fix bayonets, and charge at double-quick",
+"weapon_id": "socket_bayonet",
+"share": "all"
+}
+]
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"source_id": "NY-GB-1902-v3",
+"report_id": "NY3-S008",
+"printed_page": 1042,
+"offset": 383086,
+"quote": "we were ordered by General Williams to form line of battle (which was done without halting), fix bayonets, and charge at double-quick",
+"note": "New York at Gettysburg, the address for the 150th New York monument: on the afternoon of 2 July, beyond the Taneytown road, the regiment was ordered to form line, fix bayonets and charge at the double-quick (the next sentences describe the charge with the bayonet 'at a double-quick, past the base of Little Round Top'). The speaker says 'we'; the heading and the section name the One hundred and fiftieth New York.",
+"anchor": [
+{
+"text": "One hundred and fiftieth New York",
+"offset": 381555
+}
+]
+}
+},
+{
+"sample": "smp",
+"id": "us-11c:0283",
+"line": {
+"type": "evidence",
+"id": "us-11c:0283",
+"unit_id": "us-11c-3d-schimmelfennig-157ny",
+"field": "strength",
+"value": {
+"low": 100,
+"high": 100,
+"men": "not_stated",
+"scope": "regiment for duty after the losses of 1 July",
+"text_figure": "reducing Reg't. to 100 for duty"
+},
+"basis": "present_for_duty",
+"tier": "documented",
+"as_of": "1863-07-01",
+"source_id": "NY-GB-1902-v3",
+"part": null,
+"report_id": "NY3-S010",
+"printed_page": 1057,
+"offset": 428846,
+"quote": "Erected by the survivors OF the 157TH Regt., N. Y. Vols. in memory OF their gallant comrades WHO FELL HERE JULY I, 1863. 1ST Brigade, 3D Division, iith Corps {Reverse.) Gettysburg Lost here 18 officers and 289 enlisted men, reducing Reg't. to 100 for duty.",
+"note": "New York at Gettysburg vol. 3, the inscription of the survivors' monument of the regiment (OCR damage in 'July I': the page's old-style figure 1 is shaped like the letter I). The text layer also prints 'iith' for '11TH' (the same figure) and '{Reverse.)' for '(Reverse.)' (p. 1057, 300 dpi, note reading fp8a-us-11c-0283-p1057-inscription); the quote keeps the layer's line. The inscription gives the loss on the spot as 18 officers and 289 enlisted men and the strength left as 100 for duty; it states no figure for the strength before the loss.",
+"anchor": [
+{
+"text": "157th new YORK INFANTRY 1st brigade 3rd division 11th corps",
+"offset": 428347
+}
+]
+}
+},
+{
+"sample": "smp",
+"id": "cs-art-2c:0095",
+"line": {
+"type": "evidence",
+"id": "cs-art-2c:0095",
+"unit_id": "cs-2c-johnson-andrews",
+"field": "guns",
+"value": {
+"pieces": [
+{
+"printed": "3-inch rifles",
+"count": 3,
+"type_id": null,
+"type_candidates": [
+"3inch_ordnance_rifle",
+"3inch_navy_rifle"
+]
+},
+{
+"printed": "light 12-pounders",
+"count": 6,
+"type_id": null,
+"type_candidates": [
+"napoleon_12pdr_m1857",
+"12pdr_howitzer"
+]
+},
+{
+"printed": "20-pounder Parrotts",
+"count": 2,
+"type_id": "20pdr_parrott"
+},
+{
+"printed": "10-pounder Parrotts",
+"count": 5,
+"type_id": "10pdr_parrott"
+}
+],
+"total": 16,
+"state": "engaged",
+"scope": "battalion",
+"note": "sum of the batteries of Gregory's table, by type of gun"
+},
+"basis": "derived",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"derived_from": [
+"cs-art-2c:0076",
+"cs-art-2c:0077",
+"cs-art-2c:0078",
+"cs-art-2c:0079"
+],
+"note": "Sum of the guns engaged by the batteries of Andrews' battalion in Gregory's table of guns engaged (p. 458), in the lines named in derived_from."
+}
+},
+{
+"sample": "smp",
+"id": "cs-art-2c:0098",
+"line": {
+"type": "evidence",
+"id": "cs-art-2c:0098",
+"unit_id": "cs-2c-res-art-nelson",
+"field": "guns",
+"value": {
+"pieces": [
+{
+"printed": "10-pounder Parrotts",
+"count": 1,
+"type_id": "10pdr_parrott"
+},
+{
+"printed": "3-inch rifles",
+"count": 2,
+"type_id": null,
+"type_candidates": [
+"3inch_ordnance_rifle",
+"3inch_navy_rifle"
+]
+}
+],
+"total": 3,
+"state": "engaged",
+"scope": "battalion",
+"note": "sum of the batteries of Gregory's table, by type of gun"
+},
+"basis": "derived",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"derived_from": [
+"cs-art-2c:0075"
+],
+"note": "Sum of the guns engaged by the batteries of Nelson's battalion (Milledge only: Gregory lists no other battery of the battalion) in Gregory's table of guns engaged (p. 458), in the lines named in derived_from."
+}
+},
+{
+"sample": "smp",
+"id": "cs-cav:0212",
+"line": {
+"type": "evidence",
+"id": "cs-cav:0212",
+"unit_id": "cs-cav-flee-chambliss",
+"field": "strength",
+"value": {
+"low": 2700,
+"high": 2700,
+"men": "not_stated",
+"scope": "Fitz. Lee's and W. H. F. Lee's brigades",
+"note": "sum of the two estimates of one sentence"
+},
+"basis": "derived",
+"tier": "inferred",
+"as_of": "1863-03-31",
+"derived_from": [
+"cs-cav:0210",
+"cs-cav:0211"
+],
+"note": "1,500 for Fitz. Lee's brigade plus 1,200 for W. H. F. Lee's brigade (McClellan, end of March 1863); the same footnote speaks of 'General Fitzhugh Lee's 2,700 men'. McClellan calls the estimate probably an over-estimate (it rests on the monthly report of 31 March 1863) and, applying to it the discount he finds for the Federal cavalry, reduces the 2,700 to about 2,000; the 2,700 is carried as Fitz. Lee's estimate, not a count."
+}
+},
+{
+"sample": "smp",
+"id": "us-1c:0425",
+"line": {
+"type": "evidence",
+"id": "us-1c:0425",
+"unit_id": "us-1c-2d-baxter-12ma",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "sphere of the First Corps, white for the Second Division",
+"item_id": "badge_I_white",
+"share": "all"
+}
+]
+},
+"basis": "derived",
+"tier": "inferred",
+"as_of": "1863-07-01",
+"derived_from": [
+"us-1c:0412"
+],
+"note": "Inferred: the circular of 21 March 1863 gives the officers and men of all regiments of the First Corps the sphere in the colour of the division; the regiment belonged to the Second Division (organization table, July 1863). No source read says that it wore the badge in July 1863. as_of is 1 July 1863, the day the First Corps fought: a declared choice of the day on which the derived state is stated, not a day any source gives for the badge."
+}
+},
+{
+"sample": "smp",
+"id": "us-1c:0432",
+"line": {
+"type": "evidence",
+"id": "us-1c:0432",
+"unit_id": "us-1c-3d-biddle-121pa",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "sphere of the First Corps, blue for the Third Division",
+"item_id": "badge_I_blue",
+"share": "all"
+}
+]
+},
+"basis": "derived",
+"tier": "inferred",
+"as_of": "1863-07-01",
+"derived_from": [
+"us-1c:0412"
+],
+"note": "Inferred: the circular of 21 March 1863 gives the officers and men of all regiments of the First Corps the sphere in the colour of the division; the regiment belonged to the Third Division (organization table, July 1863). No source read says that it wore the badge in July 1863. as_of is 1 July 1863, the day the First Corps fought: a declared choice of the day on which the derived state is stated, not a day any source gives for the badge."
+}
+},
+{
+"sample": "smp",
+"id": "us-1c:0476",
+"line": {
+"type": "evidence",
+"id": "us-1c:0476",
+"unit_id": "us-1c-3d-stone-150pa",
+"field": "arms",
+"kit_field": "weapon",
+"value": {
+"weapons": [
+{
+"printed": "Enfield rifles",
+"weapon_id": null,
+"share": "all",
+"note": "pattern not stated"
+}
+]
+},
+"basis": "derived",
+"tier": "inferred",
+"as_of": "1863-07-01",
+"derived_from": [
+"us-1c:0474",
+"us-1c:0475"
+],
+"note": "Inferred: the Enfield rifles drawn in September 1862 were still the regiment's arms in November 1864 (chapter XXV), so they were its arms on 1 July 1863; no exchange between the two dates is mentioned."
+}
+},
+{
+"sample": "smp",
+"id": "us-2c-1d:0145",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0145",
+"unit_id": "us-2c",
+"field": "strength",
+"value": {
+"low": 8245,
+"high": 8245,
+"men": "officers_and_men",
+"officers": 620,
+"enlisted": 7625,
+"scope": "Second Army Corps, 10 July"
+},
+"basis": "derived",
+"tier": "inferred",
+"as_of": "1863-07-10",
+"derived_from": [
+"us-2c-1d:0144"
+],
+"note": "620 officers plus 7,625 men present for duty, the two printed figures of the 10 July abstract added."
+}
+},
+{
+"sample": "smp",
+"id": "us-2c-1d:0392",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0392",
+"unit_id": "us-2c-1d-cross-81pa",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "the Second Corps trefoil in red, the colour of the First Division",
+"item_id": "badge_II_red",
+"share": null,
+"note": "no passage read states this regiment's badge; the regiment is listed under the First Division in the organization table of OR27-1 p. 157 (report OR27-1-R009) and the division's colour is red"
+}
+],
+"statement": "inferred from the division"
+},
+"basis": "derived",
+"tier": "inferred",
+"derived_from": [
+"us-2c-1d:0391",
+"us-2c-1d:0020"
+],
+"note": "The First Division wore the red trefoil (Walker p. 204); the regiment is one of its regiments. Nothing states that the men of this regiment wore it on 2 July 1863. as_of is 2 July 1863, the day the regiment came into the fight: a declared choice of the day on which the derived state is stated, not a day any source gives for the badge.",
+"as_of": "1863-07-02"
+}
+},
+{
+"sample": "smp",
+"id": "us-2c-1d:0400",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0400",
+"unit_id": "us-2c-1d-brooke-27ct",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "the Second Corps trefoil in red, the colour of the First Division",
+"item_id": "badge_II_red",
+"share": null,
+"note": "no passage read states this regiment's badge; the regiment is listed under the First Division in the organization table of OR27-1 p. 157 (report OR27-1-R009) and the division's colour is red"
+}
+],
+"statement": "inferred from the division"
+},
+"basis": "derived",
+"tier": "inferred",
+"derived_from": [
+"us-2c-1d:0391",
+"us-2c-1d:0049"
+],
+"note": "The First Division wore the red trefoil (Walker p. 204); the regiment is one of its regiments. Nothing states that the men of this regiment wore it on 2 July 1863. as_of is 2 July 1863, the day the regiment came into the fight: a declared choice of the day on which the derived state is stated, not a day any source gives for the badge.",
+"as_of": "1863-07-02"
+}
+},
+{
+"sample": "smp",
+"id": "us-2c-1d:0403",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0403",
+"unit_id": "us-2c-1d-brooke-145pa",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "the Second Corps trefoil in red, the colour of the First Division",
+"item_id": "badge_II_red",
+"share": null,
+"note": "no passage read states this regiment's badge; the regiment is listed under the First Division in the organization table of OR27-1 p. 157 (report OR27-1-R009) and the division's colour is red"
+}
+],
+"statement": "inferred from the division"
+},
+"basis": "derived",
+"tier": "inferred",
+"derived_from": [
+"us-2c-1d:0391",
+"us-2c-1d:0060"
+],
+"note": "The First Division wore the red trefoil (Walker p. 204); the regiment is one of its regiments. Nothing states that the men of this regiment wore it on 2 July 1863. as_of is 2 July 1863, the day the regiment came into the fight: a declared choice of the day on which the derived state is stated, not a day any source gives for the badge.",
+"as_of": "1863-07-02"
+}
+},
+{
+"sample": "smp",
+"id": "us-2c-1d:0446",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0446",
+"unit_id": "us-2c",
+"field": "strength",
+"value": {
+"low": 7676,
+"high": 7676,
+"men": "officers_and_men",
+"officers": 525,
+"enlisted": 7151,
+"scope": "Second Army Corps, July 31"
+},
+"basis": "derived",
+"tier": "inferred",
+"as_of": "1863-07-31",
+"derived_from": [
+"us-2c-1d:0445"
+],
+"note": "525 officers plus 7151 men present for duty, the two printed figures of the July 31 abstract added."
+}
+},
+{
+"sample": "smp",
+"id": "us-3c-1d:0439",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0439",
+"unit_id": "us-3c-1d-graham-105pa",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "diamond of the Third Corps, red for the First Division",
+"item_id": "badge_III_red",
+"share": "all"
+}
+]
+},
+"basis": "derived",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"derived_from": [
+"us-3c-1d:0437",
+"us-3c-1d:0024"
+],
+"note": "Inferred: the system of corps badges gives the officers and men of every regiment of the First Division of the Third Corps the red diamond (the line of the corps); the regiment belonged to that division (organization table, OR27-1-R009 p. 159). No source read says that this regiment wore it on 2 July 1863. as_of is 2 July 1863, the day the regiment first fought: a declared choice of the day on which the derived state is stated, not a day any source gives for the badge."
+}
+},
+{
+"sample": "smp",
+"id": "us-3c-1d:0441",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0441",
+"unit_id": "us-3c-1d-graham-141pa",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "diamond of the Third Corps, red for the First Division",
+"item_id": "badge_III_red",
+"share": "all"
+}
+]
+},
+"basis": "derived",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"derived_from": [
+"us-3c-1d:0437",
+"us-3c-1d:0029"
+],
+"note": "Inferred: the system of corps badges gives the officers and men of every regiment of the First Division of the Third Corps the red diamond (the line of the corps); the regiment belonged to that division (organization table, OR27-1-R009 p. 159). No source read says that this regiment wore it on 2 July 1863. as_of is 2 July 1863, the day the regiment first fought: a declared choice of the day on which the derived state is stated, not a day any source gives for the badge."
+}
+},
+{
+"sample": "smp",
+"id": "us-3c-2d:0179",
+"line": {
+"type": "evidence",
+"id": "us-3c-2d:0179",
+"unit_id": "us-3c-2d-burling-5nj",
+"field": "strength",
+"value": {
+"low": 188,
+"high": null,
+"men": "not_stated",
+"scope": "regiment",
+"text_figure": "one-half the number engaged",
+"note": "188 is twice the 94 of the inscription, 'being one-half the number engaged'; Woolsey's 'very nearly 50 per cent.' makes the number engaged 188 or slightly more, and no upper end is printed"
+},
+"basis": "derived",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"derived_from": [
+"us-3c-2d:0134",
+"us-3c-2d:0131"
+],
+"note": "Monument inscription of the 5th New Jersey (NJ-FINAL-1891): \"total, 94 \u2014 being one-half the number engaged\"; twice 94 is 188. An inference from the inscription, not a printed figure. The 94 is the total of the inscription, alternative C of its conflict set; the other two alternatives (the return of casualties and Woolsey's report) print the same total 94 with another split of killed and wounded, so the figure 188 does not depend on the alternative. Woolsey's report prints that the loss 'was very nearly 50 per cent. of the whole number engaged', so the number engaged is 188 or slightly more: 188 is carried as a lower bound (high null), because 'very nearly' prints no upper end and none is made up."
+}
+},
+{
+"sample": "smp",
+"id": "us-6c:0173",
+"line": {
+"type": "evidence",
+"id": "us-6c:0173",
+"unit_id": "us-6c-2d-grant-3vt",
+"field": "casualties",
+"value": {
+"killed": {},
+"wounded": {},
+"missing": {},
+"total": 0,
+"period": "1863-07-01/1863-07-04",
+"scope": "regiment"
+},
+"basis": "derived",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-04",
+"derived_from": [
+"us-6c:0131",
+"us-6c:0132",
+"us-6c:0161"
+],
+"note": "Inferred from the return of casualties and Grant's report: the Second Brigade has one row, the 4th Vermont (1), and prints the brigade total 1, so the 3d Vermont, which has no row, has no loss in the return (Grant: \"the only casualty in the brigade\"). The unit was not on the field on 1 July: the Sixth Corps reached it on 2 July (Meade's report, OR27-1-R006 p. 116, read on the scan: 'At 2 p. m. the Sixth Corps arrived, after a march of 32 miles, accomplished from 9 p. m. the day previous'; the OCR of the page reads 3 p. m. and 33 miles), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on the rows of the return it adds."
+}
+},
+{
+"sample": "smp",
+"id": "us-6c:0217",
+"line": {
+"type": "evidence",
+"id": "us-6c:0217",
+"unit_id": "us-6c-1d-bartlett-95pa",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "Greek cross, red for the First Division",
+"item_id": "badge_VI_red",
+"share": "all"
+}
+]
+},
+"basis": "derived",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"derived_from": [
+"us-6c:0209",
+"us-6c:0040"
+],
+"note": "Inferred: Hooker's order on corps badges (the circular of Headquarters Army of the Potomac of 21 March 1863, printed in Davis, Three Years in the Army, which prints the Sixth Corps cross, red, white and blue by division; the New York volume prints no month) gives the Sixth Corps the Greek cross, red for the First Division, to be worn on the cap; the organization table places the regiment in the First Division. No source read says that this regiment wore the badge in July 1863. as_of is 2 July 1863, the day the Sixth Corps came onto the field of Gettysburg: a declared choice of the day on which the derived state is stated, not a day any source gives for the badge."
+}
+},
+{
+"sample": "smp",
+"id": "us-6c:0226",
+"line": {
+"type": "evidence",
+"id": "us-6c:0226",
+"unit_id": "us-6c-2d-grant-5vt",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "Greek cross, white for the Second Division",
+"item_id": "badge_VI_white",
+"share": "all"
+}
+]
+},
+"basis": "derived",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"derived_from": [
+"us-6c:0209",
+"us-6c:0058"
+],
+"note": "Inferred: Hooker's order on corps badges (the circular of Headquarters Army of the Potomac of 21 March 1863, printed in Davis, Three Years in the Army, which prints the Sixth Corps cross, red, white and blue by division; the New York volume prints no month) gives the Sixth Corps the Greek cross, white for the Second Division, to be worn on the cap; the organization table places the regiment in the Second Division. No source read says that this regiment wore the badge in July 1863. as_of is 2 July 1863, the day the Sixth Corps came onto the field of Gettysburg: a declared choice of the day on which the derived state is stated, not a day any source gives for the badge."
+}
+},
+{
+"sample": "smp",
+"id": "us-6c:0227",
+"line": {
+"type": "evidence",
+"id": "us-6c:0227",
+"unit_id": "us-6c-2d-grant-6vt",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "Greek cross, white for the Second Division",
+"item_id": "badge_VI_white",
+"share": "all"
+}
+]
+},
+"basis": "derived",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"derived_from": [
+"us-6c:0209",
+"us-6c:0060"
+],
+"note": "Inferred: Hooker's order on corps badges (the circular of Headquarters Army of the Potomac of 21 March 1863, printed in Davis, Three Years in the Army, which prints the Sixth Corps cross, red, white and blue by division; the New York volume prints no month) gives the Sixth Corps the Greek cross, white for the Second Division, to be worn on the cap; the organization table places the regiment in the Second Division. No source read says that this regiment wore the badge in July 1863. as_of is 2 July 1863, the day the Sixth Corps came onto the field of Gettysburg: a declared choice of the day on which the derived state is stated, not a day any source gives for the badge."
+}
+},
+{
+"sample": "smp",
+"id": "us-6c:0231",
+"line": {
+"type": "evidence",
+"id": "us-6c:0231",
+"unit_id": "us-6c-2d-neill-77ny",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "Greek cross, white for the Second Division",
+"item_id": "badge_VI_white",
+"share": "all"
+}
+]
+},
+"basis": "derived",
+"tier": "inferred",
+"as_of": "1863-07-02",
+"derived_from": [
+"us-6c:0209",
+"us-6c:0070"
+],
+"note": "Inferred: Hooker's order on corps badges (the circular of Headquarters Army of the Potomac of 21 March 1863, printed in Davis, Three Years in the Army, which prints the Sixth Corps cross, red, white and blue by division; the New York volume prints no month) gives the Sixth Corps the Greek cross, white for the Second Division, to be worn on the cap; the organization table places the regiment in the Second Division. No source read says that this regiment wore the badge in July 1863. as_of is 2 July 1863, the day the Sixth Corps came onto the field of Gettysburg: a declared choice of the day on which the derived state is stated, not a day any source gives for the badge."
+}
+},
+{
+"sample": "smp",
+"id": "us-art-corps:0282",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0282",
+"unit_id": "us-1c-art",
+"field": "guns",
+"value": {
+"pieces": [
+{
+"printed": "sum of the guns of the batteries",
+"count": 28,
+"type_id": null,
+"type_candidates": []
+}
+],
+"total": 28,
+"state": "present",
+"scope": "brigade"
+},
+"basis": "derived",
+"tier": "inferred",
+"as_of": "1863-07-01T10:15/1863-07-01T16:00",
+"derived_from": [
+"us-art-corps:0106",
+"us-art-corps:0110",
+"us-art-corps:0113",
+"us-art-corps:0117",
+"us-art-corps:0120"
+],
+"note": "The guns of the First Corps artillery brigade on 1 July between about 10.15 a. m. (Hall ordered into action) and about 4 p. m. (before Reynolds lost a gun at the withdrawal to Cemetery Hill), the sum of the battery lines it is derived from (Hall 6, Stevens 6, Reynolds 6, Cooper 4, Stewart 6); Battery E, 1st New York, served within Battery L."
+}
+},
+{
+"sample": "smp",
+"id": "us-art-reserve-horse:0246",
+"line": {
+"type": "evidence",
+"id": "us-art-reserve-horse:0246",
+"unit_id": "us-art-reserve-fitzhugh",
+"field": "guns",
+"value": {
+"pieces": [
+{
+"printed": "guns of the batteries of the brigade named in the passages below",
+"count": 28,
+"type_id": null,
+"type_candidates": []
+}
+],
+"total": 28,
+"state": "present",
+"scope": "brigade"
+},
+"basis": "derived",
+"tier": "inferred",
+"as_of": "1863-07-03",
+"derived_from": [
+"us-art-reserve-horse:0178",
+"us-art-reserve-horse:0180",
+"us-art-reserve-horse:0181",
+"us-art-reserve-horse:0183",
+"us-art-reserve-horse:0184"
+],
+"note": "Sum of the guns that Hunt states for the batteries of the brigade on one day: Dow's four, Rigby's six, Parsons' six, Ames' six and Fitzhugh's six guns, on 3 July. Not a figure printed for the brigade."
+}
+},
+{
+"sample": "smp",
+"id": "us-11c:0112",
+"line": {
+"type": "evidence",
+"id": "us-11c:0112",
+"unit_id": "us-11c-1d-ames-75oh",
+"field": "commander",
+"value": {
+"name": "Benj. Morgan",
+"rank": "Major",
+"rank_printed": "Major",
+"order": 3,
+"role": "listed with the regiment by the Ohio commission",
+"note": "not in the organization table; order 3 is his place in the Ohio list (the schema asks for an order), not a succession; the list's footnote 8 is his"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OH-DED-1887",
+"report_id": null,
+"offset": 5994,
+"quote": "75th Infantry, Colonel Andrew L. Harris, e Capt. George B. Fox, 7 Major Benj. Morgan, a",
+"note": "Dedication of the Ohio memorials (1887), p. 9, the list of the Ohio commands and their commanders in the Eleventh Corps: for the 75th Infantry it prints Colonel Andrew L. Harris, Capt. George B. Fox and Major Benj. Morgan, each followed by a footnote mark; the scan prints the marks 6, 7 and 8 (the text layer prints them as 'e', '7' and 'a', as the quote shows). Footnote 8 of the page reads 'Wounded at Gettysburg July 1. Appointed Lieutenant-Colonel.' and is Morgan's by the print. The line enters the listing: its order 3 is the position in the list (Colonel, Captain, Major), which gives no succession. The wound of 1 July that the footnote prints is entered as an officer line of the same regiment (inferred: the footnote prints no year). The volume has no page model. The quote begins with the entry's own designation, '75th Infantry'; the list gives no role and no day, and its state is that of the volume (the list of the Ohio commands), so the line is inferred.",
+"waive_rules": {
+"ASOF_REPORT_DAY": "The line is an entry of a roster or list for the whole stay (the span 1 to 3 July), not for one day; the day the probe found (1 July, in the 6,000 characters before the quote) dates other matter, so as_of stays the span."
+},
+"printed_page": 9
+}
+},
+{
+"sample": "smp",
+"id": "us-11c:0294",
+"line": {
+"type": "evidence",
+"id": "us-11c:0294",
+"unit_id": "us-11c-1d-ames-75oh",
+"field": "officer",
+"value": {
+"name": "Benj. Morgan",
+"rank": "Major",
+"rank_printed": "Major",
+"role": "field",
+"event": "wounded"
+},
+"basis": "state_volume",
+"tier": "inferred",
+"as_of": "1863-07-01",
+"source_id": "OH-DED-1887",
+"report_id": null,
+"offset": 6896,
+"quote": "Wounded at Gettysburg July 1. Appointed Lieutenant-Colonel.",
+"note": "Dedication of the Ohio memorials (1887), p. 9, the footnotes of the list of the Ohio commands in the Eleventh Corps: footnote 8 reads 'Wounded at Gettysburg July 1. Appointed Lieutenant-Colonel.' It is Major Benj. Morgan's of the 75th Infantry: the scan prints the mark 8 after 'Major Benj. Morgan' (the text layer prints it as the letter 'a'). The volume has no page model. The footnote prints no year: the Gettysburg of 1 July is the battle of 1863, which the footnote does not say itself, so the line is inferred.",
+"anchor": [
+{
+"text": "75th Infantry, Colonel Andrew L. Harris, e Capt. George B. Fox, 7 Major Benj. Morgan, a",
+"offset": 5994
+}
+],
+"printed_page": 9
+}
+},
+{
+"sample": "smp",
+"id": "us-11c:0193",
+"line": {
+"type": "evidence",
+"id": "us-11c:0193",
+"unit_id": "us-11c-1d-ames-107oh",
+"field": "strength",
+"value": {
+"low": 480,
+"high": 480,
+"men": "not_stated",
+"text_figure": "number engaged 480",
+"scope": "regiment, number engaged at Gettysburg (107th Ohio)"
+},
+"basis": "taken_into_action",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OH-DED-1887",
+"report_id": null,
+"offset": 9060,
+"quote": "107th INFANTRY 480 211",
+"note": "Dedication of the Ohio memorials on the battlefield at Gettysburg (1887), the table of the Ohio commands: columns \"number engaged\" and \"aggregate loss\" (the OCR prints the heading as \"NUMBER ENQAGtD AQGHEOATE LOSS\"); each row gives the regiment, the number engaged and the aggregate loss. The volume has no page model. The aggregate loss of the row (211) is the figure of the return of casualties (OR27-1-R013 p. 182) for this regiment, except as noted there. The row prints the regiment's number and arm ('107th INFANTRY'), not its state: the state is that of the volume, the table of the Ohio commands, so the line is inferred.",
+"printed_page": 11
+}
+},
+{
+"sample": "smp",
+"id": "us-art-corps:0321",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0321",
+"unit_id": "us-1c-art-1nyl",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "sphere badge on the cap of the corps (the circular names all the regiments of the corps)",
+"item_id": null,
+"share": "all",
+"note": "the circular gives colours by division; from the artillery brigades of 12 May 1863 the battery stands in no division, so the circular gives it no colour; before then the 31 January table lists it in a division (line note) and no held text gives its colour; no passage names the color of this battery"
+}
+],
+"statement": "the sphere of the First Corps"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-03-21/1863-07-03",
+"source_id": "OR-25-1",
+"report_id": null,
+"printed_page": 152,
+"offset": 409243,
+"quote": "First Corps, a sphere",
+"note": "Inferred from the circular of Army of the Potomac headquarters of 21 March 1863 (Official Records, series I, volume 25, part 2, Union correspondence, p. 152 of the held scan), which gives every regiment of the First Corps the badge named, to be worn on the center of the top of the cap. The circular speaks of regiments and no passage held names the badge of this battery: it is read from its corps, so the line is inferred. The circular is headed Headquarters Army of the Potomac, March 21, 1863 (p. 152, above the list of badges; note reading fp7sah-or25-p152-circular). The organization tables of OR-25-1 for 31 January 1863 and 31 May 1863 list the battery in the same corps on both dates, which brackets the start of 21 March; no held text dates a change between them. The badge worn on 1 to 3 July is inferred from the circular, as no later change is named. Division and colour: the table of 31 January 1863 (OR-25-1 pp. 16-28, read on the scan) lists the battery in the Artillery list headed Capt. John A. Reynolds that follows the four brigades of the First Division of the First Corps (p. 23; its footnote names Col. C. S. Wainwright as chief of corps artillery); the artillery of each corps was made a brigade under the corps chief of artillery only by Special Orders No. 129 of 12 May 1863 (p. 471: 'The artillery assigned to each corps will constitute a brigade'), and the table of 31 May 1863 (pp. 575-586) lists the battery in the corps artillery brigade, in no division. The circular gives its colours by division (First Division red, Second white, Third blue), so for 21 March to 12 May 1863 the battery's colour is not excluded and no held text gives it; the badge shape (the corps') is what this line carries from 21 March, and from 12 May the circular gives the battery no division colour (DEC-SCANAPPLY2-H-FIX-ARTDIV)."
+}
+},
+{
+"sample": "smp",
+"id": "us-art-corps:0327",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0327",
+"unit_id": "us-2c-art-4usa",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "trefoil badge on the cap of the corps (the circular names all the regiments of the corps)",
+"item_id": null,
+"share": "all",
+"note": "the circular gives colours by division; the battery stands in the corps artillery brigade, in no division, so the circular gives it no colour; no passage names the color of this battery"
+}
+],
+"statement": "the trefoil of the Second Corps"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-05-31/1863-07-03",
+"source_id": "OR-25-1",
+"report_id": null,
+"printed_page": 152,
+"offset": 409316,
+"quote": "Second Corps, trefoil",
+"note": "Inferred from the circular of Army of the Potomac headquarters of 21 March 1863 (Official Records, series I, volume 25, part 2, Union correspondence, p. 152 of the held scan), which gives every regiment of the Second Corps the badge named, to be worn on the center of the top of the cap. The circular speaks of regiments and no passage held names the badge of this battery: it is read from its corps, so the line is inferred. The circular is headed Headquarters Army of the Potomac, March 21, 1863 (p. 152, above the list of badges; note reading fp7sah-or25-p152-circular). Of the organization tables of OR-25-1 for 31 January 1863 and 31 May 1863, only the second lists the battery in the corps (the table of 31 January 1863 lists the battery in the artillery reserve of the Right Grand Division, not in the Second Corps), so as_of begins on 31 May; the day of the change is not printed. The badge worn on 1 to 3 July is inferred from the circular, as no later change is named."
+}
+},
+{
+"sample": "smp",
+"id": "us-art-corps:0328",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0328",
+"unit_id": "us-3c-art-1njb",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "lozenge badge on the cap of the corps (the circular names all the regiments of the corps)",
+"item_id": null,
+"share": "all",
+"note": "the circular gives colours by division; from the artillery brigades of 12 May 1863 the battery stands in no division, so the circular gives it no colour; before then the 31 January table lists it in a division (line note) and no held text gives its colour; no passage names the color of this battery"
+}
+],
+"statement": "the lozenge of the Third Corps"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-03-21/1863-07-03",
+"source_id": "OR-25-1",
+"report_id": null,
+"printed_page": 152,
+"offset": 409389,
+"quote": "Third Corps, lozenge",
+"note": "Inferred from the circular of Army of the Potomac headquarters of 21 March 1863 (Official Records, series I, volume 25, part 2, Union correspondence, p. 152 of the held scan), which gives every regiment of the Third Corps the badge named, to be worn on the center of the top of the cap. The circular speaks of regiments and no passage held names the badge of this battery: it is read from its corps, so the line is inferred. The circular is headed Headquarters Army of the Potomac, March 21, 1863 (p. 152, above the list of badges; note reading fp7sah-or25-p152-circular). The organization tables of OR-25-1 for 31 January 1863 and 31 May 1863 list the battery in the same corps on both dates, which brackets the start of 21 March; no held text dates a change between them. The badge worn on 1 to 3 July is inferred from the circular, as no later change is named. The quote's comma after 'Corps' is the page's; the held text has a full stop there (image_read). Division and colour: the table of 31 January 1863 (OR-25-1 pp. 16-28, read on the scan) lists the battery in the Second Division of the Third Corps, in the Artillery list headed Capt. J. E. Smith (p. 21); the artillery of each corps was made a brigade under the corps chief of artillery only by Special Orders No. 129 of 12 May 1863 (p. 471: 'The artillery assigned to each corps will constitute a brigade'), and the table of 31 May 1863 (pp. 575-586) lists the battery in the corps artillery brigade, in no division. The circular gives its colours by division (First Division red, Second white, Third blue), so for 21 March to 12 May 1863 the battery's colour is not excluded and no held text gives it; the badge shape (the corps') is what this line carries from 21 March, and from 12 May the circular gives the battery no division colour (DEC-SCANAPPLY2-H-FIX-ARTDIV).",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 152,
+"dpi": 300
+},
+"image_read": {
+"pdf_page": 152,
+"dpi": 300,
+"pdf": "tmp/digits2/pdf/llserialset-or-s1-v25-pt2-02767.pdf",
+"pdf_sha256": "01bf2391499569e9e428599b76a86e28003206da7da8f6f02c6e969aac17dc06",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/sa-h-or25-p152-third.png",
+"sha256": "14c558a22b28a43a9c42e98aec0d2f0a845e9c771ad299303300ed437155cc2b",
+"box": [
+100,
+921,
+1420,
+955
+]
+},
+"ocr_reading": "Third Corps. lozenge",
+"printed_reading": "Third Corps, lozenge",
+"changes": [
+{
+"ocr": "Corps.",
+"printed": "Corps,"
+}
+]
+}
+}
+},
+{
+"sample": "smp",
+"id": "us-art-corps:0342",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0342",
+"unit_id": "us-6c-art-2usd",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "cross badge on the cap of the corps (the circular names all the regiments of the corps)",
+"item_id": null,
+"share": "all",
+"note": "the circular gives colours by division; from the artillery brigades of 12 May 1863 the battery stands in no division, so the circular gives it no colour; before then the 31 January table lists it in a division (line note) and no held text gives its colour; no passage names the color of this battery"
+}
+],
+"statement": "the cross of the Sixth Corps"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-03-21/1863-07-03",
+"source_id": "OR-25-1",
+"report_id": null,
+"printed_page": 152,
+"offset": 409541,
+"quote": "Sixth Corps, cross",
+"note": "Inferred from the circular of Army of the Potomac headquarters of 21 March 1863 (Official Records, series I, volume 25, part 2, Union correspondence, p. 152 of the held scan), which gives every regiment of the Sixth Corps the badge named, to be worn on the center of the top of the cap. The circular speaks of regiments and no passage held names the badge of this battery: it is read from its corps, so the line is inferred. The circular is headed Headquarters Army of the Potomac, March 21, 1863 (p. 152, above the list of badges; note reading fp7sah-or25-p152-circular). The organization tables of OR-25-1 for 31 January 1863 and 31 May 1863 list the battery in the same corps on both dates, which brackets the start of 21 March; no held text dates a change between them. The badge worn on 1 to 3 July is inferred from the circular, as no later change is named. Division and colour: the table of 31 January 1863 (OR-25-1 pp. 16-28, read on the scan) lists the battery in the First Division of the Sixth Corps, in its Artillery list (p. 25); the artillery of each corps was made a brigade under the corps chief of artillery only by Special Orders No. 129 of 12 May 1863 (p. 471: 'The artillery assigned to each corps will constitute a brigade'), and the table of 31 May 1863 (pp. 575-586) lists the battery in the corps artillery brigade, in no division. The circular gives its colours by division (First Division red, Second white, Third blue), so for 21 March to 12 May 1863 the battery's colour is not excluded and no held text gives it; the badge shape (the corps') is what this line carries from 21 March, and from 12 May the circular gives the battery no division colour (DEC-SCANAPPLY2-H-FIX-ARTDIV)."
+}
+},
+{
+"sample": "smp",
+"id": "us-art-corps:0344",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0344",
+"unit_id": "us-6c-art-5usf",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "cross badge on the cap of the corps (the circular names all the regiments of the corps)",
+"item_id": null,
+"share": "all",
+"note": "the circular gives colours by division; from the artillery brigades of 12 May 1863 the battery stands in no division, so the circular gives it no colour; before then the 31 January table lists it in a division (line note) and no held text gives its colour; no passage names the color of this battery"
+}
+],
+"statement": "the cross of the Sixth Corps"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-03-21/1863-07-03",
+"source_id": "OR-25-1",
+"report_id": null,
+"printed_page": 152,
+"offset": 409541,
+"quote": "Sixth Corps, cross",
+"note": "Inferred from the circular of Army of the Potomac headquarters of 21 March 1863 (Official Records, series I, volume 25, part 2, Union correspondence, p. 152 of the held scan), which gives every regiment of the Sixth Corps the badge named, to be worn on the center of the top of the cap. The circular speaks of regiments and no passage held names the badge of this battery: it is read from its corps, so the line is inferred. The circular is headed Headquarters Army of the Potomac, March 21, 1863 (p. 152, above the list of badges; note reading fp7sah-or25-p152-circular). The organization tables of OR-25-1 for 31 January 1863 and 31 May 1863 list the battery in the same corps on both dates, which brackets the start of 21 March; no held text dates a change between them. The badge worn on 1 to 3 July is inferred from the circular, as no later change is named. Division and colour: the table of 31 January 1863 (OR-25-1 pp. 16-28, read on the scan) lists the battery in the Second Division of the Sixth Corps, in its Artillery list (p. 25); the artillery of each corps was made a brigade under the corps chief of artillery only by Special Orders No. 129 of 12 May 1863 (p. 471: 'The artillery assigned to each corps will constitute a brigade'), and the table of 31 May 1863 (pp. 575-586) lists the battery in the corps artillery brigade, in no division. The circular gives its colours by division (First Division red, Second white, Third blue), so for 21 March to 12 May 1863 the battery's colour is not excluded and no held text gives it; the badge shape (the corps') is what this line carries from 21 March, and from 12 May the circular gives the battery no division colour (DEC-SCANAPPLY2-H-FIX-ARTDIV)."
+}
+},
+{
+"sample": "smp",
+"id": "us-11c:0237",
+"line": {
+"type": "evidence",
+"id": "us-11c:0237",
+"unit_id": "us-11c-2d-coster-134ny",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "crescent on the cap, white for the Second Division",
+"item_id": "badge_XI_white",
+"share": "all",
+"note": "the colour is the division's by the circular of 21 March 1863 (the circular as printed in the corps passage); no passage names this regiment's badge"
+}
+]
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-03-21/1863-07-03",
+"source_id": "OR-25-1",
+"report_id": null,
+"offset": 409635,
+"quote": "Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.",
+"note": "Inferred from the circular of 21 March 1863 that gave every regiment of the Eleventh Corps the crescent, red for the First Division, white for the Second, blue for the Third; no regimental text held locally names the badge of this regiment. The circular is headed Headquarters Army of the Potomac, March 21, 1863 (p. 152, above the list of badges; note reading fp7sah-or25-p152-circular) and orders the badges worn from then; as_of runs from that date to the end of the battle, 3 July 1863, because the badge worn on 1 to 3 July is inferred from the circular and no later change is named. The quote itself states no day. The quote names the corps: the row prints 'Eleventh Corps, crescent' on the page (the held text has 'ame' where the page prints 'Eleventh' and a comma where the page prints the full stop; image_read). The dash after 'crescent' is the page's em dash, and the held text prints the same mark. The organization table places the regiment in the Second Division of the Eleventh Corps. The tables of the organization of the Army of the Potomac of 31 January 1863 (OR-25-1 pp. 26-27) and of 31 May 1863 (OR-25-1 p. 582), which bracket the date of the circular, both place the regiment in the Second Division. The two tables were read on the scan (note reading fp7sah-or25-p27-jan for 31 January 1863, note reading fp7sah-or25-p582-may for 31 May 1863).",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 152,
+"dpi": 300
+},
+"image_read": {
+"pdf_page": 152,
+"dpi": 300,
+"pdf": "tmp/digits2/pdf/llserialset-or-s1-v25-pt2-02767.pdf",
+"pdf_sha256": "01bf2391499569e9e428599b76a86e28003206da7da8f6f02c6e969aac17dc06",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/sa-h-or25-p152-eleventh.png",
+"sha256": "ea65239768a9543a096dd9feee3c77bae8d72d2849d7311af1505a26962bcfa0",
+"box": [
+100,
+1049,
+1420,
+1082
+]
+},
+"ocr_reading": "ame Corps, crescent\u2014First Division, red; Second, white; Third, blue,",
+"printed_reading": "Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.",
+"changes": [
+{
+"ocr": "ame",
+"printed": "Eleventh",
+"kind": "numberword"
+},
+{
+"ocr": "blue,",
+"printed": "blue."
+}
+]
+},
+"printed_page": 152
+}
+},
+{
+"sample": "smp",
+"id": "us-11c:0245",
+"line": {
+"type": "evidence",
+"id": "us-11c:0245",
+"unit_id": "us-11c-3d-schimmelfennig-82il",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "crescent on the cap, blue for the Third Division",
+"item_id": "badge_XI_blue",
+"share": "all",
+"note": "the colour is the division's by the circular of 21 March 1863 (the circular as printed in the corps passage); no passage names this regiment's badge"
+}
+]
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-03-21/1863-07-03",
+"source_id": "OR-25-1",
+"report_id": null,
+"offset": 409635,
+"quote": "Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.",
+"note": "Inferred from the circular of 21 March 1863 that gave every regiment of the Eleventh Corps the crescent, red for the First Division, white for the Second, blue for the Third; no regimental text held locally names the badge of this regiment. The circular is headed Headquarters Army of the Potomac, March 21, 1863 (p. 152, above the list of badges; note reading fp7sah-or25-p152-circular) and orders the badges worn from then; as_of runs from that date to the end of the battle, 3 July 1863, because the badge worn on 1 to 3 July is inferred from the circular and no later change is named. The quote itself states no day. The quote names the corps: the row prints 'Eleventh Corps, crescent' on the page (the held text has 'ame' where the page prints 'Eleventh' and a comma where the page prints the full stop; image_read). The dash after 'crescent' is the page's em dash, and the held text prints the same mark. The organization table places the regiment in the Third Division of the Eleventh Corps. The tables of the organization of the Army of the Potomac of 31 January 1863 (OR-25-1 pp. 26-27) and of 31 May 1863 (OR-25-1 p. 582), which bracket the date of the circular, both place the regiment in the Third Division. The two tables were read on the scan (note reading fp7sah-or25-p27-jan for 31 January 1863, note reading fp7sah-or25-p582-may for 31 May 1863).",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 152,
+"dpi": 300
+},
+"image_read": {
+"pdf_page": 152,
+"dpi": 300,
+"pdf": "tmp/digits2/pdf/llserialset-or-s1-v25-pt2-02767.pdf",
+"pdf_sha256": "01bf2391499569e9e428599b76a86e28003206da7da8f6f02c6e969aac17dc06",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/sa-h-or25-p152-eleventh.png",
+"sha256": "ea65239768a9543a096dd9feee3c77bae8d72d2849d7311af1505a26962bcfa0",
+"box": [
+100,
+1049,
+1420,
+1082
+]
+},
+"ocr_reading": "ame Corps, crescent\u2014First Division, red; Second, white; Third, blue,",
+"printed_reading": "Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.",
+"changes": [
+{
+"ocr": "ame",
+"printed": "Eleventh",
+"kind": "numberword"
+},
+{
+"ocr": "blue,",
+"printed": "blue."
+}
+]
+},
+"printed_page": 152
+}
+},
+{
+"sample": "smp",
+"id": "us-11c:0250",
+"line": {
+"type": "evidence",
+"id": "us-11c:0250",
+"unit_id": "us-11c-3d-krzyzanowski-58ny",
+"field": "dress",
+"kit_field": "badge",
+"value": {
+"items": [
+{
+"printed": "crescent on the cap, blue for the Third Division",
+"item_id": "badge_XI_blue",
+"share": "all",
+"note": "the colour is the division's by the circular of 21 March 1863 (the circular as printed in the corps passage); no passage names this regiment's badge"
+}
+]
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-03-21/1863-07-03",
+"source_id": "OR-25-1",
+"report_id": null,
+"offset": 409635,
+"quote": "Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.",
+"note": "Inferred from the circular of 21 March 1863 that gave every regiment of the Eleventh Corps the crescent, red for the First Division, white for the Second, blue for the Third; no regimental text held locally names the badge of this regiment. The circular is headed Headquarters Army of the Potomac, March 21, 1863 (p. 152, above the list of badges; note reading fp7sah-or25-p152-circular) and orders the badges worn from then; as_of runs from that date to the end of the battle, 3 July 1863, because the badge worn on 1 to 3 July is inferred from the circular and no later change is named. The quote itself states no day. The quote names the corps: the row prints 'Eleventh Corps, crescent' on the page (the held text has 'ame' where the page prints 'Eleventh' and a comma where the page prints the full stop; image_read). The dash after 'crescent' is the page's em dash, and the held text prints the same mark. The organization table places the regiment in the Third Division of the Eleventh Corps. The tables of the organization of the Army of the Potomac of 31 January 1863 (OR-25-1 pp. 26-27) and of 31 May 1863 (OR-25-1 p. 582), which bracket the date of the circular, both place the regiment in the Third Division. The two tables were read on the scan (note reading fp7sah-or25-p27-jan for 31 January 1863, note reading fp7sah-or25-p582-may for 31 May 1863).",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 152,
+"dpi": 300
+},
+"image_read": {
+"pdf_page": 152,
+"dpi": 300,
+"pdf": "tmp/digits2/pdf/llserialset-or-s1-v25-pt2-02767.pdf",
+"pdf_sha256": "01bf2391499569e9e428599b76a86e28003206da7da8f6f02c6e969aac17dc06",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/sa-h-or25-p152-eleventh.png",
+"sha256": "ea65239768a9543a096dd9feee3c77bae8d72d2849d7311af1505a26962bcfa0",
+"box": [
+100,
+1049,
+1420,
+1082
+]
+},
+"ocr_reading": "ame Corps, crescent\u2014First Division, red; Second, white; Third, blue,",
+"printed_reading": "Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.",
+"changes": [
+{
+"ocr": "ame",
+"printed": "Eleventh",
+"kind": "numberword"
+},
+{
+"ocr": "blue,",
+"printed": "blue."
+}
+]
+},
+"printed_page": 152
+}
+},
+{
+"sample": "smp",
+"id": "cs-art-1c:0126",
+"line": {
+"type": "evidence",
+"id": "cs-art-1c:0126",
+"unit_id": "CS.ART.Branch_NC",
+"field": "horses",
+"value": {
+"serviceable": 71,
+"note": "71 horses serviceable"
+},
+"basis": "report_text",
+"tier": "inferred",
+"as_of": "1863-02-20",
+"source_id": "OR-25-1",
+"part": null,
+"offset": 1683219,
+"quote": "71 horses serviceable",
+"note": "Same report, same battery and same reading of the captain's name: of 'Captain Latham's battery' 71 horses are serviceable (the report gives no number of unserviceable horses for it). February 1863, 131 days before the first day of the battle; as_of is the dateline that follows the report's signature, the report's own date; the figures are of a tour of inspection on days the report does not print, before that date. The line is inferred because the report names the battery by its captain only. The figures and the captain's name stand on p. 635 as quoted (note reading fp7sah-or25-p635-latham).",
+"anchor": [
+{
+"text": "Captain Latham's battery.-Has present two Napoleons in good order",
+"offset": 1683122
+},
+{
+"text": "Hpqrs. ARTILLERY Corps, February 20, 1863",
+"offset": 1694044
+}
+],
+"printed_page": 635
+}
+},
+{
+"sample": "smp",
+"id": "army-hq:0190",
+"line": {
+"type": "evidence",
+"id": "army-hq:0190",
+"unit_id": "US.SUP.SUTLER",
+"field": "roster",
+"value": {
+"designation": "sutlers",
+"kind": "group",
+"place": "the Army of the Potomac",
+"engaged": "not_stated",
+"detail": "sutlers were notified to go to the rear with their goods and teams, as they were not to be permitted to follow the army when on the move"
+},
+"basis": "report_text",
+"tier": "inferred",
+"source_id": "OR-29-1",
+"report_id": null,
+"offset": 102332,
+"quote": "at which time sutlers were notified to go to the rear with their goods and teams, as they were not to be permitted to follow the army when on the move",
+"note": "Letter of Captain W. W. Beckwith, aide-de-camp, from the Office of the Provost-Marshal-General, 13 August 1863, to Colonel G. H. Sharpe, deputy provost-marshal-general, reporting in brief how goods were brought to the Army of the Potomac by sutlers and traders in General Patrick's time: the system of invoices and manifests 'continued in effect until the army moved from [the place the OCR prints DPA ATO] in June last, at which time sutlers were notified to go to the rear with their goods and teams, as they were not to be permitted to follow the army when on the move.' A statement made in August of the order of June; the place of the army's camp is garbled in the OCR and is not carried. The letter prints the month, not a day ('in June last'; the letter is of 13 August 1863), so the line carries no day; the order is of June 1863. The sentence says that sutlers were not to follow the army on the move; it does not say whether any were at the battle, so engaged is not stated. Inferred."
+}
+},
+{
+"sample": "smp",
+"id": "us-3c-1d:0129",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0129",
+"unit_id": "us-3c",
+"field": "strength",
+"value": {
+"low": 11898,
+"high": 11898,
+"men": "enlisted_only",
+"officers": 700,
+"scope": "Third Army Corps, 10 June 1863 (Third Army Corps (Sickles))",
+"row": [
+700,
+11898,
+13967,
+592,
+9129,
+null,
+null,
+15,
+664,
+30
+],
+"row_columns": [
+"present_for_duty_officers",
+"present_for_duty_men",
+"aggregate_present",
+"equipped_infantry_officers",
+"equipped_infantry_men",
+"equipped_cavalry_officers",
+"equipped_cavalry_men",
+"equipped_artillery_officers",
+"equipped_artillery_men",
+"pieces_of_artillery"
+],
+"label_read": "Third Army Corps (Sickles)"
+},
+"basis": "present_for_duty",
+"tier": "documented",
+"as_of": "1863-06-10",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R008",
+"printed_page": 151,
+"offset": 523523,
+"quote": "Third Army Corps (Sickles)",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 175,
+"dpi": 400
+},
+"note": "Abstract from returns of the Army of the Potomac, 10 June 1863 (OR27-1-R008 p. 151): columns present for duty (officers, men), aggregate present, present for duty equipped (infantry, cavalry, artillery: officers, men) and pieces of artillery; the row is headed \"Third Army Corps (Sickles)\"; figures read from the scan and the columns checked against the printed totals of the table (officers, men and aggregate columns add up).",
+"anchor": [
+{
+"text": "JUNE 10, 1863.",
+"offset": 522891
+}
+]
+}
+},
+{
+"sample": "smp",
+"id": "us-2c-1d:0439",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0439",
+"unit_id": "us-2c",
+"field": "strength",
+"value": {
+"row": [
+856,
+10519,
+12744,
+819,
+9631,
+3,
+79,
+13,
+538,
+24
+],
+"row_columns": [
+"present_for_duty_officers",
+"present_for_duty_men",
+"aggregate_present",
+"equipped_infantry_officers",
+"equipped_infantry_men",
+"equipped_cavalry_officers",
+"equipped_cavalry_men",
+"equipped_artillery_officers",
+"equipped_artillery_men",
+"pieces_of_artillery"
+],
+"label_read": "Second Army Corps (Hancock)",
+"low": 12744,
+"high": 12744,
+"men": "aggregate",
+"scope": "Second Army Corps, June 20 (under Hancock)"
+},
+"basis": "aggregate_present",
+"tier": "documented",
+"as_of": "1863-06-20",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R008",
+"printed_page": 151,
+"offset": 524786,
+"quote": "Second Army Corps (Hancock)",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 175,
+"dpi": 240
+},
+"note": "Abstract from returns of the Army of the Potomac, June 20 1863 (OR27-1-R008 p. 151): columns present for duty (officers, men), aggregate present, present for duty equipped (infantry, cavalry, artillery: officers, men) and pieces of artillery; the row is headed \"Second Army Corps (Hancock)\"; figures read from the scan at 240 dpi. The artillery-men column of this table does not add: its cells as read (598, 538, 651, 1,008, 630, 377 and 2,787) add to 6,589 and the printed total is 6,584; the scan's resolution leaves the cells 598 and 538 uncertain (593 and 533 can be read) and the cell 651 blurred, so which cell is out is not settled, the artillery-men figure of this row is the eye's reading, and neither the print nor a cell is corrected.",
+"anchor": [
+{
+"text": "JUNE 20, 1863.",
+"offset": 524320
+}
+]
+}
+},
+{
+"sample": "smp",
+"id": "us-3c-1d:0134",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0134",
+"unit_id": "us-3c",
+"field": "strength",
+"value": {
+"low": 13984,
+"high": 13984,
+"men": "aggregate",
+"scope": "Third Army Corps, 20 June 1863 (Third Army Corps (Birney))",
+"row": [
+803,
+11849,
+13984,
+750,
+10504,
+null,
+null,
+17,
+651,
+30
+],
+"row_columns": [
+"present_for_duty_officers",
+"present_for_duty_men",
+"aggregate_present",
+"equipped_infantry_officers",
+"equipped_infantry_men",
+"equipped_cavalry_officers",
+"equipped_cavalry_men",
+"equipped_artillery_officers",
+"equipped_artillery_men",
+"pieces_of_artillery"
+],
+"label_read": "Third Army Corps (Birney)"
+},
+"basis": "aggregate_present",
+"tier": "documented",
+"as_of": "1863-06-20",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R008",
+"printed_page": 151,
+"offset": 524820,
+"quote": "Third Army Corps (Bimey)",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 175,
+"dpi": 400
+},
+"note": "Abstract from returns of the Army of the Potomac, 20 June 1863 (OR27-1-R008 p. 151): columns present for duty (officers, men), aggregate present, present for duty equipped (infantry, cavalry, artillery: officers, men) and pieces of artillery; the row is headed \"Third Army Corps (Birney)\"; figures read from the scan and the columns checked against the printed totals of the table (officers, men and aggregate columns add up). The OCR reads \"(Bimey)\". The artillery-men column of this table does not add: its cells as read (598, 538, 651, 1,008, 630, 377 and 2,787) add to 6,589 and the printed total is 6,584; the scan's resolution leaves the cells 598 and 538 uncertain (593 and 533 can be read) and the cell 651 blurred, so which cell is out is not settled, the artillery-men figure of this row is the eye's reading, and neither the print nor a cell is corrected.",
+"anchor": [
+{
+"text": "JUNE 20, 1863.",
+"offset": 524320
+}
+]
+}
+},
+{
+"sample": "smp",
+"id": "us-2c-1d:0139",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0139",
+"unit_id": "us-2c",
+"field": "strength",
+"value": {
+"low": 12088,
+"high": 12088,
+"men": "enlisted_only",
+"officers": 968,
+"scope": "Second Army Corps, 30 June (under Hancock)",
+"row": [
+968,
+12088,
+14373,
+927,
+11436,
+3,
+79,
+14,
+587,
+24
+],
+"row_columns": [
+"present_for_duty_officers",
+"present_for_duty_men",
+"aggregate_present",
+"equipped_infantry_officers",
+"equipped_infantry_men",
+"equipped_cavalry_officers",
+"equipped_cavalry_men",
+"equipped_artillery_officers",
+"equipped_artillery_men",
+"pieces_of_artillery"
+],
+"label_read": "Second Army Corps (Hancock)",
+"note": "UNRESOLVED (open gap): the cell row[8], equipped artillery men, is halftone-blurred on the scan and reads 587 or 537. 587 is carried as the eye's reading; 537 is the figure with which the column adds to the printed total 6,498. Neither is chosen."
+},
+"basis": "present_for_duty",
+"tier": "documented",
+"as_of": "1863-06-30",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R008",
+"printed_page": 151,
+"offset": 525930,
+"quote": "Second Army Corps (Hancock)",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 175,
+"dpi": 300
+},
+"checks": [
+"the corps row was read with the neighbouring rows (First Corps 759, 9,596, 12,157; Third Corps 831, 11,799, 13,881) to see the columns",
+"row[8] (equipped artillery men) is unresolved: 587 or 537 (halftone-blurred cell, read at 300, 600 and 900 dpi); the column adds to the printed 6,498 only with 537"
+],
+"note": "Abstract from returns of the Army of the Potomac, 30 June 1863 (OR27-1-R008 p. 151): columns present for duty (officers, men), aggregate present, present for duty equipped (infantry, cavalry, artillery: officers, men) and pieces of artillery; figures read from the scan. The cell row[8] (equipped artillery men of the Second Corps) is UNRESOLVED: at 300, 600 and 900 dpi its middle digit is halftone-blurred and reads either 587 or 537, and the cells 598, 547 and 629 of the same column are blurred in the same way. 587 is carried in row[8] as the eye's reading; 537 is the figure with which the other seven cells of the column (598, 658, 547, 1,006, 629, 384, 2,139) add to the printed column total 6,498 (with 587 the column adds to 6,548). Neither figure is chosen and the print is not corrected to the sum. The other cells of the row agree with the printed column totals, and the same corps's cell on the tables of 10 June (544) and 20 June (538) does not decide the digit.",
+"anchor": [
+{
+"text": "JUNE 30, 1863.",
+"offset": 525516
+}
+]
+}
+},
+{
+"sample": "smp",
+"id": "us-3c-1d:0138",
+"line": {
+"type": "evidence",
+"id": "us-3c-1d:0138",
+"unit_id": "us-3c",
+"field": "strength",
+"value": {
+"low": 10451,
+"high": 10451,
+"men": "enlisted_only",
+"officers": 796,
+"scope": "Third Army Corps, infantry present for duty equipped, 30 June 1863",
+"row": [
+831,
+11799,
+13881,
+796,
+10451,
+null,
+null,
+19,
+658,
+30
+],
+"row_columns": [
+"present_for_duty_officers",
+"present_for_duty_men",
+"aggregate_present",
+"equipped_infantry_officers",
+"equipped_infantry_men",
+"equipped_cavalry_officers",
+"equipped_cavalry_men",
+"equipped_artillery_officers",
+"equipped_artillery_men",
+"pieces_of_artillery"
+],
+"label_read": "Third Army Corps (Sickles)"
+},
+"basis": "effective_total",
+"tier": "documented",
+"as_of": "1863-06-30",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R008",
+"printed_page": 151,
+"offset": 525965,
+"quote": "Third Army Corps (Sickles)",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 175,
+"dpi": 400
+},
+"note": "Abstract of 30 June 1863 (OR27-1-R008 p. 151); infantry columns of \"present for duty equipped\"; the row is headed \"Third Army Corps (Sickles)\"; figures read from the scan and the columns checked against the printed totals (5,286 officers, 71,922 men).",
+"anchor": [
+{
+"text": "JUNE 30, 1863.",
+"offset": 525516
+}
+]
+}
+},
+{
+"sample": "smp",
+"id": "us-6c:0183",
+"line": {
+"type": "evidence",
+"id": "us-6c:0183",
+"unit_id": "us-6c",
+"field": "strength",
+"value": {
+"low": 17625,
+"high": 17625,
+"men": "aggregate",
+"scope": "Sixth Army Corps, June 30 1863 (Sixth Army Corps (Sedgwick))",
+"row": [
+1031,
+14679,
+17625
+],
+"row_columns": [
+"present_for_duty_officers",
+"present_for_duty_men",
+"aggregate_present"
+],
+"label_read": "Sixth Army Corps (Sedgwick)"
+},
+"basis": "aggregate_present",
+"tier": "documented",
+"as_of": "1863-06-30",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R008",
+"printed_page": 151,
+"offset": 526027,
+"quote": "Sixth Army Corps (Sedgwick)",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 175,
+"dpi": 300
+},
+"note": "Abstract from returns of the Army of the Potomac, June 30 (OR27-1-R008 p. 151): columns present for duty (officers, men), aggregate present, present for duty equipped (infantry, cavalry, artillery) and pieces of artillery; the row is headed \"Sixth Army Corps (Sedgwick)\"; the first three figures were read from the scan. The asterisk footnote of the table (monthly return of the corps; \"present for duty equipped\" not reported in the original) is marked on the Cavalry Corps row only.",
+"anchor": [
+{
+"text": "JUNE 30, 1863.",
+"offset": 525516
+}
+]
+}
+},
+{
+"sample": "smp",
+"id": "us-6c:0185",
+"line": {
+"type": "evidence",
+"id": "us-6c:0185",
+"unit_id": "us-6c",
+"field": "strength",
+"value": {
+"low": 16351,
+"high": 16351,
+"men": "aggregate",
+"scope": "Sixth Army Corps, July 10 1863 (Sixth Army Corps (Sedgwick))",
+"row": [
+991,
+13654,
+16351
+],
+"row_columns": [
+"present_for_duty_officers",
+"present_for_duty_men",
+"aggregate_present"
+],
+"label_read": "Sixth Army Corps (Sedgwick)"
+},
+"basis": "aggregate_present",
+"tier": "documented",
+"as_of": "1863-07-10",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R008",
+"printed_page": 152,
+"offset": 527829,
+"quote": "Sixth Army Corps (Sedgwick)",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 176,
+"dpi": 300
+},
+"note": "Abstract from returns of the Army of the Potomac, July 10 (OR27-1-R008 p. 152): columns present for duty (officers, men), aggregate present, present for duty equipped (infantry, cavalry, artillery) and pieces of artillery; the row is headed \"Sixth Army Corps (Sedgwick)\"; the first three figures were read from the scan. The OCR runs the figures of the table together; the row was read from the scan.",
+"anchor": [
+{
+"text": "JULY 10, 1863.",
+"offset": 526950
+}
+]
+}
+},
+{
+"sample": "smp",
+"id": "us-11c:0157",
+"line": {
+"type": "evidence",
+"id": "us-11c:0157",
+"unit_id": "us-11c",
+"field": "strength",
+"value": {
+"low": 10543,
+"high": 10543,
+"men": "enlisted_only",
+"scope": "Eleventh Army Corps, July 20 1863 (Eleventh Army Corps (Howard))",
+"row": [
+646,
+10543,
+12741
+],
+"row_columns": [
+"present_for_duty_officers",
+"present_for_duty_men",
+"aggregate_present"
+],
+"label_read": "Eleventh Army Corps (Howard)",
+"officers": 646
+},
+"basis": "present_for_duty",
+"tier": "documented",
+"as_of": "1863-07-20",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R008",
+"printed_page": 152,
+"offset": 528879,
+"quote": "Eleventh Army Corps (Howard)",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 176,
+"dpi": 300
+},
+"note": "Abstract from returns of the Army of the Potomac, July 20 (OR27-1-R008 p. 152): columns present for duty (officers, men), aggregate present, present for duty equipped (infantry, cavalry, artillery) and pieces of artillery; the row is headed \"Eleventh Army Corps (Howard)\"; the first three figures were read from the scan and checked against the column of the printed totals (officers or men). The officers figure is smeared in the scan; it reads 646.",
+"anchor": [
+{
+"text": "5 5 iio 85 48 94 645 8,022 90 567 10,242 nn 37 319 94 Total 5,473 79,758 9?, 664 3,878 50,753 679 10,466 208 7,2?2 349 JULY 20, 1863.",
+"offset": 527968
+}
+]
+}
+},
+{
+"sample": "smp",
+"id": "us-art-corps:0302",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0302",
+"unit_id": "us-3c-art",
+"field": "strength",
+"value": {
+"low": 560,
+"high": 560,
+"men": "officers_and_men",
+"scope": "artillery brigade",
+"row": [
+null,
+null,
+16,
+544,
+560
+],
+"row_columns": [
+"infantry_officers",
+"infantry_men",
+"artillery_officers",
+"artillery_men",
+"aggregate"
+],
+"identity": {
+"sum": [
+2,
+3
+],
+"equals": 4
+},
+"label_read": "Artillery Brigade",
+"officers": 16,
+"enlisted": 544
+},
+"basis": "effective_total",
+"basis_note": "\"effective strength\" (footnote of the return)",
+"tier": "inferred",
+"as_of": "1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R008",
+"printed_page": 153,
+"offset": 531106,
+"quote": "Artillerv Bricrade",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 177,
+"dpi": 300
+},
+"note": "Consolidated field return of the Army of the Potomac, 4 July 1863 (OR27-1-R008 p. 153). The footnote says the First, Second, Fifth and Eleventh Corps reported present for duty, the Third effective strength and the Twelfth for duty equipped. The OCR detaches the figures from the rows, so they were read from the scan at 300 dpi and added up. Third Corps; the OCR prints the aggregate as 660 and the scan reads 560, which is 16 plus 544. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+"waive_rules": {
+"QUOTE_NAMES_UNIT": "the quote is 'Artillerv Bricrade' (a row of the consolidated field return); the report OR27-1-R008 prints no undamaged name of the unit (Randolph's, Clark's) in the 8,314 characters from its start to the quotation; and none in the 3,903 characters after it"
+},
+"as_of_basis": [
+{
+"day": "1863-07-04",
+"offset": 530466,
+"text": "JULY 4, 1863. 153 Strength.* Command."
+}
+]
+}
+},
+{
+"sample": "smp",
+"id": "us-11c:0164",
+"line": {
+"type": "evidence",
+"id": "us-11c:0164",
+"unit_id": "us-11c",
+"field": "strength",
+"value": {
+"low": 5513,
+"high": 5513,
+"men": "aggregate",
+"row": [
+301,
+4718,
+10,
+484,
+5513
+],
+"row_columns": [
+"infantry_officers",
+"infantry_men",
+"artillery_officers",
+"artillery_men",
+"aggregate"
+],
+"identity": {
+"sum": [
+0,
+1,
+2,
+3
+],
+"equals": 4
+},
+"label_read": "Total Eleventh Army Corps",
+"scope": "Eleventh Army Corps total; its Artillery Brigade row 'Does not include Battery K, First Ohio Light Artillery'"
+},
+"basis": "present_for_duty",
+"tier": "documented",
+"as_of": "1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R008",
+"printed_page": 153,
+"offset": 531812,
+"quote": "Total Eleventh Army Corps 301 4,718 10 484 6,518",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 177,
+"dpi": 300
+},
+"checks": [
+"301 + 4,718 + 10 + 484 = 5,513",
+"division rows 1,182 + 2,109 + 1,728 + artillery brigade 494 = 5,513"
+],
+"note": "Consolidated field return of the Army of the Potomac, 4 July 1863 (OR27-1-R008 p. 153). Its footnote says the First, Second, Fifth and Eleventh Corps reported \"present for duty\", the Third \"effective strength\", the Twelfth \"for duty equipped\"; the Eleventh Corps is named, so the figure is present for duty. The figures were read from the scan; each row adds up. The OCR lost the row labels of the three divisions and runs the rows together (figures of the First, Second and Third Division are the first, second and third of each group). The OCR prints the aggregate as 6,518; the scan reads 5,513, which is 301 + 4,718 + 10 + 484 and also 1,182 + 2,109 + 1,728 + 494. The total includes the Artillery Brigade row (10 officers, 484 men), which the return marks with a footnote sign: 'Does not include Battery K, First Ohio Light Artillery'; the corps's figure is therefore the corps without that battery.",
+"anchor": [
+{
+"text": "JULY 4, 1863.",
+"offset": 530466
+}
+],
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "The footnote of the return (OR27-1 p. 153) prints, to the sign on the Artillery Brigade row of the Eleventh Corps, 'Does not include Battery K, First Ohio Light Artillery'; the scope carries that caveat of the source with the figure."
+}
+}
+},
+{
+"sample": "smp",
+"id": "us-12c:0135",
+"line": {
+"type": "evidence",
+"id": "us-12c:0135",
+"unit_id": "us-12c",
+"field": "strength",
+"value": {
+"low": 9757,
+"high": 9757,
+"men": "officers_and_men",
+"officers": 540,
+"enlisted": 9217,
+"scope": "Twelfth Army Corps total; its Artillery Brigade row 'Does not include Battery M, First New York Light Artillery'",
+"row": [
+531,
+8918,
+9,
+299,
+9757
+],
+"row_columns": [
+"infantry_officers",
+"infantry_men",
+"artillery_officers",
+"artillery_men",
+"aggregate"
+],
+"identity": {
+"sum": [
+0,
+1,
+2,
+3
+],
+"equals": 4
+},
+"label_read": "Total Twelfth Army Corps"
+},
+"basis": "effective_total",
+"basis_note": "\"for duty equipped\" (footnote of the return)",
+"tier": "documented",
+"as_of": "1863-07-04",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R008",
+"printed_page": 153,
+"offset": 531981,
+"quote": "Artillery Brigades 9 299 308 631 8,918 9 299 9,757",
+"quote_mode": "image_row",
+"image": {
+"pdf_page": 177,
+"dpi": 300
+},
+"note": "Consolidated field return of the Army of the Potomac, 4 July 1863 (OR27-1-R008 p. 153). The footnote says the Twelfth Corps reported \"for duty equipped\" (the First, Second, Fifth and Eleventh \"present for duty\", the Third \"effective strength\"); the contract has no token of that name and the nearest is effective_total. The OCR scrambles the rows, so the figures were read from the scan and each row was added up. The Artillery Brigade of the corps (9 officers, 299 men) is a row of its own and is not in the division rows. Total row: 531 + 8,918 infantry, 9 + 299 artillery, 9,757 aggregate; the OCR quote is the end of the artillery row and the total. The Artillery Brigade row carries a footnote sign: 'Does not include Battery M, First New York Light Artillery'; the corps's figure is therefore the corps without that battery.",
+"anchor": [
+{
+"text": "JULY 4, 1863.",
+"offset": 530466
+}
+],
+"waive_rules": {
+"CLAIM_TOKENS_IN_SUPPORT": "The footnote of the return (OR27-1 p. 153) prints, to the sign on the Artillery Brigade row of the Twelfth Corps, 'Does not include Battery M, First New York Light Artillery'; the scope carries that caveat of the source with the figure."
+}
+}
+},
+{
+"sample": "smp",
+"id": "army-hq:0017",
+"line": {
+"type": "evidence",
+"id": "army-hq:0017",
+"unit_id": null,
+"unit_name": "6th Pennsylvania Cavalry, Companies E and I",
+"parent_unit_id": "us-aop-hq",
+"field": "roster",
+"value": {
+"designation": "6th Pennsylvania Cavalry, Companies E and I",
+"kind": "company",
+"place": "Provost-marshal-general command, general headquarters",
+"engaged": "not_stated"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 155,
+"offset": 535479,
+"quote": "6th Pennsylvania Cavalry, Companies E and I, Capt. James Starr.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle."
+}
+},
+{
+"sample": "smp",
+"id": "army-hq:0028",
+"line": {
+"type": "evidence",
+"id": "army-hq:0028",
+"unit_id": "US.SUP.SIGNAL",
+"field": "roster",
+"value": {
+"designation": "Signal Corps, Army of the Potomac",
+"kind": "group",
+"place": "General headquarters",
+"engaged": "not_stated"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 155,
+"offset": 535632,
+"quote": "SIGNAL CORPS. Capt. Lemuel B. Norton.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle."
+}
+},
+{
+"sample": "smp",
+"id": "army-hq:0024",
+"line": {
+"type": "evidence",
+"id": "army-hq:0024",
+"unit_id": null,
+"unit_name": "50th New York Engineers",
+"parent_unit_id": "us-aop-hq",
+"field": "commander",
+"value": {
+"name": "William H. Pettes",
+"rank": "Colonel",
+"rank_printed": "Col.",
+"order": 1
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 155,
+"offset": 535929,
+"quote": "50th New York, Col. William H. Pettes.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The Engineer Brigade heading carries a double dagger; the footnote (p. 155) reads: 'Not engaged. With exception of the regular battalion, it was, July 1, and while at Beaver Dam Creek, Md., ordered to Washington, D. C., where it arrived July 3.'",
+"anchor": [
+{
+"text": "ENGINEER BRIGADE",
+"offset": 535807
+}
+]
+}
+},
+{
+"sample": "smp",
+"id": "us-1c:0005",
+"line": {
+"type": "evidence",
+"id": "us-1c:0005",
+"unit_id": "us-1c-2d",
+"field": "commander",
+"value": {
+"name": "John C. Robinson",
+"rank": "Brigadier General",
+"rank_printed": "Brig. Gen.",
+"order": 1,
+"role": "commanding the division"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 156,
+"offset": 537773,
+"quote": "SECOND DIVISION. Brig. Gen. John C. Robinson."
+}
+},
+{
+"sample": "smp",
+"id": "us-1c:0072",
+"line": {
+"type": "evidence",
+"id": "us-1c:0072",
+"unit_id": "us-1c-2d-paul-104ny",
+"field": "roster",
+"value": {
+"designation": "104th New York",
+"kind": "regiment",
+"place": "First Brigade, Second Division, First Army Corps",
+"engaged": "not_stated"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 156,
+"offset": 538261,
+"quote": "104th New York, Col. Gilbert G. Prey.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 180,
+"dpi": 300
+},
+"note": "The OCR reads \"Col. Gilbeft G. PreyC\"; the scan (p. 156) reads \"Col. Gilbert G. Prey.\" (corrected in the quote)."
+}
+},
+{
+"sample": "smp",
+"id": "us-1c:0073",
+"line": {
+"type": "evidence",
+"id": "us-1c:0073",
+"unit_id": "us-1c-2d-paul-104ny",
+"field": "commander",
+"value": {
+"name": "Gilbert G. Prey",
+"rank": "Colonel",
+"rank_printed": "Col.",
+"order": 1,
+"role": "commanding the regiment"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 156,
+"offset": 538261,
+"quote": "104th New York, Col. Gilbert G. Prey.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 180,
+"dpi": 300
+},
+"image_read": {
+"pdf_page": 180,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-1c-0073.png",
+"sha256": "4eaa56d74947211ef03aabe7771cad4d9696707fc90c42b2f04dd1c36af2e02e",
+"box": [
+215,
+960,
+870,
+1010
+]
+},
+"ocr_reading": "104th New York, Col. Gilbeft G. PreyC",
+"printed_reading": "104th New York, Col. Gilbert G. Prey.",
+"changes": [
+{
+"ocr": "Gilbeft",
+"printed": "Gilbert",
+"kind": "name"
+},
+{
+"ocr": "PreyC",
+"printed": "Prey.",
+"kind": "name"
+}
+]
+}
+}
+},
+{
+"sample": "smp",
+"id": "us-1c:0095",
+"line": {
+"type": "evidence",
+"id": "us-1c:0095",
+"unit_id": "us-1c-2d-baxter-90pa",
+"field": "commander",
+"value": {
+"name": "Peter Lyle",
+"rank": "Colonel",
+"rank_printed": "Col.",
+"order": 3,
+"role": "commanding the regiment"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 156,
+"offset": 538832,
+"quote": "90th Pennsylvania: Col. Peter Lyle. Maj. Alfred J. Sellers. Col. Peter Lyle."
+}
+},
+{
+"sample": "smp",
+"id": "us-1c:0006",
+"line": {
+"type": "evidence",
+"id": "us-1c:0006",
+"unit_id": "us-1c-3d",
+"field": "roster",
+"value": {
+"designation": "Third Division",
+"kind": "division",
+"place": "First Army Corps",
+"engaged": "not_stated",
+"detail": "the table heads the division with Brig. Gen. Thomas A. Rowley and then Maj. Gen. Abner Doubleday"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 156,
+"offset": 538926,
+"quote": "third division. Brig. Gen. Thomas A. Rowley. Maj. Gen. Abner Doubleday."
+}
+},
+{
+"sample": "smp",
+"id": "us-1c:0026",
+"line": {
+"type": "evidence",
+"id": "us-1c:0026",
+"unit_id": "us-1c-3d-biddle",
+"field": "commander",
+"value": {
+"name": "Chapman Biddle",
+"rank": "Colonel",
+"rank_printed": "Col.",
+"order": 3,
+"role": "commanding the brigade"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 156,
+"offset": 539013,
+"quote": "First Brigade. Col. Chapman Biddle. Brig. Gen. Thomas A. Rowley. Col. Chapman Biddle.",
+"note": "The table lists Colonel Biddle again after Rowley."
+}
+},
+{
+"sample": "smp",
+"id": "us-1c:0102",
+"line": {
+"type": "evidence",
+"id": "us-1c:0102",
+"unit_id": "us-1c-3d-biddle-142pa",
+"field": "roster",
+"value": {
+"designation": "142d Pennsylvania",
+"kind": "regiment",
+"place": "First Brigade, Third Division, First Army Corps",
+"engaged": "not_stated"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 156,
+"offset": 539282,
+"quote": "142d Pennsylvania: Col. Robert P. Cummins. Lieut. Col. A. B. McCalmont."
+}
+},
+{
+"sample": "smp",
+"id": "us-1c:0109",
+"line": {
+"type": "evidence",
+"id": "us-1c:0109",
+"unit_id": "us-1c-3d-stone-143pa",
+"field": "roster",
+"value": {
+"designation": "143d Pennsylvania",
+"kind": "regiment",
+"place": "Second Brigade, Third Division, First Army Corps",
+"engaged": "not_stated"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 156,
+"offset": 539575,
+"quote": "143d Pennsylvania: Col. Edmund L. Dana. Lieut. Col. John D. Musser."
+}
+},
+{
+"sample": "smp",
+"id": "us-1c:0115",
+"line": {
+"type": "evidence",
+"id": "us-1c:0115",
+"unit_id": "us-1c-3d-stone-150pa",
+"field": "roster",
+"value": {
+"designation": "150th Pennsylvania",
+"kind": "regiment",
+"place": "Second Brigade, Third Division, First Army Corps",
+"engaged": "not_stated"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 156,
+"offset": 539732,
+"quote": "150th Pennsylvania: ' Col. Langhorne Wister. Lieut. Col. H. S. Hmdekoper. Capt. Cornelius C. Widdis.",
+"note": "The text layer prints a stray mark before 'Col. Langhorne Wister.' and 'H. S. Hmdekoper'; the scan (p. 156) prints a dot before the colonel's name and 'Lieut. Col. H. S. Huidekoper.'."
+}
+},
+{
+"sample": "smp",
+"id": "us-1c:0122",
+"line": {
+"type": "evidence",
+"id": "us-1c:0122",
+"unit_id": "us-1c-3d-stannard-13vt",
+"field": "commander",
+"value": {
+"name": "William D. Munson",
+"rank": "Lieutenant Colonel",
+"rank_printed": "Lieut. Col.",
+"order": 3,
+"role": "commanding the regiment"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 156,
+"offset": 539978,
+"quote": "13th Vermont : Col. Francis V. Randall, Maj. Joseph J. Boynton. Lieut. Col. William D. Munson."
+}
+},
+{
+"sample": "smp",
+"id": "us-art-corps:0369",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0369",
+"unit_id": "us-1c-art-1nye",
+"field": "commander",
+"value": {
+"name": "Gilbert H. Reynolds",
+"rank": "Captain",
+"rank_printed": "Capt.",
+"order": 1,
+"role": "commanding Battery L, to which Battery E was attached"
+},
+"basis": "organization_table",
+"tier": "inferred",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 157,
+"offset": 540630,
+"quote": "1st New York Light, Battery L:* Capt. Gilbert H. Reynolds.",
+"quote_mode": "ocr_corrected",
+"image": {
+"pdf_page": 181,
+"dpi": 300
+},
+"anchor": [
+{
+"text": "* Battery E, 1st New York Light Artillery, attached.",
+"offset": 542720
+}
+],
+"note": "Battery E, 1st New York Light Artillery, was attached to Battery L before the battle: the footnote of the organization table (OR27-1 p. 157) on the Battery L row reads 'Battery E, 1st New York Light Artillery, attached', and the sketch of the battery in the New York monuments volume (NY-GB-1902-v3, p. 1220) says that on 20 June 1863 Battery E was transferred to Reynolds' Battery L and fought with it at Gettysburg. The table prints no commander of its own for Battery E; the commanders of the battery it served in are those of the Battery L row (Capt. Gilbert H. Reynolds, then Lieut. George Breck; Reynolds was wounded on 1 July and Breck took the command, Breck's report OR27-1 p. 362). The line is inferred: nothing read names a separate commander of the men of Battery E at Gettysburg. The quote carries the asterisk of the row, which marks the footnote that the anchor prints; the text layer prints \"l^ynolds\" for the name, and the scan (p. 157) prints \"Reynolds\" (note reading fp4c4-or27-p157-reynolds).",
+"image_read": {
+"pdf_page": 181,
+"dpi": 300,
+"pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+"pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+"crop": {
+"file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-corps-0369.png",
+"sha256": "38f4746fcce42865f7cf925474a783a587ed9db8d2720f1d879b6ad845c76bfb",
+"box": [
+364,
+493,
+923,
+573
+]
+},
+"ocr_reading": "1st New York Light, Battery L:* Capt. Gilbert H. l^ynolds.",
+"printed_reading": "1st New York Light, Battery L:* Capt. Gilbert H. Reynolds.",
+"changes": [
+{
+"ocr": "l^ynolds.",
+"printed": "Reynolds.",
+"kind": "name"
+}
+]
+}
+}
+},
+{
+"sample": "smp",
+"id": "us-art-corps:0028",
+"line": {
+"type": "evidence",
+"id": "us-art-corps:0028",
+"unit_id": "us-1c-art-1pab",
+"field": "commander",
+"value": {
+"name": "James H. Cooper",
+"rank": "Captain",
+"rank_printed": "Capt.",
+"order": 1,
+"role": "commanding the battery"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 157,
+"offset": 540726,
+"quote": "1st Pennsylvania Light, Battery B, Capt. James H. Cooper.",
+"note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle."
+}
+},
+{
+"sample": "smp",
+"id": "us-2c-1d:0001",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0001",
+"unit_id": "us-2c",
+"field": "roster",
+"value": {
+"designation": "Second Army Corps",
+"kind": "corps",
+"place": "Army of the Potomac",
+"engaged": "not_stated",
+"detail": "Read from the table entries that follow the heading, not from the quoted words: First, Second and Third Divisions (the table also prints general headquarters and the Artillery Brigade)."
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 157,
+"offset": 540854,
+"quote": "SECOND ARMY CORPS, f Maj. Gen. Winfield S. Hancock. Brig. Gen. John Gibbon.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The corps heading carries a dagger; the footnote (p. 157) records the changes of command of 1, 2 and 3 July among Hancock, Gibbon and Hays (see the commander lines of the corps)."
+}
+},
+{
+"sample": "smp",
+"id": "us-2c-1d:0005",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0005",
+"unit_id": "us-2c-1d",
+"field": "commander",
+"value": {
+"name": "John C. Caldwell",
+"rank": "Brigadier General",
+"rank_printed": "Brig. Gen.",
+"order": 1,
+"role": "commanding the division"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 157,
+"offset": 541047,
+"quote": "FIRST DIVISION. Brig. Gen. John C. Caldwell.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle."
+}
+},
+{
+"sample": "smp",
+"id": "us-2c-1d:0017",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0017",
+"unit_id": "us-2c-1d-cross-5nh",
+"field": "commander",
+"value": {
+"name": "Charles E. Hapgood",
+"rank": "Lieutenant Colonel",
+"rank_printed": "Lieut. Col.",
+"order": 1,
+"role": "commanding the regiment"
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 157,
+"offset": 541188,
+"quote": "5th New Hampshire,Lieut. Col. Charles E. Hapgood.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The colonel of the regiment, Edward E. Cross, commanded the First Brigade (OR27-1-R079)."
+}
+},
+{
+"sample": "smp",
+"id": "us-2c-1d:0227",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0227",
+"unit_id": "us-2c-1d-kelly-116pa",
+"field": "detachment",
+"value": {
+"companies_present": 4,
+"detail": "printed \"(four companies)\""
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 157,
+"offset": 541772,
+"quote": "116th Pennsylvania (four companies), Maj. St. Clair A. Mulholland."
+}
+},
+{
+"sample": "smp",
+"id": "us-2c-1d:0014",
+"line": {
+"type": "evidence",
+"id": "us-2c-1d:0014",
+"unit_id": "us-2c-1d-brooke",
+"field": "roster",
+"value": {
+"designation": "Fourth Brigade, First Division, Second Army Corps",
+"kind": "brigade",
+"place": "First Division, Second Army Corps",
+"engaged": "not_stated",
+"detail": "Read from the table entries that follow the heading (each regiment has its own line in this group), not from the quoted words: Regiments: 27th Connecticut (two companies), 2d Delaware, 64th New York, 53d Pennsylvania, 145th Pennsylvania (seven companies)."
+},
+"basis": "organization_table",
+"tier": "documented",
+"as_of": "1863-07-01/1863-07-03",
+"source_id": "OR27-1",
+"part": 1,
+"report_id": "OR27-1-R009",
+"printed_page": 157,
+"offset": 542241,
+"quote": "Fourth Brigade. Col. John R. Brooke.",
+"note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle."
+}
+}
+]
