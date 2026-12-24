@@ -1,0 +1,123 @@
+[
+ {
+  "id": "us-2c-2d3d:0327",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0327",
+   "unit_id": "US.MN_CO_L",
+   "field": "roster",
+   "value": {
+    "designation": "2d Company Minnesota Sharpshooters (Company L, 1st Minnesota)",
+    "kind": "company",
+    "place": "First Brigade, Second Division, Second Army Corps (attached to the 1st Minnesota)",
+    "engaged": "not_stated",
+    "detail": "known as Company L of the 1st Minnesota"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1862-09-02",
+   "source_id": "MN-1ST-1916",
+   "report_id": null,
+   "offset": 354210,
+   "quote": "Capt. W. F. Russell's Company of the Second Minnesota Sharpshooters - known as Company L, First Minnesota - had been attached to the Regiment since Fair Oaks",
+   "note": "History of the First Minnesota (1916): the identity of the company named in the footnote of the organization table. The same book calls it \"Captain Berger's (formerly Russell's) Second Minnesota Sharpshooters (attached to the First Minnesota and often called Company L)\" at Gettysburg. The quote names the company ('Capt. W. F. Russell's Company of the Second Minnesota Sharpshooters - known as Company L, First Minnesota'). The line is inferred because its day comes from other passages of the same chapter: the sentence says the company 'was present at Flint Hill', and the book dates Flint Hill to Tuesday, Sept. 2 ('The regiment spent Tuesday, Sept. 2 ... in camp near Chantilly'; Stuart's report printed just before the quote: 'The next day, (Sept. 2) ... Flint Hill'). The year 1862 is not printed in those sentences. The quote writes each dash of the passage as a spaced hyphen (a normalisation: the checker matches dashes and hyphens alike); no word or figure differs.",
+   "printed_page": 178
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0327",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "note_unsupported_value",
+    "what_is_wrong": "value.place 'First Brigade, Second Division, Second Army Corps (attached to the 1st Minnesota)' is not in the quote (which prints only 'Capt. W. F. Russell's Company ... known as Company L, First Minnesota - had been attached to the Regiment since Fair Oaks ... present at Flint Hill') and the line has no anchor; the note never says where the brigade/division/corps come from, and the as_of is 2 Sept 1862 while the place is the 1863 organization-table place",
+    "proposed_correction": "Add an anchor to the book's organization table/footnote or a note sentence naming the source of the place and its date, or reduce place to 'attached to the 1st Minnesota'",
+    "source_passage_evidence": "MN-1ST-1916 p.178 prints only the attachment since Fair Oaks and presence at Flint Hill; no brigade/division printed in the quote"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0376",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0376",
+   "unit_id": "us-2c-3d-willard-39ny",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "distinctive uniform of dark blue cloth",
+      "item_id": null,
+      "share": "all",
+      "note": "the cut is not described; the kit's red-trimmed Bersaglieri tunic is not in this passage"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1861-05-28",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S075",
+   "printed_page": 283,
+   "offset": 838080,
+   "quote": "It was provided with a distinctive uniform, by the Union Defence Committee, of dark blue cloth, black leather leggings, and Garibaldi hat with black plume.",
+   "note": "The same sentence. The passage gives no day for the issue of the uniform. It follows the sentence that the regiment was mustered into the United States service on 28 May 1861 and precedes the presentation of the flags 'before it left New York'; the same page prints that the regiment left New York on May 28th, so as_of is 28 May 1861 and the line is inferred. as_of 28 May 1861 is a declared choice of the day from which the uniform is stated: the day the regiment was mustered and left New York, the last day on which a uniform provided 'before it left New York' can have been issued; the passage gives no day for the issue.",
+   "anchor": [
+    {
+     "text": "ITS SERVICES. The Thirty-ninth New York was the first",
+     "offset": 836859
+    },
+    {
+     "text": "at the first call to arms, and on May 28, 1861, the regiment was mustered into the United",
+     "offset": 837703
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0376",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "note_unsupported_sentence",
+    "what_is_wrong": "Note says the as_of is 'the last day on which a uniform provided \"before it left New York\" can have been issued'; on p.283 the words 'before it left New York' belong to the sentence on the presentation of the three flags, not to the uniform sentence ('It was provided with a distinctive uniform, by the Union Defence Committee, of dark blue cloth...'), which prints no time or place of issue. The 28 May 1861 day is thus a declared guess resting on words the source applies to the flags.",
+    "proposed_correction": "Drop the quotation marks/attribution to the uniform and say the passage prints no day or place for the issue; keep 28 May 1861 only as a declared choice (muster and departure day) or give no as_of",
+    "source_passage_evidence": "NY-GB-1900 p.283: 'It was provided with a distinctive uniform ... Three flags were presented with appropriate ceremonies before it left New York.'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0447",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0447",
+   "unit_id": "us-2c-3d-smyth-108ny",
+   "field": "strength",
+   "value": {
+    "low": 200,
+    "high": 200,
+    "men": "not_stated",
+    "text_figure": "Number engaged, 200"
+   },
+   "basis": "taken_into_action",
+   "tier": "documented",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S022",
+   "printed_page": 780,
+   "offset": 964964,
+   "quote": "108th N. Y. INFTY occupied thts POSITION July 2 & 3, 1863, SUPPORTING Battery I, ist U. S. Art. During the artillery duel on the afternoon of july 3, it sustained a terrific fire without being able to return a shot. Number engaged, 200.",
+   "note": "New York at Gettysburg, vol. 2: the inscription of the regiment's monument; it agrees with the figure of the dedication address (NY-GB-1900-v2 p. 783)."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0447",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "fidelity",
+    "what_is_wrong": "Quote keeps three text-layer misprints with a silent note: 'thts' (scan prints THIS), 'ist U. S. Art.' (scan prints 1ST U. S. ART., an ordinal the line carries) and 'july 3' (scan prints JULY 3); no quote_mode ocr_corrected, no image_read crop, and the note does not name the layer's and the scan's readings. Figures (200 engaged, July 2 & 3, 1863) are right.",
+    "proposed_correction": "Correct the quote to 'this', '1st', 'July' (small-capital print) as ocr_corrected with image_read crop of pdf page 350 (p. 780), or add a note naming the layer's words and the scan's",
+    "source_passage_evidence": "NY-GB-1900-v2 p.780 scan (pdf page 350): '108TH N. Y. INFTY OCCUPIED THIS POSITION JULY 2 & 3, 1863, SUPPORTING BATTERY I, 1ST U. S. ART. DURING THE ARTILLERY DUEL ON THE AFTERNOON OF JULY 3, IT SUSTAINED A TERRIFIC FIRE WITHOUT BEING ABLE TO RETURN A SHOT. NUMBER ENGAGED, 200.'"
+   }
+  ]
+ }
+]
