@@ -1,0 +1,200 @@
+[
+ {
+  "id": "us-12c:0002",
+  "line": {
+   "type": "evidence",
+   "id": "us-12c:0002",
+   "unit_id": "us-12c",
+   "field": "commander",
+   "value": {
+    "name": "Henry W. Slocum",
+    "rank": "Major General",
+    "rank_printed": "Maj. Gen.",
+    "order": 1,
+    "role": "corps commander"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 165,
+   "offset": 561681,
+   "quote": "TWELFTH ARMY CORPS. Maj. Gen. Henry W. Slocum.*",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The asterisk footnote on the page reads \"Exercised command of the right wing of the army during a part of the battle. But see Slocum to Meade, December 30, 1863, p. 763, and Meade to Slocum, February 25, 1864, p. 769.\" (the table itself marks the command of the right wing as disputed)."
+  },
+  "first_readings": [
+   {
+    "id": "us-12c:0002",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "note_overstatement",
+    "what_is_wrong": "The note says \"the table itself marks the command of the right wing as disputed\". The footnote prints only \"Exercised command of the right wing of the army during a part of the battle. But see Slocum to Meade, December 30, 1863, p. 763, and Meade to Slocum, February 25, 1864, p. 769.\" It is an editor's cross-reference to two letters; the word disputed is the reader's inference. Quote, value, page and the footnote text are right.",
+    "proposed_correction": "Say that the footnote refers the reader to Slocum to Meade (30 Dec 1863, p. 763) and Meade to Slocum (25 Feb 1864, p. 769) with \"But see\", without saying disputed.",
+    "source_passage_evidence": "Scan p. 165 (pdf 189) footnote asterisk reads as quoted in the note; no word dispute or contest is printed."
+   }
+  ]
+ },
+ {
+  "id": "us-12c:0011",
+  "line": {
+   "type": "evidence",
+   "id": "us-12c:0011",
+   "unit_id": "us-12c-1d-colgrove",
+   "field": "roster",
+   "value": {
+    "designation": "Third Brigade, First Division",
+    "kind": "brigade",
+    "place": "First Division, Twelfth Corps",
+    "engaged": "not_stated",
+    "detail": "The table prints Ruger first and Colgrove second."
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 165,
+   "offset": 562324,
+   "quote": "Third Brigade. Brig. Gen. Thomas H. Ruger. Col. Silas Colgrove.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR prints \"Tliird Bi-igade\" and \"Rugeb\"; the scan (p. 165) reads Third Brigade and Ruger. The quote is the scan's reading.",
+   "anchor": [
+    {
+     "text": "William B. Wooster. 3d Maryland, Col. Jos.",
+     "offset": 562076
+    }
+   ],
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 189,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 189,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+    "pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-12c-0012.png",
+     "sha256": "80e91891361299915167acbecdd97c37e4f291cd17703d11f93498d90790cf22",
+     "box": [
+      616,
+      1359,
+      1110,
+      1534
+     ]
+    },
+    "ocr_reading": "Tliird Bi-igade. Brig. Gen. Thomas H. Rugeb. Col. Silas Colgrove.",
+    "printed_reading": "Third Brigade. Brig. Gen. Thomas H. Ruger. Col. Silas Colgrove.",
+    "changes": [
+     {
+      "ocr": "Tliird Bi-igade.",
+      "printed": "Third Brigade.",
+      "kind": "name"
+     },
+     {
+      "ocr": "Rugeb.",
+      "printed": "Ruger.",
+      "kind": "name"
+     }
+    ]
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-12c:0011",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "anchor_other_unit",
+    "what_is_wrong": "The single anchor (\"William B. Wooster. 3d Maryland, Col. Jos.\", offset 562076) names the 3d Maryland of the First Brigade and supports nothing the line states (Third Brigade, First Division, Ruger and Colgrove); DEC-FP1G-ANCHORS removes anchors that name another unit. Quote, correction (Tliird Bi-igade, Rugeb), crop (shared with sibling line 0012, shows the Third Brigade heading, Ruger, Colgrove), value and page are right.",
+    "proposed_correction": "Drop the anchor or replace it by one that holds the First Division heading or the Third Brigade entries.",
+    "source_passage_evidence": "Layer at 562076 is the end of the First Brigade list; scan p. 165 prints the Third Brigade heading under Brig. Gen. Thomas H. Ruger / Col. Silas Colgrove."
+   }
+  ]
+ },
+ {
+  "id": "us-12c:0090",
+  "line": {
+   "type": "evidence",
+   "id": "us-12c:0090",
+   "unit_id": "us-12c-2d-greene-149ny",
+   "field": "commander",
+   "value": {
+    "name": "Charles B. Randall",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "order": 2
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 166,
+   "offset": 564481,
+   "quote": "149th New York: Col. Henry A. Barnum. Lieut. Col. Charles B. Randall.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 190,
+    "dpi": 150
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"Bamum\" and \"EandaU\"; the scan reads Barnum and Randall."
+  },
+  "first_readings": [
+   {
+    "id": "us-12c:0090",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "fidelity_gap",
+    "what_is_wrong": "The quote is ocr_corrected and corrects a name the value states (layer EandaU, scan Randall; also Bamum, scan Barnum) but carries only image {pdf_page 190, dpi 150} and no image_read: no 300 dpi crop of the row, no entry in digit-scan-record. The note names the layer reading and the scan reading, but the contract asks for image_read where the line states the corrected name (DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD). The FP4C3 rule skips the line because Bamum->Barnum is a name the value does not state, so the mechanical check cannot see it.",
+    "proposed_correction": "Add image_read (pdf p. 190, 300 dpi crop of the 149th New York rows, kind name for EandaU->Randall and Bamum->Barnum) and the digit-scan-record entry. Value, day, tier and page are right.",
+    "source_passage_evidence": "Scan p. 166 (pdf 190) prints \"149th New York: Col. Henry A. Barnum. Lieut. Col. Charles B. Randall.\" Layer at offset 564481: \"Col. Henry A. Bamum. Lieut. Col. Charles B. EandaU.\""
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0039",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0039",
+   "unit_id": "us-art-reserve-mcgilvery-5ma",
+   "field": "roster",
+   "value": {
+    "designation": "Massachusetts Light, 5th Battery (E)",
+    "kind": "battery",
+    "place": "First Volunteer Brigade",
+    "engaged": "not_stated",
+    "detail": "First Volunteer Brigade, Artillery Reserve"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 167,
+   "offset": 569271,
+   "quote": "Massachusetts Light, 5th Battery (E),\u2020 Capt. Charles A. Phillips.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 191,
+    "dpi": 150
+   },
+   "note": "Organization table of the Army of the Potomac at Gettysburg (OR27-1-R009, p. 167). The designation is as the table prints it. The text layer prints \"5tti\" for \"5th\", \"(E),t\" for \"(E),\u2020\" and \"PhiUips.\" for \"Phillips.\"; the corrected quote was read from the scan (p. 167; note reading fp5d1-or27-p167-phillips). The battery is marked with a dagger; the footnote (p. 167) reads '10th New York Battery attached.'"
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0039",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "fidelity_gap",
+    "what_is_wrong": "The quote is ocr_corrected and corrects the ordinal \"5tti\" to \"5th\", which the value states (\"Massachusetts Light, 5th Battery (E)\"), but carries only image {dpi 150} and no image_read or 300 dpi crop (the same row also corrects PhiUips to Phillips, which the value does not state, so the FP4C3 rule skips it). The note names the layer words, but an ordinal the line states enters only through image_read (DEC-FP1C-DIGITS).",
+    "proposed_correction": "Add image_read (pdf p. 191, 300 dpi crop of the Massachusetts Light 5th Battery row, changes 5tti->5th) and the scan-record entry; the value is right.",
+    "source_passage_evidence": "Scan p. 167 (pdf 191) prints \"Massachusetts Light, 5th Battery (E),+ Capt. Charles A. Phillips.\" with footnote \"+10th New York Battery attached.\" Layer at offset 569271: \"5tti Battery (E),t Capt. Charles\" A. PhiUips.\""
+   }
+  ]
+ }
+]
