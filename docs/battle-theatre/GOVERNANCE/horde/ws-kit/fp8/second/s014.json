@@ -1,0 +1,374 @@
+[
+ {
+  "id": "us-2c-2d3d:0464",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0464",
+   "unit_id": "us-2c-3d-smyth-14ct",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Sharp's breech-loading rifles",
+      "weapon_id": "sharps_unspecified_pattern",
+      "share": "all",
+      "note": "the pattern (rifle or carbine) is not named"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "us-2c-2d3d:0004",
+   "report_id": null,
+   "offset": 307595,
+   "printed_page": 154,
+   "quote": "During the grand assault, the Fourteenth Connecticut Regiment was in position opposite the left of the enemy's advancing lines; this regiment was armed with Sharp's breech-loading rifles and their lire was very severe.",
+   "conflict": {
+    "key": "us-2c-3d-smyth-14ct|arms|weapon_1863-07-03",
+    "alt": "B"
+   },
+   "note": "Page (1906) quotes Rodenbough (\"Sabre and Bayonet\") on the repulse of the assault of 3 July. Page's own account says Sharp's rifles were intended for Companies A and B only and the other companies were to have Springfield rifles (August 1862, Page, History of the Fourteenth Regiment, Connecticut Vol. I); Hincks fired two Sharp's rifles of wounded men (Page, History of the Fourteenth Regiment, Connecticut Vol. I): the statement \"armed with\" for the whole regiment is Rodenbough's and is not confirmed by Page."
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0464",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "quote_layer_misprint_silent_note",
+    "what_is_wrong": "The quote keeps the text layer's 'lire' for the printed 'fire' ('and their lire was very severe'); the note says nothing of it. The note also spells Rodenbough's title 'Sabre and Bayonet' where Page prints 'Saber and Bayonet' (p.154).",
+    "proposed_correction": "Either correct the quote to 'and their fire was very severe' with ocr_corrected + a 300 dpi crop, or add a note sentence 'the text layer prints lire where the scan (p.154, pdf 164) prints fire'; write Saber and Bayonet.",
+    "source_passage_evidence": "Scan of Page p.154 (pdf 164) reads 'armed with Sharp's breech-loading rifles and their fire was very severe'; layer offset 307595 prints 'lire'. Printed page 154 is correct (155 head follows). Fidelity gap, value/tier/day/page correct."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0369",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0369",
+   "unit_id": "us-2c-3d-carroll-8oh",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "new blouses",
+      "item_id": null,
+      "share": "all",
+      "note": "at the review of the Second Corps on 5 March 1863 (Sawyer p. 104)"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-03-05",
+   "source_id": "us-2c-2d3d:0005",
+   "report_id": null,
+   "offset": 169612,
+   "printed_page": 105,
+   "quote": "the men appeanng throaghoat in new pants and blouses, and belts, boxes and plates polished",
+   "note": "Sawyer (1881): the Second Corps at its review of 5 March 1863 \"the men appearing throughout in new pants and blouses\" (the OCR garbles the words; p. 105); said of the corps, not of the regiment alone, and four months before the battle. The sentence that dates the review stands on p. 104: \"On the 5th of March he reviewed the Second Corps\" (the text layer prints \"6th\"; the scan prints \"5th\"); Kepler, History of the Fourth Ohio (same brigade), prints \"reviewed it on the 5th of March\". The quote is on p. 105.",
+   "waive_rules": {
+    "ASOF_NARROW": "'throughout' says that the men appeared in new clothing throughout the corps at the review, not a span of days; the review is the one day, 5 March 1863 (Sawyer p. 104)."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0369",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "quote_layer_misprint_note_unnamed",
+    "what_is_wrong": "The quote keeps two layer misprints ('appeanng throaghoat' for the printed 'appearing throughout'); the note says only 'the OCR garbles the words' without naming the layer's and the scan's reading. Value, tier, day (5 March, scan prints 5th on p.104, layer 6th), page 105 and the waiver are correct.",
+    "proposed_correction": "Add 'the layer prints \"appeanng throaghoat\", the scan \"appearing throughout\"' to the note, or correct the quote with image_read.",
+    "source_passage_evidence": "Sawyer p.105 (scan pdf 110): 'officers, the men appearing throughout in new pants and blouses, and belts, boxes and plates polished in fine order'; p.104 (pdf 109) 'On the 5th of March he reviewed the Second Corps'."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0350",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0350",
+   "unit_id": "us-3c-1d-ward-2ussharpshooters",
+   "field": "officer",
+   "value": {
+    "name": "Dyer Pettijohn",
+    "rank": "Second Lieutenant",
+    "role": "company",
+    "rank_printed": "Lieut.",
+    "company": "A",
+    "event": "captured",
+    "note": "commissioned second lieutenant but not mustered; first sergeant when captured (Stevens p. 345)"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "us-3c-1d:0333",
+   "report_id": null,
+   "offset": 810683,
+   "quote": "It appears that just previous to the Gettysburg battle he had received a second lieutenant's commission, but had been unable to muster, therefore when captured was still a first sergeant.",
+   "note": "Stevens (1892) p. 345. Stoughton's report (OR27-1-R151 p. 519) prints \"Lieut. D. B. Pettijohn, Company A\" among the missing; Stevens says he was taken on the afternoon of 2 July, held to the end of the war, and that the rank of second lieutenant was allowed and paid afterward. The heading before the passage (the anchor) and Stoughton's report print 'Lieut.'. The quoted sentence ends at 'was still a first sergeant'; the next sentence (not quoted) prints 'When he came home, the claim for second lieutenant was allowed and paid in full'. The quoted sentence says that he had received a second lieutenant's commission 'but had been unable to muster, therefore when captured was still a first sergeant': value.rank enters the commission the quote prints (second lieutenant, not mustered), because the report and the heading call him 'Lieut.'; the rank at capture, first sergeant, is the other reading of the same sentence and stands in value.note. The one rank field cannot hold both, and this line does not choose between them as his rank on 2 July. The quoted sentence does not print the name; the person is identified by the report's heading or the surrounding passage. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "345 Lieut. Dyer Pettijohn, of Company A,",
+     "offset": 810396
+    }
+   ],
+   "printed_page": 345
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0350",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "rank_two_readings",
+    "what_is_wrong": "value.rank is 'Second Lieutenant' although the quote ends 'therefore when captured was still a first sergeant'; the note admits the line 'does not choose between them' yet the rank field chooses the commission. The printed rank of the man on 2 July per the quote is first sergeant (unmustered second lieutenant).",
+    "proposed_correction": "Consider rank 'First Sergeant' (or a rank-pair) with the commission in value.note, or leave and keep the note; owner/historian call.",
+    "source_passage_evidence": "Stevens p.345 (scan pdf 417): 'Lieut. Dyer Pettijohn, of Company A, Second Regiment, who was taken prisoner on the afternoon of the 2d ... had received a second lieutenant's commission, but had been unable to muster, therefore when captured was still a first sergeant.' Name, page, day, event verified."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0386",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0386",
+   "unit_id": "us-3c-1d-graham-141pa",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Austrian muskets",
+      "weapon_id": null,
+      "note": "the pattern is not named; the sentence goes on that there was not a load of ammunition to fit them nor a hundred bayonets that could be used"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-08-30/1862-08-31",
+   "source_id": "us-3c-1d:0375",
+   "report_id": null,
+   "offset": 61797,
+   "quote": "They were unaccustomed to their guns, Austrian muskets",
+   "note": "Craft (1885) p. 9 (pdf page 27 of the held scan: the chapter-opening leaf of Chapter II, 'The Regiment in the Defences of Washington', which prints no folio; the leaf before prints 8 and the leaf after prints 10, so the leaf counts as p. 9, DEC-QC27C-CHAPTERPAGE; the scan prints the quoted words as the text layer does): the night march to Chain Bridge when the news of Pope's defeat reached Washington (Saturday 30 August 1862: arrival at Washington 'about three o'clock in the afternoon of Saturday', when 'The second Battle of Bull Run was being fought', Camp Wells 'nearly eleven o'clock', then the night march, on which p. 10 on the next leaf says the men 'trudged on until sunrise, when they halted at Camp Sumpter', the morning after the Saturday, 31 August). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The days are computed from 'the afternoon of Saturday' with the Second Battle of Bull Run being fought (28 to 30 August 1862): Saturday is 30 August; the march to Chain Bridge followed in the night into the 31st. The text prints weekday names, not day numbers, near the quote."
+   },
+   "printed_page": 9
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0386",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "waiver_false_sentence",
+    "what_is_wrong": "The ASOF_ENDPOINT waiver says 'The text prints weekday names, not day numbers, near the quote'. The same printed page (Craft p.9, scan pdf 27) prints 'Thursday evening, August 28, the order came to be in readiness to go to Washington the next day' about twenty lines above the quote, which fixes Saturday as 30 August. The as_of 1862-08-30/31 itself is right.",
+    "proposed_correction": "Rewrite the waiver and note: the day is computed from the printed 'Thursday evening, August 28' on p.9 (train entered Friday 5 p.m., Baltimore 4 a.m., Washington 3 p.m. 'of Saturday'), not from the second Bull Run alone.",
+    "source_passage_evidence": "Scan p.9: 'when, therefore, on Thursday evening, August 28, the order came to be in readiness to go to Washington the next day ... reaching the [Baltimore] about four o'clock the next morning ... arriving there about three o'clock in the afternoon of Saturday.' Substantive (note asserts something the page contradicts); value, tier, as_of, page ok."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0411",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0411",
+   "unit_id": "us-3c-1d-trobriand-40ny",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "the Austrian rifle",
+      "weapon_id": null,
+      "note": "the pattern is not named; the book compares it with the Springfield rifled musket"
+     }
+    ],
+    "exchange": "the smooth-bore muskets of 1861 had been exchanged for the Austrian rifle by early March 1862 (the exchange itself is undated)"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-03-01/1862-03-13",
+   "source_id": "us-3c-1d:0377",
+   "report_id": null,
+   "offset": 504189,
+   "quote": "We had exchanged our smooth-bore muskets for the Austrian rifle, which was an arm that compared with the Springfield rifled musket",
+   "note": "Floyd (1909) p. 126 (the chapter \"Hunting for Rebels\", Camp Sackett, before the embarkation of 13-14 March 1862). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The passage is in the pluperfect ('We had exchanged'), after 'With the beginning of March' and before 'Preparations continued until March 13th': the exchange itself is undated, and as_of 1 to 13 March 1862 is the stretch of the chapter in which the regiment is shown with the rifle, not a date of exchange.",
+   "printed_page": 126
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0411",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "note_unprinted_claim",
+    "what_is_wrong": "The note dates the context 'before the embarkation of 13-14 March 1862'. Floyd prints that a portion of the army broke camp on March 13th and 'We remained stationary'; the diary entry of Friday 14 March says 'We are off for Fort Monroe in just one hour' and two days later the regiment was still at Camp Sackett; Chapter XIV says the Regiment started for Alexandria on 'Monday afternoon, March 17th' and embarked on the William Kent. No embarkation of 13-14 March is printed. The as_of end bound 13 March is a reading the text does not need (new rifles are in use after 13 March).",
+    "proposed_correction": "State in the note: 'the exchange is undated; the sentence precedes the words Preparations continued until March 13th, and the regiment embarked on 17 March (Chapter XIV)'; as_of end could be read to 16 March.",
+    "source_passage_evidence": "Floyd p.126: 'We had exchanged our smooth-bore muskets for the Austrian rifle ... Preparations continued until March 13th, when a portion of the army broke camp. We remained stationary ... Every forenoon we had target practice with our new rifles ... On Friday, March 14th ... We are off for Fort Monroe in just one hour' (p.126-127); ch. XIV: 'not until Monday afternoon, March 17th ... embarked'. Note sentence false (substantive); quote, value, page 126 ok."
+   }
+  ]
+ },
+ {
+  "id": "us-cav:0265",
+  "line": {
+   "type": "evidence",
+   "id": "us-cav:0265",
+   "unit_id": "us-cav-3d-custer-5mi",
+   "field": "arms",
+   "kit_field": "sidearm_sword",
+   "value": {
+    "weapons": [
+     {
+      "printed": "sabres",
+      "weapon_id": null,
+      "share": null
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "us-cav:0002",
+   "report_id": null,
+   "printed_page": 279,
+   "offset": 851969,
+   "quote": "Mcintosh, with his staff and orderlies, and such scattered men from the Michigan and other regiments as he could get together, and part of the Fifth Michigan, charged in on the flanks with their sabres.",
+   "note": "History of the Third Pennsylvania Cavalry (1905), the account of the cavalry fight east of Gettysburg, 3 July 1863: McIntosh with his staff and orderlies, scattered men of the Michigan and other regiments, and part of the Fifth Michigan charged in on the flanks with their sabres. The sentence puts sabres in the hands of the part of the regiment that charged (the Fifth Michigan, armed with Spencer carbines); it is not a statement of the whole regiment: inferred.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-03",
+     "offset": 849521,
+     "text": "Custer, seeing the men in the front ranks of the enemy hesitate, waved his sabre THE RIGHT FLANK AT GETTYSBURG. 279 July 3, 1863. and shouted, \"Come on, you Wolverines !\" and with a fearful yell"
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-cav:0265",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "quote_layer_misprint_case",
+    "what_is_wrong": "The quote keeps the layer's 'Mcintosh' where the scan prints 'McIntosh' (capital I), a name letter; the note does not mention it. Everything else (p.279, 3 July, sabres) verified.",
+    "proposed_correction": "Quote 'McIntosh' (ocr_corrected with crop) or note the layer reading.",
+    "source_passage_evidence": "Brooke-Rawle p.279 (scan pdf 347): 'McIntosh, with his staff and orderlies, ... and part of the Fifth Michigan, charged in on the flanks with their sabres.'"
+   }
+  ]
+ },
+ {
+  "id": "us-cav:0279",
+  "line": {
+   "type": "evidence",
+   "id": "us-cav:0279",
+   "unit_id": "us-cav-1d-merritt-2us",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": 68,
+    "period": "1863-06-09",
+    "scope": "regiment at Beverly Ford",
+    "combined": [
+     {
+      "kinds": [
+       "killed",
+       "wounded"
+      ],
+      "total": 68
+     }
+    ]
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-06-09",
+   "source_id": "us-cav:0009",
+   "report_id": null,
+   "printed_page": 290,
+   "offset": 919949,
+   "quote": "Out of 225 men who were engaged, 68 were killed and wounded ; 73 horses killed and y/ounded.",
+   "note": "Rodenbough, From Everglade to Canon with the Second Dragoons (1875), the chapter of Merritt's recollections of Beverly Ford: the text says that of the men of the regiment about one-third of the total were killed or wounded in the battle and that in some squadrons nearly half the horses were killed or wounded; its footnote 6 gives the figures: 'Out of 225 men who were engaged, 68 were killed and wounded; 73 horses killed and wounded.' The text layer prints the day of the battle in the dispatch of General Lee that the author quotes before the footnote ('CULPEPER, June 9, 1S63': the layer prints 1S for 18). The printed page 290 is read from the layer's running heads, not from a page image: the head '290 Fifth Period [1863] War of \"The Rebellion.\"' stands before the dispatch and the head 'Recollections\u2014 Beverly Ford. 291' after footnote 6. Inferred (a regimental history, ten years after the war and twelve after the battle). The scan of the book is not held, so the figures 225 and 68 and the day rest on the text layer. The footnote gives killed and wounded together. The text layer prints \"y/ounded\" in the quote, and the quote keeps the layer's word.",
+   "anchor": [
+    {
+     "text": "Of the men of the regiment, about one-third of the total were killed",
+     "offset": 918255
+    },
+    {
+     "text": "Recollections\u2014 Beverly Ford.",
+     "offset": 920072
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-06-09",
+     "offset": 918652,
+     "text": "CULPEPER, June 9, 1S63.",
+     "context": {
+      "offset": 916667,
+      "text": "Fifth Period [1863] War of"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-cav:0279",
+    "sample": "smp",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "Rodenbough (1875) is not held as a scan; the figures 225 men, 68 killed and wounded, 73 horses, the day 9 June and page 290 rest on the text layer only (layer misprints 'y/ounded', '1S63' as the note says). Layer read agrees with the note and the quote; nothing contradicts it.",
+    "proposed_correction": "",
+    "source_passage_evidence": "Layer: footnote 6 'Out of 225 men who were engaged, 68 were killed and wounded; 73 horses killed and y/ounded.' between heads 290 and 291."
+   }
+  ]
+ },
+ {
+  "id": "us-cav:0283",
+  "line": {
+   "type": "evidence",
+   "id": "us-cav:0283",
+   "unit_id": "us-cav-3d-farnsworth-1vt",
+   "field": "horses",
+   "value": {
+    "lost": 95,
+    "note": "horses captured with a detachment of the regiment on 1 April 1863, near Broad Run"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-04-01",
+   "source_id": "us-cav:0276",
+   "report_id": null,
+   "printed_page": null,
+   "offset": 1298170,
+   "quote": "22 wounded, and 82 men and 95 horses captured",
+   "note": "Revised Roster of Vermont Volunteers (1892), the sketch of the First Cavalry: of the winter affairs with Mosby 'the one of April 1, 1863, when Captain Flint with a detachment of the regiment undertook the capture of Mosby near Broad Run and met with a serious repulse, in which Captain Flint, Lieut. C. A. Woodbury and seven men were killed or mortally wounded, 22 wounded, and 82 men and 95 horses captured, was a serious blow to the regiment.' The 95 horses are those of the detachment, not of the regiment; the day is before the campaign of June and July. Inferred.",
+   "anchor": [
+    {
+     "text": "Captain Flint-with a detachment of the regiment undertook the capture of Mosby near Broad Run",
+     "offset": 1297915
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-04-01",
+     "offset": 1297879,
+     "text": "the oneof April 1, 1863, when Captain Flint-with"
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-cav:0283",
+    "sample": "smp",
+    "verdict": "unreadable",
+    "class": "scan_not_held",
+    "what_is_wrong": "The Revised Roster of Vermont Volunteers (1892) is not held as a scan; the figures 95 horses, 82 men, 22 wounded and the date April 1, 1863 rest on the text layer (hocr search text) only. Layer agrees with the note and value; printed_page null cannot be settled.",
+    "proposed_correction": "",
+    "source_passage_evidence": "Layer: 'the oneof April 1, 1863, when Captain Flint with a detachment ... 22 wounded, and 82 men and 95 horses captured'."
+   }
+  ]
+ }
+]
