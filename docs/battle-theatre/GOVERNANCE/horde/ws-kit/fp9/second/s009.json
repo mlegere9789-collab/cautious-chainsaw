@@ -1,0 +1,75 @@
+[
+ {
+  "id": "cs-art-1c:0068",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-1c:0068",
+   "unit_id": "cs-1c-mclaws-cabell",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 8
+    },
+    "wounded": {
+     "total": 29
+    },
+    "missing": {},
+    "total": 37,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "artillery battalion",
+    "row": [
+     8,
+     29,
+     null,
+     37
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "missing",
+     "aggregate"
+    ],
+    "label_read": "Total (Artillery Battalion)"
+   },
+   "basis": "corrected_return",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 338,
+   "offset": 1265392,
+   "quote": "Manly 's (North Carolina) battery Total",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 344,
+    "dpi": 250
+   },
+   "note": "The Addenda compilation (columns killed, wounded, captured or missing, aggregate). Its preface says that where the sum of the regimental losses does not tally with the brigade totals, the difference is due to disagreement between the detailed statement of the medical director, Surg. L. Guild, and the numbers reported by the brigade and other superior commanders, that the grand total generally adopts the commanders' figures, and that the compilation can only be regarded as approximative. The four battery rows add to the battalion total: 1+4+2+1=8 killed; 6+14+3+6=29 wounded; 7+18+5+7=37. The page prints only the heading 'Artillery Battalion.' above the four battery rows of McLaws' division and no battalion name or commander; the battalion is Cabell's by the places of its four batteries in the organization table, so the unit is read from another passage and the line is inferred. The unit was not on the field on 1 July: Cabell's report has the battalion encamp 'a few miles from Gettysburg' on 1 July and, 'on July 2, moved up with the division' (OR27-2-R435 p. 375), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+   "conflict": {
+    "key": "cs-1c-mclaws-cabell|casualties|loss-1863-07-01_to_1863-07-03",
+    "alt": "A"
+   },
+   "anchor": [
+    {
+     "text": "Artillery BattaUon. Carlton's ((Georgia) battery (Troup Artillery) Fraser's (Georgia) battery (Pulaski .\\rtillery).",
+     "offset": 1265203
+    }
+   ],
+   "waive_rules": {
+    "QUOTE_NAMES_UNIT": "the page prints only the heading 'Artillery Battalion.' above the battery rows of McLaws' division and no battalion name or commander; the battalion is Cabell's by the places of its batteries in the organization table, which is another report, so no anchor on this page can carry the name"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-1c:0068",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity_borderline",
+    "what_is_wrong": "The quote keeps the text layer's stray space in \"Manly 's\" (the scan, pdf p.344 printed 338 at 300 dpi, prints \"Manly's (North Carolina) battery\"); the note is silent about this spacing difference (it names no layer reading for the quote, unlike the other lines of the group). Value, figures (1+4+2+1=8; 6+14+3+6=29; 7+18+5+7=37), page, tier and the not-engaged sentences are correct.",
+    "proposed_correction": "Add to the note: 'The text layer prints \"Manly 's\" with a space where the scan prints \"Manly's\"; the quote keeps the layer's spacing.'",
+    "source_passage_evidence": "OR27-2 scan pdf p.344 (printed 338), Artillery Battalion block, 300 dpi: 'Manly's (North Carolina) battery 1 6 7' and 'Total 8 29 37'; layer at offset 1265392 reads \"Manly  's  (North  Carolina)  battery\""
+   }
+  ]
+ }
+]
