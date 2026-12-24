@@ -1,0 +1,260 @@
+[
+ {
+  "id": "us-art-reserve-horse:0201",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0201",
+   "unit_id": "us-art-reserve-mcgilvery-paf",
+   "field": "strength",
+   "value": {
+    "low": 105,
+    "high": 105,
+    "men": "officers_and_men",
+    "officers": 5,
+    "enlisted": 100,
+    "scope": "consolidated Batteries C and F",
+    "text_figure": "5 officers and 100 men"
+   },
+   "basis": "effective_total",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "PA-GB-1914-v2",
+   "report_id": "PA2-S036",
+   "printed_page": 1159,
+   "offset": 1783187,
+   "quote": "Effective strength at Gettysburg (consolidated Battery C and F). Five officers and 100 men",
+   "note": "Pennsylvania at Gettysburg, the letter of the Adjutant General quoted for Battery F (the letter for Battery C gives the same figure in the same words); the figure is for the consolidated battery. The quote names Batteries C and F by letter, and the anchor Battery F, Pennsylvania Light Artillery (the arm and the state are those of the letter's heading), but the letter prints no day: as_of is the days of the battery's action in its own report (OR27-1-R323, pp. 889 to 890: 'in action of the 2d instant'; 'At about 5 a. m. July 3'), so the line is inferred.",
+   "waive_numbers": "105 is 5 officers plus 100 men",
+   "anchor": [
+    {
+     "text": "relative to Battery F, Pennsylvania Light Artillery",
+     "offset": 1783015
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0201",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "note_wording",
+    "what_is_wrong": "Note says the Battery C letter gives the same figure \"in the same words\"; Battery C prints \"5 officers and 100 men - 105\" in numerals, Battery F \"Five officers and 100 men - 105\". Figure, page (1159) and day reasoning verified.",
+    "proposed_correction": "say \"the same figure\"",
+    "source_passage_evidence": "PA-GB-1914-v2 offset 1779583 vs 1783227"
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0245",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0245",
+   "unit_id": "us-3c-1d-ward-99pa",
+   "field": "strength",
+   "value": {
+    "low": 300,
+    "high": 300,
+    "men": "not_stated",
+    "scope": "regiment, in line on 2 July",
+    "text_figure": "about three hundred in line, all told"
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "PA-GB-1914a",
+   "report_id": "PA1B-S034",
+   "printed_page": 543,
+   "offset": 1878691,
+   "quote": "The morning report of the Ninety-ninth Regiment on the 2d of July, shows that there were three hundred and thirty-nine men present, including twentyone officers, of which there were about three hundred in line, all told.",
+   "note": "Magnin, address at the 99th's monument (PA-GB-1914a p. 543), the same sentence as the morning report. The quote prints the regiment's number ('the Ninety-ninth Regiment') but not its state, which is that of the address at the 99th Pennsylvania's monument in which it stands; the line is inferred.",
+   "hedge": {
+    "word": "about",
+    "bound": "approx"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0245",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity_hyphen",
+    "what_is_wrong": "Quote has \"twentyone officers\" (end-of-line hyphen joined); print is \"twenty-one\". Sibling us-3c-1d:0244 notes the join, this line is silent. No effect on value (300 in line).",
+    "proposed_correction": "note the join",
+    "source_passage_evidence": "PA-GB-1914a p.543 \"twenty-/one officers\""
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0190",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0190",
+   "unit_id": "cs-cav-div",
+   "field": "strength",
+   "value": {
+    "low": 10292,
+    "high": 10292,
+    "men": "officers_and_men",
+    "scope": "cavalry of the army, return of 31 May 1863",
+    "officers": 756,
+    "enlisted": 9536,
+    "text_figure": "Cavalry 9,536 756 10,292"
+   },
+   "basis": "present_for_duty",
+   "tier": "inferred",
+   "as_of": "1863-05-31",
+   "source_id": "SHSP-05",
+   "report_id": null,
+   "printed_page": 241,
+   "offset": 739854,
+   "quote": "Cavalry 9,536 756 10,292",
+   "note": "Same line of Taylor's table: total 10,292 (756 officers and 9,536 men).",
+   "anchor": [
+    {
+     "text": "Strength of the Army of Northern Virginia, May 31st, 1863.",
+     "offset": 739230
+    }
+   ],
+   "waive_rules": {
+    "QUOTE_NAMES_UNIT": "the quote is the row 'Cavalry 9,536 756 10,292' of Taylor's table, whose label names the cavalry of the army, which is the unit; the plan's name 'Cavalry Division' shares no token with the single label beyond the arm"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0190",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "basis_kind",
+    "what_is_wrong": "The value is 10,292 (officers+men) but in Taylor's table on SHSP vol. 5 p. 241 that total sits in the column headed \"Effective Total\"; \"Present for Duty\" heads only the enlisted-men and officers columns. basis present_for_duty mislabels the kind of the total and the note does not say the column is Effective Total (sibling cs-cav:0188 does).",
+    "proposed_correction": "basis effective_total (or note stating that 10,292 is the Effective Total column, 9,536 and 756 present for duty)",
+    "source_passage_evidence": "scan SHSP-05 p.241 (pdf 251): headings PRESENT FOR DUTY (Enlisted men, Officers) and EFFECTIVE TOTAL; Cavalry 9,536 756 10,292"
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0044",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0044",
+   "unit_id": "default.confederate.cavalry",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "English Enfield carbines",
+      "weapon_id": null,
+      "share": "some"
+     },
+     {
+      "printed": "a carbine made in Richmond, like a short Springfield rifle, made to sling",
+      "weapon_id": "richmond_carbine",
+      "share": "some"
+     },
+     {
+      "printed": "long rifles slung across the shoulders",
+      "weapon_id": null,
+      "share": "some"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-01-01/1863-12-31",
+   "source_id": "army-hq:0006",
+   "report_id": null,
+   "printed_page": 295,
+   "offset": 687492,
+   "quote": "Some of their regiments had English Enfield carbines, and some were'' armed with a carbine made in Richmond, like a short Springfield rifle, made to sling; while some had long rifles slung across the shoulders",
+   "note": "Crowninshield, a Union officer, describes the Confederate cavalry's arms in general in a chapter of 1891 recollections; it is not dated to July 1863 and is a northern observer's statement, so the line is inferred. The sentence has three kinds of arms: English Enfield carbines, a carbine made in Richmond like a short Springfield rifle made to sling, and long rifles slung across the shoulders; the sentence before it prints: They had sharpshooter companies in a regiment, often two, while the balance of the companies was armed with pistols and sabres (p. 295). No date is given in the source; the year 1863 is an inferred window (the year of the battle), not a date the text states."
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0044",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "fidelity_layer_misprint",
+    "what_is_wrong": "Quote keeps the text-layer artefact \"were''\" (double prime from the marginal note \"Confederate arms\") in \"some were'' armed\"; the scan p. 295 prints \"some were armed\". The note is silent on it.",
+    "proposed_correction": "quote \"some were armed\" (or note naming the layer artefact and the scan reading)",
+    "source_passage_evidence": "scan Crowninshield p.295 (pdf 441): \"and some were armed with a carbine made in Richmond\""
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0038",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0038",
+   "unit_id": "default.union.cavalry",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "four-button dark blue blouse",
+      "item_id": null,
+      "share": "all"
+     }
+    ],
+    "statement": "regulation uniform simplified to a four-button dark blue blouse, light blue trousers and a cloth fatigue cap; boots bought by the men"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "source_id": "army-hq:0006",
+   "report_id": null,
+   "printed_page": 296,
+   "offset": 688391,
+   "quote": "the uniform was curtailed to a fourbutton, dark blue blouse, light blue trousers, and a cloth fatigue cap. Boots of various kinds were bought by the men, into which the trousers were tucked.",
+   "note": "Crowninshield's regimental history, chapter of miscellaneous recollections, on the United States cavalry soldier in general: the regulation uniform was simplified \"very soon\"; no date is given, so the line is inferred. The passage is a statement of 1891.",
+   "conflict": {
+    "key": "default.union.cavalry|dress|coat|sources",
+    "alt": "A"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0038",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity_hyphen",
+    "what_is_wrong": "Quote has \"fourbutton\" (end-of-line hyphen of the compound dropped by the join); the scan p.296 prints \"four-button\" (value prints four-button). Note silent on the convention.",
+    "proposed_correction": "note the join or print four-button",
+    "source_passage_evidence": "scan p.296 (pdf 442) \"a four-/button, dark blue blouse\""
+   }
+  ]
+ },
+ {
+  "id": "cs-mclaws:0060",
+  "line": {
+   "type": "evidence",
+   "id": "cs-mclaws:0060",
+   "unit_id": "cs-1c-mclaws-wofford-3gasharpshooters",
+   "field": "commander",
+   "value": {
+    "name": "L. N. Hutchins",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut.-Col.",
+    "order": 1,
+    "role": "field officers at organization"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "source_id": "cs-mclaws:0002",
+   "report_id": null,
+   "offset": 308703,
+   "quote": "The Third battalion Georgia infantry, sharpshooters, was organized with the following field officers: Lieut. - Col. L. N. Hutchins, Maj. H. H. Smith",
+   "note": "The volume names the battalion's field officers at its organization (the volume prints no year); it does not say who commanded in July 1863. The quote writes each dash of the passage as a spaced hyphen (a normalisation: the checker matches dashes and hyphens alike); no word or figure differs."
+  },
+  "first_readings": [
+   {
+    "id": "cs-mclaws:0060",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "name_initials_unverified",
+    "what_is_wrong": "Name stored as \"L. N. Hutchins\" from the text layer of CMH vol. 6 Georgia; no scan of that volume is held and no other held text prints the name, so the initials (the battalion colonel is elsewhere N. L. Hutchins) cannot be settled here. Text-layer-only witness.",
+    "proposed_correction": "verify initials against a scan of CMH Georgia p.134 / the OR organization table",
+    "source_passage_evidence": "layer offset 308703: \"Lieut. - Col. L. N. Hutchins, Maj. H. H. Smith\""
+   }
+  ]
+ }
+]
