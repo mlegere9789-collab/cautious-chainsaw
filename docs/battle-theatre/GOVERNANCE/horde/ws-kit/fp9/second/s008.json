@@ -1,0 +1,186 @@
+[
+ {
+  "id": "cs-rodes:0044",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0044",
+   "unit_id": "cs-2c-rodes-iverson-23nc",
+   "field": "commander",
+   "value": {
+    "name": "William H. Johnston",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 2
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 287,
+   "offset": 1097972,
+   "quote": "23d North Carolina : :j: Col. D. H. Cliristie. Capt. William H. Johnston.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The 23d North Carolina is marked with a double dagger; the footnote (p. 287) says Colonel Christie, Lieut. Col. R. D. Johnston, Maj. C. C. Blacknall and the senior captain (Abner D. Peace) were reported as wounded early in the fight, July 1. The text layer of the row prints the name as Williaui H. Jolmston; the scan page (printed page 287) reads Capt. William H. Johnston under the 23d North Carolina, so the name is read from the scan and the line is inferred. The text layer prints \"Williaui\" for \"William\" and \"Jolmston\" for \"Johnston\"; the corrected quote is the reading of the scan, except that it keeps the layer's \"Cliristie\" for \"Christie\" (a name that the line does not state) and the layer's \": :j:\" where the scan prints a colon and a double dagger.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 293,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 293,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+    "pdf_sha256": "fc7939064160129461ba31ab152fceb3dc2ea458c6025d441da8edee1db2519c",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0044.png",
+     "sha256": "8897162c6b15a74048fb9003c310e9297835acbb0ab517c63cccfe64ae25b173",
+     "box": [
+      770,
+      690,
+      1360,
+      790
+     ]
+    },
+    "ocr_reading": "23d North Carolina : :j: Col. D. H. Cliristie. Capt. Williaui H. Jolmston.",
+    "printed_reading": "23d North Carolina : :j: Col. D. H. Cliristie. Capt. William H. Johnston.",
+    "changes": [
+     {
+      "ocr": "Williaui",
+      "printed": "William",
+      "kind": "name"
+     },
+     {
+      "ocr": "Jolmston.",
+      "printed": "Johnston.",
+      "kind": "name"
+     }
+    ]
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0044",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "tier",
+    "what_is_wrong": "Tier 'inferred' although the quote names the regiment (23d North Carolina) and the man (Capt. William H. Johnston) in one passage, as the documented sibling lines do. The note's reason ('the name is read from the scan and the line is inferred') is not a tier reason: a scan reading of a damaged layer is what ocr_corrected lines do and they stay documented (cs-rodes:0012, 0057). Quote also keeps the layer's 'Cliristie' and ':j:' (disclosed in the note, ok).",
+    "proposed_correction": "Historian/owner call: documented (unit and man in the quote), or keep inferred with a real reason.",
+    "source_passage_evidence": "Scan pdf p. 293 (printed 287): '23d North Carolina : (double dagger) / Col. D. H. Christie. / Capt. William H. Johnston.'; footnote on the double dagger as the note says."
+   }
+  ]
+ },
+ {
+  "id": "cs-heth:0001",
+  "line": {
+   "type": "evidence",
+   "id": "cs-heth:0001",
+   "unit_id": "cs-3c-heth",
+   "field": "roster",
+   "value": {
+    "designation": "Heth's division",
+    "kind": "division",
+    "place": "Third Army Corps",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 289,
+   "offset": 1102073,
+   "quote": "HETH S DIVISION. Maj. Gen. Henry Heth.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle."
+  },
+  "first_readings": [
+   {
+    "id": "cs-heth:0001",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "fidelity",
+    "what_is_wrong": "Quote 'HETH S DIVISION. Maj. Gen. Henry Heth.' keeps the text layer's 'HETH S' (apostrophe lost); the scan prints 'HETH'S DIVISION.' (OR27-2 p. 289, pdf p. 295). Note is generic and says nothing of the difference; no image_read or note reading.",
+    "proposed_correction": "Either carry the printed apostrophe (image_read, punctuation kind, 300 dpi crop) or add a note sentence: the layer prints 'HETH S' where the page prints 'HETH'S'. Value, tier, page, day are right.",
+    "source_passage_evidence": "Scan pdf p. 295 (printed 289), top: 'HETH'S DIVISION.' then 'Maj. Gen. HENRY HETH.' Layer at offset 1102073: 'HETH  S  DIVISION.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-art-3c:0020",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-3c:0020",
+   "unit_id": "cs-3c-pender-poague",
+   "field": "commander",
+   "value": {
+    "name": "William T. Poague",
+    "rank": "Major",
+    "rank_printed": "Maj.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1105312,
+   "quote": "Artillery. Maj. WILLIAM T. POAGUE.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 296,
+    "dpi": 150
+   },
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 290) prints the commander of the unit. The table does not show changes of command inside the battle. The text layer prints \"WiLLIAlI\" for \"WILLIAM\" (small capitals on the scan); the corrected quote was read from the scan."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-3c:0020",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "fidelity",
+    "what_is_wrong": "ocr_corrected quote corrects a name the value states (layer 'WiLLIAlI' -> 'WILLIAM', value name 'William T. Poague') but carries no image_read and no 300 dpi crop (image block says dpi 150; no crop file digit-reads/cs-art-3c-0020*.png). Contract asks image_read for a stated name.",
+    "proposed_correction": "Add image_read (300 dpi crop of pdf p. 296 row 'Maj. WILLIAM T. POAGUE.', scan-record entry) or return the quote to the layer's string with a note reading. Value, tier, page unchanged (scan prints 'Artillery. Maj. WILLIAM T. POAGUE.' in small capitals).",
+    "source_passage_evidence": "Scan pdf p. 296 (printed 290) under Scales' brigade: 'Artillery. / Maj. WILLIAM T. POAGUE.'; layer 'Maj.  WiLLIAlI   T.  POAGUE.' at 1105312."
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0048",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0048",
+   "unit_id": "cs-cav-flee-5va",
+   "field": "roster",
+   "value": {
+    "designation": "5th Virginia Cavalry",
+    "kind": "regiment",
+    "place": "Fitz. Lee's Brigade",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1107075,
+   "quote": "5th \\irgiuia, Col. T. L. Rosser.",
+   "note": "The organization table prints the units of the cavalry and their commanders; its heading prints 'at the battle of Gettysburg, July 1-3' (without the year) and its footnotes mark Robertson (commanded his own and W. E. Jones' brigade) and the 1st Maryland Battalion (serving with Ewell's corps). The OCR of this page misprints some names and sets the end of the heading of Stuart's Division ('division.', 'E. B. Stuart.') after the left-hand column; the scan was read for each line. The OCR misprints this line (5th \\irgiuia, Col. T. L. Rosser.); the scan reads the regiment and the colonel as in the value."
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0048",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "note",
+    "what_is_wrong": "Note sentence 'the scan reads the regiment and the colonel as in the value' is inexact: the value states the regiment (5th Virginia Cavalry) but not the colonel, and the note does not name the scan's reading of the layer's '\\irgiuia' (page, pdf page, 300 dpi). Quote keeps the layer misprint; the misprint is named, so not silent.",
+    "proposed_correction": "Say: the layer prints '\\irgiuia'; the scan (p. 290, pdf p. 296) prints '5th Virginia, Col. T. L. Rosser.'",
+    "source_passage_evidence": "Scan pdf p. 296 (printed 290), Fitz. Lee's Brigade: '5th Virginia, Col. T. L. Rosser.'"
+   }
+  ]
+ }
+]
