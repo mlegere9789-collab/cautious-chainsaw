@@ -48,7 +48,9 @@ def main():
             print('%-8s %-28s start check: %s' % (p['feature_id'], variant, 'OK ' + (basis or '')[:60] if not problems else 'PROBLEM ' + '; '.join(problems)[:120]))
             bad += 1 if problems else 0
     print('%d property values to set in %d files; %d problems' % (changed, len(files), bad))
-    if APPLY and not bad:
+    if APPLY and not bad and not changed:
+        print('nothing to write (already applied)')
+    elif APPLY and not bad:
         for fn, d in files.items():
             open(os.path.join(RRW, fn), 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, separators=(',', ':')))
         print('written')

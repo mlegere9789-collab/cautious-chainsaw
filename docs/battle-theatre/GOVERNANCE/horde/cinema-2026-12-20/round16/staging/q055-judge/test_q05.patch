@@ -1,0 +1,51 @@
+--- a/tests/governance/gates/test_q05.py
++++ b/tests/governance/gates/test_q05.py
+@@ -282,6 +282,48 @@
+         self.assertIn('model parameter', x['reason'])
+ 
+ 
++class TeamDrawnRange(unittest.TestCase):              # Q05.5, DEC-CIN16-Q055 (option A): the documented team range bounds a team-drawn class once an entry with a dated log holds the gap
++    def team_upper(self):
++        env = Env(root=F.ROOT, out=tempfile.mkdtemp(prefix='q05-test-'))
++        from pq_common import Record
++        return Q.load_inputs(Record('Q05', env), env)['doc']['team']['upper']
++
++    def at(self, ms, lst='limbers'):
++        def f(D):
++            beh(D, ART)['train']['lists'][lst]['max_ms'] = ms
++        return f
++
++    def test_a_class_between_the_foot_bound_and_the_team_range_is_covered_with_an_entry_and_fails_without_one(self):
++        up = self.team_upper()
++        self.assertGreater(up, 2.52)
++        x = one(run(mutate_d=self.at(4.4), cover=COVER), 'Q05.5', 'Q05.5/limber')
++        self.assertEqual(x['result'], 'COVERED')
++        self.assertFalse(x['pass'])
++        self.assertAlmostEqual(x['evidence']['bound_ms'], up * Q.FACTOR, places=6)
++        self.assertIn('documented team range', x['evidence']['bound_basis'])
++        y = one(run(mutate_d=self.at(4.4), cover=NOCOVER), 'Q05.5', 'Q05.5/limber')
++        self.assertEqual(y['result'], 'FAIL')
++        self.assertIn('foot range', y['evidence']['bound_basis'])
++
++    def test_a_class_above_its_documented_range_still_fails_with_an_entry(self):
++        for lst, klass in (('limbers', 'limber'), ('caissons', 'caisson'), ('wagons', 'wagon-forge'), ('guns', 'gun-piece')):
++            x = one(run(mutate_d=self.at(6.2, lst), cover=COVER), 'Q05.5', 'Q05.5/' + klass)
++            self.assertEqual(x['result'], 'FAIL', klass)
++            self.assertIn('documented team range', x['reason'])
++
++    def test_the_team_range_is_exact_up_to_the_rounding_factor(self):
++        up = self.team_upper()
++        self.assertEqual(one(run(mutate_d=self.at(up * Q.FACTOR), cover=COVER), 'Q05.5', 'Q05.5/limber')['result'], 'COVERED')
++        self.assertEqual(one(run(mutate_d=self.at(up * Q.FACTOR * 1.00001), cover=COVER), 'Q05.5', 'Q05.5/limber')['result'], 'FAIL')
++
++    def test_the_cavalry_mount_keeps_the_foot_bound_and_no_pass_is_possible(self):
++        x = one(run(cover=COVER), 'Q05.5', 'Q05.5/cavalry-mount')
++        self.assertEqual(x['evidence']['bound_ms'], x['evidence']['conservative_bound_ms'])
++        out = run(mutate_d=self.at(4.4), cover=COVER)
++        self.assertNotEqual(out['verdict'], 'PASS')
++        self.assertFalse(any(i['pass'] for i in items(out, 'Q05.5')))
++
++
+ class ScenarioSet(unittest.TestCase):
+     def test_a_factorisation_violation_fails(self):
+         def bad(D):

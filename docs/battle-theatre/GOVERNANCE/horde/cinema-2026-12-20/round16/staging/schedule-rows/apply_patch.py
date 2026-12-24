@@ -29,6 +29,16 @@ import build_patch as B   # noqa: E402  (reads evidence.py and subjects.py; R163
 from structures_common import classify   # noqa: E402
 
 
+def diff_state(name):
+    """'apply' (forward dry run is clean), 'already' (the reverse dry run is clean: the diff is in place) or 'error'."""
+    f = os.path.join(HERE, name)
+    if subprocess.run(['patch', '-p1', '-N', '--dry-run', '-d', ROOT, '-i', f], capture_output=True, text=True).returncode == 0:
+        return 'apply'
+    if subprocess.run(['patch', '-p1', '-R', '--dry-run', '-d', ROOT, '-i', f], capture_output=True, text=True).returncode == 0:
+        return 'already'
+    return 'error'
+
+
 def rd(rel):
     return json.load(open(os.path.join(BT, rel), encoding='utf-8'))
 
@@ -99,11 +109,12 @@ def main():
     passed = [it['id'] for _, it in items if after.get(it['id'], (False,))[0]]
     print('the gate\'s Q03.3 tests on the result: %d of the %d round-15 items pass (%d still fail)' % (len(passed), len(items), len(items) - len(passed)))
     bad = bool(problems) or bool(bad_state)
+    state = {}
     for flag, name in ((CODE, 'app_links.diff'), (CHK, 'check_structures.diff')):
         if flag:
-            r = subprocess.run(['patch', '-p1', '-N', '--dry-run', '-d', ROOT, '-i', os.path.join(HERE, name)], capture_output=True, text=True)
-            print('%s: %s' % (name, 'applies cleanly' if r.returncode == 0 else 'DOES NOT APPLY (already applied?): ' + (r.stdout + r.stderr)[:200].replace('\n', ' ')))
-            bad = bad or (r.returncode != 0 and 'Reversed' not in r.stdout)
+            state[name] = diff_state(name)
+            print('%s: %s' % (name, {'apply': 'applies cleanly', 'already': 'ALREADY applied (reverse applies cleanly); skipped'}.get(state[name], 'DOES NOT APPLY: neither forward nor reverse applies cleanly')))
+            bad = bad or state[name] == 'error'
     if not APPLY:
         print('dry run: nothing written (use --apply)')
         return 1 if bad else 0
@@ -124,8 +135,8 @@ def main():
         print('written: app/data/structures3d.json (links and input hashes only; the builder is the proper source of this file)')
     rc = 0
     for flag, name in ((CODE, 'app_links.diff'), (CHK, 'check_structures.diff')):
-        if flag:
-            r = subprocess.run(['patch', '-p1', '-N', '-d', ROOT, '-i', os.path.join(HERE, name)], capture_output=True, text=True)
+        if flag and state[name] == 'apply':      # a diff that is already in place is never run again (patch -N leaves .rej files and exits 1: found in the freeze rehearsal)
+            r = subprocess.run(['patch', '-p1', '-N', '--no-backup-if-mismatch', '-r', '-', '-d', ROOT, '-i', os.path.join(HERE, name)], capture_output=True, text=True)
             print((r.stdout + r.stderr).strip())
             rc = rc or r.returncode
     return rc
