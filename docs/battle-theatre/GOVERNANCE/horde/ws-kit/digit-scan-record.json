@@ -8411,14 +8411,32 @@
    "sha": "83180aca5547f3fb",
    "page": 654,
    "source_id": "OR27-2",
+   "pdf_page": 660,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
    "numbers": [
     "10",
     "3"
    ],
-   "reading": "visual+tesseract",
-   "verdict": "agree",
-   "method": "read by eye on a 400 dpi render of the scanned page (OR27-2, PDF page 660) at the printed row or sentence of the line; the row figures of value.row (or the figures or number words of the passage) agree with the print",
-   "pdf_page": 660
+   "corrections": [
+    {
+     "ocr": "Caj^tain",
+     "printed": "Captain",
+     "kind": "name"
+    },
+    {
+     "ocr": "l()-])ounder",
+     "printed": "10-pounder"
+    },
+    {
+     "ocr": "li-inch",
+     "printed": "3-inch"
+    }
+   ],
+   "crop_sha256": "30e1cc8911366b8b17abc14552108b30ae940092d622f6bc5767addbe643d1c8",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-3c-0070.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 660 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Captain' where the text layer prints 'Caj^tain'; the page prints '10-pounder' where the text layer prints 'l()-])ounder'; the page prints '3-inch' where the text layer prints 'li-inch'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
   },
   "cs-art-3c:0091": {
    "sha": "b0e9ff8431f49b42",
@@ -12379,28 +12397,6 @@
    "crop_sha256": "d613542640fa2d974bc5331ac4bdad2a286e673ed8b9632e39d6cdb5eef93b0e",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-2c-1d-0278.png",
    "method": "read on the scan at 300 dpi: the addressee block of Caldwell's report prints Assistant, the text layer Assisiant; every changed token checked on the crop"
-  },
-  "cs-art-2c:0024": {
-   "sha": "323e313fb2f5f16f",
-   "page": 288,
-   "source_id": "OR27-2",
-   "pdf_page": 294,
-   "dpi": 300,
-   "reading": "visual+tesseract",
-   "verdict": "corrected",
-   "numbers": [
-    "2",
-    "3"
-   ],
-   "corrections": [
-    {
-     "ocr": "2(1",
-     "printed": "2d"
-    }
-   ],
-   "crop_sha256": "76ab3ccf2722c23451696562d21d115f1e6ebe0215bce6d6c88f1375d5146537",
-   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-2c-0024.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 294 of cu31924077728255.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '2d' where the text layer prints '2(1'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS"
   },
   "cs-rodes:0211": {
    "sha": "54f4c18043d5e6d7",
@@ -22141,6 +22137,1429 @@
    "crop_sha256": "531b7eedee9142aee5abd76fc3b437b146ebdb0857fc83e7598f32599d788508",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f2-us-2c-1d-0082.png",
    "method": "read by eye on a 300 dpi render of the scanned page (pdf page 412 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Among the wounded was Lieut. Col. R. C. Bentley, who was struck in the left leg with a piece of shell.' where the text layer prints 'E. C. Bentley'; the first paragraph of the page prints 'Lieut. Col. R. C. Bentley, of the Sixty-third' where the layer prints 'E. C.' too; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD (FP7 fix lane F2)"
+  },
+  "cs-hood:0010": {
+   "sha": "f831f87c0d8c0e28",
+   "page": 284,
+   "source_id": "OR27-2",
+   "pdf_page": 290,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Dates.",
+     "printed": "Oates.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "2698227c7a7a87cb507ef2c866065610b7e8ef29bd22b5e314e329eb2791f9f0",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-hood-0010.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 290 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Oates.' where the text layer prints 'Dates.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-rodes:0030": {
+   "sha": "fb34551f303d86a8",
+   "page": 287,
+   "source_id": "OR27-2",
+   "pdf_page": 293,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "44"
+   ],
+   "corrections": [
+    {
+     "ocr": "?.",
+     "printed": "P.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "c797a039f77909f84ad7e9321d2d1637e4fab8b096b8454399660f766be4a2ca",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0030.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 293 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'P.' where the text layer prints '?.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-hood:0060": {
+   "sha": "84c28ccdab829174",
+   "page": 285,
+   "source_id": "OR27-2",
+   "pdf_page": 291,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Luffmau.",
+     "printed": "Luffman.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "5509da189ab305e0cedf56761d5257fa13554a01c53ee2c767182a6e118adebe",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-hood-0060.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 291 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Luffman.' where the text layer prints 'Luffmau.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-johnson:0030": {
+   "sha": "c980ec2053496fcf",
+   "page": 286,
+   "source_id": "OR27-2",
+   "pdf_page": 292,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "33"
+   ],
+   "corrections": [
+    {
+     "ocr": "GoUaday.",
+     "printed": "Golladay.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "c759fb7803490c1bacbecd037f5afe1a39122b4e92228ecc1c061be6793fcfaa",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-johnson-0030.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 292 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Golladay.' where the text layer prints 'GoUaday.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-rodes:0047": {
+   "sha": "7a65f466c612cf76",
+   "page": 287,
+   "source_id": "OR27-2",
+   "pdf_page": 293,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "2"
+   ],
+   "corrections": [
+    {
+     "ocr": "; Maj,",
+     "printed": ": Maj."
+    },
+    {
+     "ocr": "W, Hurtt,",
+     "printed": "W. Hurtt."
+    }
+   ],
+   "crop_sha256": "ee73b9b60c5218a2e34ebca1e15bba6cb9d44a8a4715c92a142bf90d0a8b205b",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0047.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 293 of cu31924077728255.pdf; crop kept in digit-reads): the page prints a colon after 'Carolina' and full stops after 'Maj', 'W' and 'Hurtt' where the text layer prints ';' and commas; DEC-OCR-DIGIT, DEC-FP3Y-OCRPUNCT"
+  },
+  "cs-rodes:0006": {
+   "sha": "5a6b87467a626a60",
+   "page": 287,
+   "source_id": "OR27-2",
+   "pdf_page": 293,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "32"
+   ],
+   "corrections": [
+    {
+     "ocr": "Brablile.",
+     "printed": "Brabble.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "abaa3b43150ffc4db376aab6c21037a4a763394b0d3ae704499509a92b6314ad",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0006.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 293 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Brabble.' where the text layer prints 'Brablile.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-rodes:0037": {
+   "sha": "ad1702f481b56eac",
+   "page": 287,
+   "source_id": "OR27-2",
+   "pdf_page": 293,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "12"
+   ],
+   "corrections": [
+    {
+     "ocr": "Ncrth Carohna,",
+     "printed": "North Carolina,",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "bff8e7fa0c0e96ea038ca2ef85efef15a87511974fd8172d74937cbaa48f974c",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0037.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 293 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'North Carolina,' where the text layer prints 'Ncrth Carohna,'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-pender:0018": {
+   "sha": "46e49d40cce99c3e",
+   "page": 289,
+   "source_id": "OR27-2",
+   "pdf_page": 295,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "1"
+   ],
+   "corrections": [
+    {
+     "ocr": "CaroHna Ritles,",
+     "printed": "Carolina Rifles,",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "236523143d40b51286d2ddd2c82c45680ee7461daad4d9ccba9e5d61ab1e7080",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-pender-0018.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 295 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Carolina Rifles,' where the text layer prints 'CaroHna Ritles,'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-hood:0171": {
+   "sha": "c501f05926694f0e",
+   "page": 340,
+   "source_id": "OR27-2",
+   "pdf_page": 346,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "171",
+    "121"
+   ],
+   "corrections": [
+    {
+     "ocr": "Georgia. 131.",
+     "printed": "Georgia, 121"
+    }
+   ],
+   "crop_sha256": "535b56ff6e04454382d27a4baf68e30d689b33d85ad4bc2c89016aee253f1a6e",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-hood-0171.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 346 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Georgia, 121' where the text layer prints 'Georgia. 131.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-pender:0136": {
+   "sha": "52d0089fca59026f",
+   "page": 656,
+   "source_id": "OR27-2",
+   "pdf_page": 662,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "MeGowan,",
+     "printed": "McGowan,",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "484a4748c378a576f4b5303e7f4b6d858b1a911d26b22efcb5f0f2b69d143b6b",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-pender-0136.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 662 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'McGowan' where the text layer prints 'MeGowan'; DEC-OCR-NAME"
+  },
+  "cs-anderson:0052": {
+   "sha": "fbbc60adbedab022",
+   "page": 288,
+   "source_id": "OR27-2",
+   "pdf_page": 294,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "5"
+   ],
+   "corrections": [
+    {
+     "ocr": "■'jth",
+     "printed": "5th"
+    }
+   ],
+   "crop_sha256": "0476e861af85b2f7eb5b39b241cc674141d8a8bc7fcb256b8d13ce04d624ce10",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-anderson-0052.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 294 of cu31924077728255.pdf; crop kept in digit-reads): the page prints '5th' where the text layer prints '■'jth'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-pickett:0038": {
+   "sha": "c21874d7625779cf",
+   "page": 284,
+   "source_id": "OR27-2",
+   "pdf_page": 290,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Arinistead's",
+     "printed": "Armistead's",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "a17d932ad05251b0085d98fd0c67af48730f6669fa856085b201f780a4c5b1d5",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-pickett-0038.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 290 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Armistead's' where the text layer prints 'Arinistead's'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-art-1c:0016": {
+   "sha": "a6147f9c61d2eb69",
+   "page": 283,
+   "source_id": "OR27-2",
+   "pdf_page": 289,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "(Geormai",
+     "printed": "(Georgia)",
+     "kind": "name"
+    },
+    {
+     "ocr": "Capl.",
+     "printed": "Capt.",
+     "kind": "name"
+    },
+    {
+     "ocr": "Fras.-r.",
+     "printed": "Fraser.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "20264f2d64387ff8256f19c7f4ccc01119ad6a943cee0c7b3f262b6653c8d8d9",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-1c-0016.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 289 of cu31924077728255.pdf; crop kept in digit-reads): the page prints '(Georgia)' where the text layer prints '(Geormai'; the page prints 'Capt.' where the text layer prints 'Capl.'; the page prints 'Fraser.' where the text layer prints 'Fras.-r.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-rodes:0069": {
+   "sha": "90d2c6c38a10d1f6",
+   "page": 287,
+   "source_id": "OR27-2",
+   "pdf_page": 293,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "26"
+   ],
+   "corrections": [
+    {
+     "ocr": "Ijieut.",
+     "printed": "Lieut.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "9cbd1c86c154f55c2db11647f2c0fdc367548842c304670be3a79dfd3a7681ba",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0069.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 293 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Lieut.' where the text layer prints 'Ijieut.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-rodes:0038": {
+   "sha": "ad1702f481b56eac",
+   "page": 287,
+   "source_id": "OR27-2",
+   "pdf_page": 293,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "12"
+   ],
+   "corrections": [
+    {
+     "ocr": "Ncrth Carohna,",
+     "printed": "North Carolina,",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "bff8e7fa0c0e96ea038ca2ef85efef15a87511974fd8172d74937cbaa48f974c",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0038.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 293 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'North Carolina,' where the text layer prints 'Ncrth Carohna,'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-rodes:0070": {
+   "sha": "90d2c6c38a10d1f6",
+   "page": 287,
+   "source_id": "OR27-2",
+   "pdf_page": 293,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "26"
+   ],
+   "corrections": [
+    {
+     "ocr": "Ijieut.",
+     "printed": "Lieut.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "9cbd1c86c154f55c2db11647f2c0fdc367548842c304670be3a79dfd3a7681ba",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0070.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 293 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Lieut.' where the text layer prints 'Ijieut.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-anderson:0033": {
+   "sha": "7202ba4548743859",
+   "page": 288,
+   "source_id": "OR27-2",
+   "pdf_page": 294,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Weight.",
+     "printed": "Wright.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "f5f0750fabce65f68a3a62b693093c93f15f6900e941dfb810922dc94d936456",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-anderson-0033.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 294 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Wright.' where the text layer prints 'Weight.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-art-2c:0039": {
+   "sha": "a38a54e1ccc234c8",
+   "page": 286,
+   "source_id": "OR27-2",
+   "pdf_page": 292,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "(Maiyland)",
+     "printed": "(Maryland)",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "204894a9c98f4b290f9eedd3c2fc46b4b763c1aa6750186dfbccf1247fcb6e9b",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-2c-0039.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 292 of cu31924077728255.pdf; crop kept in digit-reads): the page prints '(Maryland)' where the text layer prints '(Maiyland)'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-art-2c:0018": {
+   "sha": "a60005a5c1108fed",
+   "page": 287,
+   "source_id": "OR27-2",
+   "pdf_page": 293,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": ".\\rtillery.",
+     "printed": "Artillery,",
+     "kind": "name"
+    },
+    {
+     "ocr": "(\"Virginia) Artillery.",
+     "printed": "(Virginia) Artillery,"
+    },
+    {
+     "ocr": "iVitillery, Capt,'",
+     "printed": "Artillery, Capt.",
+     "kind": "name"
+    },
+    {
+     "ocr": "C,",
+     "printed": "C."
+    }
+   ],
+   "crop_sha256": "8ee9df251c5385c2e5caf4271fa3294ad705100983be7c1a408cce38ff5f5f1f",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-2c-0018.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 293 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Artillery,' where the text layer prints '.\\rtillery.'; the page prints '(Virginia) Artillery,' where the text layer prints '(\"Virginia) Artillery.'; the page prints 'Artillery, Capt.' where the text layer prints 'iVitillery, Capt,''; the page prints 'C.' where the text layer prints 'C,'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-art-2c:0022": {
+   "sha": "532b1d9d4e94707f",
+   "page": 288,
+   "source_id": "OR27-2",
+   "pdf_page": 294,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "(Japt.",
+     "printed": "Capt.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "35dd1613e57a74cae95e137371dba82bb99ded0ede229bc4928cbc8210c291d8",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-2c-0022.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 294 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Capt.' where the text layer prints '(Japt.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-art-3c:0103": {
+   "sha": "b587a1ab6c518cd5",
+   "page": 290,
+   "source_id": "OR27-2",
+   "pdf_page": 296,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "( Jlississippi) Liglit",
+     "printed": "(Mississippi) Light",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "65d45d4d4402fa5e40fcca66a2d4381fbc125ab5cdea92e349523c66309f1975",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-3c-0103.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 296 of cu31924077728255.pdf; crop kept in digit-reads): the page prints '(Mississippi) Light' where the text layer prints '( Jlississippi) Liglit'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-pender:0052": {
+   "sha": "bff76badf38dcd00",
+   "page": 290,
+   "source_id": "OR27-2",
+   "pdf_page": 296,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Loweance.",
+     "printed": "Lowrance.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "9e5e4bde1c70f2733b6c600c7cf40fffb23b412a16fc71ce4636020e28f34d72",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-pender-0052.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 296 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Lowrance.' where the text layer prints 'Loweance.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-art-3c:0045": {
+   "sha": "17c3f86a5822c674",
+   "page": 290,
+   "source_id": "OR27-2",
+   "pdf_page": 296,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "(Vii-ginia)",
+     "printed": "(Virginia)",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "9a4175c9ad2f0c2499f5e581d5c5c7c532b30de1f848fae5a0cb24912423a52c",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-3c-0045.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 296 of cu31924077728255.pdf; crop kept in digit-reads): the page prints '(Virginia)' where the text layer prints '(Vii-ginia)'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-pickett:0005": {
+   "sha": "ca6be9bbbd8bc4a9",
+   "page": 284,
+   "source_id": "OR27-2",
+   "pdf_page": 290,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Geii. Geoegr",
+     "printed": "Gen. George",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "502f6f38bf13915013abf93ff4e8ebd2badcf28687be6be9b3a12a480adc7975",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-pickett-0005.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 290 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Gen. George' where the text layer prints 'Geii. Geoegr'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-johnson:0020": {
+   "sha": "108f3bf70a081dd6",
+   "page": 286,
+   "source_id": "OR27-2",
+   "pdf_page": 292,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "CJen.",
+     "printed": "Gen.",
+     "kind": "name"
+    },
+    {
+     "ocr": "Wai.keh.",
+     "printed": "Walker.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "e806dcbaf20c39d1d9d30e25543f3aeec096d4c856e10b356091e5898a94959b",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-johnson-0020.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 292 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Gen.' where the text layer prints 'CJen.'; the page prints 'Walker.' where the text layer prints 'Wai.keh.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-cav:0033": {
+   "sha": "7ceeeecae55a2123",
+   "page": 290,
+   "source_id": "OR27-2",
+   "pdf_page": 296,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "4"
+   ],
+   "corrections": [
+    {
+     "ocr": "Carohna,",
+     "printed": "Carolina,",
+     "kind": "name"
+    },
+    {
+     "ocr": "Ferebec.",
+     "printed": "Ferebee.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "bc433e728f78316b99bb2da0a927e5fb00e63a296e80ec515329eaff5c4eabda",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-cav-0033.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 296 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Carolina,' where the text layer prints 'Carohna,'; the page prints 'Ferebee.' where the text layer prints 'Ferebec.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-art-3c:0033": {
+   "sha": "a3170ff9d1d200ad",
+   "page": 289,
+   "source_id": "OR27-2",
+   "pdf_page": 295,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Artillerv,",
+     "printed": "Artillery,",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "c4e3df34c8ae489003b5f717663f6bd916ba598d022eb678f88f59fe8983ba65",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-3c-0033.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 295 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Artillery,' where the text layer prints 'Artillerv,'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-art-1c:0026": {
+   "sha": "a0a02af6d59d7698",
+   "page": 284,
+   "source_id": "OR27-2",
+   "pdf_page": 290,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Caakie.",
+     "printed": "Caskie.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "5182d5fd4a044b7e40c2f6f11d71787215d7d5664d3a024ab80e8fe06eb39141",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-1c-0026.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 290 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Caskie' where the text layer prints 'Caakie'; the opening parenthesis of '(Virginia)' is printed twice on the page; DEC-OCR-NAME"
+  },
+  "cs-rodes:0032": {
+   "sha": "0d58392c3dafc758",
+   "page": 287,
+   "source_id": "OR27-2",
+   "pdf_page": 293,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Irerson's",
+     "printed": "Iverson's",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "2151d4efc59b31c6fb1f3fc636c4b0ef2037d3399920593045a0e138c716f741",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0032.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 293 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Iverson's' where the text layer prints 'Irerson's'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-cav:0039": {
+   "sha": "a61534ccdbaa81bc",
+   "page": 290,
+   "source_id": "OR27-2",
+   "pdf_page": 296,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [
+    "1"
+   ],
+   "corrections": [
+    {
+     "ocr": "Ridgcly",
+     "printed": "Ridgely",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "1da08a958e656bf64651a00af342192d9aba5556ae51f428643ce0d47305d64e",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-cav-0039.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 296 of cu31924077728255.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4, which also reads 'Ridgely'): the page prints 'Ridgely' (the e is faint but present) where the text layer prints 'Ridgcly'; DEC-OCR-NAME"
+  },
+  "cs-rodes:0011": {
+   "sha": "e0a92af6219c75a0",
+   "page": 287,
+   "source_id": "OR27-2",
+   "pdf_page": 293,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "45"
+   ],
+   "corrections": [
+    {
+     "ocr": "Liout.",
+     "printed": "Lieut.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "64ed2d09fb275ee8f36436e244a27bfca4583d3085fd8f393a22e3297e5882f0",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0011.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 293 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Lieut.' where the text layer prints 'Liout.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-art-2c:0042": {
+   "sha": "65fe748813a7cbe5",
+   "page": 287,
+   "source_id": "OR27-2",
+   "pdf_page": 293,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": ".\\rtillery.",
+     "printed": "Artillery,",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "beacde48acf704440283ce240215668c1c2807ae0391fb5cdbce1686d114fe33",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-2c-0042.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 293 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Artillery,' where the text layer prints '.\\rtillery.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-art-3c:0077": {
+   "sha": "0e3377a581dcdfa0",
+   "page": 679,
+   "source_id": "OR27-2",
+   "pdf_page": 685,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Cajjtain",
+     "printed": "Captain",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "ebf90af633e120b354a17e934e42d3d97f7518d00443e7c67232535e20201870",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-3c-0077.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 685 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Captain' where the text layer prints 'Cajjtain'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-art-3c:0051": {
+   "sha": "c4fa95f96f716589",
+   "page": 290,
+   "source_id": "OR27-2",
+   "pdf_page": 296,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Artiller;',",
+     "printed": "Artillery,",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "18a1cacadfcf818f1a39bed644a71a3995b7c5cfa216082c13835e630b25db9a",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-3c-0051.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 296 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Artillery,' where the text layer prints 'Artiller;','; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-johnson:0005": {
+   "sha": "03d28a046db0f899",
+   "page": 286,
+   "source_id": "OR27-2",
+   "pdf_page": 292,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "1"
+   ],
+   "corrections": [
+    {
+     "ocr": "Infantrv",
+     "printed": "Infantry",
+     "kind": "name"
+    },
+    {
+     "ocr": "Herbert.\"",
+     "printed": "Herbert."
+    }
+   ],
+   "crop_sha256": "df2d031f89d94237006e4bf44cee5f8eaefdf7f90fd014ed52612944c46bda1e",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-johnson-0005.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 292 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Infantry' where the text layer prints 'Infantrv'; the page prints 'Herbert.' where the text layer prints 'Herbert.\"'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-rodes:0013": {
+   "sha": "f49b16627cbfcf44",
+   "page": 287,
+   "source_id": "OR27-2",
+   "pdf_page": 293,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "45"
+   ],
+   "corrections": [
+    {
+     "ocr": "Liout.",
+     "printed": "Lieut.",
+     "kind": "name"
+    },
+    {
+     "ocr": "Callaway.",
+     "printed": "Gallaway.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "9b07a770676125c8525a1f767e965fb61fa25ef1c31ea47764d7b8d286e7003a",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0013.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 293 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Lieut.' where the text layer prints 'Liout.'; the page prints 'Gallaway.' where the text layer prints 'Callaway.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-anderson:0016": {
+   "sha": "691cb733291a3795",
+   "page": 288,
+   "source_id": "OR27-2",
+   "pdf_page": 294,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Ge(ji-ge",
+     "printed": "George",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "c1420090cb663461c619e9170279c50b859c97847ec320231fa3e0150900a594",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-anderson-0016.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 294 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'George' where the text layer prints 'Ge(ji-ge'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-rodes:0010": {
+   "sha": "e0a92af6219c75a0",
+   "page": 287,
+   "source_id": "OR27-2",
+   "pdf_page": 293,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "45"
+   ],
+   "corrections": [
+    {
+     "ocr": "Liout.",
+     "printed": "Lieut.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "64ed2d09fb275ee8f36436e244a27bfca4583d3085fd8f393a22e3297e5882f0",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0010.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 293 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Lieut.' where the text layer prints 'Liout.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-pender:0063": {
+   "sha": "933c1e86894c2e8c",
+   "page": 290,
+   "source_id": "OR27-2",
+   "pdf_page": 296,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "38"
+   ],
+   "corrections": [
+    {
+     "ocr": "Carohna",
+     "printed": "Carolina",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "33d8f1aa13254f778245bcb18e01082ce34bc5cfa4507e111d1213170962441f",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-pender-0063.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 296 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Carolina' where the text layer prints 'Carohna'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-pender:0017": {
+   "sha": "46e49d40cce99c3e",
+   "page": 289,
+   "source_id": "OR27-2",
+   "pdf_page": 295,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "1"
+   ],
+   "corrections": [
+    {
+     "ocr": "CaroHna Ritles,",
+     "printed": "Carolina Rifles,",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "236523143d40b51286d2ddd2c82c45680ee7461daad4d9ccba9e5d61ab1e7080",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-pender-0017.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 295 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Carolina Rifles,' where the text layer prints 'CaroHna Ritles,'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-rodes:0056": {
+   "sha": "880dfa164f12ec8e",
+   "page": 287,
+   "source_id": "OR27-2",
+   "pdf_page": 293,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "30"
+   ],
+   "corrections": [
+    {
+     "ocr": "Oil.",
+     "printed": "Col.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "d94105060773d92df310c88850cf3a35007a7722e8aa78241e0b37cb8d299bbb",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0056.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 293 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Col.' where the text layer prints 'Oil.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-rodes:0054": {
+   "sha": "81730f3bbbcecf95",
+   "page": 287,
+   "source_id": "OR27-2",
+   "pdf_page": 293,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "14"
+   ],
+   "corrections": [
+    {
+     "ocr": "Nortli (Jarohna",
+     "printed": "North Carolina",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "f0926ff9f0a764e421be6689b0d2a542443628d0148b88d469fc69d8cc86058d",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0054.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 293 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'North Carolina' where the text layer prints 'Nortli (Jarohna'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-johnson:0006": {
+   "sha": "03d28a046db0f899",
+   "page": 286,
+   "source_id": "OR27-2",
+   "pdf_page": 292,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "1"
+   ],
+   "corrections": [
+    {
+     "ocr": "Infantrv",
+     "printed": "Infantry",
+     "kind": "name"
+    },
+    {
+     "ocr": "Herbert.\"",
+     "printed": "Herbert."
+    }
+   ],
+   "crop_sha256": "df2d031f89d94237006e4bf44cee5f8eaefdf7f90fd014ed52612944c46bda1e",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-johnson-0006.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 292 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Infantry' where the text layer prints 'Infantrv'; the page prints 'Herbert.' where the text layer prints 'Herbert.\"'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-anderson:0020": {
+   "sha": "4f02412bd5790d1e",
+   "page": 288,
+   "source_id": "OR27-2",
+   "pdf_page": 294,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Mahonc's Brigailc.",
+     "printed": "Mahone's Brigade.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "4baaef4c056c3cec6bda046da41a3699ca2c27d44357200ef747e8dd541c519d",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-anderson-0020.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 294 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Mahone's Brigade.' where the text layer prints 'Mahonc's Brigailc.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-hood:0046": {
+   "sha": "03bc31ad34972f51",
+   "page": 285,
+   "source_id": "OR27-2",
+   "pdf_page": 291,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Ldeut.",
+     "printed": "Lieut.",
+     "kind": "name"
+    },
+    {
+     "ocr": "WaddeU.",
+     "printed": "Waddell.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "eaf0c7e85077b357995889eb857e79628003366308a9f25ccd0b25e1161779c1",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-hood-0046.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 291 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Lieut.' where the text layer prints 'Ldeut.'; the page prints 'Waddell.' where the text layer prints 'WaddeU.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-johnson:0008": {
+   "sha": "8b2de27c38c8b410",
+   "page": 286,
+   "source_id": "OR27-2",
+   "pdf_page": 292,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "1"
+   ],
+   "corrections": [
+    {
+     "ocr": "Infantrv",
+     "printed": "Infantry",
+     "kind": "name"
+    },
+    {
+     "ocr": "Herbert.\"",
+     "printed": "Herbert."
+    }
+   ],
+   "crop_sha256": "45212a4d48513ce78e5ccb9e96e817fcaeeccfcd329359a7b734138397a66355",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-johnson-0008.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 292 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Infantry' where the text layer prints 'Infantrv'; the page prints 'Herbert.' where the text layer prints 'Herbert.\"'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-pender:0065": {
+   "sha": "933c1e86894c2e8c",
+   "page": 290,
+   "source_id": "OR27-2",
+   "pdf_page": 296,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "38"
+   ],
+   "corrections": [
+    {
+     "ocr": "Carohna",
+     "printed": "Carolina",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "33d8f1aa13254f778245bcb18e01082ce34bc5cfa4507e111d1213170962441f",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-pender-0065.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 296 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Carolina' where the text layer prints 'Carohna'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-rodes:0052": {
+   "sha": "25f0621a612997ae",
+   "page": 287,
+   "source_id": "OR27-2",
+   "pdf_page": 293,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "14"
+   ],
+   "corrections": [
+    {
+     "ocr": "Nortli (Jarohna",
+     "printed": "North Carolina",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "db73c6ba68d9c430269f0ca71031963c99fbfbb73e1d713da25e73dc9cce5c24",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0052.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 293 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'North Carolina' where the text layer prints 'Nortli (Jarohna'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-rodes:0055": {
+   "sha": "880dfa164f12ec8e",
+   "page": 287,
+   "source_id": "OR27-2",
+   "pdf_page": 293,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "30"
+   ],
+   "corrections": [
+    {
+     "ocr": "Oil.",
+     "printed": "Col.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "d94105060773d92df310c88850cf3a35007a7722e8aa78241e0b37cb8d299bbb",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0055.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 293 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Col.' where the text layer prints 'Oil.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-johnson:0007": {
+   "sha": "e919677ab4e49324",
+   "page": 286,
+   "source_id": "OR27-2",
+   "pdf_page": 292,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "1"
+   ],
+   "corrections": [
+    {
+     "ocr": "Infantrv",
+     "printed": "Infantry",
+     "kind": "name"
+    },
+    {
+     "ocr": "Herbert.\"",
+     "printed": "Herbert."
+    }
+   ],
+   "crop_sha256": "cc309553c5fe46b3467c905a416a7d1934bddf5f8cca17acd5bf1cbc461eca9a",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-johnson-0007.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 292 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Infantry' where the text layer prints 'Infantrv'; the page prints 'Herbert.' where the text layer prints 'Herbert.\"'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-art-3c:0104": {
+   "sha": "b587a1ab6c518cd5",
+   "page": 290,
+   "source_id": "OR27-2",
+   "pdf_page": 296,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "( Jlississippi) Liglit",
+     "printed": "(Mississippi) Light",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "65d45d4d4402fa5e40fcca66a2d4381fbc125ab5cdea92e349523c66309f1975",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-3c-0104.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 296 of cu31924077728255.pdf; crop kept in digit-reads): the page prints '(Mississippi) Light' where the text layer prints '( Jlississippi) Liglit'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-johnson:0050": {
+   "sha": "cad44caa1bca3d05",
+   "page": 286,
+   "source_id": "OR27-2",
+   "pdf_page": 292,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "25"
+   ],
+   "corrections": [
+    {
+     "ocr": "I;ieut.",
+     "printed": "Lieut.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "6761ace8bb31d0ae6843825b14c870fe7fc2f1c65b1cca9cea54b6be6518a64b",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-johnson-0050.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 292 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Lieut.' where the text layer prints 'I;ieut.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-art-3c:0032": {
+   "sha": "a3170ff9d1d200ad",
+   "page": 289,
+   "source_id": "OR27-2",
+   "pdf_page": 295,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Artillerv,",
+     "printed": "Artillery,",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "c4e3df34c8ae489003b5f717663f6bd916ba598d022eb678f88f59fe8983ba65",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-3c-0032.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 295 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Artillery,' where the text layer prints 'Artillerv,'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-rodes:0004": {
+   "sha": "327dedb228ccf062",
+   "page": 287,
+   "source_id": "OR27-2",
+   "pdf_page": 293,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Juxius Daxiel.",
+     "printed": "Junius Daniel.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "621d27f9a1d2f66e273791118a2cb9e2ff249ab1c4a559302239ab3fe56db10d",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0004.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 293 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Junius Daniel.' where the text layer prints 'Juxius Daxiel.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-art-2c:0043": {
+   "sha": "65fe748813a7cbe5",
+   "page": 287,
+   "source_id": "OR27-2",
+   "pdf_page": 293,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": ".\\rtillery.",
+     "printed": "Artillery,",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "beacde48acf704440283ce240215668c1c2807ae0391fb5cdbce1686d114fe33",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-2c-0043.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 293 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Artillery,' where the text layer prints '.\\rtillery.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-art-1c:0040": {
+   "sha": "4c9d08ede9d0b709",
+   "page": 285,
+   "source_id": "OR27-2",
+   "pdf_page": 291,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Squii eh.",
+     "printed": "Squires.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "44354e7f97fef7cd284af76840f44a8da00afbe5759a9bbbb30e7f43f33141c6",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-1c-0040.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 291 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Squires' (the final s is faint) where the text layer prints 'Squii eh'; DEC-OCR-NAME"
+  },
+  "cs-pickett:0045": {
+   "sha": "e0fee483d168eb70",
+   "page": 284,
+   "source_id": "OR27-2",
+   "pdf_page": 290,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "WilUam",
+     "printed": "William",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "55a61a8fed40a0d337f22a301b9b21c6055e0897708c988c006d1f08f933fe56",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-pickett-0045.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 290 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'William' where the text layer prints 'WilUam'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-rodes:0002": {
+   "sha": "2e3e61148259b54b",
+   "page": 287,
+   "source_id": "OR27-2",
+   "pdf_page": 293,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "R,",
+     "printed": "R."
+    }
+   ],
+   "crop_sha256": "a0fc6a06f23c1e8ef3cf2d6a53c86210f1ce57b8f460047fa88394b709ca3619",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0002.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 293 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'R. E.' with a full stop where the text layer prints 'R,'; DEC-OCR-DIGIT, DEC-FP3Y-OCRPUNCT"
+  },
+  "cs-pickett:0030": {
+   "sha": "911fa14fa0ad5d7d",
+   "page": 284,
+   "source_id": "OR27-2",
+   "pdf_page": 290,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "CaUcote.",
+     "printed": "Callcote.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "b0262d83a196b0009db4d1d3bc2ed6d96c496a09696d2ef3073d304ef95e742f",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-pickett-0030.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 290 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Callcote.' where the text layer prints 'CaUcote.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-rodes:0012": {
+   "sha": "0e3d5816f2779a1f",
+   "page": 287,
+   "source_id": "OR27-2",
+   "pdf_page": 293,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "45"
+   ],
+   "corrections": [
+    {
+     "ocr": "Liout.",
+     "printed": "Lieut.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "5d4e824e0efd4569e417b4953a4179934b62b70d2a3982343199bff8ca1eaf68",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0012.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 293 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Lieut.' where the text layer prints 'Liout.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-rodes:0021": {
+   "sha": "1e1bdeded16897b5",
+   "page": 287,
+   "source_id": "OR27-2",
+   "pdf_page": 293,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "Geokoe",
+     "printed": "George",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "44bf2c2201511f1260b0ae27eeeee90a7ec364bcbad918e0a998de172318df69",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0021.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 293 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'George' where the text layer prints 'Geokoe'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-art-3c:0116": {
+   "sha": "4666bed169ece29b",
+   "page": 1064,
+   "source_id": "OR27-3",
+   "pdf_page": 1070,
+   "dpi": 300,
+   "reading": "visual+tesseract",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "(Virginia.)",
+     "printed": "(Virginia)"
+    }
+   ],
+   "crop_sha256": "927e60a3a015558e820d7f61d5d7fad4311acce9b65892bbfb2494494f8e856f",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-3c-0116.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 1070 of cu31924077700262.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints '(Virginia)' where the text layer prints '(Virginia.)'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS"
+  },
+  "cs-pender:0064": {
+   "sha": "f0aa1a6f4700b5bf",
+   "page": 290,
+   "source_id": "OR27-2",
+   "pdf_page": 296,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "38"
+   ],
+   "corrections": [
+    {
+     "ocr": "Carohna",
+     "printed": "Carolina",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "1da27ca06ada4fb43393a6204efd54abb835734d02156bdc21216be9e77681a8",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-pender-0064.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 296 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Carolina' where the text layer prints 'Carohna'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-rodes:0053": {
+   "sha": "25f0621a612997ae",
+   "page": 287,
+   "source_id": "OR27-2",
+   "pdf_page": 293,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "14"
+   ],
+   "corrections": [
+    {
+     "ocr": "Nortli (Jarohna",
+     "printed": "North Carolina",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "db73c6ba68d9c430269f0ca71031963c99fbfbb73e1d713da25e73dc9cce5c24",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0053.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 293 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'North Carolina' where the text layer prints 'Nortli (Jarohna'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
+  },
+  "cs-rodes:0057": {
+   "sha": "3072f7c8078ddf01",
+   "page": 287,
+   "source_id": "OR27-2",
+   "pdf_page": 293,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "30"
+   ],
+   "corrections": [
+    {
+     "ocr": "Oil.",
+     "printed": "Col.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "36dbdb5744012341ad76899bb79efa43b2dc38aac718a78dd1055e4ae0612303",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0057.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 293 of cu31924077728255.pdf; crop kept in digit-reads): the page prints 'Col.' where the text layer prints 'Oil.'; DEC-OCR-NAME, DEC-FP7F3-IMAGEREAD"
   }
  },
  "note_readings": {
@@ -28205,6 +29624,263 @@
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f2-us-2c-1d-0332.png",
    "crop_sha256": "4961d01ab9c4bea8d4a107836e1bcfcecaf6e97ca670572fa9485d24c8d14ef1",
    "about": "FP7 fix lane F2: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
+  },
+  "fp7f3-rodes-0206": {
+   "source": "OR27-2",
+   "page": 573,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+   "pdf_page": 579,
+   "dpi": 300,
+   "box": [
+    60,
+    2250,
+    1500,
+    2410
+   ],
+   "reading": "visual",
+   "lines": [
+    "cs-rodes:0206",
+    "cs-rodes:0207"
+   ],
+   "what_the_scan_prints": "The scan prints 'Colonel Kenan was wounded in this charge, and was taken off the field, when the command of the regiment de-' and, at the head of the next line, 'volved on myself.' with a speck before the v (the text layer reads de- .volved)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f3-rodes-0206.png",
+   "crop_sha256": "e7c1991c10a658578759f289a917fa6ff89baebbbfcab215bf2fa5469fba868c",
+   "about": "FP7 fix lane F3: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
+  },
+  "fp7f3-johnson-0116": {
+   "source": "OR27-2",
+   "page": 531,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+   "pdf_page": 537,
+   "dpi": 300,
+   "box": [
+    100,
+    1760,
+    1500,
+    1870
+   ],
+   "reading": "visual",
+   "lines": [
+    "cs-johnson:0116"
+   ],
+   "what_the_scan_prints": "The scan prints 'the brigade in line of battle remained in the position occupied by it the night before until about 4 p. m., when, by a verbal order from the major-general commanding, it moved to the front to support Andrews' battalion of artillery (Major Latimer)' (the text layer reads '-1 p. m.')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f3-johnson-0116.png",
+   "crop_sha256": "8847319e5a7e5cfea980aa030ef7316e87f167859c5906970cfc5f075df6cf4a",
+   "about": "FP7 fix lane F3: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
+  },
+  "fp7f3-pickett-0066": {
+   "source": "OR27-2",
+   "page": 385,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+   "pdf_page": 391,
+   "dpi": 300,
+   "box": [
+    100,
+    2065,
+    1500,
+    2405
+   ],
+   "reading": "visual",
+   "lines": [
+    "cs-pickett:0066"
+   ],
+   "what_the_scan_prints": "The scan prints 'cannonading, which opened at 1.30 p. m., and was kept up without intermission for one hour.', 'During the shelling, we lost about 20 killed and wounded.' and 'At 2.30 p. m., the artillery fire having to some extent abated, the' (the text layer agrees)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f3-pickett-0066.png",
+   "crop_sha256": "e1b989010595dd42eafff3bc26a6392caceb87f231e7683b514fe99d21f98756",
+   "about": "FP7 fix lane F3: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
+  },
+  "fp7f3-art-1c-0013": {
+   "source": "OR27-2",
+   "page": 283,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+   "pdf_page": 289,
+   "dpi": 300,
+   "box": [
+    200,
+    1837,
+    1310,
+    1949
+   ],
+   "reading": "visual",
+   "lines": [
+    "cs-art-1c:0013"
+   ],
+   "what_the_scan_prints": "The scan prints '1st North Carolina Artillery, Battery A. Capt. B. C. Manly.' (the text layer reads ']&: Xorth Carolina Artillery, Battery A, Capt, B, C. Manly.')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-art-1c-0014.png",
+   "crop_sha256": "8f87b85604a521cd502a5c69d0d8c7abcc9f3d51daebf846e1bec7c23aa1cf1f",
+   "about": "FP7 fix lane F3: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
+  },
+  "fp7f3-johnson-0119": {
+   "source": "OR27-2",
+   "page": 504,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+   "pdf_page": 510,
+   "dpi": 300,
+   "box": [
+    100,
+    1395,
+    1500,
+    1595
+   ],
+   "reading": "visual",
+   "lines": [
+    "cs-johnson:0119"
+   ],
+   "what_the_scan_prints": "The scan prints, in Johnson's report, 'The opposing force was larger and the time consumed longer than was anticipated, in consequence of which General Walker did not arrive in time to participate in the assault that night.' and 'By the time my other brigades had crossed Rock Creek and reached the base of the mountain, it was dark.' (the text layer reads 'darlv')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f3-johnson-0119.png",
+   "crop_sha256": "30f7c07d56cb605a277535a2321d99d8a0c5c153e807adf79b4a0a9e7a17d643",
+   "about": "FP7 fix lane F3: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
+  },
+  "fp7f3-anderson-0152": {
+   "source": "OR27-2",
+   "page": 619,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+   "pdf_page": 625,
+   "dpi": 300,
+   "box": [
+    60,
+    1500,
+    1500,
+    1600
+   ],
+   "reading": "visual",
+   "lines": [
+    "cs-anderson:0152",
+    "cs-anderson:0153",
+    "cs-anderson:0154"
+   ],
+   "what_the_scan_prints": "The scan prints 'officers that succeeded to command acted with great gallantry and energy.' (the text layer reads 'a.nd')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f3-anderson-0152.png",
+   "crop_sha256": "1a3c448fa417c8ab74c88d5f03da23f4cbc0edec313dd93a7538d52ac416e7f4",
+   "about": "FP7 fix lane F3: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
+  },
+  "fp7f3-art-2c-0024": {
+   "source": "OR27-2",
+   "page": 288,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+   "pdf_page": 294,
+   "dpi": 300,
+   "box": [
+    780,
+    240,
+    1417,
+    570
+   ],
+   "reading": "visual",
+   "lines": [
+    "cs-art-2c:0024"
+   ],
+   "what_the_scan_prints": "The scan prints, in the right column under 'Nelson's Battalion. Lieut. Col. William Nelson.', 'Amherst (Virginia) Artillery. Capt. T. J. Kirkpatrick.', 'Fluvanna (Virginia) Artillery, Capt. J. L. Massie.' and 'Georgia Battery, Capt. John Milledge, jr.' (the text layer reads 'M>issie')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f3-art-2c-0024.png",
+   "crop_sha256": "ee7ec88f51d585984f1925c32c32dee1db63856218ee6ee074c64620481e222b",
+   "about": "FP7 fix lane F3: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
+  },
+  "fp7f3-art-3c-0116": {
+   "source": "OR27-3",
+   "page": 1098,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077700262.pdf",
+   "pdf_page": 1104,
+   "dpi": 300,
+   "box": [
+    190,
+    2088,
+    1360,
+    2128
+   ],
+   "reading": "visual",
+   "lines": [
+    "cs-art-3c:0116"
+   ],
+   "what_the_scan_prints": "The index prints 'Crenshaw's (W. G.) Artillery. See Virginia Troops, Confederate.' (the text layer agrees)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f3-art-3c-0116.png",
+   "crop_sha256": "684ba5d38a800194184e343b99357d84becba4560a8b14b66a02e0bbbdca3d64",
+   "about": "FP7 fix lane F3: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
+  },
+  "fp7f3-cav-0181": {
+   "source": "OR27-2",
+   "page": 767,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+   "pdf_page": 773,
+   "dpi": 300,
+   "box": [
+    100,
+    2210,
+    1450,
+    2345
+   ],
+   "reading": "visual",
+   "lines": [
+    "cs-cav:0181"
+   ],
+   "what_the_scan_prints": "The scan prints 'T. B. MASSIE, Lieutenant-Colonel, Commanding Twelfth Virginia Cavalry.' and, below, 'JUNE 13, 1863.' (the text layer reads 'T. B, MASSIE, Lieutenant-Colmiel' and 'June 13, 1803')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f3-cav-0181.png",
+   "crop_sha256": "d9db834553980e6c7dc2f06d98b78976d512ef3764bdfd283959fe28c72ae6c1",
+   "about": "FP7 fix lane F3: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
+  },
+  "fp7f3-cav-0177": {
+   "source": "OR27-2",
+   "page": 733,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+   "pdf_page": 739,
+   "dpi": 300,
+   "box": [
+    100,
+    255,
+    1500,
+    345
+   ],
+   "reading": "visual",
+   "lines": [
+    "cs-cav:0177"
+   ],
+   "what_the_scan_prints": "The scan prints 'P. M. B. YOUNG,' and, below, 'Colonel, Commanding Cobb's Legion (Cavalry).' (the text layer reads CohVs Legion {Cavalry).)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f3-cav-0177.png",
+   "crop_sha256": "c4bbb9a5783048308cc0d50ae5f45c28cee5c910233147843cb9c94d785d0866",
+   "about": "FP7 fix lane F3: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
+  },
+  "fp7f3-cav-0020": {
+   "source": "OR27-2",
+   "page": 290,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+   "pdf_page": 296,
+   "dpi": 300,
+   "box": [
+    150,
+    1530,
+    800,
+    1690
+   ],
+   "reading": "visual",
+   "lines": [
+    "cs-cav:0020",
+    "cs-cav:0021",
+    "cs-cav:0022"
+   ],
+   "what_the_scan_prints": "The scan prints, under 'Hampton's Brigade.', 'Brig. Gen. WADE HAMPTON.' and 'Col. L. S. BAKER.' (the text layer reads 'B.aker.')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f3-cav-0020.png",
+   "crop_sha256": "388b303642dfb6761f8ed66777a705438e7e1dade9a1822ea035d8145cc2c266",
+   "about": "FP7 fix lane F3: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
+  },
+  "fp7f3-pender-0141": {
+   "source": "OR27-2",
+   "page": 671,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+   "pdf_page": 677,
+   "dpi": 300,
+   "box": [
+    60,
+    520,
+    1480,
+    615
+   ],
+   "reading": "visual",
+   "lines": [
+    "cs-pender:0141"
+   ],
+   "what_the_scan_prints": "The scan prints 'At this time I found the brigade on the extreme left of the division, and numbering in all about 500 men, without any field officers,' (the text layer reads 'tim_e', 'nixmbering', 'aboiit' and 'held')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f3-pender-0141.png",
+   "crop_sha256": "dd459aa1d86956d2657733a00f830ffd8508711ffaac7e098b9e60980d58aaf7",
+   "about": "FP7 fix lane F3: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
   }
  }
 }

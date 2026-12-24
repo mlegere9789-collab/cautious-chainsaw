@@ -1381,6 +1381,27 @@ def fp2f2_tests():
     ok('FP7F2_SAME_ROW_LAYER_SILENT: the layer\'s Cpl. kept beside a corrected sibling with a silent note; a note that names it is not a hit',
        sorted({c for c, _m in Q.line_findings(a, lines={a['id']: a, b['id']: b})}) == ['FP7F2_SAME_ROW_LAYER_SILENT']
        and not Q.line_findings(dict(a, note='The text layer prints "Cpl." for "Col."'), lines={a['id']: a, b['id']: b}))
+def fp2f3_tests():
+    import kit_evidence_fp2f3 as Q
+    import kit_evidence_rules as RU
+    ok('FP7 lane F3: the three rules are in the contract and the rule codes; FP7F3_NAME_QUOTE_NO_IMAGE_READ is a warning (sixteen lines of other groups hold a hit), the others errors',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP7F3_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'cs-x:0900', 'source_id': 'OR27-2', 'quote': 'x', 'note': 'x', 'value': {}}
+
+    def cs(**kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw))})
+    ok('FP7F3_LAYER_TOKEN_SILENT: the layer\'s token kept in a quote needs the layer\'s token in the note; image_read.printed_reading may not hold it',
+       cs(quote='gallantry a.nd energy') == ['FP7F3_LAYER_TOKEN_SILENT'] and not cs(quote='gallantry a.nd energy', note="the quote keeps the layer's 'a.nd'; the scan prints 'and'")
+       and cs(quote='Capt. J. L. Massie.', quote_mode='ocr_corrected', image_read={'printed_reading': 'Capt. J. L. M>issie.'}) == ['FP7F3_LAYER_TOKEN_SILENT'])
+    ok('FP7F3_FALSE_SENTENCE fires on a rewritten false sentence and not on its true rewrite',
+       cs(note="The end 2 August is printed in the statement.") == ['FP7F3_FALSE_SENTENCE'] and not cs(note="The end 2 August is the dateline of Garnett's report (No. 554)."))
+    row = {'row': [229, 1269, 375, 1873], 'label_read': "Total Johnson's division"}
+    ok('FP7F3_FALSE_SENTENCE: \'this row\'s own printed label\' on a quote that holds the figures of another row; a layer misreading of the row\'s own figure is not one',
+       cs(quote_mode='image_row', quote='Total 10 40 50 229 1.269 375', value=row, note="The quote is this row's own printed label, as the text layer reads it.") == ['FP7F3_FALSE_SENTENCE']
+       and not cs(quote_mode='image_row', quote='Total .58 308 61 481', value={'row': [58, 302, 61, 421]}, note="The quote is this row's own printed label, as the text layer reads it.")
+       and not cs(quote_mode='image_row', quote='32d North Carolina', value={'row': [26, 116, 142]}, note="The quote is this row's own printed label, as the text layer reads it."))
+    ok('FP7F3_NAME_QUOTE_NO_IMAGE_READ is not read without the text layer and not on a quote that is not corrected',
+       not cs(quote_mode='ocr_corrected', quote='Lieut. Col. George E. Tayloe.', value={'name': 'George E. Tayloe'}) and not cs(quote='Lieut. Col. George E. Tayloe.', value={'name': 'George E. Tayloe'}))
 
 
 def fp2e1_tests():
@@ -1873,6 +1894,7 @@ def main():
     fp2f1_tests()
     fp2e3_tests()
     fp2f2_tests()
+    fp2f3_tests()
     fp2c2_tests()
     fp2c4_tests()
     fp2y_tests()
