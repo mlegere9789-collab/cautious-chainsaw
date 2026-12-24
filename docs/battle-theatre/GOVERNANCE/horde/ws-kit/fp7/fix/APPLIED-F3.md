@@ -1,7 +1,7 @@
 # FP7 fix lane F3: applied
 
 Groups: cs-anderson, cs-art-1c, cs-art-2c, cs-art-3c, cs-cav, cs-hood, cs-johnson, cs-pender, cs-pickett, cs-rodes. Input: fp7/fix/IDS-F3.json (16 confirmed defects, 8 confirmed borderline, 0 unreadable).
-Base: origin/main-2hmypf at de641a7e (merged with e456efe5, the probe lane P). Result: 93 lines changed (CHANGED-IDS-F3.json: the 24 ids and 69 siblings), one verify row per changed id (APPLIED-F3-VERIFY.jsonl, each line re-read against the source after the edit), the routes chosen where the rulings offered two in APPLIED-F3-KEPT.jsonl, the ids of other groups in FAMILIES-OTHER-F3.json.
+Base: origin/main-2hmypf at de641a7e (merged with e456efe5, the probe lane P). Result: 94 lines changed (CHANGED-IDS-F3.json: the 24 ids and 70 siblings), one verify row per changed id (APPLIED-F3-VERIFY.jsonl, each line re-read against the source after the edit), the routes chosen where the rulings offered two in APPLIED-F3-KEPT.jsonl, the ids of other groups in FAMILIES-OTHER-F3.json.
 
 ## The 24 ids
 All 24 were changed; none was left unreadable. Every claim was checked in the held text layer of OR27-2 or OR27-3 (offsets read back from the stored offset) and, where the correction rests on a digit, a name letter, a label, a mark of the print or a printed hour, on a 300 dpi render of the held scan (cu31924077728255.pdf pdf pages 289, 290, 291, 294, 296, 337, 341, 343, 347, 348, 391, 464, 510, 537, 579, 625, 658, 662, 739, 773; cu31924077700262.pdf pdf pages 1070 and 1104); the crops are in digit-reads/.
@@ -27,6 +27,9 @@ All 24 were changed; none was left unreadable. Every claim was checked in the he
 - Probes with no hit: 'July 3' for Lockwood's 'July 2' (no line of the ten groups cites Lockwood), tier 'documented' with no unit name (rule TIER_UNIT stands at error), as_of wider than the unit's own report (the day rules stand at error), dpi and page claims (NOTE_DPI_RECORD stands at error; the new crops are 300 dpi and carry their record).
 - Image reads: 66 lines carry a new image_read with its crop and scan-record entry (cs-anderson 4, cs-art-1c 3, cs-art-2c 5, cs-art-3c 9, cs-cav 2, cs-hood 4, cs-johnson 7, cs-pender 7, cs-pickett 4, cs-rodes 21); 11 note readings with crops (fp7f3-anderson-0152, -art-1c-0013, -art-2c-0024, -art-3c-0116, -cav-0020, -cav-0177, -cav-0181, -johnson-0116, -johnson-0119, -pickett-0066, -rodes-0206); the crop of cs-art-2c:0024 that held both columns is removed.
 - cs-art-2c:0024 stands at documented: the quote is the three batteries of Nelson's battalion with the heading and the commander as anchor (the table prints them under that heading), the count three is carried by a CLAIM_TOKENS_IN_SUPPORT waiver.
+
+- cs-art-1c:0100 (lane P's line, a sibling by consequence): lane P replaced the anchor that prints 'Parrott guns' and '12-pounder howitzers' by the heading anchor, which made the FP6 test test_kit_evidence_fp2e3 fail on origin e456efe5; the dropped anchor is back and two adjacent anchors are one (a line holds four at most).
+- The two crop word tables qc26/CROPTOKENS.json and qc27/CROPTOKENS2.json are extended by the 55 new crop hashes (test_kit_evidence_qc26a asks every crop to be in the table).
 
 ## Not done / limits
 - The speck before the v of 'volved' on the scan of cs-rodes:0206 and 0207 is named in the note, not interpreted.
