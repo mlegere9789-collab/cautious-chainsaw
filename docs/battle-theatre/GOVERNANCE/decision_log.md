@@ -4663,3 +4663,18 @@ Lines army-hq:0136, us-2c-2d3d:0354 (reader findings) and army-hq:0135, us-2c-1d
 - Context: the probe over the three groups (a null page, or a note saying 'not held', 'no PDF', 'text layer only', 'archive host is refused') found, besides the lines above, six more lines of us-2c-2d3d whose volumes are not held: 0232, 0233, 0234, 0237, 0262, 0291.
 - Position taken under the delegation (reversible): 0232, 0233, 0234 and 0291 cite 'Massachusetts Soldiers, Sailors, and Marines in the Civil War' (1931) vol. 2, 0237 cites Michigan in the War (1882) and the Official Army Register of the Volunteer Force, Michigan, and 0262 cites the Official Roster of the Soldiers of the State of Ohio: none of those volumes is among the 318 held PDFs, so their sentences ('a text layer; no scan of the volume is held') are true and stay, and the open gap of 0291 (the digit 2 or 3 of the day of Wass's wound) stays open. No line was lowered or removed.
 - Basis: Law cl. 4, 6, 7.
+
+### DEC-SCANAPPLYB-H-FIX-CROPS. Three note-reading crops of batch H widened to the passage their descriptions state
+- Context: a second reader found that the descriptions of fp10sbh-us-cav-0273-p167-armed, fp10sbh-us-cav-0277-p294-sabre and fp10sbh-us-cav-0299-p287-platoons claimed words outside the crop boxes (0273: 'eral Buford's Division', crop ends at 'Gen-'; 0277: the Regular Brigade sentence, crop begins at 'ported by the First Cavalry'; 0299: 'obliged to break by fours ... black-thorn shrubs', crop ends at 'coming on a fence, was'). Re-read on the 300 dpi pages (Gracey pdf page 173, Rodenbough pdf pages 318 and 311): confirmed. The words the lines quote were inside the old crops, so no line value was wrong.
+- Position taken under the delegation (reversible): the three crops were re-cut wider (boxes 100,795,1110,1330; 195,835,1600,1462; 100,2105,1710,2400), their sha256 and descriptions rewritten from the crops, line-end breaks stated. No evidence line, image_read or CROPTOKENS entry changed (fp10/fix/APPLIED-SB-H-FIX.md, .jsonl).
+- Basis: Law cl. 4 (DEC-FP9FIX-NOTEREAD).
+
+### DEC-SCANAPPLYB-H-FIX-SCANS. Two notes of library/acquired-scans.json corrected (Lang, Rodenbough)
+- Context: the Lang record called leaf 208 / p. 164 'the Sixth West Virginia Cavalry at Hunterstown and Round Top', the Rodenbough record called leaf 312 / p. 288 'the charge of the Second at Fairfield' and read it against us-cav:0277. On the scans p. 163-164 are the Regimental History of the First West Virginia Cavalry; p. 288 is the charge of the Second at Beverly Ford (9 June), p. 290 holds the dispatch of 9 June (0278-0280) and 0277 is on p. 294 (leaf 318).
+- Position taken under the delegation (reversible): both notes say what the pages print. The edition note of qc25/ACQUIRE-2026-12-24-B.md section E contains nothing on these lines that conflicts.
+- Basis: Law cl. 4.
+
+### DEC-SCANAPPLYB-H-FIX-ASOF. us-cav:0299: the day of the as_of has no as_of_basis, and none can be added; recorded as a limitation, not changed
+- Context: the second reader noted that as_of 1863-06-09 carries no as_of_basis because the day is printed on p. 285 and in the dispatch of p. 290, not beside the p. 288 passage. In the text layer those lie 7,315 and 9,448 characters from the quote; rule AS_OF_BASIS lets a plain text lie at most 6,000 characters away.
+- Position taken under the delegation (reversible): no as_of_basis and no waiver is added; the note of the line already names both printings of the day and says that the passage's page prints none. The day is the one the chapter prints (p. 285) and the dispatch dateline prints (p. 290). No tier, as_of or quote changed.
+- Basis: Law cl. 4, 7.
