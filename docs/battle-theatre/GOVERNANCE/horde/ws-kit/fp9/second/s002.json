@@ -1,0 +1,204 @@
+[
+ {
+  "id": "us-3c-1d:0002",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0002",
+   "unit_id": "us-3c",
+   "field": "commander",
+   "value": {
+    "name": "Daniel E. Sickles",
+    "rank": "Major General",
+    "rank_printed": "Maj. Gen.",
+    "order": 1,
+    "role": "commanding the corps"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 159,
+   "offset": 546684,
+   "quote": "THIRD ARMY CORPS. Maj. Gen. Daniel E. Sickles. Maj. Gen. David B. Birney.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 183,
+    "dpi": 170
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"Maq. (}en.\" and \"Birnet\"; the scan (p. 159) reads \"Maj. Gen.\" and \"Birney\"."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0002",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "ocr_corrected quote whose corrected tokens include the rank \"Maq. (}en.\" -> \"Maj. Gen.\" that value.rank/rank_printed state, but the line carries only an image block of 170 dpi, no image_read and no 300 dpi crop (the sibling us-3c-1d:0003, same quote, carries the 300 dpi crop). The scan reading itself is right (Maj. Gen. Daniel E. Sickles).",
+    "proposed_correction": "Give the line an image_read with the 300 dpi crop (as 0003) or cut the quote to the unit and name so that no stated token is corrected.",
+    "source_passage_evidence": "Layer at 546684 \"Maq. (}en. Daniel E. Sickles.\"; scan p. 159 prints \"Maj. Gen. DANIEL E. SICKLES.\""
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0046",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0046",
+   "unit_id": "us-3c-art-1njb",
+   "field": "roster",
+   "value": {
+    "designation": "New Jersey Light, 2d Battery",
+    "kind": "battery",
+    "place": "Artillery Brigade, Third Army Corps",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 161,
+   "offset": 550234,
+   "quote": "New Jersey Light, 2d Battery:",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 185,
+    "dpi": 300
+   },
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle. The table gives the battery as a member of the artillery brigade of the corps and does not state whether it was engaged. The OCR misreads the row; the corrected quote was read from the scan (p. 161). The table prints 'New Jersey Light, 2d Battery'; that it is Battery B of the 1st New Jersey Light Artillery is printed by Hunt (OR27-1-R028 p. 235: 'Clark (B, First New Jersey, six 10-pounders)').",
+   "anchor": [
+    {
+     "text": "Capt. A. JuDSON Clark.",
+     "offset": 550206
+    }
+   ],
+   "image_read": {
+    "pdf_page": 185,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+    "pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-corps-0046.png",
+     "sha256": "bcea3be884a3b32c8a70b16961c619e8e93ba22c870d63504810005e9d3ff30b",
+     "box": [
+      341,
+      375,
+      842,
+      464
+     ]
+    },
+    "ocr_reading": "New .Jersey Light, 3d Battery:",
+    "printed_reading": "New Jersey Light, 2d Battery:",
+    "changes": [
+     {
+      "ocr": ".Jersey",
+      "printed": "Jersey"
+     },
+     {
+      "ocr": "3d",
+      "printed": "2d"
+     }
+    ]
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0046",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "Note says only \"The OCR misreads the row\" without naming the layer's and the scan's reading; the layer prints \"New .Jersey Light, 3d Battery:\" and the scan prints \"New-Jersey Light, 2d Battery:\" with a short mark joining New and Jersey (the quote drops it; the image_read changes list calls the layer's mark a speck). Value, tier, page 161 and the Hunt R028 p. 235 sentence are right.",
+    "proposed_correction": "Note should read: the layer prints \".Jersey\" and \"3d\", the scan \"Jersey\" (a mark between New and Jersey, not a letter) and \"2d\".",
+    "source_passage_evidence": "p. 161 render; Hunt R028 p. 235 \"Clark (B, First New Jersey, six 10-pounders)\" verified in the layer."
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0014",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0014",
+   "unit_id": "us-5c-1d-vincent",
+   "field": "roster",
+   "value": {
+    "designation": "Third Brigade, First Division, Fifth Army Corps",
+    "kind": "brigade",
+    "place": "First Division",
+    "engaged": "not_stated",
+    "detail": "Read from the table entries that follow the heading (each regiment has its own line in this group), not from the quoted words: 20th Maine, 16th Michigan, 44th New York, 83d Pennsylvania."
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 161,
+   "offset": 551527,
+   "quote": "Col. Strong Vincent: Col. James C. Rice.",
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle.",
+   "anchor": [
+    {
+     "text": "Col. James Gwyn. Third Brigade.",
+     "offset": 551487
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0014",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "fidelity",
+    "what_is_wrong": "Quote keeps the text layer's colon after \"Vincent\"; the scan (OR27-1 p. 161, 300 dpi) prints a full stop: \"Col. STRONG VINCENT.\" / \"Col. JAMES C. RICE.\" The note is silent about the changed punctuation (a layer misprint kept in a quote with a silent note; no note reading or sentence names layer and scan).",
+    "proposed_correction": "Quote \"Col. Strong Vincent. Col. James C. Rice.\" (offset kept), or keep the layer quote and add a note sentence: the layer prints \"Vincent:\" for the printed \"VINCENT.\"; value, tier, page 161 and unit unchanged.",
+    "source_passage_evidence": "Layer at 551527: \"Col. Strong Vincent: \\nCol. James C. Rice.\"; 300 dpi render of pdf page 185 shows \"Col. STRONG VINCENT.\" with a full stop."
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0007",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0007",
+   "unit_id": "us-5c-3d",
+   "field": "roster",
+   "value": {
+    "designation": "Third Division, Fifth Army Corps",
+    "kind": "division",
+    "place": "Fifth Army Corps",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 162,
+   "offset": 553197,
+   "quote": "THIED DIVISION.* Brig. Gen. Samuel W.",
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle. The OCR reads \"THIED\"; the scan reads \"THIRD\" (note reading fp7r-or27p1-p162-third-division; the anchor, the heading of the Third Division of the Second Corps on p. 158, is the comparator for that reading and says nothing of this unit). The heading prints no name for the division: the name Pennsylvania Reserves, which is therefore not in the designation, is read from the regiments the table lists under it ('1st Pennsylvania Reserves' to '13th Pennsylvania Reserves', p. 162), and 'Fifth Army Corps' is the heading of the table on p. 161, which continues on p. 162.",
+   "anchor": [
+    {
+     "text": "Emerson L. BickneU. THIRD division. Brig. Gen. Alexander",
+     "offset": 544878
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0007",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "dropped-fact",
+    "what_is_wrong": "The quote carries the asterisk of \"THIRD DIVISION.*\" but neither value.detail nor the note records the footnote the scan prints on p. 162: \"* Joined corps June 28. The Second Brigade left in the Department of Washington,\" (a true datum on the division printed beside the quoted heading, dropped; the sibling rows and us-6c:0007 do record their footnotes).",
+    "proposed_correction": "Add the footnote to value.detail / note (Joined corps June 28; Second Brigade left in the Department of Washington).",
+    "source_passage_evidence": "Scan p. 162 bottom; layer at ~555371 \"* Joined corps June 28. The Second Brigade 1 eft in the Department of Washington,\"."
+   }
+  ]
+ }
+]
