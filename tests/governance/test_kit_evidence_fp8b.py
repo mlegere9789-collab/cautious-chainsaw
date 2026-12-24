@@ -55,9 +55,9 @@ class LiveGroups(unittest.TestCase):
                         o = json.loads(l)
                         for c, _m in Q.line_findings(o):
                             hits.append((o['id'], c))
-        # the two error rules hold no hit; the warning rule holds us-art-corps:0278 (a line of another lane)
+        # the two error rules hold no hit; the warning rule held us-art-corps:0278 (a line of lane A) until lane A anchored the sentence 'In this engagement, or artillery duel' (FP8 lane A): no hit now, to be promoted
         self.assertEqual(sorted(h for h in hits if h[1] not in Q.FP8B_WARNING_CODES), [])
-        self.assertEqual(sorted(h[0] for h in hits if h[1] in Q.FP8B_WARNING_CODES), ['us-art-corps:0278'])
+        self.assertEqual(sorted(h[0] for h in hits if h[1] in Q.FP8B_WARNING_CODES), [])
 
 
 if __name__ == '__main__':
