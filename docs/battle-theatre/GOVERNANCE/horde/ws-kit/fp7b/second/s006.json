@@ -1,0 +1,194 @@
+[
+ {
+  "id": "cs-rodes:0044",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0044",
+   "unit_id": "cs-2c-rodes-iverson-23nc",
+   "field": "commander",
+   "value": {
+    "name": "William H. Johnston",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 2
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 287,
+   "offset": 1097972,
+   "quote": "23d North Carolina : :j: Col. D. H. Cliristie. Capt. William H. Johnston.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The 23d North Carolina is marked with a double dagger; the footnote (p. 287) says Colonel Christie, Lieut. Col. R. D. Johnston, Maj. C. C. Blacknall and the senior captain (Abner D. Peace) were reported as wounded early in the fight, July 1. The text layer of the row prints the name as Williaui H. Jolmston; the scan page (printed page 287) reads Capt. William H. Johnston under the 23d North Carolina, so the name is read from the scan and the line is inferred. The text layer prints \"Williaui\" for \"William\" and \"Jolmston\" for \"Johnston\"; the corrected quote is the reading of the scan, except that it keeps the layer's \"Cliristie\" for \"Christie\", a name that the line does not state.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 293,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 293,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+    "pdf_sha256": "fc7939064160129461ba31ab152fceb3dc2ea458c6025d441da8edee1db2519c",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0044.png",
+     "sha256": "71ceb9860bbb8fa8f6868375a929486f8d7a53b9c1d00bf2a19202d66dec78b0",
+     "box": [
+      134,
+      730,
+      1500,
+      817
+     ]
+    },
+    "ocr_reading": "23d North Carolina : :j: Col. D. H. Cliristie. Capt. Williaui H. Jolmston.",
+    "printed_reading": "23d North Carolina : :j: Col. D. H. Cliristie. Capt. William H. Johnston.",
+    "changes": [
+     {
+      "ocr": "Williaui",
+      "printed": "William",
+      "kind": "name"
+     },
+     {
+      "ocr": "Jolmston.",
+      "printed": "Johnston.",
+      "kind": "name"
+     }
+    ]
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0044",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_layer_mark_in_scan_mouth",
+    "what_is_wrong": "The note says 'the corrected quote is the reading of the scan, except that it keeps the layer's \"Cliristie\"'. The quote and image_read.printed_reading also keep the layer's ': :j:' where the scan prints ':\u2021' (a colon and a double dagger); the note does not say so (0041 and 0043 do). The stored crop (box y 730-817) shows only the Christie and Johnston lines, not the '23d North Carolina' row that opens the quote. The tier inferred rests on 'the name is read from the scan', yet the same-pattern lines cs-cav:0041/0045 (quote holds unit and corrected name) are documented.",
+    "proposed_correction": "Add to the note that the layer prints ': :j:' for the scan's ':\u2021' and that the quote keeps it; widen the crop to include the 23d North Carolina row (box y from about 690); reconsider tier (documented if the corrected quote ties unit and man, as for cs-cav:0041).",
+    "source_passage_evidence": "Scan p. 287: '23d North Carolina :\u2021' / 'Col. D. H. Christie.' / 'Capt. William H. Johnston.'; footnote \u2021 read; layer 'Williaui' 'Jolmston' 'Cliristie' ': :j:'."
+   }
+  ]
+ },
+ {
+  "id": "cs-anderson:0035",
+  "line": {
+   "type": "evidence",
+   "id": "cs-anderson:0035",
+   "unit_id": "cs-3c-anderson-wright",
+   "field": "commander",
+   "value": {
+    "name": "A. R. Wright",
+    "rank": "Brigadier General",
+    "rank_printed": "Brig. Gen.",
+    "order": 3
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 288,
+   "offset": 1101127,
+   "quote": "Brig. Gen. A. R. Wright.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 294,
+    "dpi": 130
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The corrected quote is the reading of the scan (p. 288); the text layer prints \"WElfiHT.\" for \"Wright.\" (and \"Weight.\" for the same name in the heading of the brigade just before)."
+  },
+  "first_readings": [
+   {
+    "id": "cs-anderson:0035",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "image_read_missing_name",
+    "what_is_wrong": "ocr_corrected quote corrects the layer's 'WElfiHT.' to the name 'Wright.' that the value states, with no image_read and no 300 dpi crop (image block dpi 130). Scan content is right: third row under Wright's Brigade on p. 288 prints 'Brig. Gen. A. R. WRIGHT.' (order 3 after Wright and Col. William Gibson).",
+    "proposed_correction": "Add image_read (300 dpi crop of p. 288, pdf 294, third row of the Wright's Brigade heading block) with the name change WElfiHT -> Wright and the scan-record entry.",
+    "source_passage_evidence": "Scan p. 288: Wright's Brigade block prints 'Brig. Gen. A. R. WRIGHT.' / 'Col. WILLIAM GIBSON.' / 'Brig. Gen. A. R. WRIGHT.'; third row is this line; layer 'WElfiHT.'."
+   }
+  ]
+ },
+ {
+  "id": "cs-heth:0034",
+  "line": {
+   "type": "evidence",
+   "id": "cs-heth:0034",
+   "unit_id": "cs-3c-heth-archer-5albn",
+   "field": "roster",
+   "value": {
+    "designation": "5th Alabama Battalion",
+    "kind": "battalion",
+    "place": "Archer's brigade",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 289,
+   "offset": 1102921,
+   "quote": "5th Alabama Battalion, Maj. A. S. Van de Graaff.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 295,
+    "dpi": 130
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The corrected quote is the reading of the scan (p. 289); the text layer prints \"5tli\" for \"5th\" and \"GraafC\" for \"Graaff.\"."
+  },
+  "first_readings": [
+   {
+    "id": "cs-heth:0034",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "image_read_missing_ordinal",
+    "what_is_wrong": "ocr_corrected quote corrects the ordinal '5tli' to '5th' (and 'GraafC' to 'Graaff.'), but the line carries no image_read and no 300 dpi crop (image block says dpi 130). The scan content is right: p. 289 prints '5th Alabama Battalion, Maj. A. S. Van de Graaff.'",
+    "proposed_correction": "Add image_read (300 dpi crop of p. 289, pdf 295, box about x 780-1410, y 545-615 of the page; the old crop cs-heth-0034.png exists in digit-reads) with the ordinal change 5tli -> 5th and the scan-record entry.",
+    "source_passage_evidence": "Scan p. 289: '5th Alabama Battalion, Maj. A. S. Van de Graaff.' under Third Brigade (Archer); layer '5tli' 'GraafC'."
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0095",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0095",
+   "unit_id": "CS.CAV.MCNEILL",
+   "field": "roster",
+   "value": {
+    "designation": "Virginia Partisan Rangers (McNeill)",
+    "kind": "company",
+    "place": "Imboden's command",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 291,
+   "offset": 1108503,
+   "quote": "Virginia Partisan Rangers, Capt. Jolm H. McNeOl.",
+   "note": "The organization table prints the units of the cavalry and their commanders; its heading prints 'at the battle of Gettysburg, July 1-3' (without the year) and its footnotes mark Robertson (commanded his own and W. E. Jones' brigade) and the 1st Maryland Battalion (serving with Ewell's corps). The OCR of this page misprints some names and the order of its two columns; the scan was read for each line. The OCR prints Jolm and McNeOl for John and McNeill.",
+   "waive_rules": {
+    "TIER_UNIT": "the quote prints the company's own designation, Virginia Partisan Rangers, which is the unit; the plan's name of the unit is 'McNeill's Partisan Rangers' with the search term 'printed', which the name rule cannot match against the printed designation (DEC-FP7P-WAIVERTEXT)"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0095",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "name_not_in_quote_no_crop",
+    "what_is_wrong": "The roster value states 'Virginia Partisan Rangers (McNeill)' while the quote keeps the layer's 'McNeOl' (and 'Jolm'); only the note carries the scan's spelling and the line has no image_read crop, whereas the sibling 0096 corrects the same row with a 300 dpi crop. Scan content is right ('Capt. John H. McNeill.').",
+    "proposed_correction": "Correct the quote with image_read as in 0096, or drop the spelling McNeill from the designation.",
+    "source_passage_evidence": "Scan p. 291: 'Virginia Partisan Rangers, Capt. John H. McNeill.' under Imboden's Command; layer 'Jolm' 'McNeOl' named in the note."
+   }
+  ]
+ }
+]
