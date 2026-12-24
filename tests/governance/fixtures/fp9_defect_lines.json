@@ -1,0 +1,842 @@
+{
+ "same_words": [
+  {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0200",
+   "unit_id": "us-art-reserve-mcgilvery-pac",
+   "field": "strength",
+   "value": {
+    "low": 105,
+    "high": 105,
+    "men": "officers_and_men",
+    "officers": 5,
+    "enlisted": 100,
+    "scope": "consolidated Batteries C and F",
+    "text_figure": "5 officers and 100 men"
+   },
+   "basis": "effective_total",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "PA-GB-1914-v2",
+   "report_id": "PA2-S036",
+   "printed_page": 1157,
+   "offset": 1779545,
+   "quote": "Effective strength at Gettysburg (consolidated Battery C and F), 5 officers and 100 men",
+   "note": "Pennsylvania at Gettysburg, a letter of the Adjutant General quoted for Battery C (the letter for Battery F gives the same words); the figure is for the consolidated battery. The quote names the consolidated Battery C and F, and the anchor Battery C, Pennsylvania Light Artillery, but the letter prints no day: as_of is the days of the battery's action in its own report (OR27-1-R323, pp. 889 to 890: 'in action of the 2d instant'; 'At about 5 a. m. July 3'), so the line is inferred.",
+   "waive_numbers": "105 is 5 officers plus 100 men",
+   "anchor": [
+    {
+     "text": "relative   to   Battery    \"C,\"    Pennsylvania \nLight  Artillery,",
+     "offset": 1779176
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0201",
+   "unit_id": "us-art-reserve-mcgilvery-paf",
+   "field": "strength",
+   "value": {
+    "low": 105,
+    "high": 105,
+    "men": "officers_and_men",
+    "officers": 5,
+    "enlisted": 100,
+    "scope": "consolidated Batteries C and F",
+    "text_figure": "5 officers and 100 men"
+   },
+   "basis": "effective_total",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "PA-GB-1914-v2",
+   "report_id": "PA2-S036",
+   "printed_page": 1159,
+   "offset": 1783187,
+   "quote": "Effective strength at Gettysburg (consolidated Battery C and F). Five officers and 100 men",
+   "note": "Pennsylvania at Gettysburg, the letter of the Adjutant General quoted for Battery F (the letter for Battery C gives the same figure in the same words); the figure is for the consolidated battery. The quote names Batteries C and F by letter, and the anchor Battery F, Pennsylvania Light Artillery (the arm and the state are those of the letter's heading), but the letter prints no day: as_of is the days of the battery's action in its own report (OR27-1-R323, pp. 889 to 890: 'in action of the 2d instant'; 'At about 5 a. m. July 3'), so the line is inferred.",
+   "waive_numbers": "105 is 5 officers plus 100 men",
+   "anchor": [
+    {
+     "text": "relative to Battery F, Pennsylvania Light Artillery",
+     "offset": 1783015
+    }
+   ]
+  }
+ ],
+ "basis_total": [
+  {
+   "type": "evidence",
+   "id": "cs-cav:0190",
+   "unit_id": "cs-cav-div",
+   "field": "strength",
+   "value": {
+    "low": 10292,
+    "high": 10292,
+    "men": "officers_and_men",
+    "scope": "cavalry of the army, return of 31 May 1863",
+    "officers": 756,
+    "enlisted": 9536,
+    "text_figure": "Cavalry 9,536 756 10,292"
+   },
+   "basis": "present_for_duty",
+   "tier": "inferred",
+   "as_of": "1863-05-31",
+   "source_id": "SHSP-05",
+   "report_id": null,
+   "printed_page": 241,
+   "offset": 739854,
+   "quote": "Cavalry 9,536 756 10,292",
+   "note": "Same line of Taylor's table: total 10,292 (756 officers and 9,536 men).",
+   "anchor": [
+    {
+     "text": "Strength of the Army of Northern Virginia, May 31st, 1863.",
+     "offset": 739230
+    }
+   ],
+   "waive_rules": {
+    "QUOTE_NAMES_UNIT": "the quote is the row 'Cavalry 9,536 756 10,292' of Taylor's table, whose label names the cavalry of the army, which is the unit; the plan's name 'Cavalry Division' shares no token with the single label beyond the arm"
+   }
+  }
+ ],
+ "place": [
+  {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0327",
+   "unit_id": "US.MN_CO_L",
+   "field": "roster",
+   "value": {
+    "designation": "2d Company Minnesota Sharpshooters (Company L, 1st Minnesota)",
+    "kind": "company",
+    "place": "First Brigade, Second Division, Second Army Corps (attached to the 1st Minnesota)",
+    "engaged": "not_stated",
+    "detail": "known as Company L of the 1st Minnesota"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1862-09-02",
+   "source_id": "MN-1ST-1916",
+   "report_id": null,
+   "offset": 354210,
+   "quote": "Capt. W. F. Russell's Company of the Second Minnesota Sharpshooters - known as Company L, First Minnesota - had been attached to the Regiment since Fair Oaks",
+   "note": "History of the First Minnesota (1916): the identity of the company named in the footnote of the organization table. The same book calls it \"Captain Berger's (formerly Russell's) Second Minnesota Sharpshooters (attached to the First Minnesota and often called Company L)\" at Gettysburg. The quote names the company ('Capt. W. F. Russell's Company of the Second Minnesota Sharpshooters - known as Company L, First Minnesota'). The line is inferred because its day comes from other passages of the same chapter: the sentence says the company 'was present at Flint Hill', and the book dates Flint Hill to Tuesday, Sept. 2 ('The regiment spent Tuesday, Sept. 2 ... in camp near Chantilly'; Stuart's report printed just before the quote: 'The next day, (Sept. 2) ... Flint Hill'). The year 1862 is not printed in those sentences. The quote writes each dash of the passage as a spaced hyphen (a normalisation: the checker matches dashes and hyphens alike); no word or figure differs.",
+   "printed_page": 178
+  }
+ ],
+ "apostrophe": [
+  {
+   "type": "evidence",
+   "id": "cs-heth:0001",
+   "unit_id": "cs-3c-heth",
+   "field": "roster",
+   "value": {
+    "designation": "Heth's division",
+    "kind": "division",
+    "place": "Third Army Corps",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 289,
+   "offset": 1102073,
+   "quote": "HETH S DIVISION. Maj. Gen. Henry Heth.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle."
+  },
+  {
+   "type": "evidence",
+   "id": "cs-pickett:0004",
+   "unit_id": "cs-1c-pickett",
+   "field": "roster",
+   "value": {
+    "designation": "Pickett's division",
+    "kind": "division",
+    "place": "First Army Corps",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 284,
+   "offset": 1089134,
+   "quote": "PICKETT S DIVISION. Maj. Gen. George E. Pickett.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 290,
+    "dpi": 130
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The corrected quote is the reading of the scan (p. 284); the text layer prints \"Geii. Geoegr\" for \"Gen. George\"."
+  },
+  {
+   "type": "evidence",
+   "id": "cs-art-1c:0068",
+   "unit_id": "cs-1c-mclaws-cabell",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 8
+    },
+    "wounded": {
+     "total": 29
+    },
+    "missing": {},
+    "total": 37,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "artillery battalion",
+    "row": [
+     8,
+     29,
+     null,
+     37
+    ],
+    "row_columns": [
+     "killed",
+     "wounded",
+     "missing",
+     "aggregate"
+    ],
+    "label_read": "Total (Artillery Battalion)"
+   },
+   "basis": "corrected_return",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R427",
+   "printed_page": 338,
+   "offset": 1265392,
+   "quote": "Manly 's (North Carolina) battery Total",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 344,
+    "dpi": 250
+   },
+   "note": "The Addenda compilation (columns killed, wounded, captured or missing, aggregate). Its preface says that where the sum of the regimental losses does not tally with the brigade totals, the difference is due to disagreement between the detailed statement of the medical director, Surg. L. Guild, and the numbers reported by the brigade and other superior commanders, that the grand total generally adopts the commanders' figures, and that the compilation can only be regarded as approximative. The four battery rows add to the battalion total: 1+4+2+1=8 killed; 6+14+3+6=29 wounded; 7+18+5+7=37. The page prints only the heading 'Artillery Battalion.' above the four battery rows of McLaws' division and no battalion name or commander; the battalion is Cabell's by the places of its four batteries in the organization table, so the unit is read from another passage and the line is inferred. The unit was not on the field on 1 July: Cabell's report has the battalion encamp 'a few miles from Gettysburg' on 1 July and, 'on July 2, moved up with the division' (OR27-2-R435 p. 375), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit.",
+   "conflict": {
+    "key": "cs-1c-mclaws-cabell|casualties|loss-1863-07-01_to_1863-07-03",
+    "alt": "A"
+   },
+   "anchor": [
+    {
+     "text": "Artillery BattaUon. Carlton's ((Georgia) battery (Troup Artillery) Fraser's (Georgia) battery (Pulaski .\\rtillery).",
+     "offset": 1265203
+    }
+   ],
+   "waive_rules": {
+    "QUOTE_NAMES_UNIT": "the page prints only the heading 'Artillery Battalion.' above the battery rows of McLaws' division and no battalion name or commander; the battalion is Cabell's by the places of its batteries in the organization table, which is another report, so no anchor on this page can carry the name"
+   }
+  }
+ ],
+ "colon": [
+  {
+   "type": "evidence",
+   "id": "us-5c:0014",
+   "unit_id": "us-5c-1d-vincent",
+   "field": "roster",
+   "value": {
+    "designation": "Third Brigade, First Division, Fifth Army Corps",
+    "kind": "brigade",
+    "place": "First Division",
+    "engaged": "not_stated",
+    "detail": "Read from the table entries that follow the heading (each regiment has its own line in this group), not from the quoted words: 20th Maine, 16th Michigan, 44th New York, 83d Pennsylvania."
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 161,
+   "offset": 551527,
+   "quote": "Col. Strong Vincent: Col. James C. Rice.",
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle.",
+   "anchor": [
+    {
+     "text": "Col. James Gwyn. Third Brigade.",
+     "offset": 551487
+    }
+   ]
+  }
+ ],
+ "stray": [
+  {
+   "type": "evidence",
+   "id": "us-6c:0094",
+   "unit_id": "us-6c-3d-wheaton-62ny",
+   "field": "commander",
+   "value": {
+    "name": "Theodore B. Hamilton",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "order": 2,
+    "role": "lieutenant colonel; listed second under the regiment"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 163,
+   "offset": 557255,
+   "quote": "62d New York : Col. David J. Nevin. \" Lieut. Col. Theodore B. Hamilton.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 187,
+    "dpi": 150
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"NeVin\" and \"Tlieodore\"; the scan (p. 163) reads Nevin and Theodore."
+  },
+  {
+   "type": "evidence",
+   "id": "army-hq:0044",
+   "unit_id": "default.confederate.cavalry",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "English Enfield carbines",
+      "weapon_id": null,
+      "share": "some"
+     },
+     {
+      "printed": "a carbine made in Richmond, like a short Springfield rifle, made to sling",
+      "weapon_id": "richmond_carbine",
+      "share": "some"
+     },
+     {
+      "printed": "long rifles slung across the shoulders",
+      "weapon_id": null,
+      "share": "some"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-01-01/1863-12-31",
+   "source_id": "army-hq:0006",
+   "report_id": null,
+   "printed_page": 295,
+   "offset": 687492,
+   "quote": "Some of their regiments had English Enfield carbines, and some were'' armed with a carbine made in Richmond, like a short Springfield rifle, made to sling; while some had long rifles slung across the shoulders",
+   "note": "Crowninshield, a Union officer, describes the Confederate cavalry's arms in general in a chapter of 1891 recollections; it is not dated to July 1863 and is a northern observer's statement, so the line is inferred. The sentence has three kinds of arms: English Enfield carbines, a carbine made in Richmond like a short Springfield rifle made to sling, and long rifles slung across the shoulders; the sentence before it prints: They had sharpshooter companies in a regiment, often two, while the balance of the companies was armed with pistols and sabres (p. 295). No date is given in the source; the year 1863 is an inferred window (the year of the battle), not a date the text states."
+  }
+ ],
+ "ocr_token": [
+  {
+   "type": "evidence",
+   "id": "us-5c:0269",
+   "unit_id": "us-5c-1d-sweitzer-62pa",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "new Chasseur uniforms",
+      "item_id": null,
+      "share": "all",
+      "note": "the passage names the uniform as a whole, not a garment"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-12-21",
+   "source_id": "us-5c:0219",
+   "report_id": null,
+   "offset": 205820,
+   "quote": "Volunteers appeared for the first time in their new Chasseur uniforms, and were each presented with a stand oi colors.",
+   "note": "Parker (1887), of a review of the division in the winter of 1861-62 near Washington: \"The Sixty-second and Eighty-third Pennsylvania Volunteers appeared for the first time in their new Chasseur uniforms\" (a page heading of the book falls between \"Pennsylvania\" and \"Volunteers\" and is left out of the quote). The text prints \"Dec. 21, Porter's division ... were reviewed\" directly before the sentence; the year is not printed with the day and is read from the narrative (winter camp of 1861-62, Christmas 1861 described earlier, Secretary Cameron present), so the day is an inference and the line is inferred (the entries of Jan. 2 and Feb. 10 printed before it are out of order). Judson names the 83d's uniform \"that of the Chasseur de Vincennes\". The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+  },
+  {
+   "type": "evidence",
+   "id": "us-1c:0724",
+   "unit_id": "us-1c-3d-stannard-13vt",
+   "field": "detachment",
+   "value": {
+    "companies_absent": [],
+    "strength_includes_detachment": null,
+    "attached": "the Vermont brigade under General Stannard (12th to 16th Regiments) 'reported to me about twilight' on 1 July; the Twelfth and Fifteenth were to guard the wagon train; the remaining regiments, the 13th among them, stood in line with Sickles' troops on the night of the 1st",
+    "detail": "on the evening of 1 July the general resumed command of the Third Division; the brigade reported to him about twilight of the same day; the regiments other than the Twelfth and Fifteenth joined him the next morning"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R029",
+   "printed_page": 258,
+   "offset": 872573,
+   "quote": "on the evening of July 1, 1 resumed command of the Third Division of the First Corps, consisting of Rowley's and Dana's brigades. A third brigade of Vermont troops, under General Stannard, also reported to me about twilight ot the same day. It consisted of the Twelfth, Thirteenth, Fourteenth, Fifteenth, and Sixteenth Regiments. The Twelfth and Fifteenth had been directed to act as a guard to the wagon train.",
+   "conflict": {
+    "key": "us-1c-3d-stannard-13vt|detachment|arrival",
+    "alt": "E"
+   },
+   "note": "Doubleday's report (R029): 'about twilight' on the evening of 1 July for the brigade, and 'They joined me the next morning' for the remaining regiments, the 13th among them (anchor); the hour is not given in figures; alternatives A to D are the others of the set.",
+   "anchor": [
+    {
+     "text": "The Fifteenth came up the next morning, but was again ordered back for the same purpose. The remaining regiments, having marched with General Sickles' troops through some mistake, were placed in the same line with them on the night of the 1st. They joined me the next morning",
+     "offset": 873057
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0447",
+   "unit_id": "us-2c-3d-smyth-108ny",
+   "field": "strength",
+   "value": {
+    "low": 200,
+    "high": 200,
+    "men": "not_stated",
+    "text_figure": "Number engaged, 200"
+   },
+   "basis": "taken_into_action",
+   "tier": "documented",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S022",
+   "printed_page": 780,
+   "offset": 964964,
+   "quote": "108th N. Y. INFTY occupied thts POSITION July 2 & 3, 1863, SUPPORTING Battery I, ist U. S. Art. During the artillery duel on the afternoon of july 3, it sustained a terrific fire without being able to return a shot. Number engaged, 200.",
+   "note": "New York at Gettysburg, vol. 2: the inscription of the regiment's monument; it agrees with the figure of the dedication address (NY-GB-1900-v2 p. 783)."
+  },
+  {
+   "type": "evidence",
+   "id": "us-12c:0292",
+   "unit_id": "us-12c-1d-mcdougall-123ny",
+   "field": "dress",
+   "kit_field": "pack_state",
+   "value": {
+    "items": [
+     {
+      "printed": "heavy loads on the march to Fairfax Court House on one of the hottest days ever experienced by the regiment while on a march: clothing, tent, knapsack, haversack, canteen, coffee, kettle, gun and accoutrements, ammunition, etc.",
+      "item_id": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-06-15",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S027",
+   "printed_page": 854,
+   "offset": 1179857,
+   "quote": "It wav one of the hottest days ever experienced by the regiment while on a march. Ihe rnen carried heavy loads v.;th them. — clothing, rent, knapsack, haversack, ranleen, '.offee, rettl';. jn:n and accoutrement*, ammuni'ion. etc",
+   "note": "New York at Gettysburg (vol. 2), the account of the 123rd New York: the regiment stayed at Dumfries until about 3 o'clock the next morning, the 15th, and took up the march for Fairfax Court House; 'It was one of the hottest days ever experienced by the regiment while on a march. The men carried heavy loads with them', and the list that follows names clothing, tent, knapsack, haversack, canteen, coffee, kettle, gun and accoutrements, ammunition. The text layer damages the sentence and the list ('v.;th', 'rent', 'ranleen', 'rettl'): the quote keeps the layer's words, and the list of the value is the one the scan of p. 854 prints. The passage names the 15th, and the account places it in June (the march of the Twelfth Corps from Stafford). The page goes on: \"Many received a sunstroke that day, and some died.\"",
+   "anchor": [
+    {
+     "text": "the next moining, the 15th",
+     "offset": 1179746
+    },
+    {
+     "text": "took up their line of m^rrh for Fairfax Coun House.",
+     "offset": 1179795
+    }
+   ],
+   "waive_rules": {
+    "PRINTED_NAMES": "The text layer of this page prints the place in the anchor as 'Fairfax Coun House' (the t of Court lost; the line is entirely damaged, 'm^rrh' for march); the scan (p. 854) prints Fairfax Court House."
+   }
+  },
+  {
+   "type": "evidence",
+   "id": "us-1c:0701",
+   "unit_id": "us-1c-3d-biddle-142pa",
+   "field": "strength",
+   "value": {
+    "low": 0,
+    "high": 100,
+    "men": "not_stated",
+    "text_figure": "less than a hundred were in rank",
+    "note": "Bates, One Hundred and Forty-second Regiment (printed p. 467): an upper bound only; about forty men who had been separated in the retreat rejoined before morning."
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "us-1c:0689",
+   "part": null,
+   "printed_page": 467,
+   "offset": 2602784,
+   "quote": "the remnant of the regiment was collected, and less than a hundred were in rank. About forty, who had become separated fiom the rest in the retreat, re-joined them before morning.",
+   "hedge": {
+    "word": "less than",
+    "bound": "upper"
+   },
+   "note": "The quote does not state a date; it is the remnant collected at the Cemetery after the retreat through the town and before the morning, with General Sickles's arrival as the first assurance, and the sentence 'In the action of the 2d, the regiment was not involved' follows, so as_of is 1 July 1863 (the evening and night). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+  },
+  {
+   "type": "evidence",
+   "id": "us-11c:0292",
+   "unit_id": "us-11c-2d-coster-154ny",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "the national colors of the regiment, carried off the field by a soldier of the 134th New York 'as it is told' (a similar mistake to Captain Cheney's)",
+      "item_id": null,
+      "share": null
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "waive_rules": {
+    "ASOF_REPORT_DAY": "the footnote names no day for the soldier of the 134th who carried off the colors; it is attached to the sentence on Capt. Cheney's escape from the stand of 1 July but prints no day itself, so as_of keeps the span of the battle"
+   },
+   "note": "New York at Gettysburg vol. 3, editor's footnote ([Ed.) at the foot of p. 1055, in the section of the 154th New York, to the sentence on Capt. Cheney's escape from the stand of 1 July: the national colors of the 154th were carried off by a soldier of the 134th New York, who was wounded. The footnote prefaces it with \"as it is told\" (hearsay) and names no day, so as_of is the battle; the State colors saved by Lieutenant Bird are the subject of the line of the regiment's State colors.",
+   "source_id": "NY-GB-1902-v3",
+   "part": null,
+   "report_id": "NY3-S009",
+   "printed_page": 1055,
+   "offset": 424585,
+   "quote": "as it is told, a soldier of the One hundred and thirty-fourth New York, by a similar mistake, carried oS the national colors of the One hundred and fifty-fourth, this soldier being wounded also",
+   "anchor": [
+    {
+     "text": "Capt. M. B. Cheney, on his way, came upon the National and State colors of the One hundred and thirty-fourth New York lying on the ground",
+     "offset": 423945
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0489",
+   "unit_id": "us-2c-2d-harrow-1mn",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "a new flag presented by the ladies of Minnesota, inscribed with the battles in which the regiment had been engaged",
+      "item_id": null,
+      "share": "all",
+      "note": "the type of flag (regimental colour or national) is not stated"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-04-02",
+   "source_id": "MN-1ST-1916",
+   "report_id": null,
+   "offset": 563935,
+   "quote": "A heavy guard was constantly kept out and picket duty along the river was kept up but under discomforts and difficulties. April 2 Governor Ramsey paid the Regiment a visit, and was enthusiastically welcomed. He brought , a new flag for the Regiment, presented by the ladies 5 of Minnesota and inscribed upon it were the battles jin which the First Minnesota had then been engaged.",
+   "note": "History of the First Minnesota (1916): Governor Ramsey brought the flag to the camp on the Rappahannock on 2 April 1863. The book does not say it was the flag carried at Gettysburg. The year 1863 is not printed in the quote or in an anchor; it is read from the history's own sequence (the campaign of 1863), so the line is inferred. The text layer prints a comma between \"brought\" and \"a new flag\"; the page prints no mark there, the sentence reads \"He brought a new flag\" (p. 283, 300 dpi, note reading fp8r3-us-2c-2d3d-0489-p283-brought); the quote keeps the layer's mark.",
+   "printed_page": 283
+  }
+ ],
+ "hyphen_dot": [
+  {
+   "type": "evidence",
+   "id": "us-1c:0587",
+   "unit_id": "us-1c-3d-biddle-121pa",
+   "field": "officer",
+   "value": {
+    "name": "Sterling",
+    "rank": "Captain",
+    "rank_printed": "Captains",
+    "role": "company",
+    "company": null,
+    "event": "wounded",
+    "note": "wounded while forming the men; no given name is printed"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R058",
+   "printed_page": 323,
+   "offset": 1114478,
+   "quote": "The officers made every possible effort to form their men, and Captains Ashworth and Sterling and Lieutenants Ruth and- Funk were all wounded.",
+   "anchor": [
+    {
+     "text": "One hundred and twenty-first Pennsylvania",
+     "offset": 1112710
+    },
+    {
+     "text": "Wednesday, July 1. On arriving at the top of the hill",
+     "offset": 1112887
+    }
+   ],
+   "note": "The report is that of Lieut. Col. Alexander Biddle, One hundred and twenty-first Pennsylvania (OR27-1-R058); the unit is named by an anchor, not by the quote, so the line is inferred."
+  }
+ ],
+ "share": [
+  {
+   "type": "evidence",
+   "id": "us-1c:0756",
+   "unit_id": "us-1c-1d-meredith-7wi",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "the color-bearer wounded as the regiment retired into the town, a charge of grape and canister shivering the flag-staff into a number of pieces",
+      "item_id": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R036",
+   "printed_page": 281,
+   "offset": 960128,
+   "quote": "Sergt. Daniel McDermott, color-bearer, who was severely wounded just as we were entering the town, retiring, by a charge of grape and canister, the same charge shivering the flag-staff into a number of pieces",
+   "note": "Report of the Seventh Wisconsin on 1 July: Sergeant Daniel McDermott, color-bearer, was severely wounded as the regiment was retiring into the town, the same charge of grape and canister shivering the flag-staff into a number of pieces. The words say that the regiment had a color-bearer and a staff on the day; they do not describe the flag.",
+   "anchor": [
+    {
+     "text": "Seventh Wisconsin",
+     "offset": 952960
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 949578,
+     "text": "owing report of the part taken by the Seventh Eegiment Wisconsin Volunteer Infantry, under my command, in the engagement at Gettysburg on July 1: We left our camp, on the road running from Emmitsburg to Gettysburg",
+     "context": {
+      "offset": 949493,
+      "text": "Volunteers, November 18, 1863. Sir: I have the"
+     }
+    }
+   ]
+  }
+ ],
+ "generic_corps": [
+  {
+   "type": "evidence",
+   "id": "us-2c-1d:0138",
+   "unit_id": "us-2c",
+   "field": "strength",
+   "value": {
+    "low": 10000,
+    "high": 10000,
+    "men": "officers_and_men",
+    "scope": "corps, in the action",
+    "text_figure": "about 10,000"
+   },
+   "basis": "estimate_in_report",
+   "tier": "documented",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R076",
+   "printed_page": 375,
+   "offset": 1315191,
+   "quote": "The strength of the corps in the action was about 10,000 officers and men.",
+   "note": "Hancock's report (OR27-1-R076 p. 375): \"about\", so the figure is an estimate; he gives the losses in the sentence before as 4,323. Hancock's report has the corps at Taneytown on 1 July, so the action is 2 to 3 July.",
+   "anchor": [
+    {
+     "text": "Roberts, One hundred and fortieth Pennsylvania Volunteers (on the 2d) ; Col.",
+     "offset": 1313675
+    },
+    {
+     "text": "Brig. Gen. John Gibbon, commanding Second Division,",
+     "offset": 1314150
+    },
+    {
+     "text": "During the action of the 3d, his conduct was such as to entitle him to promotion, and his character is such as to make this a proper method of rewarding his services.",
+     "offset": 1321077
+    }
+   ],
+   "hedge": {
+    "word": "about",
+    "bound": "approx"
+   }
+  },
+  {
+   "type": "evidence",
+   "id": "us-1c:0131",
+   "unit_id": "us-1c",
+   "field": "commander",
+   "value": {
+    "name": "Doubleday",
+    "rank": "Major General",
+    "rank_printed": "Maj. Gen.",
+    "order": 2,
+    "role": "commanding the First Corps on 1 July"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R032",
+   "printed_page": 266,
+   "offset": 903923,
+   "quote": "Major-General Doubleday, commanding the corps at that time, arrived on the ground about the time, or very soon after, General Reynolds fell, with the Second and Third Divisions.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 290,
+    "dpi": 150
+   },
+   "note": "Wadsworth, report of 4 July (the OCR prints command.ing). The organization table lists Doubleday first under the corps heading; its footnote says he commanded the corps on 1 July and that Newton superseded him.",
+   "anchor": [
+    {
+     "text": "On the morning of July 1, at 8 a.",
+     "offset": 901306
+    }
+   ]
+  }
+ ],
+ "tier_scan": [
+  {
+   "type": "evidence",
+   "id": "cs-rodes:0044",
+   "unit_id": "cs-2c-rodes-iverson-23nc",
+   "field": "commander",
+   "value": {
+    "name": "William H. Johnston",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 2
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 287,
+   "offset": 1097972,
+   "quote": "23d North Carolina : :j: Col. D. H. Cliristie. Capt. William H. Johnston.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The 23d North Carolina is marked with a double dagger; the footnote (p. 287) says Colonel Christie, Lieut. Col. R. D. Johnston, Maj. C. C. Blacknall and the senior captain (Abner D. Peace) were reported as wounded early in the fight, July 1. The text layer of the row prints the name as Williaui H. Jolmston; the scan page (printed page 287) reads Capt. William H. Johnston under the 23d North Carolina, so the name is read from the scan and the line is inferred. The text layer prints \"Williaui\" for \"William\" and \"Jolmston\" for \"Johnston\"; the corrected quote is the reading of the scan, except that it keeps the layer's \"Cliristie\" for \"Christie\" (a name that the line does not state) and the layer's \": :j:\" where the scan prints a colon and a double dagger.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 293,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 293,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+    "pdf_sha256": "fc7939064160129461ba31ab152fceb3dc2ea458c6025d441da8edee1db2519c",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0044.png",
+     "sha256": "8897162c6b15a74048fb9003c310e9297835acbb0ab517c63cccfe64ae25b173",
+     "box": [
+      770,
+      690,
+      1360,
+      790
+     ]
+    },
+    "ocr_reading": "23d North Carolina : :j: Col. D. H. Cliristie. Capt. Williaui H. Jolmston.",
+    "printed_reading": "23d North Carolina : :j: Col. D. H. Cliristie. Capt. William H. Johnston.",
+    "changes": [
+     {
+      "ocr": "Williaui",
+      "printed": "William",
+      "kind": "name"
+     },
+     {
+      "ocr": "Jolmston.",
+      "printed": "Johnston.",
+      "kind": "name"
+     }
+    ]
+   }
+  }
+ ],
+ "layer_only": [
+  {
+   "type": "evidence",
+   "id": "army-hq:0190",
+   "unit_id": "US.SUP.SUTLER",
+   "field": "roster",
+   "value": {
+    "designation": "sutlers",
+    "kind": "group",
+    "place": "the Army of the Potomac",
+    "engaged": "not_stated",
+    "detail": "sutlers were notified to go to the rear with their goods and teams, as they were not to be permitted to follow the army when on the move"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "source_id": "OR-29-1",
+   "report_id": null,
+   "offset": 102332,
+   "quote": "at which time sutlers were notified to go to the rear with their goods and teams, as they were not to be permitted to follow the army when on the move",
+   "note": "Letter of Captain W. W. Beckwith, aide-de-camp, from the Office of the Provost-Marshal-General, 13 August 1863, to Colonel G. H. Sharpe, deputy provost-marshal-general, reporting in brief how goods were brought to the Army of the Potomac by sutlers and traders in General Patrick's time: the system of invoices and manifests 'continued in effect until the army moved from [the place the OCR prints DPA ATO] in June last, at which time sutlers were notified to go to the rear with their goods and teams, as they were not to be permitted to follow the army when on the move.' A statement made in August of the order of June; the place of the army's camp is garbled in the OCR and is not carried. The letter prints the month, not a day ('in June last'; the letter is of 13 August 1863), so the line carries no day; the order is of June 1863. The sentence says that sutlers were not to follow the army on the move; it does not say whether any were at the battle, so engaged is not stated. Inferred."
+  },
+  {
+   "type": "evidence",
+   "id": "army-hq:0225",
+   "unit_id": "US.SUP.MUSICIAN",
+   "field": "roster",
+   "value": {
+    "designation": "musicians",
+    "kind": "group",
+    "place": "the Army of the Potomac",
+    "engaged": "not_stated",
+    "detail": "each brigade in the volunteer service may have sixteen musicians as a band, with the pay and allowances provided for regimental bands"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1862-07-17",
+   "source_id": "ORSER3-v2",
+   "report_id": null,
+   "offset": 833643,
+   "quote": "That each brigade in the volunteer service may have sixteen musicians as a band, who shall receive the pay and allowances now provided by law for regimental bands",
+   "note": "Official Records, Series III, vol. 2, text of the act (section 6) printed with the War Department orders of 1862: each brigade in the volunteer service may have sixteen musicians as a band; the preceding section repeals the act of 22 July 1861 which gave each regiment twenty-four musicians for a band. The musicians of the regimental bands may be transferred to the brigade bands at the discretion of the brigade commanders. Section 6 belongs to the act of 17 July 1862 (Public, No. 165, 'An act to define the pay and emoluments of certain officers of the Army, and for other purposes', approved July 17, 1862), published in War Department General Orders No. 91 of 29 July 1862: a permission for the volunteer service, not a statement that the Army of the Potomac kept brigade bands. Scope of the passage: the volunteer service of the United States (an act of Congress), not the Army of the Potomac alone.",
+   "anchor": [
+    {
+     "text": "repealed; and the men composing such bands shall be mustered out",
+     "offset": 832837
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1862-07-17",
+     "offset": 829902,
+     "text": "Approved July 17, 1862"
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "army-hq:0126",
+   "unit_id": "default.union.infantry",
+   "field": "dress",
+   "kit_field": "pack_state",
+   "value": {
+    "items": [
+     {
+      "printed": "shelter-tent carried upon the persons of the soldiers",
+      "item_id": null,
+      "share": "all"
+     }
+    ],
+    "statement": "the introduction of the shelter-tent enables our Army to carry the tents of the rank and file upon the persons of the soldiers"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1862-10-09",
+   "source_id": "ORSER3-v2",
+   "report_id": null,
+   "offset": 1858306,
+   "quote": "The introduction of the shelter-tent enables our Army to carry the tents of the rank and file upon the persons of the soldiers, and the wagon trains can therefore be reduced to as low a standard as that advised by Napoleon.",
+   "note": "Letter of the Quartermaster-General to the Secretary of War, 9 October 1862 (Official Records, series III): 'The introduction of the shelter-tent enables our Army to carry the tents of the rank and file upon the persons of the soldiers'. The letter speaks of the army generally and is nine months before the battle; inferred.",
+   "as_of_basis": [
+    {
+     "day": "1862-10-09",
+     "offset": 1857748,
+     "text": "October 9, 1862"
+    }
+   ]
+  }
+ ]
+}

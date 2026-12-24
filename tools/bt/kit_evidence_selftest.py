@@ -1277,6 +1277,56 @@ def fp8r3_tests():
        and not cs(dict(cap, anchor=[{'text': 'the Fredericksburg (Virginia) Artillery'}])) and not cs(dict(cap, basis='organization_table')))
 
 
+def fp9_tests():
+    import kit_evidence_fp9 as Q
+    import kit_evidence_rules as RU
+    ok('FP9 fix lane: the twelve rules are in the contract and the rule codes, at the level of FP9_WARNING_CODES',
+       len(Q.CODES) == 12 and all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP9_WARNING_CODES else 'error') for c in Q.CODES))
+
+    def cs(o):
+        return sorted({c for c, _m in Q.line_findings(o)})
+    ok('FP9_SAME_WORDS_CLAIM: a note that says another letter gives the same words is a hit; a note that says what each prints is not',
+       cs({'type': 'evidence', 'id': 'x', 'note': 'a letter quoted for Battery F (the letter for Battery C gives the same figure in the same words).'}) == ['FP9_SAME_WORDS_CLAIM']
+       and not cs({'type': 'evidence', 'id': 'x', 'note': 'the letter for Battery C gives the same figure, printed 5 officers in numerals.'}))
+    tb = {'type': 'evidence', 'id': 'x', 'field': 'strength', 'basis': 'present_for_duty', 'value': {'men': 'officers_and_men', 'low': 10292}, 'quote': 'Cavalry 9,536 756 10,292', 'note': 'Same line of the table: total 10,292.'}
+    ok('FP9_BASIS_TABLE_TOTAL: the sum of the two figures before it in a bare row at basis present_for_duty is a hit; basis effective_total and a quote that speaks of present for duty are not',
+       cs(tb) == ['FP9_BASIS_TABLE_TOTAL'] and not cs(dict(tb, basis='effective_total')) and not cs(dict(tb, quote='present for duty 9,536 756 10,292')))
+    pl = {'type': 'evidence', 'id': 'x', 'field': 'roster', 'basis': 'state_volume', 'as_of': '1862-09-02', 'value': {'place': 'First Brigade, Second Division, Second Army Corps (attached to the 1st Minnesota)'}, 'quote': 'x', 'note': 'History.'}
+    ok('FP9_PLACE_OTHER_DATE: a numbered place on a line of 1862 is a hit unless the note calls it a grouping of another date; a line of 1863 and a table row are not',
+       cs(pl) == ['FP9_PLACE_OTHER_DATE'] and not cs(dict(pl, note='The place is the grouping of the table of 1863.')) and not cs(dict(pl, as_of='1863-07-02')) and not cs(dict(pl, basis='organization_table')))
+    ok('FP9_APOSTROPHE_SILENT: a lost apostrophe is a hit unless a text of the line names the apostrophe',
+       cs({'type': 'evidence', 'id': 'x', 'quote': 'HETH S DIVISION. Maj. Gen. Henry Heth.', 'note': 'Table.'}) == ['FP9_APOSTROPHE_SILENT']
+       and cs({'type': 'evidence', 'id': 'x', 'quote': "Manly 's (North Carolina) battery", 'note': 'Addenda.'}) == ['FP9_APOSTROPHE_SILENT']
+       and not cs({'type': 'evidence', 'id': 'x', 'quote': 'HETH S DIVISION.', 'note': 'The layer prints no apostrophe.'}))
+    ok('FP9_ORGROW_COLON_SILENT: a colon between two names of one row is a hit unless the line names the colon; a unit label before a colon is not',
+       cs({'type': 'evidence', 'id': 'x', 'quote': 'Col. Strong Vincent: Col. James C. Rice.', 'note': 'Table.'}) == ['FP9_ORGROW_COLON_SILENT']
+       and not cs({'type': 'evidence', 'id': 'x', 'quote': 'Col. Strong Vincent: Col. James C. Rice.', 'note': 'The layer prints a colon after Vincent.'})
+       and not cs({'type': 'evidence', 'id': 'x', 'quote': '75th Ohio: Col. Andrew L. Harris.', 'note': 'Table.'}))
+    ok('FP9_STRAY_QUOTEMARK_SILENT: a quotation mark between two names or a double apostrophe inside a sentence is a hit unless the line names the mark',
+       cs({'type': 'evidence', 'id': 'x', 'quote': 'Col. David J. Nevin. " Lieut. Col. Theodore B. Hamilton.', 'note': 'Table.'}) == ['FP9_STRAY_QUOTEMARK_SILENT']
+       and cs({'type': 'evidence', 'id': 'x', 'quote': "and some were'' armed with a carbine", 'note': 'Crowninshield.'}) == ['FP9_STRAY_QUOTEMARK_SILENT']
+       and not cs({'type': 'evidence', 'id': 'x', 'quote': "and some were'' armed with a carbine", 'note': 'The layer prints two apostrophes after were.'}))
+    ok('FP9_OCR_TOKEN_SILENT: a layer word that is no word of the page is a hit unless the line names it',
+       cs({'type': 'evidence', 'id': 'x', 'quote': 'were each presented with a stand oi colors.', 'note': 'Parker.'}) == ['FP9_OCR_TOKEN_SILENT']
+       and cs({'type': 'evidence', 'id': 'x', 'quote': 'also reported to me about twilight ot the same day.', 'note': 'Doubleday.'}) == ['FP9_OCR_TOKEN_SILENT']
+       and not cs({'type': 'evidence', 'id': 'x', 'quote': 'were each presented with a stand oi colors.', 'note': "The layer prints 'oi' for 'of'."}))
+    ok('FP9_HYPHEN_FOR_DOT_SILENT: a hyphen and a space after a function word before a capital is a hit unless the line names the hyphen',
+       cs({'type': 'evidence', 'id': 'x', 'quote': 'Lieutenants Ruth and- Funk were all wounded.', 'note': 'Biddle.'}) == ['FP9_HYPHEN_FOR_DOT_SILENT']
+       and not cs({'type': 'evidence', 'id': 'x', 'quote': 'Lieutenants Ruth and- Funk were all wounded.', 'note': 'The layer prints a hyphen where the page prints a raised dot.'}))
+    fl = {'type': 'evidence', 'id': 'x', 'field': 'dress', 'kit_field': 'flag_or_instrument', 'quote': 'Sergt. McDermott, color-bearer, was wounded, the shot shivering the flag-staff', 'value': {'items': [{'printed': 'the color-bearer wounded', 'share': 'all'}]}}
+    ok('FP9_SHARE_FLAG_UNPRINTED: share all on a flag item with no word of quantity in the quote is a hit; null and a printed quantity word are not',
+       cs(fl) == ['FP9_SHARE_FLAG_UNPRINTED'] and not cs(dict(fl, value={'items': [{'printed': 'x', 'share': None}]})) and not cs(dict(fl, quote='all the colors of the regiment were lost')))
+    gc = {'type': 'evidence', 'id': 'x', 'unit_id': 'us-2c', 'tier': 'documented', 'basis': 'estimate_in_report', 'quote': 'The strength of the corps in the action was about 10,000 officers and men.', 'anchor': [{'text': 'Brig. Gen. John Gibbon, commanding Second Division,', 'offset': 1}]}
+    ok('FP9_GENERIC_CORPS_DOCUMENTED: a documented line of a corps whose quote says the corps and no designation is printed is a hit; tier inferred, a designation in an anchor and a battery are not',
+       cs(gc) == ['FP9_GENERIC_CORPS_DOCUMENTED'] and not cs(dict(gc, tier='inferred')) and not cs(dict(gc, anchor=[{'text': 'commanding Second Army Corps.', 'offset': 1}])) and not cs(dict(gc, unit_id='us-11c-art-4usg')))
+    ok('FP9_TIER_REASON_SCAN: the sentence that a name read from the scan makes the line inferred is a hit',
+       cs({'type': 'evidence', 'id': 'x', 'note': 'The text layer prints Williaui; the scan reads William, so the name is read from the scan and the line is inferred.'}) == ['FP9_TIER_REASON_SCAN']
+       and not cs({'type': 'evidence', 'id': 'x', 'note': 'The quote does not name the regiment, so the line is inferred.'}))
+    lo = {'type': 'evidence', 'id': 'x', 'source_id': 'ORSER3-v2', 'note': 'Official Records, Series III, General Orders No. 126.'}
+    ok('FP9_LAYER_ONLY_PAGE_UNSTATED: a line of a volume with no page model that names no page and has no printed_page is a hit; a page in the note or the field is not',
+       cs(lo) == ['FP9_LAYER_ONLY_PAGE_UNSTATED'] and not cs(dict(lo, note=lo['note'] + ' Page p. 519.')) and not cs(dict(lo, printed_page=519)))
+
+
 def fp7ba_tests():
     import kit_evidence_fp7ba as Q
     import kit_evidence_rules as RU
@@ -2066,6 +2116,7 @@ def main():
     fp8b_tests()
     fp8c_tests()
     fp8r3_tests()
+    fp9_tests()
     fp2c3_tests()
     fp2d1_tests()
     fp2aa_tests()
