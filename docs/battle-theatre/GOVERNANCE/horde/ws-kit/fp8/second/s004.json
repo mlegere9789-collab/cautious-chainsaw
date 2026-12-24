@@ -1,0 +1,164 @@
+[
+ {
+  "id": "us-1c:0202",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0202",
+   "unit_id": "us-1c-3d-biddle",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "officers": 8,
+     "enlisted": 103
+    },
+    "wounded": {
+     "officers": 41,
+     "enlisted": 516
+    },
+    "missing": {
+     "officers": 8,
+     "enlisted": 222
+    },
+    "total": 898,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "Biddle's (Rowley's) brigade: staff and four regiments",
+    "row": [
+     8,
+     103,
+     41,
+     516,
+     8,
+     222,
+     898
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "Total First Brigade",
+    "note": "The OCR scrambles the columns of the return (labels and figures come apart); the figures were read from the scanned page and the six cells add to the printed aggregate. The label of the brigade total is missing in the OCR; the quote is the last label and the run of figures."
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 174,
+   "offset": 582164,
+   "quote": "151st Pennsylvania 8 irw 41 ,5](i 8 233 898",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 198,
+    "dpi": 260
+   },
+   "checks": [
+    "the six cells add to 898",
+    "the staff row and the four regiment rows add to 8, 103, 41, 516, 8, 222, 898"
+   ],
+   "anchor": [
+    {
+     "text": "' First Brigade. Col. Chapman Biddle. Brig. Gen. Thomas A. Rowley. Col. Chapman Biddlk. Staff 1 15 5 11 i) 1 170 179 211 337 80th New York (aotli Militia) 3 10 4y 9G 101 117 302 1 1 2 4 23 fiO r>8 71 131st Pennsylvania ...",
+     "offset": 581843
+    },
+    {
+     "text": "Brigade. Col. Chapman Biddle. Brig. Gen. Thomas",
+     "offset": 581854
+    }
+   ],
+   "conflict": {
+    "key": "us-1c-3d-biddle|casualties|loss-at-gettysburg",
+    "alt": "A"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0202",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "fidelity_layer_misprint_in_quote_silent_note",
+    "what_is_wrong": "The quote keeps the text layer run \"151st Pennsylvania 8 irw 41 ,5](i 8 233 898\". Its figures are layer misprints of the scan row: \"irw\" for 103, \",5](i\" for 516, and \"233\" for the missing-enlisted cell, which the scan prints 222 (value 222; 8+103+41+516+8+222=898). The note says only that the OCR lost the label of the brigade total. It does not name the layer figures that differ from the scan, so the quote carries a digit string (233) that contradicts value.row with no note on it.",
+    "proposed_correction": "Add to the note that the layer prints \"irw\", \",5](i\" and \"233\" where the scan prints 103, 516 and 222 (read on pdf 198, 300 dpi). Alternatively shorten the quote to the printed label as in us-1c:0102.",
+    "source_passage_evidence": "Scan p. 174 (pdf 198), Total First Brigade (Biddle): 8 | 103 | 41 | 516 | 8 | 222 | 898; regiment rows add to 222 (23+60+68+71). Layer offset 581843 prints \"233\"."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0104",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0104",
+   "unit_id": "us-3c-1d-ward-2ussharpshooters",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "enlisted": 5
+    },
+    "wounded": {
+     "officers": 4,
+     "enlisted": 19
+    },
+    "missing": {
+     "officers": 1,
+     "enlisted": 14
+    },
+    "total": 43,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "regiment",
+    "row": [
+     null,
+     5,
+     4,
+     19,
+     1,
+     14,
+     43
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "2d United States Sharpshooters"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 177,
+   "offset": 588847,
+   "quote": "Second Brigade. Brig. Gen. J. H. Hobabt Wabd. Col. HiBAU Bebdan.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 201,
+    "dpi": 400
+   },
+   "checks": [
+    "the five figures add to the printed aggregate 43"
+   ],
+   "note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013 pp. 177-178); a footnote says it also includes losses in skirmishes of 4 July. The OCR scrambles this table, so the figures were read from the scan and the rows were added up. The text layer prints the label of this row damaged (\"lat TTnited States Sharoahooters\"; 2d United States Sharpshooters on the scan); the quote is the heading of the brigade block (the OCR prints the commanders of the heading as \"Hobabt Wabd\" and \"HiBAU Bebdan\"; the scan prints \"J. H. Hobart Ward\" and \"Hiram Berdan\"). as_of and period are the span the return prints (the heading prints July 1-3 for the whole army and its footnote adds the skirmishes of 4 July), as on every row of the return, which dates no loss of any unit; the span is not narrowed on this row. The unit was not engaged on 1 July: the First Division's reports begin the fighting on the morning of 2 July (Birney, OR27-1-R133: two brigades reached Gettysburg at 5.30 p.m. on 1 July, the Third Brigade rejoined about 9 a.m. on 2 July; Ward R135: arrived about dark, bivouacked; the regimental reports of the 57th, 63rd, 68th, 105th, 114th, 141st PA and the 20th IN, 3rd ME, 86th NY, 99th PA start their action on 2 July), and none reports an engagement or a loss of 1 July. No loss of this unit is dated 1 July, so its loss falls on 2 July or later; the day on which those reports begin the fighting, 2 July, is not entered as as_of on a row of the return."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0104",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "note_page_cite",
+    "what_is_wrong": "The note cites \"OR27-1-R013 pp. 177-178\" for this row. The row (2d United States Sharpshooters), its brigade heading and the quote are all on p. 177 only; p. 178 starts with the Third Brigade. Values are correct (5+4+19+1+14=43).",
+    "proposed_correction": "Cite p. 177 (the table range pp. 173-187 is the convention elsewhere).",
+    "source_passage_evidence": "Scan p. 177 (pdf 201): Second Brigade block, 2d United States Sharpshooters: killed enl 5, wounded off 4 enl 19, missing off 1 enl 14, aggregate 43; p. 178 (pdf 202) begins \"Third Brigade. Col. P. Regis de Trobriand\"."
+   }
+  ]
+ }
+]
