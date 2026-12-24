@@ -33,7 +33,7 @@ def sha(path):
 
 def state(p):
     """'done' when every file the patch touches has the recorded hash, 'todo' when none has, else 'mixed'"""
-    got = [os.path.exists(os.path.join(ROOT, f)) and sha(os.path.join(ROOT, f)) == h for f, h in p['after'].items()]
+    got = [os.path.exists(os.path.join(ROOT, f)) and sha(os.path.join(ROOT, f)) in (h if isinstance(h, list) else [h]) for f, h in p['after'].items()]      # a list: the hash after this patch, then the hash after step 7.9 (visual-battle-smoke) has patched the same file too
     return 'done' if all(got) else 'todo' if not any(got) else 'mixed'
 
 

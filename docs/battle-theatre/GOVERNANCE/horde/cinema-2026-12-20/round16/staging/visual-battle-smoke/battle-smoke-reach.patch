@@ -1,0 +1,205 @@
+diff --git a/docs/battle-theatre/app/docs/FX-HOST-CONTRACT.md b/docs/battle-theatre/app/docs/FX-HOST-CONTRACT.md
+index b2dae70b..1c1c1178 100644
+--- a/docs/battle-theatre/app/docs/FX-HOST-CONTRACT.md
++++ b/docs/battle-theatre/app/docs/FX-HOST-CONTRACT.md
+@@ -21,3 +21,3 @@ fxHost.dispose();
+ | `environment` | yes (or `host.environment`) | the `Environment` of `src/environment.mjs` (the theatre's `this.env`). |
+-| `anim` | for smoke | the `AnimSystem` of `src/anim3d` (needs `.bus` and `.advance(t0, t1)`). Without it only weather draws (and `fx.onFire` etc. can be called by hand). |
++| `anim` | for smoke | the `AnimSystem` of `src/anim3d` (needs `.bus`, `.advance(t0, t1[, only])` and, for the catch-up below, `.unitList`). Without it only weather draws (and `fx.onFire` etc. can be called by hand). |
+ | `choices` | no | object or function returning the scenario choices (`state.scenario.choices`: `CF-WIND-SPEED`, `CF-JUL2-SKY`, `CF-JUL4-RAIN-TIMING`, ...). A change re-seeds the effects and replays. |
+@@ -55,3 +55,3 @@ fxHost.dispose();
+ 3. Subscribe AUDIO to the same `anim.bus` as usual. fx-host's seek **replay** re-emits the plan only into its own handlers (it swaps `bus.h` for the duration and restores it in a `finally`); AUDIO never hears a replay. During normal play the live window `advance(prevT, t)` reaches every subscriber.
+-4. On a seek (any time change that is backwards or longer than 30 s): fx-host clears the effects, waits until the clock is quiet (a slider drag does not replay on every move), then replays the 300 s before `t` once (`driveState: 'replayed'`). While waiting `driveState` is `'suspended'`. If you drive `advance` yourself (`driveAnim:false`) the replay is skipped: handle `info.replayWindow` (`{from, to}`) yourself, feeding `FirePlan.shotsBetween(from, to, ...)` into the bus.
++4. On a seek (any time change that is backwards or longer than 30 s): fx-host clears the effects, waits until the clock is quiet (a slider drag does not replay on every move), then replays the 300 s before `t` once (`driveState: 'replayed'`) for every animator that exists at that frame; an animator built later is caught up the frame it appears (`stats.catchUps`, `stats.catchUpEvents`): the crowd driver builds animators a few at a time (6 ms a frame, the batteries' crews last), and the catch-up feeds the shots, falls and strikes of the 300 s before the last frame to the effects once, when the animator appears (not its march dust: a replay would pile a column's dust at its present place), so the smoke of a minute does not depend on the speed of the machine. Option `catchUp` (default true; false is the old behaviour, a control for tests); with `driveAnim:false` nothing is caught up. While waiting `driveState` is `'suspended'`. If you drive `advance` yourself (`driveAnim:false`) the replay is skipped: handle `info.replayWindow` (`{from, to}`) yourself, feeding `FirePlan.shotsBetween(from, to, ...)` into the bus.
+ 5. Resize needs nothing (it reads `R.W`, `R.H` each frame). `dispose()` must run before `host.destroy()`; it unsubscribes from the bus and deletes its programs and textures.
+diff --git a/docs/battle-theatre/app/src/anim3d/index.mjs b/docs/battle-theatre/app/src/anim3d/index.mjs
+index 0900679d..5d6ec6f6 100644
+--- a/docs/battle-theatre/app/src/anim3d/index.mjs
++++ b/docs/battle-theatre/app/src/anim3d/index.mjs
+@@ -6,3 +6,3 @@
+ //   anim.sampleFigure(unitId, k, t, outFrame, ground?, x, z, yaw) -> clip indices; outFrame is a rig frame (rig.frameLen floats); feed rig.expandFrame / rig.fk / rig.skin, or the baked textures of bake.mjs
+-//   anim.advance(t0, t1)                                         emits the events of [t0, t1) on anim.bus, sorted by t
++//   anim.advance(t0, t1, only?)                                  emits the events of [t0, t1) on anim.bus, sorted by t (only: a Set or WeakSet of the animators to run, default all)
+ // Everything is a pure function of (inputs, t): seeking never changes what an instant looks or sounds like.
+@@ -69,5 +69,7 @@ export class AnimSystem {
+   _grow() { const q = this.q, m = q.t.length * 2; const g = (A, T) => { const B = new T(m); B.set(A); return B; }; q.t = g(q.t, Float64Array); q.type = g(q.type, Uint8Array); q.unit = g(q.unit, Int32Array); q.fig = g(q.fig, Int32Array); q.aux = g(q.aux, Float64Array); q.aux2 = g(q.aux2, Int32Array); q.order = new Uint32Array(m); }
+-  advance(t0, t1) {
++  // `only` (optional, anything with .has(unitAnimator): a Set or a WeakSet) restricts the window to those animators: the catch-up of fx-host.mjs feeds the effects the shots of animators that were built after
++  // the seek's replay (the crowd driver builds them a few at a time), so that the smoke of a minute does not depend on the order and the speed in which they came to exist. Absent: every animator, as ever.
++  advance(t0, t1, only = null) {
+     const q = this.q; q.n = 0;
+-    for (const ua of this.unitList) { const S = ua.segs; if (!S.length) continue; const nearList = this.nearSet.get(ua.unitId) || null;
++    for (const ua of this.unitList) { if (only && !only.has(ua)) continue; const S = ua.segs; if (!S.length) continue; const nearList = this.nearSet.get(ua.unitId) || null;
+       for (let si = 0; si < S.length; si++) { const s = S[si], sEnd = si + 1 < S.length ? S[si + 1].t0 : Infinity; if (sEnd <= t0 || s.t0 >= t1 + 30) continue;
+diff --git a/docs/battle-theatre/app/src/fx-host.mjs b/docs/battle-theatre/app/src/fx-host.mjs
+index de6c1e0a..80b31689 100644
+--- a/docs/battle-theatre/app/src/fx-host.mjs
++++ b/docs/battle-theatre/app/src/fx-host.mjs
+@@ -39,3 +39,3 @@ async function loadData(url) {
+ export class FxHost {
+-  constructor(host, opts) { this.host = host; this.opts = { ...DEFAULTS, ...opts }; this.dead = false; this.log = []; this.prevT = null; this.dirty = false; this.cur = null; this.statsOut = { replays: 0, replayedEvents: 0, suspendedFrames: 0, frames: 0 }; this.choicesKey = null; }
++  constructor(host, opts) { this.host = host; this.opts = { ...DEFAULTS, ...opts }; this.dead = false; this.log = []; this.prevT = null; this.dirty = false; this.cur = null; this.statsOut = { replays: 0, replayedEvents: 0, suspendedFrames: 0, frames: 0, catchUps: 0, catchUpEvents: 0 }; this.choicesKey = null; this.fed = new WeakSet(); this.fedLen = 0; this.fedFirst = null; this.fedLast = null; }
+   static async create(host, opts = {}) {
+@@ -106,6 +106,22 @@ export class FxHost {
+   // re-emit the fire plan over [from, to] into the effect handlers ONLY (the other bus subscribers, AUDIO among them, see nothing of a replay)
+-  _replay(from, to) {
++  // `only` (a Set of animators): the catch-up of _catchUp below; absent: every animator that exists. A catch-up leaves out `unit_march`: a replay puts all the dust of a column at the place the column has NOW
++  // (crowd.mjs placement is the unit's place at the clock, not at the tick), so 300 s of a column's dust would pile up at its head; the shots, the falls and the strikes of units that stand are where they were
++  _replay(from, to, only = null) {
+     const a = this.anim; if (!a || !this.bus || !this.handlers) return 0; const bus = this.bus, saved = bus.h, mine = {}; for (const k of Object.keys(saved)) mine[k] = [];
+-    for (const t of FX_EVENTS) mine[t] = [this.handlers[t]]; bus.h = mine; let n = 0; try { n = a.advance(from, to) || 0; } finally { bus.h = saved; }
+-    this.statsOut.replays++; this.statsOut.replayedEvents += n; return n;
++    for (const t of FX_EVENTS) if (!(only && t === 'unit_march')) mine[t] = [this.handlers[t]]; bus.h = mine; let n = 0; try { n = (only ? a.advance(from, to, only) : a.advance(from, to)) || 0; } finally { bus.h = saved; }
++    if (only) { this.statsOut.catchUps++; this.statsOut.catchUpEvents += n; } else { this.statsOut.replays++; this.statsOut.replayedEvents += n; this._markFed(); }
++    return n;
++  }
++  // The animators are built a few at a time by the crowd driver (the figures first; every unit that is present within a 6 ms budget a frame), so a seek's replay finds only those that exist at that frame: the smoke of a battery
++  // whose animator comes later (the guns come last) used to be missing for good, and what a minute showed depended on the speed of the machine. _markFed notes the animators the effects have been fed; _catchUp replays the
++  // 300 s before `prev` for the animators that are new (the live window [prev, t] has just been advanced for every animator, new ones included), so a unit's shots reach the effects whenever its animator comes to exist.
++  _markFed() { const L = this.anim && this.anim.unitList; if (!Array.isArray(L)) return; for (const ua of L) this.fed.add(ua); this.fedLen = L.length; this.fedFirst = L.length ? L[0] : null; this.fedLast = L.length ? L[L.length - 1] : null; }
++  // the animators were discarded and are being built again (a scenario reset of the crowd driver): what the store holds came from the old ones, so it is cleared and replayed whole, never fed twice
++  _animsReset() { const L = this.anim && this.anim.unitList; return Array.isArray(L) && this.fedLen > 0 && (L.length < this.fedLen || L[0] !== this.fedFirst); }
++  _catchUp(prev) {
++    const a = this.anim, L = a && a.unitList; if (!Array.isArray(L) || !this.bus || !this.handlers) return 0;
++    if (L.length === this.fedLen && (L.length ? L[L.length - 1] : null) === this.fedLast) return 0;
++    const fresh = new Set(); for (const ua of L) if (!this.fed.has(ua)) fresh.add(ua);
++    this._markFed(); if (!fresh.size) return 0;
++    return this._replay(prev - REPLAY_S, prev, fresh);
+   }
+@@ -116,2 +132,3 @@ export class FxHost {
+     else if (t < prev - 1e-6 || t - prev > o.maxWindowS) { this.fx.seek(t); this.dirty = true; }
++    if (prev != null && this.anim && o.driveAnim && o.catchUp !== false && !this.dirty && this._animsReset()) { this.fx.seek(t); this.dirty = true; }
+     const dt = prev == null ? 0 : t - prev, settled = prev == null || (dt >= 0 && dt <= o.maxWindowS);
+@@ -121,2 +138,3 @@ export class FxHost {
+     else if (this.anim && o.driveAnim && dt > 0) this.anim.advance(prev, t);
++    if (state === 'live' && prev != null && this.anim && o.driveAnim && o.catchUp !== false) this._catchUp(prev);
+     return state;
+diff --git a/docs/battle-theatre/app/tests/battle-smoke-reach.test.mjs b/docs/battle-theatre/app/tests/battle-smoke-reach.test.mjs
+new file mode 100644
+index 00000000..e447d59e
+--- /dev/null
++++ b/docs/battle-theatre/app/tests/battle-smoke-reach.test.mjs
+@@ -0,0 +1,123 @@
++// Cinema round 16, "does the fire of the batteries and the infantry reach the effects pass as smoke" (staged patch visual-battle-smoke, DEC-CIN16-VISUAL-10 to 13): the wiring from the history layer to the effect store.
++// The chain is: history layer (fire windows, rounds) -> stage segments -> crowd driver (a FirePlan per serving piece or firing unit, capped at the documented rounds) -> anim3d AnimSystem.advance -> bus 'fire' -> fx3d onFire
++// (gun cloud and ring, musket puff or battle fog, flash) -> store. Every link but one was in place. The one: the crowd driver builds the animators a few at a time (crowd.mjs _ensureAnimators, 6 ms a frame, in unit
++// order, the batteries' crews last) and the seek's replay (fx-host.mjs _replay: the 300 s before the clock) advances only the animators that exist at that frame. A unit whose animator came later never had its 300 s
++// replayed: the smoke of a battery at a given minute was missing for good, and WHICH units were missing depended on the speed of the machine (3 Jul 13:12: 480 plume events with the 29th Ohio's animator late,
++// 594 with it built: the observation of the D7 lane that "the store held only the plumes"). The patch: AnimSystem.advance takes `only` (the animators to run), FxHost notes the animators it has fed and, the frame
++// a new one appears, replays the 300 s before the last frame for it alone (other subscribers of the bus, sound among them, hear nothing of it).
++//   node --test docs/battle-theatre/app/tests/battle-smoke-reach.test.mjs
++import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
++import { nodeWorld, BT } from './node-world.mjs';
++import { makeGeo } from '../src/geo.mjs'; import { Environment } from '../src/environment.mjs'; import { minOf } from '../src/clock.mjs';
++import { loadRawFromDisk, terrainMeta } from '../tools/history-report.mjs'; import { createRealHistory } from '../src/history/real.mjs'; import { worldFromUnits } from '../src/world-from-units.mjs'; import { Stage } from '../src/stage.mjs'; import { CrowdAnim } from '../src/crowd/anim.mjs';
++import { AnimSystem, FirePlan } from '../src/anim3d/index.mjs'; import { FxHost } from '../src/fx-host.mjs'; import { REPLAY_S } from '../src/fx3d/index.mjs'; import { F, STRIDE, TYPE_NAME } from '../src/fx3d/store.mjs';
++
++const HERE = path.dirname(fileURLToPath(import.meta.url)), APP = path.resolve(BT, 'app'), SRC = f => fs.readFileSync(path.join(HERE, '../src', f), 'utf8').replace(/\r\n/g, '\n');
++const D = f => JSON.parse(fs.readFileSync(path.join(APP, 'data/fx3d', f), 'utf8')), J = f => JSON.parse(fs.readFileSync(path.join(BT, f), 'utf8'));
++const data = { params: D('params.json'), weapons: D('weapons.json'), fires: D('fires.json') };
++const environment = new Environment(J('environment/ephemeris_1863.json'), J('environment/weather_timeline.json'));
++const skeleton = JSON.parse(fs.readFileSync(path.join(APP, 'data/figures3d/skeleton.json'), 'utf8'));
++const N = 200;
++
++// ------------------------------------------------------------------------------------------------ a small anim system: two firing regiments, 200 men each, firing from 0 to 1,000 s
++const mkAnim = ids => { const A = new AnimSystem({ skeleton }); A.setPlacement((uid, k, t, o) => { o.x = uid === 'U-A' ? 0 : 400; o.y = 0; o.z = k * 0.5; o.yaw = 0; return true; }); for (const id of ids) addUnit(A, id); return A; };
++function addUnit(A, id) {
++  A.addUnit({ unitId: id, n: N, arm: 'infantry', variation: k => (k * 0.6180339887) % 1 });
++  const plan = FirePlan.create({ unitId: id, n: N, seed: 7, mode: 'at_will', startS: 0, endS: 1000, cycleS: { min: 20, max: 30 }, files: N / 2, ranks: 2 }); plan.weaponId = 'm1861_springfield'; plan.weaponKind = 'long_arm'; plan.round = 'ball';
++  A.setSegments(id, [{ t0: -10, activity: 'stand' }, { t0: 0, activity: 'fire', plan }]);
++}
++const hostOpts = (A, o = {}) => ({ environment, data, anim: A, groundAt: () => 0, geo: { xz: () => [0, 0] }, choices: {}, ...o });
++const mkHost = async (A, o) => FxHost.create({}, hostOpts(A, o));
++const CAM = { x: 200, y: 50, z: 800, fov: 0.6, fwd: [0, 0, -1] };            // 800 m from both: far small-arms fire goes to the battle fog
++const T500 = 500;
++// the host's first frame replays with no camera known (the camera reaches the effects at the end of an update): every host here has its first update at another time and then seeks, as the theatre's does after its first frames
++const prime = async (A, o) => { const fh = await mkHost(A, o); fh.update({ tSec: 100, cam: CAM }); fh.update({ tSec: T500, cam: CAM }); fh.update({ tSec: T500, cam: CAM }); assert.equal(fh.statsOut.replays, 2); return fh; };
++const events = fx => { const a = fx.store.a, out = []; for (let i = 0; i < fx.store.n; i++) { const o = i * STRIDE; out.push([a[o + F.T0], a[o + F.TYPE], a[o + F.X], a[o + F.Y], a[o + F.Z], a[o + F.MASS], a[o + F.SEED], a[o + F.CAUSE]].join(',')); } return out.sort(); };
++const byType = fx => { const by = {}, a = fx.store.a; for (let i = 0; i < fx.store.n; i++) { const t = TYPE_NAME[a[i * STRIDE + F.TYPE]]; by[t] = (by[t] || 0) + 1; } return by; };
++const mass = fx => { let m = 0; const a = fx.store.a; for (let i = 0; i < fx.store.n; i++) m += a[i * STRIDE + F.MASS]; return m; };
++
++test('AnimSystem.advance(t0, t1, only): `only` runs just those animators; absent, every animator runs, as ever', () => {
++  const A = mkAnim(['U-A', 'U-B']); const got = {}; A.bus.onFire(u => { got[u] = (got[u] || 0) + 1; });
++  const nAll = A.advance(200, 300); assert.ok(got['U-A'] > 100 && got['U-B'] > 100, 'both regiments fire in 100 s: ' + JSON.stringify(got));
++  const a0 = got['U-A'], b0 = got['U-B']; const onlyB = new Set([A.units.get('U-B')]); const nB = A.advance(200, 300, onlyB);
++  assert.equal(got['U-A'], a0, 'A did not run'); assert.equal(got['U-B'], 2 * b0, 'B ran again, alone'); assert.ok(nB > 0 && nB < nAll, `${nB} events of B alone against ${nAll} of both`);
++  const w = new WeakSet([A.units.get('U-A')]); A.advance(200, 300, w); assert.equal(got['U-A'], 2 * a0, 'a WeakSet works as well'); assert.equal(got['U-B'], 2 * b0);
++  A.advance(200, 300); assert.equal(got['U-A'], 3 * a0); assert.equal(got['U-B'], 3 * b0, 'the default is every animator');
++});
++
++test('the old state (control): the seek replays the animators that exist at that frame; one built after it never has its 300 s replayed (catchUp: false is that behaviour)', async () => {
++  const A = mkAnim(['U-A']), fh = await prime(A, { catchUp: false });
++  const n0 = fh.fx.store.n; assert.ok(n0 > 10, 'U-A smokes: ' + n0); addUnit(A, 'U-B'); fh.update({ tSec: T500, cam: CAM }); fh.update({ tSec: T500, cam: CAM });
++  assert.equal(fh.fx.store.n, n0, 'U-B is in the anim system and its shots of the 300 s before are nowhere in the store: the smoke of a battery depends on the order the animators were built in');
++  assert.equal(fh.statsOut.catchUps, 0);
++});
++
++test('the patch: an animator built after the replay is caught up the frame it appears, and the store is what it would be had every animator existed at the seek (order of building does not matter)', async () => {
++  const A = mkAnim(['U-A']), late = await prime(A); const n0 = late.fx.store.n;
++  addUnit(A, 'U-B'); late.update({ tSec: T500, cam: CAM }); assert.equal(late.statsOut.catchUps, 1, 'one catch-up'); assert.ok(late.statsOut.catchUpEvents > 0); assert.ok(late.fx.store.n > n0 + 10, `${late.fx.store.n} against ${n0}`);
++  late.update({ tSec: T500, cam: CAM }); assert.equal(late.statsOut.catchUps, 1, 'and once only');
++  const A2 = mkAnim(['U-A', 'U-B']), whole = await prime(A2);
++  assert.deepEqual(events(late.fx), events(whole.fx), 'the same events, the same masses, the same places and causes'); assert.ok(Math.abs(mass(late.fx) - mass(whole.fx)) < 1e-9);
++  // and on from there: the live window after the catch-up gives each shot once, the same as the host that had both from the start
++  for (const t of [505, 512, 530, 561]) { late.update({ tSec: t, cam: CAM }); whole.update({ tSec: t, cam: CAM }); }
++  assert.deepEqual(events(late.fx), events(whole.fx), 'live frames after the catch-up: no shot twice, none missing'); assert.deepEqual(byType(late.fx), byType(whole.fx));
++});
++
++test('a catch-up reaches the effects only: another subscriber of the bus (sound) hears nothing of it, and the bus handlers are put back', async () => {
++  const A = mkAnim(['U-A']), fh = await prime(A); let heard = 0; A.bus.onFire(() => { heard++; }); const hBefore = A.bus.h.fire.length;
++  addUnit(A, 'U-B'); fh.update({ tSec: T500, cam: CAM }); assert.equal(fh.statsOut.catchUps, 1); assert.equal(heard, 0, 'a replay is not heard'); assert.equal(A.bus.h.fire.length, hBefore, 'handlers restored');
++  fh.update({ tSec: 520, cam: CAM }); assert.ok(heard > 0, 'a live window is heard by every subscriber');
++});
++
++test('a seek still replays everybody once and notes them; a scenario reset (the crowd driver discards its animators and builds them again) clears the store and replays whole: nothing is fed twice', async () => {
++  const A = mkAnim(['U-A', 'U-B']), fh = await prime(A); assert.equal(fh.statsOut.catchUps, 0, 'nothing to catch up after a replay of both');
++  fh.update({ tSec: 900, cam: CAM }); fh.update({ tSec: 900, cam: CAM }); assert.equal(fh.statsOut.replays, 3); assert.equal(fh.statsOut.catchUps, 0);
++  A.units.clear(); A.unitList.length = 0; addUnit(A, 'U-A'); addUnit(A, 'U-B');            // what CrowdAnim.reset() does and the driver then rebuilds
++  const info = fh.update({ tSec: 900, cam: CAM }); assert.equal(info.driveState, 'replayed'); assert.equal(fh.statsOut.replays, 4, 'whole again'); assert.equal(fh.statsOut.catchUps, 0);
++  const whole = await prime(mkAnim(['U-A', 'U-B'])); whole.update({ tSec: 900, cam: CAM }); whole.update({ tSec: 900, cam: CAM }); assert.deepEqual(events(fh.fx), events(whole.fx), 'every shot of the 300 s is in, once');
++  A.units.clear(); A.unitList.length = 0; addUnit(A, 'U-A'); fh.update({ tSec: 900, cam: CAM }); addUnit(A, 'U-B'); fh.update({ tSec: 900, cam: CAM }); assert.equal(fh.statsOut.catchUps, 1, 'a reset that is rebuilt a unit at a time: replayed with what exists, the rest caught up');
++  assert.deepEqual(events(fh.fx), events(whole.fx));
++});
++
++test('with the animators driven by the host (driveAnim false) nothing is caught up: the host that drives advance() handles its own replay', async () => {
++  const A = mkAnim(['U-A']), fh = await mkHost(A, { driveAnim: false }); fh.update({ tSec: T500, cam: CAM }); addUnit(A, 'U-B'); fh.update({ tSec: T500, cam: CAM }); fh.update({ tSec: T500, cam: CAM }); assert.equal(fh.statsOut.catchUps, 0);
++});
++
++// ------------------------------------------------------------------------------------------------ the real layer: 3 Jul 13:12
++// The two units the record has firing at that minute are the 29th Ohio (infantry window IW-12C-2D-CANDY-29OH-D3-1300, Culp's Hill) and the 3rd Pennsylvania Cavalry (dismounted); the batteries that were in action at 13:00 have
++// no playable window (the windows that name them are `partial`, EG-GUN-03): the Third Day cannonade is, in this layer, the 29th Ohio's musketry and a dismounted regiment's.
++test('real layer, 3 Jul 13:12: the 29th Ohio\'s musketry reaches the store whether its animator was built before the replay or after it (it came last in the D7 lane\'s run: plumes only)', async () => {
++  const raw = loadRawFromDisk(), TM = terrainMeta(), { T } = await nodeWorld(), geo = makeGeo(T);
++  const L = createRealHistory({ raw, T: TM, helpers: { civilDawn: m => m + 4 * 60 + 3 } }), world = worldFromUnits(T, geo, L), stage = new Stage({ layer: L, world, T, geo }); stage.loadScenario({ id: 'pdf-recommended', choices: {}, optionText: {} });
++  const crowd = new CrowdAnim({ skeleton, world, layer: L, stage }), nL = L.units.length;
++  const t = minOf(7, 3, 13, 12), tS = t * 60; stage.apply(t);
++  const idx = id => L.units.findIndex(u => u.id === id), OHIO = idx('us-12c-2d-candy-29oh'), CAV = idx('us-cav-2d-mcintosh-3pa'), HALL = idx('us-2c-2d-hall-19ma'); assert.ok(OHIO >= 0 && CAV >= 0 && HALL >= 0);
++  const others = []; for (let ui = 0; ui < nL && others.length < 12; ui++) if (stage.present[ui] === 1 && ui !== OHIO && ui !== CAV) others.push(ui);
++  const cam = { x: stage.cx[HALL] + 120, y: 14, z: stage.cz[HALL] + 40, fov: 0.6, fwd: [0, 0, -1] };
++  const opts = { environment, data, groundAt: (x, z) => T.h(x, z), geo, choices: {}, soldiers: world.count };
++  // the host that has only `others` at the replay, then the two firing units come (the animators of one CrowdAnim cannot be taken away, so each host has a CrowdAnim of its own)
++  const fresh = () => new CrowdAnim({ skeleton, world, layer: L, stage });
++  const place = c => c.anim.setPlacement((id, k, t, out) => { const ui = c.byId.get(id), li = ui < nL ? ui : world.units[ui].parent; if (stage.present[li] !== 1) return false; out.x = stage.cx[li]; out.z = stage.cz[li]; out.y = T.h(out.x, out.z); out.yaw = stage.ch[li]; return true; });      // where the crowd has the unit now (crowd.mjs placement)
++  const run = async (c, first, then, o = {}) => { place(c); for (const ui of first) c.get(ui); const fh = await FxHost.create({}, { ...opts, ...o, anim: c.anim }); fh.update({ tSec: tS - 3600, cam }); fh.update({ tSec: tS, cam }); fh.update({ tSec: tS, cam }); for (const ui of then) c.get(ui); fh.update({ tSec: tS, cam }); fh.update({ tSec: tS, cam }); return fh; };
++  const late = await run(fresh(), others, [OHIO, CAV]), old = await run(fresh(), others, [OHIO, CAV], { catchUp: false }), whole = await run(fresh(), [...others, OHIO, CAV], []);
++  const L1 = byType(late.fx), O1 = byType(old.fx), W1 = byType(whole.fx);
++  assert.equal(O1.fog, undefined, 'the old behaviour: no battle fog, no musket puff: ' + JSON.stringify(O1)); assert.ok(O1.plume > 0, 'only the plumes of the fires: ' + JSON.stringify(O1));
++  assert.ok((W1.fog || 0) > 50, 'with the animator in time the 29th Ohio, 1.4 km from the camera, is battle fog: ' + JSON.stringify(W1));
++  assert.deepEqual(events(late.fx), events(whole.fx), "caught up = built in time"); assert.deepEqual(L1, W1);
++  assert.ok(late.statsOut.catchUps >= 1 && late.statsOut.catchUpEvents > 0);
++});
++
++test('a catch-up leaves out march dust: a replay would pile 300 s of a column\'s dust at its present place (the crowd places a shot at the unit\'s place now), so the late animator brings its shots, falls and strikes, not its dust', async () => {
++  const mkM = ids => { const A = mkAnim(ids.filter(i => i !== 'U-M')); if (ids.includes('U-M')) { A.addUnit({ unitId: 'U-M', n: N, arm: 'infantry', variation: k => (k * 0.6180339887) % 1 }); A.setSegments('U-M', [{ t0: -10, activity: 'march', speed: 1.304 }]); } return A; };
++  const whole = await prime(mkM(['U-A', 'U-M'])), A = mkM(['U-A']), late = await prime(A); const a0 = A.units.size;
++  A.addUnit({ unitId: 'U-M', n: N, arm: 'infantry', variation: k => (k * 0.6180339887) % 1 }); A.setSegments('U-M', [{ t0: -10, activity: 'march', speed: 1.304 }]); late.update({ tSec: T500, cam: CAM });
++  assert.ok(a0 === 1 && late.statsOut.catchUps === 1); assert.ok((byType(whole.fx).dust || 0) > 50, 'a full replay of a marching column makes dust: ' + JSON.stringify(byType(whole.fx))); assert.equal(byType(late.fx).dust || 0, 0, 'the catch-up does not');
++  const ex = fx => events(fx).filter(l => +l.split(',')[1] !== 10); assert.deepEqual(ex(late.fx), ex(whole.fx), 'everything else is the same');
++});
++
++test('source: the replay and the live window are the same call as before; the catch-up is behind a switch that defaults on; no clock, no randomness (the determinism lint reads this file)', () => {
++  const s = SRC('fx-host.mjs'); assert.ok(/else if \(this\.anim && o\.driveAnim && dt > 0\) this\.anim\.advance\(prev, t\);/.test(s), 'the live window is unchanged');
++  assert.ok(/o\.catchUp !== false/.test(s) && /Option `catchUp` \(default true;/.test(fs.readFileSync(path.join(HERE, '../docs/FX-HOST-CONTRACT.md'), 'utf8')), 'the switch defaults on and the contract says so'); assert.ok(s.includes('REPLAY_S') && /_catchUp\(prev\)/.test(s)); assert.ok(!/Math\.random|Date\.now|performance\.now/.test(s.replace(/\/\/.*$/gm, '')), 'no clock, no randomness');
++  const a = SRC('anim3d/index.mjs'); assert.ok(/advance\(t0, t1, only = null\)/.test(a) && /if \(only && !only\.has\(ua\)\) continue;/.test(a));
++  void REPLAY_S;
++});
