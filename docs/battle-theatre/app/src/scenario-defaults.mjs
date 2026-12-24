@@ -37,7 +37,7 @@ export const withDefault = conflicts => conflicts.filter(c => c.delegated);
 // like the others; "the plan's recommended value" for it is the same starting view (`noPdfDefault`).
 // whether the delegated defaults of the REGISTER conflicts were read (a road conflict has its own starting view whether or not the defaults file is there: it does not make the plan's values a delegated view)
 export const hasDefaults = conflicts => conflicts.some(c => c.delegated && !c.noPdfDefault);
-export const pdfKeyOf = c = (c && c.noPdfDefault ? DELEGATED_KEY : PDF_KEY);
+export const pdfKeyOf = c => (c && c.noPdfDefault ? DELEGATED_KEY : PDF_KEY);
 export const defaultChoices = conflicts => Object.fromEntries(withDefault(conflicts).map(c => [c.id, DELEGATED_KEY]));
 export const pdfChoices = conflicts => Object.fromEntries(withDefault(conflicts).map(c => [c.id, pdfKeyOf(c)]));
 export const currentKey = (sc, c) => (sc.choices && sc.choices[c.id]) || pdfKeyOf(c);   // an absent choice is the plan's value (the weather conflicts have no delegated default)
