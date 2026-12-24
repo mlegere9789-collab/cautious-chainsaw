@@ -1,0 +1,38 @@
+[
+ {
+  "id": "us-5c:0094",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0094",
+   "unit_id": "us-5c-3d-mccandless-13pareserves",
+   "field": "commander",
+   "value": {
+    "name": "Charles F. Taylor",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 162,
+   "offset": 553504,
+   "quote": "13th Pennsylvania Reserves ; Col. Charles F. Taylor.",
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle."
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0094",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "Quote \"13th Pennsylvania Reserves ; Col. Charles F. Taylor.\" keeps the text layer's semicolon; the scan prints a colon (\"13th Pennsylvania Reserves :\"). The note is silent on it (plain-mode quote; value Charles F. Taylor, order 1, is correct).",
+    "proposed_correction": "Either quote with the scan's colon (ocr_corrected, image_read) or add to the note that the layer prints \";\" where the page prints \":\".",
+    "source_passage_evidence": "scan p.162 (pdf 186) 300dpi: \"13th Pennsylvania Reserves : / Col. Charles F. Taylor. / Maj. William R. Hartshorne.\""
+   }
+  ]
+ }
+]
