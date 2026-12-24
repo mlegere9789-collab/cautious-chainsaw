@@ -12,10 +12,14 @@ Order and why (conflicts found in the rehearsal are in FREEZE-REHEARSAL.md):
   3 tier-statements A,B     datum_classes.json, ephemeris, state_schedule.json (S-003), structures_common.py, weather, terrain, memorials + builders.  Before 4: both edit state_schedule.json; 4 rewrites the whole file from what it reads.
   4 schedule-rows           state_schedule.json, structures.json (CRLF), app_links.diff (build-structures3d.mjs, model.mjs), check_structures.diff.  NOT --d3: the hashes of structures3d.json are written by step 8 after ALL data edits.
   5 routes                  sibling-review.json merge (one row REPLACED), claim-curation.json reason, sibling-rule.mjs (nearest-formation rule, HARDENED in the engine round: two sub-formations, own-route guard) and approach-audit.mjs patches.
-  6 road-conflicts          the data of DEC-CIN16-ROADS-1, -2, -3 (engine round, DEC-CIN16-ENGINE-1): the four ledger rows (Pendleton OR27-2-R428 p. 349, Brown OR27-2-R468 pp. 456-458) in positions_D.jsonl, `road_conflicts` in claim-curation.json,
-                            `own_route_formations` in sibling-review.json.  After 5 (both edit sibling-review.json, each its own key); before 8 (placement-claims.json, claim-dispositions.json and the sibling records are rebuilt from them).
-  7 tests                   the literal counts the newly drawn units change (sibling, history, cinema12-reconstruction, scenario-defaults tests), tests/cinema16-roads.test.mjs and tests/cinema16-road-conflicts-data.test.mjs.
-    (not in this script, not ready: R16-2 links, R16-5 reconstructions, the Q05.5 register entries: FREEZE-REHEARSAL.md section 5)
+  6 road-conflicts          the data of DEC-CIN16-ROADS-1, -2, -3 (engine round, DEC-CIN16-ENGINE-1): the four ledger rows (Pendleton OR27-2-R428 p. 349, Brown OR27-2-R468 pp. 456-458) in positions_D.jsonl, `road_conflicts` and two
+                            `approach_exclude` rows in claim-curation.json, `own_route_formations` and `nearest_formation_corroborated` in sibling-review.json, the for_owner row of Jones in approach-review.json.  After 5 (both edit
+                            sibling-review.json, each its own key); before 8 (placement-claims.json, claim-dispositions.json and the sibling records are rebuilt from them).
+  7 tests                   the literal counts the newly drawn units change (sibling, history, cinema12-reconstruction, scenario-defaults, daypos, ledgerE tests), tests/cinema16-roads.test.mjs and tests/cinema16-road-conflicts-data.test.mjs.
+  7.5 register-links        R16-2 (Q23.8) and R16-Q19.3: code.diff (builders, history layer, gate adapter and gate library), the 47 register entries EG-D16-* and EG-VEG-G*, the register links of the open-gap data, the recorded relations of the sources of the new rows
+                            (tools/bt/gates/lib/source_relations.json), conflict-defaults.json and kit_specs.json rebuilt.  Before 8: structures3d.json, claim-dispositions.json and placement-claims.json carry hashes of what it writes.
+  7.6 routes ledger rows    READ-ONLY check of routes/ledger-sources.json and ledger-rows-r16.jsonl against the held texts (not applied: the rows wait for a second reader; see routes/ledger_rows.py).
+    (not in this script, not ready: R16-5 reconstructions, the Q05.5 register entries: FREEZE-REHEARSAL.md section 5; the R16-2 links are step 7.5 since 2026-12-24, the road conflicts step 6)
   8 derived                 the node builders of DERIVED, in that order (see the comment above it), then the checks of section 3 of FREEZE-REHEARSAL.md.
 """
 import argparse, os, subprocess, sys
@@ -54,6 +58,8 @@ def steps(root):
         (5, 'routes (review rows, curation reason, rule and audit-text patches)', py + [b('routes', 'apply_patch.py'), '--root', root], [], HERE),
         (6, 'road-conflicts (ledger rows, road_conflicts, own_route_formations)', py + [b('road-conflicts', 'apply_patch.py'), '--root', root], [], HERE),
         (7, 'tests (literal counts, cinema16-roads, cinema16-road-conflicts-data)', py + [b('tests', 'apply_tests.py'), '--root', root], [], HERE),
+        (7.5, 'register-links (R16-2 register links, Q19.3 relations; code.diff, entries, data)', py + [b('register-links', 'apply_links.py'), '--root', root], [], HERE),
+        (7.6, 'routes ledger rows: read-only check against the held texts', py + [b('routes', 'ledger_rows.py'), '--root', root, '--check'], 'readonly', HERE),
     ] + [(8, 'derived: ' + t, ([sys.executable, '-I'] if t.endswith('.py') else ['node']) + [os.path.join(root, 'docs', 'battle-theatre', 'app', 'tools', t)], None, root) for t in DERIVED]
 
 
@@ -61,26 +67,30 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--root', default=default_root())
     ap.add_argument('--apply', action='store_true')
-    ap.add_argument('--from', dest='start', type=int, default=1)
+    ap.add_argument('--from', dest='start', type=float, default=1)
     a = ap.parse_args()
     root = os.path.abspath(a.root)
     for n, name, cmd, extra, cwd in steps(root):
         if n < a.start:
             continue
+        if extra == 'readonly':           # a check that writes nothing, run in the dry run and in the apply; a failure is reported and does not stop the run (the held texts may be absent from a scratch tree)
+            r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+            print('== step %s %s: %s' % (n, name, 'ok' if r.returncode == 0 else 'NOT OK (not fatal): ' + (r.stdout + r.stderr).strip()[-200:]), flush=True)
+            continue
         if extra is None:                 # a derived builder: no dry run of its own
             if not a.apply:
-                print('== step %d %s: (derived builder) would run: %s' % (n, name, ' '.join(cmd[-1:])))
+                print('== step %s %s: (derived builder) would run: %s' % (n, name, ' '.join(cmd[-1:])))
                 continue
             full = cmd
         else:
             full = cmd + (['--apply'] + extra if a.apply else [])
-        print('== step %d %s: %s' % (n, name, ' '.join(os.path.relpath(c, root) if c.startswith(root) else c for c in full[2:] if not c.startswith('--root'))), flush=True)
+        print('== step %s %s: %s' % (n, name, ' '.join(os.path.relpath(c, root) if c.startswith(root) else c for c in full[2:] if not c.startswith('--root'))), flush=True)
         r = subprocess.run(full, cwd=cwd, capture_output=True, text=True)
         out = (r.stdout + r.stderr).rstrip().split('\n')
         for line in out[-14:]:
             print('   ' + line[:230])
         if r.returncode:
-            print('STOPPED at step %d (exit %d); steps before it are written when --apply was given; resume with --from %d after the fix' % (n, r.returncode, n))
+            print('STOPPED at step %s (exit %d); steps before it are written when --apply was given; resume with --from %s after the fix' % (n, r.returncode, n))
             return 1
     print('done (%s)' % ('applied' if a.apply else 'dry run'))
     return 0

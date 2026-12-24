@@ -2060,17 +2060,14 @@
       "date_end": "1863-06-27",
       "element": "precipitation",
       "slot": "June 25 8 p.m. to June 27 7 a.m.",
-      "value": 1.28,
+      "value": null,
+      "value_text": "\"1, - 280\" as printed in the transcription (read by analogy as 1.28 inches; not a verified value)",
       "unit_as_printed": "inches",
       "unit_inferred": "inches",
       "unit_basis": "The paragraph says \"the precipitation being in inches\"; the figure itself is garbled in the transcription.",
-      "badge": "Measured",
-      "badge_basis": "rain-gauge total by Michael Jacobs, relayed by his son in 1885",
+      "badge": "Reported",
+      "badge_basis": "a rain-gauge total by Michael Jacobs, relayed by his son in 1885; the figure is garbled in the only transcription seen, so no number is stored",
       "quote": "Q-H-rain-total",
-      "extract": {
-        "type": "regex-decimal",
-        "pattern": "in inches (\\d), - (\\d{3})"
-      },
       "witnesses": [
         {
           "id": "rx",

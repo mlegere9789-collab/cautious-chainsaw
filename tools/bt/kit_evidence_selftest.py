@@ -1355,6 +1355,34 @@ def fp2e3_tests():
        and Q.total_in_block('Mahone\'s Brigade. 6th Virginia 3 12 11 Wright\'s Brigade. Total', 0, "Mahone's Brigade.", 'Total (Mahone)') is None)
 
 
+def fp2f2_tests():
+    import kit_evidence_fp2f2 as Q
+    import kit_evidence_rules as RU
+    ok('FP7 lane F2: the four rules are in the contract and the rule codes; FP7F2_SAME_ROW_LAYER_SILENT is a warning (six lines of other groups hold a hit), the others errors',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP7F2_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'us-x:0900', 'source_id': 'OR27-1', 'quote': 'x', 'note': 'x', 'value': {}}
+    def cs(lines=None, **kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw), lines=lines)})
+    ok('FP7F2_FALSE_SENTENCE fires on McKeen cited for the halt of 1 July and not on its rewrite',
+       cs(note="its brigades halted 2 to 3 miles south of Gettysburg that evening (Hancock's report, and the reports of Brooke, McKeen and Mulholland)") == ['FP7F2_FALSE_SENTENCE']
+       and not cs(note="the brigades arrived that evening within 2 or 3 miles of Gettysburg (Kelly, OR27-1-R082; Brooke, OR27-1-R092; Mulholland, OR27-1-R087)"))
+    ok('FP7F2_FALSE_SENTENCE reads value notes and waivers too',
+       cs(value={'note': "it is the nine-months' brigade of the First Corps"}) == ['FP7F2_FALSE_SENTENCE'] and cs(waive_rules={'X': 'it guarded the corps trains'}) == ['FP7F2_FALSE_SENTENCE'])
+    ok('FP7F2_NOTE_EDIT_HISTORY fires on a note that narrates its own earlier version',
+       cs(note='so the period is the span 2 to 3 July 1863 (it was 2 July before this review).') == ['FP7F2_NOTE_EDIT_HISTORY'] and not cs(note='so the period is the span 2 to 3 July 1863.'))
+    ok('FP7F2_ENGAGED_PRINTED: engaged not_stated beside a quote that prints going into the ranks',
+       cs(field='roster', quote='Every pioneer and musician who could carry a musket went into the ranks.', value={'engaged': 'not_stated'}) == ['FP7F2_ENGAGED_PRINTED']
+       and not cs(field='roster', quote='Every pioneer and musician who could carry a musket went into the ranks.', value={'engaged': 'partly'}))
+    ok('FP7F2_QUOTE_MARK_SILENT: a glyph of the layer in an exact quote needs the note to name it; a corrected or image_row quote is not read',
+       cs(quote='The men of t!ie Irish Brigade wore sprigs') == ['FP7F2_QUOTE_MARK_SILENT'] and not cs(quote='The men of t!ie Irish Brigade wore sprigs', note="The text layer prints 't!ie' for 'the'")
+       and not cs(quote='The men of t!ie Irish Brigade', quote_mode='image_row'))
+    a = dict(base, id='us-x:0901', offset=100, quote='66th Ohio, Lieut. Cpl. Eugene Powell.', note='The organization table prints the units.')
+    b = dict(base, id='us-x:0902', offset=100, quote='66th Ohio, Lieut. Col. Eugene Powell.', quote_mode='ocr_corrected')
+    ok('FP7F2_SAME_ROW_LAYER_SILENT: the layer\'s Cpl. kept beside a corrected sibling with a silent note; a note that names it is not a hit',
+       sorted({c for c, _m in Q.line_findings(a, lines={a['id']: a, b['id']: b})}) == ['FP7F2_SAME_ROW_LAYER_SILENT']
+       and not Q.line_findings(dict(a, note='The text layer prints "Cpl." for "Col."'), lines={a['id']: a, b['id']: b}))
+
+
 def fp2e1_tests():
     import kit_evidence_fp2e1 as Q
     import kit_evidence_rules as RU
@@ -1378,6 +1406,39 @@ def fp2e1_tests():
     ok('FP2E1_HUNT_DAY_AFTER: a documented line of Hunt p. 235 whose day anchor stands after the quote is a hit, an inferred one is not',
        cs(report_id='OR27-1-R028', tier='documented', printed_page=235, offset=776690, anchor=[{'text': 'The batteries', 'offset': 780948}]) == ['FP2E1_HUNT_DAY_AFTER']
        and not cs(report_id='OR27-1-R028', tier='inferred', printed_page=235, offset=776690, anchor=[{'text': 'The batteries', 'offset': 780948}]))
+
+
+def fp2f1_tests():
+    import kit_evidence_fp2f1 as Q
+    import kit_evidence_rules as RU
+    ok('FP7 lane F1: the five rules are in the contract and the rule codes, at error level',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP2F1_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'us-3c-1d:0900', 'source_id': 'OR27-1', 'quote': 'x', 'note': 'x', 'value': {}}
+
+    def cs(lines=None, **kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw), lines=lines)})
+    ok('FP2F1_FALSE_SENTENCE: the quotation that no report prints, a derived sum that names the state volumes while every derived_from line is Hunt\'s',
+       cs(note="(its own report or Birney's start the fighting 'on the morning of the 2d')") == ['FP2F1_FALSE_SENTENCE']
+       and not cs(note="Birney prints 'On the morning of July 2, about 9 o'clock'")
+       and cs(lines={'a:1': {'type': 'evidence', 'id': 'a:1', 'basis': 'report_text'}}, basis='derived', derived_from=['a:1'], note='the state volumes give six') == ['FP2F1_FALSE_SENTENCE']
+       and not cs(lines={'a:1': {'type': 'evidence', 'id': 'a:1', 'basis': 'state_volume'}}, basis='derived', derived_from=['a:1'], note='the state volumes give six'))
+    L = {'g:1': {'type': 'evidence', 'id': 'g:1', 'conflict': {'key': 'k', 'alt': 'A'}, 'value': {'total': 1647}, 'quote': 'row'},
+         'g:2': {'type': 'evidence', 'id': 'g:2', 'conflict': {'key': 'k', 'alt': 'B'}, 'value': {'total': 1600}, 'quote': 'over 1,600'}}
+    ok('FP2F1_ALT_LETTER: the own letter and a letter whose line carries another figure are hits, the right letter is not',
+       cs(lines=L, conflict={'key': 'k', 'alt': 'B'}, note="Carried against Harrow's statement (alternative B).") == ['FP2F1_ALT_LETTER']
+       and cs(lines=L, conflict={'key': 'k', 'alt': 'C'}, note='Carried against Gibbon\'s "over 1,600" (alternative A).') == ['FP2F1_ALT_LETTER']
+       and not cs(lines=L, conflict={'key': 'k', 'alt': 'C'}, note='Carried against Gibbon\'s "over 1,600" (alternative B).'))
+    sib = {'type': 'evidence', 'id': 'g:3', 'source_id': 'OR27-1', 'offset': 5, 'quote': 'x', 'note': 'The text layer prints "Hof mann." where the scan prints "Hofmann."'}
+    ok('FP2F1_SIBLING_ROW_SILENT: a quote that keeps the word that a line of the same row has read on the scan is a hit unless a text of the line names it or the quote is corrected',
+       cs(lines={'g:3': sib}, offset=5, quote='Col. J. William Hof mann.') == ['FP2F1_SIBLING_ROW_SILENT']
+       and not cs(lines={'g:3': sib}, offset=5, quote='Col. J. William Hof mann.', note='The layer prints Hof mann.')
+       and not cs(lines={'g:3': sib}, offset=5, quote='Col. J. William Hofmann.', quote_mode='ocr_corrected'))
+    ok('FP2F1_MARK_AS_X_SILENT: the layer\'s X for the double dagger of a heading, silent or named',
+       cs(quote='Second Brigade.X Col. Pennock Huey.') == ['FP2F1_MARK_AS_X_SILENT'] and not cs(quote='Second Brigade.X Col. Pennock Huey.', note='the layer prints the mark as X'))
+    ok('FP2F1_TIER_HEADING_ONLY: a documented line of Lieutenant James\'s report whose quote and anchors do not print Battery K, Fourth U. S.',
+       cs(report_id='OR27-1-R186', tier='documented', quote='I had 9 horses killed') == ['FP2F1_TIER_HEADING_ONLY']
+       and not cs(report_id='OR27-1-R186', tier='inferred', quote='I had 9 horses killed')
+       and not cs(report_id='OR27-1-R186', tier='documented', quote='Battery K, Fourth U. S. Artillery, lost 9 horses'))
 
 
 def fp2c4_tests():
@@ -1809,7 +1870,9 @@ def main():
     fp2aa_tests()
     fp2d3_tests()
     fp2e1_tests()
+    fp2f1_tests()
     fp2e3_tests()
+    fp2f2_tests()
     fp2c2_tests()
     fp2c4_tests()
     fp2y_tests()

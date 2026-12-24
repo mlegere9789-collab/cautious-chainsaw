@@ -82,8 +82,8 @@
   {
    "id": "FX-G07",
    "title": "March cadence and dust accounts",
-   "description": "CLOSED for infantry cadence: Hardee prints common time 90, quick time 110, route step 110, double quick 165 and 180 under urgent need (verified in the OCR of three Hardee editions in tmp/library/misc), now a documented table used when a unit_march event gives no stepsPerMin. STILL OPEN: the PDF says \"no direct dust accounts\" (the dust yield stays a look parameter), and the cadence of horse gaits is not documented (the printed paces of 1861-63 give speeds only, e.g. Wheeler 1863 p. 87: walk 3.75, trot 7.5, gallop 10 mph; Cooper 1861 p. 7; Instruction for Field Artillery 1863 p. 47: 400 yd in 4.5, 2 and 1 minute; see app/data/anim3d/gait-sources.json; none prints a hoof or stride rate, so strikes per minute stay a look parameter).",
-   "substitute": "Dust drawn only when the ground is dry by the wetness model; horse strikes per minute stay plausible-procedural.",
+   "description": "CLOSED for infantry cadence: Hardee prints common time 90, quick time 110, route step 110, double quick 165 and 180 under urgent need (verified in the OCR of three Hardee editions in the project source library), now a documented table used when a unit_march event gives no stepsPerMin. STILL OPEN: the PDF says \"no direct dust accounts\" (the dust yield stays a look parameter), and the cadence of horse gaits is not documented (the printed paces of 1861-63 give speeds only, e.g. Wheeler 1863 p. 87: walk 3.75, trot 7.5, gallop 10 mph; Cooper 1861 p. 7; Instruction for Field Artillery 1863 p. 47: 400 yd in 4.5, 2 and 1 minute; see app/data/anim3d/gait-sources.json; none prints a hoof or stride rate, so strikes per minute stay a look parameter).",
+   "substitute": "Dust drawn only when the ground is dry by the ground-wetness calculation; horse strikes per minute stay plausible-procedural.",
    "tier": "documented",
    "requirement_ids": [
     "R13"
@@ -192,7 +192,7 @@
   {
    "id": "FX-G16",
    "title": "Nothing seen",
-   "description": "Rule for this round: no browser, no GPU. The shader code (WebGL2 and WebGPU), the look, the performance and the lighting are unverified.",
+   "description": "Checked without a browser and without a GPU: the shader code (WebGL2 and WebGPU), the look, the performance and the lighting are unverified.",
    "substitute": "BROWSER-VERIFICATION-LIST-FX3D.md lists every check.",
    "tier": "open gap",
    "requirement_ids": [

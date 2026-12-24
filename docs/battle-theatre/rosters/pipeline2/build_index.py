@@ -257,7 +257,7 @@ def build_index(res):
             st['list_files'] = res['other'].get(('union' if st['group'].startswith('union') else 'confederate') + '/' + st['group'].split('-', 1)[1], [])
     t = totals(res['units'])
     return {'format': 'roster2-index/1',
-            'about': 'Built from the unit files under data2/ by pipeline2/build_index.py. A unit entry says which segments (source, volume, text) the file holds, never that the roll is complete. The file of a unit is data2/<file>.',
+            'about': 'A unit entry says which segments (source, volume, text) the file holds, never that the roll is complete. The file of a unit is data2/<file>.',
             'totals': t,
             'size_rule': {'aim_bytes_per_row_line': LINE_AIM, 'raw_limit_bytes': RAW_LIMIT, 'raw_total': t['raw_bytes'], 'gz_total': t['gz_bytes'],
                           'files_are_gzipped': True},

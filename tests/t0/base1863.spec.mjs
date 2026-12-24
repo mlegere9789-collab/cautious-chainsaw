@@ -374,8 +374,8 @@ suite.test('T0-B63-11', 'static: the group\'s anchors matched once each, the Wal
   const i = ENTRY_TEXT.indexOf('style:"mapbox://styles/mapbox/satellite-v9"'); assert(/container:el,style:/.test(ENTRY_TEXT.slice(i - 40, i + 10)), 'the remaining one is the Walkthrough\'s (container:el)');
   assertEq(ENTRY_TEXT.split('GTB63.attach(').length - 1, 2, 'two attach calls (desktop, phone)');
   let ctl = CONTROL ? path.resolve(REPO, CONTROL) : null;
-  // trains R1d and R1e register every Release 1 group: a build without BASE1863 alone cannot be made (the other groups anchor on its finished text); the control is the published train R1c, whose Walkthrough the guard (walkthrough-guard.spec) proves untouched
-  if (!ctl && (VERSION.train === 'R1d' || VERSION.train === 'R1e' || VERSION.train === 'R1f' || VERSION.train === 'R1g')) ctl = path.join(REPO, 'release', 'R1c', 'dist');
+  // trains R1d to R1h register every Release 1 group (R1h added by DEC-REGRESS-5): a build without BASE1863 alone cannot be made (the other groups anchor on its finished text); the control is the published train R1c, whose Walkthrough the guard (walkthrough-guard.spec) proves untouched
+  if (!ctl && ['R1d', 'R1e', 'R1f', 'R1g', 'R1h'].includes(VERSION.train)) ctl = path.join(REPO, 'release', 'R1c', 'dist');
   if (!ctl) { const out = path.join(resultsDir, '..', 'R1c-control'); if (!fs.existsSync(path.join(out, 'dist'))) { const r = spawnSync('python', [path.join(REPO, 'tools/t0/base1863/b63_build.py'), '--train', VERSION.train, '--out', path.relative(REPO, out), '--no-gate', '--without-base'], { cwd: REPO, encoding: 'utf8' }); assertEq(r.status, 0, `control build: ${r.stdout.slice(-300)}`); } ctl = path.join(out, 'dist'); }
   const ctext = fs.readFileSync(path.join(ctl, 'assets', JSON.parse(fs.readFileSync(path.join(ctl, 'version.json'), 'utf8')).entry), 'utf8');
   const span = (s) => { const a = s.indexOf('d2=[{id:1,name:"McPherson Ridge"'), b = s.indexOf('const ln={ink:', a); return a >= 0 && b > a ? s.slice(a, b) : null; };

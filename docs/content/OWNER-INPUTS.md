@@ -28,6 +28,7 @@ Still optional on About: a photo with alt text, or links ("none requested yet" i
 | `confirmations.responseTargets` | A target to acknowledge a report within 3 days and to fix it or explain why it stands within 30 days (`targets.acknowledgeDays`, `targets.fixOrExplainDays`). | The targets are stated as intent (plan CD-4 default). Confirm only if you will keep them; change the two numbers if not. | Corrections, Accessibility Statement, Contact |
 | `confirmations.noScreenReaderTestOnRecord` | That no test with a screen reader is on record, or the record of one (who, which reader, which browser, when). | The repository holds no such record; if a person did test, the Accessibility Statement should say so. | Accessibility Statement |
 | `confirmations.licenseWording` | The licence or reuse wording you want shown to visitors, if any (candidate: "Text and code are all rights reserved. You may quote short passages with credit and a link."). | A licence is a legal choice (decision D-LICENSE, counsel first). The pages say only that no open licence has been published. | FAQ |
+| `confirmations.emailUse` | "Your email address is used only to reply. A correction is credited to you only if you say you agree." | A promise about how the owner treats visitors' email addresses; nothing in the repository records the practice, so it waits for your confirmation like the response targets (DEC-REGRESS-3, VER-CLAIM-11). | Contact |
 
 ## 3. Decisions the pages wait for
 
@@ -66,9 +67,9 @@ Still optional on About: a photo with alt text, or links ("none requested yet" i
 | Standard of Care | none open; a status moves only when evidence exists | the eight commitments (`docs/pitch/PITCH.md`), the evidence for each status |
 | Corrections | `confirmations.responseTargets` | the log format; the log is empty on purpose |
 | FAQ | `confirmations.nonAffiliation`, `confirmations.licenseWording` | every answer cites a file; 26 claims are re-checked at every build |
-| Accessibility Statement | `confirmations.responseTargets`, `confirmations.noScreenReaderTestOnRecord` | test results from the release notes and two commits; the keyboard reference generated from `tools/guide/features.json` |
+| Accessibility Statement | `confirmations.responseTargets`, `confirmations.noScreenReaderTestOnRecord` | test results from the release notes and the test files; the keyboard reference generated from `tools/guide/features.json` |
 | Changelog | the release date or version (section 4) | entries from `ops/release-notes/R0.md` to `R1c.md` |
-| Contact | `confirmations.responseTargets` | the one public address |
+| Contact | `confirmations.responseTargets`, `confirmations.emailUse` | the one public address |
 | User guide (`candidates/user-guide/`) | the release date or version printed on the cover | every shortcut, gesture and page, checked against release R1c by `node tools/guide/check-parity.mjs` |
 
 ## 7. Work that needs a person, not a decision
