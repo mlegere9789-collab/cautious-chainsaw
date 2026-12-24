@@ -1,0 +1,27 @@
+{
+ "batch": "b003",
+ "lines": 68,
+ "ok": 60,
+ "defect": 0,
+ "borderline": 8,
+ "unreadable": 0,
+ "defect_ids": [],
+ "borderline_ids": [
+  "us-2c-2d3d:0577",
+  "us-5c:0229",
+  "us-5c:0269",
+  "us-5c:0270",
+  "us-5c:0287",
+  "us-cav:0278",
+  "us-cav:0279",
+  "us-cav:0280"
+ ],
+ "unreadable_reason": "none; every line's scan (21 held volumes under tmp/digits2/pdf) was read at 300 dpi",
+ "notes": [
+  "No substantive defect found: all days, digits, ordinals, names, pages and folios checked on the scans match the lines; every new 'read on the scan' sentence of the edited notes was confirmed (running heads, folios, line-end hyphens, old-style figures).",
+  "Borderline (fidelity, one family): us-5c:0229, 0269, 0270, 0287 and us-cav:0278, 0279, 0280 keep a text-layer misprint inside the quote (rides, GO+running head, oi, nurse, y/ounded) and name it in the note, where DEC-SCANAPPLYB-B-FIX-QUOTE corrected the same family to the print with ocr_corrected + image block. us-2c-2d3d:0577: the note names its source only as 'History of the First Delaware (Delaware Volunteers)' (no Seville, no year) and basis is state_volume although the source is Seville's regimental history, which its 7 siblings carry as regimental_history.",
+  "Limit: Parker (22nd Massachusetts) p.61 (pdf 176) is a faded ghost capture; the day 'Dec. 21' under us-5c:0269/0270 is confirmed from the text layer and the partly legible ghost, not separately read digit by digit.",
+  "Environment: tmp/digits2/pdf in the main checkout holds 179 PDFs, not 318; all 21 volumes this batch needs were present."
+ ],
+ "pushed": true
+}
