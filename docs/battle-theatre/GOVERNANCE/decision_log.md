@@ -3828,3 +3828,14 @@ Record: horde/ws-kit/fp7/fix/APPLIED-SA-C.md, APPLIED-SA-C-VERIFY.jsonl (11 re-r
 - Context: Ward prints the hour of the news of Reynolds's death as 'About 1 o'clock' with no a.m. or p.m., after the night camp of 1 July, so on Ward alone the assumption of command by Gibbon could be read as falling on the early morning of 2 July.
 - Position taken under the delegation: a widening of as_of to 1-2 July was tried and refused by the checker (ASOF_WIDE: the text around the quote names only 1 July); as_of stays 1863-07-01 and the note says that the day is the day of the march the chapter has just described ('early on the morning of July 1st'), that the page prints no day for the event, and why the day is not proven by the print. No day is claimed from the book alone; the division reports of OR27-1 remain the support for the order of the commanders. Reversible: yes.
 - Basis: Law cl. 4, 7.
+
+## DEC-SCANAPPLY2-D-FIX (2026-12-24): fix pass of batch D after a second reader; delegated decisions, reversible; NOT owner decisions
+Record: horde/ws-kit/fp7/fix/APPLIED-SA-D-FIX.md, APPLIED-SA-D-FIX.jsonl (7 re-read rows), CHANGED-IDS-SA-D-FIX.json.
+
+### DEC-SCANAPPLY2-D-FIX-PRINTED. The 'printed' strings of army-hq:0168 and us-art-corps:0367 are the print's words
+- Position taken under the delegation (reversible): both strings were paraphrases (Kidd p. 59 prints 'some one of the green-sashed officers ready to minister to his needs'; Lewis p. 151 prints 'orders to sew upon the crown of their caps a red diamond, to be known as the badge of the First division of the Third corps', not 'sewn'). Both now carry the print; quote, statement, tier and page are unchanged; the hyphen of 'green-sashed' is kept in the 'printed' string and the quote keeps the line-end join, as the note says.
+- Basis: Law cl. 4.
+
+### DEC-SCANAPPLY2-D-FIX-CARRY. us-art-corps:0292-0296 no longer say that the order lists what each man was to carry
+- Position taken under the delegation (reversible): Lewis p. 179 introduces the list only as 'An extract from an order read in line'; the recipients are 'each cannoneer' and 'each driver'. 'Carry' and 'each man' were a gloss and are removed from the statements, the value notes and the notes; no other wording of the group has it. Items, quote, day, tier unchanged.
+- Basis: Law cl. 4.
