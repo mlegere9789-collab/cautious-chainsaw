@@ -126,8 +126,14 @@ export function unitDeps(P) {
   // "without depending on a conflict the scenario varies": the list was incomplete, not the check too strict.
   const fireConf = new Map();
   for (const rec of [P.layer.gunRecord, P.layer.infantryRecord]) for (const w of (rec && rec.windows) || []) if (w.conflict) for (const id of w.units || []) { if (!fireConf.has(id)) fireConf.set(id, new Set()); fireConf.get(id).add(w.conflict); }
+  // Round 16 (DEC-CIN16-ENGINE-1): a ROAD conflict (CF-ROAD-*) varies the road, and so the entry, the column and the first leg, of its own units; the columns of a conflict queue behind every other column of their road
+  // and behind the conflicts that sort before them on a road both can take (placement.mjs planTracks), so a unit of a conflict depends on that conflict and on every conflict ahead of it on a shared road, and no other unit depends on any.
+  const rcConf = new Map();
+  { const rcs = (P.layer.roadConflicts || []).slice().sort((a, b) => (a.id < b.id ? -1 : 1)), gz = P.layer.gazetteer, roadsOf = rc => new Set(rc.readings.map(r => gz.resolve(r.road).id));
+    rcs.forEach((rc, i) => { const mine = roadsOf(rc), ahead = rcs.slice(0, i).filter(o => [...roadsOf(o)].some(r => mine.has(r))).map(o => o.id);
+      for (const u of rc.units || []) rcConf.set(u, [rc.id, ...ahead]); }); }
   const out = new Map();
-  for (const u of P.layer.units) { const s = new Set(deps(u.id)); for (const c of stopConf.get(u.id) || []) s.add(c); for (const c of fireConf.get(u.id) || []) s.add(c); out.set(u.id, [...s].sort()); }
+  for (const u of P.layer.units) { const s = new Set(deps(u.id)); for (const c of stopConf.get(u.id) || []) s.add(c); for (const c of fireConf.get(u.id) || []) s.add(c); for (const c of rcConf.get(u.id) || []) s.add(c); out.set(u.id, [...s].sort()); }
   return out;
 }
 export function interactionGroups(P, deps) {

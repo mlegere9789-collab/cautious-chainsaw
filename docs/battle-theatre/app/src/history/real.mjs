@@ -13,7 +13,7 @@
 import { ArrivalModel } from './arrivals.mjs';
 import { allocateStrengths, isLeafLevel, onField, entryShare } from './strength.mjs';
 import { Gazetteer, bearingDegLL, polylineLength, distM, nearestOnLine, simplify } from './gazetteer.mjs';
-import { Placement, planTracks, legRoute, PLAN } from './placement.mjs';
+import { Placement, planTracks, legRoute, PLAN, ROAD_CONFLICT_LABEL } from './placement.mjs';
 import { DayPositions, itemsOf, STATE_RULE, EVENING_BASIS, eveningOf } from './daypos.mjs';
 import { depthOf, slotKind } from '../layout.mjs';
 import { isoToMin, fmtShort } from '../clock.mjs';
@@ -95,7 +95,20 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
   // day-level positions of the troop maps (contract 1.5): the digest data/daypositions.json, absent in a layer built without it (then nothing below changes)
   const dayPos = raw.dayPositions ? new DayPositions({ doc: raw.dayPositions, units: U }) : null;
   if (dayPos) { const dp = dayPos.validate(); if (dp.length) throw new Error('daypositions.json does not hold: ' + dp.slice(0, 6).join('; ')); }
-  const plans = planTracks({ leaves, placement, gaz, box, unitById: by, dayPos, startOf: id => { const e = am.effective(id, {}, helpers); return e ? e.default : null; }, marchMps: SPEED.march });
+  const planArgs = { leaves, gaz, box, unitById: by, dayPos, startOf: id => { const e = am.effective(id, {}, helpers); return e ? e.default : null; }, marchMps: SPEED.march };
+  const plans = planTracks({ ...planArgs, placement });
+  // round 16 (DEC-CIN16-ENGINE-1): the plans of a scenario. Geometry is scenario independent EXCEPT where a road conflict is chosen: the unit's approach, its column and its first leg then follow the chosen reading's road. The plans of
+  // each combination of chosen readings are made once (the default scenario's `plans` when every conflict is on its starting view) and kept; units not in the conflict are identical in all of them (their column does not move).
+  const planSets = new Map();
+  function plansFor(scenario) {
+    if (!placement.rc.length) return plans;
+    const ch = (scenario && scenario.choices) || {}, sel = new Map();
+    for (const rc of placement.rc) { const rd = placement.readingFor(rc, ch[rc.id]); if (rd.key !== rc.start) sel.set(rc.id, rd.key); }
+    if (!sel.size) return plans;
+    const k = [...sel].map(([c, r]) => c + '=' + r).sort().join('|');
+    if (!planSets.has(k)) planSets.set(k, planTracks({ ...planArgs, placement: placement.variant(sel) }));
+    return planSets.get(k);
+  }
   const drawnIds = new Set([...plans].filter(([, p]) => p.status === 'moving' || p.status === 'edge_only').map(([id]) => id));
 
   // ---- casualties (contract 1.3): shares of the printed losses, their fate ranges, the printed engagement windows (casualties.mjs). Everything is plausible-procedural and weak-sourced; no regimental figure is read.
@@ -210,9 +223,22 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
     const text = `MODELLED APPROACH (plausible-procedural; evidence gap ${entry.register}, decision ${entry.decision}). Approach ${entry.id}: ${plan.road} for ${tidyName(owner.name)}${inherited ? `; this ${lvl(u)} marches in the column of its ${lvl(owner)} (inherited)` : ''}. No report of this unit or of any formation above it prints a road of approach for it, so none is documented. The road is taken from the other formations of ${corps}: ${n === 1 ? 'the one documented sibling names' : `all ${n} documented siblings name`} ${plan.road}, and no report on this unit’s line of command names another road, a road the repository cannot place or a road outside the loaded ground. Siblings: ${entry.siblings.map(sibText).join('; ')}. The unit may in fact have come by another road. Approach tier ${tier}. Documented: the unit’s arrival gate (${fmtShort(gateOf(u.id))}; it is never moved) and its position on each day it has one: ${dayTxt} (day level; the troop-map section below has the rest). Modelled: the road, when the unit reaches the edge of the ground (from its gate, never earlier; the minute inside its arrival window is a scenario choice) and its place in the column. Place in the column: ${plan.columnIndex} of ${plan.columnSize}, in roster order (the ledger's order; plausible-procedural). The order of march within a column is an open gap (evidence gap EG-0005: primary sources unread).`;
     return { id: entry.id, road: plan.road, phrase: entry.siblings[0].phrase, row: null, cell: null, kind: 'sibling', modelled: true, formation: entry.formation, siblings: entry.siblings, claims: entry.claims, register: entry.register, decision: entry.decision, owner: owner.id, owner_level: owner.level, inherited, tier, column: { index: plan.columnIndex, size: plan.columnSize, basis: 'roster order = ledger order; plausible-procedural' }, text };
   }
+  // a ROAD CONFLICT (round 16): the sources name different roads for this unit (or name the formation it went with and not the road). Every reading is listed with its road, tier, page and words; the starting view is a delegated
+  // choice and says so; the card of the unit follows the starting view, the scenario picker (the conflict CF-ROAD-*) draws any other reading
+  const evRow = (e, uid) => { const c = claimRef(e.claim) || {}; return { role: e.role, unit: e.unit || uid, claim: e.claim, report: c.report, source_kind: c.source_kind, work: c.work, author: c.author, page: c.page, ledger: c.ledger, claim_tier: c.tier, fidelity: c.fidelity, phrase: e.phrase, phrase_in: e.phrase_in, quote: c.quote, ...(e.identification ? { identification: e.identification } : {}) }; };
+  const readingsOf = (rc, uid) => rc.readings.map(rd => ({ key: rd.key, road: rd.road, label: rd.label, tier: rd.tier, basis: rd.basis, start: rd.key === rc.start, why: rd.why, ...(rd.why_not_default ? { why_not_default: rd.why_not_default } : {}),
+    evidence: (rd.evidence || []).filter(e => !e.unit || e.unit === uid).map(e => evRow(e, uid)), ...(rd.basis === 'formations' ? { from: rd.from, docs: placement.roadDocs(rc, rd) } : { docs: [] }) }));
+  function conflictCard(u, plan, owner, entry, tier) {
+    const rc = placement.rcBy.get(entry.conflict), readings = readingsOf(rc, u.id);
+    const rtext = r => `${r.start ? 'STARTING VIEW' : 'selectable'}: ${r.road} (${r.label}; tier ${r.tier}) ${r.why}${r.why_not_default ? ` Not the starting view: ${r.why_not_default}` : ''} ${[...r.evidence.map(e => `[${e.role}] ${srcWords({ source_kind: e.source_kind, work: e.work, report: e.report })}${e.author ? ' (' + e.author + ')' : ''}, page ${e.page}, position-ledger claim ${e.claim} (claim tier ${e.claim_tier}; fidelity check ${String(e.fidelity || '').replace(/_/g, ' ')}): “${e.phrase}”`), ...r.docs.map(d => `[road of ${tidyName(d.unit_name)}] ${d.ap}: ${d.road}${d.source === 'claim' ? `, ${srcWords({ source_kind: d.source_kind, work: d.work, report: d.report })}, page ${d.page}, position-ledger claim ${d.claim}` : `, PDF ledger row ${d.row}`}: “${d.phrase}”`)].join('; ')}`;
+    const text = `ROAD CONFLICT ${rc.id} (evidence gap ${rc.register}, decision ${rc.decision}). Approach ${entry.id}: the sources do not settle the road of this unit. ${ROAD_CONFLICT_LABEL}: the starting view is ${readings.find(r => r.start).road}; every other reading is selectable in the scenario picker and draws the unit on its road. ${rc.note || ''} Readings: ${readings.map(rtext).join(' | ')} Approach tier of the starting view ${tier}. Documented: the road of approach of each reading is what its report, page and quotation above print (the claim tier is on each claim). Modelled: the choice of the starting view, when the unit reaches the edge of the ground (from its arrival gate, never earlier) and its place in the column (queued behind the other columns of the road, plausible-procedural). Place in the column: ${plan.columnIndex} of ${plan.columnSize}, in roster order (the ledger's order; plausible-procedural). The order of march within a column is an open gap (evidence gap EG-0005: primary sources unread).`;
+    return { id: entry.id, road: plan.road, phrase: entry.phrase, row: null, cell: null, kind: 'conflict', modelled: entry.modelled, owner: owner.id, owner_level: owner.level, inherited: false, tier, register: rc.register, decision: rc.decision, claims: entry.claims, claim: entry.claim,
+      road_conflict: { id: rc.id, topic: rc.topic, start: rc.start, label: ROAD_CONFLICT_LABEL, register: rc.register, decision: rc.decision, readings }, column: { index: plan.columnIndex, size: plan.columnSize, basis: 'queued behind the other columns of the road; plausible-procedural' }, text };
+  }
   function approachCard(u, plan) {
     const owner = by.get(plan.approachOwner), entry = placement.ap.find(a => a.id === plan.approach), inherited = plan.approachDepth > 0, corpsLevel = owner.level === 'corps' || owner.level === 'army';
     const tier = corpsLevel ? 'plausible-procedural' : (entry.tier || 'inferred'), lvl = x => x.level.replace(/_/g, ' ');
+    if (entry.kind === 'conflict') return conflictCard(u, plan, owner, entry, tier);
     if (entry.kind === 'sibling') return siblingCard(u, plan, owner, entry, inherited, tier, lvl);
     const cl = entry.claim ? claimRef(entry.claim) : null;
     const where = cl ? `printed in ${srcWords(cl)}${cl.author ? ' (' + cl.author + ')' : ''}, page ${cl.page}${cl.interpolated ? ' (page interpolated)' : ''}, position-ledger claim ${cl.id} (ledger ${cl.ledger}, fidelity check ${cl.fidelity.replace(/_/g, ' ')}, claim tier ${cl.tier}; the road is the gazetteer's ${entry.road})` : `printed in the ${entry.cell.replace(/_/g, ' ')} cell of ledger row ${entry.row}`;
@@ -248,7 +274,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
   const uById = new Map(units.map(u => [u.id, u]));
   // ---- provenance (contract 1.4): the position-ledger claims behind a unit's approach, stops and departures, what was applied and what was not, and the reports that disagree (listed, never resolved)
   const cdoc = raw.placementClaims || null;
-  const claimRows = (cdoc || raw.siblingApproach || reconOn) ? [...placement.ap.map(e => ['approach', e]), ...placement.po.map(e => ['stop', e]), ...placement.dep.map(e => ['departure', e])].filter(([, e]) => e.claim || e.kind === 'sibling' || e.recon) : [];
+  const claimRows = (cdoc || raw.siblingApproach || reconOn) ? [...placement.ap.map(e => ['approach', e]), ...placement.po.map(e => ['stop', e]), ...placement.dep.map(e => ['departure', e])].filter(([, e]) => e.claim || e.kind === 'sibling' || e.kind === 'conflict' || e.recon) : [];
   const briefClaim = c => ({ id: c.id, ledger: c.ledger, unit: c.unit, kind: c.kind, tier: c.tier, fidelity: c.fidelity, report: c.report, ...(c.source_kind ? { source_kind: c.source_kind, volume: c.volume, work: c.work, cite: c.cite } : {}), author: c.author, page: c.page, interpolated: c.interpolated, quote: c.quote, when: c.when, place: c.place, ocr_uncertain: c.ocr_uncertain });
   function provenanceOf(u) {
     if (!cdoc && !raw.siblingApproach && !reconOn) return null;
@@ -261,6 +287,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
       else if (kind === 'approach') { ok = !!u.approach && u.approach.id === e.id; if (!ok) why = u.approach ? 'a nearer road on the unit’s line of command (' + u.approach.id + ') is the one used' : 'not used'; }
       else if (kind === 'stop') { ok = applied.has(e.id); if (!ok) why = skipped.get(e.id) ? skipped.get(e.id) : !keptByRules.has(e.id) ? (isoToMin(e.t) + 1e-6 < gateOf(u.id) ? 'the claim falls before the unit’s own ledger gate (Q04): kept in the data, not applied' : 'a nearer entry within 90 minutes replaces it') : 'not applied'; }
       else { ok = deps.has(e.id); if (!ok) why = 'not applied'; }
+      if (e.kind === 'conflict') { const rc = placement.rcBy.get(e.conflict), rds = readingsOf(rc, u.id); entries.push({ kind, entry: e.id, via: null, claim: e.claim, claims: [...new Set(rds.flatMap(r => (r.evidence || []).map(x => x.claim)))], phrase: e.phrase, phrase_in: e.phrase_in, road: e.road, tier: e.tier, claim_tier: null, identification: null, road_conflict: { id: rc.id, topic: rc.topic, start: rc.start, label: ROAD_CONFLICT_LABEL, readings: rds }, register: e.register, decision: e.decision, applied: ok, why_not: why }); continue; }
       if (e.kind === 'sibling') { entries.push({ kind, entry: e.id, via: hit === u.id ? null : hit, claim: e.claims[0] || null, claims: e.claims, phrase: e.siblings[0].phrase, phrase_in: e.siblings[0].phrase_in, road: e.road, tier: e.tier, claim_tier: null, identification: null, modelled: true, formation: e.formation, siblings: e.siblings, register: e.register, decision: e.decision, applied: ok, why_not: why }); continue; }
       if (e.recon) { entries.push({ kind, entry: e.id, via: hit === u.id ? null : hit, claim: null, claims: [], phrase: e.basis[0].phrase || null, phrase_in: e.basis[0].kind === 'ledger_claim' ? 'quote' : 'sheet', place: e.place, t: e.t, t_basis: e.t_basis, approx: true, tier: e.tier, claim_tier: null, identification: null, reconstructed: true, basis: e.basis, window: e.window, conflict: e.conflict || null, note: e.note, register: 'EG-0071', decision: 'DEC-CIN12-1', applied: ok, why_not: why }); continue; }
       entries.push({ kind, entry: e.id, via: hit === u.id ? null : hit, claim: e.claim, claims: e.claims, phrase: e.phrase, phrase_in: e.phrase_in, ...(e.road ? { road: e.road } : {}), ...(e.place ? { place: e.place } : {}), ...(e.t ? { t: e.t, t_basis: e.t_basis, ...(e.period ? { period: e.period } : {}), ...(e.approx ? { approx: true } : {}) } : {}), tier: e.tier, claim_tier: e.claim_tier, identification: e.identification || null, applied: ok, why_not: why, ...(kind === 'stop' && ok && applied.get(e.id).separation ? { separation: applied.get(e.id).separation } : {}) });
@@ -328,17 +355,18 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
   const figures = createFigures({ raw, units, enterOf });
 
   // ---- arrivals ---------------------------------------------------------------------------------------------------------------------------
-  const linked = new Set(); for (const r of raw.arrivals.rows) for (const c of r.conflicts) if (c.link !== 'topic_other_cell') linked.add(c.id); linked.add('C-043'); if (reconOn) for (const e of raw.reconstructions.positions) if (e.conflict) linked.add(e.conflict); linked.add('CF-GUN-DOUBLE-CANISTER'); for (const c of (raw.gunRecord || {}).conflicts || []) linked.add(c.id); for (const c of (raw.infantryRecord || {}).conflicts || []) linked.add(c.id);      // round 12: the conflict that bounds a reconstructed step-off (C-030) is a scenario dimension like C-043's (added above)
+  const linked = new Set(); for (const r of raw.arrivals.rows) for (const c of r.conflicts) if (c.link !== 'topic_other_cell') linked.add(c.id); linked.add('C-043'); if (reconOn) for (const e of raw.reconstructions.positions) if (e.conflict) linked.add(e.conflict); for (const r of placement.rc) linked.add(r.id); linked.add('CF-GUN-DOUBLE-CANISTER'); for (const c of (raw.gunRecord || {}).conflicts || []) linked.add(c.id); for (const c of (raw.infantryRecord || {}).conflicts || []) linked.add(c.id);      // round 12: the conflict that bounds a reconstructed step-off (C-030) is a scenario dimension like C-043's (added above)
   const gateTier = (eff, u) => (eff.tier === 'open gap' ? 'open gap' : eff.inherited && eff.tier === 'documented' ? 'inferred' : eff.tier);
   function arrivalsFor(scenario) {
-    const out = [];
+    const out = [], P = plansFor(scenario);
     for (const u of U) {
-      if (am.notOnField(u.id)) continue; const eff = am.effective(u.id, scenario, helpers); if (!eff) continue; const plan = plans.get(u.id), unit = uById.get(u.id);
+      if (am.notOnField(u.id)) continue; const eff = am.effective(u.id, scenario, helpers); if (!eff) continue; const plan = P.get(u.id), unit = uById.get(u.id);
+      const apTier = plan && plan.roadConflict ? (placement.ap.find(a => a.id === plan.approach) || unit.approach).tier : unit.approach && unit.approach.tier;
       const entry = plan && plan.start ? { lng: plan.start.lng, lat: plan.start.lat, sigma_m: plan.startSigma } : null;
       const own = eff.owner === u.id ? 'its own ledger gate' : `inherited from ${tidyName(by.get(eff.owner).name)} (${eff.owner})`;
       out.push({ unit: u.id, earliest: eff.earliest, default: eff.default, latest: eff.latest, entry,
-        entry_status: entry ? `resolved: where ${plan.road} leaves the loaded ground, queue position ${plan.queueOffsetM} m behind the head${plan.clamped ? ' (the mapped road is too short for the whole column; the tail is stacked at its start)' : ''}; approach ${unit.approach.id} (${unit.approach.inherited ? 'inherited from ' + unit.approach.owner : 'its own'}, tier ${unit.approach.tier})${plan.stops[0] ? '; ' + offsetNote(plan) : ''}` : (plan ? plan.reason : unit.render.reason),
-        tier: entry ? weaker(gateTier(eff, u), unit.approach.tier) : (eff.tier === 'open gap' ? 'open gap' : gateTier(eff, u)), sources: [...new Set(['PDF-B24', ...rowSources(u).slice(0, 12), ...(entry ? ['PLACEMENT'] : [])].filter(k => sources[k]))],
+        entry_status: entry ? `resolved: where ${plan.road} leaves the loaded ground, queue position ${plan.queueOffsetM} m behind the head${plan.clamped ? ' (the mapped road is too short for the whole column; the tail is stacked at its start)' : ''}; approach ${unit.approach.id} (${unit.approach.inherited ? 'inherited from ' + unit.approach.owner : 'its own'}, tier ${apTier})${plan.roadConflict ? `; road conflict ${plan.roadConflict}, reading ${plan.reading}` : ''}${plan.stops[0] ? '; ' + offsetNote(plan) : ''}` : (plan ? plan.reason : unit.render.reason),
+        tier: entry ? weaker(gateTier(eff, u), apTier) : (eff.tier === 'open gap' ? 'open gap' : gateTier(eff, u)), sources: [...new Set(['PDF-B24', ...rowSources(u).slice(0, 12), ...(entry ? ['PLACEMENT'] : [])].filter(k => sources[k]))],
         conflict: (eff.conflicts && eff.conflicts[0]) || null, note: `Gate (${eff.kind}) ${own}. ${eff.basis ? eff.basis + '. ' : ''}${eff.notes.join(' ')}`.trim() });
     }
     return out;
@@ -446,7 +474,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
   function eventsFor(scenario, report) {
     const fwAll = fireWindows(scenario && scenario.choices), fwNotes = fireNotes(scenario && scenario.choices), ifAll = infantryFireWindows(scenario && scenario.choices), ifNotes = infantryFireNotes(scenario && scenario.choices);
     const ev = [], defects = [], offsets = [], stateOffsets = [], actNotes = [], gaitSplits = [], casReport = [], dayReport = [], ledgerArr = [], finalSlots = {}; let seq = 0; const push = e => { e._o = seq++; ev.push(e); };
-    for (const [id, plan] of plans) {
+    for (const [id, plan] of plansFor(scenario)) {
       if (plan.status !== 'moving' && plan.status !== 'edge_only') continue;
       const eff = am.effective(id, scenario, helpers), unit = uById.get(id), t0 = eff.default, tag = { tier: 'plausible-procedural', sources: ['PLACEMENT', 'GAZETTEER'] };
       push({ t: t0, unit: id, type: 'enter', at: { lng: plan.start.lng, lat: plan.start.lat }, tier: gateTier(eff, unit) === 'documented' ? 'inferred' : gateTier(eff, unit), sources: ['PDF-B24', 'PLACEMENT'] });
@@ -622,7 +650,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
     // introspection for tests and the notes
     focus: Math.max(0, units.findIndex(u => u.drawn && u.render.status === 'moving')),
     counts: ((c) => { for (const u of units) c[u.render.status] = (c[u.render.status] || 0) + 1; c.total = units.length; c.drawn = (c.moving || 0) + (c.edge_only || 0); c.not_drawn = c.not_drawn || 0; c.documented_absent = absentBy.size; return c; })({}),
-    plans, pools, lossPools: lp.pools, fateModel: fm, planOf, gunData: bg, gazetteer: gaz, placement, model: am, strengths, speed: SPEED, plan: PLAN, drawnIds,
+    plans, plansFor, roadConflicts: placement.rc, pools, lossPools: lp.pools, fateModel: fm, planOf, gunData: bg, gazetteer: gaz, placement, model: am, strengths, speed: SPEED, plan: PLAN, drawnIds,
     report: (scenario = {}) => both(scenario).report,
   };
   return layer;

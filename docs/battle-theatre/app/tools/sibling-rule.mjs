@@ -17,6 +17,10 @@ import { boxCrossings } from '../src/history/gazetteer.mjs';
 
 export const RULE_ID = 'DEC-015', REGISTER = 'EG-0070', MODELLED_TIER = 'plausible-procedural';
 export const BLOCKING_CLASSES = ['unplaceable', 'other_approach', 'outside_ground', 'disagree'];
+// round 16 (DEC-CIN16-ENGINE-1): a documented sibling is a record the sources PRINT for a formation: never a modelled sibling road (kind sibling) and never the starting view of a road conflict (kind conflict: a delegated choice).
+// `review.own_route_formations` ({ formation id: why }, data/sibling-review.json) lists the formations whose own reports contradict the road of every sibling formation (the 3rd Cavalry Division and the horse artillery, DEC-CIN16-ROADS-1):
+// a unit on their line of command takes no sibling road, however many siblings agree, unless a road is documented for the unit's own line of command (then it is not an open leaf at all).
+export const isDocumentedAp = a => a.kind !== 'sibling' && a.kind !== 'conflict';
 // what the reasons are called in the audit (the old codes stay for the open gaps that keep them)
 export const SIBLING_CODES = [
   ['siblings_disagree', 'the documented sibling formations of the corps name different roads (for example the Second Corps: Early the Harrisburg Road, Rodes the Carlisle Road): none is chosen'],
@@ -25,6 +29,9 @@ export const SIBLING_CODES = [
   ['cavalry_own_road_only', 'Stuart’s cavalry: drawn only by a road documented for its own brigade or division, and only earlier marches are printed (no day position either)'],
 ];
 
+// written to data/sibling-approach.json (codes) only while data/sibling-review.json lists own_route_formations
+export const OWN_ROUTE_CODE = ['own_route_formation', 'the formation the unit belongs to has its own route: its own reports contradict the road of every sibling formation (data/sibling-review.json own_route_formations), so no sibling road is taken for it until a road is documented for its own line of command'];
+export const ROAD_CONFLICT_CODE = ['road_conflict_no_place', 'the road of the unit is carried as a conflict of sources (every reading selectable), but the record gives the unit no place on the loaded ground that it can reach: nothing is drawn where no place exists (no sibling road is taken for it)'];
 export function chainOf(by, id) { const o = []; for (let u = by.get(id); u; u = u.parent ? by.get(u.parent) : null) o.push(u.id); return o; }
 
 // L5: the layer built without the sibling records; rows: the claim rows of the audit of that layer; review: data/sibling-review.json; leafReason: the audit's reason for each open leaf of L5
@@ -38,12 +45,14 @@ export function siblingRule({ L5, rows, review, leafReason, gateOf, firstId = nu
   const hasDay = u => !!(u.day_positions && u.day_positions.days.some(d => d.status === 'single')) || hasRecon(u);
   const classOf = r => (review.claims[r.claim] && review.claims[r.claim].class) || review.by_code[r.code] || null;
   const rowsOf = id => { const ch = new Set(chainOf(by, id)); return rows.filter(r => ch.has(r.unit) && r.code !== 'used' && r.code !== 'record_text_only'); };
-  const ownAps = PL.ap.filter(a => a.kind !== 'sibling');
+  const ownAps = PL.ap.filter(isDocumentedAp), ownRoute = review.own_route_formations || {};
   const reasonCode = new Map(leafReason.map(r => [r.id, r.code]));
   const verdict = new Map(), explicit = new Set();
   for (const u of open) {
     const ch = chainOf(by, u.id), plan = L5.plans.get(u.id), top = ch.length >= 2 ? ch[ch.length - 2] : ch[0], v5code = reasonCode.get(u.id);
     const say = (status, code, why, extra = {}) => verdict.set(u.id, { status, code, why, top, ...extra });
+    // a unit whose road is carried as a conflict of sources (placement.mjs road_conflicts, DEC-CIN16-ENGINE-1) has a road of its own, drawn or not: where it is not drawn the record gives it no place; no sibling road is taken for it
+    if (PL.roadConflictOf(u.id)) { say('open', ROAD_CONFLICT_CODE[0], `${ROAD_CONFLICT_CODE[1]} (${PL.roadConflictOf(u.id).id})`); continue; }
     if (!plan) { say('open', 'no_figure', 'a headquarters, staff or grouping entry: the record gives it no figure'); continue; }
     if (plan.blocked) { say('open', 'reports_disagree', plan.reason); continue; }
     if (plan.approach && /does not cross/.test(plan.reason)) { say('open', 'road_outside_ground', plan.reason); continue; }
@@ -67,6 +76,9 @@ export function siblingRule({ L5, rows, review, leafReason, gateOf, firstId = nu
     if (!sibs.length) { say('open', 'no_sibling_road', SIBLING_CODES.find(c => c[0] === 'no_sibling_road')[1]); continue; }
     const roads = [...new Set(sibs.map(a => roadId(a.road)))];
     if (roads.length > 1) { say('open', 'siblings_disagree', `${SIBLING_CODES.find(c => c[0] === 'siblings_disagree')[1]} (${[...new Set(sibs.map(a => `${a.road} (${a.id}, ${a.unit})`))].join('; ')})`, { roads: [...new Set(sibs.map(a => a.road))] }); continue; }
+    // a formation whose own reports contradict the sibling roads (round 16, DEC-CIN16-ROADS-1): even where the siblings agree, no sibling road is taken for it
+    const guard = ch.find(x => ownRoute[x]);
+    if (guard) { say('open', 'own_route_formation', `${OWN_ROUTE_CODE[1]} (${guard}: ${ownRoute[guard]})`, { guard, roads: [...new Set(sibs.map(a => a.road))] }); continue; }
     const road = gaz.resolve(sibs[0].road).name;
     if (!crosses(road)) { say('open', 'road_outside_ground', `the sibling road ${road} does not cross the loaded ground`); continue; }
     // (c) a gate and a day position
@@ -77,13 +89,13 @@ export function siblingRule({ L5, rows, review, leafReason, gateOf, firstId = nu
   }
   // clause 3: attach at the highest formation below the corps all of whose leaves are drawn by the rule or already have a nearer road
   const leavesUnder = x => L5.units.filter(u => !u.children.length && chainOf(by, u.id).includes(x));
-  const okLeaf = (u, x) => { if (u.render.status === 'not_on_field' || !L5.plans.get(u.id)) return true; const v = verdict.get(u.id); if (v) return v.status === 'sibling'; const info = PL.approachInfo(u.id); return !!info && chainOf(by, u.id).indexOf(info.owner) < chainOf(by, u.id).indexOf(x); };
+  const okLeaf = (u, x) => { if (u.render.status === 'not_on_field' || !L5.plans.get(u.id) || PL.roadConflictOf(u.id)) return true; const v = verdict.get(u.id); if (v) return v.status === 'sibling'; const info = PL.approachInfo(u.id); return !!info && chainOf(by, u.id).indexOf(info.owner) < chainOf(by, u.id).indexOf(x); };
   const allOk = x => leavesUnder(x).every(u => okLeaf(u, x)) && by.get(x).level !== 'corps' && by.get(x).level !== 'army';
   const nodeOf = new Map();
   for (const u of open) { const v = verdict.get(u.id); if (v.status !== 'sibling') continue; const ch = chainOf(by, u.id); let node = u.id; for (let i = 1; i < ch.length; i++) { if (allOk(ch[i])) node = ch[i]; else break; } nodeOf.set(u.id, node); }
   const rosterIdx = new Map(L5.units.map((u, i) => [u.id, i])), nodes = [...new Set(nodeOf.values())].sort((a, b) => rosterIdx.get(a) - rosterIdx.get(b));
   const approach = [];
-  let n = firstId ?? (Math.max(0, ...PL.ap.filter(a => a.kind !== 'sibling').map(a => +/\d+/.exec(a.id)[0])) + 1);
+  let n = firstId ?? (Math.max(0, ...PL.ap.filter(isDocumentedAp).map(a => +/\d+/.exec(a.id)[0])) + 1);
   for (const node of nodes) {
     const leaves = open.filter(u => nodeOf.get(u.id) === node).map(u => u.id), v = verdict.get(leaves[0]), top = v.top;
     for (const l of leaves) { const w = verdict.get(l); if (w.road !== v.road || w.top !== top) errors.push(`${node}: leaves differ in road or corps`); }

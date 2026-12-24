@@ -424,8 +424,8 @@ test('the counts the notes quote are the layer\'s: HISTORY-LAYER-NOTES.md has th
 
 // ---- history layer v4: the units that the new roads of approach (APPROACH-AUDIT.md) draw stand at their day positions by the same rules
 test('v4: a unit drawn only by a new road gets its day position by the same rules (after its gate, at the march rate, on its own day), a position it cannot take is reported with its reason, and a late first place is a ledger-vs-edge offset with a note on the card', () => {
-  const L3 = build({ ...raw, placementClaims: { ...raw.placementClaims, approach: raw.placementClaims.approach.filter(a => !a.added_in) } });
-  const L = build({ ...raw, placementClaims: { ...raw.placementClaims, approach: raw.placementClaims.approach.filter(a => a.added_in !== 'v5' && a.added_in !== 'v8') } });        // the v4 state; the v5 records are tested below; the v8 records of ledger E in tests/ledgerE.test.mjs
+  const L3 = build({ ...raw, placementClaims: { ...raw.placementClaims, road_conflicts: [], approach: raw.placementClaims.approach.filter(a => !a.added_in) } });
+  const L = build({ ...raw, placementClaims: { ...raw.placementClaims, road_conflicts: [], approach: raw.placementClaims.approach.filter(a => a.added_in !== 'v5' && a.added_in !== 'v8') } });        // the v4 state; the v5 records are tested below; the v8 records of ledger E in tests/ledgerE.test.mjs
   const newly = L.units.filter(u => u.drawn && !L3.units.find(x => x.id === u.id).drawn); assert.ok(newly.length >= 20);
   const rep = L.report({}), { arrivals, events } = L.both({}), A = new Map(arrivals.map(a => [a.unit, a])), enter = new Map(events.filter(e => e.type === 'enter').map(e => [e.unit, e.t]));
   let applied = 0, withPos = 0, offs = 0;
@@ -448,7 +448,7 @@ test('v4: a unit drawn only by a new road gets its day position by the same rule
 
 // ---- history layer v5: the units drawn by the road-name concordance and the position statements (DEC-014) stand where they stand by the same rules
 test('v5: a unit drawn only by a v5 road (a position statement read as a road, or a period name resolved by the concordance) gets its day position by the same rules (after its gate, at the march rate, on its own day), the reasons are reported, a late first place is a ledger-vs-edge offset with a note, and no gate moves', () => {
-  const L4 = build({ ...raw, placementClaims: { ...raw.placementClaims, approach: raw.placementClaims.approach.filter(a => a.added_in !== 'v5' && a.added_in !== 'v8') } });
+  const L4 = build({ ...raw, placementClaims: { ...raw.placementClaims, road_conflicts: [], approach: raw.placementClaims.approach.filter(a => a.added_in !== 'v5' && a.added_in !== 'v8') } });
   const newly = L.units.filter(u => u.drawn && !L4.units.find(x => x.id === u.id).drawn); assert.ok(newly.length >= 90, `${newly.length} newly drawn`);
   const rep = L.report({}), { arrivals, events } = L.both({}), A = new Map(arrivals.map(a => [a.unit, a])), enter = new Map(events.filter(e => e.type === 'enter').map(e => [e.unit, e.t])), A4 = new Map(L4.arrivals({}).map(a => [a.unit, a]));
   let applied = 0, offs = 0;

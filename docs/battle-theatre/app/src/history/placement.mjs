@@ -35,6 +35,17 @@ export function datePrinted(cell, mm, dd) {
 }
 const clockPrinted = (hhmm, text) => text.includes(hhmm) || (hhmm === '12:00' && /\bnoon\b/i.test(text)) || (hhmm === '00:00' && /\bmidnight\b/i.test(text));
 
+// ---- ROAD CONFLICTS (round 16, DEC-CIN16-ENGINE-1). A conflict about the road of approach is carried as a conflict of the product (CF-ROAD-*): its readings are the roads the sources name, the STARTING reading is a
+// delegated choice (labelled as one, reversible), every other reading is selectable and re-draws the unit's path on its own road. Nothing here chooses a road: the starting reading is the data's, the loader re-checks every
+// reading's evidence (a claim the loader may use, a phrase found in it; or the documented approach records of the formations the reading is taken from).
+export const ROAD_CONFLICT_LABEL = 'Default chosen under delegated authority, reversible by the owner';
+export const ROAD_TIERS = ['inferred', 'plausible-procedural'];
+export function roadConflictEntry(r, st, unit, k) {
+  const ev = ((st && st.evidence) || []).filter(e => !e.unit || e.unit === unit), road = ev.find(e => e.role === 'road') || ev[0] || null;
+  return { id: `ARC-${String(k).padStart(2, '0')}`, kind: 'conflict', conflict: r.id, unit, road: st ? st.road : null, reading: r.start, start: r.start, tier: st ? st.tier : null, modelled: !!st && st.basis !== 'claims', register: r.register, decision: r.decision,
+    phrase: road ? road.phrase : '', phrase_in: road ? road.phrase_in : null, claim: road ? road.claim : null, claims: ev.map(e => e.claim) };
+}
+
 export class Placement {
   // `claimsDoc` (data/placement-claims.json, optional): entries read from the OR27 position ledgers. They are merged after the entries of the PDF ledger rows and carry `claim` (the ledger claim)
   // where the others carry `row`/`cell`; the loader checks each against the digest of its claim (validateClaimEntry), as it checks the others against the printed cell.
@@ -42,9 +53,16 @@ export class Placement {
     this.doc = doc; this.cdoc = claimsDoc || null; this.gaz = gaz; this.units = units; this.by = new Map(units.map(u => [u.id, u])); this.rows = new Map(rows.map(r => [r.id, r])); this.box = box;
     const c = this.cdoc || {}; this.claims = c.claims || {};
     this.absent = c.documented_absent || [];                                              // leaf units the record places away from the field for the whole battle (history layer v8, DEC-023E): not drawn, not counted
-    this.block = c.approach_block || [];                                                  // units that take no approach from a formation above (the reports disagree: DEC-014); listed, never resolved
+    // round 16 (DEC-CIN16-ENGINE-1): ROAD CONFLICTS (placement-claims.json `road_conflicts`): a source conflict about the road of approach of a unit (the reports name different roads, or a report names the formation the unit
+    // went with and not the road). Each unit of a conflict gets one approach entry of kind 'conflict' on the STARTING reading (a delegated choice, labelled as one); every other reading is selectable and draws the unit's path on its road.
+    // A unit with such an entry is not blocked by `approach_block` (the block is what the conflict carries as readings: `supersedes_block`) and is never a "documented sibling" of the sibling rule.
+    this.rc = c.road_conflicts || []; this.rcBy = new Map(this.rc.map(r => [r.id, r]));
+    const rcUnits = new Set(this.rc.filter(r => r.supersedes_block).flatMap(r => r.units));
+    this.block = (c.approach_block || []).filter(b => !rcUnits.has(b.unit));                // units that take no approach from a formation above (the reports disagree: DEC-014); listed, never resolved
+    this.blockSuperseded = (c.approach_block || []).filter(b => rcUnits.has(b.unit));
     this.sib = siblingDoc || null;                                                          // data/sibling-approach.json (v6, DEC-015): MODELLED roads of approach taken from the sibling formations of a corps
-    this.ap = [...doc.approach, ...(c.approach || []), ...(siblingDoc ? siblingDoc.approach : [])]; this.po = [...doc.positions, ...(c.positions || [])]; this.dep = [...(doc.departures || []), ...(c.departures || [])]; this.act = [...(doc.activities || []), ...(c.activities || [])]; this.cl = doc.clauses || [];
+    this.rcEntries = []; { let k = 0; for (const r of this.rc) { const st = (r.readings || []).find(x => x.key === r.start); for (const u of r.units || []) this.rcEntries.push(roadConflictEntry(r, st, u, ++k)); } }
+    this.ap = [...doc.approach, ...(c.approach || []), ...this.rcEntries, ...(siblingDoc ? siblingDoc.approach : [])]; this.po = [...doc.positions, ...(c.positions || [])]; this.dep = [...(doc.departures || []), ...(c.departures || [])]; this.act = [...(doc.activities || []), ...(c.activities || [])]; this.cl = doc.clauses || [];
     this.gateOf = gateOf || (() => -Infinity);
     // round 12 (DEC-CIN12-1): RECONSTRUCTED stops (data/reconstructions.json): a unit whose record places it nowhere single is drawn at places read from the sheets and reports that the record does hold, at times that the
     // reports bound; plausible-procedural, marked on the card, registered (EG-0071). The stops join the ledger stops (`po`) as entries with `recon: true`; their places are Bachelder day labels registered as places of the gazetteer.
@@ -84,7 +102,7 @@ export class Placement {
   // ---- a MODELLED road of approach (v6, DEC-015, kind 'sibling'): the road is the one every documented sibling formation of the corps names. Nothing here reads a claim: the record names the approach
   // records it rests on, and the loader recomputes the set of documented siblings and refuses the record unless it is complete, unanimous and crosses the loaded ground.
   validateSibling(e) {
-    const bad = [], me = e.id, own = this.ap.filter(a => a.kind !== 'sibling');
+    const bad = [], me = e.id, own = this.ap.filter(a => a.kind !== 'sibling' && a.kind !== 'conflict');      // a modelled or conflicted road is never a documented sibling (round 16)
     if (e.modelled !== true || e.tier !== 'plausible-procedural') bad.push(`${me}: a sibling road is modelled and plausible-procedural`);
     if (!this.by.has(e.unit)) { bad.push(`${me}: unknown unit ${e.unit}`); return bad; }
     const road = this.gaz.resolve(e.road); if (!road || !road.line) { bad.push(`${me}: road "${e.road}" is not a gazetteer line`); return bad; }
@@ -94,6 +112,14 @@ export class Placement {
     if (cu.some(x => own.some(a => a.unit === x))) bad.push(`${me}: a road is printed for a formation on the line of command of ${e.unit}; the nearer printed road is used and no road is modelled`);
     if (cu.some(x => this.block.some(b => b.unit === x))) bad.push(`${me}: the reports of the line of command disagree (approach_block); no road is modelled`);
     const docs = own.filter(a => this.by.has(a.unit) && a.unit !== e.formation && this.chain(a.unit).includes(e.formation) && !cu.includes(a.unit) && !this.entryOf(a).error);
+    // round 16 (DEC-CIN16-ENGINE-1): a formation whose own reports contradict the sibling roads (sibling-review.json own_route_formations, copied to the file) is never given a sibling road; and a road taken from a formation BELOW the
+    // corps (the nearest formation with documented formations, DEC-CIN16-ROUTES-1) rests on documented records of at least two of that formation's own sub-formations: one record cannot draw the rest of its division
+    const guard = (this.sib && this.sib.own_route_formations) || {}, gf = cu.find(x => guard[x]);
+    if (gf) bad.push(`${me}: ${gf} has its own route (own_route_formations): no sibling road is modelled for a unit under it`);
+    if (this.by.has(e.formation) && !['corps', 'army'].includes(this.by.get(e.formation).level)) {
+      const kids = new Set(docs.map(a => { const ac = this.chain(a.unit); return ac[ac.indexOf(e.formation) - 1]; }));
+      if (kids.size < 2 && !((this.sib && this.sib.nearest_formation_corroborated) || {})[e.formation]) bad.push(`${me}: a road taken from ${e.formation}, a formation below the corps, rests on records of at least two of its sub-formations, or on the corroboration named in sibling-review.json nearest_formation_corroborated (found: ${[...kids].join(', ') || 'none'})`);
+    }
     const want = docs.map(a => a.id).sort().join(','), have = (e.siblings || []).map(s => s.ap).sort().join(',');
     if (!docs.length) bad.push(`${me}: no documented sibling formation under ${e.formation}`);
     if (want !== have) bad.push(`${me}: the documented siblings under ${e.formation} are ${want || 'none'}, the record lists ${have || 'none'}`);
@@ -105,6 +131,74 @@ export class Placement {
     if (!(e.leaves || []).length) bad.push(`${me}: no leaf unit`);
     if (e.decision !== 'DEC-015' || !e.register) bad.push(`${me}: the decision and the register entry are named`);
     return bad;
+  }
+  // ---- the own (documented, non-modelled) approach records at or below the formations a road reading is taken from: { ap, unit, unit_name, road, tier, source, claim/row, page, phrase ... } (the card lists them with page and words)
+  roadDocs(rc, rd) {
+    const own = this.ap.filter(a => a.kind !== 'sibling' && a.kind !== 'conflict' && this.by.has(a.unit)), cu = new Set(rc.units.flatMap(u => this.chain(u).slice(1)));
+    const out = [];
+    for (const f of rd.from || []) for (const a of own) {
+      const ac = this.chain(a.unit); if (!ac.includes(f)) continue;
+      if (rc.units.some(u => ac.includes(u))) continue;                                  // a record under the conflicted unit itself is not a reading of the formation
+      if (out.some(x => x.ap === a.id)) continue;
+      const c = a.claim ? (this.claims[a.claim] || null) : null;
+      out.push({ ap: a.id, unit: a.unit, unit_name: this.by.get(a.unit).name, formation: f, ancestor: cu.has(f), road: a.road, tier: a.tier, source: a.claim ? 'claim' : 'ledger_row', ...(a.claim ? { claim: a.claim, claims: a.claims, report: c && c.report, ...(c && c.source_kind ? { source_kind: c.source_kind, work: c.work } : {}), page: c && c.page, ledger: c && c.ledger, claim_tier: a.claim_tier } : { row: a.row, cell: a.cell }),
+        phrase: a.phrase, phrase_in: a.phrase_in || 'ledger_cell', ...(a.concordance ? { concordance: a.concordance.id, printed_name: a.concordance.printed_name } : {}), ...(a.identification ? { identification: a.identification } : {}) });
+    }
+    return out;
+  }
+  // checks of the road conflicts (the data's own words are never trusted): units, readings, starting view, every claim and phrase, every formation reading
+  validateRoadConflicts() {
+    const bad = [], ids = new Set(), usedUnits = new Map(), CODE = /^CF-ROAD-[A-Z0-9-]+$/;
+    for (const r of this.rc) {
+      const me = r.id || '(road conflict)'; if (!CODE.test(r.id || '')) bad.push(`${me}: the id of a road conflict is CF-ROAD-...`); if (ids.has(r.id)) bad.push(`${me}: duplicate`); ids.add(r.id);
+      if (!r.topic || r.topic.length < 20 || !r.register || !r.decision) bad.push(`${me}: a topic, the register entry and the decision are named`);
+      if (!['weighted', 'irreducible'].includes(r.class) || !r.class_why || r.class_why.length < 30) bad.push(`${me}: the class of the conflict (weighted or irreducible: a road is drawn, so never settled or gap) and the reason for it are required (CF-9)`);
+      if (!(r.units || []).length) bad.push(`${me}: no unit`);
+      for (const u of r.units || []) { const un = this.by.get(u); if (!un) bad.push(`${me}: unknown unit ${u}`); else if (un.children.length) bad.push(`${me}: ${u} is not a leaf unit`); if (usedUnits.has(u)) bad.push(`${me}: ${u} is also in ${usedUnits.get(u)}`); usedUnits.set(u, me);
+        if (un && this.ap.some(a => a.unit === u && a.kind !== 'conflict' && a.kind !== 'sibling')) bad.push(`${me}: ${u} has an approach record of its own: a road conflict is for a unit with none`);
+        if (this.block.some(b => b.unit === u)) bad.push(`${me}: ${u} has an approach_block that this conflict does not supersede`); }
+      for (const b of this.blockSuperseded) if (r.units.includes(b.unit) && !r.supersedes_block) bad.push(`${me}: ${b.unit}: supersedes_block is required`);
+      if (r.supersedes_block && !(r.units || []).some(u => this.blockSuperseded.some(b => b.unit === u))) bad.push(`${me}: supersedes_block names no approach_block`);
+      const rs = r.readings || [], keys = rs.map(x => x.key);
+      if (rs.length < 2 || new Set(keys).size !== keys.length) bad.push(`${me}: at least two readings with distinct keys`);
+      if (!keys.includes(r.start)) bad.push(`${me}: the starting reading ${r.start} is not one of the readings`);
+      for (const rd of rs) {
+        const rm = `${me}/${rd.key}`, road = this.gaz.resolve(rd.road);
+        if (!road || !road.line) { bad.push(`${rm}: road "${rd.road}" is not a gazetteer line`); continue; }
+        if (!boxCrossings(road.line, this.box).some(c => c.inward) && !boxCrossings(road.line.slice().reverse(), this.box).some(c => c.inward)) bad.push(`${rm}: road "${rd.road}" does not cross into the loaded ground`);
+        if (!ROAD_TIERS.includes(rd.tier)) bad.push(`${rm}: tier ${rd.tier} (a road reading is inferred or plausible-procedural: the tier of a claim is on the claim)`);
+        if (!['claims', 'formations'].includes(rd.basis)) bad.push(`${rm}: basis ${rd.basis}`);
+        if (!rd.label || !rd.why || rd.why.length < 30) bad.push(`${rm}: a label and a why are required`);
+        if (rd.key !== r.start && (!rd.why_not_default || rd.why_not_default.length < 30)) bad.push(`${rm}: why this reading is not the starting view is required`);
+        // evidence: ledger claims the reading reads (a claim the loader may use and a phrase of at most 15 words found in it). A reading 'claims' is carried by evidence of role road for every unit; a reading 'formations' may add
+        // evidence of the attachment (never a road: its road is the documented records of the formations)
+        if (rd.basis === 'claims' && !(rd.evidence || []).length) bad.push(`${rm}: no evidence`);
+        if (rd.basis === 'claims') for (const u of r.units || []) if (!(rd.evidence || []).some(e => e.role === 'road' && (!e.unit || e.unit === u))) bad.push(`${rm}: ${u} has no evidence of role road`);
+        for (const e of rd.evidence || []) {
+          if (!['road', 'attachment', 'position'].includes(e.role)) bad.push(`${rm}: evidence role ${e.role}`);
+          if (rd.basis === 'formations' && e.role === 'road') bad.push(`${rm}: a reading taken from formations has no evidence of role road of its own`);
+          if (e.unit && !r.units.includes(e.unit)) bad.push(`${rm}: evidence unit ${e.unit} is not a unit of the conflict`);
+          if (e.role === 'road' && (!e.identification || e.identification.length < 30)) bad.push(`${rm}: ${e.claim}: a road evidence names its identification (what the printed words say about the road)`);
+          bad.push(...this.validateClaimEntry({ id: `${rm}:${e.claim}`, claim: e.claim, unit: e.unit || (this.claims[e.claim] || {}).unit, phrase: e.phrase, phrase_in: e.phrase_in, record: e.record, tier: 'inferred' }, 'attachment'));
+        }
+        if (rd.basis === 'formations') {
+          const docs = this.roadDocs(r, rd);
+          if (!(rd.from || []).length || !(rd.from || []).every(f => this.by.has(f))) bad.push(`${rm}: the formations a reading is taken from exist`);
+          if (!docs.length) bad.push(`${rm}: no documented approach record at or below ${(rd.from || []).join(', ')}`);
+          for (const d of docs) if (this.gaz.resolve(d.road).id !== road.id) bad.push(`${rm}: ${d.ap} (${d.unit}) names ${d.road}, not ${rd.road}: the formation's records disagree`);
+        }
+      }
+    }
+    return bad;
+  }
+  // the conflict that bears on a unit, and the reading a choice names; a choice that names no reading of the conflict (the delegated default, 'recommended', 'range', anything else) is the starting view
+  roadConflictOf(unit) { return this.rc.find(r => (r.units || []).includes(unit)) || null; }
+  readingFor(rc, key) { return (rc.readings || []).find(x => x.key === key) || rc.readings.find(x => x.key === rc.start); }
+  // a view of this placement in which the named road conflicts take the named readings (sel: Map conflict id -> reading key). Same data, other roads for the entries of those conflicts; the entry cache is its own.
+  variant(sel) {
+    const v = Object.create(this); v._entry = new Map();
+    v.ap = this.ap.map(a => { if (a.kind !== 'conflict') return a; const rc = this.rcBy.get(a.conflict), rd = this.readingFor(rc, sel.get(a.conflict)); return rd.key === a.reading ? a : { ...a, road: rd.road, reading: rd.key, tier: rd.tier, modelled: rd.basis !== 'claims' }; });
+    return v;
   }
   // ---- the reconstructed stops of round 12 (DEC-CIN12-1). Everything that can be checked from the page's own data is checked here (the ledger quotes are re-found in the ledgers by tests/cinema12-reconstruction.test.mjs, which
   // reads the position ledgers from disk): the places are Bachelder labels of the unit's own line of command whose coordinates and sigma are the claim's own; every stop is plausible-procedural or inferred, carries its basis
@@ -175,11 +269,13 @@ export class Placement {
     };
     for (const e of this.ap) {
       if (e.kind === 'sibling') { bad.push(...this.validateSibling(e)); continue; }
+      if (e.kind === 'conflict') continue;                                             // checked with its conflict (validateRoadConflicts)
       if (e.claim) { bad.push(...this.validateClaimEntry(e, 'approach')); continue; }
       if (!this.by.has(e.unit)) bad.push(`${e.id}: unknown unit ${e.unit}`);
       phrase(e);
       const g = this.gaz.resolve(e.road); if (!g || !g.line) bad.push(`${e.id}: road "${e.road}" is not a gazetteer line`);
     }
+    bad.push(...this.validateRoadConflicts());
     bad.push(...this.validateRecon());
     for (const e of this.po) {
       if (e.recon) { for (const v of e.via || []) if (!this.gaz.resolve(v)) bad.push(e.id + ': via does not resolve'); continue; }
@@ -305,14 +401,17 @@ export function planTracks({ leaves, placement, gaz, box, unitById, dayPos = nul
   }
   // columns of different approaches on the SAME road queue one behind the other, earliest gate first (a unit that only waits at the edge never moves, so a later column must not stand on it)
   const roadId = apId => gaz.resolve(placement.ap.find(a => a.id === apId).road).id, groupGate = group => Math.min(...group.map(L => { const g = placement.gateOf(L.id); return Number.isFinite(g) ? g : Infinity; }));
-  const ordered = [...groups].sort(([a, ga], [b, gb]) => roadId(a).localeCompare(roadId(b)) || groupGate(ga) - groupGate(gb) || a.localeCompare(b)), roadOff = new Map();
+  // round 16 (DEC-CIN16-ENGINE-1): the columns of a road conflict queue behind every other column of their road (and behind each other in the order of the conflict ids), whichever reading is chosen, so that choosing a
+  // reading moves no unit of any other column: a unit changes with a conflict only if it is one of the conflict's units (or queued after them: unitDeps lists those)
+  const isRc = apId => { const a = placement.ap.find(x => x.id === apId); return a && a.kind === 'conflict' ? a.conflict : ''; };
+  const ordered = [...groups].sort(([a, ga], [b, gb]) => roadId(a).localeCompare(roadId(b)) || (isRc(a) ? 1 : 0) - (isRc(b) ? 1 : 0) || isRc(a).localeCompare(isRc(b)) || groupGate(ga) - groupGate(gb) || a.localeCompare(b)), roadOff = new Map();
   for (const [apId, group] of ordered) {
     const ap = placement.ap.find(a => a.id === apId), en = placement.entryOf(ap), rid = roadId(apId); let off = roadOff.get(rid) || 0, k = 0;
     for (const L of group) {                                                      // column order = roster order (the ledger's order); the head waits PLAN.outsideM outside the edge
       const mid = off + L.depth / 2, s0 = en.crossing.s - PLAN.outsideM - mid; off += L.depth + DIM.columnGapM;
       const clamped = s0 < 0, start = pointAt(en.line, Math.max(0, s0)), info = placement.approachInfo(L.id);
       plans.set(L.id, { unit: L.id, status: 'edge_only', reason: 'a road of approach is printed; no place after arrival is printed for this unit', approach: apId, road: ap.road, line: en.line, crossingS: en.crossing.s, sAtStart: Math.max(0, s0), start, startSigma: PLAN.entrySigmaM, queueOffsetM: Math.round(mid), clamped, stops: [], depth: L.depth,
-        approachOwner: info.owner, approachDepth: info.depth, approachOwnerLevel: info.ownerLevel, columnIndex: ++k, columnSize: group.length });
+        approachOwner: info.owner, approachDepth: info.depth, approachOwnerLevel: info.ownerLevel, columnIndex: ++k, columnSize: group.length, ...(ap.kind === 'conflict' ? { roadConflict: ap.conflict, reading: ap.reading } : {}) });
     }
     roadOff.set(rid, off + PLAN.rowGapM);
   }
@@ -461,6 +560,12 @@ export function planTracks({ leaves, placement, gaz, box, unitById, dayPos = nul
     }
     plan.days.sort((a, b) => a.window.from - b.window.from || (a.kind === 'hour') - (b.kind === 'hour') || ((a.seq ? a.seq.index : 0) - (b.seq ? b.seq.index : 0)) || a.id.localeCompare(b.id));   // the order of the day: first, intermediate, evening
     if (plan.status === 'edge_only' && plan.days.some(d => d.feasible && d.reachable_default !== false)) { plan.status = 'moving'; plan.reason = ''; }
+  }
+  // round 16: a unit whose road is carried as a conflict of sources and whose record gives it no place on the loaded ground is NOT drawn: a column standing at the edge of the ground on a road the sources dispute would be a
+  // place that no source gives it ("what has no place cannot be drawn on the map without inventing one"); it stays an open gap, with the road conflict named
+  for (const L of leaves) {
+    const plan = plans.get(L.id), info = plan && plan.status === 'edge_only' ? placement.approachInfo(L.id) : null; if (!info || info.e.kind !== 'conflict') continue;
+    plans.set(L.id, { unit: L.id, status: 'unresolved', reason: `a road of approach is carried as a conflict of sources (${info.e.conflict}), but the record gives this unit no place on the loaded ground that it can reach: nothing is drawn where no place exists`, approach: info.e.id, stops: [], road_conflict: info.e.conflict, no_place: true });
   }
   // departures: from where the unit last stood, along the named road to the place where it leaves the loaded ground. A unit with no stop and no entry into the ground just ends (it never was on the ground).
   for (const L of leaves) {

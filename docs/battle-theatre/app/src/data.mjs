@@ -1,7 +1,7 @@
 // Read-only loaders for the governance and environment files the page shows. Nothing here writes or modifies a source file.
 import { URLS } from './config.mjs';
 import { isoToMin, minOf } from './clock.mjs';
-import { applyDelegatedDefaults, newScenario, withDefault, scenarioText, scenarioIsDefault as isDefaultFor } from './scenario-defaults.mjs';
+import { applyDelegatedDefaults, roadConflictsToConflicts, newScenario, hasDefaults, scenarioText, scenarioIsDefault as isDefaultFor } from './scenario-defaults.mjs';
 
 const getJSON = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`); return r.json(); };
 const getLines = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`); return (await r.text()).split(/\r?\n/).filter(Boolean).map(l => JSON.parse(l)); };
@@ -90,12 +90,15 @@ export async function loadConflicts() {
     out.push({ id: c.id, kind: 'infantry', topic: c.element, printed: { values: c.candidates.map(k => k.label).join('; '), recommended: rule, others: c.pdf_note || '' }, options, status: 'PDF_RECOMMENDED_DEFAULT_PENDING_OWNER_DECISION', register: c.register });
   }
   applyDelegatedDefaults(out, defaults);          // the 47 delegated defaults (data/conflict-defaults.json); every other value stays selectable
+  // the conflicts about the road of approach of a unit (round 16, data/placement-claims.json `road_conflicts`): the starting view is a delegated choice, every other road is selectable (scenario-defaults.mjs roadConflictsToConflicts)
+  const pcl = await getJSON(URLS.data + 'placement-claims.json').catch(() => null);
+  out.push(...roadConflictsToConflicts((pcl && pcl.road_conflicts) || []));
   return out;
 }
 // the scenario the theatre opens on: every conflict on its delegated default (the plan's values when the defaults file is not there)
-export const DEFAULT_SCENARIO = (conflicts = []) => withDefault(conflicts).length ? newScenario(conflicts) : { id: 'pdf-recommended', label: 'PDF recommended, pending owner', choices: {} };
-export const scenarioIsDefault = (s, conflicts = []) => withDefault(conflicts).length ? isDefaultFor(s, conflicts) : Object.keys(s.choices || {}).length === 0;
-export const scenarioLabel = (s, conflicts = []) => withDefault(conflicts).length ? scenarioText(s, conflicts) : (Object.keys(s.choices || {}).length ? `Custom: ${Object.keys(s.choices).length} choice${Object.keys(s.choices).length > 1 ? 's' : ''} changed` : 'PDF recommended, pending owner');
+export const DEFAULT_SCENARIO = (conflicts = []) => hasDefaults(conflicts) ? newScenario(conflicts) : { id: 'pdf-recommended', label: 'PDF recommended, pending owner', choices: {} };
+export const scenarioIsDefault = (s, conflicts = []) => hasDefaults(conflicts) ? isDefaultFor(s, conflicts) : Object.keys(s.choices || {}).length === 0;
+export const scenarioLabel = (s, conflicts = []) => hasDefaults(conflicts) ? scenarioText(s, conflicts) : (Object.keys(s.choices || {}).length ? `Custom: ${Object.keys(s.choices).length} choice${Object.keys(s.choices).length > 1 ? 's' : ''} changed` : 'PDF recommended, pending owner');
 
 export const loadEnvironmentFiles = () => Promise.all([getJSON(URLS.env + 'ephemeris_1863.json'), getJSON(URLS.env + 'weather_timeline.json')]);
 export const loadBookmarks = () => getJSON(URLS.data + 'site-bookmarks.json');
