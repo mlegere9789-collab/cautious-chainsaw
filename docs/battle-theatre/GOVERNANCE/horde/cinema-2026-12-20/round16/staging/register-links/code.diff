@@ -1,0 +1,1187 @@
+diff --git a/docs/battle-theatre/app/src/history/kit.mjs b/docs/battle-theatre/app/src/history/kit.mjs
+index db3144b9..0b48c322 100644
+--- a/docs/battle-theatre/app/src/history/kit.mjs
++++ b/docs/battle-theatre/app/src/history/kit.mjs
+@@ -6,7 +6,8 @@ const nice = s => String(s).replace(/_/g, ' ');
+ const TIERS = ['documented', 'inferred', 'plausible-procedural', 'open gap'];
+ export function buildKit({ raw, units }) {
+   const K = raw.kit;
+-  const NA = (id, why) => ({ id: 'KIT-' + id, unit: id, valid_from: null, valid_to: null, items: [{ category: 'Kit', item: why, tier: 'open gap', sources: [], valid_from: null, valid_to: null }], validator: { rule: 'PDF B.6.12 kit validator', passed: null, note: 'not run: ' + why } });
++  const REG_FORMATION = 'EG-D16-01';   // the open register entry that holds a formation above the regiment having no kit record
++  const NA = (id, why, register) => ({ id: 'KIT-' + id, unit: id, valid_from: null, valid_to: null, items: [{ category: 'Kit', item: why, tier: 'open gap', sources: [], valid_from: null, valid_to: null, ...(register ? { register: [register] } : {}) }], validator: { rule: 'PDF B.6.12 kit validator', passed: null, note: 'not run: ' + why } });
+   if (!K) return id => NA(id, 'kit data not available to this layer');
+   const keyOf = u => u.army + '.' + u.id.split('-').pop().toUpperCase();
+   const byKey = new Map();
+@@ -17,7 +18,7 @@ export function buildKit({ raw, units }) {
+   const fn = (id) => {
+     if (cache.has(id)) return cache.get(id);
+     const u = by.get(id); let m;
+-    if (!u || u.children.length) m = NA(id, 'no kit record for a formation above the regiment');
++    if (!u || u.children.length) m = NA(id, 'no kit record for a formation above the regiment', u && u.children.length ? REG_FORMATION : null);
+     else {
+       const rec = idToKit.get(id), arm = u.arm === 'cavalry' ? 'cavalry' : u.arm === 'artillery' ? 'artillery' : 'infantry', side = u.army === 'US' ? 'union' : 'confederate';
+       const def = K.defaults[`default.${side}.${arm}`], fields = { ...(def ? def.fields : {}), ...(rec ? rec.fields : {}) }, items = [];
+diff --git a/docs/battle-theatre/app/src/history/real.mjs b/docs/battle-theatre/app/src/history/real.mjs
+index 7d6f09de..bbfdf72e 100644
+--- a/docs/battle-theatre/app/src/history/real.mjs
++++ b/docs/battle-theatre/app/src/history/real.mjs
+@@ -27,6 +27,7 @@ import { resolveFireWindows, stretchesOf } from './fire-windows.mjs';
+ 
+ // speeds (m/s). march: the shell's own marching speed (config of the prototype world, 1.25 m/s = 4.5 km/h). double-quick: Hardee 1861 prints 4,000 yards in about 25 minutes
+ // (drill/drill_hardee.json, claim check on the Hardee text) = 2.44 m/s. Cavalry has no rate in the repository: it uses the march rate here (a model parameter, not a claim).
++export const REG_GUNS_NO_COUNT = 'EG-D16-02';   // evidence-gap register: batteries and artillery groups with no stated gun count
+ export const REG_GAIT_SPLIT = 'EG-0980';   // evidence-gap register: the order (march, then double quick) and the join point of a split leg are a plausible-procedural reconstruction
+ export const SPEED = { march: 1.25, double_quick: 4000 * 0.9144 / (25 * 60), quick: 110 * 28 * 0.0254 / 60, dq_min: 165 * 33 * 0.0254 / 60 };
+ // A declared gait is a documented gait (gate Q05.1): `march` = a speed from common time (90 x 28 in.) to quick time (110 x 28 in., SPEED.quick), `double_quick` = from the double quick (165 x 33 in., SPEED.dq_min) to the
+@@ -149,7 +150,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
+     }
+     if (m) return { status: 'not_drawn', count: null, types: m.guns, printed: m.guns_printed, kit_battery: m.kit, tier: m.tier, weak_source: m.weak_source, sources: ['KIT-GUNS', ...m.source_keys], reason: `the gun type is stated (${m.guns_printed}) but no count: not drawn` };
+     if (c) return { status: 'not_drawn', count: null, printed: c.guns_printed, kit_battery: c.kit, tier: 'open gap', sources: ['KIT-GUNS'], reason: c.reason };
+-    return { status: 'not_drawn', count: null, tier: 'open gap', sources: ['KIT-GUNS'], reason: 'no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied' };
++    return { status: 'not_drawn', count: null, tier: 'open gap', sources: ['KIT-GUNS'], reason: 'no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied', register: [REG_GUNS_NO_COUNT] };
+   }
+ 
+   // ---- sources
+@@ -230,7 +231,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
+   const units = U.map((u, i) => {
+     const s = strengths.get(u.id), plan = plans.get(u.id), drawn = drawnIds.has(u.id), leaf = cand.includes(u) || isLeafLevel(u);
+     const nm = tidyName(u.name), parent = u.parent ? tidyName(by.get(u.parent).name) : null;
+-    const strength = { min: s.min, max: s.max, drawn: drawn ? s.drawn : 0, share: s.drawn, basis: absentBy.has(u.id) ? `documented absent from the field (${absentBy.get(u.id).register}, ${absentBy.get(u.id).decision}): no figure is drawn and none is counted in the field totals` : s.basis, tier: s.tier, sources: s.sources, weak_source: s.weak_source, kind: s.kind, ...(s.basis_key ? { basis_key: s.basis_key } : {}), ...(s.as_of ? { as_of: s.as_of } : {}), ...(s.alternatives ? { alternatives: s.alternatives } : {}), ...(s.bound ? { bound: s.bound } : {}), ...(s.hedge ? { hedge: s.hedge } : {}), ...(s.figure_kind ? { figure_kind: s.figure_kind } : {}), ...(s.composition ? { composition: s.composition } : {}), ...(s.officers_documented === false ? { officers_documented: false } : {}), ...(s.selection_status ? { selection_status: s.selection_status, selection_note: s.selection_note } : {}), ...(s.shared_entry ? { shared_entry: s.shared_entry } : {}) };
++    const strength = { min: s.min, max: s.max, drawn: drawn ? s.drawn : 0, share: s.drawn, basis: absentBy.has(u.id) ? `documented absent from the field (${absentBy.get(u.id).register}, ${absentBy.get(u.id).decision}): no figure is drawn and none is counted in the field totals` : s.basis, tier: s.tier, sources: s.sources, weak_source: s.weak_source, kind: s.kind, ...(s.basis_key ? { basis_key: s.basis_key } : {}), ...(s.as_of ? { as_of: s.as_of } : {}), ...(s.alternatives ? { alternatives: s.alternatives } : {}), ...(s.bound ? { bound: s.bound } : {}), ...(s.hedge ? { hedge: s.hedge } : {}), ...(s.figure_kind ? { figure_kind: s.figure_kind } : {}), ...(s.composition ? { composition: s.composition } : {}), ...(s.officers_documented === false ? { officers_documented: false } : {}), ...(s.selection_status ? { selection_status: s.selection_status, selection_note: s.selection_note } : {}), ...(s.shared_entry ? { shared_entry: s.shared_entry } : {}), ...(s.register ? { register: [s.register] } : {}) };
+     let render, tier, why, approach = null;
+     if (drawn) { approach = approachCard(u, plan); render = plan.status; tier = 'plausible-procedural'; why = plan.status === 'moving' ? (plan.stops.length ? `Placed by a printed approach road and dated place(s); slot inside the place, strength share and formation are plausible-procedural. ${approach.text} ${offsetNote(plan)}` : `Placed by a printed approach road and a day-level position of the troop maps (documented for the day; the time it got there is modelled, the card says between when and when); slot inside the position, strength share and formation are plausible-procedural. ${approach.text}`) + dayWhy(plan) : `Shown only where its approach road leaves the loaded ground: ${plan.reason}. ${approach.text}${dayWhy(plan)}`; }
+     else if (absentBy.has(u.id)) { render = 'not_on_field'; tier = 'documented'; why = absenceText(absentBy.get(u.id)); }
+diff --git a/docs/battle-theatre/app/src/history/strength.mjs b/docs/battle-theatre/app/src/history/strength.mjs
+index a54bdbe2..0c40d404 100644
+--- a/docs/battle-theatre/app/src/history/strength.mjs
++++ b/docs/battle-theatre/app/src/history/strength.mjs
+@@ -8,6 +8,8 @@
+ //     kind 'procedural': min = max = null (the record has no figure); drawn = the share, the number of figures the renderer instances
+ //     kind 'none'      : not on the field (gating rule 2) or no pool; drawn = 0
+ export const BASIS_PRINTED = 'single figure printed in the PDF B.3 table (Stone Sentinels, caveats in B.1; a weak source); the PDF declares no range, so none is given (C-047)';
++// The open register entries that hold the two causes of an open-gap strength: EG-0942 (headquarters, persons and an artillery group with no figure) and EG-D16-03 (listed as not on the field).
++export const REG_NO_FIGURE = 'EG-0942', REG_NOT_ON_FIELD = 'EG-D16-03';
+ export const BASIS_PROCEDURAL = 'plausible-procedural: corps figure shared by regiment count, Busey and Martin not available';
+ // A printed entry that the roster expands into one unit per battery (Hunt: "Ricketts' (F and G, First Pennsylvania, six 3-inch)") is ONE battery: the units record it as `entry` {members, printed}
+ // (from kit/verified_oob.json). It takes one share of the pool, not one per member; the members divide that share evenly, the remainder to the first member (order of the unit ids),
+@@ -50,7 +52,7 @@ export function allocateStrengths(units) {
+   // everything else: aggregates and leaves with no pool
+   for (const u of units) if (!out.has(u.id)) {
+     if (u.children.length) out.set(u.id, { min: null, max: null, drawn: 0, kind: 'none', basis: 'aggregate: its leaf units carry the figures; no figure is printed for this unit', tier: 'inferred', sources: ['PDF-B3'], weak_source: true });
+-    else out.set(u.id, { min: null, max: null, drawn: 0, kind: 'none', basis: onField(u) ? 'no figure and no figured ancestor in the record' : 'not on the field (PDF B.2.4 gating rule 2): no figure is drawn', tier: 'open gap', sources: ['PDF-B24'], weak_source: false });
++    else out.set(u.id, { min: null, max: null, drawn: 0, kind: 'none', basis: onField(u) ? 'no figure and no figured ancestor in the record' : 'not on the field (PDF B.2.4 gating rule 2): no figure is drawn', tier: 'open gap', sources: ['PDF-B24'], weak_source: false, register: onField(u) ? REG_NO_FIGURE : REG_NOT_ON_FIELD });
+   }
+   return { strengths: out, pools, claimed };
+ }
+diff --git a/docs/battle-theatre/app/tools/build-structures3d.mjs b/docs/battle-theatre/app/tools/build-structures3d.mjs
+index 24dbd4f1..da6f2b9d 100644
+--- a/docs/battle-theatre/app/tools/build-structures3d.mjs
++++ b/docs/battle-theatre/app/tools/build-structures3d.mjs
+@@ -35,6 +35,7 @@ const xz = c => T.xz(c[0], c[1]), inGround = ([x, z]) => Math.abs(x) <= T.W / 2
+ const SRC = {};
+ const srcKeys = p => (p.sources || []).map(s => { const k = s.key || s.src_key || s.cite.slice(0, 40); if (!SRC[k]) SRC[k] = { cite: s.cite, type: s.type || null, url: s.url || null }; return k; }).filter((k, i, a) => a.indexOf(k) === i);
+ const TIER_OF_CONF = { Documented: 'documented', Estimated: 'inferred', Contested: 'inferred', Unknown: 'open gap' };
++const REG_CROSSING_TYPE = 'EG-D16-09';   // the open register entry for the bridge type unknown at the Stevens Run crossings (cinema round 16, R16-2)
+ const ORDER = ['documented', 'inferred', 'plausible-procedural', 'open gap'], weaker = (a, b) => ORDER[Math.max(ORDER.indexOf(a), ORDER.indexOf(b))];
+ 
+ // ---- geometry helpers (metres in the terrain frame)
+@@ -192,7 +193,7 @@ for (const f of BRIDGES) {
+   const p = f.properties, q = xz(f.geometry.coordinates), row = { layer: 'basemap bridges', id: p.id, name: p.name, kind: p.subtype, geometry_kind: 'point (road centreline x stream)', err_m: p.positional_error_m, conf: p.confidence, record: null };
+   if (!inGround(q)) { row.decision = 'not drawn'; row.group = 'outside'; row.reason = 'outside the loaded ground (6.2 x 6.1 km)'; inv.push(row); continue; }
+   const kind = /^ford/.test(p.subtype) ? 'ford' : /^crossing/.test(p.subtype) ? 'crossing' : 'bridge';
+-  points.push({ id: p.id, name: p.name, subtype: p.subtype, kind, err: p.positional_error_m, conf: p.confidence, gk: 'crossing point', represents: 'the crossing of the catalogued road centreline with the stream, not a structure outline', src: srcKeys(p), rec: null, part: null, state_id: null, pt: f.geometry.coordinates.map(r6), tier: TIER_OF_CONF[p.confidence], present: true, notes: p.period_note || null });
++  points.push({ id: p.id, name: p.name, subtype: p.subtype, kind, err: p.positional_error_m, conf: p.confidence, gk: 'crossing point', represents: 'the crossing of the catalogued road centreline with the stream, not a structure outline', src: srcKeys(p), rec: null, part: null, state_id: null, pt: f.geometry.coordinates.map(r6), tier: TIER_OF_CONF[p.confidence], present: true, notes: p.period_note || null, ...(TIER_OF_CONF[p.confidence] === 'open gap' ? { register: [REG_CROSSING_TYPE] } : {}) });
+   row.decision = 'marker'; row.group = 'point'; row.class = 'markers'; row.reason = `a ${kind} at a point only: a labelled marker`; inv.push(row);
+ }
+ 
+diff --git a/tests/governance/gates/test_source_relations.py b/tests/governance/gates/test_source_relations.py
+new file mode 100644
+index 00000000..f365b673
+--- /dev/null
++++ b/tests/governance/gates/test_source_relations.py
+@@ -0,0 +1,71 @@
++"""Tests of the recorded relations between sources (Q19.3), cinema round 16: tools/bt/gates/lib/source_relations.json, written by tools/bt/source_relations_scan.py from the held texts.
++
++    python3 tests/governance/gates/test_source_relations.py
++The scan test needs the held texts under tmp/library (the main checkout's `tmp`) and is skipped where they are absent."""
++import json
++import os
++import subprocess
++import sys
++import unittest
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
++BT = os.path.join(ROOT, 'docs', 'battle-theatre')
++REL = os.path.join(ROOT, 'tools', 'bt', 'gates', 'lib', 'source_relations.json')
++sys.path.insert(0, os.path.join(ROOT, 'tools', 'bt'))
++sys.path.insert(0, os.path.join(ROOT, 'tools', 'bt', 'gates'))
++sys.path.insert(0, os.path.join(ROOT, 'tools', 'bt', 'gates', 'lib'))
++
++
++def rel():
++    with open(REL, encoding='utf-8') as f:
++        return json.load(f)['relations']
++
++
++class Relations(unittest.TestCase):
++    def test_every_relation_is_either_a_root_or_derived_and_says_why(self):
++        r = rel()
++        self.assertGreaterEqual(len(r), 10)
++        for k, d in r.items():
++            self.assertTrue(('independent_of' in d) != ('derived_from' in d), k)
++            if 'independent_of' in d:
++                self.assertEqual(d['independent_of'], [], k)          # a root names nothing it copies
++            else:
++                self.assertTrue(d['derived_from'] and all(isinstance(x, str) for x in d['derived_from']), k)
++                self.assertEqual(sorted(d['cites_read']), sorted(d['derived_from']), k)    # every derivation was read in the text, with its context
++            self.assertTrue(d['basis'] and d['work'], k)
++
++    def test_the_gate_reads_them_and_shows_independence_only_where_neither_cites_the_other(self):
++        import datum_scan as ds
++        import q19_claims as q19
++        r = rel()
++        fields = {k: {'independent_of': d.get('independent_of'), 'derived_from': d.get('derived_from')} for k, d in r.items()}
++        rl = q19.Rel(type('M', (), {'fields': fields})())
++        for a, b, want in (('OR27-1', 'NPS-CLR-CEMETERY', True), ('NPS-CLR-CEMETERY', 'NPS-DESIGN-GUIDE', True), ('OR27-1', 'HISTORY-ADAMS-1886', True),
++                           ('OR27-1', 'NPS-CLR-1STDAY', False), ('OR27-1', 'NPS-CLR-LRT', False), ('NPS-CLR-ROT-V1', 'NPS-ROCK-CREEK', False), ('NPS-COMMON-PRIDE-3', 'NPS-CLI-PCB', False)):
++            self.assertEqual(rl.independent(a, b), want, (a, b))
++        self.assertFalse(rl.independent('OR27-1', 'OR27-1'))
++        self.assertFalse(rl.independent('OR27-1', 'A-SOURCE-WITH-NO-RECORD'))          # not recorded is never independent
++
++    def test_manifests_apply_a_relation_only_to_a_source_that_resolves_and_has_none(self):
++        import datum_scan as ds
++        env = type('E', (), {'bt': BT, 'gov': os.path.join(BT, 'GOVERNANCE'), 'root': ROOT})()
++        rec = type('R', (), {'read_json': staticmethod(lambda p, why: json.load(open(p, encoding='utf-8')))})()
++        man = ds.Manifests(env, rec, [])
++        got = [k for k in rel() if man.resolves(k)]
++        self.assertIn('NPS-CLR-CEMETERY', got)
++        for k in got:
++            f = man.fields[k]
++            self.assertTrue(f.get('independent_of') is not None or f.get('derived_from') is not None, k)
++        for k in rel():
++            if not man.resolves(k):
++                self.assertNotIn(k, man.fields)                                      # nothing is created for an unresolved id
++
++    @unittest.skipUnless(os.path.isdir(os.path.join(ROOT, 'tmp', 'library', 'web', 'nps', 'NPS-CLR-1STDAY')), 'the held texts are not in this tree')
++    def test_the_file_is_what_the_scan_of_the_held_texts_gives(self):
++        r = subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'tools', 'bt', 'source_relations_scan.py'), '--check'], capture_output=True, text=True)
++        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/tests/governance/test_register_links16.py b/tests/governance/test_register_links16.py
+new file mode 100644
+index 00000000..9f60a675
+--- /dev/null
++++ b/tests/governance/test_register_links16.py
+@@ -0,0 +1,104 @@
++"""Tests of the R16-2 register links (gate Q23.8 `open-gaps-no-usable-register-entry`), cinema round 16.
++
++    python3 tests/governance/test_register_links16.py
++Every datum that the layer or the data calls an open gap names an OPEN register entry that has a file; the new entries are what tools/bt/register_data16.py writes; the builders refuse an open-gap datum
++that has no entry (a new gap class needs its entry first)."""
++import json
++import os
++import re
++import subprocess
++import sys
++import unittest
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
++GOV = os.path.join(ROOT, 'docs', 'battle-theatre', 'GOVERNANCE')
++
++
++def idx():
++    return {e['id']: e for e in json.load(open(os.path.join(GOV, 'register_index.json'), encoding='utf-8'))}
++
++
++def is_open(i, eid):
++    return eid in i and i[eid]['status'] in ('open', 'awaiting owner') and os.path.isfile(os.path.join(GOV, 'register', eid + '.md'))
++
++
++class Links(unittest.TestCase):
++    def test_the_entries_are_what_the_tool_writes(self):
++        r = subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'tools', 'bt', 'register_data16.py'), '--check'], capture_output=True, text=True)
++        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
++
++    def test_every_entry_the_conflicts_name_is_open_and_has_a_file(self):
++        i = idx()
++        src = open(os.path.join(ROOT, 'tools', 'bt', 'build_conflict_defaults.mjs'), encoding='utf-8').read()
++        block = src[src.index('export const CONFLICT_REGISTER'):src.index('const reg = ')]
++        ids = set(re.findall(r"'(EG-[A-Z0-9-]+)'", block))
++        self.assertGreaterEqual(len(ids), 25)
++        for e in sorted(ids):
++            self.assertTrue(is_open(i, e), e)
++
++    def test_conflict_defaults_carry_the_link_on_every_open_gap_option_and_on_nothing_else(self):
++        d = json.load(open(os.path.join(ROOT, 'docs', 'battle-theatre', 'app', 'data', 'conflict-defaults.json'), encoding='utf-8'))['conflicts']
++        i = idx()
++        n = 0
++        for cid, c in d.items():
++            for o in list(c.get('scenarios', [])) + list(c.get('positions', [])) + ([c['previous_default']] if c.get('previous_default') else []):
++                if o.get('tier') == 'open gap':
++                    n += 1
++                    self.assertTrue(o.get('register') and all(is_open(i, e) for e in o['register']), (cid, o.get('id')))
++                else:
++                    self.assertNotIn('register', o, (cid, o.get('id')))
++        self.assertEqual(n, 99)
++
++    def test_kit_specs_link_every_open_member_to_open_entries(self):
++        i = idx()
++        k = json.load(open(os.path.join(ROOT, 'docs', 'battle-theatre', 'kit', 'kit_specs.json'), encoding='utf-8'))
++        sys.path.insert(0, os.path.join(ROOT, 'tools', 'bt'))
++        import kit_register as KR
++        n = 0
++        for uid, u in k['units'].items():
++            p = u.get('printed')
++            if isinstance(p, dict) and KR.reads_open(p.get('tier')):
++                n += 1
++                self.assertTrue(p.get('register') and all(is_open(i, e) for e in p['register']), uid)
++        self.assertEqual(n, 81)
++
++    def test_the_layer_units_name_their_entries(self):
++        i = idx()
++        for rel, ids in (('docs/battle-theatre/app/src/history/strength.mjs', ('EG-0942', 'EG-D16-03')), ('docs/battle-theatre/app/src/history/kit.mjs', ('EG-D16-01',)), ('docs/battle-theatre/app/src/history/real.mjs', ('EG-D16-02',))):
++            t = open(os.path.join(ROOT, *rel.split('/')), encoding='utf-8').read()
++            for e in ids:
++                self.assertIn(e, t, (rel, e))
++                self.assertTrue(is_open(i, e), e)
++
++    def test_the_position_ledgers_carry_the_link_on_every_open_gap_row(self):
++        i = idx()
++        want = {'A': 'EG-D16-05', 'B': 'EG-D16-06', 'C': 'EG-D16-07', 'D': 'EG-D16-08'}
++        for k, e in want.items():
++            self.assertTrue(is_open(i, e), e)
++            n = 0
++            for line in open(os.path.join(ROOT, 'docs', 'battle-theatre', 'history', 'positions', 'positions_%s.jsonl' % k), encoding='utf-8'):
++                if line.strip():
++                    r = json.loads(line)
++                    if r.get('tier') == 'open gap':
++                        n += 1
++                        self.assertEqual(r.get('register'), [e], r['claim_id'])
++            self.assertGreater(n, 0)
++
++    def test_the_vegetation_gaps_name_the_filed_entries(self):
++        i = idx()
++        d = json.load(open(os.path.join(ROOT, 'docs', 'battle-theatre', 'app', 'data', 'vegetation.json'), encoding='utf-8'))
++        self.assertEqual(len(d['gaps']), 25)
++        for g in d['gaps']:
++            self.assertEqual(g['register'], 'EG-VEG-' + g['id'])
++            self.assertTrue(is_open(i, g['register']), g['register'])
++
++    def test_a_builder_refuses_an_open_gap_with_no_entry(self):
++        src = open(os.path.join(ROOT, 'tools', 'bt', 'build_conflict_defaults.mjs'), encoding='utf-8').read()
++        self.assertIn("an open-gap option and no register entry in CONFLICT_REGISTER", src)
++        self.assertIn('OPEN_GAP_REGISTER has no entry for it', open(os.path.join(ROOT, 'tools', 'bt', 'build_structures.py'), encoding='utf-8').read())
++        self.assertIn('names gap', open(os.path.join(ROOT, 'tools', 'bt', 'kit_register.py'), encoding='utf-8').read())
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/tools/bt/build_conflict_defaults.mjs b/tools/bt/build_conflict_defaults.mjs
+index 629d644b..9c50c92b 100644
+--- a/tools/bt/build_conflict_defaults.mjs
++++ b/tools/bt/build_conflict_defaults.mjs
+@@ -9,20 +9,30 @@ const REF = /\s*\((?:r\d{2}-\d\s+)?R\d{2}\.C-\d{3}(?:[^()]*)\)/g;
+ const clean = s => String(s).replace(/Basis declared per CLAUDE\.md\./, 'Basis declared with each figure.').replace(REF, '').replace(/^R\d{2}\.C-\d{3}(?:, [^;]*)?; /, '').replace(/\s+;/g, ';').replace(/\s{2,}/g, ' ').trim();
+ const SOURCE = { 'shard evidence (added, nothing deleted)': 'added from the primary record (nothing deleted)', 'delegated decision': 'default chosen under delegated authority' };
+ const sc = s => (s == null ? s : clean(s));
++// R16-2 (Q23.8): every option of a conflict whose tier is `open gap` (a value no source gives) names the open register entries that hold that conflict's gap in `register`. Each entry was read for the conflict
++// it is listed under: it names the conflict or the value (EG-0105: C-004 22:30, C-009 11:15, C-020 19:30; EG-0241: C-001 04:00 (EPP); EG-0106: Lee's attack order C-008; EG-0107, -0108, -0109, -0111, -0114, -0115, -0118, -0119: the conflict
++// of the same topic; EG-0245: Pickett's 06:00 departure C-021; EG-0290: the return of Geary's division C-025; EG-0347: Sherfy barn C-026; EG-0333: the end of the cannonade C-029; EG-0377: Williamsport C-036; EG-0198, -0470: Lee's
++// arrival C-042; EG-0379: Camp Letterman C-044; EG-FX-G09, -0257: wind C-045; EG-D16-04: C-019 (written for it)). The registry check of the gate (Q23.8) fails an id that is not open or has no file.
++export const CONFLICT_REGISTER = {
++  'C-001': ['EG-0241', 'EG-0226'], 'C-004': ['EG-0105'], 'C-008': ['EG-0106'], 'C-009': ['EG-0105'], 'C-012': ['EG-0107'], 'C-013': ['EG-0108'], 'C-014': ['EG-0109'], 'C-015': ['EG-0109'], 'C-018': ['EG-0111'],
++  'C-019': ['EG-D16-04'], 'C-020': ['EG-0105'], 'C-021': ['EG-0245'], 'C-025': ['EG-0290'], 'C-026': ['EG-0347'], 'C-029': ['EG-0333'], 'C-036': ['EG-0377'], 'C-037': ['EG-0114'], 'C-038': ['EG-0550', 'EG-0485'],
++  'C-040': ['EG-0115'], 'C-042': ['EG-0198', 'EG-0470'], 'C-044': ['EG-0379'], 'C-045': ['EG-FX-G09', 'EG-0257'], 'C-046': ['EG-0118'], 'C-047': ['EG-0119'],
++};
++const reg = (id, o) => { if (o.tier === 'open gap') { if (!CONFLICT_REGISTER[id]) throw new Error(id + ': an open-gap option and no register entry in CONFLICT_REGISTER'); o.register = CONFLICT_REGISTER[id].slice(); } return o; };
+ const reasonOf = r => (r && (r.text || r)) || null;
+ export function build(src) {
+   const out = { label: src.label, version: src.version || 1, conflicts: {} };
+   for (const id of Object.keys(src.conflicts).sort()) {
+     const c = src.conflicts[id];
+     const e = { topic: c.topic, pdf_recommended_default: c.pdf_recommended_default, default_scenario_id: c.default_scenario_id, default_label: c.default_label, tier: c.tier, basis: c.basis,
+-      scenarios: c.scenarios.map(s => { const o = { id: s.id, label: s.label, source: SOURCE[s.source] || s.source }; if (s.stance) o.stance = s.stance; if (s.tier) o.tier = s.tier; const rn = reasonOf(s.reason_not_chosen); if (rn) o.reason_not_chosen = sc(rn); return o; }),
++      scenarios: c.scenarios.map(s => { const o = { id: s.id, label: s.label, source: SOURCE[s.source] || s.source }; if (s.stance) o.stance = s.stance; if (s.tier) o.tier = s.tier; const rn = reasonOf(s.reason_not_chosen); if (rn) o.reason_not_chosen = sc(rn); return reg(id, o); }),
+       rationale: clean(c.rationale), product_label: c.product_label };
+     if (c.class) {                                   // version 2: resolved by research (2026-11-16); the viewer shows the class, the window or gap, the drawn instant and every other value with its reason
+       Object.assign(e, { class: c.class, mode: c.mode, event_date: c.event_date || null, window: c.window || null, drawn_text: c.drawn_text || null, source_panel_text: sc(c.source_panel_text),
+         animation: c.animation ? { at: c.animation.at || null, rule: c.animation.rule || null, note: sc(c.animation.note || '') } : { at: null, rule: null, note: '' },
+         holds: { pdf_default: { holds: c.holds.pdf_default.holds, note: sc(c.holds.pdf_default.note) }, first_delegated: { holds: c.holds.first_delegated.holds, note: sc(c.holds.first_delegated.note) } },
+-        positions: c.positions.map(p => { const o = { id: p.id, label: sc(p.label), kind: p.kind, tier: p.tier, stance: p.stance, scenario_ids: p.scenario_ids || [] }; const rn = reasonOf(p.reason_not_chosen); if (rn) o.reason_not_chosen = sc(rn); return o; }),
+-        previous_default: { date: c.previous_default.date, default_label: c.previous_default.default_label, tier: c.previous_default.tier },
++        positions: c.positions.map(p => { const o = { id: p.id, label: sc(p.label), kind: p.kind, tier: p.tier, stance: p.stance, scenario_ids: p.scenario_ids || [] }; const rn = reasonOf(p.reason_not_chosen); if (rn) o.reason_not_chosen = sc(rn); return reg(id, o); }),
++        previous_default: reg(id, { date: c.previous_default.date, default_label: c.previous_default.default_label, tier: c.previous_default.tier }),
+         what_would_change_it: sc(c.what_would_change_it), failed_searches_count: c.failed_searches_count, resolution_file: c.resolution_file });
+       if (c.range) e.range = c.range;
+       if (c.drawn_clamped) e.drawn_clamped = c.drawn_clamped;
+diff --git a/tools/bt/build_kit_data.py b/tools/bt/build_kit_data.py
+index da8a81ed..6a74e21c 100644
+--- a/tools/bt/build_kit_data.py
++++ b/tools/bt/build_kit_data.py
+@@ -178,6 +178,8 @@ def build():
+     kit_specs, weapons, artillery, cavalry = build_tables()
+     import kit_overrides as KO
+     kit_specs, weapons, artillery, cavalry, rep = KO.apply_overrides(kit_specs, weapons, artillery, cavalry)
++    import kit_register as KR                                      # R16-2: the register entries of the open-gap members of kit_specs (Q23.8)
++    kit_specs = KR.link(kit_specs)
+     build.override_report = rep
+     paths = [dump("kit_specs.json", kit_specs), dump("weapons.json", weapons), dump("artillery_batteries.json", artillery), dump("cavalry_units.json", cavalry)]
+     return paths, kit_specs, weapons, artillery, cavalry
+diff --git a/tools/bt/build_structures.py b/tools/bt/build_structures.py
+index 0216a5ea..8b7e8351 100644
+--- a/tools/bt/build_structures.py
++++ b/tools/bt/build_structures.py
+@@ -215,6 +215,14 @@ meta_common = dict(source=PDF, sections='B.7.2, B.7.3, B.7.5, B.8.2, B.8.3, B.8.
+                    tier_rule='tier = printed PDF tier AND >=1 cited key outside the weak set; weak set = Wikipedia (Wiki-*, W-CONS), forums (CWT*), blogs the PDF flags (WHB*, GC-COMP), Stone Sentinels (SS-*, SStone-*). Mechanical only: no source opened to confirm it supports the exact claim.',
+                    weak_patterns=[p for p, _ in WEAK_PATTERNS])
+ 
++# R16-2 (Q23.8): the open register entries of the records whose tier is an open gap (E-17, E-18: EG-0078, EG-0079, which name them; the two building records: EG-D16-11, written for them)
++OPEN_GAP_REGISTER = {'E-17': ['EG-0078'], 'E-18': ['EG-0079'], 'bld-henry-culp-farm': ['EG-D16-11'], 'bld-poorhouse-christ-lutheran-wills': ['EG-D16-11']}
++for s in structures:
++    if s['tier'] == 'open_gap':
++        if s['id'] not in OPEN_GAP_REGISTER:
++            raise SystemExit('%s is an open-gap record and OPEN_GAP_REGISTER has no entry for it' % s['id'])
++        s['register'] = OPEN_GAP_REGISTER[s['id']]
++
+ counts = {}
+ for s in structures:
+     counts[s['kind']] = counts.get(s['kind'], 0) + 1
+diff --git a/tools/bt/build_weather_timeline.py b/tools/bt/build_weather_timeline.py
+index bb2f3323..b1c758e2 100644
+--- a/tools/bt/build_weather_timeline.py
++++ b/tools/bt/build_weather_timeline.py
+@@ -94,7 +94,7 @@ CONFLICTS = [
+          agreed=["direction S (Jul 3: S to SSW)", "'gentle'"],
+          pdf_note="The difference is probably a unit or transcription issue.",
+          pdf_handling="Open gap. Render a wind of 2 to 6 mph from S to SSW. The range is inferred.",
+-         tier_as_printed="open gap (render range inferred)", tier="open gap"),
++         tier_as_printed="open gap (render range inferred)", tier="open gap", register=["EG-FX-G09", "EG-0257"]),
+     dict(id="CF-JUL4-RAIN-TIMING", element="July 4 rain timing", days=["1863-07-04", "1863-07-05"],
+          candidates=[dict(source="Strategypage", schedule="showers 6 am to noon; heavier 1 to 2 pm; very heavy from 9 pm"),
+                      dict(source="TeachersFirst", schedule="showers at 6 am; 2:15 to 4 pm; and 4 am Jul 5")],
+@@ -116,7 +116,7 @@ CONFLICTS = [
+     dict(id="CF-JUL2-CLOUD-2PM", element="July 2 cloud cover at 2 pm", days=["1863-07-02"],
+          candidates=[dict(source="TeachersFirst (one reading)", reading="3/10", meaning="ambiguous: clear or covered"),
+                      ],
+-         pdf_handling="Carried as ambiguous.", tier_as_printed="carried as ambiguous", tier="open gap"),
++         pdf_handling="Carried as ambiguous.", tier_as_printed="carried as ambiguous", tier="open gap", register=["EG-0257"]),
+ ]
+ 
+ # --- moonlight by night (PDF p.112)
+@@ -204,7 +204,7 @@ def build():
+         dict(lmt="1863-07-01T21:00", description="overcast", fraction_covered=1.0, tier="documented (secondary)", note="Table 1: '9 pm sky overcast'"),
+         dict(lmt="1863-07-02T08:00", description="overcast", fraction_covered=1.0, tier="documented (secondary)", note="Table 1"),
+         dict(lmt="1863-07-02T14:00", description="3/10 - ambiguous (clear versus covered)", fraction_covered=[0.3, 0.7],
+-             tier="open gap (carried as ambiguous)", note="PDF: 'the fetch summary is ambiguous'; both readings listed, neither chosen"),
++             tier="open gap (carried as ambiguous)", note="PDF: 'the fetch summary is ambiguous'; both readings listed, neither chosen", register=["EG-0257"]),
+         dict(lmt="1863-07-02T21:00", description="cirrus", fraction_covered=None, tier="documented (secondary)", note="no tenths in the PDF"),
+         dict(lmt="1863-07-03T08:00", description="overcast", fraction_covered=1.0, tier="documented (secondary)", note="Table 1"),
+         dict(lmt="1863-07-03T14:00", description="4/10 covered", fraction_covered=0.4, tier="documented (secondary)", note="Table 1"),
+diff --git a/tools/bt/gates/lib/datum_scan.py b/tools/bt/gates/lib/datum_scan.py
+index 046e4746..5aae648d 100644
+--- a/tools/bt/gates/lib/datum_scan.py
++++ b/tools/bt/gates/lib/datum_scan.py
+@@ -397,6 +397,15 @@ class Manifests:
+         for a, d in sorted(aliases.items()):
+             if d.get('target') in self.fields:
+                 self._add(a, self.origin[d['target']], dict(self.fields[d['target']]), soft=True)
++        try:                                           # relations between sources, read from the held texts (lib/source_relations.json, written by tools/bt/source_relations_scan.py): applied to a source that already
++            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'source_relations.json'), encoding='utf-8') as fh:     # resolves and has no relation recorded; a source that does not resolve gets none
++                relations = (json.load(fh).get('relations') or {})
++        except (OSError, ValueError):
++            relations = {}
++        for k, d in sorted(relations.items()):
++            f = self.fields.get(k)
++            if f is not None and f.get('independent_of') is None and f.get('derived_from') is None and ('independent_of' in d or 'derived_from' in d):
++                self.fields[k] = dict(f, independent_of=d.get('independent_of'), derived_from=d.get('derived_from'))
+         rp = os.path.join(env.gov, 'register_index.json')
+         try:
+             for e in rec.read_json(rp, 'register index'):
+diff --git a/tools/bt/gates/lib/source_relations.json b/tools/bt/gates/lib/source_relations.json
+new file mode 100644
+index 00000000..8bb9803d
+--- /dev/null
++++ b/tools/bt/gates/lib/source_relations.json
+@@ -0,0 +1,219 @@
++{
++ "schema": "bt-source-relations/1",
++ "_doc": "The relation of the Source Manifest that Q19.3 reads (`independent_of`: the roots a source does not copy, [] for a root; `derived_from`: the sources it cites), for the sources of the schedule rows S-089..S-112 and the CIN16 records of structures.json (cinema round 16). Read by lib/datum_scan.py Manifests like source_aliases.json: a relation applies to a source that already resolves in the manifests and has none recorded; nothing else. Written by tools/bt/source_relations_scan.py from the held texts (the rule is in its docstring): a report that cites a source of the set is recorded as derived from it, so two sources are shown independent only when neither cites the other and they share no cited source. The relation is the report's, not the passage's. Never used to make a lead or weak source pass.",
++ "rule": "derived_from = every other source of the set the held text cites (notes, endnotes, quotations, bibliography), the first citation stored with its offset; independent_of [] = no citation found by the scan of the whole text",
++ "relations": {
++  "OR27-1": {
++   "independent_of": [],
++   "basis": "a collection of the reports of July 1863 and later (Series I vol. 27 part 1, 1889): a root of this set; it cites no source of the set",
++   "work": "Official Records, Series I vol. 27 part 1 (reports of the Union army, July 1863; Washington 1889)"
++  },
++  "NPS-CLR-1STDAY": {
++   "derived_from": [
++    "HISTORY-ADAMS-1886",
++    "OR27-1",
++    "OR27-2"
++   ],
++   "basis": "Endnotes cite the Official Records vol. 27 parts 1 and 2 and the 1886 county history (Part 2 pp. 51, 53; Part III p. 401).",
++   "work": "Cultural Landscape Report for First Day - Union 1st Corps Battlefield, Gettysburg NMP (Auwaerter et al., NPS Olmsted Center, 2021)",
++   "held_text": "tmp/library/web/nps/NPS-CLR-1STDAY/NPS-CLR-1STDAY.txt",
++   "sha256": "d3567cdb16b1520208e6bb00593c2a3b0c5240405518a271b7a88ec82fead58f",
++   "cites_read": {
++    "HISTORY-ADAMS-1886": {
++     "offset": 181903,
++     "context": "National Park (New York: G. P. Putnam’s Sons, 1906), 143. 2 History of Cumberland and Adams Counties, Pennsylvania...Part 2 (Chicago: Warner, Beers & Co., 1886), 51, 53. 3 National Park Service, “Draft General Management Pl"
++    },
++    "OR27-1": {
++     "offset": 197188,
++     "context": "anscript in 1863 property research, GETT Historian’s files; Official Records, vol. 27, part 1, 355, transcript in 1863 property research, GETT Historian’s files. files; Mrs. H. C. Picking (Henrietta"
++    },
++    "OR27-2": {
++     "offset": 184847,
++     "context": "A. C. McClurg & Company, 1911), 68–69; briars referenced in Official Records, vol. 27, part 2, 642–643. 15 Arthur Weaner and Charles H. Glatfelter, Manor of Maske documentation (binders, index, maps"
++    }
++   },
++   "scan": {
++    "official_records_pattern_hits": 5,
++    "mentions_of_other_reports_of_the_set": {
++     "NPS-CLR-ROT-V1": 50,
++     "HISTORY-ADAMS-1886": 7
++    }
++   }
++  },
++  "NPS-CLR-CEMETERY": {
++   "derived_from": [
++    "HISTORY-ADAMS-1886"
++   ],
++   "basis": "Endnotes cite the 1886 county history (Part 2 pp. 51, 53, 237) and other works; no citation of the Official Records was found.",
++   "work": "Cultural Landscape Report for Gettysburg National Cemetery (NPS Olmsted Center)",
++   "held_text": "tmp/library/web/nps/NPS-CLR-CEMETERY/NPS-CLR-CEMETERY.txt",
++   "sha256": "aaf37fde962d2afbd051d943570eb268fd05da60ad1320742c68e30d131e1f64",
++   "cites_read": {
++    "HISTORY-ADAMS-1886": {
++     "offset": 131256,
++     "context": "ils may have been used to reinforce breastworks. ENDNOTES 1 History of Cumberland and Adams Counties, Pennsylvania, Part 2 (Chicago: Warner, Beers & Co., 1886), 53. 7 Lee Sultzman, “Susequehannock History,” http://www. dic"
++    }
++   },
++   "scan": {
++    "official_records_pattern_hits": 0,
++    "mentions_of_other_reports_of_the_set": {
++     "HISTORY-ADAMS-1886": 4
++    }
++   }
++  },
++  "NPS-DESIGN-GUIDE": {
++   "independent_of": [],
++   "basis": "A design guide with a list of references (Bloom 1992 and others, not sources of the set); it prints no note at the passage used (the Dobbin house, 1776, 89 Steinwehr Avenue).",
++   "work": "Gettysburg Design Guide (Borough of Gettysburg with the NPS Historic Preservation Training Center)",
++   "held_text": "tmp/library/web/nps/NPS-DESIGN-GUIDE/NPS-DESIGN-GUIDE.txt",
++   "sha256": "c88d5ff112c980741c189fcdad64e6100604758ca0982fca52b54e4ce155a10b",
++   "cites_read": {},
++   "scan": {
++    "official_records_pattern_hits": 0,
++    "mentions_of_other_reports_of_the_set": {}
++   }
++  },
++  "NPS-CLR-ROT-V1": {
++   "derived_from": [
++    "OR27-1",
++    "OR27-2"
++   ],
++   "basis": "Endnotes cite the Official Records vol. 27 part 1 (pp. 280, 313, 356, 934) and part 2 (pp. 566, 628, 650, 652, 665), among many other works.",
++   "work": "Cultural Landscape Report for Gettysburg NMP, Record of Treatment, Volume I (NPS Olmsted Center, 2018)",
++   "held_text": "tmp/library/web/nps/NPS-CLR-ROT-V1/NPS-CLR-ROT-V1.txt",
++   "sha256": "5dab05304098dae425de95243452dac007cdefee02f20b0a79144758f29dcf78",
++   "cites_read": {
++    "OR27-1": {
++     "offset": 252106,
++     "context": "National Archives. 28 Campbell, Treatment Philosophy, 6. 29 Ofcial Records, vol. 27, part 1, 313. 30 Abdel Ross Wentz, History of the Gettysburg Theological Seminary. 1826-1926 (Philadelphia: The "
++    },
++    "OR27-2": {
++     "offset": 614646,
++     "context": "s Files, Folder #612. Gettysburg National Military Park. 22 Ofcial Records, vol. 27, part 2, 628. 23 Janet B. Hewett, Noah Andre Trudeau, and Bryce A. Suderow, eds., Supplement to the Ofcial Recor"
++    }
++   },
++   "scan": {
++    "official_records_pattern_hits": 18,
++    "mentions_of_other_reports_of_the_set": {
++     "NPS-CLR-CEMETERY": 1,
++     "NPS-CLR-LRT": 1
++    }
++   }
++  },
++  "NPS-ROCK-CREEK": {
++   "derived_from": [
++    "OR27-1",
++    "OR27-2"
++   ],
++   "basis": "Quotes the Official Records vol. 27 part 1 (e.g. pp. 773-774) and part 2 (e.g. p. 504) as \"O.R.\" for the troop movements of 2 and 3 July (the OCR of the page numbers is partly garbled).",
++   "work": "Tilberg, Historical Importance of Rock Creek, Gettysburg NMP (NPS, 1939)",
++   "held_text": "tmp/library/web/nps/NPS-ROCK-CREEK/NPS-ROCK-CREEK.txt",
++   "sha256": "606171ea31db5504c15a03e557b8182629c8451c89f05fb74b8ac9115748d297",
++   "cites_read": {
++    "OR27-1": {
++     "offset": 7038,
++     "context": "rks *along the entire crest of the ridge,” (O.R., Series I, Volume 27, Part I, 773-774). General Ruger, commanding Williams' Division, in his report states that \"about 9 A,M,, ¿\"July"
++    },
++    "OR27-2": {
++     "offset": 17848,
++     "context": " up a heavy fire until late in the night,\" (O.R., Series I, Volume 27, Part II, f>04). Troop Movements, July 3 The attack and defense of Meade's right continued to its conclusion in th"
++    }
++   },
++   "scan": {
++    "official_records_pattern_hits": 14,
++    "mentions_of_other_reports_of_the_set": {}
++   }
++  },
++  "NPS-COMMON-PRIDE-3": {
++   "derived_from": [
++    "OR27-1",
++    "OR27-2",
++    "OR27-3"
++   ],
++   "basis": "The bibliography lists the Official Records of the War of the Rebellion, Series I, vol. 27, 3 parts, Washington 1889, among the works the study used.",
++   "work": "\"A Common Pride and Fame\": the Attack and Repulse of Pickett's Division, July 3, 1863, Part III (NPS, Gettysburg NMP)",
++   "held_text": "tmp/library/web/nps/NPS-COMMON-PRIDE-3/NPS-COMMON-PRIDE-3.txt",
++   "sha256": "4d46614257fff45b5fc6202131640b008066d9f4eacf0f40f33ac695b79633d3",
++   "cites_read": {
++    "OR27-1": {
++     "offset": 178649,
++     "context": "emoriam Alexander Stewart Webb 1835-1911. Albany, NY, 1916. Official Records of the War of the Rebellion. Series I, XXVII, 3 }>arts. Washington, 1889. Peck, Iheodore S., e d . Revised Roster of Vermont Volunteers. Montpelier, 1892."
++    },
++    "OR27-2": {
++     "offset": 178649,
++     "context": "emoriam Alexander Stewart Webb 1835-1911. Albany, NY, 1916. Official Records of the War of the Rebellion. Series I, XXVII, 3 }>arts. Washington, 1889. Peck, Iheodore S., e d . Revised Roster of Vermont Volunteers. Montpelier, 1892."
++    },
++    "OR27-3": {
++     "offset": 178649,
++     "context": "emoriam Alexander Stewart Webb 1835-1911. Albany, NY, 1916. Official Records of the War of the Rebellion. Series I, XXVII, 3 }>arts. Washington, 1889. Peck, Iheodore S., e d . Revised Roster of Vermont Volunteers. Montpelier, 1892."
++    }
++   },
++   "scan": {
++    "official_records_pattern_hits": 1,
++    "mentions_of_other_reports_of_the_set": {}
++   }
++  },
++  "NPS-CLI-PCB": {
++   "derived_from": [
++    "NPS-CLR-1STDAY",
++    "NPS-CLR-ROT-V1"
++   ],
++   "basis": "Cites the CLR Record of Treatment 2018 for its narrative (\"CLR RoT 2018: 137, 317\") and lists the CLR for the First Day (2021) in its bibliography; no citation of the Official Records was found.",
++   "work": "Cultural Landscapes Inventory: Pickett's Charge Battlefield, Gettysburg NMP (NPS, 2024)",
++   "held_text": "tmp/library/web/nps/NPS-CLI-PCB/NPS-CLI-PCB.txt",
++   "sha256": "9e933e0a73ebc617a76ef7d758d318b8f3ef434874da6587a5845b6798d237bd",
++   "cites_read": {
++    "NPS-CLR-1STDAY": {
++     "offset": 274415,
++     "context": "huai Wang, Anna Tiburzi, and Nathaniel Bauder Cultural 2021 Landscape Report for First Day – Union 1st Corps Battlefield, Gettysburg National Military Park Boston, MA: Olmsted Center for Landscape Preservation Campbell, Eric Gettysburg 2004 National Military Par"
++    },
++    "NPS-CLR-ROT-V1": {
++     "offset": 66964,
++     "context": " Landscape Report for Emmitsburg Road Ridge,” and the 2018 “Cultural Landscape Report, Record of Treatment: Volume I.” Cultural Landscapes Inventory Page 42 of 131 === PAGE 48 === Pickett's Charge Battlefield Gettysb"
++    }
++   },
++   "scan": {
++    "official_records_pattern_hits": 0,
++    "mentions_of_other_reports_of_the_set": {
++     "NPS-CLR-ROT-V1": 4
++    }
++   }
++  },
++  "NPS-CLR-LRT": {
++   "derived_from": [
++    "OR27-1",
++    "OR27-2"
++   ],
++   "basis": "Notes cite the Official Records vol. 27 part 2 (p. 399, Hillyer; Benning) and \"vol 27, p. 358\" (the part is not printed); the text names the Official Records as a principal source of its terrain descriptions.",
++   "work": "Little Round Top Cultural Landscape Report, Treatment & Management Plan (NPS)",
++   "held_text": "tmp/library/web/nps/NPS-CLR-LRT/NPS-CLR-LRT.txt",
++   "sha256": "5f7fb77301c24019e3b2943e040d52169725825eca429f8b5f24b7c5da2a726c",
++   "cites_read": {
++    "OR27-1": {
++     "offset": 18453,
++     "context": "-source materials describing the ba le terrain of 1863. The principal sources of this informa on are the Oﬃcial Records of the Union and Confederate Armies, the Bachelder Papers and the GNMP Historians’ Ver cal Files. W"
++    },
++    "OR27-2": {
++     "offset": 54379,
++     "context": "f Ofﬁcial Records of the Union and Confederate Armies (OR), Series I, Volume 27, Part 2 (Capt. George Hillyer, Ninth Georgia), p. 399. 16. OR (Brig. Gen. Henry L. Benning, Benning’s Georgia Brigade), p. 415. 1"
++    }
++   },
++   "scan": {
++    "official_records_pattern_hits": 7,
++    "mentions_of_other_reports_of_the_set": {}
++   }
++  },
++  "HISTORY-ADAMS-1886": {
++   "independent_of": [],
++   "basis": "Printed 1886: it cannot cite the Official Records vol. 27 (1889) nor a report of the National Park Service; its text has no citation of either.",
++   "work": "History of Cumberland and Adams Counties, Pennsylvania (Chicago: Warner, Beers & Co., 1886)",
++   "held_text": "tmp/library/town/HISTORY-ADAMS-1886/cu31924028852619_djvu.txt",
++   "sha256": "76c101c0575eab9d7d4a45ca46787244b97d848deef8449509eb835cd9289ab1",
++   "cites_read": {},
++   "scan": {
++    "official_records_pattern_hits": 0,
++    "mentions_of_other_reports_of_the_set": {}
++   }
++  }
++ }
++}
+diff --git a/tools/bt/gates/q02_layer.mjs b/tools/bt/gates/q02_layer.mjs
+index d10e639f..b63a195c 100644
+--- a/tools/bt/gates/q02_layer.mjs
++++ b/tools/bt/gates/q02_layer.mjs
+@@ -34,11 +34,11 @@ const rec = (id, o) => ({ id, tier: o.tier ?? null, sources: arr(o.sources).map(
+ for (const u of L.units) {
+   add('layer.units', rec('unit:' + u.id, { tier: u.tier, sources: u.sources, register: u.register, extra: { drawn: !!u.drawn, level: u.level, arm: u.arm, status: u.status } }));
+   const s = u.strength || {};
+-  add('layer.unit.strength', rec('strength:' + u.id, { tier: s.tier, sources: s.sources, basis: s.basis, weak_source: s.weak_source, extra: { kind: s.kind, min: s.min, max: s.max, drawn: s.drawn } }));
++  add('layer.unit.strength', rec('strength:' + u.id, { tier: s.tier, sources: s.sources, basis: s.basis, weak_source: s.weak_source, register: s.register, extra: { kind: s.kind, min: s.min, max: s.max, drawn: s.drawn } }));
+   const c = u.casualties || {};
+   if (c.kind && c.kind !== 'none') add('layer.unit.casualties', rec('casualties:' + u.id, { tier: c.tier, sources: c.sources, basis: c.basis, weak_source: c.weak_source, extra: { kind: c.kind, printed_tier: c.printed_tier || null } }));
+   const g = u.guns || {};
+-  if (g.status && g.status !== 'not_applicable') add('layer.unit.guns', rec('guns:' + u.id, { tier: g.tier, sources: g.sources, basis: g.reason || g.printed || null, weak_source: g.weak_source, extra: { status: g.status, count: g.count ?? null } }));
++  if (g.status && g.status !== 'not_applicable') add('layer.unit.guns', rec('guns:' + u.id, { tier: g.tier, sources: g.sources, basis: g.reason || g.printed || null, weak_source: g.weak_source, register: g.register, extra: { status: g.status, count: g.count ?? null } }));
+   const a = u.approach;
+   if (a && (a.id || a.tier)) add('layer.unit.approach', rec('approach:' + u.id, { tier: a.tier, sources: a.report ? [a.report] : [], basis: a.text || null, register: a.register, claims: a.claims, quote: a.phrase, extra: { modelled: !!a.modelled, claim_tier: a.claim_tier || null, entry: a.id || null } }));
+   const p = u.provenance;
+@@ -57,7 +57,7 @@ both.events.forEach((e, i) => add('layer.events', rec('event:' + i + ':' + e.uni
+ // ---- the kit manifest of every unit (one datum per item)
+ for (const u of L.units) {
+   let k; try { k = L.kit(u.id, 0); } catch (e) { continue; }
+-  (k.items || []).forEach((it, i) => add('layer.kit_items', rec('kit:' + u.id + ':' + i + ':' + it.category, { tier: it.tier, sources: it.sources, basis: it.item, extra: { valid_from: it.valid_from ?? null, valid_to: it.valid_to ?? null, category: it.category, kit_valid_from: k.valid_from ?? null, kit_valid_to: k.valid_to ?? null } })));
++  (k.items || []).forEach((it, i) => add('layer.kit_items', rec('kit:' + u.id + ':' + i + ':' + it.category, { tier: it.tier, sources: it.sources, basis: it.item, register: it.register, extra: { valid_from: it.valid_from ?? null, valid_to: it.valid_to ?? null, category: it.category, kit_valid_from: k.valid_from ?? null, kit_valid_to: k.valid_to ?? null } })));
+ }
+ 
+ // ---- works and structures that the layer carries (objects)
+diff --git a/tools/bt/kit_register.py b/tools/bt/kit_register.py
+new file mode 100644
+index 00000000..9a8ea1b3
+--- /dev/null
++++ b/tools/bt/kit_register.py
+@@ -0,0 +1,64 @@
++"""Cinema round 16, R16-2 (gate Q23.8): the register link of every open-gap member of kit/kit_specs.json.
++
++A unit's `printed` block whose tier reads open (the PDF's own word: "open", "gap", "arms documented; dress open"), a reference row or scene record whose tier is a gap, gets `register`: the open register entries that hold
++its gap. The link is read from the table itself, never guessed: a unit takes the entries of the PDF gap ids (G1..G21, kit_specs `pdf_open_items_G1_G21`) that list it (in `affected.units`) or one of its open items
++(`affected.open_items`); the five Iron Brigade regiments carry open items with no gap id (OPEN-IB-*) and take EG-D16-KIT-IB; a reference row or scene record takes the entries of its own `gap_ids`. G4 (corps badges, the
++Artillery Reserve badge) is held by EG-0042 (PDF open question 15) and EG-0015 (corps badge status per regiment). An open member whose gap id has no entry here raises: a new gap class needs its entry first.
++The entries EG-D16-KIT-* are written by tools/bt/register_data16.py from the same table."""
++import re
++
++KIT_G = {'G1': ['EG-D16-KIT-G1'], 'G2': ['EG-D16-KIT-G2'], 'G4': ['EG-0042', 'EG-0015'], 'G5': ['EG-D16-KIT-G5'], 'G6': ['EG-D16-KIT-G6'], 'G7': ['EG-D16-KIT-G7'], 'G9': ['EG-D16-KIT-G9'], 'G10': ['EG-D16-KIT-G10'],
++         'G11': ['EG-D16-KIT-G11'], 'G15': ['EG-D16-KIT-G15'], 'G16': ['EG-D16-KIT-G16']}
++KIT_IB = 'EG-D16-KIT-IB'
++
++
++def reads_open(tier):
++    t = str(tier or '').lower()
++    return t == 'gap' or t == 'open_gap' or bool(re.search(r'\bopen\b', t))
++
++
++def _gids(gaps, uid, open_items):
++    o2g, u2g = {}, {}
++    for g in gaps:
++        for o in g['affected'].get('open_items') or []:
++            o2g.setdefault(o, set()).add(g['id'])
++        for u in g['affected'].get('units') or []:
++            u2g.setdefault(u, set()).add(g['id'])
++    s = set(u2g.get(uid, ()))
++    for o in open_items or []:
++        s |= o2g.get(o, set())
++    return s
++
++
++def _entries(gids, what):
++    out = []
++    for g in sorted(gids, key=lambda x: int(x[1:])):
++        if g not in KIT_G:
++            raise SystemExit('kit_register: %s names gap %s and KIT_G has no register entry for it' % (what, g))
++        for e in KIT_G[g]:
++            if e not in out:
++                out.append(e)
++    return out
++
++
++def link(kit_specs):
++    gaps = kit_specs['pdf_open_items_G1_G21']
++    for uid, u in kit_specs['units'].items():
++        p = u.get('printed')
++        if not isinstance(p, dict) or not reads_open(p.get('tier')):
++            continue
++        gs = _gids(gaps, uid, u.get('open'))
++        if gs:
++            p['register'] = _entries(gs, 'unit ' + uid)
++        elif any(str(o).startswith('OPEN-IB-') for o in (u.get('open') or [])):
++            p['register'] = [KIT_IB]
++        else:
++            raise SystemExit('kit_register: unit %s has an open printed block, no gap id and no Iron Brigade open item' % uid)
++    for tbl in kit_specs['reference_tables'].values():
++        for row in tbl if isinstance(tbl, list) else []:
++            if isinstance(row, dict) and reads_open(row.get('tier')) and row.get('gap_ids'):
++                row['register'] = _entries(set(row['gap_ids']), 'reference row ' + str(row.get('id')))
++    for rec in kit_specs.get('scene_evidence_records') or []:
++        if reads_open(rec.get('tier')) and rec.get('gap_ids'):
++            rec['register'] = _entries(set(rec['gap_ids']), 'scene record ' + str(rec.get('id')))
++    return kit_specs
+diff --git a/tools/bt/register_data16.py b/tools/bt/register_data16.py
+new file mode 100644
+index 00000000..2c7c52de
+--- /dev/null
++++ b/tools/bt/register_data16.py
+@@ -0,0 +1,259 @@
++"""Cinema round 16, R16-2: the register entries that the open-gap data of the product link to (gate Q23.8 `open-gaps-no-usable-register-entry`).
++
++    python3 -I tools/bt/register_data16.py [--check] [--root DIR]
++
++Writes (idempotently) `GOVERNANCE/register/<id>.md`, the records in `GOVERNANCE/register_index.json` and the dated search logs `register/search_logs/<id>.json` of:
++  EG-D16-01 .. 11   gap classes that no entry held: the kit of a formation above the regiment (165 records), units with no stated gun count (26), units listed as not on the field with
++                    no strength figure (6), the start of Johnson's attack on Culp's Hill (C-019, the only conflict with open-gap values and no entry), the open-gap rows of the position ledgers A, B, C and D (63),
++                    the bridge type at three Stevens Run crossings (3), burial details (1), two building records with no data (2)
++  EG-D16-KIT-*      the PDF B.6.13 kit gaps G1, G2, G5, G6, G7, G9, G10, G11, G15, G16 and the open items of the Iron Brigade that carry no gap id (read from kit/kit_specs.json `pdf_open_items_G1_G21`)
++  EG-VEG-G01..G25   the 25 register proposals of the vegetation lane (horde/ws-world/proposed-register/ws-world-veg-G*.md), filed with their own text
++Every fact below is read from a file of the repository (kit_specs.json, the ledgers, conflicts/resolutions/C-019.json, the proposals) or is a count that the layer prints; nothing is added. Where no search exists the entry says
++that the dated log is owed; a search that the repository records (the failed lookups of the conflict dossier of C-019, 2026-11-24) is written as the log. Ids carry their own prefix so that a filing of the proposed entries by
++`register_from_proposed.py` (sequential EG-NNNN) cannot collide with them. --check exits 1 when a file differs from what this script writes (nothing is written)."""
++import argparse, glob, json, os, re, sys
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
++OWED = ('No dated search log exists for this entry yet (GATE-SPEC 1.4, register/search_logs/<id>.json is owed): the entry names the gap that the data states; it is not a finding that a source does not exist. '
++        'The files it was read from are named in the description.')
++NOTE_REV = 'internal review only (DEC-006: no public review label)'
++
++
++def E(id_, title, cat, desc, why, searched, subst, recon, tier, marking, impact='-', competing='-', owner_q='None; work continues', rec='-', rids=('R03', 'R17'), rows=None):
++    return {'id': id_, 'proposed_id': None, 'status': 'open', 'proposed_file': None, 'title': title, 'rows': rows or [], 'rids': list(rids), 'cat': cat, 'desc': desc, 'why': why, 'searched': searched,
++            'subst': subst, 'recon': recon, 'tier': tier, 'competing': competing, 'marking': marking, 'impact': impact, 'owner_q': owner_q, 'rec': rec}
++
++
++def read_json(root, rel):
++    with open(os.path.join(root, *rel.split('/')), encoding='utf-8') as f:
++        return json.load(f)
++
++
++# ------------------------------------------------------------------------------------------------------------------ fixed lists (counts and ids that the history layer prints, 2026-12-24)
++GUN_UNITS = ['cs-1c-art', 'cs-1c-hood-henry', 'cs-1c-pickett-dearing', 'cs-1c-res-art-alexander-ashland', 'cs-1c-res-art-alexander-bedford', 'cs-1c-res-art-alexander-brookssc', 'cs-1c-res-art-alexander-richmond',
++             'cs-2c-early-jones', 'cs-2c-res-art-1vaartbn', 'cs-3c-heth-garnett', 'cs-3c-res-art-pegram', 'us-11c-art-1ohk', 'us-11c-art-4usg', 'us-12c-art-pae', 'us-1c-art-1nye', 'us-1c-art-2me', 'us-6c-art-1maa',
++             'us-6c-art-1ric', 'us-6c-art-1rig', 'us-6c-art-2usd', 'us-6c-art-2usg', 'us-6c-art-3ny', 'us-6c-art-5usf', 'us-art-reserve-taft-1ctheavy-b', 'us-art-reserve-taft-1ctheavy-m', 'us-cav-art']
++NOT_ON_FIELD = ['cs-13va-winchester', 'cs-44nc-hanover-junction', 'cs-58va-winchester', 'cs-corse-hanover-junction', 'cs-cav-imboden', 'us-4nj-train-guard']
++
++
++def fixed_entries(root):
++    out = []
++    out.append(E('EG-D16-01', 'No kit record for a formation above the regiment: the kit is held per regiment, battery and support group',
++        'evidence missing (kit of a formation)',
++        'The history layer (app/src/history/kit.mjs) answers the kit of a unit that has children (a brigade, division, corps or army) with one item, tier open gap: "no kit record for a formation above the regiment" '
++        '(165 records, e.g. us-aop, us-1c). The kit tables (kit/kit_specs.json, artillery_batteries.json, cavalry_units.json, from PDF B.6) hold records for regiments, batteries and support groups and the defaults of each army and arm; the plan prints no kit for a '
++        'brigade, division or corps. The kit that the man in a formation wears is the kit of the regiment he belongs to (the leaf unit); the formation has no kit of its own to state.',
++        'No source prints a kit for a formation as such, and none is expected to: a brigade has no uniform. The record exists at the level of the regiment.', OWED,
++        'The formation card names this entry and states that the kit is that of the regiments below it; no kit is drawn for the formation.',
++        'The regiment records of kit/kit_specs.json (each with its own tier) are the kit of the men; the formation stands for them.', 'inferred',
++        'Tier mark open gap on the formation kit record; the register id is carried on the item (field `register`).', 'None on the field: the men are drawn with the kit of their regiment.'))
++    out.append(E('EG-D16-02', 'Units with no stated gun count: gun types are stated for 29 of 125 batteries, no default count is applied',
++        'evidence missing (gun count of a battery or an artillery group)',
++        '26 artillery units of the roster have no gun count in the kit table and none in the verified table that the layer reads: ' + ', '.join(GUN_UNITS) + '. The layer states "no stated gun count (PDF B.6.14 gap: gun types '
++        'are stated for 29 of 125 batteries); no default count is applied" and draws no gun for them (status not_drawn, tier open gap). Subsets are also held by EG-0968 (14 batteries with status gap or unverified in '
++        'kit/verified_batteries.json), EG-0973 (cs-1c-art and us-cav-art, whose batteries are not roster units) and EG-0165 (2nd Maine B, whose count the Official Records give).',
++        'The plan prints no gun count for these batteries and the Official Records reports read for the verified table do not state it; the 4-gun-per-battery Confederate default is not applied (PDF: usable only as a total check).', OWED,
++        'No gun is drawn for the unit and none is counted in the army totals; the card says why. No default count is applied.',
++        'None: a count is shown only where a source states it (kit/verified_batteries.json, Official Records vol. 27 part 1 Hunt p. 229-238 for some).', 'inferred',
++        'Tier mark open gap on the unit\'s guns block; the register id is carried on the block (field `register`).', 'Fewer guns are drawn than the batteries had; the smoke and the sound of the missing guns are absent.',
++        rids=('R13', 'R03')))
++    out.append(E('EG-D16-03', 'Units listed as never or only partly on the field have no strength figure: none is drawn, none is counted',
++        'evidence missing (strength of a unit listed as not on the field)',
++        '6 units of the roster stand in the ledger as never or only partly on the field (PDF B.2.4 gating rule 2): ' + ', '.join(NOT_ON_FIELD) + '. The strength block of each says "not on the field (PDF B.2.4 gating rule 2): no figure is drawn" '
++        '(tier open gap, kind none: min and max are null).',
++        'The ledger lists them as not on the field and the roster prints no figure for them; none is drawn and none is counted.', OWED,
++        'The unit is not drawn and no figure is counted in the field totals; its card says it is not on the field.', 'None.', 'inferred',
++        'Tier mark open gap on the strength block; the register id is carried on the block (field `register`).', 'None on the field (the units are not drawn).', rids=('R04', 'R10')))
++    # ------------------------------------------------------------------------------------------------------ C-019
++    d = read_json(root, 'docs/battle-theatre/GOVERNANCE/conflicts/resolutions/C-019.json')
++    p3 = [p for p in d['positions'] if p['id'] == 'C-019-P3'][0]
++    out.append(E('EG-D16-04', "Start of Johnson's attack on Culp's Hill (C-019): the plan's value 20:00 has no source",
++        'source conflict (clock of an attack): plan value with no source',
++        'The plan gives 19:00, 19:30 and 20:00 for the start of the attack of Johnson\'s division on Culp\'s Hill on 2 July 1863 and recommends 19:00. The conflict dossier (GOVERNANCE/conflicts/resolutions/C-019.json, researched '
++        + d['researched'] + ') found no clock reading for the start of the attack: Moseley (21st Virginia, OR27-2 p. 535) has the regiment advance about 6 p. m. and fall back about 8; Steuart has his pickets relieved at about 5 and the '
++        'brigade formed and moved forward "shortly afterward"; Ewell (p. 447) puts the attack "about dusk", sunset being 19:32 by the plan\'s computed value; Jones blames "the lateness of the hour". The only 8 o\'clock readings are '
++        'the 21st Virginia falling back and the flank attack on Greene, later events listed apart. Of the plan\'s values only 20:00 is an open gap in the product (position C-019-P3, scenario C-019-S3); 19:30 (C-019-S2) is inferred and 19:00 documented.',
++        'No report, diary or signal message of 1863 gives the hour of the first contact; the plan\'s third figure is from a web page that could not be identified.',
++        'The failed lookups of the dossier, dated 2026-11-24, are the log of this entry (register/search_logs/EG-D16-04.json): the local non-lead texts of the ledger (negative), the Joint Committee volume JCCW-1865-C012 (negative), the Park Service texts (negative), '
++        'and the Greene papers, Geary letters and Twelfth Corps journals (not local, not read).',
++        'Every value is carried as a selectable scenario of C-019; the default (about 19:00, Greene, documented) is a delegated default, reversible by the owner (Law cl. 6); the open-gap value 20:00 stays selectable and marked.',
++        'The delegated default of the dossier (about 19:00, documented by Greene\'s report); 20:00 stays selectable and marked open gap.', 'inferred',
++        'The scenario panel shows the tier open gap on the value and its reason; the register id is carried on the value (field `register`).', 'The hour of the first contact on Culp\'s Hill on the evening of 2 July.',
++        competing='19:00 / 19:30 / 20:00 (plan); default about 19:00 (delegated)', owner_q='The default view of the start hour is the owner\'s (Law cl. 6): recorded as a delegated default, reversible.', rids=('R03', 'R10')))
++    # ------------------------------------------------------------------------------------------------------ position ledgers
++    led = {}
++    for p in sorted(glob.glob(os.path.join(root, 'docs', 'battle-theatre', 'history', 'positions', 'positions_[ABCD].jsonl'))):
++        k = os.path.basename(p)[10]
++        for line in open(p, encoding='utf-8'):
++            if line.strip():
++                r = json.loads(line)
++                if r.get('tier') == 'open gap':
++                    led.setdefault(k, []).append(r)
++    texts = {
++        'A': ('positions_A.jsonl: regiments and two brigades (First, Eleventh Corps and cavalry) with no report of their own or no stated position, hour or road in the Official Records index', 'The rows POS-A-EXT-nnn record, for a regiment (and for Coster\'s and von Gilsa\'s brigades), that no report of it is in the Official Records index of vol. 27, or that its position, hour or road of arrival is not stated; each row\'s own note records the searches tried (regexes over Parts 1 to 3, the organization table) and where the brigade\'s position is taken from instead.'),
++        'B': ('positions_B.jsonl: units of the Second, Third and Twelfth Corps for which the Official Records give no report, road, position or hour', 'The rows POS-B-... record, for a corps, division, brigade, regiment or battery of the Second, Third or Twelfth Corps, a statement the reports do not make: no report of its own, a road of approach not named, a position, movement or hour not stated, a report that cannot be read, or a source not found; each row\'s own note says which reports were read and what they do not say.'),
++        'C': ('positions_C.jsonl: units of the Sixth Corps, the Artillery Reserve and Army headquarters with no report, position or movement in the reports searched', 'The rows POS-C-nnnn record, for a battery, regiment, brigade, division or headquarters of the Sixth Corps, the Artillery Reserve or the Army of the Potomac, that no report, position or movement is stated in the reports searched (the unit is listed only in the organization table or in a later report); each row\'s own note gives the reports read.'),
++        'D': ('positions_D.jsonl: headquarters and artillery groups with no passage that places them', 'The rows PD-... record that no Official Records passage places a headquarters on the three nights (PD-anv-hq-11), or that a group has no commander or report of its own (PD-1c-res-art-01, PD-1c-art-01).'),
++    }
++    for k in 'ABCD':
++        rows = led.get(k, [])
++        ids = [r['claim_id'] for r in rows]
++        title, what = texts[k]
++        out.append(E('EG-D16-0%d' % (5 + 'ABCD'.index(k)), 'Position ledger ' + k + ': ' + title, 'evidence missing (position, road or report of a unit)',
++            '%d rows of docs/battle-theatre/history/positions/positions_%s.jsonl have tier open gap: %s. %s' % (len(rows), k, ', '.join(ids), what),
++            'The reports read give no statement for the unit and the point of each row; a position is not drawn from a row that records its absence.',
++            'The searches are recorded in each row (field note: "OPEN GAP. Searches tried: ..." or the re-check line) and are not dated in the row; the dated per-entry log (register/search_logs/EG-D16-0%d.json) is owed. %s' % (5 + 'ABCD'.index(k), 'The ledger is hash-linked to app/data/placement-claims.json and claim-dispositions.json (build-claim-placement.mjs).'),
++            'The unit takes a place only from another row (a brigade report, a troop-map sheet) or is shown as an open gap (the gap tray); no place is drawn from these rows.', 'None.', 'inferred',
++            'Each row has tier open gap and render_flag; the register id is carried on the row (field `register`).', 'Units whose only statement is one of these rows have no place of their own.', rids=('R04', 'R17')))
++    # ------------------------------------------------------------------------------------------------------ bridges, hospitals, buildings
++    out.append(E('EG-D16-09', 'Bridge type unknown at three crossings of Stevens Run (BR-004, BR-009, BR-013)',
++        'evidence missing (type of a crossing)',
++        'app/data/structures3d.json holds the crossings of the catalogued 1863 road centrelines with Stevens Run as points (kind crossing, subtype "crossing (type unknown)", tier open gap): BR-004 (Chambersburg Pike, road RD-002), BR-009 (Carlisle Road, RD-008) and BR-013 (Hagerstown Road, RD-010). '
++        'Their source is NPS-TREAT-2004 (the treatment report) and it does not say whether a bridge, a culvert or a ford stood there in July 1863; the point is the crossing of the road line with the stream, not a structure outline.',
++        'The treatment report names the crossings and not the structure; no period source for the type is held for these three.', OWED,
++        'The crossing is marked on the structure layer as an open gap; no bridge is modelled.', 'None.', 'inferred',
++        'Tier mark open gap on the point; the register id is carried on the point (field `register`).', 'Whether the road crossed the run on a bridge, a culvert or a ford.', rids=('R12', 'R03')))
++    out.append(E('EG-D16-10', 'Burial details and the burning of horse carcasses after 4 July: who did it and how is not retrieved',
++        'evidence missing (burial details)',
++        'structures/hospitals.json casualty_behaviours row "Burial details bury dead; horse carcasses burned with kerosene" (actors Details, from 4 July on) states tier "documented (burning, 3,000-5,000 horses and mules); open gap (details)" with basis HN-Storm: '
++        'the burning is stated by one source, the details (who the burial parties were, how they worked, the order of the work) are an open gap. EG-0124 holds the burial returns of the corps (Meade\'s circular of 4 July), which were not found; this entry holds the details of the work.',
++        'No source retrieved states the composition or the method of the burial details.', OWED,
++        'The behaviour is listed in the hospital data with its tier; no burial detail is animated beyond the stated burning.', 'None.', 'inferred',
++        'Tier mark open gap on the row; the register id is carried on the row (field `register`).', 'Burial work after the battle.', rids=('R12', 'R16')))
++    out.append(E('EG-D16-11', 'Building data of the Henry Culp farm and of the poorhouse, Christ Lutheran Church and Wills house rows is an open gap',
++        'evidence missing (building record)',
++        'structures/structures.json holds two records whose building data the plan prints as an open gap: bld-henry-culp-farm (B.8.2 row "Henry Culp farm", description "Hill owned by Henry Culp", state "open gap") and '
++        'bld-poorhouse-christ-lutheran-wills (B.8.2 row naming the Adams County poorhouse, Christ Lutheran Church and the Wills house; "No source retrieved": one printed row names three buildings, all cells n/a or an open gap). '
++        'The record of bld-henry-culp-farm has no schedule row (DEC-CIN16-SCHED-5).',
++        'The plan prints no state, damage or dimension for these buildings and none was retrieved for the record.', OWED,
++        'The records keep tier open gap; no building is drawn from them.', 'None.', 'inferred',
++        'Tier mark open gap on the record; the register id is carried on the record (field `register`).', 'Three of the buildings of the plan\'s B.8.2 table are not drawn.', rids=('R12', 'R03')))
++    return out, led, d, p3
++
++
++def kit_entries(root):
++    k = read_json(root, 'docs/battle-theatre/kit/kit_specs.json')
++    gt = {g['id']: g for g in k['pdf_open_items_G1_G21']}
++    used = ['G1', 'G2', 'G5', 'G6', 'G7', 'G9', 'G10', 'G11', 'G15', 'G16']
++    out = []
++    for gid in used:
++        g = gt[gid]
++        aff = g['affected']
++        out.append(E('EG-D16-KIT-' + gid, 'Kit gap %s (PDF B.6.13): %s' % (gid, g['open_item_printed']), 'evidence missing (kit)',
++            'The plan (%s) lists as open: "%s". Source that would settle it, as printed: %s. Affected in kit/kit_specs.json (field pdf_open_items_G1_G21): open items %s; units %s; weapon assignments %s.' % (
++                g['pdf_section'], g['open_item_printed'], g['source_that_would_settle_it_printed'], ', '.join(aff.get('open_items') or []) or 'none', ', '.join(aff.get('units') or []) or 'none', ', '.join(aff.get('assignments') or []) or 'none'),
++            'The plan marks it open, and the kit table carries it as open: nothing in the kit data settles it.',
++            'Where a unit has a not-found gap line in kit/evidence (type gap, result not_found) it records a search of the held texts for that (unit, field) pair (tools/bt/kit_gap_search2.py); this entry has no log of its own: the dated per-entry log (register/search_logs/EG-D16-KIT-%s.json) is owed. %s' % (gid, 'Status as printed in the table: ' + str(g['status']) + '.'),
++            'The unit takes the default kit of its army and arm, marked by the tier of the field; the open part stays open.', 'None beyond the default.', 'plausible-procedural',
++            'Tier mark open gap on the unit record\'s printed block; the register id is carried on it (field `register`).', 'Dress or equipment details of the units named.', rids=('R20', 'R03')))
++    ib = [(o['id'], o['text']) for o in (k['open_items'] if isinstance(k['open_items'], list) else []) if o['id'].startswith('OPEN-IB-')]
++    out.append(E('EG-D16-KIT-IB', 'Iron Brigade dress: leggings, hat condition and the 24th Michigan are open items with no PDF gap id',
++        'evidence missing (kit)',
++        'kit/kit_specs.json lists open items of the Iron Brigade (2nd, 6th, 7th Wisconsin, 19th Indiana, 24th Michigan) whose gap_ids are empty: %s. The units\' printed block says "hats and coats documented; leggings and 24th MI open; rest plausible-procedural".' % '; '.join('%s: %s' % x for x in ib),
++        'The plan prints these as open and assigns no G id to them.',
++        'Sources named on the open items: Wiki-IronBde, BGE-Dispatch, WisVets (secondary, one a lead). The dated log (register/search_logs/EG-D16-KIT-IB.json) is owed.',
++        'The default kit of the Union infantry with the documented hat and coat; the open parts stay open.', 'None beyond the default.', 'plausible-procedural',
++        'Tier mark open gap on the unit record\'s printed block; the register id is carried on it (field `register`).', 'The dress of five regiments.', rids=('R20', 'R03')))
++    return out
++
++
++def veg_entries(root):
++    import importlib.util
++    spec = importlib.util.spec_from_file_location('rfp', os.path.join(HERE, 'register_from_proposed.py'))
++    rfp = importlib.util.module_from_spec(spec); spec.loader.exec_module(rfp)
++    out = []
++    for p in sorted(glob.glob(os.path.join(root, 'docs', 'battle-theatre', 'GOVERNANCE', 'horde', 'ws-world', 'proposed-register', 'ws-world-veg-G*.md'))):
++        pid = os.path.basename(p)[:-3]
++        gid = pid.split('-')[-1]
++        h1, f, raw = rfp.parse(p)
++        title = re.sub(r'^' + re.escape(pid) + r':\s*', '', h1)
++        e = E('EG-VEG-' + gid, title, f.get('Category') or 'evidence missing', f['Description'], f.get('Why literal 100% is not possible or blocked') or '-', f.get('Evidence searched / action') or f.get('Evidence searched') or '-',
++              f.get('Autonomous substitute applied') or '-', f.get('Strongest evidence-based reconstruction') or '-', rfp.tier_of(f.get('Confidence tier')), f.get('Product marking') or '-', rids=tuple(rfp.rids_of(f.get('Requirement IDs')) or ['R20']),
++              owner_q=f.get('Owner decision requested') or '-', rec=f.get('Agent recommendation') or '-', competing=f.get('Competing values') or '-', impact=f.get('Visual and audio impact') or '-')
++        e['proposed_id'] = pid
++        e['proposed_file'] = 'horde/ws-world/proposed-register/' + pid + '.md'
++        e['tier_as_stated'] = f.get('Confidence tier') or ''
++        out.append(e)
++    return out
++
++
++def md(e):
++    tier = e['tier'] + (' (proposal wording: %s; tier is the weakest named, never promoted)' % e['tier_as_stated'] if e.get('tier_as_stated') and e['tier_as_stated'] != e['tier'] else '')
++    rows = [('ID', e['id'])]
++    if e.get('proposed_id'):
++        rows.append(('Proposed id (shard)', '%s (%s)' % (e['proposed_id'], e['proposed_file'])))
++    rows += [('Requirement IDs', ', '.join(e['rids'])), ('Category', e['cat']), ('Description', e['desc']), ('Why literal 100% is not possible or blocked', e['why']), ('Evidence searched', e['searched']),
++             ('Autonomous substitute applied', e['subst']), ('Strongest evidence-based reconstruction', e['recon']), ('Confidence tier', tier), ('Competing values', e['competing']), ('Product marking', e['marking']),
++             ('Visual and audio impact', e['impact']), ('Review status', NOTE_REV), ('Owner decision requested', e['owner_q']), ('Agent recommendation', e['rec']), ('Status', e['status']),
++             ('Owner decision and date', '(filled only from the Decision Log)')]
++    return '# %s: %s\n\n| Field | Content |\n|---|---|\n' % (e['id'], e['title']) + ''.join('| %s | %s |\n' % r for r in rows)
++
++
++def index_row(e):
++    keep = ('id', 'proposed_id', 'status', 'proposed_file', 'title', 'rows', 'rids', 'cat', 'desc', 'why', 'searched', 'subst', 'recon', 'tier', 'competing', 'marking', 'impact', 'owner_q', 'rec')
++    r = {k: e[k] for k in keep}
++    if r['proposed_id'] is None:
++        del r['proposed_id'], r['proposed_file']
++    return r
++
++
++def c019_log(d):
++    out = []
++    ids = {'all local non-lead texts of the ledger': 'LEDGER-NONLEAD-LOCAL', 'JCCW-1865-C012 (Joint Committee volume)': 'JCCW-1865-C012', 'Greene papers, Geary letters, the Twelfth Corps journals, Walker 1870s': 'GREENE-GEARY-XII-PAPERS'}
++    res = {'not_found': 'negative', 'not_read': 'unreachable', 'found': 'found'}
++    for s in d['failed_searches']:
++        sid = ids.get(s['where']) or ('NPS-TEXTS' if s['where'].startswith('NPS texts') else re.sub(r'[^A-Z0-9]+', '-', s['where'].upper())[:40])
++        out.append({'source_id': sid, 'locator': s['where'] + ' (GOVERNANCE/conflicts/resolutions/C-019.json, failed_searches)', 'date_searched': s['at'], 'result': res[s['outcome']], 'note': s['query']})
++    return out
++
++
++def build(root):
++    fixed, led, d019, p3 = fixed_entries(root)
++    entries = fixed + kit_entries(root) + veg_entries(root)
++    logs = {'EG-D16-04': c019_log(d019)}
++    return entries, logs
++
++
++def main(argv=None):
++    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
++    ap.add_argument('--check', action='store_true')
++    ap.add_argument('--root', default=ROOT)
++    a = ap.parse_args(argv)
++    root = os.path.abspath(a.root)
++    G = os.path.join(root, 'docs', 'battle-theatre', 'GOVERNANCE')
++    entries, logs = build(root)
++    idx_p = os.path.join(G, 'register_index.json')
++    idx = json.load(open(idx_p, encoding='utf-8'))
++    by = {e['id']: i for i, e in enumerate(idx)}
++    changed = []
++    for e in entries:
++        row = index_row(e)
++        if e['id'] in by:
++            if idx[by[e['id']]] != row:
++                idx[by[e['id']]] = row
++                changed.append(e['id'] + ' (index)')
++        else:
++            idx.append(row)
++            changed.append(e['id'] + ' (index)')
++        p = os.path.join(G, 'register', e['id'] + '.md')
++        want = md(e)
++        if not os.path.exists(p) or open(p, encoding='utf-8', newline='').read() != want:
++            changed.append(e['id'] + '.md')
++            if not a.check:
++                open(p, 'w', encoding='utf-8', newline='\n').write(want)
++    for eid, rows in logs.items():
++        p = os.path.join(G, 'register', 'search_logs', eid + '.json')
++        want = json.dumps(rows, indent=1, ensure_ascii=False) + '\n'
++        if not os.path.exists(p) or open(p, encoding='utf-8', newline='').read() != want:
++            changed.append(eid + ' (search log)')
++            if not a.check:
++                open(p, 'w', encoding='utf-8', newline='\n').write(want)
++    if any('(index)' in c for c in changed) and not a.check:
++        open(idx_p, 'w', encoding='utf-8', newline='\n').write(json.dumps(idx, indent=1, ensure_ascii=False))
++    print(('would change' if a.check else 'changed') if changed else 'current', len(changed), changed[:6], '...' if len(changed) > 6 else '')
++    return 1 if (a.check and changed) else 0
++
++
++if __name__ == '__main__':
++    sys.exit(main())
+diff --git a/tools/bt/source_relations_scan.py b/tools/bt/source_relations_scan.py
+new file mode 100644
+index 00000000..476a36e1
+--- /dev/null
++++ b/tools/bt/source_relations_scan.py
+@@ -0,0 +1,139 @@
++"""Cinema round 16 (Q19.3): the recorded relations between the sources of the new schedule rows and records (state_schedule S-089..S-112, structures.json CIN16 records), read from the held texts.
++
++    python3 -I tools/bt/source_relations_scan.py            print the scan (what each held text cites, with the words) and the relations it gives
++    python3 -I tools/bt/source_relations_scan.py --write    write tools/bt/gates/lib/source_relations.json
++    python3 -I tools/bt/source_relations_scan.py --check    exit 1 when that file differs from what the scan gives now (or a held text is missing / has another hash)
++
++Rule (the Source Manifest records a relation per source, not per passage, so the relation is the one the REPORT has): `derived_from` lists every other source of the set that the held text cites in its notes, endnotes,
++quotations or bibliography (found by the pattern named for it below and READ in its context; the first context is stored with its character offset in the held text); a held text in which no such citation was
++found, after a search with the patterns for every source of the set, is recorded `independent_of: []` (a root of this set). Nothing is recorded that a text does not show: a report that cites the Official
++Records once is recorded as derived from them, so a pair that shares that root is NOT shown independent (conservative: it can only keep a Q19.3 item failing, never pass one that the text contradicts). Dates are used
++where they settle it: the county history of 1886 cannot cite vol. 27 of the Official Records (published 1889) or any report of the National Park Service.
++The Official Records vol. 27 part 1 (OR27-1) is a collection of reports of July 1863 and later: it is recorded as a root; no source of the set is older than it except the county history of 1886, which does not cite it.
++The scan reads text held under tmp/library (the main checkout's `tmp`); the NPS reports are held as text and as PDF (the text was extracted from the PDF by the library task)."""
++import argparse, hashlib, json, os, re, sys
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
++OUT = os.path.join(HERE, 'gates', 'lib', 'source_relations.json')
++LIB = os.path.join(ROOT, 'tmp', 'library')
++HELD = {
++    'NPS-CLR-1STDAY': 'web/nps/NPS-CLR-1STDAY/NPS-CLR-1STDAY.txt', 'NPS-CLR-CEMETERY': 'web/nps/NPS-CLR-CEMETERY/NPS-CLR-CEMETERY.txt', 'NPS-DESIGN-GUIDE': 'web/nps/NPS-DESIGN-GUIDE/NPS-DESIGN-GUIDE.txt',
++    'NPS-CLR-ROT-V1': 'web/nps/NPS-CLR-ROT-V1/NPS-CLR-ROT-V1.txt', 'NPS-ROCK-CREEK': 'web/nps/NPS-ROCK-CREEK/NPS-ROCK-CREEK.txt', 'NPS-COMMON-PRIDE-3': 'web/nps/NPS-COMMON-PRIDE-3/NPS-COMMON-PRIDE-3.txt',
++    'NPS-CLI-PCB': 'web/nps/NPS-CLI-PCB/NPS-CLI-PCB.txt', 'NPS-CLR-LRT': 'web/nps/NPS-CLR-LRT/NPS-CLR-LRT.txt', 'HISTORY-ADAMS-1886': 'town/HISTORY-ADAMS-1886/cu31924028852619_djvu.txt',
++}
++WORK = {
++    'OR27-1': 'Official Records, Series I vol. 27 part 1 (reports of the Union army, July 1863; Washington 1889)',
++    'NPS-CLR-1STDAY': 'Cultural Landscape Report for First Day - Union 1st Corps Battlefield, Gettysburg NMP (Auwaerter et al., NPS Olmsted Center, 2021)',
++    'NPS-CLR-CEMETERY': 'Cultural Landscape Report for Gettysburg National Cemetery (NPS Olmsted Center)', 'NPS-DESIGN-GUIDE': 'Gettysburg Design Guide (Borough of Gettysburg with the NPS Historic Preservation Training Center)',
++    'NPS-CLR-ROT-V1': 'Cultural Landscape Report for Gettysburg NMP, Record of Treatment, Volume I (NPS Olmsted Center, 2018)', 'NPS-ROCK-CREEK': 'Tilberg, Historical Importance of Rock Creek, Gettysburg NMP (NPS, 1939)',
++    'NPS-COMMON-PRIDE-3': '"A Common Pride and Fame": the Attack and Repulse of Pickett\'s Division, July 3, 1863, Part III (NPS, Gettysburg NMP)', 'NPS-CLI-PCB': 'Cultural Landscapes Inventory: Pickett\'s Charge Battlefield, Gettysburg NMP (NPS, 2024)',
++    'NPS-CLR-LRT': 'Little Round Top Cultural Landscape Report, Treatment & Management Plan (NPS)', 'HISTORY-ADAMS-1886': 'History of Cumberland and Adams Counties, Pennsylvania (Chicago: Warner, Beers & Co., 1886)',
++}
++# what a held text may cite: target source id -> regexes (searched in the whitespace-collapsed text; OCR ligature losses are allowed for: "Ofcial", "Ofﬁcial")
++OFFICIAL = r'O\S{0,3}cial Records'
++CITES = {
++    'NPS-CLR-1STDAY': {'OR27-1': r'%s, vol\. 27, part 1, 355' % OFFICIAL, 'OR27-2': r'%s, vol\. 27, part 2, 642' % OFFICIAL, 'HISTORY-ADAMS-1886': r'History of Cumberland and Adams Counties, Pennsylvania\.\.\.Part 2'},
++    'NPS-CLR-CEMETERY': {'HISTORY-ADAMS-1886': r'History of Cumberland and Adams Counties, Pennsylvania, Part 2'},
++    'NPS-DESIGN-GUIDE': {},
++    'NPS-CLR-ROT-V1': {'OR27-1': r'%s, vol\. 27, part 1, 313' % OFFICIAL, 'OR27-2': r'%s, vol\. 27, part 2, 628' % OFFICIAL},
++    'NPS-ROCK-CREEK': {'OR27-1': r'Volume 27, Part I, 773', 'OR27-2': r'Volume 27, Part II, f>04'},
++    'NPS-COMMON-PRIDE-3': {'OR27-1': r'Official Records of the War of the Rebellion\. Series I, XXVII, 3 }>arts', 'OR27-2': r'Official Records of the War of the Rebellion\. Series I, XXVII, 3 }>arts', 'OR27-3': r'Official Records of the War of the Rebellion\. Series I, XXVII, 3 }>arts'},
++    'NPS-CLI-PCB': {'NPS-CLR-ROT-V1': r'Cultural Landscape Report, Record of Treatment: Volume I', 'NPS-CLR-1STDAY': r'Landscape Report for First Day . Union 1st Corps Battlefield, Gettysburg National Military Park Boston'},
++    'NPS-CLR-LRT': {'OR27-2': r'Series I, Volume 27, Part 2 \(Capt\. George Hillyer', 'OR27-1': r'principal sources of this informa.{1,6} are the O\S{0,3}cial Records'},
++    'HISTORY-ADAMS-1886': {},
++}
++# every pattern that would reveal a citation of the Official Records or of a report of the set, used to show that a text with no entry above has none
++ANY_OR = r'%s|O\.\s?R\.\s?,|Records, vol\.?\s*27|War of the Rebellion:? a [Cc]ompil|Compilation of (?:the )?Of|Series I,? Volume 27' % OFFICIAL
++ANY_SET = {'NPS-CLR-1STDAY': r'Cultural Landscape Report for First Day', 'NPS-CLR-CEMETERY': r'Cultural Landscape Report for Gettysburg National Cemetery', 'NPS-DESIGN-GUIDE': r'Gettysburg Design Guide',
++           'NPS-CLR-ROT-V1': r'Record of Treatment', 'NPS-ROCK-CREEK': r'Historical Importance of Rock Creek', 'NPS-COMMON-PRIDE-3': r'A Common Pride', 'NPS-CLI-PCB': r"Pickett.s Charge Battlefield\W{0,3}\s*Cultural Landscapes? Inventory",
++           'NPS-CLR-LRT': r'Little Round Top Cultural Landscape', 'HISTORY-ADAMS-1886': r'History of Cumberland and Adams Count'}
++NOTE = {
++    'NPS-DESIGN-GUIDE': 'A design guide with a list of references (Bloom 1992 and others, not sources of the set); it prints no note at the passage used (the Dobbin house, 1776, 89 Steinwehr Avenue).',
++    'HISTORY-ADAMS-1886': 'Printed 1886: it cannot cite the Official Records vol. 27 (1889) nor a report of the National Park Service; its text has no citation of either.',
++    'NPS-CLR-1STDAY': 'Endnotes cite the Official Records vol. 27 parts 1 and 2 and the 1886 county history (Part 2 pp. 51, 53; Part III p. 401).',
++    'NPS-CLR-CEMETERY': 'Endnotes cite the 1886 county history (Part 2 pp. 51, 53, 237) and other works; no citation of the Official Records was found.',
++    'NPS-CLR-ROT-V1': 'Endnotes cite the Official Records vol. 27 part 1 (pp. 280, 313, 356, 934) and part 2 (pp. 566, 628, 650, 652, 665), among many other works.',
++    'NPS-ROCK-CREEK': 'Quotes the Official Records vol. 27 part 1 (e.g. pp. 773-774) and part 2 (e.g. p. 504) as "O.R." for the troop movements of 2 and 3 July (the OCR of the page numbers is partly garbled).',
++    'NPS-COMMON-PRIDE-3': 'The bibliography lists the Official Records of the War of the Rebellion, Series I, vol. 27, 3 parts, Washington 1889, among the works the study used.',
++    'NPS-CLI-PCB': 'Cites the CLR Record of Treatment 2018 for its narrative ("CLR RoT 2018: 137, 317") and lists the CLR for the First Day (2021) in its bibliography; no citation of the Official Records was found.',
++    'NPS-CLR-LRT': 'Notes cite the Official Records vol. 27 part 2 (p. 399, Hillyer; Benning) and "vol 27, p. 358" (the part is not printed); the text names the Official Records as a principal source of its terrain descriptions.',
++}
++
++
++def load(rel):
++    p = os.path.join(LIB, *rel.split('/'))
++    raw = open(p, 'rb').read()
++    return re.sub(r'\s+', ' ', raw.decode('utf-8', errors='replace')), hashlib.sha256(raw).hexdigest(), len(raw)
++
++
++def scan():
++    out = {}
++    for sid, rel in HELD.items():
++        text, sha, n = load(rel)
++        cites = {}
++        for target, rx in CITES[sid].items():
++            m = re.search(rx, text)
++            if not m:
++                raise SystemExit('%s: the citation of %s was not found (pattern %s): read the text again before recording it' % (sid, target, rx))
++            cites[target] = {'offset': m.start(), 'context': text[max(0, m.start() - 60):m.end() + 100]}
++        anyor = len(re.findall(ANY_OR, text))
++        others = {k: len(re.findall(v, text)) for k, v in ANY_SET.items() if k != sid}
++        out[sid] = {'sha256': sha, 'bytes': n, 'cites': cites, 'any_official_records_hits': anyor, 'mentions_of_other_reports': {k: v for k, v in others.items() if v}}
++    return out
++
++
++def relations(sc):
++    rel = {}
++    rel['OR27-1'] = {'independent_of': [], 'basis': 'a collection of the reports of July 1863 and later (Series I vol. 27 part 1, 1889): a root of this set; it cites no source of the set'}
++    for sid, d in sc.items():
++        if d['cites']:
++            r = {'derived_from': sorted(d['cites'])}
++        else:
++            if d['any_official_records_hits'] or d['mentions_of_other_reports']:
++                raise SystemExit('%s: no citation is recorded for it but the scan finds mentions (%s, %s): read them and extend CITES' % (sid, d['any_official_records_hits'], d['mentions_of_other_reports']))
++            r = {'independent_of': []}
++        r['basis'] = NOTE[sid]
++        r['work'] = WORK[sid]
++        r['held_text'] = 'tmp/library/' + HELD[sid]
++        r['sha256'] = d['sha256']
++        r['cites_read'] = {t: v for t, v in sorted(d['cites'].items())}
++        r['scan'] = {'official_records_pattern_hits': d['any_official_records_hits'], 'mentions_of_other_reports_of_the_set': d['mentions_of_other_reports']}
++        rel[sid] = r
++    rel['OR27-1']['work'] = WORK['OR27-1']
++    return rel
++
++
++def doc():
++    sc = scan()
++    return {'schema': 'bt-source-relations/1',
++            '_doc': 'The relation of the Source Manifest that Q19.3 reads (`independent_of`: the roots a source does not copy, [] for a root; `derived_from`: the sources it cites), for the sources of the schedule rows S-089..S-112 and the CIN16 records of '
++                    'structures.json (cinema round 16). Read by lib/datum_scan.py Manifests like source_aliases.json: a relation applies to a source that already resolves in the manifests and has none recorded; nothing else. Written by '
++                    'tools/bt/source_relations_scan.py from the held texts (the rule is in its docstring): a report that cites a source of the set is recorded as derived from it, so two sources are shown independent only when neither cites '
++                    'the other and they share no cited source. The relation is the report\'s, not the passage\'s. Never used to make a lead or weak source pass.',
++            'rule': 'derived_from = every other source of the set the held text cites (notes, endnotes, quotations, bibliography), the first citation stored with its offset; independent_of [] = no citation found by the scan of the whole text',
++            'relations': relations(sc)}
++
++
++def main():
++    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
++    ap.add_argument('--write', action='store_true')
++    ap.add_argument('--check', action='store_true')
++    a = ap.parse_args()
++    d = doc()
++    text = json.dumps(d, indent=1, ensure_ascii=False) + '\n'
++    if a.write:
++        open(OUT, 'w', encoding='utf-8', newline='\n').write(text)
++        print('wrote', OUT)
++    elif a.check:
++        same = os.path.exists(OUT) and open(OUT, encoding='utf-8', newline='').read() == text
++        print('source_relations.json is current' if same else 'source_relations.json differs from the scan')
++        return 0 if same else 1
++    else:
++        for k, v in d['relations'].items():
++            print(k, {x: v[x] for x in ('independent_of', 'derived_from') if x in v}, '|', v.get('basis', '')[:140])
++    return 0
++
++
++if __name__ == '__main__':
++    sys.exit(main())
+diff --git a/tools/bt/structures_data_other.py b/tools/bt/structures_data_other.py
+index eafae1dd..37a2c77a 100644
+--- a/tools/bt/structures_data_other.py
++++ b/tools/bt/structures_data_other.py
+@@ -124,7 +124,7 @@ LETTERMAN_ROLES = [
+  dict(role='Ambulance Corps losses', notes='1 officer and 4 privates killed, 17 wounded; some wounded fetched after daylight from beyond the farthest pickets under fire. By early morning Jul 4 no wounded remained on the field within Union lines', tier='documented', src='Letterman-Exc'),
+  dict(role='Confederate side', notes='Lafayette Guild, Lee\'s medical director. Ambulance trains left Jul 4 by two routes (Cashtown and Fairfield) with "broken-down" cavalry escort; the Fairfield column was hit by Union cavalry; wounded were concentrated at Williamsport and crossed the Potomac by raft and ferry. Guild says every available means of transport was used and describes no ambulance shortage', tier='documented', src='Guild-OR; Wiki-Guild'),
+  dict(role='Confederate evacuation animation', notes='The "shortage of ambulances" claim is widely repeated but is not in Guild\'s report. Animate improvised wagons (requisitioned local and captured vehicles), flagged unverified', tier='inferred', src='notes inference'),
+- dict(role='Stretcher-bearer methods, bandsmen, blankets as litters, wheelbarrows, hospital stewards, 1863 training', notes='No source retrieved', tier='open gap', src='n/a'),
++ dict(role='Stretcher-bearer methods, bandsmen, blankets as litters, wheelbarrows, hospital stewards, 1863 training', notes='No source retrieved', tier='open gap', src='n/a', register=['EG-ANIM-11']),
+ ]
+ 
+ # ---- B.8.5.4 casualty behaviours (p.99)
+@@ -136,7 +136,7 @@ CASUALTY_BEHAVIOURS = [
+  dict(behaviour='Ambulance trains to rail depot; about 2,000 waiting at the tracks Jul 8; 11,425 evacuated Jul 22', actors='Ambulance Corps; medical staff', window='From Jul 4; Jul 8; Jul 22', tier='documented', basis='NPS-Essay5'),
+  dict(behaviour='Wounded fetched after daylight from beyond the pickets under fire; Ambulance Corps takes casualties', actors='Ambulance Corps', window='Jul 4-5', tier='documented', basis='Letterman-Exc'),
+  dict(behaviour='Confederate wounded loaded into improvised wagons and ambulances; trains leave by Cashtown and Fairfield roads', actors='Confederate train and escort', window='Jul 4', tier='documented (trains), inferred (wagon types)', basis='Guild-OR'),
+- dict(behaviour='Burial details bury dead; horse carcasses burned with kerosene', actors='Details', window='From Jul 4 on', tier='documented (burning, 3,000-5,000 horses and mules); open gap (details)', basis='HN-Storm'),
++ dict(behaviour='Burial details bury dead; horse carcasses burned with kerosene', actors='Details', window='From Jul 4 on', tier='documented (burning, 3,000-5,000 horses and mules); open gap (details)', basis='HN-Storm', register=['EG-D16-10']),
+ ]
+ 
+ # ---- B.8.6 horses and livestock (p.99-100)
+diff --git a/tools/bt/vegetation/build_vegetation.py b/tools/bt/vegetation/build_vegetation.py
+index 35247c33..008653a0 100644
+--- a/tools/bt/vegetation/build_vegetation.py
++++ b/tools/bt/vegetation/build_vegetation.py
+@@ -1222,7 +1222,7 @@ def write_all(args):
+                 'basis': 'shares of the acreages the damage claims of the farms in `farms` destroyed (arable and hay), with pasture raised to its floor; a draw from this mix assigns the crop of every cell no claim names'},
+     }
+     doc = {'schema': SCHEMA, 'meta': meta, 'calendar': calendar_json(), 'species': TB.SPECIES, 'woods_classes': TB.WOODS, 'orchard_classes': TB.ORCHARD, 'scenarios': sc, 'farms': farm_out, 'witness_trees': wts, 'events': events,
+-           'gaps': [{'id': g[0], 'title': g[1], 'what': g[2].replace('__ALT__', alt_words).replace('__MIX__', 'wheat %.0f%%, oats %.0f%%, hay %.0f%% (the report\'s: %.0f%%, %.0f%%, %.0f%%)' % tuple(100 * x for x in (mix_alt.get('wheat', 0), mix_alt.get('oats', 0), mix_alt.get('hay', 0), mix.get('wheat', 0), mix.get('oats', 0), mix.get('hay', 0)))), 'why': g[3], 'tier': g[4], 'register': 'ws-world-veg-' + g[0]} for g in TB.GAPS], 'claims': cl_out, 'units': uo}
++           'gaps': [{'id': g[0], 'title': g[1], 'what': g[2].replace('__ALT__', alt_words).replace('__MIX__', 'wheat %.0f%%, oats %.0f%%, hay %.0f%% (the report\'s: %.0f%%, %.0f%%, %.0f%%)' % tuple(100 * x for x in (mix_alt.get('wheat', 0), mix_alt.get('oats', 0), mix_alt.get('hay', 0), mix.get('wheat', 0), mix.get('oats', 0), mix.get('hay', 0)))), 'why': g[3], 'tier': g[4], 'register': 'EG-VEG-' + g[0]} for g in TB.GAPS], 'claims': cl_out, 'units': uo}
+     text = json.dumps(doc, ensure_ascii=False, separators=(',', ':'))
+     return text, doc
+ 
+@@ -1237,12 +1237,13 @@ def write_register(doc):
+     d = os.path.join(ROOT, 'docs', 'battle-theatre', 'GOVERNANCE', 'horde', 'ws-world', 'proposed-register')
+     os.makedirs(d, exist_ok=True)
+     for g in doc['gaps']:
+-        path = os.path.join(d, g['register'] + '.md')
++        pid = 'ws-world-veg-' + g['id']      # the proposal keeps its own id; the entry filed from it is EG-VEG-<gap id> (tools/bt/register_data16.py), the id the data names in `register` (R16-2)
++        path = os.path.join(d, pid + '.md')
+         body = ('# %s: %s\n\n| Field | Content |\n|---|---|\n| ID | %s |\n| Requirement IDs | R20, Q21 |\n| Category | %s |\n| Description | %s |\n| Why literal 100%% is not possible or blocked | %s |\n'
+                 '| Evidence searched / action | Official Records vol. 27 (tools/bt/or27_find.py), the National Park Service landscape reports saved by the web task (73 texts), the public-domain books and 1863 newspapers of the library; every quote of the claims is looked up again in the saved text (tools/bt/vegetation/verify_claims.py). The claims are in app/data/vegetation.json. |\n'
+                 '| Autonomous substitute applied | A calendar of ranges and seeded draws, drawn in the theatre and marked with the tier in the Vegetation panel (More). |\n| Confidence tier | %s |\n'
+                 '| Product marking | Tier pill on the unit card and on the legend; the ground overlay hatches every unit that is not documented; the gap is listed in the Vegetation panel. |\n| Review status | internal review only (DEC-006: no public review label) |\n| Owner decision requested | none (work continues) |\n| Status | open |\n') % (
+-            g['register'], g['title'], g['register'], 'evidence missing', g['what'], g['why'], g['tier'])
++            pid, g['title'], pid, 'evidence missing', g['what'], g['why'], g['tier'])
+         with open(path, 'w', encoding='utf-8') as f:
+             f.write(body)
+ 

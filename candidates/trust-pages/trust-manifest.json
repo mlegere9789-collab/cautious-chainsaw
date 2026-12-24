@@ -5,31 +5,31 @@
   "generator": "node tools/copy/build-trust-pages.mjs",
   "inputs": {
     "data-src/build/facts.json": "2fb176a6e06e453c",
-    "data-src/sources-v2/registry.json": "661b7489525d0cf8",
-    "docs/historian/sources-v2/QC-REPORT.md": "f22dee9d4ecda47a",
+    "data-src/sources-v2/registry.json": "d02fcad8c3c15f00",
+    "docs/historian/sources-v2/QC-REPORT.md": "00dbc4483a32e68c",
     "data-src/build/data-quality-report.json": "c8582a63b23916e8",
-    "data-src/time/time_anchors.json": "3734afc62ef22986",
+    "data-src/time/time_anchors.json": "e75ca7d254c4b118",
     "data-src/authorities/authorities.json": "9b1ebf7f667c0217",
     "data-src/version.json": "2d413bc5debe3fd4",
-    "ops/release-notes/R1c.md": "8f33d97145a76fd4",
-    "ops/release-notes/R1b.md": "459afb046d03b381",
-    "ops/release-notes/R1a.md": "7f1694c438d2b2f0",
-    "ops/release-notes/R0.md": "7bbaf266243ae1d5",
-    "tools/guide/features.json": "9d32580565fb2995",
-    "docs/pitch/PITCH.md": "2ae73d9d59dc90f6",
+    "ops/release-notes/R1c.md": "95b9aeebbf7a8b54",
+    "ops/release-notes/R1b.md": "d236ea65f8602c85",
+    "ops/release-notes/R1a.md": "84a2f59682734f8d",
+    "ops/release-notes/R0.md": "4f02001d47de8a7e",
+    "tools/guide/features.json": "b853ca922f740c8f",
+    "docs/pitch/PITCH.md": "c75794013bdf949e",
     "baseline/dist/historian.html": "4387ec15adee4f29",
     "baseline/dist/privacy.html": "7c98f6c16f367005",
     "baseline/dist/terms.html": "c9c1fbf76396b391",
     "baseline/dist/find-ancestor.html": "3a788df5d27ee769",
-    "docs/historian/CORPUS.md": "b4b17742057c8be8",
+    "docs/historian/CORPUS.md": "5550361aff3b693b",
     "docs/baseline-drift.md": "53439c687fc5177b",
     "docs/decisions/OWNER-DECISIONS-2026-10-04.md": "aeb283fdd138355b",
     "docs/content/APPROVED-BIO.md": "c0c252c15dc3355c",
-    "docs/content/STYLEGUIDE.md": "dfc772a3229452e4",
+    "docs/content/STYLEGUIDE.md": "1a70c16b72f618fd",
     "docs/plan/FINAL/00-README.md": "833a20f0d9089ee2",
-    "docs/plan/FINAL/11-copy-docs-content.md": "48ab03d8033f07e7",
-    "tools/copy/trust-config.json": "90cfb18defa83bd0",
-    "tools/t0/README.md": "6e01ab38ed7cdead",
+    "docs/plan/FINAL/11-copy-docs-content.md": "68b267cbb7e5d6bf",
+    "tools/copy/trust-config.json": "6c509c4f36c54b54",
+    "tools/t0/README.md": "aec9d4d09f2eef24",
     "tools/t0/patches/CP.json": "278454acaab5f0c5"
   },
   "claims": [
@@ -40,8 +40,8 @@
       "evidence": "data-src/sources-v2/registry.json vs docs/historian/sources-v2/QC-REPORT.md"
     },
     {
-      "id": "no-anchor-is-reviewed",
-      "text": "every one of the time anchors is in state proposed (none reviewed, confirmed or signed)",
+      "id": "no-anchor-is-signed",
+      "text": "none of the time anchors is signed, and no decision on file for an anchor names a historian or the owner (the only decision id is the toolchain adjudication ADJ-*)",
       "ok": true,
       "evidence": "data-src/time/time_anchors.json"
     },
@@ -166,16 +166,22 @@
       "evidence": "baseline/dist/data/vignettes_part1..3.json"
     },
     {
-      "id": "git-838b311-axe-and-targets",
-      "text": "commit 838b311 records: sub-pages pass axe with 0 serious or critical violations on 25 pages at 1440, 375, 320, 412 and 768 px; 44 px (touch) and 24 px (mouse) targets; no text under 12 px",
+      "id": "notes-axe-25-pages",
+      "text": "the R1c release notes record the sub-page suite pagesfix.R1c: axe 0 serious or critical on 25 pages at 1440, 375 and 320 px",
       "ok": true,
-      "evidence": "git show 838b311"
+      "evidence": "ops/release-notes/R1c.md"
     },
     {
-      "id": "git-f348b34-lighthouse",
-      "text": "commit f348b34 records: Lighthouse 13.5 accessibility 100 on / for R1b and R1c, mobile and desktop, with and without tiles; R0 and R1a stay 90",
+      "id": "notes-lighthouse-r1b-r1c-100-r0-r1a-90",
+      "text": "the R1c release notes record Lighthouse accessibility 100 on R1b and R1c and 90 on legacy, R0 and R1a, with and without tiles",
       "ok": true,
-      "evidence": "git show f348b34"
+      "evidence": "ops/release-notes/R1c.md"
+    },
+    {
+      "id": "pages-fixes-targets-and-text",
+      "text": "tests/README.md names the sub-page test (44/24 px targets, no text under 12 px) and tests/t0/pages-fixes.spec.mjs holds the 44 px touch and 24 px mouse limits",
+      "ok": true,
+      "evidence": "tests/README.md; tests/t0/pages-fixes.spec.mjs"
     },
     {
       "id": "qc-link-claims",
@@ -185,12 +191,17 @@
     },
     {
       "id": "corpus-numbers",
-      "text": "CORPUS.md says 588 of the 589 reports are found and 8,232 passages",
+      "text": "CORPUS.md says 588 of the 589 reports are found and gives its count of citable passages",
       "ok": true,
       "evidence": "docs/historian/CORPUS.md"
     }
   ],
   "owner_inputs_open": [
+    {
+      "key": "confirmations.emailUse",
+      "label": "how email addresses are used: only to reply, and a correction credited only with consent",
+      "kind": "confirm"
+    },
     {
       "key": "confirmations.licenseWording",
       "label": "the licence wording you want shown here, if any",
@@ -221,8 +232,8 @@
     {
       "slug": "about",
       "file": "about.html",
-      "bytes": 8400,
-      "sha256": "d3575ce1c539c7e3541432563757efe734789d695441011ec540c28467b89903",
+      "bytes": 8352,
+      "sha256": "dfecdf75d0dd6e77cd606deeec2a8bc9336bee4653426e436a29b967bf7561a4",
       "title": "About",
       "sources": [
         "data-src/build/facts.json#content.chronology_events",
@@ -245,8 +256,8 @@
     {
       "slug": "sources",
       "file": "sources.html",
-      "bytes": 27114,
-      "sha256": "5d43a5b25d6d007e37394cd213e907e099636cc2754b6f08bcc2ad9412a353ac",
+      "bytes": 27492,
+      "sha256": "a780d70ac6fefa9e230cbdd3d34b170a3fbe85633837d52bb43064f5adf19463",
       "title": "Sources and Methods",
       "sources": [
         "baseline/dist/assets/HelpModal-CFV9T0zH.js",
@@ -296,8 +307,8 @@
     {
       "slug": "standard-of-care",
       "file": "standard-of-care.html",
-      "bytes": 10119,
-      "sha256": "b39038717f8cf1e0cbfdca4857cafdfd8fc4f745d65e1bb77a4e20a9798e80a8",
+      "bytes": 10142,
+      "sha256": "17c96cc1d2c2dc3c26c351b42bd7cfa2287a7096379f46f9652f4b10addacab6",
       "title": "Standard of Care",
       "sources": [
         "baseline/dist/data/vignettes_part1.json",
@@ -319,8 +330,8 @@
     {
       "slug": "corrections",
       "file": "corrections.html",
-      "bytes": 9279,
-      "sha256": "3a5365a72f014714f851b73ff9164dba3fed70378559d70f66a112da6d171f9a",
+      "bytes": 9355,
+      "sha256": "c0c083c85bb80b47e1019417525632158b53bf4209f07784c1cb35a55bdb2ad8",
       "title": "Corrections",
       "sources": [
         "data-src/version.json#history",
@@ -331,8 +342,8 @@
     {
       "slug": "faq",
       "file": "faq.html",
-      "bytes": 13706,
-      "sha256": "7c9cb4e6167fab1e2de46d4264eed31dfa78940ddf27c2d525607d1598f828a3",
+      "bytes": 13716,
+      "sha256": "12c90d126fcc0309a1807b68857dbeedcae5ac41b2c2c6290d2bd17f348cf6ee",
       "title": "FAQ",
       "sources": [
         "baseline/dist/find-ancestor.html",
@@ -357,15 +368,15 @@
     {
       "slug": "accessibility",
       "file": "accessibility.html",
-      "bytes": 21697,
-      "sha256": "6b5fb85905fcd77a13c7fb9808b70cd97e16d8e62494eb7c840cc057d28f4f9c",
+      "bytes": 21911,
+      "sha256": "d76c576dfe805fe4f0fc2db9093b401c77baca5e5c9f9f1e6ea5ded7388f3cad",
       "title": "Accessibility Statement",
       "sources": [
         "docs/baseline-drift.md",
         "docs/plan/FINAL/00-README.md",
-        "git:838b311",
-        "git:f348b34",
         "ops/release-notes/R1c.md",
+        "tests/README.md",
+        "tests/t0/pages-fixes.spec.mjs",
         "tools/copy/trust-config.json#asOf",
         "tools/copy/trust-config.json#targets",
         "tools/guide/features.json#gestures.g-days",
@@ -408,8 +419,8 @@
     {
       "slug": "changelog",
       "file": "changelog.html",
-      "bytes": 10147,
-      "sha256": "0d0c719c37e45617e5d067fcb5b26ade37cb0ccde1cd2897467a4fe0765a8e56",
+      "bytes": 10006,
+      "sha256": "76a38ea7d4a2a6e5e64b6ea68b4a6e3ecd365bd3803dc83d27d5da9e0e8bacf1",
       "title": "Changelog",
       "sources": [
         "data-src/version.json#history",
@@ -433,8 +444,8 @@
     {
       "slug": "contact",
       "file": "contact.html",
-      "bytes": 7212,
-      "sha256": "4f9f7e8faa65b60c25a02406652ae2d6dbac66044cf61e531763445b55753f6c",
+      "bytes": 7420,
+      "sha256": "7d603ee026872dee48469e0d8b408973b3c7fae75046b09ef532ee6087331346",
       "title": "Contact and Report a Problem",
       "sources": [
         "tools/copy/trust-config.json#asOf",

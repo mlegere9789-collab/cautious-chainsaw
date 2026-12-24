@@ -415,7 +415,10 @@ test('RUN-21', 'tools/accept source: only lib/util.mjs starts processes (r1_conf
   const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) { if (e.name !== 'node_modules') walk(p); } else if (/\.(mjs|js|cjs)$/.test(e.name)) files.push(p); } };
   walk(ACCEPT);
   const users = files.filter((f) => /child_process/.test(fs.readFileSync(f, 'utf8'))).map((f) => rel(f)).sort();
-  assertEq(users, ['tools/accept/lib/util.mjs', 'tools/accept/r1_config_hook.mjs'], 'files of tools/accept that use child_process');
+  // DEC-REGRESS-5 (2026-12-24): tools/accept/real_gpu_kit.mjs is the stand-alone entry point for the owner's real-GPU machine (it starts the repository specs and the weather run itself); it hands every child the whole parent
+  // environment (`env: { ...process.env, ...env }`), so any proxy variable the runner or the caller set reaches its children unchanged, and it has its own self-test (real_gpu_kit.selftest.mjs).
+  assertEq(users, ['tools/accept/lib/util.mjs', 'tools/accept/r1_config_hook.mjs', 'tools/accept/real_gpu_kit.mjs'], 'files of tools/accept that use child_process');
+  assert((fs.readFileSync(path.join(ACCEPT, 'real_gpu_kit.mjs'), 'utf8').match(/spawn\(cmd, args, \{ cwd, env: \{ \.\.\.process\.env, \.\.\.env \}/g) || []).length === 1, 'real_gpu_kit.mjs starts its one child with the whole parent environment');
   const util = fs.readFileSync(path.join(ACCEPT, 'lib', 'util.mjs'), 'utf8');
   assertEq((util.match(/env: childEnv\(\{ \.\.\.process\.env, PYTHONIOENCODING: 'utf-8', \.\.\.env \}\)/g) || []).length, 2, 'runCmd and runCmdAsync pass childEnv(...)');
   assertEq((util.match(/\bspawn(?:Sync)?\(cmd, args,/g) || []).length, 2, 'starts of a caller\'s command in util.mjs');

@@ -1147,6 +1147,42 @@
    "ref": "docs/battle-theatre/GOVERNANCE/decision_log.md DEC-C-007",
    "must_change": false,
    "note": "computed: decision log line 35 names this conflict; read it and set must_change if its value differs from this resolution"
+  },
+  {
+   "kind": "doc",
+   "ref": "docs/battle-theatre/GOVERNANCE/register/EG-0937.md",
+   "must_change": false,
+   "note": "read 2026-12-24 (regression triage, DEC-REGRESS-2): lists the conflicts among the scenario conflicts under which a lateness appears (Chambersburg Pike); no value stated; nothing changes."
+  },
+  {
+   "kind": "doc",
+   "ref": "docs/battle-theatre/GOVERNANCE/register/EG-TL-T2-072.md",
+   "must_change": false,
+   "note": "read 2026-12-24 (regression triage, DEC-REGRESS-2): the entry gives the weighted reading 'About 07:00: the head of McLaws's division on the ridge; the whole division up by 08:00 to 08:30' (tier inferred) and the McLaws 1896 and Alexander values as competing: the same value and tier as the resolution; it says 'no default chosen' where the resolution records a delegated default that is not an owner decision. Nothing changes."
+  },
+  {
+   "kind": "doc",
+   "ref": "docs/battle-theatre/GOVERNANCE/decision_log.md DEC-Q013",
+   "must_change": false,
+   "note": "read 2026-12-24 (regression triage, DEC-REGRESS-2): the entry says the earlier instants are inferred upper bounds, not documented times for the soldiers (C-005 05:00 is Hood himself, C-007 07:00 an upper bound, C-023 has no hour for Stuart or Hampton); this agrees with the resolutions (inferred / documented class as filed, no hour for C-023); nothing changes."
+  },
+  {
+   "kind": "doc",
+   "ref": "docs/battle-theatre/GOVERNANCE/decision_log.md DEC-Q14",
+   "must_change": false,
+   "note": "read 2026-12-24 (regression triage, DEC-REGRESS-2): the Q14 result line lists the conflict among those whose support claims in the claim ledger got their spans again (a ledger repair); no value, tier or support was changed; nothing changes."
+  },
+  {
+   "kind": "doc",
+   "ref": "docs/battle-theatre/GOVERNANCE/decision_log.md DEC-Q23",
+   "must_change": false,
+   "note": "read 2026-12-24 (regression triage, DEC-REGRESS-2): DEC-CIN14-1: the conflict is listed among the scenario conflicts a unit's fire windows depend on (group {C-005, C-007, C-021, C-030} joins CF-GUN-WASH-3JUL, S* 46,331 scenarios); it records a dependency, not a value of the resolution; nothing changes."
+  },
+  {
+   "kind": "gate",
+   "ref": "tools/bt/gates/q456_lib.mjs",
+   "must_change": false,
+   "note": "read 2026-12-24 (regression triage, DEC-REGRESS-2): a comment of the scenario-id format of interacting groups (G5:C-005=v1,C-007=v0,...) in the Q4-Q6 gate library; it names the conflict as a scenario key, no value; no floor or threshold is touched; nothing changes."
   }
  ],
  "failed_searches": [

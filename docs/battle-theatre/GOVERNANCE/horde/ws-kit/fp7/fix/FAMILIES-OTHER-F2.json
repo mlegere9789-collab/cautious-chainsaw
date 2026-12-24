@@ -1,0 +1,43 @@
+{
+ "lane": "F2",
+ "note": "ids of groups that lane F2 does not own where a family of lane F2 was probed over all 26 groups; none was edited",
+ "FP7F2_QUOTE_MARK_SILENT": {
+  "ids": [
+   "cs-pender:0141"
+  ],
+  "what": "the quote keeps 'm_e', a glyph that the text layer reads for a letter, and no note names it (the rule is a warning until it is read)"
+ },
+ "FP7F2_SAME_ROW_LAYER_SILENT": {
+  "ids": [
+   "cs-rodes:0047",
+   "us-1c:0289",
+   "us-2c-2d3d:0054",
+   "us-3c-1d:0153",
+   "us-3c-1d:0154",
+   "us-3c-1d:0161"
+  ],
+  "what": "the quote keeps a token of the text layer that a line of the same row corrects in its ocr_corrected quote, and the note names neither the layer's word nor the scan's (the rule is a warning until these six are read)"
+ },
+ "designation_nickname_in_organization_table_row": {
+  "ids": [
+   "cs-johnson:0019",
+   "cs-cav:0095",
+   "cs-cav:0215",
+   "cs-pender:0013",
+   "us-cav:0117"
+  ],
+  "what": "a roster designation with a parenthetical name that neither the quote nor an anchor prints (DEC-QC24C-TABLEHEADING (2)); the checker exempts it where the note names the source, so it is the convention gap of us-5c:0007, us-6c:0014 and us-2c-1d:0009, not a rule hit; not touched"
+ },
+ "OR27-1_p_450_killed_21_against_layer_31": {
+  "ids": [
+   "us-2c-2d3d:0301"
+  ],
+  "also_on_the_page": [
+   "us-2c-2d3d:0206",
+   "us-2c-2d3d:0207",
+   "us-2c-2d3d:0361",
+   "us-1c:0496"
+  ],
+  "what": "lines of other groups with printed_page 450 (Curtis, Seventh Michigan, OR27-1-R112 pp. 447-451): the finding of reader b008 (killed 21 on the scan against 31 in the layer) is a figure of this page and only us-2c-2d3d:0301 ('21 killed and 44 wounded') carries a killed figure; none of my seven groups holds a line from pages 449-451 (probed by printed_page)"
+ }
+}

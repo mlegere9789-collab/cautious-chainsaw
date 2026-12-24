@@ -1,0 +1,65 @@
+{
+ "schema": "r16-freeze-rehearsal-draft/1",
+ "item": "R16-6 / DEC-CIN16-ROADS-1 (the Brown claim row owed by DECISIONS-PREPARED.md section 2)",
+ "date": "2026-12-24",
+ "status": "DRAFT ledger and curation rows, NOT applied (positions_D.jsonl and claim-curation.json are keyed; fidelity_check is the ledger reader's act and is left 'pending' here)",
+ "finding": "The Second Corps reserve battalions are named with a ROAD in a held report that the prepared decision does not cite. Pendleton, chief of artillery of the army, OR27-2-R428, printed p. 349: \"Andrews' battalion and the two reserve battalions, Second Corps, came up with Johnson's division on the Cashtown road, and proceeded to join the other troops of their corps on the left\". The sentence is checked by `python3 -I tools/bt/or27_find.py --verify` (part 2, offsets 1294123-1294257, 2026-12-24); the page is the one the tool prints for the report (running head 349 on the held OCR, OCR of that page grade not graded here). DECISIONS-PREPARED section 0.5 took Brown's sentence ('Johnson's division, with Andrews' and the two reserve battalions, came up': attachment, no road) as the only basis and called the road MODELLED from the siblings; Pendleton prints the road itself, for the same two battalions, in the same words the ledger already uses for Nicholls' brigade (AP-19, PD-2c-johnson-nicholls-01, 'marching on the Cashtown road' = Chambersburg Pike, GZ-040). Brown and Pendleton agree on the attachment (Brown: 'After Gettysburg was taken, Johnson's division, with Andrews' and the two reserve battalions, came up').",
+ "consequence_for_DEC": "If the integrator accepts the row, cs-2c-res-art-1vaartbn and cs-2c-res-art-nelson get an OWN road of approach (claim tier documented; road tier inferred by the concordance, like AP-19) and are not a 'MODELLED APPROACH' nor a starting view among three roads; the Harrisburg Road and Carlisle Road alternatives of DEC-CIN16-ROADS-1 rest on no source for these two battalions (they belong to Early's and Rodes' divisions, to which no report attaches the battalions). Nothing is chosen here: the decision text DEC-CIN16-ROADS-1 stands until the integrator or the owner changes it (DEC-CIN16-FREEZE-3 in decision_log.md records the finding).",
+ "caution": "The two battalions arrive 'on the Cashtown road' with Johnson's division, whose own documented arrival (Nicholls, AP-19; Andrews, AP-20) is the evening of 1 July; the units' ledger gates (positions_D PD-2c-res-art-1vaartbn-01 'arrived the evening of July 1'; PD-2c-res-art-nelson-01 'Wednesday evening, July 1') agree. The phrase 'came up with' does not give an hour.",
+ "ledger_rows_draft": [
+  {
+   "claim_id": "PD-2c-res-art-1vaartbn-02",
+   "unit_id": "cs-2c-res-art-1vaartbn",
+   "kind": "arrival_road",
+   "when": {"printed": null, "description": "July 1 (the passage goes on: \"No further attack, however, was made, and night closed upon the scene. Early on the morning of the 2d\"); no hour in the passage", "date": "1863-07-01", "t_iso": null, "approx": true},
+   "place": {"printed": "Cashtown road", "description": "the Cashtown road, with Johnson's division (Pendleton's wording)", "gazetteer_ref": "GZ-040", "direction_or_road": "Cashtown road"},
+   "activity": "Pendleton (chief of artillery, Army of Northern Virginia): Andrews' battalion and the two reserve battalions of the Second Corps came up with Johnson's division on the Cashtown road and proceeded to join the other troops of their corps on the left.",
+   "source": {"report_id": "OR27-2-R428", "author": "Brig. Gen. William N. Pendleton", "printed_page": "349", "interpolated": false, "quote": "the two reserve battalions, Second Corps, came up with Johnson's division on the Cashtown road", "quote_basis": "verified present in the record by or27_find.py --verify, 2026-12-24"},
+   "tier": "documented",
+   "weak_source": false,
+   "claim_support_verified": "pending: the ledger reader re-reads the passage in the held record",
+   "fidelity_check": "pending",
+   "ocr_uncertain": false,
+   "conflicts_with": [],
+   "note": "The row names 'the two reserve battalions, Second Corps', not the unit ids: that the two are cs-2c-res-art-1vaartbn (Dance's First Virginia Artillery) and cs-2c-res-art-nelson (Nelson's battalion) rests on the roster of the Second Corps reserve artillery (ledger PD-2c-res-art-01 and the two unit rows); one row per unit, the same sentence."
+  },
+  {
+   "claim_id": "PD-2c-res-art-nelson-02",
+   "unit_id": "cs-2c-res-art-nelson",
+   "kind": "arrival_road",
+   "when": {"printed": null, "description": "as PD-2c-res-art-1vaartbn-02", "date": "1863-07-01", "t_iso": null, "approx": true},
+   "place": {"printed": "Cashtown road", "description": "as PD-2c-res-art-1vaartbn-02", "gazetteer_ref": "GZ-040", "direction_or_road": "Cashtown road"},
+   "activity": "as PD-2c-res-art-1vaartbn-02",
+   "source": {"report_id": "OR27-2-R428", "author": "Brig. Gen. William N. Pendleton", "printed_page": "349", "interpolated": false, "quote": "the two reserve battalions, Second Corps, came up with Johnson's division on the Cashtown road", "quote_basis": "verified present in the record by or27_find.py --verify, 2026-12-24"},
+   "tier": "documented",
+   "weak_source": false,
+   "claim_support_verified": "pending: the ledger reader re-reads the passage in the held record",
+   "fidelity_check": "pending",
+   "ocr_uncertain": false,
+   "conflicts_with": [],
+   "note": "as PD-2c-res-art-1vaartbn-02. Nelson's own report (OR27-2-R533 p. 605, PD-2c-res-art-nelson-01) prints the 'Cashtown turnpike' only as a position inside the field."
+  }
+ ],
+ "curation_rows_draft": [
+  {
+   "claim": "PD-2c-res-art-1vaartbn-02",
+   "unit": "cs-2c-res-art-1vaartbn",
+   "road": "Chambersburg Pike",
+   "phrase": "on the Cashtown road",
+   "phrase_in": "quote",
+   "identification": "printed as the Cashtown road, the road from Cashtown to Gettysburg: the gazetteer's Chambersburg Pike (the ledger references GZ-040), as for Nicholls' brigade of the same division (PD-2c-johnson-nicholls-01, AP-19)",
+   "why": "Pendleton: the two reserve battalions of the Second Corps came up with Johnson's division on the Cashtown road; the battalions' gates (the evening of 1 July) are those of the division's arrival."
+  },
+  {
+   "claim": "PD-2c-res-art-nelson-02",
+   "unit": "cs-2c-res-art-nelson",
+   "road": "Chambersburg Pike",
+   "phrase": "on the Cashtown road",
+   "phrase_in": "quote",
+   "identification": "as the row of cs-2c-res-art-1vaartbn",
+   "why": "as the row of cs-2c-res-art-1vaartbn"
+  }
+ ],
+ "sibling_review_note": "After these rows are used the two units have an own road (kind claim) and drop out of the sibling rule; sibling-review.json needs no row for them. The roads of `sibling-roads-differ` for the two units (EG-0947) then no longer apply: EG-0947's competing values would be amended to name only the nine cavalry units.",
+ "how_to_apply": "1. Registration: OR27-2 is a registered ledger source. 2. Append the two rows to history/positions/positions_D.jsonl AFTER the ledger reader has read the passage and set claim_support_verified / fidelity_check (the build refuses 'pending'). 3. Append the two curation rows to app/data/claim-curation.json `approach`. 4. node app/tools/build-claim-placement.mjs; python3 -I app/tools/verify_claim_phrases.py; node app/tools/build-sibling-approach.mjs; node app/tools/build-reconstructions.mjs; node app/tools/approach-audit.mjs; node app/tools/history-notes.mjs; run tests/claims.test.mjs and tests/sibling.test.mjs (their hard counts change). Not run here: the build (the rows are drafts)."
+}

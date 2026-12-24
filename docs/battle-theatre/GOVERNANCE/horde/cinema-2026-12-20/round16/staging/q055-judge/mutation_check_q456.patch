@@ -1,0 +1,21 @@
+--- a/tests/governance/gates/mutation_check_q456.py
++++ b/tests/governance/gates/mutation_check_q456.py
+@@ -67,6 +67,9 @@
+     ('q05_speed.py', 'test_q05', "                if not kept:\n                    rec.item(iid4, 'FAIL'", "                if False:\n                    rec.item(iid4, 'FAIL'", 'Q05.4 speed used to meet the time ignored'),
+     ('q05_speed.py', 'test_q05', "                elif ok:\n                    rec.item(iid4, 'COVERED'", "                elif True:\n                    rec.item(iid4, 'COVERED'", 'Q05.4 always covered'),
+     ('q05_speed.py', 'test_q05', "        if over:\n            rec.item(iid, 'FAIL'", "        if False:\n            rec.item(iid, 'FAIL'", 'Q05.5 class above the conservative bound ignored'),
++    ('q05_speed.py', 'test_q05', "        if klass in TEAM_DRAWN and ok:", "        if klass in TEAM_DRAWN:", 'Q05.5 team range applied without an open entry and a dated log'),
++    ('q05_speed.py', 'test_q05', "bound, bound_basis = doc['team']['upper'] * FACTOR, 'the documented team range", "bound, bound_basis = 1e9, 'the documented team range", 'Q05.5 class above its documented team range ignored'),
++    ('q05_speed.py', 'test_q05', "bound, bound_basis = doc['team']['upper'] * FACTOR, 'the documented team range", "bound, bound_basis = cons, 'the documented team range", 'Q05.5 team range never applied (option A reverted to C)'),
+     ('q05_speed.py', 'test_q05', "        elif ok:\n            rec.item(iid, 'COVERED'", "        elif True:\n            rec.item(iid, 'COVERED'", 'Q05.5 always covered'),
+     ('q05_speed.py', 'test_q05', "    if bad_f:\n        rec.item('Q05/S*/factorisation', 'FAIL'", "    if False:\n        rec.item('Q05/S*/factorisation', 'FAIL'", 'Q05.S* factorisation violation ignored'),
+     ('q05_speed.py', 'test_q05', "        elif not ok_grid:\n            rec.item('Q05/scan/%s' % sc['scenario'], 'NOT-RUN'", "        elif False:\n            rec.item('Q05/scan/%s' % sc['scenario'], 'NOT-RUN'", 'Q05.scan coarse grid passes'),
+@@ -109,7 +112,7 @@
+ ]
+ CLASSES = {
+     'test_q04': ['CleanFixture', 'Absolute', 'ScenarioLocal', 'Effects', 'Entry', 'Departure', 'Unknown', 'NamedCases', 'ScenarioSet'],
+-    'test_q05': ['CleanFixture', 'Speed', 'NoTeleport', 'Continuity', 'TimeAgainstRate', 'MissingRanges', 'ScenarioSet', 'MissingInputs'],
++    'test_q05': ['CleanFixture', 'Speed', 'NoTeleport', 'Continuity', 'TimeAgainstRate', 'MissingRanges', 'TeamDrawnRange', 'ScenarioSet', 'MissingInputs'],
+     'test_q06': ['CleanFixture', 'Chain', 'NotDeployed', 'EveryUnit', 'Departure', 'OutsideTheMap', 'ScenarioSet'],
+ }
+ 

@@ -1,5 +1,8 @@
 # R16-6 research half: staged route proposals (2026-12-23)
 
+> **Freeze rehearsal (2026-12-24, `../FREEZE-REHEARSAL.md`): read before applying.** Apply with `../freeze_apply.py` (or `apply_patch.py` here: dry run by default, `--apply`, `--verify`). Corrections to the steps below: (1) the five rows of `sibling-review-patch.json` are twelve now, and `POS-E-US-CAV-1D-003` REPLACES the row in the file (the apply script knows it); (2) the rule patch is applied as written, but `approach-audit-text.patch` must go with it (the generated audit text said Johnson's division stays open); (3) do NOT renumber the new records: Johnson's are AP-52..54 and `build-reconstructions.mjs` moves Pickett's to AP-55..57 by itself; the derived builders run in the order of `freeze_apply.py`; (4) the Eleventh Corps and First Cavalry ledger rows stay drafts. A road is printed for the two Second Corps reserve battalions in a report the proposals did not cite: `pendleton-reserve-battalions.json`.
+
+
 Item R16-6 of `round16/PLAN.md` (sections 1 and 3): the 39 Q06 units of group `no-road-unplaceable` and the 16 of `stuart-cavalry-no-own-road`. **Nothing keyed was edited** (`app/data/*`, `history/*`, `reconstructions.json`, `placement-claims.json`, `gazetteer.json` are as they were). This folder is input for the one frozen commit (PLAN section 4, phase B); the register files (not keyed) are written next to it.
 
 ## Result: 55 units
@@ -41,3 +44,7 @@ Two corrections to the plan's picture (read in the files): (1) "the road from Sc
 * The Johnson and cavalry proposals were run through the real builder and loader in a scratch tree (`verify/`): 0 rule errors, the loader accepts the records, the other 147 open leaves are unchanged. The main checkout was read-only and stayed clean.
 * NOT run: the Q06 gate, the node tests, the cache smoke. NOT read: the Ohio, Illinois and Wisconsin regimental volumes (not held); the OR Atlas plates (held as the index text only); any scan image (the archive.org image host is refused); the Southern Historical Society Papers other than the vol. 5 passage found by the scan; the author of the history in `tmp/library/conflicts/C-032` (page not read); page numbers of Bachelder 1904 (OCR heads garbled). Hopkins 1858 was used for nothing (topology only, grade D).
 * Sources found by the scan that are not yet in `GOVERNANCE/library/acquired*.json` under an id: Howard 1907, History of Cumberland and Adams Counties 1886, Early 1912, Doubleday 1882, McClellan 1885, Scott 1927 (acquired_3 lists a Scott entry), Hoke 1887. The integrator registers what a ledger row cites.
+
+## Update 2026-12-24 (DEC-CIN16-DATA-4): the ledger sources and the rows that the held texts support
+
+`ledger-sources.json` registers HOWARD-1907, BACH-STORY-1904 and the 1886 county history with their locators (sha256 of the held text, page, raw offset; the scans are not held). `ledger-rows-r16.jsonl` holds the two rows the held texts support exactly, `ledger_rows.py --check` re-reads them (step 6.6 of `../freeze_apply.py`, read-only). The drafts above are narrowed: Dilger's battery has no row (Howard does not name it; the Official Records place it with the Third Division and print no road), the First Cavalry row is the division's (Bachelder prints "Buford's cavalry"), tier inferred, and `fidelity_check` is `not_rechecked` until a second reader passes it.
