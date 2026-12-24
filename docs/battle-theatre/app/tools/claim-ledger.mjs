@@ -62,5 +62,5 @@ export { printedClocks, clockAgrees, printedPeriod, PERIOD_CLOCK } from '../src/
 // The tests of the older layers run on it, so that each layer is tested in the state it was written for; tests/ledgerE.test.mjs tests what v8 adds.
 export function withoutV8(doc) {
   const v8 = e => e.added_in === 'v8' || e.ledger === 'E';
-  return { ...doc, approach: (doc.approach || []).filter(a => !v8(a)), positions: (doc.positions || []).filter(p => !v8(p)), departures: (doc.departures || []).filter(d => !v8(d)), documented_absent: [] };
+  return { ...doc, road_conflicts: [], approach: (doc.approach || []).filter(a => !v8(a)), positions: (doc.positions || []).filter(p => !v8(p)), departures: (doc.departures || []).filter(d => !v8(d)), documented_absent: [] };
 }

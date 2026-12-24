@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Applies the road-conflict data of Phase B (DEC-CIN16-ENGINE-1; DEC-CIN16-ROADS-1, -2, -3) to the KEYED files of a tree. The engine that reads it is in the source (placement.mjs, real.mjs, scenario-defaults.mjs, data.mjs,
+build-claim-placement.mjs, sibling-rule.mjs, q456_lib.mjs); this script writes only data:
+
+    python3 -I apply_patch.py [--root DIR]            DRY RUN (default): what would be appended / merged; writes nothing
+    python3 -I apply_patch.py [--root DIR] --apply    1. history/positions/positions_D.jsonl: appends the four ledger rows (Pendleton OR27-2-R428 p. 349 and Brown OR27-2-R468 pp. 456-458, one per reserve battalion;
+                                                         read on the held OCR and accepted by the reader of this round: fidelity_check passed_full_read, with the words of the read in fidelity_note)
+                                                      2. app/data/claim-curation.json: adds the key `road_conflicts` (CF-ROAD-2C-RESERVE, CF-ROAD-2C-JONES; indent 1, CRLF, final CRLF)
+                                                      3. app/data/sibling-review.json: adds the key `own_route_formations` (us-cav-3d, us-cav-art: the rule never draws them from a sibling road)
+Every step is idempotent (a second run says ALREADY) and refuses to write a file that does not serialise back to itself byte for byte (so no other line is rewritten). The derived files (placement-claims.json,
+claim-dispositions.json, sibling-approach.json, reconstructions.json, the audits, the notes) are rebuilt by the derived builders of freeze_apply.py step 7, not here."""
+import json, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, *(['..'] * 8)))
+if '--root' in sys.argv:
+    ROOT = os.path.abspath(sys.argv[sys.argv.index('--root') + 1])
+APPLY = '--apply' in sys.argv
+BT = os.path.join(ROOT, 'docs', 'battle-theatre')
+LEDGER = os.path.join(BT, 'history', 'positions', 'positions_D.jsonl')
+CURATION = os.path.join(BT, 'app', 'data', 'claim-curation.json')
+REVIEW = os.path.join(BT, 'app', 'data', 'sibling-review.json')
+
+
+def load(name):
+    return json.load(open(os.path.join(HERE, name), encoding='utf-8'))
+
+
+def ledger():
+    raw = open(LEDGER, 'rb').read().decode('utf-8')
+    have = {json.loads(l)['claim_id']: json.loads(l) for l in raw.split('\n') if l.strip()}
+    new = [json.loads(l) for l in open(os.path.join(HERE, 'positions_D.rows.jsonl'), encoding='utf-8').read().split('\n') if l.strip()]
+    todo = []
+    for r in new:
+        if r['claim_id'] in have:
+            if have[r['claim_id']] != r:
+                print('PROBLEM  %s exists in positions_D.jsonl and differs' % r['claim_id'])
+                return None, 1
+            print('ALREADY  ledger row %s' % r['claim_id'])
+        else:
+            todo.append(r)
+            print('APPEND   ledger row %s (%s)' % (r['claim_id'], r['unit_id']))
+    if not todo:
+        return None, 0
+    if raw and not raw.endswith('\n'):
+        print('PROBLEM  positions_D.jsonl does not end with a newline')
+        return None, 1
+    return raw + ''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in todo), 0
+
+
+def keyed(path, key, value, crlf_final):
+    raw = open(path, 'rb').read().decode('utf-8')
+    doc = json.loads(raw)
+    form = json.dumps(doc, indent=1, ensure_ascii=False).replace('\n', '\r\n') + ('\r\n' if crlf_final else '')
+    if form != raw:
+        print('PROBLEM  %s does not serialise back to itself (indent 1, CRLF%s): the script would rewrite other lines' % (os.path.basename(path), ', final CRLF' if crlf_final else ''))
+        return None, 1
+    if key in doc:
+        if doc[key] == value:
+            print('ALREADY  %s key %s' % (os.path.basename(path), key))
+            return None, 0
+        print('PROBLEM  %s key %s exists and differs' % (os.path.basename(path), key))
+        return None, 1
+    doc[key] = value
+    print('ADD      %s key %s' % (os.path.basename(path), key))
+    return json.dumps(doc, indent=1, ensure_ascii=False).replace('\n', '\r\n') + ('\r\n' if crlf_final else ''), 0
+
+
+def main():
+    jobs, rc = [], 0
+    for path, (text, r) in [(LEDGER, ledger()),
+                            (CURATION, keyed(CURATION, 'road_conflicts', load('curation.road_conflicts.json'), True)),
+                            (REVIEW, keyed(REVIEW, 'own_route_formations', load('sibling-review.own_route_formations.json'), False))]:
+        rc = rc or r
+        if text is not None:
+            jobs.append((path, text))
+    if rc:
+        print('NOT written')
+        return 1
+    if not APPLY:
+        print('DRY RUN (use --apply)')
+        return 0
+    for path, text in jobs:
+        open(path, 'w', encoding='utf-8', newline='').write(text)
+        print('written: %s' % os.path.relpath(path, ROOT))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

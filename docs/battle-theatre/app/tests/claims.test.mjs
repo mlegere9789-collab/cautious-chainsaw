@@ -202,7 +202,7 @@ test('the card lists, for a unit placed by a claim: the claim id, the OR27 repor
 });
 
 // ---- history layer v4: roads of approach that need no clock (APPROACH-AUDIT.md, DEC-012)
-const V4 = doc.approach.filter(a => a.added_in === 'v4'), V5 = doc.approach.filter(a => a.added_in === 'v5'), L3 = createRealHistory({ raw: { ...raw, placementClaims: { ...doc, approach: doc.approach.filter(a => !a.added_in) } }, T: TM, helpers }), L4 = createRealHistory({ raw: { ...raw, placementClaims: { ...doc, approach: doc.approach.filter(a => a.added_in !== 'v5') } }, T: TM, helpers });
+const V4 = doc.approach.filter(a => a.added_in === 'v4'), V5 = doc.approach.filter(a => a.added_in === 'v5'), L3 = createRealHistory({ raw: { ...raw, placementClaims: { ...doc, road_conflicts: [], approach: doc.approach.filter(a => !a.added_in) } }, T: TM, helpers }), L4 = createRealHistory({ raw: { ...raw, placementClaims: { ...doc, road_conflicts: [], approach: doc.approach.filter(a => a.added_in !== 'v5') } }, T: TM, helpers });
 const Lall = createRealHistory({ raw: { ...rawFull, siblingApproach: null }, T: TM, helpers }), newlyDrawnAll = Lall.units.filter(u => u.drawn && !L4.units.find(x => x.id === u.id).drawn);   // Lall: with ledger E (v8)
 const newlyDrawn4 = L4.units.filter(u => u.drawn && !L3.units.find(x => x.id === u.id).drawn), newlyDrawn = L.units.filter(u => u.drawn && !L4.units.find(x => x.id === u.id).drawn);
 

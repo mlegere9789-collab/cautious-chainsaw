@@ -56,7 +56,7 @@ function snapshot(L) {
 export function approachAudit({ raw: rawIn = loadRawFromDisk({ reconstructions: false }), T = terrainMeta() } = {}) {
   const raw = { ...rawIn, siblingApproach: null };                                                                // this audit is of the v5 state (roads printed in the record); the v6 sibling records are audited by siblingAudit()
   const L = createRealHistory({ raw, T }), cd = raw.placementClaims || { approach: [], claims: {} };
-  const baseRaw = { ...raw, placementClaims: { ...cd, approach: cd.approach.filter(a => a.added_in !== 'v5' && a.added_in !== 'v8'), documented_absent: [] } };            // the v4 state of the layer: everything but the v5 records (and the v8 records of ledger E)
+  const baseRaw = { ...raw, placementClaims: { ...cd, approach: cd.approach.filter(a => a.added_in !== 'v5' && a.added_in !== 'v8'), documented_absent: [], road_conflicts: [] } };            // the v4 state of the layer: everything but the v5 records (and the v8 records of ledger E; the road conflicts of v9, which read v5 records)
   const L3 = createRealHistory({ raw: baseRaw, T });
   const cur = J(CURATION), review = J(REVIEW), scan = J(SCAN), led = loadLedgers(), disp = new Map(raw.claimDispositions.rows.map(r => [r[0], r]));
   const gaz = new Gazetteer(raw.gazetteer), by = new Map(L.units.map(u => [u.id, u])), box = { lng0: T.meta.lng0, lng1: T.meta.lng1, lat0: T.meta.lat0, lat1: T.meta.lat1 };

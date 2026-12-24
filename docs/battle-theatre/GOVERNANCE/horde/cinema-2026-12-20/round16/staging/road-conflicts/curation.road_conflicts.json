@@ -1,0 +1,142 @@
+[
+ {
+  "id": "CF-ROAD-2C-RESERVE",
+  "topic": "Road of approach of the two Second Corps reserve battalions (1st Virginia Artillery Battalion and Nelson's battalion): the Cashtown road with Johnson's division, or the road of another division of the corps",
+  "units": [
+   "cs-2c-res-art-1vaartbn",
+   "cs-2c-res-art-nelson"
+  ],
+  "start": "chambersburg-pike",
+  "register": "EG-0947",
+  "decision": "DEC-CIN16-ROADS-1, DEC-CIN16-ROADS-3, DEC-CIN16-ENGINE-1",
+  "note": "The record prints the road of these two battalions in one sentence (Pendleton) and their attachment to Johnson's division in another (Brown); it prints no road at all for the road before the Cashtown road (Johnson's own report: 'via Scotland', a place the gazetteer cannot place). The Harrisburg Road and the Carlisle Road are the roads of the other two divisions of the corps; no held report puts these battalions on them, they are carried as selectable readings under the delegation (DEC-CIN16-ROADS-1) and are not a finding.",
+  "added_in": "v9",
+  "readings": [
+   {
+    "key": "chambersburg-pike",
+    "road": "Chambersburg Pike",
+    "label": "the Cashtown road with Johnson's division (printed for these battalions)",
+    "basis": "claims",
+    "tier": "inferred",
+    "why": "Pendleton, chief of artillery of the army (OR27-2-R428, p. 349), prints that Andrews' battalion and the two reserve battalions of the Second Corps came up with Johnson's division on the Cashtown road; Brown, the corps' chief of artillery (OR27-2-R468, pp. 456-458), prints that after Gettysburg was taken Johnson's division came up with Andrews' and the two reserve battalions. The attachment is documented (claim tier documented on both claims); the road is the gazetteer's Chambersburg Pike by the identification of the printed name (inferred); the stretch before the Pike (the road from Scotland, which the gazetteer cannot place) is not drawn: the unit enters where the Pike crosses the edge of the loaded ground (plausible-procedural). The starting view is a delegated choice.",
+    "evidence": [
+     {
+      "unit": "cs-2c-res-art-1vaartbn",
+      "claim": "PD-2c-res-art-1vaartbn-02",
+      "role": "road",
+      "phrase": "on the Cashtown road",
+      "phrase_in": "quote",
+      "identification": "printed as the Cashtown road, the road from Cashtown to Gettysburg: the gazetteer's Chambersburg Pike (the ledger references GZ-040), as for Nicholls' brigade of the same division (PD-2c-johnson-nicholls-01, AP-19: 'marching on the Cashtown road')"
+     },
+     {
+      "unit": "cs-2c-res-art-1vaartbn",
+      "claim": "PD-2c-res-art-1vaartbn-03",
+      "role": "attachment",
+      "phrase": "Johnson's division, with Andrews' and tlie two reserve battalions, came up",
+      "phrase_in": "quote"
+     },
+     {
+      "unit": "cs-2c-res-art-nelson",
+      "claim": "PD-2c-res-art-nelson-02",
+      "role": "road",
+      "phrase": "on the Cashtown road",
+      "phrase_in": "quote",
+      "identification": "printed as the Cashtown road, the road from Cashtown to Gettysburg: the gazetteer's Chambersburg Pike (the ledger references GZ-040), as for Nicholls' brigade of the same division (PD-2c-johnson-nicholls-01, AP-19: 'marching on the Cashtown road')"
+     },
+     {
+      "unit": "cs-2c-res-art-nelson",
+      "claim": "PD-2c-res-art-nelson-03",
+      "role": "attachment",
+      "phrase": "Johnson's division, with Andrews' and tlie two reserve battalions, came up",
+      "phrase_in": "quote"
+     },
+     {
+      "unit": "cs-2c-res-art-nelson",
+      "claim": "PD-2c-res-art-nelson-01",
+      "role": "position",
+      "phrase": "Cashtown turnpike",
+      "phrase_in": "direction_or_road"
+     }
+    ]
+   },
+   {
+    "key": "harrisburg-road",
+    "road": "Harrisburg Road",
+    "label": "the road of Early's division (the Heidlersburg road)",
+    "basis": "formations",
+    "from": [
+     "cs-2c-early"
+    ],
+    "tier": "plausible-procedural",
+    "why": "Early's division, the Second Corps division that came onto the field by the Heidlersburg road (the gazetteer's Harrisburg Road by concordance RC-01, tier inferred), is documented there; this reading takes the road of a division of the corps that the battalions are not stated to accompany.",
+    "why_not_default": "No held report attaches the reserve battalions to Early's division: Pendleton and Brown attach them to Johnson's division, and Pendleton prints the Cashtown road for them. Carried because the delegation (DEC-CIN16-ROADS-1) keeps every road of the corps selectable; it rests on no source for these two battalions."
+   },
+   {
+    "key": "carlisle-road",
+    "road": "Carlisle Road",
+    "label": "the road of Rodes' division",
+    "basis": "formations",
+    "from": [
+     "cs-2c-rodes"
+    ],
+    "tier": "plausible-procedural",
+    "why": "Rodes' division, the Second Corps division that came onto the field by the Carlisle Road (documented for the division and for Carter's battalion), is documented there; this reading takes the road of a division of the corps that the battalions are not stated to accompany.",
+    "why_not_default": "No held report attaches the reserve battalions to Rodes' division (Nelson's own report puts his battalion, after the arrival, with Rodes and then Carter, but prints no road for the approach: PD-2c-res-art-nelson-01 is a position inside the field); Pendleton prints the Cashtown road for the two battalions. Carried because the delegation keeps every road of the corps selectable; it rests on no road printed for these two battalions."
+   }
+  ]
+ },
+ {
+  "id": "CF-ROAD-2C-JONES",
+  "topic": "Road of approach of Jones' battalion of artillery (Early's division): the road of the division (the Heidlersburg road), or the York road as Brown prints it",
+  "units": [
+   "cs-2c-early-jones"
+  ],
+  "start": "harrisburg-road",
+  "supersedes_block": true,
+  "register": "EG-0947",
+  "decision": "DEC-CIN16-ROADS-2, DEC-CIN16-ENGINE-1",
+  "note": "The reports of the line of command disagree (until now an approach_block: no road was drawn): Brown prints the York road for the battalion, Early the Heidlersburg road for the division it came up with. The two names are two different roads of the gazetteer (York Pike; Harrisburg Road, by concordance RC-01). No report by Jones himself prints a road.",
+  "added_in": "v9",
+  "readings": [
+   {
+    "key": "harrisburg-road",
+    "road": "Harrisburg Road",
+    "label": "the road of Early's division (the Heidlersburg road)",
+    "basis": "formations",
+    "from": [
+     "cs-2c-early"
+    ],
+    "tier": "plausible-procedural",
+    "why": "Early (OR27-2-R470, p. 468), Hays (R472, p. 479) and Hoke (R473, p. 484) print the Heidlersburg road for the division, which concordance RC-01 makes the gazetteer's Harrisburg Road (tier inferred); Brown prints that the battalion came up 'with Early's division'. The battalion takes the road of the division it came up with: the division's road is inferred, the attachment of the battalion to it is plausible-procedural. The starting view is a delegated choice.",
+    "evidence": [
+     {
+      "unit": "cs-2c-early-jones",
+      "claim": "PD-2c-early-jones-05",
+      "role": "attachment",
+      "phrase": "with Early's division",
+      "phrase_in": "quote"
+     }
+    ]
+   },
+   {
+    "key": "york-pike",
+    "road": "York Pike",
+    "label": "the York road as Brown prints it",
+    "basis": "claims",
+    "tier": "inferred",
+    "why": "Brown, chief of artillery of the Second Corps (OR27-2-R468, pp. 456-458), prints that Lieutenant-Colonel Jones' battalion came up 'on the York road with Early's division'; the gazetteer holds York Road as an alias of the York Pike (GZ-044), a road other than the Harrisburg Road.",
+    "why_not_default": "Brown's is one passage of a summary of the campaign, written for the whole corps; three reports from inside the division (Early R470 p. 468, Hays R472 p. 479, Hoke R473 p. 484) print the Heidlersburg road for the division the battalion came up with, and Brown's own words subordinate the battalion's route to the division's. The identification of the Heidlersburg road with the Harrisburg Road is itself inferred, so this reading is not excluded.",
+    "evidence": [
+     {
+      "unit": "cs-2c-early-jones",
+      "claim": "PD-2c-early-jones-05",
+      "role": "road",
+      "phrase": "the York road",
+      "phrase_in": "quote",
+      "identification": "printed as the York road (Brown's wording, 'coming up on the York road with Early's division'): the gazetteer's York Pike (GZ-044, alias York Road); a road other than the Harrisburg Road, which Early, Hays and Hoke print as the Heidlersburg road"
+     }
+    ]
+   }
+  ]
+ }
+]

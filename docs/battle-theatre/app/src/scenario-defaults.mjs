@@ -33,16 +33,19 @@ export function applyDelegatedDefaults(conflicts, file) {
   return conflicts;
 }
 export const withDefault = conflicts => conflicts.filter(c => c.delegated);
+// round 16 (DEC-CIN16-ENGINE-1): a ROAD conflict (CF-ROAD-*, kind 'road') has no value in the plan: the PDF prints no road for these units, so nothing is "pending the owner" as the plan's value. Its starting view is a delegated choice
+// like the others; "the plan's recommended value" for it is the same starting view (`noPdfDefault`).
+export const pdfKeyOf = c => (c && c.noPdfDefault ? DELEGATED_KEY : PDF_KEY);
 export const defaultChoices = conflicts => Object.fromEntries(withDefault(conflicts).map(c => [c.id, DELEGATED_KEY]));
-export const pdfChoices = conflicts => Object.fromEntries(withDefault(conflicts).map(c => [c.id, PDF_KEY]));
-export const currentKey = (sc, c) => (sc.choices && sc.choices[c.id]) || PDF_KEY;   // an absent choice is the plan's value (the weather conflicts have no delegated default)
+export const pdfChoices = conflicts => Object.fromEntries(withDefault(conflicts).map(c => [c.id, pdfKeyOf(c)]));
+export const currentKey = (sc, c) => (sc.choices && sc.choices[c.id]) || pdfKeyOf(c);   // an absent choice is the plan's value (the weather conflicts have no delegated default)
 export function optionLabel(c, o) { return o.key === PDF_KEY ? PDF_LABEL : o.key === DELEGATED_KEY ? `${o.label} (default, ${o.tier})` : o.label; }
 export function newScenario(conflicts) { return { id: 'delegated-defaults', label: 'Delegated defaults', choices: defaultChoices(conflicts) }; }
 export function scenarioId(kind) { return kind === 'pdf' ? 'pdf-recommended' : kind === 'delegated' ? 'delegated-defaults' : 'custom'; }
 // how a scenario differs from the delegated defaults / from the plan's values
 export function scenarioKind(sc, conflicts) {
   const ch = sc.choices || {}; let dDiff = 0, pDiff = 0;
-  for (const c of conflicts) { const k = ch[c.id] || PDF_KEY, base = c.delegated ? DELEGATED_KEY : PDF_KEY; if (k !== base) dDiff++; if (k !== PDF_KEY) pDiff++; }
+  for (const c of conflicts) { const k = ch[c.id] || pdfKeyOf(c), base = c.delegated ? DELEGATED_KEY : PDF_KEY; if (k !== base) dDiff++; if (k !== pdfKeyOf(c)) pDiff++; }
   return { kind: dDiff === 0 ? 'delegated' : pDiff === 0 ? 'pdf' : 'custom', dDiff, pDiff };
 }
 export function scenarioText(sc, conflicts) {
@@ -57,3 +60,23 @@ export function switchToPdf(sc, conflicts) { sc.choices = pdfChoices(conflicts);
 // the visible marker of a window, a range, an unresolved set or a gap (null for a settled or weighted single value); and the whole label of the chosen value (a closed select clips it)
 export function classChip(d) { const word = d.cls === 'gap' ? 'Gap' : d.mode === 'window' ? 'Window' : d.mode === 'range' ? 'Range' : d.mode === 'unresolved_set' ? 'Unresolved set' : ''; return word ? { word, kind: d.cls === 'gap' ? 'gap' : d.mode } : null; }
 export function selectedLabel(c, key) { const o = c.options.find(x => x.key === key); return o ? optionLabel(c, o) : ''; }
+
+// ---- ROAD conflicts (round 16, DEC-CIN16-ENGINE-1): the conflicts of data/placement-claims.json `road_conflicts` as conflicts of the product. The starting view is the delegated option (labelled as a delegated choice, with its tier);
+// every other reading is an option under its own key (the reading's key); the card of each reading lists the page and the words (`words`, written by tools/build-claim-placement.mjs from the claims and the approach records and re-checked by tests).
+export const NO_ROAD_PDF = 'The plan prints no road of approach for these units: there is no PDF recommended value, so nothing here is pending the owner as the plan\u2019s value; the starting view is a delegated choice';
+const wordsText = r => (r.words || []).map(w => `${w.source}, p. ${w.page}${w.ref ? ' (' + w.ref + ')' : ''}: \u201c${w.phrase}\u201d`).join('; ');
+export function roadConflictsToConflicts(rcs) {
+  const D = {}, out = [];
+  for (const rc of rcs || []) {
+    const start = rc.readings.find(r => r.key === rc.start), alts = rc.readings.filter(r => r !== start), lab = r => `${r.road}: ${r.label}`;
+    const one = r => `${lab(r)} [${r.key === rc.start ? 'starting view, ' : ''}tier ${r.tier}] ${wordsText(r)}`;
+    out.push({ id: rc.id, kind: 'road', topic: rc.topic, printed: { values: rc.readings.map(one).join(' | '), recommended: NO_ROAD_PDF, others: rc.note || '' },
+      options: alts.map(r => ({ key: r.key, label: lab(r), text: lab(r), tier: r.tier, ...(r.why_not_default ? { reason: r.why_not_default } : {}) })), status: 'PDF_RECOMMENDED_DEFAULT_PENDING_OWNER_DECISION', register: rc.register, noPdfDefault: true, road: { units: rc.units, start: rc.start } });
+    D[rc.id] = { default_scenario_id: rc.id + ':' + rc.start, default_label: lab(start), tier: start.tier, basis: rc.decision, pdf_recommended_default: 'no value (the plan prints no road of approach for these units)', rationale: start.why, scenarios: [], product_label: DELEGATED_NOTE,
+      positions: rc.readings.map(r => ({ label: lab(r), tier: r.tier, stance: r.key === rc.start ? 'default' : 'selectable', reason_not_chosen: r.why_not_default || '' })) };
+  }
+  applyDelegatedDefaults(out, { conflicts: D });
+  // a road conflict has no class (window, range, gap): the panel reads its readings (road, tier, page and words) and the reason each is not the starting view from these two fields
+  for (const c of out) { c.noPdfDefault = true; c.options = c.options.filter(o => o.key !== PDF_KEY && o.key !== 'range'); c.delegated.positions = D[c.id].positions; c.delegated.panel = c.printed.values; }
+  return out;
+}

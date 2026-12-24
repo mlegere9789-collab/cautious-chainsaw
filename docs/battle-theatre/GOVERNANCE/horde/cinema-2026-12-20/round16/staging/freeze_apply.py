@@ -8,13 +8,15 @@ Never run it on the main checkout without a decision of the integrator: it write
 
 Order and why (conflicts found in the rehearsal are in FREEZE-REHEARSAL.md):
   1 hospitals               structures/hospitals.json (CRLF).  Before 5: the schedule-rows apply reads hospitals.json for the ids a row may name.
-  2 existence-roads-fences  basemap1863 roads / lanes (.geojson and .mercator.geojson, compact).  Before 7: build-structures3d.mjs hashes them.
+  2 existence-roads-fences  basemap1863 roads / lanes (.geojson and .mercator.geojson, compact).  Before 8: build-structures3d.mjs hashes them.
   3 tier-statements A,B     datum_classes.json, ephemeris, state_schedule.json (S-003), structures_common.py, weather, terrain, memorials + builders.  Before 4: both edit state_schedule.json; 4 rewrites the whole file from what it reads.
-  4 schedule-rows           state_schedule.json, structures.json (CRLF), app_links.diff (build-structures3d.mjs, model.mjs), check_structures.diff.  NOT --d3: the hashes of structures3d.json are written by step 7 after ALL data edits.
-  5 routes                  sibling-review.json merge (one row REPLACED), claim-curation.json reason, sibling-rule.mjs and approach-audit.mjs patches.
-  6 tests                   the literal counts the 17 newly drawn units change (sibling, history, cinema12-reconstruction tests) and tests/cinema16-roads.test.mjs.
-    (not in this script, not ready: the keyed data the staged bundles do not hold: the Pendleton rows, conflicts and unitDeps, R16-2 links, R16-5 reconstructions: FREEZE-REHEARSAL.md section 5)
-  7 derived                 the node builders of DERIVED, in that order (see the comment above it), then the checks of section 3 of FREEZE-REHEARSAL.md.
+  4 schedule-rows           state_schedule.json, structures.json (CRLF), app_links.diff (build-structures3d.mjs, model.mjs), check_structures.diff.  NOT --d3: the hashes of structures3d.json are written by step 8 after ALL data edits.
+  5 routes                  sibling-review.json merge (one row REPLACED), claim-curation.json reason, sibling-rule.mjs (nearest-formation rule, HARDENED in the engine round: two sub-formations, own-route guard) and approach-audit.mjs patches.
+  6 road-conflicts          the data of DEC-CIN16-ROADS-1, -2, -3 (engine round, DEC-CIN16-ENGINE-1): the four ledger rows (Pendleton OR27-2-R428 p. 349, Brown OR27-2-R468 pp. 456-458) in positions_D.jsonl, `road_conflicts` in claim-curation.json,
+                            `own_route_formations` in sibling-review.json.  After 5 (both edit sibling-review.json, each its own key); before 8 (placement-claims.json, claim-dispositions.json and the sibling records are rebuilt from them).
+  7 tests                   the literal counts the newly drawn units change (sibling, history, cinema12-reconstruction, scenario-defaults tests), tests/cinema16-roads.test.mjs and tests/cinema16-road-conflicts-data.test.mjs.
+    (not in this script, not ready: R16-2 links, R16-5 reconstructions, the Q05.5 register entries: FREEZE-REHEARSAL.md section 5)
+  8 derived                 the node builders of DERIVED, in that order (see the comment above it), then the checks of section 3 of FREEZE-REHEARSAL.md.
 """
 import argparse, os, subprocess, sys
 
@@ -23,8 +25,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # the derived builders, in the order that is right after every data edit (each one reads what the one before wrote):
 #   build-gazetteer.mjs          its `sources` hold the hash of roads.geojson (one value changes with step 2)
-#   build-claim-placement.mjs    claim-dispositions.json carries the curation reason rewritten by step 5
-#   build-sibling-approach.mjs   the Johnson records AP-52..54 (rule patch of step 5 and the review rows)
+#   build-claim-placement.mjs    claim-dispositions.json carries the curation reason rewritten by step 5; placement-claims.json carries the four ledger rows' claims and `road_conflicts` (step 6)
+#   build-sibling-approach.mjs   the Johnson records AP-52..54 (rule patch of step 5 and the review rows); `own_route_formations` (step 6)
 #   build-reconstructions.mjs    numbers its approach records after the highest sibling id (Pickett's: AP-55..57)
 #   approach-audit.mjs, history-notes.mjs   APPROACH-AUDIT.md, HISTORY-LAYER-NOTES.md (tests/sibling.test.mjs and history.test.mjs compare them byte for byte)
 #   build-structures3d.mjs       structures3d.json and structures3d-inventory.json hold the hashes of every structures file and basemap layer changed by steps 1 to 4
@@ -49,8 +51,9 @@ def steps(root):
         (3, 'tier-statements A,B', py + [b('tier-statements', 'apply_tier_statements.py'), '--root', root, '--groups', 'A,B'], [], HERE),
         (4, 'schedule-rows (data, code, checker)', py + [b('schedule-rows', 'apply_patch.py'), '--root', root, '--code', '--checker'], [], HERE),
         (5, 'routes (review rows, curation reason, rule and audit-text patches)', py + [b('routes', 'apply_patch.py'), '--root', root], [], HERE),
-        (6, 'tests (literal counts, cinema16-roads)', py + [b('tests', 'apply_tests.py'), '--root', root], [], HERE),
-    ] + [(7, 'derived: ' + t, ['node', os.path.join(root, 'docs', 'battle-theatre', 'app', 'tools', t)], None, root) for t in DERIVED]
+        (6, 'road-conflicts (ledger rows, road_conflicts, own_route_formations)', py + [b('road-conflicts', 'apply_patch.py'), '--root', root], [], HERE),
+        (7, 'tests (literal counts, cinema16-roads, cinema16-road-conflicts-data)', py + [b('tests', 'apply_tests.py'), '--root', root], [], HERE),
+    ] + [(8, 'derived: ' + t, ['node', os.path.join(root, 'docs', 'battle-theatre', 'app', 'tools', t)], None, root) for t in DERIVED]
 
 
 def main():

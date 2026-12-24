@@ -128,7 +128,8 @@ export function buildClaims({ raw = { ...loadRawFromDisk(), siblingApproach: nul
   // ---- curation coverage: every candidate is included or excluded, with a reason
   const incA = new Map((curation.approach || []).map(e => [e.claim, e])), incS = new Map((curation.stops || []).map(e => [e.claim, e])), incD = new Map((curation.departures || []).map(e => [e.claim, e]));
   const exA = curation.approach_exclude || {}, exS = curation.stops_exclude || {}, exD = curation.departures_exclude || {};
-  const supportSet = new Set([...(curation.approach || []), ...(curation.departures || []), ...(curation.stops || [])].flatMap(e => e.support || []));
+  const rcEvidence = (curation.road_conflicts || []).flatMap(r => r.readings.flatMap(rd => (rd.evidence || []).map(e => e.claim)));                   // round 16: the claims a road conflict reads are covered (they are its evidence)
+  const supportSet = new Set([...(curation.approach || []), ...(curation.departures || []), ...(curation.stops || [])].flatMap(e => e.support || []).concat(rcEvidence));
   const missing = [];
   for (const id of cand.approach) if (!supportSet.has(id) && !incA.has(id) && !exA[id] && !(incS.has(id) || exS[id]) ) missing.push(['approach', id]);
   for (const id of cand.stop) if (!supportSet.has(id) && !incS.has(id) && !exS[id] && !incA.has(id) && !exA[id]) missing.push(['stop', id]);
@@ -197,6 +198,23 @@ export function buildClaims({ raw = { ...loadRawFromDisk(), siblingApproach: nul
     approachBlock.push({ unit: b.unit, claims: b.claims, values: b.values, reason: b.reason, ...(b.added_in ? { added_in: b.added_in } : {}) });
     for (const id of b.claims || []) set(id, 'unresolved', `conflict: ${b.values.join(' against ')}; ${b.unit} takes no road from the formation above, none is chosen`), disp.get(id) && (disp.get(id).code = 'conflict_approach');
   }
+  // ---- road conflicts (round 16, DEC-CIN16-ENGINE-1): the sources name different roads for a unit, or name the formation it went with and not the road. Each reading carries its evidence (a claim and a phrase of it, or the
+  // documented approach records of the formations it is taken from); the starting view is the data's (a delegated choice); the loader (placement.mjs validateRoadConflicts) re-checks everything, and the card lists page and words.
+  const roadConflicts = [];
+  for (const r of curation.road_conflicts || []) {
+    let ok = true; const err = m => { errors.push(`road_conflict ${r.id}: ${m}`); ok = false; };
+    for (const u of r.units || []) if (!unitBy.has(u)) err(`unknown unit ${u}`);
+    for (const rd of r.readings || []) for (const e of rd.evidence || []) {
+      const c = claims.get(e.claim); if (!c) { err(`claim ${e.claim} is not in the ledgers read`); continue; }
+      const u = unusable(c); if (u) { err(`claim ${e.claim} may not be used (${u})`); continue; }
+      if (e.phrase_in === 'record') { err(`${e.claim}: a road conflict reads quote, place.printed or direction_or_road`); continue; }
+      if (!phraseOk(e, c, `road_conflict ${r.id}`)) ok = false;
+      if (!roadConflictUnits(r).includes(c.unit_id)) err(`claim ${e.claim} is the claim of ${c.unit_id}, not a unit of the conflict`);
+    }
+    if (ok) roadConflicts.push({ id: r.id, topic: r.topic, units: r.units, start: r.start, ...(r.supersedes_block ? { supersedes_block: true } : {}), register: r.register, decision: r.decision, note: r.note || '', ...(r.added_in ? { added_in: r.added_in } : {}),
+      readings: r.readings.map(rd => ({ key: rd.key, road: rd.road, label: rd.label, basis: rd.basis, tier: rd.tier, why: rd.why, ...(rd.why_not_default ? { why_not_default: rd.why_not_default } : {}), ...(rd.evidence ? { evidence: rd.evidence } : {}), ...(rd.from ? { from: rd.from } : {}), words: [] })) });
+  }
+  function roadConflictUnits(r) { return r.units || []; }
   // a formation above the unit prints another road (PDF row or another claim): the unit's own report is the nearer printed road and is used (placement.mjs); both are listed on the card
   for (const a of approach) for (const y of chain(a.unit).slice(1)) {
     const above = approach.find(q => q.unit === y) || ap0.find(q => q.unit === y); if (!above) continue;
@@ -288,6 +306,7 @@ export function buildClaims({ raw = { ...loadRawFromDisk(), siblingApproach: nul
     const used = new Set([...pos, ...dep, ...ap].flatMap(e => e.claims)), peers = new Set();
     for (const x of [...pdfConflicts, ...apConflicts, ...stopConflicts]) for (const id of x.claims) if (claims.has(id)) used.add(id);
     for (const b of approachBlock) for (const id of b.claims || []) if (claims.has(id)) used.add(id);
+    for (const r of roadConflicts) for (const rd of r.readings) for (const e of rd.evidence || []) if (claims.has(e.claim)) used.add(e.claim);
     for (const x of corroborations) used.add(x.claim);
     for (const a of documentedAbsent) for (const id of a.claims) used.add(id);
     for (const id of used) for (const p of claims.get(id).conflicts_with || []) if (claims.has(p) && !unusable(claims.get(p))) peers.add(p);
@@ -295,7 +314,7 @@ export function buildClaims({ raw = { ...loadRawFromDisk(), siblingApproach: nul
     return digs;
   };
   const baseDefects = (() => { const L0 = createRealHistory({ raw, T: terrainMeta(), helpers: { civilDawn: m => m + 4 * 60 + 3 } }); const r = L0.report({}); return new Set(r.defects.map(d => d.unit + '|' + d.stop)); })();
-  const rawWith = (pos, dep, ap) => ({ ...raw, placementClaims: { version: 1, approach: ap, approach_block: approachBlock, positions: pos, departures: dep, activities: [], documented_absent: documentedAbsent, claims: finish(pos, dep, ap) } });
+  const rawWith = (pos, dep, ap) => ({ ...raw, placementClaims: { version: 1, approach: ap, approach_block: approachBlock, road_conflicts: roadConflicts, positions: pos, departures: dep, activities: [], documented_absent: documentedAbsent, claims: finish(pos, dep, ap) } });
   const pruned = [];
   let layer = null;
   for (let round = 0; round < 8; round++) {
@@ -314,6 +333,14 @@ export function buildClaims({ raw = { ...loadRawFromDisk(), siblingApproach: nul
     for (const p of positions) if (drop.has(p.id)) { set(p.claim, 'unresolved', `not reachable: the layer cannot bring a unit to the later stop in time at double-quick from this one (the reports disagree, or the place is too coarse)`); disp.get(p.claim).code = 'unreachable'; }
     positions = positions.filter(p => !drop.has(p.id));
     layer = null;
+  }
+  // the page and the words of each reading, for the picker of the product (data.mjs reads them) and the card: written from the claims and the approach records, re-derived and compared by tests/cinema16-road-conflicts.test.mjs
+  const srcOf = c => (c.source_kind === 'statevol' ? `state regimental volume ${c.work || c.volume}, section ${c.report}` : `OR27 report ${c.report}`) + (c.author ? ` (${c.author})` : '');
+  for (const rc of roadConflicts) for (const rd of rc.readings) {
+    rd.words = [...(rd.evidence || []).map(e => { const c = layer.placement.claims[e.claim]; return { source: srcOf(c), page: c.page, ref: e.claim, phrase: e.phrase }; }),
+      ...(rd.basis === 'formations' ? layer.placement.roadDocs(layer.placement.rcBy.get(rc.id), rd).map(d => { const c = d.claim ? layer.placement.claims[d.claim] : null; return { source: c ? srcOf(c) : `PDF ledger row ${d.row}`, page: c ? c.page : null, ref: d.ap, phrase: d.phrase }; }).filter((w, i, a) => a.findIndex(x => x.ref === w.ref) === i) : [])];
+    for (const w of rd.words) if (w.page == null) w.page = 'PDF B.2.4 ledger';
+    for (const e of rd.evidence || []) if (!/^used/.test((disp.get(e.claim) || {}).d || '')) disp.set(e.claim, { d: 'used_approach_support', reason: `evidence of the road conflict ${rc.id} (reading ${rd.key}: ${rd.road})`, entry: rc.id });
   }
   // what finally drives a drawn unit
   const drawn = new Set(layer.units.filter(u => u.drawn).map(u => u.id));
@@ -344,7 +371,7 @@ export function buildClaims({ raw = { ...loadRawFromDisk(), siblingApproach: nul
     version: 1,
     rule: { used_if: 'claim_support_verified true, fidelity_check passed_full_read or corrected, tier documented or inferred', ledger_B: ledgers.meta.B, time: 'a printed clock (t_iso confirmed by the words of the claim) or a printed named period (night, evening, dusk) with the labelled convention of placement.mjs', conflict: `two claims of one unit at the same place at different hours within ${CONFLICT_MIN} minutes, or two roads of approach for one unit (or a road that differs from the PDF ledger row): neither is placed, both are listed; two different places are a march, judged by the reachability check`, tier: 'inferred for every entry (the claim is the OR27 report; the place or road is a repository gazetteer entry, which is inferred); the claim\'s own tier is claim_tier' },
     ledgers: ledgers.meta,
-    approach, approach_block: approachBlock, positions, departures, activities: [], documented_absent: documentedAbsent,
+    approach, approach_block: approachBlock, ...(roadConflicts.length ? { road_conflicts: roadConflicts } : {}), positions, departures, activities: [], documented_absent: documentedAbsent,
     conflicts: [...apConflicts, ...pdfConflicts, ...stopConflicts],
     corroborations,
     claims: finish(positions, departures, approach),
