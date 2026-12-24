@@ -1,0 +1,202 @@
+[
+ {
+  "id": "us-1c:0587",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0587",
+   "unit_id": "us-1c-3d-biddle-121pa",
+   "field": "officer",
+   "value": {
+    "name": "Sterling",
+    "rank": "Captain",
+    "rank_printed": "Captains",
+    "role": "company",
+    "company": null,
+    "event": "wounded",
+    "note": "wounded while forming the men; no given name is printed"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R058",
+   "printed_page": 323,
+   "offset": 1114478,
+   "quote": "The officers made every possible effort to form their men, and Captains Ashworth and Sterling and Lieutenants Ruth and- Funk were all wounded.",
+   "anchor": [
+    {
+     "text": "One hundred and twenty-first Pennsylvania",
+     "offset": 1112710
+    },
+    {
+     "text": "Wednesday, July 1. On arriving at the top of the hill",
+     "offset": 1112887
+    }
+   ],
+   "note": "The report is that of Lieut. Col. Alexander Biddle, One hundred and twenty-first Pennsylvania (OR27-1-R058); the unit is named by an anchor, not by the quote, so the line is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0587",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "fidelity",
+    "what_is_wrong": "Quote keeps the layer's 'and- Funk'; the scan prints a raised dot ('and\u00b7 Funk'), not a hyphen, and the note does not say so (DEC-FP6 family: layer mark kept in quote that the page does not print).",
+    "proposed_correction": "Cut the quote or carry image_read/note reading: print is 'Lieutenants Ruth and Funk' with a stray raised dot; note should name the layer's hyphen.",
+    "source_passage_evidence": "Scan p. 323 (leaf 346): 'Lieutenants Ruth and\u00b7 Funk were all wounded'; Captains Ashworth and Sterling; report No. 58 Lt Col Alexander Biddle 121st PA, dated Thursday July 2, narrates 1 July."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0595",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0595",
+   "unit_id": "us-1c-3d-stone-149pa",
+   "field": "officer",
+   "value": {
+    "name": "Irvin",
+    "rank": "Captain",
+    "rank_printed": "Captain",
+    "role": "field",
+    "company": null,
+    "event": "wounded",
+    "note": "acting major, wounded in the head on 1 July; he returned and commanded the regiment, which he signs as Capt. John Irvin, Comdg. 149th Regt. Pennsylvania Vols. (OR27-1-R066); the given name is that of the signature"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R065",
+   "printed_page": 343,
+   "offset": 1190570,
+   "quote": "commanding the regiment until, the return of Captain Irvin, acting major, wounded in the head the first day.",
+   "anchor": [
+    {
+     "text": "by the One hundred and forty-ninth Regiment Pennsylvania Volunteers at the",
+     "offset": 1179736
+    }
+   ],
+   "note": "The unit is named by an anchor, not by the quote, so the line is inferred. The quote says \"wounded in the head the first day\" (1 July 1863)."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0595",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "fidelity",
+    "what_is_wrong": "Quote keeps the layer's comma in 'until, the return'; the scan prints 'until the return' (only a speck at the line end), and the note says nothing (DEC-FP6 family: layer mark kept in a quote).",
+    "proposed_correction": "Cut the quote at 'until' or carry an image_read/note reading of the mark; value and day are right.",
+    "source_passage_evidence": "Scan p. 343 (leaf 366): 'he after the first day commanding the regiment until the return of Captain Irvin, acting major, wounded in the head the first day.' Irvin signs R066 'JOHN IRVIN, Captain, Comdg. 149th Regt. Pennsylvania Vols.'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0239",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0239",
+   "unit_id": "us-1c-art-5me",
+   "field": "ammunition",
+   "value": {
+    "rounds_expended": 979,
+    "rounds_on_hand": null,
+    "by_type": {
+     "solid_shot": 384,
+     "spherical_case": 380,
+     "shell": 112,
+     "canister": 103
+    }
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R073",
+   "printed_page": 362,
+   "offset": 1261129,
+   "quote": "Solid shot 384 Spherical case 380 Shell 112 Canister 103 Total 979",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 386,
+    "dpi": 170
+   },
+   "note": "Lieutenant Whittier's expenditure of ammunition; the OCR prints spherical case 880 and \"SheU\", and the scan (p. 362) reads 380 and \"Shell\"; with 380 the parts add to the total 979.",
+   "anchor": [
+    {
+     "text": "Maine Battery. Hdqrs. Fifth Battery Maine Vols., July 16,",
+     "offset": 1257036
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0239",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "fidelity",
+    "what_is_wrong": "ocr_corrected quote corrects a digit of the layer (spherical case 880 -> 380) and 'SheU' -> 'Shell' but the line carries only an image block of 170 dpi: no image_read, no 300 dpi crop under digit-reads/ and no digit-scan-record.json entry (the contract asks for image_read for a corrected digit).",
+    "proposed_correction": "Re-read p. 362 at 300 dpi, store the crop and add image_read (changes 880->380, kind none; 'SheU' as name/word note) plus the digit-scan-record entry.",
+    "source_passage_evidence": "Scan p. 362 (pdf 386) prints Solid shot 384 / Spherical case 380 / Shell 112 / Canister 103 / Total 979 (384+380+112+103=979): value and quote are right, the evidence form is short of the contract."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0138",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0138",
+   "unit_id": "us-2c",
+   "field": "strength",
+   "value": {
+    "low": 10000,
+    "high": 10000,
+    "men": "officers_and_men",
+    "scope": "corps, in the action",
+    "text_figure": "about 10,000"
+   },
+   "basis": "estimate_in_report",
+   "tier": "documented",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R076",
+   "printed_page": 375,
+   "offset": 1315191,
+   "quote": "The strength of the corps in the action was about 10,000 officers and men.",
+   "note": "Hancock's report (OR27-1-R076 p. 375): \"about\", so the figure is an estimate; he gives the losses in the sentence before as 4,323. Hancock's report has the corps at Taneytown on 1 July, so the action is 2 to 3 July.",
+   "anchor": [
+    {
+     "text": "Roberts, One hundred and fortieth Pennsylvania Volunteers (on the 2d) ; Col.",
+     "offset": 1313675
+    },
+    {
+     "text": "Brig. Gen. John Gibbon, commanding Second Division,",
+     "offset": 1314150
+    },
+    {
+     "text": "During the action of the 3d, his conduct was such as to entitle him to promotion, and his character is such as to make this a proper method of rewarding his services.",
+     "offset": 1321077
+    }
+   ],
+   "hedge": {
+    "word": "about",
+    "bound": "approx"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0138",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "tier",
+    "what_is_wrong": "Tier documented, but neither the quote ('the corps') nor its anchors (Roberts of the 140th, 'Gibbon, commanding Second Division', 'action of the 3d') names the Second Corps; the unit is read from the report heading (Hancock, commanding Second Corps), which DEC-QC19-TIER treats as inferred. Value, digits and days are right.",
+    "proposed_correction": "Tier inferred with the note's standard sentence (unit read from the report heading), or add an anchor that prints 'Second Army Corps'/'Second Corps'.",
+    "source_passage_evidence": "Scan p. 375: 'The strength of the corps in the action was about 10,000 officers and men' after 'to 4,323 officers and men killed, wounded, and missing'; p. 368 'The corps remained ... marched to Taneytown' on July 1, p. 369 arrival 'about 7 a. m. of the 2d'."
+   }
+  ]
+ }
+]
