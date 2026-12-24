@@ -4480,3 +4480,8 @@ Lines army-hq:0136, us-2c-2d3d:0354 (reader findings) and army-hq:0135, us-2c-1d
 - Context: cs-pender:0194 (Freeman vol. 3) and 0197 to 0199 (Daily National Intelligencer, 10 July 1863) have no held scan (DEC-ACQUIRE-B-1 table D).
 - Position taken under the delegation (reversible): nothing is guessed; the pages stay null and the failure is recorded in `fp10/fix/APPLIED-SB-E.jsonl`. An owner decision is needed whether a licensed copy of Freeman is to be had.
 - Basis: Law cl. 4, 7.
+
+### DEC-SCANAPPLYB-E-FIX-1. Owen p. 262: the dateline stands under the signature line, not over the adjutant's name
+- Context: a second reader found the shared note sentence of cs-art-1c:0140 to 0156 false in position: it said the dateline 'Camp at Bunker Hill, Va., July 19, 1863' stands above the title over W. M. Owen's name. On the 300 dpi print of p. 262 (pdf page 306) the signature line 'Wm. Miller, Owen, Adjutant First Corps Artillery.' is at the head of the page and the dateline is printed under it, above the title.
+- Position taken under the delegation (reversible): the 17 notes now say the dateline is printed under that signature line (which follows the table of guns of p. 261) and above the title, and is not the title's day (25 July); note reading fp10sbefix-cs-art-1c-0140-p262-dateline records the print with a 300 dpi crop. No quote, page, value, tier or as_of changed. The defect is confirmed on the scan; none rejected.
+- Basis: Law cl. 4, 7.
