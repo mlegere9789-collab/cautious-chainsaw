@@ -1,0 +1,157 @@
+[
+ {
+  "id": "cs-rodes:0210",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0210",
+   "unit_id": "cs-2c-rodes-doles-44ga",
+   "field": "commander",
+   "value": {
+    "name": "S. P. Lumpkin",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1,
+    "change": {
+     "event": "wounded",
+     "date": "1863-07-01",
+     "detail": "severely wounded, leg since amputated"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R514",
+   "printed_page": 582,
+   "offset": 2172382,
+   "quote": "In the action of July 1, Lieutenant-Colonel [D. R. E.J Winn was killed and Lieutenant-Colonel [S. P.] Lumpkin fell, severely wouiided (leg since amputated)",
+   "note": "Doles' report calls Lumpkin lieutenant-colonel; the organization table and Rodes' list print him as colonel. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The text layer prints 'wouiided', a damaged word ('wounded'), which the quote keeps. The text layer prints the closing bracket after 'D. R. E.' as the letter J ('[D. R. E.J') where the page prints a bracket (p. 582, 300 dpi, note reading fp8r3-cs-rodes-0209-p582-bracket); the quote keeps the layer's letter, and the same reading shows 'wounded' printed in full.",
+   "supersedes": "cs-rodes:0030",
+   "waive_rules": {
+    "CLAIM_TOKENS_IN_SUPPORT": "Doles' report prints \"Lieutenant-Colonel [S. P.] Lumpkin\"; the organization table prints \"44th Georgia : Col. S. P. Lumpkin.\" (line cs-rodes:0030, OR27-2-R424 p. 287) and the note records the difference between the two printed ranks"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0210",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "substantive-arguable",
+    "what_is_wrong": "Value rank 'Colonel' / rank_printed 'Col.' is not what this passage prints ('Lieutenant-Colonel [S. P.] Lumpkin'); it follows the organization table and Rodes' Appendix B. The note records the difference and the rank waiver cites it, so a reader may accept it.",
+    "proposed_correction": "Either keep with the existing note, or enter rank 'Lieutenant Colonel' / rank_printed 'Lieutenant-Colonel' as this source prints and let the table lines carry 'Colonel'.",
+    "source_passage_evidence": "Scan p.582 prints 'Lieutenant-Colonel [S. P.] Lumpkin fell, severely wounded (leg since amputated)'; value rank Colonel/Col. follows the table and Rodes' Appendix B (Col. S. P. Lumpkin), not this passage."
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0215",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0215",
+   "unit_id": "cs-2c-rodes-ramseur-30nc",
+   "field": "commander",
+   "value": {
+    "name": "Francis M. Parker",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1,
+    "change": {
+     "event": "wounded",
+     "date": "1863-07-01",
+     "detail": "severely wounded after the stone wall was taken"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R522",
+   "printed_page": 591,
+   "offset": 2200341,
+   "quote": "The regiment went into the fight under the command of Col. F. M. Parker, who was severely wi mnded after the stone wall was taken.",
+   "note": "The OCR prints wi mnded for wounded; Major Sillers signs the report as commanding. The quote names Colonel Parker without the regiment; the heading and signature name the Thirtieth North Carolina. The report places the regiment's part in 'the afternoon of Wednesday, July 1' (1 July 1863).",
+   "supersedes": "cs-rodes:0056",
+   "anchor": [
+    {
+     "text": "W. W. Sillers, Thirtieth North Carolina Infantry. July 19,",
+     "offset": 2199413
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 2199713,
+     "text": "The regiment (excepting as to its sharpshooters) was actively engaged only during the early part of the afternoon of Wednesday, July 1.",
+     "context": {
+      "offset": 2199449,
+      "text": "Carolina Infantry. July 19, 1863. Sir : The part"
+     }
+    }
+   ],
+   "derived_from": [
+    "cs-rodes:0056"
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0215",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "The given name 'Francis' in value.name is printed only in the organization table (p.287, line cs-rodes:0056, derived_from); neither the quote, the anchor nor the note says where it comes from, unlike the sibling line cs-anderson:0153 which states it.",
+    "proposed_correction": "Add to the note that the given name Francis comes from the organization table (OR27-2 R424 p.287: 'Col. Francis M. Parker') and not from this passage.",
+    "source_passage_evidence": "Scan p.591 prints 'Col. F. M. Parker, who was severely wounded after the stone wall was taken'; 'Francis M. Parker' is printed only in the organization table (p.287) and the note does not say where the given name comes from."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0211",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0211",
+   "unit_id": "US.SUP.MUSICIAN",
+   "field": "roster",
+   "value": {
+    "designation": "musicians",
+    "kind": "group",
+    "place": "the Army of the Potomac",
+    "engaged": "not_stated",
+    "detail": "two musicians may be enlisted for each company; they will be rated and paid as privates"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "source_id": "ORSER3-v2",
+   "report_id": null,
+   "offset": 1452627,
+   "quote": "two musicians may be enlisted for each company. They will be rated and paid as privates.",
+   "note": "Official Records, Series III, vol. 2, pp. 518-519, General Orders No. 126, War Department, Adjutant-General's Office, Washington, 6 September 1862 (the organization of the regiments and companies of the Volunteer Army of the United States): the company of infantry is given 2 musicians, and the text adds that 'There being no bands now allowed, the chief trumpeter authorized by law will not be mustered into service' and 'The law does not authorize musicians for companies. To remedy this defect two musicians may be enlisted for each company.' The order is of 6 September 1862, so as_of is that day, the rule in force in 1863; the telegram of 9 August 1862, printed earlier in the same volume, is the earlier order that gave each brigade a band of sixteen musicians. Scope of the passage: the volunteer army of the United States (a War Department order), not the Army of the Potomac alone.",
+   "anchor": [
+    {
+     "text": "There being no bands now allowed",
+     "offset": 1452356
+    }
+   ],
+   "as_of": "1862-09-06",
+   "as_of_basis": [
+    {
+     "day": "1862-09-06",
+     "offset": 1450990,
+     "text": "September 6, 1862"
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0211",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "substantive-arguable",
+    "what_is_wrong": "value.place says 'the Army of the Potomac' but the quoted sentence (G.O. 126, War Department, 6 Sept 1862) addresses the Volunteer Army of the United States, as the note itself says ('not the Army of the Potomac alone'); the line also carries no printed_page although the layer's running head places the sentence on p. 519 (pp. 518-519 is the whole order).",
+    "proposed_correction": "Set place to the Volunteer Army of the United States (or state in value.note that the Army of the Potomac is the kit unit, not the passage's scope) and cite p. 519.",
+    "source_passage_evidence": "Text of ORSER3 vol. 2 (held text only, no scan): the quoted sentence follows the cavalry-company paragraph of G.O. 126 under the 'UNION AUTHORITIES. 519' head; passage addresses the Volunteer Army of the United States; telegram of 9 Aug 1862 addressed to McClellan."
+   }
+  ]
+ }
+]
