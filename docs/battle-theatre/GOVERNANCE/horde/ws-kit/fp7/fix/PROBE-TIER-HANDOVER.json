@@ -1,0 +1,42 @@
+{
+ "lane": "P (tier probe)",
+ "rule": "FP7P_REPORT_UNIT_UNDESIGNATED stands at warning until lane F1 has fixed us-art-corps:0151 and 0205; then move it out of ADVISORY in tools/bt/kit_evidence_rules.py and FP7P_WARNING_CODES in kit_evidence_fp7p.py",
+ "hits_on_ids_of_other_lanes": {
+  "us-art-corps:0205": {
+   "lane": "F1",
+   "probe": "FP7P_REPORT_UNIT_UNDESIGNATED",
+   "what": "neither the quote nor an anchor prints the designation of Battery K, Fourth U. S. Artillery (the anchors are 'the battery' and 'Lieutenant Seeley'); the heading of the report is at OR27-1 offset 2070038 ('Report of Ldeut. Robert James, Battery K, Fourth U. 8. Artillery.', R186): anchor it as lane P did on the sibling lines us-art-corps:0139 and 0227, or lower the line"
+  },
+  "us-art-corps:0151": {
+   "lane": "F1",
+   "probe": "FP7P_REPORT_UNIT_UNDESIGNATED and the day anchor",
+   "what": "the unit is named by 'Captain Heckman' only; the day anchor 'of the 1st and the a.' stands 1,080 characters after the quote and belongs to an ammunition sentence; the heading of the report R264 is the unit anchor to add if the line is kept"
+  },
+  "us-3c-2d:0121": {
+   "lane": "F2",
+   "probe": "unit named only by a stray anchor",
+   "what": "anchor 3 '4th Excelsior' is a regiment row of the table and makes the plan's name word 'Excelsior' match: no text of the line names the brigade"
+  },
+  "us-3c-2d:0131": {
+   "lane": "F2",
+   "probe": "ASOF_NARROW waiver and the note 'gives no day'",
+   "what": "the day 2 July is read from other sentences of the report ('The loss on the 2d instant'); the heading anchor prints 'July 2 and 3'"
+  }
+ },
+ "siblings_fixed_by_lane_P_that_lane_F1_may_meet": [
+  "us-art-corps:0139",
+  "us-art-corps:0227 (named as siblings of 0205 in the second reader's ruling: anchored with the heading of R186)",
+  "us-art-corps:0204",
+  "us-art-corps:0226",
+  "us-art-corps:0266 (anchored with the heading of R185)",
+  "us-art-corps:0209 (anchor widened)",
+  "us-art-corps:0286, 0287 (lowered)",
+  "us-art-corps:0047, 0048 (lowered)",
+  "us-art-reserve-horse:0277, 0279 (title-page anchor)",
+  "us-cav:0057, 0115 (heading anchor)"
+ ],
+ "other": {
+  "us-art-reserve-horse:0288": "FP4C3_PAGE_NULL_HELD fires under --strict on the base tree (printed_page null although the scan is held): not touched, not a lane P line",
+  "army-hq:0222": "lane F2 (engaged 'not_stated' beside a printed engagement): not probed, a value fault"
+ }
+}
