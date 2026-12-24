@@ -1,0 +1,56 @@
+[
+ {
+  "id": "cs-art-3c:0066",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-3c:0066",
+   "unit_id": "cs-3c-res-art-pegram",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "ten Napoleons",
+      "count": 10,
+      "type_id": "napoleon_12pdr_m1857"
+     },
+     {
+      "printed": "seven rifled guns",
+      "count": 7,
+      "type_id": null
+     }
+    ],
+    "total": 17,
+    "state": "engaged",
+    "scope": "battalion",
+    "note": "the two 12-pounder howitzers were not brought into position and are not in the total"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R564",
+   "printed_page": 678,
+   "offset": 2525723,
+   "quote": "We opened upon them with ten Napoleons and seven rifled guns (the two 12-pounder howitzers were not brought into position",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 684,
+    "dpi": 150
+   },
+   "note": "Brunson's report on 1 July: the battalion opened with ten Napoleons and seven rifled guns; the two 12-pounder howitzers were not brought into position; one of Zimmerman's rifles was disabled while being brought rapidly into action, which the quote stops short of and the line does not carry (the passage does not say whether the seven include it). The line counts the guns that opened fire, ten Napoleons and seven rifled guns (17); the two howitzers, 'not brought into position', stand in the value note and are not in the total. The text layer prints \"f)pene(l\" for \"opened\", \"Ka])oleons\" for \"Napoleons\", \"ritied gnns\" for \"rifled guns\", \"l:,'-pouiider liowitzers\" for \"12-pounder howitzers\" and \"brmiglit\" for \"brought\"; the corrected quote was read from the scan (p. 678). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "waive_numbers": "the total, 17, is the sum of the ten Napoleons and the seven rifled guns that opened fire"
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-3c:0066",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "Quote is ocr_corrected: the layer's 'l:,'-pouiider' is corrected to '12-pounder' (a digit the line states in quote and value.note), but the line carries only image {pdf_page 684, dpi 150}, no image_read with a 300 dpi crop; the scan prints the digits smudged ('1?-pounder', reads 12). Substantive content (ten Napoleons, seven rifled guns, 17) is right.",
+    "proposed_correction": "add image_read with a 300 dpi crop for the '12' (or drop the corrected digit)",
+    "source_passage_evidence": "p678 scan: with ten Napoleons and seven rifled guns (the two 12-pounder howitzers were not brought into position"
+   }
+  ]
+ }
+]
