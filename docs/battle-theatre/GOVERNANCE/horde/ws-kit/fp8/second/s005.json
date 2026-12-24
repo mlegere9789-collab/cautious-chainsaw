@@ -1,0 +1,184 @@
+[
+ {
+  "id": "us-art-corps:0107",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0107",
+   "unit_id": "us-1c-art-2me",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "3 of Hall's guns dismounted",
+      "count": 3,
+      "type_id": null,
+      "type_candidates": [
+       "3inch_ordnance_rifle",
+       "3inch_navy_rifle"
+      ],
+      "note": "the count is of guns, the type is the battery's 3-inch"
+     }
+    ],
+    "total": 3,
+    "state": "disabled",
+    "scope": "battery"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R028",
+   "printed_page": 231,
+   "offset": 759556,
+   "quote": "and 3 of Hall's guns dismounted",
+   "note": "Hunt on 1 July, in his account of the retreat from Seminary Ridge through the town: three of the six guns of Hall's battery dismounted. He prints no hour for the count.",
+   "anchor": [
+    {
+     "text": "and Reynolds' (L, First New York Artillery, five 3-inch), in all thirteen 3-inch guns, along the north front, some of them in such a position that they could be turned to bear upon the town and the field of battle of the 1st.",
+     "offset": 761032
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0107",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "tier",
+    "what_is_wrong": "Tier documented although neither the quote (\"and 3 of Hall's guns dismounted\") nor the anchor (Reynolds' L, First New York, ... thirteen 3-inch guns) ties \"Hall's\" to the Second Maine Battery; that identity is printed only on p. 229 (Hunt: \"Hall's battery (Second Maine, six 3-inch)\"), outside quote and anchor, and the note does not say so. The same kind of unit-from-elsewhere reading is marked inferred on lines such as us-art-reserve-horse:0155.",
+    "proposed_correction": "Either mark inferred with a note that the battery is named by the commander only and read as Second Maine from p. 229, or add the p. 229 sentence as an anchor and keep documented.",
+    "source_passage_evidence": "OR27-1 p. 231 (offset 759568): \"...and 3 of Hall's guns dismounted.\" p. 229 (offset 749418): \"Hall's battery (Second Maine, six 3-inch)\". Anchor offset 761032 does not name Hall."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0625",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0625",
+   "unit_id": "us-1c-1d",
+   "field": "officer",
+   "value": {
+    "name": "Earl M. Rogers",
+    "rank": "Lieutenant",
+    "rank_printed": "Lieutenant",
+    "role": "staff",
+    "company": null,
+    "event": "other",
+    "note": "provost-marshal; the given names are in brackets in the print"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R029",
+   "printed_page": 256,
+   "offset": 867946,
+   "quote": "General Wadsworth has furnished me the following list of his staff, all of whom were distinguished for intrepidity and intelligent action : Lieutenant-Colonel [John A.] Kress, assistant inspectorgeneral ; Major [Clinton H.J Meneely, aide-de-camp \u2022 Lieutenant [Earl M.] Rogers, provost-marshal; Lieutenant [Edward] Carrington, aide-de-camp; Captain [Charles H.] Ford, acting aide-de-camp; Captain [Timothy E. ] Ellsworth, aide-de-camp, and Captain [Charles] McClure, commissary of subsistence.",
+   "note": "The quote and the text around it state no day; as_of is the span of the battle, 1 to 3 July 1863. The division is read from the table of the organization (OR27-1 p. 155: First Division, Brig. Gen. James S. Wadsworth), and the quote names the general whose staff it lists; the span of 1 to 3 July is the window of the battle that the report describes as a whole, as for the other lists of this page headed by a commander's name, not a day printed beside the list. The text layer prints \"[Clinton H.J Meneely\" where the scan prints \"[Clinton H.] Meneely\", a bullet after \"aide-de-camp\" where the scan prints a semicolon and \"inspectorgeneral\" where the scan prints \"inspector-general\" (broken after \"inspector-\" at the end of a line); the scan is that of p. 256, and the quote keeps the layer's line."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0625",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "tier",
+    "what_is_wrong": "Tier documented while the note itself says the division is read from the organization table (OR27-1 p. 155) and the quote names only the general, \"Wadsworth\"; the sibling lines us-1c:0606 and 0608 (same page, corps read from the heading) are marked inferred for exactly this reason. Also the quote keeps \"[Timothy E. ] Ellsworth\" (spaced bracket) where the scan prints \"[Timothy E.]\", not named in the note that lists the other layer differences.",
+    "proposed_correction": "Mark inferred (unit read from the table, not printed in the quote) or state why a general's name alone documents the division; add the \"E. ]\" spacing to the note list.",
+    "source_passage_evidence": "Scan p. 256: \"General Wadsworth has furnished me the following list of his staff ... Lieutenant [Earl M.] Rogers, provost-marshal ... Captain [Timothy E.] Ellsworth\". Note: \"The division is read from the table of the organization (OR27-1 p. 155...)\"."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0524",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0524",
+   "unit_id": "us-1c-2d",
+   "field": "officer",
+   "value": {
+    "name": "Bratton",
+    "rank": "Lieutenant",
+    "rank_printed": "Lieutenant",
+    "role": "aide",
+    "company": null,
+    "event": "other",
+    "note": "acting aide of the Second Division; no given name is printed"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R043",
+   "printed_page": 291,
+   "offset": 995281,
+   "quote": "Lieutenant [Samuel M.] Morgan, acting assistant adjutant-general ; Lieutenant [Frederick M. j Hallock, aide-de-camp, and Lieutenants Bratton and Mead, acting aides, were at all times distinguished for their gallantry and good conduct.",
+   "anchor": [
+    {
+     "text": "Second Division. Hdqrs. Second Division, First Army Corps,",
+     "offset": 988724
+    }
+   ],
+   "note": "The quote does not state the day; as_of is the span of the battle, 1 to 3 July 1863. The unit is named by an anchor, not by the quote, so the line is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0524",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "fidelity",
+    "what_is_wrong": "Quote keeps the text layer misprint \"[Frederick M. j Hallock\" (letter j for the closing bracket); the scan of p. 291 prints \"[Frederick M.] Hallock\". The note is silent on it, so the quote differs from the print in a character the note does not name. Value, tier, day, unit and page are right.",
+    "proposed_correction": "Either quote \"[Frederick M.] Hallock\" (ocr_corrected, no change to value) or add to the note that the layer prints \"M. j Hallock\" where the scan prints \"M.] Hallock\" and that the quote keeps the layer line, as us-1c:0606 and us-1c:0625 do for their brackets.",
+    "source_passage_evidence": "Scan p. 291 (300 dpi render, upper half): \"Lieutenant [Samuel M.] Morgan, acting assistant adjutant-general; Lieutenant [Frederick M.] Hallock, aide-de-camp, and Lieutenants Bratton and Mead, acting aides\". Layer at offset 995294: \"[Frederick M. j Hallock\"."
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0551",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0551",
+   "unit_id": "us-1c-3d-stone-143pa",
+   "field": "officer",
+   "value": {
+    "name": "Reamer",
+    "rank": "Surgeon",
+    "rank_printed": "Brigade Surgeon",
+    "role": "surgeon",
+    "company": null,
+    "event": "other",
+    "note": "brigade surgeon of Stone's brigade; no given name is printed"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R063",
+   "printed_page": 337,
+   "offset": 1166681,
+   "quote": "Brigade Surgeon Reamer, One hundred and forty-third Pennsylvania Volunteers ; Surgeon Quinan, of the One hundred and fiftieth; Assistant Surgeons Fulton, of the One hundred and forty-third, and Hunter, of the One hundred and forty -ninth Regiments, detailed for hospital duty at the beginning of the action of July 1, were taken prisoners in the town",
+   "note": "The same sentence says the surgeons were 'detailed for hospital duty at the beginning of the action of July 1' and were taken prisoners in the town; as_of is that day, 1 July 1863 (their care of the wounded went on until the town was reoccupied; no day is printed for that).",
+   "anchor": [
+    {
+     "text": "Sir : The command of the brigade devolved upon me early in the action of July 1, in the midst of a severe fire, and after the preliminary dispositions of the several regiments to receive the enemy had been made.",
+     "offset": 1156265
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0551",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "The quote keeps the layer spacing \"forty -ninth\" (scan p. 337 prints \"forty-ninth\" unbroken); the note is silent on it. Substance (Brigade Surgeon Reamer, 143rd PA, 1 July, documented) is right.",
+    "proposed_correction": "Add a sentence that the layer prints \"forty -ninth\" with a space where the scan prints \"forty-ninth\", or correct the quote.",
+    "source_passage_evidence": "Scan p. 337: \"Assistant Surgeons Fulton, of the One hundred and forty-third, and Hunter, of the One hundred and forty-ninth Regiments, detailed for hospital duty at the beginning of the action of July 1, were taken prisoners in the town\"."
+   }
+  ]
+ }
+]
