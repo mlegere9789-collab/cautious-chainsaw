@@ -1,0 +1,459 @@
+[
+ {
+  "id": "us-6c:0094",
+  "line": {
+   "type": "evidence",
+   "id": "us-6c:0094",
+   "unit_id": "us-6c-3d-wheaton-62ny",
+   "field": "commander",
+   "value": {
+    "name": "Theodore B. Hamilton",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "order": 2,
+    "role": "lieutenant colonel; listed second under the regiment"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 163,
+   "offset": 557255,
+   "quote": "62d New York : Col. David J. Nevin. \" Lieut. Col. Theodore B. Hamilton.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 187,
+    "dpi": 150
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"NeVin\" and \"Tlieodore\"; the scan (p. 163) reads Nevin and Theodore."
+  },
+  "first_readings": [
+   {
+    "id": "us-6c:0094",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "fidelity",
+    "what_is_wrong": "Quote keeps a stray '\"' after 'Nevin.' that the scan does not print as text (a speck on the page) and keeps the layer's spacing; the layer misprint 'Tlieodore' is corrected to 'Theodore' (a name token value.name states) with only a 150 dpi image block and no image_read crop at 300 dpi; the note names NeVin/Tlieodore but is silent on the stray mark.",
+    "proposed_correction": "Quote '62d New York: Col. David J. Nevin. Lieut. Col. Theodore B. Hamilton.' with an image_read (300 dpi crop, kind name) for Theodore, or a note sentence that the layer's '\"' is a speck on the page",
+    "source_passage_evidence": "pdf p.187 (printed p.163) at 350 dpi: '62d New York: / Col. David J. Ne'vin.' / Lieut. Col. Theodore B. Hamilton.' - only a speck after Nevin, no quotation mark"
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0030",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0030",
+   "unit_id": "us-11c-1d-ames-75oh",
+   "field": "roster",
+   "value": {
+    "designation": "75th Ohio Infantry",
+    "kind": "regiment",
+    "place": "Second Brigade, First Division",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 164,
+   "offset": 559291,
+   "quote": "Col. Andrew L. Harris, Capt. George B. Fox.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle.",
+   "anchor": [
+    {
+     "text": "Lieut. Israel White. 75th Ohio:",
+     "offset": 559253
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0030",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "Quote 'Col. Andrew L. Harris, Capt. George B. Fox.' keeps the layer's comma after Harris; the scan prints a full stop there (400 dpi). The sibling us-11c:0032 says so in its note; this roster line's note is silent.",
+    "proposed_correction": "Add the sentence of 0032 (comma after Harris in the layer is a full stop on the scan) or print the full stop",
+    "source_passage_evidence": "pdf p.188 (printed p.164), Second Brigade, 75th Ohio: 'Col. Andrew L. Harris.' / 'Capt. George B. Fox.'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0090",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0090",
+   "unit_id": "us-11c-art-13ny",
+   "field": "commander",
+   "value": {
+    "name": "William Wheeler",
+    "rank": "Lieutenant",
+    "rank_printed": "Lieut.",
+    "order": 1,
+    "role": "commanding the battery"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 165,
+   "offset": 561410,
+   "quote": "New York Light, 13th Battery, Lieut. William Wheeler.",
+   "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle."
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0090",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "note",
+    "what_is_wrong": "value.role asserts a gloss the table does not print; DEC-QC18-ROLE gives the convention sentence to 'commanding the regiment' lines only, this line's note carries none ('commanding the battery').",
+    "proposed_correction": "add to the note: the gloss is the table's own convention for the first name of the entry, not a printed phrase (as DEC-QC18-ROLE does for the regiment lines)",
+    "source_passage_evidence": "table prints only the unit heading and the name; no 'commanding' phrase on the scan"
+   }
+  ]
+ },
+ {
+  "id": "us-cav:0038",
+  "line": {
+   "type": "evidence",
+   "id": "us-cav:0038",
+   "unit_id": "us-cav-1d-devin-3wvaandc",
+   "field": "commander",
+   "value": {
+    "name": "Seymour B. Conger",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1,
+    "role": "commanding the two companies"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 166,
+   "offset": 565400,
+   "quote": "3d West Virginia (two companies), Capt. Seymour B. Conger.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle."
+  },
+  "first_readings": [
+   {
+    "id": "us-cav:0038",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "note",
+    "what_is_wrong": "value.role asserts a gloss the table does not print; DEC-QC18-ROLE gives the convention sentence to 'commanding the regiment' lines only, this line's note carries none ('commanding the two companies').",
+    "proposed_correction": "add to the note: the gloss is the table's own convention for the first name of the entry, not a printed phrase (as DEC-QC18-ROLE does for the regiment lines)",
+    "source_passage_evidence": "table prints only the unit heading and the name; no 'commanding' phrase on the scan"
+   }
+  ]
+ },
+ {
+  "id": "us-cav:0080",
+  "line": {
+   "type": "evidence",
+   "id": "us-cav:0080",
+   "unit_id": "us-cav-2d-huey",
+   "field": "commander",
+   "value": {
+    "name": "Pennock Huey",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1,
+    "role": "commanding the brigade"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 166,
+   "offset": 566455,
+   "quote": "Second Brigade.X Col. Pennock Huey.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The brigade heading carries a footnote mark (printed as a double dagger; the layer prints X, and the quote keeps the layer's X: note reading fp7f1-or27p1-p166-huey-dagger), and the footnote at the foot of p. 166 reads \"At Westminster, etc., and not engaged in the battle\" (the layer prints \"WeBumiaster\")."
+  },
+  "first_readings": [
+   {
+    "id": "us-cav:0080",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "note",
+    "what_is_wrong": "value.role asserts a gloss the table does not print; DEC-QC18-ROLE gives the convention sentence to 'commanding the regiment' lines only, this line's note carries none ('commanding the brigade').",
+    "proposed_correction": "add to the note: the gloss is the table's own convention for the first name of the entry, not a printed phrase (as DEC-QC18-ROLE does for the regiment lines)",
+    "source_passage_evidence": "table prints only the unit heading and the name; no 'commanding' phrase on the scan"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0014",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0014",
+   "unit_id": "US.ART.4th_US_E",
+   "field": "commander",
+   "value": {
+    "name": "Samuel S. Elder",
+    "rank": "Lieutenant",
+    "rank_printed": "Lieut.",
+    "order": 1,
+    "role": "commanding the battery"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 167,
+   "offset": 568258,
+   "quote": "4th United States, Battery E, Lieut. Samuel S. Elder.",
+   "note": "Organization table of the Army of the Potomac at Gettysburg (OR27-1-R009, p. 167). The table lists the names under the unit in the order of the print; it does not show changes of command inside the battle."
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0014",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "note",
+    "what_is_wrong": "value.role asserts a gloss the table does not print; DEC-QC18-ROLE gives the convention sentence to 'commanding the regiment' lines only, this line's note carries none ('commanding the battery').",
+    "proposed_correction": "add to the note: the gloss is the table's own convention for the first name of the entry, not a printed phrase (as DEC-QC18-ROLE does for the regiment lines)",
+    "source_passage_evidence": "table prints only the unit heading and the name; no 'commanding' phrase on the scan"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0028",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0028",
+   "unit_id": "us-art-reserve-ransom-1ush",
+   "field": "commander",
+   "value": {
+    "name": "Philip D. Mason",
+    "rank": "Lieutenant",
+    "rank_printed": "Lieut.",
+    "order": 2,
+    "role": "listed second in the table"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 167,
+   "offset": 568912,
+   "quote": "1st United States, Battery H: Lieut. Chandler P. Eakin. Lieut. Philip D. Mason.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 191,
+    "dpi": 150
+   },
+   "note": "Organization table of the Army of the Potomac at Gettysburg (OR27-1-R009, p. 167). The table lists the names under the unit in the order of the print; it does not show changes of command inside the battle."
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0028",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "fidelity",
+    "what_is_wrong": "quote_mode ocr_corrected: the layer prints 'Ma.son', the quote prints 'Mason' (a name token that value.name 'Philip D. Mason' states); the note does not name the layer's or the scan's reading at all and there is no image_read crop (image block 150 dpi only).",
+    "proposed_correction": "Add image_read (300 dpi crop, kind name, Ma.son -> Mason) or at least a note sentence: the text layer prints 'Ma.son'; the scan (p. 167) reads 'Mason'",
+    "source_passage_evidence": "pdf p.191 (printed p.167) First Regular Brigade, '1st United States, Battery H: Lieut. Chandler P. Eakin. Lieut. Philip D. Mason.'; layer prints 'Lieut.  Philip  D.  Ma.son.'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0042",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0042",
+   "unit_id": "us-art-reserve-mcgilvery-9ma",
+   "field": "commander",
+   "value": {
+    "name": "John Bigelow",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1,
+    "role": "commanding the battery"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 167,
+   "offset": 569347,
+   "quote": "Massachusetts Light, 9th Battery: Capt. John Bigelow.",
+   "note": "Organization table of the Army of the Potomac at Gettysburg (OR27-1-R009, p. 167). The table lists the names under the unit in the order of the print; it does not show changes of command inside the battle."
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0042",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "note",
+    "what_is_wrong": "value.role asserts a gloss the table does not print; DEC-QC18-ROLE gives the convention sentence to 'commanding the regiment' lines only, this line's note carries none ('commanding the battery').",
+    "proposed_correction": "add to the note: the gloss is the table's own convention for the first name of the entry, not a printed phrase (as DEC-QC18-ROLE does for the regiment lines)",
+    "source_passage_evidence": "table prints only the unit heading and the name; no 'commanding' phrase on the scan"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0070",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0070",
+   "unit_id": "us-art-reserve-huntington-1paf",
+   "field": "commander",
+   "value": {
+    "name": "R. Bruce Ricketts",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1,
+    "role": "commanding the batteries"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 168,
+   "offset": 570271,
+   "quote": "1st Pennsylvania Light, Batteries F and G, Capt. R. Bruce Ricketts.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 192,
+    "dpi": 150
+   },
+   "note": "Organization table of the Army of the Potomac at Gettysburg (OR27-1-R009, p. 168). The table lists the names under the unit in the order of the print; it does not show changes of command inside the battle. The text layer prints \"Gr,\" for \"G,\", and \"Eicketts.\" for \"Ricketts.\"; the corrected quote was read from the scan (p. 168; note reading fp5d1-or27-p168-ricketts)."
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0070",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "fidelity",
+    "what_is_wrong": "quote_mode ocr_corrected corrects the name token 'Eicketts' to 'Ricketts' (value.name 'R. Bruce Ricketts' states it) with an image block of 150 dpi and no image_read crop at 300 dpi (DEC-OCR-NAME); the note names both readings but the contract asks for the crop. Also: value.role 'commanding the batteries' is a gloss the table does not print and the note carries no convention sentence (borderline, DEC-QC18-ROLE).",
+    "proposed_correction": "Add image_read (300 dpi crop, kind name) for Ricketts (and the 'Gr,' -> 'G,' mark)",
+    "source_passage_evidence": "pdf p.192 (printed p.168) Third Volunteer Brigade: '1st Pennsylvania Light, Batteries F and G, Capt. R. Bruce Ricketts.'; layer 'Gr,  Capt.  R.  Bruce  Eicketts.'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0074",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0074",
+   "unit_id": "us-art-reserve-huntington-wvc",
+   "field": "commander",
+   "value": {
+    "name": "Wallace Hill",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1,
+    "role": "commanding the battery"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 168,
+   "offset": 570352,
+   "quote": "West Virginia Light, Battery C, Capt. Wallace Hill.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 192,
+    "dpi": 300
+   },
+   "note": "Organization table of the Army of the Potomac at Gettysburg (OR27-1-R009, p. 168). The table lists the names under the unit in the order of the print; it does not show changes of command inside the battle. The text layer prints \"HiU.\" for \"Hill.\"; the corrected quote was read from the scan (p. 168).",
+   "image_read": {
+    "pdf_page": 192,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+    "pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-reserve-horse-0074.png",
+     "sha256": "b9523f405d2f682dfd9c4887477b12b802286ff7fb53aaf256c4a9a67b9bf2c1",
+     "box": [
+      862,
+      509,
+      1507,
+      599
+     ]
+    },
+    "ocr_reading": "West Virginia Light, Battery C, Capt. Wallace HiU.",
+    "printed_reading": "West Virginia Light, Battery C, Capt. Wallace Hill.",
+    "changes": [
+     {
+      "ocr": "HiU.",
+      "printed": "Hill.",
+      "kind": "name"
+     }
+    ]
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0074",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "note",
+    "what_is_wrong": "value.role asserts a gloss the table does not print; DEC-QC18-ROLE gives the convention sentence to 'commanding the regiment' lines only, this line's note carries none ('commanding the battery').",
+    "proposed_correction": "add to the note: the gloss is the table's own convention for the first name of the entry, not a printed phrase (as DEC-QC18-ROLE does for the regiment lines)",
+    "source_passage_evidence": "table prints only the unit heading and the name; no 'commanding' phrase on the scan"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0076",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0076",
+   "unit_id": "us-art-reserve-fitzhugh",
+   "field": "commander",
+   "value": {
+    "name": "Robert H. Fitzhugh",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1,
+    "role": "commanding the brigade"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R009",
+   "printed_page": 168,
+   "offset": 570417,
+   "quote": "Fourth Volunteer Brigade. Capt. Robert H. Fitzhugh.",
+   "note": "Organization table of the Army of the Potomac at Gettysburg (OR27-1-R009, p. 168). The table lists the names under the unit in the order of the print; it does not show changes of command inside the battle."
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0076",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "note",
+    "what_is_wrong": "value.role asserts a gloss the table does not print; DEC-QC18-ROLE gives the convention sentence to 'commanding the regiment' lines only, this line's note carries none ('commanding the brigade').",
+    "proposed_correction": "add to the note: the gloss is the table's own convention for the first name of the entry, not a printed phrase (as DEC-QC18-ROLE does for the regiment lines)",
+    "source_passage_evidence": "table prints only the unit heading and the name; no 'commanding' phrase on the scan"
+   }
+  ]
+ }
+]
