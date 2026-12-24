@@ -4418,3 +4418,29 @@ Lines army-hq:0136, us-2c-2d3d:0354 (reader findings) and army-hq:0135, us-2c-1d
 - Context: `kit_ocr_figuretoken.source_records()` read a source line only if it began with `{"type":"source"`; cs-hood.jsonl writes sorted keys, so cs-hood:0200 (NPS Slaughter Pen study, PDF held), 0201 (Ross) and 0202 (Warren) were invisible to the inventory.
 - Position taken under the delegation (reversible): the reader also takes a source line that ends with `"type": "source"}`; inventory rebuilt (220 sources with a PDF, 1,947 lines). No evidence line or other behaviour changed.
 - Basis: Law cl. 8 (the inventory counts what is held).
+
+### DEC-SCANAPPLYB-A-FAMILIES. Scan-apply lane B, army-hq: 34 lines read on the 16 volumes acquired by lane B
+- Context: ACQUIRE-2026-12-24-B.md (sections B, E, F) lists the army-hq lines whose volumes are held now: page null, text-layer only, or a note that says 'scan not held'.
+- Position taken under the delegation (reversible): each of the 34 lines (army-hq:0084, 0094-0098, 0099, 0100, 0101-0107, 0114-0116, 0118, 0138-0141, 0148, 0169, 0201, 0203, 0208, 0212, 0213, 0218-0220, 0230; the same 34 as a probe by script over the group finds) was read on the scan at 300 dpi: printed_page set from the running head, 'scan not held' sentences replaced by the print's reading, notes corrected where the print differed from what they said (army-hq:0104 'ebel' is the print's; army-hq:0107 the book's title and printing; army-hq:0138 the sentence that prints 'the 11th'; army-hq:0084 the page of the breech-loader sentence). No quote, tier, as_of or value changed. Record: fp10/fix/APPLIED-SB-A.md and .jsonl.
+- Basis: Law cl. 1, 4, 7, 8.
+
+### DEC-SCANAPPLYB-A-NOTEREAD. Note readings of the scan-apply lane, batch A
+- Position taken under the delegation (reversible): 14 note readings sbA-army-hq-* (digit-scan-record.json note_readings, crops in digit-reads/) carry the places where the note says what the page prints where the layer differs or is silent: 'sometimes' (0101), 'ebel' / 'whic h' (0104), the hyphens and 'blue;' of p. 163 (0102, 0118), 'different' (0107), 'and' (0138), 'the' and 'four-/teen' (0140), 'water-proof' (0141), the blotted folio 249 (0148), 'July 1' (0218), 'Bands' and 'No. 91' (0219), the page without a folio (0220), the breech-loader sentence of p. 156 (0084), 'poor;' (0096). Letters and words are not carried by image_read (digits, ordinals, number words and stated names only), so every layer word stays in its quote and the note names the print; no CROPTOKENS entry.
+- Basis: Law cl. 4, 7.
+
+### DEC-SCANAPPLYB-A-MINNIGH. army-hq:0107: the volume held is the printing of 1900 of 'Gettysburg: What They Did Here'
+- Context: the line named the book 'Gettysburg: What They Fought For and What They Did There (1892)'; ACQUIRE-B section E found the sentence on printed p. 139 of a printing that the two LOC copies of 1892 do not carry.
+- Position taken under the delegation (reversible): the title leaf prints 'Gettysburg: What They Did Here', p. 117 prints 'ADDITIONAL LIST OF MONUMENTS AND MARKERS TO DATE 1900', a hand note on the first leaf says 'This edition printed 1900 (see p. 117). 1st printed 1892 (see p. 4)'; the note now says so and says that the printing of 1892 is not read for the sentence. The tier stays inferred. sources.json is not touched by this lane.
+- Basis: Law cl. 4 (no date or title the print does not support).
+
+### DEC-SCANAPPLYB-A-UNPRINTED. Two pages print no folio: army-hq:0219 and army-hq:0220
+- Position taken under the delegation (reversible): the opening page of the New Jersey Volunteers section (Stryker, pdf page 73) and the inserted article 'The First Brigade Band' of the Vermont roster (pdf page 758, after p. 739) print no folio; printed_page stays null with a FP4C3_PAGE_NULL_HELD waiver in the form of us-1c:0765, and the notes give the sequence (67 for Stryker by the neighbouring leaves; the Vermont page has none). No page is guessed.
+- Basis: Law cl. 4, 7.
+
+### DEC-SCANAPPLYB-A-PAGES. Pages that differ from the first reading
+- Position taken under the delegation (reversible): army-hq:0201 printed_page 93 (the quote begins the page; the order's first words are on p. 92, the anchor), army-hq:0104 printed_page 163 (the sentence crosses to p. 164 after the quote's last word), army-hq:0148 printed_page 249 (blotted folio, read from the sequence of the running heads), army-hq:0169 printed_page 76 (a footnote).
+- Basis: Law cl. 4.
+
+### DEC-SCANAPPLYB-A-OPEN. army-hq lines that stay text-layer-only
+- Position taken under the delegation (reversible): army-hq:0143, 0144 and 0191 (Evening Star, 26 and 29 June 1863) stay without a scan: ACQUIRE-B section D records the failed lookup (not archive.org items, no copy in the catalogue, chroniclingamerica.loc.gov under the 429 of the first lane). Their notes name the layer's misprints and keep the quote.
+- Basis: Law cl. 4 (a failed lookup is recorded as failed), 7.
