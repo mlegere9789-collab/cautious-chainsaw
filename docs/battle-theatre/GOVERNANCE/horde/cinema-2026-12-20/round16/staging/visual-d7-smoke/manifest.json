@@ -1,0 +1,24 @@
+{
+ "base": "2c252fef806c56db0abb47381dd9696d394e5a35",
+ "branch": "origin/main-2hmypf",
+ "patches": [
+  {
+   "id": "d7s",
+   "title": "D7 smoke: the documented fires are drawn at their own places, never at the world origin (the pale blotch of day-mass-ridge) (DEC-CIN16-VISUAL-6)",
+   "file": "d7-smoke-place.patch",
+   "files": [
+    "docs/battle-theatre/app/src/fx-host.mjs",
+    "docs/battle-theatre/app/src/fx3d/fire.mjs",
+    "docs/battle-theatre/app/docs/FX-HOST-CONTRACT.md",
+    "docs/battle-theatre/app/tests/d7-smoke-place.test.mjs"
+   ],
+   "after": {
+    "docs/battle-theatre/app/src/fx-host.mjs": "774f08016ca263985a594e364e3c729739780252a9bc9cb6fd9465ebd7b60d0d",
+    "docs/battle-theatre/app/src/fx3d/fire.mjs": "75edd6fd3beee0d7688a21c5f9f7555b7da94eba7cb5469f1e7211f5c85226cf",
+    "docs/battle-theatre/app/docs/FX-HOST-CONTRACT.md": "9cf2280745a9116cf5e8698ce86d843ee0c69eb16d222c399523c22f8e807a93",
+    "docs/battle-theatre/app/tests/d7-smoke-place.test.mjs": "63ce0a31ab8a74669fb55d8dbbfd5e883d3c816263c87dbe3596610f7d897f2d"
+   },
+   "bytes": 16155
+  }
+ ]
+}

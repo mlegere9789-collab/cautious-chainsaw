@@ -4,7 +4,7 @@
     python3 -I freeze_apply.py --root DIR            DRY RUN of every step in order (each step's own dry run; nothing is written)
     python3 -I freeze_apply.py --root DIR --apply    applies step by step; stops at the first step that fails (a step that fails writes nothing itself)
     python3 -I freeze_apply.py --root DIR --apply --from N      resume from step N (every step is idempotent: a second run says ALREADY)
-    python3 -I freeze_apply.py --root DIR --apply --from N --to M   only the steps N to M (e.g. --from 7.7 --to 7.7: the visual patches alone on a tree that has the earlier steps, or none of them: they touch files no other step touches)
+    python3 -I freeze_apply.py --root DIR --apply --from N --to M   only the steps N to M (e.g. --from 7.7 --to 7.8: the visual patches alone on a tree that has the earlier steps, or none of them: they touch files no other step touches)
 Never run it on the main checkout without a decision of the integrator: it writes keyed files.  --root defaults to the checkout this file sits in.
 
 Order and why (conflicts found in the rehearsal are in FREEZE-REHEARSAL.md):
@@ -24,6 +24,9 @@ Order and why (conflicts found in the rehearsal are in FREEZE-REHEARSAL.md):
                             (vegetation ground layer), D5 map labels wrapped, never cut inside a number, painted over the structure outlines, hospital badges moved off labels, D6 the crowd's far dab has the width of a man in three
                             tones, D7 the ground's detail octaves fade with the pixel footprint and the anisotropy asked for is the driver's maximum.  Code and their own tests only (docs/battle-theatre/app/src, render/prototype/src,
                             app/tests): no data file, so no derived file depends on them; they change the behaviour-cache key like every src edit of the freeze.  Before 8 only by convention (the builders do not read them).
+  7.8 visual-d7-smoke       the fifth visual patch (DEC-CIN16-VISUAL-6..8): the pale blotch of day-mass-ridge was the plume smoke of the three documented fires (Sherfy barn, Bliss barn and house) PLACED AT THE WORLD ORIGIN because the RenderHost has no `geo`;
+                            `fx-host.mjs` takes the terrain's own longitude/latitude conversion, `fx3d/fire.mjs` draws no fire that has no place.  Code, one doc line and its own test only (app/src, app/docs, app/tests); disjoint from 7.7; changes the
+                            behaviour-cache key like every src edit of the freeze.  Before 8 only by convention (the builders do not read it).
     (not in this script, not ready: R16-5 reconstructions, the Q05.5 register entries: FREEZE-REHEARSAL.md section 5; the R16-2 links are step 7.5 since 2026-12-24, the road conflicts step 6)
   8 derived                 the node builders of DERIVED, in that order (see the comment above it), then the checks of section 3 of FREEZE-REHEARSAL.md.
 """
@@ -66,6 +69,7 @@ def steps(root):
         (7.5, 'register-links (R16-2 register links, Q19.3 relations; code.diff, entries, data)', py + [b('register-links', 'apply_links.py'), '--root', root], [], HERE),
         (7.6, 'routes ledger rows: read-only check against the held texts', py + [b('routes', 'ledger_rows.py'), '--root', root, '--check'], 'readonly', HERE),
         (7.7, 'visual-d4-d7 (D4 seam blend, D5 labels, D6 far dab, D7 ground detail: code and tests)', py + [b('visual-d4-d7', 'apply_patch.py'), '--root', root], [], HERE),
+        (7.8, 'visual-d7-smoke (the documented fires at their own places, not at the world origin: code, one doc line, test)', py + [b('visual-d7-smoke', 'apply_patch.py'), '--root', root], [], HERE),
     ] + [(8, 'derived: ' + t, ([sys.executable, '-I'] if t.endswith('.py') else ['node']) + [os.path.join(root, 'docs', 'battle-theatre', 'app', 'tools', t)], None, root) for t in DERIVED]
 
 
