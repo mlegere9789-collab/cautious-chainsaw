@@ -1,0 +1,144 @@
+[
+ {
+  "id": "us-2c-2d3d:0418",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0418",
+   "unit_id": "us-2c-2d-1comass",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Sharp's rifles",
+      "weapon_id": "sharps_unspecified_pattern",
+      "share": "all",
+      "note": "the pattern (rifle or carbine) is not named",
+      "companies": "the Andrew Sharpshooters"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-10-27",
+   "source_id": "us-2c-2d3d:0012",
+   "report_id": null,
+   "offset": 434064,
+   "printed_page": 212,
+   "quote": "one company of the regiment was armed with Harper's Ferry rifles, calibre sixtynine, nine companies with Springfield rifles, calibre fifty-eight, and the Andrew Sharpshooters with Sharp's rifles.",
+   "note": "Ford (1898), 27 October 1862, the company attached to the 15th Massachusetts. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "as_of_basis": [
+    {
+     "day": "1862-10-27",
+     "offset": 434026,
+     "text": "October 27, a statement was made that one company of the regiment was armed with Harper's",
+     "context": {
+      "offset": 433470,
+      "text": "Surgeon Haven, writing October 12, 1862, says: 'We have lain"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0418",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "Quote reads \"calibre sixtynine\" where the layer reads \"sixty- nine\" (line-end hyphen) and the print has the compound hyphen (sixty-nine); the hyphen is dropped in the quote and the note does not say so (a changed token inside the quote; the number word is the Harper's Ferry calibre, not the Sharp's claim).",
+    "proposed_correction": "Quote \"sixty-nine\" (as printed and as line 0388 does for seventy-five) or add a note naming the normalisation of line-end hyphens.",
+    "source_passage_evidence": "Ford p. 212 text layer: \"calibre sixty- / nine companies\"; scan held (cu31924030906329.pdf) but the value does not depend on it."
+   }
+  ]
+ },
+ {
+  "id": "us-3c-2d:0190",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-2d:0190",
+   "unit_id": "us-3c-2d-carr-12nh",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "old French muskets, brought from Concord, captured on the blockade-running steamer \"Bermuda\"",
+      "weapon_id": null,
+      "share": "most",
+      "note": "carried until the exchange at Fort Corcoran"
+     },
+     {
+      "printed": "Springfield muskets and rifles",
+      "weapon_id": "springfield_model_unspecified",
+      "share": "most",
+      "note": "the rifles went to the right and left companies, C and F; the model is not stated",
+      "companies": "C and F (the rifles)"
+     }
+    ],
+    "exchange": "old French muskets for Springfield muskets and rifles (the rifles to Companies C and F)"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-10-06/1862-10-17",
+   "source_id": "us-3c-2d:0003",
+   "report_id": null,
+   "offset": 113162,
+   "quote": "the exchanging of the old French muskets, brought from Concord, and previously captured on the blockaderunning steamer \"Bermuda,\" for Springfield muskets and rifles; the latter being given to the right and left companies, C and F",
+   "note": "Bartlett, History of the Twelfth New Hampshire (1897), at Fort Corcoran with Whipple's division in the autumn of 1862 (the history gives no day for the exchange, which it places in 'the brief time the regiment remained at Fort Corcoran'; the regiment moved to near Fort Corcoran 'On the 6th' (October: the special order of the passage is dated October 1, 1862, p. 27) and left it by three o'clock on the morning of the 17th of October (p. 29), so the exchange fell between). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The start 6 October 1862 is 'the 6th' on which the regiment moved to near Fort Corcoran, printed about 1,400 characters before the quote, its month read from the special order dated October 1, 1862 printed about 2,300 characters before it; the end 17 October 1862 is printed in the text."
+   },
+   "printed_page": 28
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-2d:0190",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "Quote reads \"blockaderunning\" where the layer has \"blockade- / running\" (compound hyphen at a line end); hyphen dropped silently in the quote, note silent.",
+    "proposed_correction": "Quote \"blockade-running\" or note the line-end hyphen normalisation.",
+    "source_passage_evidence": "Bartlett p. 28 layer: \"captured on the blockade- running steamer \\\"Bermuda,\\\"\"; value (old French muskets exchanged for Springfield muskets and rifles, rifles to C and F; as_of 6-17 Oct 1862) verified against p. 27-29 text."
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0269",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0269",
+   "unit_id": "us-5c-1d-sweitzer-62pa",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "new Chasseur uniforms",
+      "item_id": null,
+      "share": "all",
+      "note": "the passage names the uniform as a whole, not a garment"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-12-21",
+   "source_id": "us-5c:0219",
+   "report_id": null,
+   "offset": 205820,
+   "quote": "Volunteers appeared for the first time in their new Chasseur uniforms, and were each presented with a stand oi colors.",
+   "note": "Parker (1887), of a review of the division in the winter of 1861-62 near Washington: \"The Sixty-second and Eighty-third Pennsylvania Volunteers appeared for the first time in their new Chasseur uniforms\" (a page heading of the book falls between \"Pennsylvania\" and \"Volunteers\" and is left out of the quote). The text prints \"Dec. 21, Porter's division ... were reviewed\" directly before the sentence; the year is not printed with the day and is read from the narrative (winter camp of 1861-62, Christmas 1861 described earlier, Secretary Cameron present), so the day is an inference and the line is inferred (the entries of Jan. 2 and Feb. 10 printed before it are out of order). Judson names the 83d's uniform \"that of the Chasseur de Vincennes\". The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0269",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "Quote keeps the text layer misprint \"stand oi colors\" (oi for of); the note names the omitted page heading but not this misprint; the scan of Parker (22d Mass.) is not held, so the print cannot be read here. Value, day (Dec. 21 printed; year read from the winter 1861-62 narrative) and tier are supported.",
+    "proposed_correction": "Add a note sentence naming the layer reading \"oi\" (print presumably \"of\") or mark the quote ocr_corrected once the scan is acquired.",
+    "source_passage_evidence": "Parker p. 102 (layer head \"0 2 TWENTY-SECOND MASSACHUSETTS INFANTRY\"): \"Dec. 21, Porter's division ... reviewed at Ball's Cross-roads ... The Sixty-second and Eighty-third Pennsylvania / Volunteers appeared for the first time in their new Chasseur uniforms, and were each presented with a stand oi colors.\" Judson p. 61 layer: \"The uniform was that of the Chasseur de Vincennes\" (OCR \"cle\")."
+   }
+  ]
+ }
+]
