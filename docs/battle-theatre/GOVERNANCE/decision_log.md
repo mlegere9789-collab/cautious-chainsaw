@@ -3900,3 +3900,23 @@ Record: horde/ws-kit/fp7/fix/APPLIED-SA-C-FIX.md, APPLIED-SA-C-FIX.jsonl, CHANGE
 ### DEC-SCANAPPLY2-B-FIX-SPACING. The quotes of the Ward lines keep the text layer's spacing before a colon, a semicolon and the raised mark of 'three hundred', with the print's setting named
 - Position taken under the delegation (reversible): the second reader asked for 'viz:', 'follows:', 'eagle;' and 'three·hundred' in 26 quotes. On the 300 dpi scan the colon and the semicolon stand after a thin gap narrower than a word space, and a small raised mark with a narrow gap on each side stands between 'three' and 'hundred'. An exact quote is the layer's text, and a correction against the scan is limited to digits, ordinals, number words and names, so the spacing and the mark cannot be corrected in the quote; the words are the same. The 27 lines now carry a note sentence naming the layer's spacing or mark and the print's, with a 300 dpi reading (note_readings scanapply2-b-ward-p204-three-hundred reworded; scanapply2-b-fix-ward-p157-follows, scanapply2-b-fix-ward-p25-eagle new). The note's earlier 'no space' between 'three' and 'hundred' is withdrawn. Record: fp7/fix/APPLIED-SA-B-FIX.md.
 - Basis: Law cl. 4, 7.
+
+## DEC-SCANAPPLY2-E-FIX (2026-12-24): fix pass on the batch-E lines of us-1c after the second reader; delegated, reversible; NOT owner decisions
+
+Lines us-1c:0244-0248, 0401, 0765 re-read on the held scans at 300 dpi (Davis leaves 41 and 45, Small leaves 154 and 131, Miller leaf 61). Record: fp7/fix/APPLIED-SA-E-FIX.{md,jsonl}, CHANGED-IDS-SA-E-FIX.json. Four findings reported, four confirmed on the print, none rejected.
+
+### DEC-SCANAPPLY2-E-FIX-FUNKSTOWN. us-1c:0248 note says what the entry prints
+- Position taken under the delegation (reversible): the p. 134 entry of 12 July reads 'Moved through Funkstown, and formed line of battle on the north side of Antietam Creek, facing Hagerstown at four P.M.'; the note states it and drops 'at Funkstown'. Quote, day, page and tier unchanged.
+- Basis: Law cl. 4, 7.
+
+### DEC-SCANAPPLY2-E-FIX-PRINTED. us-1c:0765 printed string is the quote's own words
+- Position taken under the delegation (reversible): value.items[0].printed is 'plant the regimental colors, around which the regiment had fought for some time with much obstinacy'; the clause 'the color-bearer retreated last' (printed in the caption after 'obliged to retreat') is named in the note as outside the line's claim. The quote was not extended.
+- Basis: Law cl. 4.
+
+### DEC-SCANAPPLY2-E-FIX-1S61. The as_of_basis strings of us-1c:0244-0247 stay the text layer's strings; the note says they carry the layer's misprint
+- Position taken under the delegation (reversible): the print has 1861 in the Herald heading (leaf 41) and in the opening of Chapter I (leaf 45). The checker finds as_of_basis text in the layer at the offset and keeps OCR errors, so correcting the strings would fail the check; the note now says the two strings are copied from the layer and carry '1S61'. Quotes and days unchanged.
+- Basis: Law cl. 4, 7.
+
+### DEC-SCANAPPLY2-E-FIX-TIER. us-1c:0401 lowered from documented to inferred
+- Position taken under the delegation (reversible): the quote says 'The regiment' and the unit is named only by the running head and the anchors; the file's other Small lines with that property (0065, 0248, 0316, 0465) are inferred. The values (281 men, 32 officers, 263 guns), page 111 and day 12 June are confirmed on the print and unchanged. us-1c:0399 (Maine at Gettysburg) was not touched; whether a generic 'the regiment numbered' quote with the unit from an anchor is documented is left for the owner or a later reader.
+- Basis: Law cl. 3, 4; gates never lowered, tiers lowered when the print does not carry the unit.
