@@ -6,7 +6,8 @@ build-claim-placement.mjs, sibling-rule.mjs, q456_lib.mjs); this script writes o
     python3 -I apply_patch.py [--root DIR] --apply    1. history/positions/positions_D.jsonl: appends the four ledger rows (Pendleton OR27-2-R428 p. 349 and Brown OR27-2-R468 pp. 456-458, one per reserve battalion;
                                                          read on the held OCR and accepted by the reader of this round: fidelity_check passed_full_read, with the words of the read in fidelity_note)
                                                       2. app/data/claim-curation.json: adds the key `road_conflicts` (CF-ROAD-2C-RESERVE, CF-ROAD-2C-JONES; indent 1, CRLF, final CRLF) and the two Pendleton claims to `approach_exclude`
-                                                      3. app/data/sibling-review.json: adds the keys `own_route_formations` (us-cav-3d, us-cav-art: the rule never draws them from a sibling road) and
+                                                      3. app/data/approach-review.json: removes the `for_owner` row of PD-2c-early-jones-05 (Jones' battalion is no open gap: its road is CF-ROAD-2C-JONES)
+                                                      4. app/data/sibling-review.json: adds the keys `own_route_formations` (us-cav-3d, us-cav-art: the rule never draws them from a sibling road) and
                                                          `nearest_formation_corroborated` (us-cav-1d: the one division whose single documented sub-formation record is corroborated by the division's own reports)
 Every step is idempotent (a second run says ALREADY) and refuses to write a file that does not serialise back to itself byte for byte (so no other line is rewritten). The derived files (placement-claims.json,
 claim-dispositions.json, sibling-approach.json, reconstructions.json, the audits, the notes) are rebuilt by the derived builders of freeze_apply.py step 7, not here."""
@@ -21,6 +22,8 @@ BT = os.path.join(ROOT, 'docs', 'battle-theatre')
 LEDGER = os.path.join(BT, 'history', 'positions', 'positions_D.jsonl')
 CURATION = os.path.join(BT, 'app', 'data', 'claim-curation.json')
 REVIEW = os.path.join(BT, 'app', 'data', 'sibling-review.json')
+APPROACH_REVIEW = os.path.join(BT, 'app', 'data', 'approach-review.json')
+FOR_OWNER_DONE = ['PD-2c-early-jones-05']          # a question for the owner that the road conflict now carries as a scenario (DEC-CIN16-ROADS-2): the claim is in CF-ROAD-2C-JONES with its page and words
 
 
 def load(name):
@@ -93,6 +96,20 @@ def main():
         for k in add:
             print('ADD      claim-curation.json approach_exclude %s' % k)
         jobs.append((CURATION, json.dumps(cdoc, indent=1, ensure_ascii=False).replace('\n', '\r\n') + '\r\n'))
+    # approach-review.json for_owner lists the claims that came closest and wait for an owner decision about an open gap (tests/claims.test.mjs: each names a unit with open leaves under it); Jones' battalion is no open gap now
+    raw = open(APPROACH_REVIEW, 'rb').read().decode('utf-8')
+    adoc = json.loads(raw)
+    if json.dumps(adoc, indent=1, ensure_ascii=False).replace('\n', '\r\n') + '\r\n' != raw:
+        print('PROBLEM  approach-review.json does not serialise back to itself (indent 1, CRLF, final CRLF)')
+        rc = 1
+    else:
+        gone = [o for o in adoc['for_owner'] if o['claim'] in FOR_OWNER_DONE]
+        if gone and not rc:
+            adoc['for_owner'] = [o for o in adoc['for_owner'] if o['claim'] not in FOR_OWNER_DONE]
+            jobs.append((APPROACH_REVIEW, json.dumps(adoc, indent=1, ensure_ascii=False).replace('\n', '\r\n') + '\r\n'))
+            print('REMOVE   approach-review.json for_owner %s' % ', '.join(o['claim'] for o in gone))
+        elif not gone:
+            print('ALREADY  approach-review.json for_owner has none of %s' % ', '.join(FOR_OWNER_DONE))
     keys = load('sibling-review.keys.json')                  # two keys of one file: the second reads what the first would write
     raw = open(REVIEW, 'rb').read().decode('utf-8')
     doc = json.loads(raw)
