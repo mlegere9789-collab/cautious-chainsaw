@@ -180,16 +180,19 @@ test('the register table equals counts recomputed from registry.json, and the re
   const s = html('sources');
   assert.ok(s.includes(E.length.toLocaleString('en-US')));
   assert.ok(s.includes(String(by((e) => e.entry_kind).non_or)));
-  assert.ok(s.includes(String(status['NOT-VERIFIED'])));
+  assert.ok(s.includes(String(status['NOT-VERIFIED'] || 0)));      // no entry is NOT-VERIFIED any more: the count is 0, not undefined
   assert.ok(s.includes(String(E.filter((e) => e.counts_as_writing_piece).length)));
   assert.ok(s.includes(String(E.filter((e) => e.verification?.verifiers?.length >= 2).length)));
   const md = read('docs/historian/sources-v2/QC-REPORT.md');
   for (const [k, v] of Object.entries(status)) assert.match(md, new RegExp(`^${k}\\s+${v}\\s*$`, 'm'), k);
 });
-test('time anchors: the pages say none is reviewed exactly when none is', () => {
-  const a = readJson('data-src/time/time_anchors.json').anchors;
-  assert.ok(a.every((x) => x.state === 'proposed'), 'if this fails a reviewer has signed something: the pages must be rewritten');
-  assert.ok(html('sources').includes(`All ${a.length} proposed time anchors are unreviewed`));
+test('time anchors: the pages say none is signed by a historian exactly when none is, and give the counts of the file (DEC-REGRESS-3)', () => {
+  const a = readJson('data-src/time/time_anchors.json').anchors, n = (st) => a.filter((x) => x.state === st).length;
+  assert.equal(n('signed'), 0, 'if this fails a reviewer has signed something: the pages must be rewritten');
+  assert.ok(a.every((x) => ['proposed', 'reviewed', 'contested'].includes(x.state)));
+  assert.ok(a.every((x) => !x.decision || /^ADJ-\d{4}-\d{2}-\d{2}$/.test(x.decision)), 'a decision by a named person is not the toolchain adjudication: the pages must be rewritten');
+  assert.ok(html('sources').includes(`None of the ${a.length} time anchors has been signed by a historian: ${n('reviewed')} were re-examined against the sources and are marked reviewed, ${n('contested')} are contested`));
+  assert.ok(html('sources').includes(`${n('proposed')} are only proposed`));
   assert.ok(html('faq').includes(`none of which has been checked by a historian yet`));
 });
 test('the works list on Sources is the Help dialog list of release R1c', () => {

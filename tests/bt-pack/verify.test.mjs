@@ -62,7 +62,7 @@ test('left-out paths: a dist that carries a file of EXCLUDE or of the work folde
   assert.ok(EXCLUDE.some(e => e.path === 'rosters/data2/qa'), 'the real list holds the rule for the work folder of the roster sample');
   const p = build('lo'), c = checkLeftOut(p.out); assert.deepEqual(c.problems, []); assert.equal(c.ok, true); assert.equal(c.rules, EXCLUDE.length);
   const ok = b => { assert.match(b, /none of the \d+ paths the build leaves out on purpose \(work folders such as `rosters\/data2\/qa`\) ships ok;/); return b; }; ok(renderStagingBlock({ dist: p.out, zip: p.zip }));
-  for (const f of ['rosters/data2/qa/stats.json', 'rosters/data2/qa/pages/p1.verdict.json', 'app/data/fx3d/GAPS.json']) {
+  for (const f of ['rosters/data2/qa/stats.json', 'rosters/data2/qa/pages/p1.verdict.json', 'app/data/audio3d/gaps.json']) {
     const abs = path.join(p.out, f); fs.mkdirSync(path.dirname(abs), { recursive: true }); fs.writeFileSync(abs, '{}'); const r = checkLeftOut(p.out); assert.equal(r.ok, false, f); assert.deepEqual(r.problems, ['a path the build leaves out on purpose ships: ' + f]);
     assert.match(renderStagingBlock({ dist: p.out, zip: p.zip }), /\) ships FAILED;/, 'the Current build block says so: ' + f); fs.rmSync(abs); }
   fs.rmSync(path.join(p.out, 'rosters/data2/qa'), { recursive: true, force: true }); assert.deepEqual(checkLeftOut(p.out).problems, [], 'the files are gone again');
@@ -232,7 +232,7 @@ test('look ahead: the copy audit of today over the roster data and the data file
   put('rosters/data2/INDEX.json', '{"about": "Built from the unit files under data2/ by pipeline2/build_index.py."}\n');                                    // a hit (says how it was made)
   put('rosters/data2/units.json', '{"generated": "2026-11-04", "units": []}\n');                                                                       // the publication filter's member: not counted
   put('rosters/data2/union/nh/5th.jsonl.gz', zlib.gzipSync('{"f":"roster2/2","u":"u-nh-5th"}\n[218,"Mansfield, Claude.","","Co. I",12]\n'));           // a printed given name: data
-  put('rosters/data2/confederate/nc/2nd.jsonl.gz', zlib.gzipSync('{"f":"roster2/2","u":"u-nc-2"}\n[40,"Walker, Jesse AI.","","e. June 18th, \'61.",22]\n')); // two capital letters standing alone: a hit
+  put('rosters/data2/confederate/nc/2nd.jsonl.gz', zlib.gzipSync('{"f":"roster2/2","u":"u-nc-2"}\n[40,"Walker, Jesse","","e. June 18th, \'61. AI.",22]\n')); // two capital letters standing alone in the remarks: a hit (in the name field they are OCR data, DEC-REGRESS-1)
   put('app/data/never-loaded.json', '{"note":"read by shard terrain-1"}\n');                                                                           // no page loads it: a hit that does not count for this build
   put('app/data/also-never-loaded.json', '{"plain":"history"}\n');
   const p = { root, ...pack({ root, cfg: FIXTURE_CFG, out: path.join(tmp, 'la/dist'), zipDir: path.join(tmp, 'la') }) }; assert.ok(!fs.existsSync(path.join(p.out, 'rosters/data2/INDEX.json')), 'the roster data is not in this build'); assert.equal(p.audit.length, 0);

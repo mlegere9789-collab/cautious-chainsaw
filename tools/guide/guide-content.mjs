@@ -109,7 +109,7 @@ ${T({ caption: 'Examples (add them to the address of the map)', headers: ['Endin
 <p>The map plays as a time-lapse. It covers quiet stretches faster and the fighting more slowly, so one moment is not a fixed number of minutes.</p>
 <ul>
 <li data-source="${F}#ticks.time_model">The map has <span>${n('ticks.total')}</span> moments. The data files declare that each moment is five minutes; an audit measured that declaration as wrong.</li>
-<li data-source="data-src/time/time_anchors.json#anchors">The clock the project proposes rests on ${anchors.total} time anchors. All ${anchors.proposed} are unreviewed: no historian has checked them yet.</li>
+<li data-source="data-src/time/time_anchors.json#anchors">The clock the project proposes rests on ${anchors.total} time anchors. No historian has checked them yet: ${anchors.reviewed} are marked reviewed (re-examined against the sources), ${anchors.contested} contested where the sources disagree and ${anchors.proposed} only proposed.</li>
 <li data-source="${NOTES}">Release R1c changes only the date. Times can be hours off in places. Use the order of events, and the text of a story, rather than the clock.</li>
 <li>Times are approximate. Sources disagree by half an hour or more, and the map plays as a time-lapse.</li>
 </ul>

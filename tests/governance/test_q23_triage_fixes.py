@@ -162,7 +162,9 @@ class RegisterMarking(unittest.TestCase):
     def test_the_product_does_print_the_row_total_so_the_statement_of_absence_must_not_return(self):
         # pins the fact the statement contradicted: the Events panel and the About panel print the number of rows
         src = read('docs', 'battle-theatre', 'app', 'src', 'ui', 'panels.mjs')
-        self.assertRegex(src, r'\$\{th\.timeline\.length\}')
+        # DEC-REGRESS-5 (2026-12-24): since the plan-row count of EG-0006 the count is printed through the helpers of ui/tl-elements.mjs (rowCounts(th.timeline) -> rowCountNote / rowCountAbout), no longer as a bare ${th.timeline.length}
+        self.assertRegex(src, r'rowCountNote\(RC, regLink\)')
+        self.assertRegex(src, r'rowCountAbout\(rowCounts\(th\.timeline\)\)')
 
 
 class WrapperIsNotAMember(unittest.TestCase):

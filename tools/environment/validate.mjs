@@ -82,6 +82,13 @@ export async function validateAstroByDay(data, opts = {}) {
     if (Math.abs(day.moon.illumination_noon_est_pct - day.moon.cross_check.usno_fracillum_pct) > 0.51) err(`${day.date}: illumination ${day.moon.illumination_noon_est_pct}% differs from USNO's ${day.moon.cross_check.usno_fracillum_pct}% by more than rounding`);
     const el = C.elongationB(noonLmt);
     if (Math.abs(((el - day.moon.ecliptic_elongation_noon_lmt_deg + 540) % 360) - 180) > 0.3) err(`${day.date}: moon elongation ${day.moon.ecliptic_elongation_noon_lmt_deg} but the independent implementation gives ${el.toFixed(2)}`);
+    // DEC-REGRESS-4 (2026-12-24; VERIFY-A1, A2): the weekday is the calendar's, and the phase name is the principal phase of the LMT day if there is one, else the octant of the independently computed elongation
+    if (day.weekday !== K.weekdayOf(day.date)) err(`${day.date}: weekday ${day.weekday} but the calendar says ${K.weekdayOf(day.date)}`);
+    {
+      const principalToday = C.principalPhasesB(Date.UTC(1863, 5, 10), Date.UTC(1863, 6, 20)).find((x) => K.clockFields(x.utMs, K.LMT_OFFSET_MS).date === day.date);
+      const wantName = principalToday ? principalToday.phase : ['Waxing Crescent', 'Waxing Gibbous', 'Waning Gibbous', 'Waning Crescent'][Math.floor((((el % 360) + 360) % 360) / 90) % 4];
+      if (day.moon.phase_name !== wantName) err(`${day.date}: moon phase name "${day.moon.phase_name}" but the principal phases and the independent elongation (${el.toFixed(1)} deg) give "${wantName}"`);
+    }
     // day length
     const sr = Date.parse(day.sun.sunrise.utc), ss = Date.parse(day.sun.sunset.utc);
     if (Math.abs((ss - sr) / 60000 - day.day_length_min) > 0.1) err(`${day.date}: day_length_min ${day.day_length_min} but sunset minus sunrise is ${((ss - sr) / 60000).toFixed(1)}`);
@@ -110,6 +117,29 @@ export async function validateAstroByDay(data, opts = {}) {
     const all = parseNasa1863(htmlToText(readCached(r.file)));
     for (const p of data.principal_phases) { const n = all.find((x) => x.phase === p.phase && Math.abs(x.utMs - Date.parse(p.utc)) < 86400000); if (!n || n.text !== p.cross_check.nasa_text) err(`phase ${p.phase}: the cached NASA table says ${n ? n.text : 'nothing'} but the data records ${p.cross_check.nasa_text}`); }
   } catch (e) { if (e.name !== 'NotCachedError') throw e; if (opts.requireCache) err('NASA phases page not cached and --require-cache is set'); }
+  // DEC-REGRESS-4 (VERIFY-A3): the pitch checks are recomputed from the days of the file, not trusted: each check's `computed` text must equal the text the recomputation gives, and the numbers of its claim must be the ones computed
+  {
+    const dayOf = (date) => (data.days || []).find((x) => x.date === date), d2 = dayOf('1863-07-02'), d3 = dayOf('1863-07-03');
+    const hm = (x) => { const [h, m] = x.split(':').map(Number); return h * 60 + m; };
+    const full = (data.principal_phases || []).find((x) => x.phase === 'Full Moon' && x.lmt_date === '1863-07-01');
+    const shift = K.EST_MINUS_LMT_MIN.toFixed(2);
+    const expect = {};
+    const present = (...vs) => vs.every((v) => v && !v.absent);      // a seeded or real absence is reported by the event checks above
+    if (d2 && present(d2.sun.sunrise, d2.sun.sunset, d2.sun.civil_dusk, d2.moon.moonrise)) {
+      expect.P1 = { computed: `sunrise ${d2.sun.sunrise.lmt} LMT / ${d2.sun.sunrise.est} EST; sunset ${d2.sun.sunset.lmt} LMT / ${d2.sun.sunset.est} EST; civil dusk ${d2.sun.civil_dusk.lmt} LMT`, claim: [d2.sun.sunrise.lmt, d2.sun.sunset.lmt, d2.sun.sunrise.est, d2.sun.sunset.est, d2.sun.civil_dusk.lmt] };
+      expect.P2 = { computed: `moonrise ${d2.moon.moonrise.lmt} LMT / ${d2.moon.moonrise.est} EST; illumination at noon ${d2.moon.illumination_noon_lmt_pct.toFixed(1)}%`, claim: [d2.moon.moonrise.lmt, d2.moon.moonrise.est] };
+      expect.P3 = { computed: `${hm(d2.moon.moonrise.lmt) - hm(d2.sun.sunset.lmt)} min (rounded clock times)`, claim: [String(hm(d2.moon.moonrise.lmt) - hm(d2.sun.sunset.lmt))] };
+    }
+    if (d3 && d3.moon) expect.P4 = { computed: `${d3.moon.illumination_noon_lmt_pct.toFixed(1)}% at noon LMT`, claim: [String(Math.round(d3.moon.illumination_noon_lmt_pct))] };
+    if (full) expect.P5 = { computed: `${full.utc} (${full.est} EST, ${full.lmt} LMT)`, claim: [full.utc.slice(11, 16), full.est] };
+    expect.P6 = { computed: `${shift} min (77.2311 W / 15 = 5.14874 h; 5.14874 h - 5 h = ${shift} min)`, claim: [Number(shift).toFixed(1)] };
+    for (const p of data.pitch_checks || []) {
+      const e = expect[p.id];
+      if (!e) { warnings.push(`pitch check ${p.id}: no recomputation is defined for it`); continue; }
+      if (p.computed !== e.computed) err(`pitch check ${p.id}: the recorded computed text "${p.computed}" differs from the recomputed "${e.computed}"`);
+      for (const n of e.claim) if (!String(p.claim).includes(n)) err(`pitch check ${p.id}: the claim "${p.claim}" does not carry the recomputed value ${n}`);
+    }
+  }
   for (const p of data.pitch_checks || []) if (!p.agrees) err(`pitch check ${p.id} ("${p.claim}") is recorded as disagreeing with the computed values`);
   // summary
   const s = data.cross_check_summary;
@@ -267,6 +297,16 @@ export async function validateWeather(data, opts = {}) {
   for (const o of data.observations || []) {
     const q = quotes[o.quote];
     if (!q) { err(`${o.id}: unknown quote ${o.quote}`); continue; }
+    // DEC-REGRESS-4 (2026-12-24; VERIFY-W1..W5): an observation and its quote carry one date (the date its id names); a wind direction is the direction its words print; a temperature is in degrees Fahrenheit
+    { const idDate = /^W-(\d{4}-\d{2}-\d{2})-/.exec(o.id);
+      if (idDate && idDate[1] !== o.date) err(`${o.id}: dated ${o.date} but its id names ${idDate[1]}`);
+      if (q.source === 'jacobs-notes-1864' && q.date && q.date !== o.date) err(`${o.id}: dated ${o.date} but its quote ${q.id} is dated ${q.date}`);
+      if (o.element === 'wind_direction' && typeof o.value === 'string') {
+        const words = o.value_text || '';
+        if (words && !keyOf(q.text).includes(keyOf(words))) err(`${o.id}: value_text "${words}" is not in its quote ${q.id}`);
+        if (/\b[NSEW]\./.test(words) && !keyOf(words).includes(keyOf(o.value))) err(`${o.id}: wind direction ${o.value} but the printed words "${words}" give another`);
+      }
+      if (o.element === 'temperature' && o.unit_inferred !== 'degrees Fahrenheit') err(`${o.id}: a temperature must be in degrees Fahrenheit (the table prints no unit), not "${o.unit_inferred}"`); }
     if (o.element === 'wind_speed' && o.date === '1863-07-03') err(`${o.id}: there is no wind-speed figure for July 3 in the article`);
     if (o.badge === 'Measured' && !MEASURED_ELEMENTS.has(o.element)) err(`${o.id}: badge Measured is only for instrument readings (temperature, rain gauge), not ${o.element}`);
     if (o.badge === 'Contested') {
@@ -311,9 +351,32 @@ export async function validateWeather(data, opts = {}) {
   for (const d of data.days || []) {
     for (const [slot, t] of Object.entries(d.temperature_F || {})) { const o = obsById[`W-${d.date}-temp-${slot}`]; if (!o || o.value !== t.value) err(`day ${d.date} ${slot}: ${t.value} does not match the observation`); }
   }
+  // DEC-REGRESS-4 (VERIFY-W4, W6..W10): the contested block repeats what its observation holds; a weekday is the calendar's; rights and page of a source do not exceed what was seen
+  for (const c of data.contested || []) {
+    if (c.observation === undefined) continue;      // a contested statement that is not about one observation (C-morning-jul2) holds its own witnesses
+    const o = obsById[c.observation];
+    if (!o) { err(`contested ${c.id}: unknown observation ${c.observation}`); continue; }
+    for (const cv of c.values || []) for (const src of cv.sources || []) {
+      const entry = (o.values || []).find((x) => x.source_witness === src);
+      if (!entry) err(`contested ${c.id}: source ${src} has no reading in ${o.id}`);
+      else if (entry.value !== cv.value) err(`contested ${c.id}: ${src} says ${cv.value} but ${o.id} holds ${entry.value}`);
+    }
+  }
+  for (const d of data.days || []) if (d.weekday !== K.weekdayOf(d.date)) err(`day ${d.date}: weekday ${d.weekday} but the calendar says ${K.weekdayOf(d.date)}`);
+  for (const sc of data.sources || []) {
+    if (sc.tier === 'A1') {
+      if (!(Number.isInteger(sc.imprint_year) && sc.imprint_year < 1931)) err(`source ${sc.id}: tier A1 is public domain by imprint year before 1931, but imprint_year is ${sc.imprint_year}`);
+      if (!/public domain/i.test(sc.rights || '') || /\bin copyright\b/i.test(sc.rights || '')) err(`source ${sc.id}: tier A1 needs a public-domain rights basis, got "${sc.rights}"`);
+    }
+    if (sc.scan_search && /no (?:other )?scan was located/i.test(sc.scan_search) && sc.page !== undefined && !/^UNKNOWN/.test(String(sc.page))) err(`source ${sc.id}: a page is recorded ("${sc.page}") although its own scan search says no scan was located`);
+  }
   // pitch checks and warnings
   const pc = Object.fromEntries((data.pitch_checks || []).map((p) => [p.id, p]));
   for (const id of ['PC1', 'PC2', 'PC3', 'PC4', 'PC5', 'PC6', 'PC7', 'PC8', 'PC9']) if (!pc[id]) err(`pitch check ${id} is missing`);
+  if (pc.PC1) {      // recomputed from the observations of July 2 (VERIFY-W11)
+    const m = /readings of (\d+), (\d+) and (\d+) degrees/.exec(pc.PC1.claim || ''), got = ['7am', '2pm', '9pm'].map((sl) => (obsById[`W-1863-07-02-temp-${sl}`] || {}).value);
+    if (m && pc.PC1.agrees !== (got.every((v, i) => v === Number(m[i + 1])))) err(`PC1: the claim says ${m.slice(1).join(', ')}, the observations give ${got.join(', ')}, so agrees must be ${got.every((v, i) => v === Number(m[i + 1]))}`);
+  }
   if (pc.PC7 && (pc.PC7.agrees !== false || !pc.PC7.correction)) err('PC7 (wind on July 3) must be recorded as NOT agreeing, with the correction');
   if (pc.PC9 && pc.PC9.agrees !== false) err('PC9 (source of the numbers) must be recorded as NOT agreeing');
   const t = (data.observations || []).filter((o) => o.element === 'temperature');
