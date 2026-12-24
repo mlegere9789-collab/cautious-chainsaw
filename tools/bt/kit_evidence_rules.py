@@ -152,7 +152,7 @@ ADVISORY = ('GAP_SEARCH_ALL_SOURCES', 'ASOF_NOTE_DAY_ONLY')     # QUOTE_NAMES_UN
 
 ADVISORY = ADVISORY + ('CONTEXT_DAYTOKEN_MISREAD', 'CONTEXT_FIGURE_MISREAD')     # QC 24 part B: a dateline context cannot be corrected, only quoted for its month and year (DEC-QC24B-CONTEXTQUOTE)
 ADVISORY = ADVISORY + ('FP8B_ENGAGED_NOT_CARRIED',)     # FP8 lane B: us-art-corps:0278 (a line of another lane) holds the one hit; the coordinator promotes it by emptying FP8B_WARNING_CODES and this entry
-ADVISORY = ADVISORY + ('FP8C_NEGATIVE_UNSOURCED', 'FP8C_COLUMN_ORDER_STOCK', 'FP8C_WAIVER_QUOTE_UNPRINTED')          # FP8 lane C: hits in groups of other lanes (cs-cav, cs-art-2c) stand until that lane has rewritten them (fp8/fix/FAMILIES-OTHER-C.json)
+ADVISORY = ADVISORY + ('FP8C_NEGATIVE_UNSOURCED', 'FP8C_WAIVER_QUOTE_UNPRINTED')          # FP8 lane C: hits in groups of other lanes (cs-cav, cs-art-2c) stand until that lane has rewritten them (fp8/fix/FAMILIES-OTHER-C.json)
 # FP7 lane R (DEC-FP7R-PROMOTE): FP6P_MISPRINT_TOKEN_SILENT, FP7P_REPORT_UNIT_UNDESIGNATED, FP6E3_PRINTED_NOT_IN_QUOTE, FP7F2_SAME_ROW_LAYER_SILENT, FP7F2_QUOTE_MARK_SILENT, FP2F1_SIBLING_ROW_SILENT and
 # FP7F3_NAME_QUOTE_NO_IMAGE_READ are promoted to error: the 26 groups hold no hit of them (fp7/fix/APPLIED-R.md). The warnings that stay are by design (ASOF_NOTE_DAY_ONLY, GAP_SEARCH_ALL_SOURCES, CONTEXT_DAYTOKEN_MISREAD, CONTEXT_FIGURE_MISREAD).
 # FP2 lane R: SCAN_HELD_CLAIMED_UNHELD (FP1 lane A), VALUE_PRINTED_LAYER_MISPRINT (lane G), FP1H_EARLY_WAIVER_ONLY_DAY (lane H), SCAN_HELD_WAIVER_FALSE and TIME_OF_DAY_NOTE_VS_BASIS (lane C) are promoted to error: the 26 groups hold no hit of them (fp2/fix/APPLIED-R.md, DEC-FP2R-PROMOTE)
