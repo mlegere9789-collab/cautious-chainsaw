@@ -3787,3 +3787,19 @@ Evidence: round16/staging/ledger-scan-read.jsonl (one line per row: scan file an
 ### DEC-SCANAPPLY2-A-TIERS. No tier of the Curtis lines changes
 - Position taken under the delegation (reversible): the print supports each claim as the lines had it; the thirteen inferred lines stay inferred (brigade-wide statements, days read from a neighbouring sentence, catalogue items that add trim the print does not state); us-1c:0237 stays documented (its anchors name the brigade and the day). Source conflicts: none arise.
 - Basis: Law cl. 4, 6.
+
+### DEC-SCANAPPLY2-D-PAGES. Thirteen lines of Lewis, Hard, Kidd and Robertson gain their printed page from the scans acquired on 2026-12-24
+- Position taken under the delegation (reversible): us-art-corps:0292-0296 (p. 179), 0365 and 0366 (p. 224), 0367 (p. 151), us-cav:0250 (p. 210), 0255 (p. 179), 0296 (p. 585), 0300 (p. 243) and army-hq:0168 (p. 59) carry printed_page, each read as the folio of a 300 dpi render viewed whole (pdf leaves 211, 256, 181, 266, 231, 597, 235, 91). Edition cautions of the acquisition report were checked: the four scans carry the pagination of the books the sources name (Lewis 1892, Hard 1868, Kidd 1908, Robertson 1882); the local text of Lewis is another digitisation of the same book and agrees on the pages whose anchors were checked.
+- Basis: Law cl. 4, 7; DEC-FP3Z-PAGES.
+
+### DEC-SCANAPPLY2-D-LEWIS7. The Second Rhode Island lost 7 men on p. 224 of Lewis; the note no longer rests on the layer's unreadable figure
+- Position taken under the delegation (reversible): us-art-corps:0365 and 0366 said that the figure was unreadable in the text. The scan (note reading sa2d-lewis-p224, 300 dpi crop) prints 'losing but 7 men'; the quote ('Batteries C and G, although engaged, had no loss.') is unchanged and so are the value, the tier (inferred) and the day range.
+- Basis: Law cl. 4.
+
+### DEC-SCANAPPLY2-D-LAYERNOTES. Notes that rested on the text layer or on a reading the page does not print are rewritten to the print
+- Position taken under the delegation (reversible): us-cav:0296 (the sentence that the text layers of two scans print the same figures is replaced by the scan's figures, note reading sa2d-michigan-p585: 80 men, 11 officers, out of 300, p. 585); us-cav:0250 ('rejoined' is not printed: Kidd and Storrs rode into the camp of the regiment on an October morning); us-cav:0255 (the day, the month by context and the dismounted fight are on p. 178); us-cav:0300 (the squadron 'moved rapidly', it did not 'charge'; the day 9 June is printed on p. 267); army-hq:0168 (the line-end break after 'green-'). No quote, value, tier or day of these lines changed.
+- Basis: Law cl. 4; DEC-QC24A-SCANNOTE.
+
+### DEC-SCANAPPLY2-D-NOCROPS. No image_read and no crop-table entry in batch D
+- Position taken under the delegation (reversible): all thirteen quotes equal the print, so none carries image_read and qc26/CROPTOKENS.json and qc27/CROPTOKENS2.json are untouched; the two note readings added to digit-scan-record.json (sa2d-lewis-p224, sa2d-michigan-p585) carry their crops in digit-reads/ and state the figures the notes name.
+- Basis: Law cl. 4, 7.
