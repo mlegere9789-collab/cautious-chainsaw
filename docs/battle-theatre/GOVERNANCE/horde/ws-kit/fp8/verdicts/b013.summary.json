@@ -1,0 +1,43 @@
+{
+ "batch": "b013",
+ "snapshot": "05c320ce8c2baca7ced575e1a8b372ede0a5e20d",
+ "lines": 68,
+ "ok": 55,
+ "defect": 2,
+ "borderline": 6,
+ "unreadable": 5,
+ "defect_ids": [
+  "us-1c:0514",
+  "us-2c-1d:0463"
+ ],
+ "borderline_ids": [
+  "cs-rodes:0266",
+  "us-12c:0192",
+  "us-1c:0225",
+  "us-1c:0228",
+  "us-2c-1d:0333",
+  "us-2c-1d:0338"
+ ],
+ "unreadable_ids": [
+  "cs-pender:0197",
+  "cs-pender:0198",
+  "us-1c:0254",
+  "us-1c:0779",
+  "us-2c-2d3d:0565"
+ ],
+ "classes": {
+  "substantive": [],
+  "fidelity_gap": [
+   "us-1c:0514",
+   "us-2c-1d:0463",
+   "us-1c:0225",
+   "us-1c:0228",
+   "cs-rodes:0266",
+   "us-12c:0192",
+   "us-2c-1d:0333",
+   "us-2c-1d:0338"
+  ]
+ },
+ "unreadable_reason": "scan not held, text layer the only witness: us-1c:0254 (A. P. Smith 76th NY, scanless), cs-pender:0197 and 0198 (Chronicling America OCR/ALTO only, no page image held), us-1c:0779 (Vermont roster 1892), us-2c-2d3d:0565 (Seville 1884, archive host refused); in each the layer reads consistently with the line",
+ "method": "each line read against the held scan page (300 dpi crops for digits, dates, names, ordinals and roll rows; 90-130 dpi page renders for page folios and quotes), layer context at the offset, and note sentences checked against held text and OR27-1 (or27_find); sums checked (Vautier 7773, Benedict 3,901, Bates 93, Stewart 243 vs 241, Georg table). Class of the two defects: layer misprint kept in a quote with a note that names only part of it (us-1c:0514) and rank_printed not as the quote prints it (us-2c-1d:0463); no substantive fault (value, tier, day, unit, page) found"
+}
