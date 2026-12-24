@@ -4485,3 +4485,21 @@ Lines army-hq:0136, us-2c-2d3d:0354 (reader findings) and army-hq:0135, us-2c-1d
 - Context: a second reader found the shared note sentence of cs-art-1c:0140 to 0156 false in position: it said the dateline 'Camp at Bunker Hill, Va., July 19, 1863' stands above the title over W. M. Owen's name. On the 300 dpi print of p. 262 (pdf page 306) the signature line 'Wm. Miller, Owen, Adjutant First Corps Artillery.' is at the head of the page and the dateline is printed under it, above the title.
 - Position taken under the delegation (reversible): the 17 notes now say the dateline is printed under that signature line (which follows the table of guns of p. 261) and above the title, and is not the title's day (25 July); note reading fp10sbefix-cs-art-1c-0140-p262-dateline records the print with a 300 dpi crop. No quote, page, value, tier or as_of changed. The defect is confirmed on the scan; none rejected.
 - Basis: Law cl. 4, 7.
+
+### DEC-SCANAPPLYB-F-PAGES. cs-cav, cs-heth and cs-rodes: the lines of the newly held volumes carry their printed pages, read on the scans
+- Context: the acquisition lane held Clark vol. 1 and vol. V, Beale, Goldsborough and Thomas (Doles-Cook) (ACQUIRE-2026-12-24-B.md section B); 16 lines were page-null or said 'scan not held'.
+- Position taken under the delegation (reversible): each line was read on a 300 dpi render of its page, the printed folio read on the image (not the leaf number); the quotes, anchors and every figure, name and ordinal of the notes were compared with the print. printed_page set for cs-cav:0166, 0167 (425), 0175, 0180, 0183, 0186 (424), 0191 (423), 0194 (425), 0205 (60), 0255 (15), 0267 (284), 0268 (285), cs-heth:0199 (120), cs-rodes:0288 (96, found on the roll leaf: leaf 140 of the scan, not the Doles biography of leaf 69). 'Scan not held' sentences of cs-cav:0175, 0180, 0296 and cs-heth:0199 replaced by the reading. Record: fp10/fix/APPLIED-SB-F.md and .jsonl.
+- Basis: Law cl. 1, 4.
+
+### DEC-SCANAPPLYB-F-NOTEREAD. Scan readings that the notes state are recorded with their 300 dpi crops
+- Position taken under the delegation (reversible): 17 note readings scanapplyb-f-* (digit-scan-record.json note_readings, crops in digit-reads/) carry what each note says the page prints (Harmon; the old-style 1 of 1st and of 18th; range for rantje; the em dash; the worn figures of Clark vol. V p. 120; the dotted leader and the 1863 of Freeman's entry). No quote was corrected, so no image_read and no entry in qc26/CROPTOKENS.json or qc27/CROPTOKENS2.json.
+- Basis: Law cl. 4 (DEC-FP9FIX-NOTEREAD).
+
+### DEC-SCANAPPLYB-F-ASOF. cs-cav:0267: the day of the Potomac crossing is printed (18 June), the window starts there
+- Context: the line dated the Shippensburg halt of Goldsborough's battery 15 to 30 June 1863 and said that the crossing day was damaged in the layer ('[8th of June') and was not used.
+- Position taken under the delegation (reversible): the scan prints 'The battery crossed the Potomac on the 18th of June, and that day joined Jenkins' (p. 284), after which the narrative goes to Greencastle and Shippensburg; as_of is 1863-06-18/1863-06-30 (the end is the month edge as before), the waiver of ASOF_ENDPOINT and the note carry the printed day, tier stays inferred. The book's dates are carried as printed and not reconciled with other accounts of Jenkins' march (no source conflict is picked or hidden).
+- Basis: Law cl. 4, 7.
+
+### DEC-SCANAPPLYB-F-UNREADABLE. cs-rodes:0286 and the derived lines stay unread
+- Position taken under the delegation (reversible): cs-rodes:0286 cites the Evening Star of 7 July 1863 p. 2 (Chronicling America, not an Internet Archive item); the acquisition lane's lookups returned nothing and are recorded as failed (acquired-scans.json). The line keeps printed_page null and its tier (inferred); no page is guessed. cs-cav:0212 and 0239 are derived sums with no source scan.
+- Basis: Law cl. 3, 4 (a failed lookup is recorded as failed).
