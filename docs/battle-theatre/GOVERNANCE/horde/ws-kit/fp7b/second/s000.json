@@ -1,0 +1,1035 @@
+[
+ {
+  "id": "us-1c:0288",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0288",
+   "unit_id": "us-1c-3d-stone-150pa",
+   "field": "detachment",
+   "value": {
+    "companies_absent": [
+     "K"
+    ],
+    "companies_present": 9,
+    "strength_includes_detachment": false,
+    "detail": "Company K was the guard of the President at the Soldiers' Home; the regiment took only nine companies to the field"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "FOX-1889",
+   "part": null,
+   "report_id": "FOX-S130",
+   "printed_page": 304,
+   "offset": 1124696,
+   "quote": "Company K was stationed at the Soldier's Home, Mr. Lincoln's summer residence, where it remained on duty as a body-guard to the President during its entire term of service, the One Hundred and Fiftieth, consequently, taking only nine companies to the field",
+   "note": "Fox: Company K was stationed at the Soldiers' Home as body-guard to the President during the regiment's whole term. The quote does not state the day; as_of is the span of the battle, 1 to 3 July 1863. Tier inferred (DEC-FP7P-DAYSTATED): the quote prints no day and no battle (it speaks of the regiment's whole term of service), so the span of the battle is this line's reading of the statement and not what the passage prints.",
+   "anchor": [
+    {
+     "text": "ONE HUNDRED AND FIFTIETH PENNSYLVANIA INFANTRY. STONE'S BRIGADE",
+     "offset": 1122877
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0288",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "value_fact_not_in_quote",
+    "what_is_wrong": "value.strength_includes_detachment is false, but the quote (Fox) prints only that Company K was the President's body-guard at the Soldier's Home 'during its entire term of service, the One Hundred Fiftieth, consequently, taking only nine companies to the field'. It states no strength figure and does not say whether any strength includes Company K; the false is the line's reading (the 9-company field strength is implied, not printed). The other detachment line of the group carrying a boolean (us-1c:0393) has a quote that prints the reduction of the strength; the 16 other lines leave it null.",
+    "proposed_correction": "Set strength_includes_detachment to null (keep companies_absent ['K'] and companies_present 9, which the quote prints), or quote Fox's next sentence ('At Gettysburg the regiment took 417 officers and men into action') if the boolean is wanted.",
+    "source_passage_evidence": "FOX-1889 p. 304 (scan pdf page 316, folio 304): 'Company K was stationed at the Soldier's Home ... the One Hundred Fiftieth, consequently, taking only nine companies to the field ; ... At Gettysburg the regiment took 417 officers and men into action, losing 29 killed, 151 wounded, and 84 missing; total, 264.'"
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0136",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0136",
+   "unit_id": "US.SUP.MEDICAL",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "red flags marking the hospitals (tented asylums)",
+      "item_id": null,
+      "share": null
+     }
+    ],
+    "statement": "the red flags beckoned them to their tented asylums"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "source_id": "HASKELL-1908",
+   "report_id": null,
+   "printed_page": 165,
+   "offset": 245300,
+   "quote": "the red flags beckoned them to their tented asylums, and there they gathered, in numbers a great army, a mutilated, bruised mass of humanity.",
+   "note": "Haskell, The Battle of Gettysburg (1908): the wounded were drawn to the field hospitals by 'the red flags'. Haskell's flags are red; the circular of the army's headquarters of 24 March 1862 (separate line) names a yellow flag for hospitals. Inferred. The sentence is Haskell's picture of the hospitals after the battle and gives no share of the hospitals that flew the flag. Page: the cited text is the Wisconsin History Commission reprint of November 1908, and printed_page 165 is read from the folios that its text layer prints at the foot of the pages ('[164]' before the passage and '[165]' after it); the scan held for this source is of another printing, described next. The held scan of the printing of the Commandery of the State of Massachusetts (battleofgettysbu01hask, 1908; a different typesetting from the held text layer, which is the Wisconsin History Commission reprint of November 1908 (battleofgettysbu00haskuoft) with other pagination, punctuation and capitals) prints the passage on its p. 84 (pdf page 100, 300 dpi): 'the red flags beckoned them to their tented asylums; and there they gathered in numbers, a great army: a mutilated, bruised mass of humanity'; the words of the claim agree, the quote keeps the punctuation of the held reprint, which differs from the Commandery print in four places inside the quoted span: the print has a semicolon after 'asylums' (the quote a comma); the print has no comma after 'gathered' (the quote adds one: 'gathered,'); the print has a comma after 'numbers' (the quote has none: 'in numbers a great army'); the print has a colon after 'army' (the quote a comma). The words agree; the four marks were compared on the 300 dpi image of pdf page 100."
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0136",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_wrong_document_named",
+    "what_is_wrong": "The note says 'the circular of the army's headquarters of 24 March 1862 (separate line) names a yellow flag for hospitals'. The document the separate line (army-hq:0137) quotes, as the History of the Fifth Massachusetts Battery prints it, is 'HEADQUARTERS ARMY OF THE POTOMAC ... March 24, 1862. General Orders No. 102. Extract', section XI ('The Hospitals will be designated by a yellow flag'): it is a general order, not a circular (the circular of the army's headquarters that this batch cites is the badge circular of 21 March 1863).",
+    "proposed_correction": "Say 'General Orders No. 102 of the Army of the Potomac of 24 March 1862' in place of 'the circular of the army's headquarters of 24 March 1862', and drop the pointer '(separate line)'.",
+    "source_passage_evidence": "tmp/kit-us-art-reserve-horse/lib/historyoffifthma00massrich/...djvu.txt offset 57981 region: 'HEADQUARTERS ARMY OF THE POTOMAC, CAMP NEAR ALEXANDRIA SEMINARY, VA. March 24, 1862. General Orders No. 102. Extract. ... XI. Flags will be used to designate the various Headquarters ... The Hospitals will be designated by a yellow flag.'"
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0306",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0306",
+   "unit_id": "us-3c-1d-trobriand-40ny",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "total": 23
+    },
+    "wounded": {
+     "total": 120
+    },
+    "missing": {
+     "total": 7
+    },
+    "total": 150,
+    "period": "1863-07-02/1863-07-04",
+    "scope": "regiment"
+   },
+   "basis": "state_volume",
+   "tier": "documented",
+   "as_of": "1863-07-02/1863-07-04",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S076",
+   "printed_page": 301,
+   "offset": 895927,
+   "quote": "The loss in the Fortieth, at Gettysburg, was: 23 killed, 120 wounded (including the mortally wounded), and 7 missing; total, 150.",
+   "conflict": {
+    "key": "us-3c-1d-trobriand-40ny|casualties|new_york_volume",
+    "alt": "A"
+   },
+   "note": "New York at Gettysburg vol. 1 (1900), p. 301, the regiment's sketch: the same as the return (1 + 22 killed, 4 + 116 wounded, 7 missing, 150). as_of is 2 to 4 July: the unit's first engagement is 2 July (Birney, OR27-1-R133 pp. 482-483: ordered at 2 o'clock on 1 July to Gettysburg with his First and Second Brigades, he reached it at 5.30 p. m., the Third Brigade being left at Emmitsburg until 'On the morning of July 2, about 9 o'clock'; the first fighting that he reports is the reconnaissance of 12 m., after the line was formed at 7 a. m.), and no source read reports a loss or action of 1 July; the sentence prints no day for the loss ('at Gettysburg'); the end, 4 July, is the window of the return it agrees with (which adds the skirmishes of 4 July) and the day on which the sketch's narrative closes the battle ('The next day - the 4th'), a declared choice and not a day printed for the loss.",
+   "anchor": [
+    {
+     "text": "On the night of the 2d, the regiment was moved to a position a little to the left of the clump of trees",
+     "offset": 895481
+    },
+    {
+     "text": "noble regiment, the Fortieth New York (Mozart Regiment), at",
+     "offset": 895198
+    },
+    {
+     "text": "The next day - the 4th - we were employed in burying the dead and caring for the wounded, and on the 5th again started for Virginia, with the rest of the army, in pursuit of General Lee.",
+     "offset": 896061
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0306",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "tier_documented_with_declared_bound",
+    "what_is_wrong": "Tier documented while the note says the end of as_of (4 July) is 'the window of the return it agrees with ... and the day on which the sketch's narrative closes the battle ('The next day - the 4th'), a declared choice and not a day printed for the loss'. The sentence 'The loss in the Fortieth, at Gettysburg, was ...' prints no day; DEC-FP7P-DAYSTATED lets a documented window stand where the quote names Gettysburg, but a bound that the note itself calls a declared choice read from the next sentence and from another source (the return) is what COMPUTED_BOUND treats as inferred. Figures (23, 120, 7, 150) agree with the return row (1+22, 4+116, 7, 150) and the page (301) is right.",
+    "proposed_correction": "Either make the line inferred, or give as_of 1863-07-02/1863-07-03 (the two days the sketch prints for the regiment's position: 'On the night of the 2d ... the next day during the time of Pickett's charge') and drop the sentence that 4 July is a declared choice.",
+    "source_passage_evidence": "NY-GB-1900 NY1-S076 p. 301 offset 895927: 'On the night of the 2d, the regiment was moved ... which position we occupied that night and the next day during the time of Pickett's charge ... The loss in the Fortieth, at Gettysburg, was: 23 killed, 120 wounded (including the mortally wounded), and 7 missing; total, 150. The next day - the 4th - we were employed in burying the dead'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0248",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0248",
+   "unit_id": "us-2c-1d-kelly-63ny",
+   "field": "dress",
+   "kit_field": "headgear",
+   "value": {
+    "items": [
+     {
+      "printed": "sprigs of boxwood in their hats",
+      "item_id": "kepi_irish_boxwood_sprig",
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-12-13",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S004",
+   "printed_page": 508,
+   "offset": 169665,
+   "quote": "The men of t!ie Irish Brigade wore sprigs of boxwood in their hats",
+   "note": "New York at Gettysburg vol. 2 (63d New York section): the men of the Irish Brigade wore boxwood sprigs at Marye's Heights, Fredericksburg, December 1862 (the same volume says General Meagher had the regiments decorated with sprigs of boxwood there). Not stated for July 1863 by this passage. Brigade-wide statement (the Irish Brigade); the passage does not name this regiment. The text layer prints 't!ie' for 'the'; the scan (p. 508, pdf page 66, 300 dpi) prints 'The men of the Irish Brigade wore sprigs of boxwood in their hats'.",
+   "anchor": [
+    {
+     "text": "Broke camp November 5, 1862; marched to Falmouth, Va., passing through Warrenton, Rcctortown and Manassas Gap; arrived at Falmouth November 17th, and went into camp, as we supposed, for the winter. Many officers were here detailed to go North for recruits. Preparations being made for an advance, we crossed the Rappahannock in front of Fredericksburg on pontoons under fire. On December 12th the regiment was presented with a beautiful stand of colors, in the opera-house in Fredericksburg. December 13th engaged in the battle and assault on Mar>'e's Heights",
+     "offset": 168959
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0248",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_wrong_section_named",
+    "what_is_wrong": "The note names the passage as 'New York at Gettysburg vol. 2 (63d New York section)'. The sentence 'The men of the Irish Brigade wore sprigs of boxwood in their hats' stands on p. 508 inside the 69th New York's historical sketch, not the 63d's: the 63d's sketch (Dwyer) ends with the poem 'Tom Smyth of the Irish Brigade' on pp. 505-506, and p. 507 opens the 69th's sketch ('The numerical designation assigned to the Sixty-ninth ...', the passage on the march of about 10 March 1862 is in it, 'One of the color bearers of the Sixty-ninth was found dead' follows the quote); the index section NY2-S004 is labelled 63d but holds the 63d and 69th sketches (the 88th's begins on p. 510, section NY2-S005). The note therefore names the wrong regiment's section; for the 63d and 88th it should say that the statement is made in another regiment's (the 69th's) sketch, for the 69th that it stands in the regiment's own sketch.",
+    "proposed_correction": "Replace '(63d New York section)' by 'the 69th New York's historical sketch (pp. 506-510)' and, for 63d and 88th lines, say the brigade-wide sentence is taken from that sketch; for the 69th line, 'the passage does not name this regiment' should say the sentence stands in the regiment's own sketch (which names the Sixty-ninth in the next sentence).",
+    "source_passage_evidence": "NY-GB-1900-v2 raw offset 162725 (p. 507, 'The numerical designation assigned to the Sixty-ninth was given in order to indicate its identity with the militia regiment'), 163729 ('up to about March 10, 1862'), 169665 (p. 508 quote), 170056 ('One of the color bearers of the Sixty-ninth'); scan pdf page 66 (p. 508) and 65 (p. 507); 63d sketch ends p. 505 with 'Tom Smyth of the Irish Brigade'."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0249",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0249",
+   "unit_id": "us-2c-1d-kelly-69ny",
+   "field": "dress",
+   "kit_field": "headgear",
+   "value": {
+    "items": [
+     {
+      "printed": "sprigs of boxwood in their hats",
+      "item_id": "kepi_irish_boxwood_sprig",
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-12-13",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S004",
+   "printed_page": 508,
+   "offset": 169665,
+   "quote": "The men of t!ie Irish Brigade wore sprigs of boxwood in their hats",
+   "note": "New York at Gettysburg vol. 2 (63d New York section): the men of the Irish Brigade wore boxwood sprigs at Marye's Heights, Fredericksburg, December 1862 (the same volume says General Meagher had the regiments decorated with sprigs of boxwood there). Not stated for July 1863 by this passage. Brigade-wide statement (the Irish Brigade); the passage does not name this regiment. The text layer prints 't!ie' for 'the'; the scan (p. 508, pdf page 66, 300 dpi) prints 'The men of the Irish Brigade wore sprigs of boxwood in their hats'.",
+   "anchor": [
+    {
+     "text": "Broke camp November 5, 1862; marched to Falmouth, Va., passing through Warrenton, Rcctortown and Manassas Gap; arrived at Falmouth November 17th, and went into camp, as we supposed, for the winter. Many officers were here detailed to go North for recruits. Preparations being made for an advance, we crossed the Rappahannock in front of Fredericksburg on pontoons under fire. On December 12th the regiment was presented with a beautiful stand of colors, in the opera-house in Fredericksburg. December 13th engaged in the battle and assault on Mar>'e's Heights",
+     "offset": 168959
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0249",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_wrong_section_named",
+    "what_is_wrong": "The note names the passage as 'New York at Gettysburg vol. 2 (63d New York section)'. The sentence 'The men of the Irish Brigade wore sprigs of boxwood in their hats' stands on p. 508 inside the 69th New York's historical sketch, not the 63d's: the 63d's sketch (Dwyer) ends with the poem 'Tom Smyth of the Irish Brigade' on pp. 505-506, and p. 507 opens the 69th's sketch ('The numerical designation assigned to the Sixty-ninth ...', the passage on the march of about 10 March 1862 is in it, 'One of the color bearers of the Sixty-ninth was found dead' follows the quote); the index section NY2-S004 is labelled 63d but holds the 63d and 69th sketches (the 88th's begins on p. 510, section NY2-S005). The note therefore names the wrong regiment's section; for the 63d and 88th it should say that the statement is made in another regiment's (the 69th's) sketch, for the 69th that it stands in the regiment's own sketch.",
+    "proposed_correction": "Replace '(63d New York section)' by 'the 69th New York's historical sketch (pp. 506-510)' and, for 63d and 88th lines, say the brigade-wide sentence is taken from that sketch; for the 69th line, 'the passage does not name this regiment' should say the sentence stands in the regiment's own sketch (which names the Sixty-ninth in the next sentence).",
+    "source_passage_evidence": "NY-GB-1900-v2 raw offset 162725 (p. 507, 'The numerical designation assigned to the Sixty-ninth was given in order to indicate its identity with the militia regiment'), 163729 ('up to about March 10, 1862'), 169665 (p. 508 quote), 170056 ('One of the color bearers of the Sixty-ninth'); scan pdf page 66 (p. 508) and 65 (p. 507); 63d sketch ends p. 505 with 'Tom Smyth of the Irish Brigade'."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0250",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0250",
+   "unit_id": "us-2c-1d-kelly-88ny",
+   "field": "dress",
+   "kit_field": "headgear",
+   "value": {
+    "items": [
+     {
+      "printed": "sprigs of boxwood in their hats",
+      "item_id": "kepi_irish_boxwood_sprig",
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-12-13",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S004",
+   "printed_page": 508,
+   "offset": 169665,
+   "quote": "The men of t!ie Irish Brigade wore sprigs of boxwood in their hats",
+   "note": "New York at Gettysburg vol. 2 (63d New York section): the men of the Irish Brigade wore boxwood sprigs at Marye's Heights, Fredericksburg, December 1862 (the same volume says General Meagher had the regiments decorated with sprigs of boxwood there). Not stated for July 1863 by this passage. Brigade-wide statement (the Irish Brigade); the passage does not name this regiment. The text layer prints 't!ie' for 'the'; the scan (p. 508, pdf page 66, 300 dpi) prints 'The men of the Irish Brigade wore sprigs of boxwood in their hats'.",
+   "anchor": [
+    {
+     "text": "Broke camp November 5, 1862; marched to Falmouth, Va., passing through Warrenton, Rcctortown and Manassas Gap; arrived at Falmouth November 17th, and went into camp, as we supposed, for the winter. Many officers were here detailed to go North for recruits. Preparations being made for an advance, we crossed the Rappahannock in front of Fredericksburg on pontoons under fire. On December 12th the regiment was presented with a beautiful stand of colors, in the opera-house in Fredericksburg. December 13th engaged in the battle and assault on Mar>'e's Heights",
+     "offset": 168959
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0250",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_wrong_section_named",
+    "what_is_wrong": "The note names the passage as 'New York at Gettysburg vol. 2 (63d New York section)'. The sentence 'The men of the Irish Brigade wore sprigs of boxwood in their hats' stands on p. 508 inside the 69th New York's historical sketch, not the 63d's: the 63d's sketch (Dwyer) ends with the poem 'Tom Smyth of the Irish Brigade' on pp. 505-506, and p. 507 opens the 69th's sketch ('The numerical designation assigned to the Sixty-ninth ...', the passage on the march of about 10 March 1862 is in it, 'One of the color bearers of the Sixty-ninth was found dead' follows the quote); the index section NY2-S004 is labelled 63d but holds the 63d and 69th sketches (the 88th's begins on p. 510, section NY2-S005). The note therefore names the wrong regiment's section; for the 63d and 88th it should say that the statement is made in another regiment's (the 69th's) sketch, for the 69th that it stands in the regiment's own sketch.",
+    "proposed_correction": "Replace '(63d New York section)' by 'the 69th New York's historical sketch (pp. 506-510)' and, for 63d and 88th lines, say the brigade-wide sentence is taken from that sketch; for the 69th line, 'the passage does not name this regiment' should say the sentence stands in the regiment's own sketch (which names the Sixty-ninth in the next sentence).",
+    "source_passage_evidence": "NY-GB-1900-v2 raw offset 162725 (p. 507, 'The numerical designation assigned to the Sixty-ninth was given in order to indicate its identity with the militia regiment'), 163729 ('up to about March 10, 1862'), 169665 (p. 508 quote), 170056 ('One of the color bearers of the Sixty-ninth'); scan pdf page 66 (p. 508) and 65 (p. 507); 63d sketch ends p. 505 with 'Tom Smyth of the Irish Brigade'."
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0227",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0227",
+   "unit_id": "us-11c",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "crescent badge on the cap; First Division red, Second white, Third blue",
+      "item_id": null,
+      "share": "all",
+      "note": "the row prints 'Eleventh Corps, crescent'; the three colours are three catalog items"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-03-21",
+   "source_id": "OR-25-1",
+   "report_id": null,
+   "offset": 409635,
+   "quote": "Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.",
+   "note": "Circular of Hooker's headquarters of 21 March 1863 (Official Records, series I, volume 25, part 2, Union correspondence, p. 152 of the held scan): First Corps a sphere, Second a trefoil, Third a lozenge, Fifth a Maltese cross, Sixth a cross (Light Division, green), Eleventh a crescent, Twelfth a star, each First Division red, Second white, Third blue. The quote is the row of the Eleventh Corps: the page prints 'Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.' (note reading fp7sah-or25-p152-circular); the held text has 'ame' where the page prints 'Eleventh' and a comma where the page prints the full stop, both corrected with image_read. The dash after 'crescent' is the page's em dash (the held text has a hyphen; the checker folds the two marks, so the quote carries the page's mark). Davis, Three Years in the Army (13th Massachusetts, 1894, p. 195), prints the same circular with \"Eleventh Corps \u2014 a crescent; red for the First Division; white for the Second; blue for the Third\". The cap and 'all the regiments' are the circular's preamble on the same page ('to be worn by the officers and enlisted men of all the regiments of the various corps mentioned', 'securely fastened upon the center of the top of the cap'), which stands before the list and not in the quote, and an anchor can only carry a heading or a caption: the line stays inferred (DEC-SCANAPPLY2-H-CIRCULAR).",
+   "waive_rules": {
+    "ASOF_SIBLING": "This is the corps-level line: the circular of Hooker's headquarters of 21 March 1863 (the day it was issued). The regiment lines that quote the same passage carry the state the circular gave, 21 March to 3 July 1863, as inferred lines; the share of the sentence is the same, the day is the day of issue against the span the state lasted."
+   },
+   "as_of_basis": [
+    {
+     "day": "1863-03-21",
+     "offset": 408657,
+     "text": "CIRCULAR. | HEADQUARTERS ARMY OF THE POTOMAGC, March 21, 1863."
+    }
+   ],
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 152,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 152,
+    "dpi": 300,
+    "pdf": "tmp/digits2/pdf/llserialset-or-s1-v25-pt2-02767.pdf",
+    "pdf_sha256": "01bf2391499569e9e428599b76a86e28003206da7da8f6f02c6e969aac17dc06",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/sa-h-or25-p152-eleventh.png",
+     "sha256": "ea65239768a9543a096dd9feee3c77bae8d72d2849d7311af1505a26962bcfa0",
+     "box": [
+      100,
+      1049,
+      1420,
+      1082
+     ]
+    },
+    "ocr_reading": "ame Corps, crescent-First Division, red; Second, white; Third, blue,",
+    "printed_reading": "Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.",
+    "changes": [
+     {
+      "ocr": "ame",
+      "printed": "Eleventh",
+      "kind": "numberword"
+     },
+     {
+      "ocr": "blue,",
+      "printed": "blue."
+     }
+    ]
+   },
+   "printed_page": 152
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0227",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_false_layer_sentence",
+    "what_is_wrong": "The note says 'the held text has a hyphen' after 'crescent'. The held text layer of OR-25-1 (tmp/library/ws9/OR-25-1__warofrebellionco0025unit_djvu.txt, offset 409635) prints an em dash (U+2014) there, exactly as the page does ('crescent\u2014First Division'); the only differences between the layer and the page in the row are 'ame' for 'Eleventh' and the comma for the full stop at the end. The sentence about what the layer prints is false.",
+    "proposed_correction": "Delete the parenthesis '(the held text has a hyphen; the checker folds the two marks, so the quote carries the page's mark)' or say that the layer and the page both print the em dash; image_read.ocr_reading should carry the layer's em dash.",
+    "source_passage_evidence": "Layer at offset 409635: 'ame Corps, crescent\u2014First Division, red; Second, white; Third, blue, ' with U+2014; scan p. 152 crop sa-h-or25-p152-eleventh.png prints 'Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.'"
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0229",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0229",
+   "unit_id": "us-11c-1d-gilsa-41ny",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "crescent on the cap, red for the First Division",
+      "item_id": "badge_XI_red",
+      "share": "all",
+      "note": "the colour is the division's by the circular of 21 March 1863 (the circular as printed in the corps passage); no passage names this regiment's badge"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-03-21/1863-07-03",
+   "source_id": "OR-25-1",
+   "report_id": null,
+   "offset": 409635,
+   "quote": "Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.",
+   "note": "Inferred from the circular of 21 March 1863 that gave every regiment of the Eleventh Corps the crescent, red for the First Division, white for the Second, blue for the Third; no regimental text held locally names the badge of this regiment. The circular is headed Headquarters Army of the Potomac, March 21, 1863 (p. 152, above the list of badges; note reading fp7sah-or25-p152-circular) and orders the badges worn from then; as_of runs from that date to the end of the battle, 3 July 1863, because the badge worn on 1 to 3 July is inferred from the circular and no later change is named. The quote itself states no day. The quote names the corps: the row prints 'Eleventh Corps, crescent' on the page (the held text has 'ame' where the page prints 'Eleventh' and a comma where the page prints the full stop; image_read). The dash after 'crescent' is the page's em dash (the held text has a hyphen; the checker folds the two marks, so the quote carries the page's mark). The organization table places the regiment in the First Division of the Eleventh Corps. The tables of the organization of the Army of the Potomac of 31 January 1863 (OR-25-1 pp. 26-27) and of 31 May 1863 (OR-25-1 p. 582), which bracket the date of the circular, both place the regiment in the First Division. The two tables were read on the scan (note reading fp7sah-or25-p26-jan for 31 January 1863, note reading fp7sah-or25-p582-may for 31 May 1863).",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 152,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 152,
+    "dpi": 300,
+    "pdf": "tmp/digits2/pdf/llserialset-or-s1-v25-pt2-02767.pdf",
+    "pdf_sha256": "01bf2391499569e9e428599b76a86e28003206da7da8f6f02c6e969aac17dc06",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/sa-h-or25-p152-eleventh.png",
+     "sha256": "ea65239768a9543a096dd9feee3c77bae8d72d2849d7311af1505a26962bcfa0",
+     "box": [
+      100,
+      1049,
+      1420,
+      1082
+     ]
+    },
+    "ocr_reading": "ame Corps, crescent-First Division, red; Second, white; Third, blue,",
+    "printed_reading": "Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.",
+    "changes": [
+     {
+      "ocr": "ame",
+      "printed": "Eleventh",
+      "kind": "numberword"
+     },
+     {
+      "ocr": "blue,",
+      "printed": "blue."
+     }
+    ]
+   },
+   "printed_page": 152
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0229",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_false_layer_sentence",
+    "what_is_wrong": "The note says 'the held text has a hyphen' after 'crescent'. The held text layer of OR-25-1 (tmp/library/ws9/OR-25-1__warofrebellionco0025unit_djvu.txt, offset 409635) prints an em dash (U+2014) there, exactly as the page does ('crescent\u2014First Division'); the only differences between the layer and the page in the row are 'ame' for 'Eleventh' and the comma for the full stop at the end. The sentence about what the layer prints is false.",
+    "proposed_correction": "Delete the parenthesis '(the held text has a hyphen; the checker folds the two marks, so the quote carries the page's mark)' or say that the layer and the page both print the em dash; image_read.ocr_reading should carry the layer's em dash.",
+    "source_passage_evidence": "Layer at offset 409635: 'ame Corps, crescent\u2014First Division, red; Second, white; Third, blue, ' with U+2014; scan p. 152 crop sa-h-or25-p152-eleventh.png prints 'Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.'"
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0230",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0230",
+   "unit_id": "us-11c-1d-gilsa-54ny",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "crescent on the cap, red for the First Division",
+      "item_id": "badge_XI_red",
+      "share": "all",
+      "note": "the colour is the division's by the circular of 21 March 1863 (the circular as printed in the corps passage); no passage names this regiment's badge"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-03-21/1863-07-03",
+   "source_id": "OR-25-1",
+   "report_id": null,
+   "offset": 409635,
+   "quote": "Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.",
+   "note": "Inferred from the circular of 21 March 1863 that gave every regiment of the Eleventh Corps the crescent, red for the First Division, white for the Second, blue for the Third; no regimental text held locally names the badge of this regiment. The circular is headed Headquarters Army of the Potomac, March 21, 1863 (p. 152, above the list of badges; note reading fp7sah-or25-p152-circular) and orders the badges worn from then; as_of runs from that date to the end of the battle, 3 July 1863, because the badge worn on 1 to 3 July is inferred from the circular and no later change is named. The quote itself states no day. The quote names the corps: the row prints 'Eleventh Corps, crescent' on the page (the held text has 'ame' where the page prints 'Eleventh' and a comma where the page prints the full stop; image_read). The dash after 'crescent' is the page's em dash (the held text has a hyphen; the checker folds the two marks, so the quote carries the page's mark). The organization table places the regiment in the First Division of the Eleventh Corps. The tables of the organization of the Army of the Potomac of 31 January 1863 (OR-25-1 pp. 26-27) and of 31 May 1863 (OR-25-1 p. 582), which bracket the date of the circular, both place the regiment in the First Division. The two tables were read on the scan (note reading fp7sah-or25-p26-jan for 31 January 1863, note reading fp7sah-or25-p582-may for 31 May 1863).",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 152,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 152,
+    "dpi": 300,
+    "pdf": "tmp/digits2/pdf/llserialset-or-s1-v25-pt2-02767.pdf",
+    "pdf_sha256": "01bf2391499569e9e428599b76a86e28003206da7da8f6f02c6e969aac17dc06",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/sa-h-or25-p152-eleventh.png",
+     "sha256": "ea65239768a9543a096dd9feee3c77bae8d72d2849d7311af1505a26962bcfa0",
+     "box": [
+      100,
+      1049,
+      1420,
+      1082
+     ]
+    },
+    "ocr_reading": "ame Corps, crescent-First Division, red; Second, white; Third, blue,",
+    "printed_reading": "Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.",
+    "changes": [
+     {
+      "ocr": "ame",
+      "printed": "Eleventh",
+      "kind": "numberword"
+     },
+     {
+      "ocr": "blue,",
+      "printed": "blue."
+     }
+    ]
+   },
+   "printed_page": 152
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0230",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_false_layer_sentence",
+    "what_is_wrong": "The note says 'the held text has a hyphen' after 'crescent'. The held text layer of OR-25-1 (tmp/library/ws9/OR-25-1__warofrebellionco0025unit_djvu.txt, offset 409635) prints an em dash (U+2014) there, exactly as the page does ('crescent\u2014First Division'); the only differences between the layer and the page in the row are 'ame' for 'Eleventh' and the comma for the full stop at the end. The sentence about what the layer prints is false.",
+    "proposed_correction": "Delete the parenthesis '(the held text has a hyphen; the checker folds the two marks, so the quote carries the page's mark)' or say that the layer and the page both print the em dash; image_read.ocr_reading should carry the layer's em dash.",
+    "source_passage_evidence": "Layer at offset 409635: 'ame Corps, crescent\u2014First Division, red; Second, white; Third, blue, ' with U+2014; scan p. 152 crop sa-h-or25-p152-eleventh.png prints 'Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.'"
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0231",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0231",
+   "unit_id": "us-11c-1d-gilsa-68ny",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "crescent on the cap, red for the First Division",
+      "item_id": "badge_XI_red",
+      "share": "all",
+      "note": "the colour is the division's by the circular of 21 March 1863 (the circular as printed in the corps passage); no passage names this regiment's badge"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-05-31/1863-07-03",
+   "source_id": "OR-25-1",
+   "report_id": null,
+   "offset": 409635,
+   "quote": "Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.",
+   "note": "Inferred from the circular of 21 March 1863 that gave every regiment of the Eleventh Corps the crescent, red for the First Division, white for the Second, blue for the Third; no regimental text held locally names the badge of this regiment. The circular is headed Headquarters Army of the Potomac, March 21, 1863 (p. 152, above the list of badges; note reading fp7sah-or25-p152-circular) and orders the badges worn from then; as_of runs from 31 May 1863, the date of the first held table that places the regiment in the First Division, to the end of the battle, 3 July 1863: the table of 31 January 1863 (OR-25-1 pp. 26-27) lists the regiment in the Third Division (blue), so the colour that the circular gives it on 21 March is shown by no held text, and no later change of badge is named. The quote itself states no day. The quote names the corps: the row prints 'Eleventh Corps, crescent' on the page (the held text has 'ame' where the page prints 'Eleventh' and a comma where the page prints the full stop; image_read). The dash after 'crescent' is the page's em dash (the held text has a hyphen; the checker folds the two marks, so the quote carries the page's mark). The organization table places the regiment in the First Division of the Eleventh Corps. The table of 31 May 1863 (OR-25-1 p. 582) places it there too. The two tables were read on the scan (note reading fp7sah-or25-p27-jan for 31 January 1863, note reading fp7sah-or25-p582-may for 31 May 1863).",
+   "waive_rules": {
+    "ASOF_SIBLING": "This unit's share of the circular is the colour of the division it stood in: the table of 31 January 1863 places the regiment elsewhere, so its span begins on 31 May 1863, the date of the first held table that places it in this division, while the lines of the regiments that stood in the same division at both tables begin on 21 March 1863.",
+    "SAME_PASSAGE_ASOF": "This unit's share of the circular is the colour of the division it stood in: the table of 31 January 1863 places the regiment elsewhere, so its span begins on 31 May 1863, the date of the first held table that places it in this division, while the lines of the regiments that stood in the same division at both tables begin on 21 March 1863."
+   },
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 152,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 152,
+    "dpi": 300,
+    "pdf": "tmp/digits2/pdf/llserialset-or-s1-v25-pt2-02767.pdf",
+    "pdf_sha256": "01bf2391499569e9e428599b76a86e28003206da7da8f6f02c6e969aac17dc06",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/sa-h-or25-p152-eleventh.png",
+     "sha256": "ea65239768a9543a096dd9feee3c77bae8d72d2849d7311af1505a26962bcfa0",
+     "box": [
+      100,
+      1049,
+      1420,
+      1082
+     ]
+    },
+    "ocr_reading": "ame Corps, crescent-First Division, red; Second, white; Third, blue,",
+    "printed_reading": "Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.",
+    "changes": [
+     {
+      "ocr": "ame",
+      "printed": "Eleventh",
+      "kind": "numberword"
+     },
+     {
+      "ocr": "blue,",
+      "printed": "blue."
+     }
+    ]
+   },
+   "printed_page": 152
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0231",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_false_layer_sentence",
+    "what_is_wrong": "The note says 'the held text has a hyphen' after 'crescent'. The held text layer of OR-25-1 (tmp/library/ws9/OR-25-1__warofrebellionco0025unit_djvu.txt, offset 409635) prints an em dash (U+2014) there, exactly as the page does ('crescent\u2014First Division'); the only differences between the layer and the page in the row are 'ame' for 'Eleventh' and the comma for the full stop at the end. The sentence about what the layer prints is false.",
+    "proposed_correction": "Delete the parenthesis '(the held text has a hyphen; the checker folds the two marks, so the quote carries the page's mark)' or say that the layer and the page both print the em dash; image_read.ocr_reading should carry the layer's em dash.",
+    "source_passage_evidence": "Layer at offset 409635: 'ame Corps, crescent\u2014First Division, red; Second, white; Third, blue, ' with U+2014; scan p. 152 crop sa-h-or25-p152-eleventh.png prints 'Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.'"
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0232",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0232",
+   "unit_id": "us-11c-1d-gilsa-153pa",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "crescent on the cap, red for the First Division",
+      "item_id": "badge_XI_red",
+      "share": "all",
+      "note": "the colour is the division's by the circular of 21 March 1863 (the circular as printed in the corps passage); no passage names this regiment's badge"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-03-21/1863-07-03",
+   "source_id": "OR-25-1",
+   "report_id": null,
+   "offset": 409635,
+   "quote": "Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.",
+   "note": "Inferred from the circular of 21 March 1863 that gave every regiment of the Eleventh Corps the crescent, red for the First Division, white for the Second, blue for the Third; no regimental text held locally names the badge of this regiment. The circular is headed Headquarters Army of the Potomac, March 21, 1863 (p. 152, above the list of badges; note reading fp7sah-or25-p152-circular) and orders the badges worn from then; as_of runs from that date to the end of the battle, 3 July 1863, because the badge worn on 1 to 3 July is inferred from the circular and no later change is named. The quote itself states no day. The quote names the corps: the row prints 'Eleventh Corps, crescent' on the page (the held text has 'ame' where the page prints 'Eleventh' and a comma where the page prints the full stop; image_read). The dash after 'crescent' is the page's em dash (the held text has a hyphen; the checker folds the two marks, so the quote carries the page's mark). The organization table places the regiment in the First Division of the Eleventh Corps. The tables of the organization of the Army of the Potomac of 31 January 1863 (OR-25-1 pp. 26-27) and of 31 May 1863 (OR-25-1 p. 582), which bracket the date of the circular, both place the regiment in the First Division. The two tables were read on the scan (note reading fp7sah-or25-p26-jan for 31 January 1863, note reading fp7sah-or25-p582-may for 31 May 1863).",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 152,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 152,
+    "dpi": 300,
+    "pdf": "tmp/digits2/pdf/llserialset-or-s1-v25-pt2-02767.pdf",
+    "pdf_sha256": "01bf2391499569e9e428599b76a86e28003206da7da8f6f02c6e969aac17dc06",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/sa-h-or25-p152-eleventh.png",
+     "sha256": "ea65239768a9543a096dd9feee3c77bae8d72d2849d7311af1505a26962bcfa0",
+     "box": [
+      100,
+      1049,
+      1420,
+      1082
+     ]
+    },
+    "ocr_reading": "ame Corps, crescent-First Division, red; Second, white; Third, blue,",
+    "printed_reading": "Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.",
+    "changes": [
+     {
+      "ocr": "ame",
+      "printed": "Eleventh",
+      "kind": "numberword"
+     },
+     {
+      "ocr": "blue,",
+      "printed": "blue."
+     }
+    ]
+   },
+   "printed_page": 152
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0232",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_false_layer_sentence",
+    "what_is_wrong": "The note says 'the held text has a hyphen' after 'crescent'. The held text layer of OR-25-1 (tmp/library/ws9/OR-25-1__warofrebellionco0025unit_djvu.txt, offset 409635) prints an em dash (U+2014) there, exactly as the page does ('crescent\u2014First Division'); the only differences between the layer and the page in the row are 'ame' for 'Eleventh' and the comma for the full stop at the end. The sentence about what the layer prints is false.",
+    "proposed_correction": "Delete the parenthesis '(the held text has a hyphen; the checker folds the two marks, so the quote carries the page's mark)' or say that the layer and the page both print the em dash; image_read.ocr_reading should carry the layer's em dash.",
+    "source_passage_evidence": "Layer at offset 409635: 'ame Corps, crescent\u2014First Division, red; Second, white; Third, blue, ' with U+2014; scan p. 152 crop sa-h-or25-p152-eleventh.png prints 'Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.'"
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0233",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0233",
+   "unit_id": "us-11c-1d-ames-17ct",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "crescent on the cap, red for the First Division",
+      "item_id": "badge_XI_red",
+      "share": "all",
+      "note": "the colour is the division's by the circular of 21 March 1863 (the circular as printed in the corps passage); no passage names this regiment's badge"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-03-21/1863-07-03",
+   "source_id": "OR-25-1",
+   "report_id": null,
+   "offset": 409635,
+   "quote": "Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.",
+   "note": "Inferred from the circular of 21 March 1863 that gave every regiment of the Eleventh Corps the crescent, red for the First Division, white for the Second, blue for the Third; no regimental text held locally names the badge of this regiment. The circular is headed Headquarters Army of the Potomac, March 21, 1863 (p. 152, above the list of badges; note reading fp7sah-or25-p152-circular) and orders the badges worn from then; as_of runs from that date to the end of the battle, 3 July 1863, because the badge worn on 1 to 3 July is inferred from the circular and no later change is named. The quote itself states no day. The quote names the corps: the row prints 'Eleventh Corps, crescent' on the page (the held text has 'ame' where the page prints 'Eleventh' and a comma where the page prints the full stop; image_read). The dash after 'crescent' is the page's em dash (the held text has a hyphen; the checker folds the two marks, so the quote carries the page's mark). The organization table places the regiment in the First Division of the Eleventh Corps. The tables of the organization of the Army of the Potomac of 31 January 1863 (OR-25-1 pp. 26-27) and of 31 May 1863 (OR-25-1 p. 582), which bracket the date of the circular, both place the regiment in the First Division. The two tables were read on the scan (note reading fp7sah-or25-p26-jan for 31 January 1863, note reading fp7sah-or25-p582-may for 31 May 1863).",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 152,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 152,
+    "dpi": 300,
+    "pdf": "tmp/digits2/pdf/llserialset-or-s1-v25-pt2-02767.pdf",
+    "pdf_sha256": "01bf2391499569e9e428599b76a86e28003206da7da8f6f02c6e969aac17dc06",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/sa-h-or25-p152-eleventh.png",
+     "sha256": "ea65239768a9543a096dd9feee3c77bae8d72d2849d7311af1505a26962bcfa0",
+     "box": [
+      100,
+      1049,
+      1420,
+      1082
+     ]
+    },
+    "ocr_reading": "ame Corps, crescent-First Division, red; Second, white; Third, blue,",
+    "printed_reading": "Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.",
+    "changes": [
+     {
+      "ocr": "ame",
+      "printed": "Eleventh",
+      "kind": "numberword"
+     },
+     {
+      "ocr": "blue,",
+      "printed": "blue."
+     }
+    ]
+   },
+   "printed_page": 152
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0233",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_false_layer_sentence",
+    "what_is_wrong": "The note says 'the held text has a hyphen' after 'crescent'. The held text layer of OR-25-1 (tmp/library/ws9/OR-25-1__warofrebellionco0025unit_djvu.txt, offset 409635) prints an em dash (U+2014) there, exactly as the page does ('crescent\u2014First Division'); the only differences between the layer and the page in the row are 'ame' for 'Eleventh' and the comma for the full stop at the end. The sentence about what the layer prints is false.",
+    "proposed_correction": "Delete the parenthesis '(the held text has a hyphen; the checker folds the two marks, so the quote carries the page's mark)' or say that the layer and the page both print the em dash; image_read.ocr_reading should carry the layer's em dash.",
+    "source_passage_evidence": "Layer at offset 409635: 'ame Corps, crescent\u2014First Division, red; Second, white; Third, blue, ' with U+2014; scan p. 152 crop sa-h-or25-p152-eleventh.png prints 'Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.'"
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0234",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0234",
+   "unit_id": "us-11c-1d-ames-25oh",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "crescent on the cap, red for the First Division",
+      "item_id": "badge_XI_red",
+      "share": "all",
+      "note": "the colour is the division's by the circular of 21 March 1863 (the circular as printed in the corps passage); no passage names this regiment's badge"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-03-21/1863-07-03",
+   "source_id": "OR-25-1",
+   "report_id": null,
+   "offset": 409635,
+   "quote": "Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.",
+   "note": "Inferred from the circular of 21 March 1863 that gave every regiment of the Eleventh Corps the crescent, red for the First Division, white for the Second, blue for the Third; no regimental text held locally names the badge of this regiment. The circular is headed Headquarters Army of the Potomac, March 21, 1863 (p. 152, above the list of badges; note reading fp7sah-or25-p152-circular) and orders the badges worn from then; as_of runs from that date to the end of the battle, 3 July 1863, because the badge worn on 1 to 3 July is inferred from the circular and no later change is named. The quote itself states no day. The quote names the corps: the row prints 'Eleventh Corps, crescent' on the page (the held text has 'ame' where the page prints 'Eleventh' and a comma where the page prints the full stop; image_read). The dash after 'crescent' is the page's em dash (the held text has a hyphen; the checker folds the two marks, so the quote carries the page's mark). The organization table places the regiment in the First Division of the Eleventh Corps. The tables of the organization of the Army of the Potomac of 31 January 1863 (OR-25-1 pp. 26-27) and of 31 May 1863 (OR-25-1 p. 582), which bracket the date of the circular, both place the regiment in the First Division. The two tables were read on the scan (note reading fp7sah-or25-p26-jan for 31 January 1863, note reading fp7sah-or25-p582-may for 31 May 1863).",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 152,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 152,
+    "dpi": 300,
+    "pdf": "tmp/digits2/pdf/llserialset-or-s1-v25-pt2-02767.pdf",
+    "pdf_sha256": "01bf2391499569e9e428599b76a86e28003206da7da8f6f02c6e969aac17dc06",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/sa-h-or25-p152-eleventh.png",
+     "sha256": "ea65239768a9543a096dd9feee3c77bae8d72d2849d7311af1505a26962bcfa0",
+     "box": [
+      100,
+      1049,
+      1420,
+      1082
+     ]
+    },
+    "ocr_reading": "ame Corps, crescent-First Division, red; Second, white; Third, blue,",
+    "printed_reading": "Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.",
+    "changes": [
+     {
+      "ocr": "ame",
+      "printed": "Eleventh",
+      "kind": "numberword"
+     },
+     {
+      "ocr": "blue,",
+      "printed": "blue."
+     }
+    ]
+   },
+   "printed_page": 152
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0234",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_false_layer_sentence",
+    "what_is_wrong": "The note says 'the held text has a hyphen' after 'crescent'. The held text layer of OR-25-1 (tmp/library/ws9/OR-25-1__warofrebellionco0025unit_djvu.txt, offset 409635) prints an em dash (U+2014) there, exactly as the page does ('crescent\u2014First Division'); the only differences between the layer and the page in the row are 'ame' for 'Eleventh' and the comma for the full stop at the end. The sentence about what the layer prints is false.",
+    "proposed_correction": "Delete the parenthesis '(the held text has a hyphen; the checker folds the two marks, so the quote carries the page's mark)' or say that the layer and the page both print the em dash; image_read.ocr_reading should carry the layer's em dash.",
+    "source_passage_evidence": "Layer at offset 409635: 'ame Corps, crescent\u2014First Division, red; Second, white; Third, blue, ' with U+2014; scan p. 152 crop sa-h-or25-p152-eleventh.png prints 'Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.'"
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0235",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0235",
+   "unit_id": "us-11c-1d-ames-75oh",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "crescent on the cap, red for the First Division",
+      "item_id": "badge_XI_red",
+      "share": "all",
+      "note": "the colour is the division's by the circular of 21 March 1863 (the circular as printed in the corps passage); no passage names this regiment's badge"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-03-21/1863-07-03",
+   "source_id": "OR-25-1",
+   "report_id": null,
+   "offset": 409635,
+   "quote": "Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.",
+   "note": "Inferred from the circular of 21 March 1863 that gave every regiment of the Eleventh Corps the crescent, red for the First Division, white for the Second, blue for the Third; no regimental text held locally names the badge of this regiment. The circular is headed Headquarters Army of the Potomac, March 21, 1863 (p. 152, above the list of badges; note reading fp7sah-or25-p152-circular) and orders the badges worn from then; as_of runs from that date to the end of the battle, 3 July 1863, because the badge worn on 1 to 3 July is inferred from the circular and no later change is named. The quote itself states no day. The quote names the corps: the row prints 'Eleventh Corps, crescent' on the page (the held text has 'ame' where the page prints 'Eleventh' and a comma where the page prints the full stop; image_read). The dash after 'crescent' is the page's em dash (the held text has a hyphen; the checker folds the two marks, so the quote carries the page's mark). The organization table places the regiment in the First Division of the Eleventh Corps. The tables of the organization of the Army of the Potomac of 31 January 1863 (OR-25-1 pp. 26-27) and of 31 May 1863 (OR-25-1 p. 582), which bracket the date of the circular, both place the regiment in the First Division. The two tables were read on the scan (note reading fp7sah-or25-p26-jan for 31 January 1863, note reading fp7sah-or25-p582-may for 31 May 1863).",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 152,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 152,
+    "dpi": 300,
+    "pdf": "tmp/digits2/pdf/llserialset-or-s1-v25-pt2-02767.pdf",
+    "pdf_sha256": "01bf2391499569e9e428599b76a86e28003206da7da8f6f02c6e969aac17dc06",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/sa-h-or25-p152-eleventh.png",
+     "sha256": "ea65239768a9543a096dd9feee3c77bae8d72d2849d7311af1505a26962bcfa0",
+     "box": [
+      100,
+      1049,
+      1420,
+      1082
+     ]
+    },
+    "ocr_reading": "ame Corps, crescent-First Division, red; Second, white; Third, blue,",
+    "printed_reading": "Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.",
+    "changes": [
+     {
+      "ocr": "ame",
+      "printed": "Eleventh",
+      "kind": "numberword"
+     },
+     {
+      "ocr": "blue,",
+      "printed": "blue."
+     }
+    ]
+   },
+   "printed_page": 152
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0235",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_false_layer_sentence",
+    "what_is_wrong": "The note says 'the held text has a hyphen' after 'crescent'. The held text layer of OR-25-1 (tmp/library/ws9/OR-25-1__warofrebellionco0025unit_djvu.txt, offset 409635) prints an em dash (U+2014) there, exactly as the page does ('crescent\u2014First Division'); the only differences between the layer and the page in the row are 'ame' for 'Eleventh' and the comma for the full stop at the end. The sentence about what the layer prints is false.",
+    "proposed_correction": "Delete the parenthesis '(the held text has a hyphen; the checker folds the two marks, so the quote carries the page's mark)' or say that the layer and the page both print the em dash; image_read.ocr_reading should carry the layer's em dash.",
+    "source_passage_evidence": "Layer at offset 409635: 'ame Corps, crescent\u2014First Division, red; Second, white; Third, blue, ' with U+2014; scan p. 152 crop sa-h-or25-p152-eleventh.png prints 'Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.'"
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0236",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0236",
+   "unit_id": "us-11c-1d-ames-107oh",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "crescent on the cap, red for the First Division",
+      "item_id": "badge_XI_red",
+      "share": "all",
+      "note": "the colour is the division's by the circular of 21 March 1863 (the circular as printed in the corps passage); no passage names this regiment's badge"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-03-21/1863-07-03",
+   "source_id": "OR-25-1",
+   "report_id": null,
+   "offset": 409635,
+   "quote": "Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.",
+   "note": "Inferred from the circular of 21 March 1863 that gave every regiment of the Eleventh Corps the crescent, red for the First Division, white for the Second, blue for the Third; no regimental text held locally names the badge of this regiment. The circular is headed Headquarters Army of the Potomac, March 21, 1863 (p. 152, above the list of badges; note reading fp7sah-or25-p152-circular) and orders the badges worn from then; as_of runs from that date to the end of the battle, 3 July 1863, because the badge worn on 1 to 3 July is inferred from the circular and no later change is named. The quote itself states no day. The quote names the corps: the row prints 'Eleventh Corps, crescent' on the page (the held text has 'ame' where the page prints 'Eleventh' and a comma where the page prints the full stop; image_read). The dash after 'crescent' is the page's em dash (the held text has a hyphen; the checker folds the two marks, so the quote carries the page's mark). The organization table places the regiment in the First Division of the Eleventh Corps. The tables of the organization of the Army of the Potomac of 31 January 1863 (OR-25-1 pp. 26-27) and of 31 May 1863 (OR-25-1 p. 582), which bracket the date of the circular, both place the regiment in the First Division. The two tables were read on the scan (note reading fp7sah-or25-p26-jan for 31 January 1863, note reading fp7sah-or25-p582-may for 31 May 1863).",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 152,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 152,
+    "dpi": 300,
+    "pdf": "tmp/digits2/pdf/llserialset-or-s1-v25-pt2-02767.pdf",
+    "pdf_sha256": "01bf2391499569e9e428599b76a86e28003206da7da8f6f02c6e969aac17dc06",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/sa-h-or25-p152-eleventh.png",
+     "sha256": "ea65239768a9543a096dd9feee3c77bae8d72d2849d7311af1505a26962bcfa0",
+     "box": [
+      100,
+      1049,
+      1420,
+      1082
+     ]
+    },
+    "ocr_reading": "ame Corps, crescent-First Division, red; Second, white; Third, blue,",
+    "printed_reading": "Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.",
+    "changes": [
+     {
+      "ocr": "ame",
+      "printed": "Eleventh",
+      "kind": "numberword"
+     },
+     {
+      "ocr": "blue,",
+      "printed": "blue."
+     }
+    ]
+   },
+   "printed_page": 152
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0236",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_false_layer_sentence",
+    "what_is_wrong": "The note says 'the held text has a hyphen' after 'crescent'. The held text layer of OR-25-1 (tmp/library/ws9/OR-25-1__warofrebellionco0025unit_djvu.txt, offset 409635) prints an em dash (U+2014) there, exactly as the page does ('crescent\u2014First Division'); the only differences between the layer and the page in the row are 'ame' for 'Eleventh' and the comma for the full stop at the end. The sentence about what the layer prints is false.",
+    "proposed_correction": "Delete the parenthesis '(the held text has a hyphen; the checker folds the two marks, so the quote carries the page's mark)' or say that the layer and the page both print the em dash; image_read.ocr_reading should carry the layer's em dash.",
+    "source_passage_evidence": "Layer at offset 409635: 'ame Corps, crescent\u2014First Division, red; Second, white; Third, blue, ' with U+2014; scan p. 152 crop sa-h-or25-p152-eleventh.png prints 'Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.'"
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0237",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0237",
+   "unit_id": "us-11c-2d-coster-134ny",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "crescent on the cap, white for the Second Division",
+      "item_id": "badge_XI_white",
+      "share": "all",
+      "note": "the colour is the division's by the circular of 21 March 1863 (the circular as printed in the corps passage); no passage names this regiment's badge"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-03-21/1863-07-03",
+   "source_id": "OR-25-1",
+   "report_id": null,
+   "offset": 409635,
+   "quote": "Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.",
+   "note": "Inferred from the circular of 21 March 1863 that gave every regiment of the Eleventh Corps the crescent, red for the First Division, white for the Second, blue for the Third; no regimental text held locally names the badge of this regiment. The circular is headed Headquarters Army of the Potomac, March 21, 1863 (p. 152, above the list of badges; note reading fp7sah-or25-p152-circular) and orders the badges worn from then; as_of runs from that date to the end of the battle, 3 July 1863, because the badge worn on 1 to 3 July is inferred from the circular and no later change is named. The quote itself states no day. The quote names the corps: the row prints 'Eleventh Corps, crescent' on the page (the held text has 'ame' where the page prints 'Eleventh' and a comma where the page prints the full stop; image_read). The dash after 'crescent' is the page's em dash (the held text has a hyphen; the checker folds the two marks, so the quote carries the page's mark). The organization table places the regiment in the Second Division of the Eleventh Corps. The tables of the organization of the Army of the Potomac of 31 January 1863 (OR-25-1 pp. 26-27) and of 31 May 1863 (OR-25-1 p. 582), which bracket the date of the circular, both place the regiment in the Second Division. The two tables were read on the scan (note reading fp7sah-or25-p27-jan for 31 January 1863, note reading fp7sah-or25-p582-may for 31 May 1863).",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 152,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 152,
+    "dpi": 300,
+    "pdf": "tmp/digits2/pdf/llserialset-or-s1-v25-pt2-02767.pdf",
+    "pdf_sha256": "01bf2391499569e9e428599b76a86e28003206da7da8f6f02c6e969aac17dc06",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/sa-h-or25-p152-eleventh.png",
+     "sha256": "ea65239768a9543a096dd9feee3c77bae8d72d2849d7311af1505a26962bcfa0",
+     "box": [
+      100,
+      1049,
+      1420,
+      1082
+     ]
+    },
+    "ocr_reading": "ame Corps, crescent-First Division, red; Second, white; Third, blue,",
+    "printed_reading": "Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.",
+    "changes": [
+     {
+      "ocr": "ame",
+      "printed": "Eleventh",
+      "kind": "numberword"
+     },
+     {
+      "ocr": "blue,",
+      "printed": "blue."
+     }
+    ]
+   },
+   "printed_page": 152
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0237",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_false_layer_sentence",
+    "what_is_wrong": "The note says 'the held text has a hyphen' after 'crescent'. The held text layer of OR-25-1 (tmp/library/ws9/OR-25-1__warofrebellionco0025unit_djvu.txt, offset 409635) prints an em dash (U+2014) there, exactly as the page does ('crescent\u2014First Division'); the only differences between the layer and the page in the row are 'ame' for 'Eleventh' and the comma for the full stop at the end. The sentence about what the layer prints is false.",
+    "proposed_correction": "Delete the parenthesis '(the held text has a hyphen; the checker folds the two marks, so the quote carries the page's mark)' or say that the layer and the page both print the em dash; image_read.ocr_reading should carry the layer's em dash.",
+    "source_passage_evidence": "Layer at offset 409635: 'ame Corps, crescent\u2014First Division, red; Second, white; Third, blue, ' with U+2014; scan p. 152 crop sa-h-or25-p152-eleventh.png prints 'Eleventh Corps, crescent\u2014First Division, red; Second, white; Third, blue.'"
+   }
+  ]
+ }
+]
