@@ -1,0 +1,577 @@
+[
+ {
+  "id": "cs-art-3c:0018",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-3c:0018",
+   "unit_id": "cs-3c-heth-garnett",
+   "field": "commander",
+   "value": {
+    "name": "Richardson",
+    "rank": "Major",
+    "rank_printed": "Major",
+    "order": 2
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-07/1863-07-13",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R554",
+   "printed_page": 653,
+   "offset": 2431158,
+   "quote": "the battalion was reunited tinder Major Rich-ardson, who continued in command until the morning of the day on which the army fell back across the Potomac, when I resumed the command.",
+   "note": "Garnett's report: at Hagerstown the battalion was reunited under Major Richardson, who commanded it until the morning of the day the army crossed the Potomac. At Gettysburg Richardson commanded the nine rifled pieces and on 4 July the detachment sent to General Imboden (Garnett, Richardson; Walker: a part of Garnett's battalion under Major Richardson). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The days of as_of are not in Garnett's report, which dates neither the arrival at Hagerstown nor the crossing; they are those of Walker's report on the artillery of the Third Corps (p. 610: 'the corps arrived on the 7th' at Hagerstown; 'On the night of the 13th, the corps left Hagerstown'); 13 July is the last day either report gives. The text layer prints \"tinder\" for \"under\" in the quote; the scan (p. 653) prints \"under\". \"Rich-ardson\" is the word Richardson broken at the line end.",
+   "waive_rules": {
+    "ASOF_SRC_DAY": "The days are those of Walker's report on the artillery of the Third Corps (p. 610: 'the corps arrived on the 7th' at Hagerstown; 'On the night of the 13th, the corps left Hagerstown'), as the note says; Garnett's report dates neither the arrival at Hagerstown nor the crossing, so no token of the days stands in the report of the quote.",
+    "ASOF_ENDPOINT": "The days are those of Walker's report on the artillery of the Third Corps (p. 610: 'the corps arrived on the 7th' at Hagerstown; 'On the night of the 13th, the corps left Hagerstown'), as the note says; Garnett's report dates neither the arrival at Hagerstown nor the crossing, so no token of the days stands in the report of the quote."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-3c:0018",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "asof_endpoint_arguable",
+    "what_is_wrong": "as_of end 1863-07-13 reads Garnett's 'the morning of the day on which the army fell back across the Potomac' as the 13th (Walker p.610 'On the night of the 13th, the corps left Hagerstown'); the crossing itself ('fell back across the Potomac') was the night of 13 and the 14th, and cs-art-3c:0071 for the same retreat carries 13/14 July. The end bound is arguable; the quote, scan words (tinder/under) and Walker's quotations are right.",
+    "proposed_correction": "consider 1863-07-07/1863-07-14 (or keep 13 with the note saying the 14th is possible)",
+    "source_passage_evidence": "Garnett p.653 scan; Walker OR27-2 p.610 'where the corps arrived on the 7th' and 'On the night of the 13th, the corps left Hagerstown'"
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0151",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0151",
+   "unit_id": "CS.SCSSBN",
+   "field": "roster",
+   "value": {
+    "designation": "battalion of sharpshooters, led by the gallant Haskell",
+    "kind": "battalion",
+    "place": "skirmishers of the brigade of the report",
+    "engaged": "yes"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R557",
+   "printed_page": 663,
+   "offset": 2471339,
+   "quote": "This battalion of sharpshooters, led by the gallant Haskell, made a UKjst intrepid charge upon the Yankee skirmishers",
+   "note": "Report of the brigade commander (Perrin, OR27-2-R557 p. 663), which describes the first day's fight and then 'The next day'; the afternoon of 2 July is read from that sequence and from 'Early next morning (the 3d)': the order to push the skirmish line forward to the road in front of Cemetery Hill was given to Capt. William T. Haskell, 'in command of a select battalion of sharpshooters, acting as skirmishers' (the sentence before the quote), and this battalion charged the Yankee skirmishers; Haskell was mortally wounded there. The division report prints the same words and names Haskell as of the First South Carolina Volunteers [Provisional Army]. The kit record is called the South Carolina sharpshooter battalion without a designation; the identification with this battalion is the one body of South Carolina men called a battalion of sharpshooters in the reports of the battle, and is not stated by the passage. Inferred. The text layer prints 'UKjst' for 'most' in the quote; the scan (p. 663) reads 'made a most intrepid charge'.",
+   "anchor": [
+    {
+     "text": "I communicated this order to Capt. William T. Haskell, in command of a select",
+     "offset": 2471025
+    }
+   ],
+   "waive_rules": {
+    "ASOF_SRC_DAY": "Perrin's report prints the day only as 'The next day' after the first-day fight and, a paragraph later, 'Early next morning (the 3d)'; no text prints the figure 2 of the day of the Haskell charge, which is read from those two phrases."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0151",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_false_sentence",
+    "what_is_wrong": "The note says 'The division report prints the same words and names Haskell as of the First South Carolina Volunteers [Provisional Army]'. The division report (Engelhard, No. 556, OR27-2 p. 658) does name 'Capt. William T. Haskell, First South Carolina Volunteers [Provisional Army], in charge of a select battalion of sharpshooters', but it does NOT print the words of the quote ('This battalion of sharpshooters, led by the gallant Haskell, made a most intrepid charge upon the Yankee skirmishers'); after 'Says Colonel Perrin in his official report of this transaction' it quotes only the later sentences 'This brave and worthy young officer fell while boldly walking along the front line of his command...'. So 'the same words' is false for the quoted sentence.",
+    "proposed_correction": "Replace with: 'The division report (OR27-2 p. 658) names Capt. William T. Haskell as of the First South Carolina Volunteers [Provisional Army], in charge of a select battalion of sharpshooters, and quotes Perrin's sentence on his death; it does not print the sentence quoted here.'",
+    "source_passage_evidence": "OR27-2 p.658 leaf 663 offset ~2451145-2451600; Perrin p.663 offset 2471298"
+   }
+  ]
+ },
+ {
+  "id": "cs-art-3c:0066",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-3c:0066",
+   "unit_id": "cs-3c-res-art-pegram",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "ten Napoleons",
+      "count": 10,
+      "type_id": "napoleon_12pdr_m1857"
+     },
+     {
+      "printed": "seven rifled guns",
+      "count": 7,
+      "type_id": null
+     },
+     {
+      "printed": "two 12-pounder howitzers",
+      "count": 2,
+      "type_id": "12pdr_howitzer",
+      "note": "not brought into position"
+     }
+    ],
+    "total": 19,
+    "state": "present",
+    "scope": "battalion"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R564",
+   "printed_page": 678,
+   "offset": 2525723,
+   "quote": "We opened upon them with ten Napoleons and seven rifled guns (the two 12-pounder howitzers were not brought into position",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 684,
+    "dpi": 150
+   },
+   "note": "Brunson's report on 1 July: the battalion opened with ten Napoleons and seven rifled guns; the two 12-pounder howitzers were not brought into position; one of Zimmerman's rifles was disabled. The text layer prints \"f)pene(l\" for \"opened\", \"Ka])oleons\" for \"Napoleons\", \"ritied gnns\" for \"rifled guns\", \"l:,'-pouiider liowitzers\" for \"12-pounder howitzers\" and \"brmiglit\" for \"brought\"; the corrected quote was read from the scan (p. 678). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "waive_numbers": "the total, 19, is the sum of the stated figures"
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-3c:0066",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "value_scope_total",
+    "what_is_wrong": "value is scope 'battalion', state 'present', total 19 (ten Napoleons + seven rifled guns + two howitzers), but the same sentence (cut off by the quote) says one of Zimmerman's rifles was disabled while being brought into action, and Pendleton's table (cs-art-3c:0056, p.356, 18 guns after the battle with a 10-pounder Parrott and a Napoleon lost) implies a battalion of 20 (8 rifles). The 7 are the rifles that opened; the 19 therefore undercounts the battalion as 'present' and the disabled rifle appears only in the note.",
+    "proposed_correction": "scope 'engaged' (guns that opened fire on 1 July) with the disabled rifle and the unbrought howitzers in value.note, or total 20 with the passage extended through 'disabled while being brought rapidly into action'",
+    "source_passage_evidence": "OR27-2 p.678 scan: 'We opened upon them with ten Napoleons and seven rifled guns (the two 12-pounder howitzers were not brought into position, and one of Lieutenant [W. E.] Zimmerman's rifles was disabled while being brought rapidly into action)'"
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0152",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0152",
+   "unit_id": "cs-cav-hampton-jeffdavislegion",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "officers": 1,
+     "enlisted": 3
+    },
+    "wounded": {
+     "officers": 1,
+     "enlisted": 9
+    },
+    "missing": {
+     "enlisted": 1
+    },
+    "total": 15,
+    "period": "1863-07-03",
+    "scope": "regiment",
+    "row": [
+     1,
+     3,
+     1,
+     9,
+     null,
+     1,
+     15
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "Jeff. Davis Legion"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R565",
+   "printed_page": 714,
+   "offset": 2661305,
+   "quote": "Jpff Uavis Lt'ffion",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 720,
+    "dpi": 250
+   },
+   "note": "Inclosure No. 3 to Stuart's report, Return of Casualties in the Cavalry Division at the battle of Gettysburg, July 3, 1863 (seven figures: killed, wounded and missing, each split into officers and men, then the total). The text layer of this page prints most row labels, damaged in places, and scrambles the figures (the columns are detached from their rows); the quote is the text layer's reading of this row's own label (the scan prints \"Jeff Davis Legion\", without a period after Jeff) and the row was read from the scan.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-03",
+     "offset": 2660901,
+     "text": "117 [Inciosure No. .3.] Return of Casualties in the Cavalrij Divisdnn, Army of Northern Virginia, at the battle of Gettysburg, Pa., July 3, 1863."
+    }
+   ],
+   "waive_rules": {
+    "TIER_UNIT": "the quote is the OCR of the row's own label, which the scan prints as Jeff. Davis Legion (label_read); the unit is that row"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0152",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "label_not_as_printed",
+    "what_is_wrong": "value.label_read is 'Jeff. Davis Legion' and the TIER_UNIT waiver says the scan prints 'Jeff. Davis Legion' (label_read), but the scan of OR27-2 p. 714 (600 dpi crop) prints 'Jeff Davis Legion' with no period after Jeff; the note of the same line says correctly that the scan prints 'Jeff Davis Legion', without a period after Jeff, so label_read and the waiver contradict the note and the page. The row figures (1,3,1,9,-,1,15) are right.",
+    "proposed_correction": "label_read 'Jeff Davis Legion' (as printed) and rewrite the waiver to say the row's label, which the scan prints as 'Jeff Davis Legion', is the regiment's own designation",
+    "source_passage_evidence": "OR27-2 p.714 (pdf 720) Inclosure No. 3, Hampton's brigade row: 'Jeff  Davis Legion' (no period), figures 1 3 1 9 . 1 15"
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0257",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0257",
+   "unit_id": "cs-cav-hampton-1nc",
+   "field": "horses",
+   "value": {
+    "note": "19 horses were found in the regiment on the morning of 10 June, 7 of them sent to the brigade quartermaster"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-06-10",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R568",
+   "printed_page": 726,
+   "offset": 2695837,
+   "quote": "I find this morning in my regiment 19 horses, 9 saddles, 36 guns, 28 pistols, and 12 sabers. Seven horses have been sent to the brigade quartermaster.",
+   "note": "Baker's report of Brandy Station: Baker writes that he cannot tell the number of horses and equipments captured, 'but I find this morning in my regiment 19 horses'; he gives no count of the regiment's mounted strength and does not say that the 19 are the captured horses. In the sentence before the quote Baker speaks of the horses and equipments captured on 9 June; in the sentence after it he says that the other horses supplied the places of horses killed, wounded and lost. The line enters only what the quote prints.",
+   "anchor": [
+    {
+     "text": "S. Baker, First North Carolina Cavalry, of engagement",
+     "offset": 2694420
+    },
+    {
+     "text": "North Carolina Cavalry, of engagement at Brandy Station. June 10, 1863. Captain : I have the honor to",
+     "offset": 2694439
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0257",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "value_note_beyond_quote",
+    "what_is_wrong": "value.note says '19 horses were found ... 7 of them sent to the brigade quartermaster', but the quote ('I find this morning in my regiment 19 horses ... Seven horses have been sent to the brigade quartermaster.') does not say the seven are among the nineteen; that relation is carried only by the next sentence ('The others were required to supply the places of horses killed, wounded, and lost'), which is outside the quote and not an anchor, while the note says 'The line enters only what the quote prints'. The scan figures (19 horses, 9 saddles, 36 guns, 28 pistols, 12 sabers; Seven horses) are right.",
+    "proposed_correction": "either extend the quote through 'The others were required to supply the places of horses killed, wounded, and lost.' or write the value note as '19 horses found in the regiment on the morning of 10 June; seven horses have been sent to the brigade quartermaster'",
+    "source_passage_evidence": "OR27-2 p.726 scan: 'but I find this morning in my regiment 19 horses, 9 saddles, 36 guns, 28 pistols, and 12 sabers. Seven horses have been sent to the brigade quartermaster. The others were required to supply the places of horses killed, wounded, and lost.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-johnson:0242",
+  "line": {
+   "type": "evidence",
+   "id": "cs-johnson:0242",
+   "unit_id": "cs-2c-johnson-nicholls",
+   "field": "strength",
+   "value": {
+    "low": 633,
+    "high": 633,
+    "men": "enlisted_only",
+    "scope": "brigade (Colonel Williams)",
+    "row": [
+     80,
+     633,
+     723
+    ],
+    "row_columns": [
+     "present_officers",
+     "present_men",
+     "aggregate_present"
+    ],
+    "label_read": "Total*",
+    "enlisted": 633
+   },
+   "basis": "present_for_duty",
+   "tier": "inferred",
+   "as_of": "1863-07-17",
+   "source_id": "OR27-3",
+   "part": 3,
+   "report_id": "OR27-3-D1987",
+   "printed_page": 1015,
+   "offset": 2772172,
+   "quote": "Total*",
+   "image": {
+    "pdf_page": 1021,
+    "dpi": 170
+   },
+   "quote_mode": "image_row",
+   "note": "Field return of troops commanded by Col. J. M. Williams: the Nicholls brigade of Johnson's division, which Colonel Williams commanded in the Gettysburg campaign (Johnson's report names 'Nicholls' brigade, Col. J. M. Williams commanding, consisting of the First, Second, Tenth, Fourteenth, and Fifteenth Louisiana Regiments'). The return is an inclosure to the letter that General Lee forwarded on 27 July 1863 with the request that recruits be sent to the regiments of the brigade, printed in the correspondence of the Official Records (vol. 27, part 3, p. 1015). The columns are 'Present for duty' (officers, men) and 'Aggregate'. The text layer of the table prints the label of this row, 'Total*', followed by its figures, and a row label for no other row but the 2d Louisiana ('2(1 Louisiana'); the quote is the row's own label, and the row, with its printed label, is read from the page scan (170 dpi, then 300 dpi on the table). The return is signed 'Camp near Martinsburg, Va., July 17, 1863': the strength is of 17 July, after the battle and the retreat, not of the days of the battle, and the unit is read from the scan and not from the quote, so the line stays inferred. The footnote of the table, 'Three hundred and ninety-nine present for duty, exclusive of those sick, in arrest, and on extra duty', is marked on the Total row: of the 713 officers and men in the columns, 399 are present for duty in the narrower sense of the footnote. Where the print does not add: the printed total (80 officers, 723 in the aggregate) is not the sum of the five regiment rows (79 officers, 722 in the aggregate; the 633 men add).",
+   "anchor": [
+    {
+     "text": "Field return of troops commanded by Ool. J. M. Williams.",
+     "offset": 2771878
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-johnson:0242",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_false_check_sum",
+    "what_is_wrong": "The note says 'Where the print does not add: the printed total (80 officers, 723 in the aggregate) is not the sum of the five regiment rows (79 officers, 722 in the aggregate; the 633 men add)'. The scan of OR27-3 p.1015 (300 dpi) prints a sixth row, 'General staff', with 1 officer and an aggregate of 1 (the text layer drops its label and its figures), placed above 1st Louisiana; with that row the printed total adds exactly (officers 1+12+13+17+16+21 = 80; men 121+153+101+93+165 = 633; aggregate 1+140+167+119+109+187 = 723). The note's description of the table (five regiment rows only) and its claim that the print does not add are false; the 80 officers and the 723 aggregate include the one general-staff officer.",
+    "proposed_correction": "Delete the 'Where the print does not add' sentence; say the printed total is the sum of a General staff row (1 officer, aggregate 1) and the five regiment rows, so 80 officers and 723 aggregate include the staff officer (the 633 men are the regiments' men); keep the 713/723 and 399 footnote sentences",
+    "source_passage_evidence": "OR27-3 p.1015 scan (pdf page 1021): rows General staff 1 . 1; 1st Louisiana 12 121 140; 14th 13 153 167; 15th 17 101 119; 10th 16 93 109; 2d 21 165 187; Total* 80 633 723; footnote '* Three hundred and ninety-nine present for duty, exclusive of those sick, in arrest, and on extra duty.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-johnson:0243",
+  "line": {
+   "type": "evidence",
+   "id": "cs-johnson:0243",
+   "unit_id": "cs-2c-johnson-nicholls",
+   "field": "strength",
+   "value": {
+    "low": 80,
+    "high": 80,
+    "men": "officers_only",
+    "scope": "brigade (Colonel Williams)",
+    "row": [
+     80,
+     633,
+     723
+    ],
+    "row_columns": [
+     "present_officers",
+     "present_men",
+     "aggregate_present"
+    ],
+    "label_read": "Total*",
+    "officers": 80
+   },
+   "basis": "present_for_duty",
+   "tier": "inferred",
+   "as_of": "1863-07-17",
+   "source_id": "OR27-3",
+   "part": 3,
+   "report_id": "OR27-3-D1987",
+   "printed_page": 1015,
+   "offset": 2772172,
+   "quote": "Total*",
+   "image": {
+    "pdf_page": 1021,
+    "dpi": 170
+   },
+   "quote_mode": "image_row",
+   "note": "Field return of troops commanded by Col. J. M. Williams: the Nicholls brigade of Johnson's division, which Colonel Williams commanded in the Gettysburg campaign (Johnson's report names 'Nicholls' brigade, Col. J. M. Williams commanding, consisting of the First, Second, Tenth, Fourteenth, and Fifteenth Louisiana Regiments'). The return is an inclosure to the letter that General Lee forwarded on 27 July 1863 with the request that recruits be sent to the regiments of the brigade, printed in the correspondence of the Official Records (vol. 27, part 3, p. 1015). The columns are 'Present for duty' (officers, men) and 'Aggregate'. The text layer of the table prints the label of this row, 'Total*', followed by its figures, and a row label for no other row but the 2d Louisiana ('2(1 Louisiana'); the quote is the row's own label, and the row, with its printed label, is read from the page scan (170 dpi, then 300 dpi on the table). The return is signed 'Camp near Martinsburg, Va., July 17, 1863': the strength is of 17 July, after the battle and the retreat, not of the days of the battle, and the unit is read from the scan and not from the quote, so the line stays inferred. The footnote of the table, 'Three hundred and ninety-nine present for duty, exclusive of those sick, in arrest, and on extra duty', is marked on the Total row: of the 713 officers and men in the columns, 399 are present for duty in the narrower sense of the footnote. Where the print does not add: the printed total (80 officers, 723 in the aggregate) is not the sum of the five regiment rows (79 officers, 722 in the aggregate; the 633 men add).",
+   "anchor": [
+    {
+     "text": "Field return of troops commanded by Ool. J. M. Williams.",
+     "offset": 2771878
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-johnson:0243",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_false_check_sum",
+    "what_is_wrong": "The note says 'Where the print does not add: the printed total (80 officers, 723 in the aggregate) is not the sum of the five regiment rows (79 officers, 722 in the aggregate; the 633 men add)'. The scan of OR27-3 p.1015 (300 dpi) prints a sixth row, 'General staff', with 1 officer and an aggregate of 1 (the text layer drops its label and its figures), placed above 1st Louisiana; with that row the printed total adds exactly (officers 1+12+13+17+16+21 = 80; men 121+153+101+93+165 = 633; aggregate 1+140+167+119+109+187 = 723). The note's description of the table (five regiment rows only) and its claim that the print does not add are false; the 80 officers and the 723 aggregate include the one general-staff officer.",
+    "proposed_correction": "Delete the 'Where the print does not add' sentence; say the printed total is the sum of a General staff row (1 officer, aggregate 1) and the five regiment rows, so 80 officers and 723 aggregate include the staff officer (the 633 men are the regiments' men); keep the 713/723 and 399 footnote sentences",
+    "source_passage_evidence": "OR27-3 p.1015 scan (pdf page 1021): rows General staff 1 . 1; 1st Louisiana 12 121 140; 14th 13 153 167; 15th 17 101 119; 10th 16 93 109; 2d 21 165 187; Total* 80 633 723; footnote '* Three hundred and ninety-nine present for duty, exclusive of those sick, in arrest, and on extra duty.'"
+   }
+  ]
+ },
+ {
+  "id": "cs-johnson:0244",
+  "line": {
+   "type": "evidence",
+   "id": "cs-johnson:0244",
+   "unit_id": "cs-2c-johnson-nicholls",
+   "field": "strength",
+   "value": {
+    "low": 723,
+    "high": 723,
+    "men": "aggregate",
+    "scope": "brigade (Colonel Williams)",
+    "row": [
+     80,
+     633,
+     723
+    ],
+    "row_columns": [
+     "present_officers",
+     "present_men",
+     "aggregate_present"
+    ],
+    "label_read": "Total*"
+   },
+   "basis": "aggregate_present",
+   "tier": "inferred",
+   "as_of": "1863-07-17",
+   "source_id": "OR27-3",
+   "part": 3,
+   "report_id": "OR27-3-D1987",
+   "printed_page": 1015,
+   "offset": 2772172,
+   "quote": "Total*",
+   "image": {
+    "pdf_page": 1021,
+    "dpi": 170
+   },
+   "quote_mode": "image_row",
+   "note": "Field return of troops commanded by Col. J. M. Williams: the Nicholls brigade of Johnson's division, which Colonel Williams commanded in the Gettysburg campaign (Johnson's report names 'Nicholls' brigade, Col. J. M. Williams commanding, consisting of the First, Second, Tenth, Fourteenth, and Fifteenth Louisiana Regiments'). The return is an inclosure to the letter that General Lee forwarded on 27 July 1863 with the request that recruits be sent to the regiments of the brigade, printed in the correspondence of the Official Records (vol. 27, part 3, p. 1015). The columns are 'Present for duty' (officers, men) and 'Aggregate'. The text layer of the table prints the label of this row, 'Total*', followed by its figures, and a row label for no other row but the 2d Louisiana ('2(1 Louisiana'); the quote is the row's own label, and the row, with its printed label, is read from the page scan (170 dpi, then 300 dpi on the table). The return is signed 'Camp near Martinsburg, Va., July 17, 1863': the strength is of 17 July, after the battle and the retreat, not of the days of the battle, and the unit is read from the scan and not from the quote, so the line stays inferred. The footnote of the table, 'Three hundred and ninety-nine present for duty, exclusive of those sick, in arrest, and on extra duty', is marked on the Total row: of the 713 officers and men in the columns, 399 are present for duty in the narrower sense of the footnote. The printed aggregate, 723, differs from the sum of the two present-for-duty columns, 80 + 633 = 713; the return prints no column that accounts for the difference, and the line carries the printed aggregate. Where the print does not add: the printed total (80 officers, 723 in the aggregate) is not the sum of the five regiment rows (79 officers, 722 in the aggregate; the 633 men add).",
+   "anchor": [
+    {
+     "text": "Field return of troops commanded by Ool. J. M. Williams.",
+     "offset": 2771878
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-johnson:0244",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_false_check_sum",
+    "what_is_wrong": "The note says 'Where the print does not add: the printed total (80 officers, 723 in the aggregate) is not the sum of the five regiment rows (79 officers, 722 in the aggregate; the 633 men add)'. The scan of OR27-3 p.1015 (300 dpi) prints a sixth row, 'General staff', with 1 officer and an aggregate of 1 (the text layer drops its label and its figures), placed above 1st Louisiana; with that row the printed total adds exactly (officers 1+12+13+17+16+21 = 80; men 121+153+101+93+165 = 633; aggregate 1+140+167+119+109+187 = 723). The note's description of the table (five regiment rows only) and its claim that the print does not add are false; the 80 officers and the 723 aggregate include the one general-staff officer.",
+    "proposed_correction": "Delete the 'Where the print does not add' sentence; say the printed total is the sum of a General staff row (1 officer, aggregate 1) and the five regiment rows, so 80 officers and 723 aggregate include the staff officer (the 633 men are the regiments' men); keep the 713/723 and 399 footnote sentences",
+    "source_passage_evidence": "OR27-3 p.1015 scan (pdf page 1021): rows General staff 1 . 1; 1st Louisiana 12 121 140; 14th 13 153 167; 15th 17 101 119; 10th 16 93 109; 2d 21 165 187; Total* 80 633 723; footnote '* Three hundred and ninety-nine present for duty, exclusive of those sick, in arrest, and on extra duty.'"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-2d3d:0442",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0442",
+   "unit_id": "us-2c-2d-webb-106pa",
+   "field": "strength",
+   "value": {
+    "low": 335,
+    "high": 335,
+    "men": "not_stated",
+    "row": [
+     335,
+     2,
+     10,
+     8,
+     43,
+     null,
+     1,
+     64
+    ],
+    "row_columns": [
+     "present",
+     "dead_officers",
+     "dead_men",
+     "wounded_officers",
+     "wounded_men",
+     "captured_or_missing_officers",
+     "captured_or_missing_men",
+     "total_loss"
+    ],
+    "label_read": "One Hundred and Sixth",
+    "identity": {
+     "sum": [
+      1,
+      2,
+      3,
+      4,
+      6
+     ],
+     "equals": 7
+    }
+   },
+   "basis": "muster_or_roll",
+   "basis_note": "the column \"Present\" of a table of the Pennsylvania Gettysburg commission",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "PA-GB-1914a",
+   "report_id": "PA1B-S001",
+   "printed_page": 173,
+   "offset": 455082,
+   "quote": "Ilnndird nnd Sixth",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 193,
+    "dpi": 400
+   },
+   "note": "Pennsylvania at Gettysburg (1914), vol. 1, p. 173, table \"Strength and Losses of Pennsylvania Troops at Gettysburg\", column \"Present\": the page says nothing of how the column was made; the figures were read from the scan (the text layer of the page prints each column as a separate run, not the row, so the figures of the row are those of the scan). The label of the row ('One Hundred and Sixth', read on the scan) is the regiment's number without its state; the state is that of the table ('Strength and Losses of Pennsylvania Troops at Gettysburg'), and the table dates no day for the column (below), so the line is inferred. The table dates no day for the column; the Second Corps divisions reached the field on 2 July (Gibbon, OR27-1-R098: the corps 'arrived upon the ground on the morning of the 2d'), so as_of is 2 to 3 July 1863 and not 1 July. The figure of the column is the same as that of the return of 30 June 1863 printed in the letter of the Adjutant General's Office (vol. 2 of the same work), which is held as a line of its own with that day: the column is a return figure, and the days 2 to 3 July are those of the corps' arrival, not of a count.",
+   "anchor": [
+    {
+     "text": "Pa., July .5 Smithburg,",
+     "offset": 450436
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0442",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "anchor_unrelated",
+    "what_is_wrong": "The line's only anchor, 'Pa., July .5 Smithburg,' (offset 450436), is a fragment of an itinerary list of places and days (Emmitsburg, Cunningham's Cross Roads, Smithsburg, Hagerstown ...) about 2,600 characters before the table, not the heading or caption of the strength table; it prints no word of the unit, the state or the table and says nothing that the note uses (the note says the table dates no day). The row itself (335 | 2 | 10 | 8 | 43 | - | 1 | 64) is right on the scan.",
+    "proposed_correction": "drop the anchor or replace it with the table heading as us-2c-2d3d:0440 does (offset 453121, 'PENNSYLVANIA TROOPS ... AT GETTYSBURG')",
+    "source_passage_evidence": "PA-GB-1914 vol.1 layer offsets 450300-450700 vs 453000-453260; scan p.173 row One Hundred and Sixth 335 | 2 | 10 | 8 | 43 | . | 1 | 64"
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0184",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0184",
+   "unit_id": "cs-cav-chambliss-2nc",
+   "field": "commander",
+   "value": {
+    "name": "W. A. Graham, Jr.",
+    "rank": "Captain",
+    "rank_printed": "Captain",
+    "order": 2,
+    "role": "officer commanding the remnant of the regiment on 3 July",
+    "change": {
+     "event": "wounded",
+     "date": "1863-07-03",
+     "detail": "wounded while supporting a section of Breathed's battery"
+    }
+   },
+   "basis": "state_volume",
+   "tier": "documented",
+   "as_of": "1863-07-03",
+   "source_id": "cs-cav:0015",
+   "report_id": null,
+   "printed_page": 98,
+   "offset": 242650,
+   "quote": "Captain Graham, as officer commanding, had a force of forty men. That afternoon, while supporting a section of Breathed's Battery, he was wounded.",
+   "note": "Clark vol. 2, Captain Graham's chapter on the Nineteenth North Carolina (Second Cavalry); Graham is the author. The anchor names the regiment: the chapter is that of the Nineteenth North Carolina (Second Cavalry), whose detail Captain Graham had charge of; the quote says only 'Captain Graham' and 'his command' (DEC-FP7P-UNITNAMED).",
+   "anchor": [
+    {
+     "text": "Second Lieutenants, John C. Baker and James A. Cole. Company K - Captain, W. A. Graham, Jr. ; First Lieutenant, John P. Lockhart; Second Lieutenants,",
+     "offset": 220055
+    },
+    {
+     "text": "all the intermission allowed. On the morning of 3 July, gathering up the fragments left from Hanover and",
+     "offset": 242478
+    },
+    {
+     "text": "Captain Graham had charge of the detail from the Nineteenth North Carolina.",
+     "offset": 241557
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0184",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_misdescribes_quote",
+    "what_is_wrong": "The note says 'the quote says only Captain Graham and his command', but the quote ('Captain Graham, as officer commanding, had a force of forty men. That afternoon, while supporting a section of Breathed's Battery, he was wounded.') does not contain 'his command' (that phrase is in the next sentence, outside the quote). Likewise value.role 'officer commanding the remnant of the regiment' rests on the following sentence of Clark vol.2 p.98 ('The command of the regiment devolved upon Lieutenant Jos. Baker, Company D'), which is neither in the quote nor an anchor; the quote supports only 'officer commanding' a force of forty men and the 3 July wound, so tier documented overreaches on the role.",
+    "proposed_correction": "Extend the quote through 'The command of the regiment devolved upon Lieutenant Jos. Baker, Company D.' (or anchor that sentence), delete 'and his command' from the note, or lower the line to inferred",
+    "source_passage_evidence": "Clark vol.2 p.98 (djvu offset 242650): '...Captain Graham, as officer commanding, had a force of forty men. That afternoon, while supporting a section of Breathed's Battery, he was wounded. His command took part in the charge ... The command of the regiment devolved upon Lieutenant Jos. Baker, Company D.'"
+   }
+  ]
+ }
+]
