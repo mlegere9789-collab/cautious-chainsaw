@@ -870,7 +870,7 @@ def fp1e_tests():
 def fp1b_tests():
     import kit_evidence_fp1b as Q
     import kit_evidence_rules as RU
-    ok('FP1 lane B: the four rules are in the contract and the rule list; four are errors a waiver can excuse, COMBINED_KINDS_UNPRINTED is advisory',
+    ok('FP1 lane B: the five rules are in the contract and the rule list; four are errors a waiver can excuse, COMBINED_KINDS_UNPRINTED is advisory',
        all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.ADVISORY_CODES else 'error') for c in Q.CODES))
     banes = {'type': 'evidence', 'id': 'us-2c-2d3d:0900', 'unit_id': 'us-2c-2d-webb-72pa', 'note': "the book prints for the organization, 'between the 14th of August and the 31st of September, 1861', p. 15"}
     ok('FP1 NOTE_OTHER_UNIT_SENTENCE: the 106th Pennsylvania\'s sentence on a line of the 72d is a hit, on a line of the 106th it is not',
@@ -922,7 +922,7 @@ def fp2v_tests():
 def fp2y_tests():
     import kit_evidence_fp2y as Q
     import kit_evidence_rules as RU
-    ok('FP3 lane Y: the four rules are in the contract and the rule codes; the one that still has a hit in another group is a warning, the others errors',
+    ok('FP3 lane Y: the five rules are in the contract and the rule codes; the one that still has a hit in another group is a warning, the others errors',
        all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP2Y_WARNING_CODES else 'error') for c in Q.CODES))
     base = {'type': 'evidence', 'id': 'cs-rodes:0900', 'source_id': 'OR27-2', 'quote': 'x', 'note': 'x', 'value': {}}
     def cs(**kw):
@@ -950,7 +950,7 @@ def fp2u_tests():
         o = {'type': 'evidence', 'id': 'us-1c:0900'}
         o.update(kw)
         return [c for c, _m in Q.line_findings(o)]
-    ok('FP3 lane U: the four rules are in the contract and the rule codes; the one that still has a hit in another lane\'s line is a warning, the others errors',
+    ok('FP3 lane U: the five rules are in the contract and the rule codes; the one that still has a hit in another lane\'s line is a warning, the others errors',
        all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP2U_WARNING_CODES else 'error') for c in Q.CODES))
     ok('FP2U_SCOPE_NAMES_DAY / FP2U_NOTE_LINE_ORDER fire on their sentence only',
        cs(note='as_of is 1 July 1863: the scope of this line names the day.') == ['FP2U_SCOPE_NAMES_DAY'] and not cs(note='as_of is 1 July 1863: the passage describes the retreat of the first day.')
@@ -989,7 +989,7 @@ def fp2c1_tests():
 def fp2x2_tests():
     import kit_evidence_fp2x2 as Q
     import kit_evidence_rules as RU
-    ok('FP3 lane X2: the four rules are in the contract and the rule codes; the one that still has hits in another group is a warning, the others errors',
+    ok('FP3 lane X2: the five rules are in the contract and the rule codes; the one that still has hits in another group is a warning, the others errors',
        all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP2X2_WARNING_CODES else 'error') for c in Q.CODES))
     base = {'type': 'evidence', 'id': 'army-hq:0900', 'source_id': 'OR27-1', 'quote': 'x', 'note': 'x', 'value': {}}
     def cs(**kw):
@@ -1179,6 +1179,26 @@ def fp7br2_tests():
        and not cs({'type': 'evidence', 'id': 'x', 'note': 'the Second Corps is named by the report heading (anchor) and by the narrative of the report, not by the quoted sentence.'}))
 
 
+def fp8b_tests():
+    import kit_evidence_fp8b as Q
+    import kit_evidence_rules as RU
+    ok('FP8 lane B: the three rules are in the contract and the rule codes, at the level of FP8B_WARNING_CODES',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP8B_WARNING_CODES else 'error') for c in Q.CODES))
+
+    def cs(o):
+        return sorted({c for c, _m in Q.line_findings(o)})
+    ok('FP8B_STOCK_COLUMN_ORDER: the stock sentence of the cavalry table is a hit, its rewritten form is not',
+       cs({'type': 'evidence', 'id': 'x', 'note': 'The OCR of this page misprints some names and the order of its two columns; the scan was read for each line.'}) == ['FP8B_STOCK_COLUMN_ORDER']
+       and not cs({'type': 'evidence', 'id': 'x', 'note': 'The OCR of this page misprints some names; the scan was read for each line.'}))
+    row = {'type': 'evidence', 'id': 'cs-heth:9000', 'report_id': 'OR27-2-R424', 'quote': '47th Virginia, Col. Robert M. Mayo,', 'note': 'The organization table prints the units.'}
+    ok('FP8B_ORGROW_END_COMMA: an exact table quote ending on a comma is a hit, a cut quote, a note naming the comma and a corrected quote are not',
+       cs(row) == ['FP8B_ORGROW_END_COMMA'] and not cs(dict(row, quote='47th Virginia, Col. Robert M. Mayo')) and not cs(dict(row, note='The page prints a full stop where the layer prints a comma.'))
+       and not cs(dict(row, quote_mode='ocr_corrected')))
+    g = {'type': 'evidence', 'id': 'cs-cav:9000', 'field': 'guns', 'tier': 'documented', 'value': {'state': 'engaged'}, 'quote': "Hart's battery a section of 12-pounder howitzer", 'anchor': [{'text': 'with seven Napoleons, one'}]}
+    ok('FP8B_ENGAGED_NOT_CARRIED: a documented engaged guns line whose quote and anchors say nothing of fire is a hit, an anchor that says it, tier inferred and state present are not',
+       cs(g) == ['FP8B_ENGAGED_NOT_CARRIED'] and not cs(dict(g, anchor=[{'text': "Hart's batteries engaged their right battery"}])) and not cs(dict(g, tier='inferred')) and not cs(dict(g, value={'state': 'present'})))
+
+
 def fp8a_tests():
     import kit_evidence_fp8a as Q
     import kit_evidence_rules as RU
@@ -1227,7 +1247,7 @@ def fp7ba_tests():
 def fp2d1_tests():
     import kit_evidence_fp2d1 as Q
     import kit_evidence_rules as RU
-    ok('FP5 lane D1: the four rules are in the contract and the rule codes, at the level of FP5D1_WARNING_CODES',
+    ok('FP5 lane D1: the five rules are in the contract and the rule codes, at the level of FP5D1_WARNING_CODES',
        all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP5D1_WARNING_CODES else 'error') for c in Q.CODES))
     base = {'type': 'evidence', 'id': 'us-cav:9000', 'source_id': 'OR27-1', 'printed_page': 185, 'quote': 'x', 'note': 'x', 'value': {}}
     def cs(**kw):
@@ -1351,7 +1371,7 @@ def fp2c2_tests():
 def fp2aa_tests():
     import kit_evidence_fp2aa as Q
     import kit_evidence_rules as RU
-    ok('FP3 lane AA: the four rules are in the contract and the rule codes; the two that still have hits in other groups are warnings, the others errors',
+    ok('FP3 lane AA: the five rules are in the contract and the rule codes; the two that still have hits in other groups are warnings, the others errors',
        all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP2AA_WARNING_CODES else 'error') for c in Q.CODES))
     base = {'type': 'evidence', 'id': 'cs-pender:0900', 'source_id': 'OR27-2', 'quote': 'x', 'note': 'x', 'value': {}}
     def cs(**kw):
@@ -1531,7 +1551,7 @@ def fp2e1_tests():
 def fp2f1_tests():
     import kit_evidence_fp2f1 as Q
     import kit_evidence_rules as RU
-    ok('FP7 lane F1: the four rules are in the contract and the rule codes, at error level',
+    ok('FP7 lane F1: the five rules are in the contract and the rule codes, at error level',
        all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP2F1_WARNING_CODES else 'error') for c in Q.CODES))
     base = {'type': 'evidence', 'id': 'us-3c-1d:0900', 'source_id': 'OR27-1', 'quote': 'x', 'note': 'x', 'value': {}}
 
@@ -1732,7 +1752,7 @@ def fp1f_tests():
 def fp1c_tests():
     import kit_evidence_fp1c as Q
     import kit_evidence_rules as RU
-    ok('FP1 lane C: the four rules are in the contract and all are errors that a waiver can excuse (the two advisory ones promoted by FP2 lane R)', all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and [RU.level(c) for c in Q.CODES] == ['error', 'error', 'error', 'error', 'error'])
+    ok('FP1 lane C: the five rules are in the contract and all are errors that a waiver can excuse (the two advisory ones promoted by FP2 lane R)', all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and [RU.level(c) for c in Q.CODES] == ['error', 'error', 'error', 'error', 'error'])
     o = {'type': 'evidence', 'id': 'us-11c:0900', 'note': 'The OCR text runs the words of the line out of order ("Brig. G\u00abn. Adelbeet Ames."); the scan (p. 164) reads "Brig. Gen. Adelbert Ames.".'}
     ok('FP1 NOTE_LAYER_ORDER_FALSE: a layer string that runs in the order of the scan reading is a hit; a real scramble is not',
        [c for c, _m in Q.line_findings(o)] == ['NOTE_LAYER_ORDER_FALSE'] and not Q.line_findings(dict(o, note='The OCR text runs the words of the line out of order ("82d Sal- IlUnois, Lieut. Col. Edward S. omon."); the scan (p. 164) reads "82d Illinois, Lieut. Col. Edward S. Salomon.".')))
