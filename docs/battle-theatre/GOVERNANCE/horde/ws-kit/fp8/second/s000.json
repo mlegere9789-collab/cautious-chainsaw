@@ -1,0 +1,386 @@
+[
+ {
+  "id": "us-3c-1d:0295",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0295",
+   "unit_id": "us-3c-1d-ward-4me",
+   "field": "strength",
+   "value": {
+    "low": 318,
+    "high": 318,
+    "men": "officers_and_men",
+    "officers": 18,
+    "enlisted": 300,
+    "scope": "regiment, on the evening of 1 July",
+    "text_figure": "about 300 men and 18 officers"
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "ME-GB-1898",
+   "report_id": "ME-S007",
+   "printed_page": 179,
+   "offset": 486165,
+   "quote": "With my regiment of about 300 men and 18 officers",
+   "note": "Walker, dedication address of the 4th Maine (ME-GB-1898 p. 179): spoken at the regimental dedication of the monument on 10 October 1888 (heading, p. 176), \"with my regiment of about 300 men and 18 officers I made a bed\" near Gettysburg on the night of 1 July. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "hedge": {
+    "word": "about",
+    "bound": "approx"
+   },
+   "waive_rules": {
+    "ASOF_CORPS_DAY1": "The address itself puts the regiment near Gettysburg 'on the night of 1 July' ('with my regiment of about 300 men and 18 officers I made a bed'); the line carries the day the address names, the late night of 1 July, spoken at the regimental dedication of the monument on 10 October 1888 (heading, p. 176) and not reconciled with the arrival ledger, which brings the Third Corps up on 2 July (a recollection, tier inferred)."
+   },
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 484916,
+     "text": "Md. ; on the 27th to Middletown ; on the 29th to Taneytown, and on the 30th to near Emmitsburg, occupying the village the next morning, July 1st, at 11 o'clock.",
+     "context": {
+      "offset": 470969,
+      "text": "died in Richmond, Nov. 12, 1863. CORPORALS. John"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0295",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "Waiver text puts 'on the night of 1 July' inside quotation marks as if the address printed it; the address (p.179) prints 'arriving at 7 o'clock that evening' and 'The sun disappeared, and presently the stars became dimly visible' and never the phrase 'on the night of 1 July'. Value, quote, digits (about 300 men and 18 officers, scan read at 140 dpi), page 179, day 1 July and p.176 heading (Oct 10, 1888) are right.",
+    "proposed_correction": "In the ASOF_CORPS_DAY1 waiver drop the quotation marks around on the night of 1 July (it is the line's paraphrase; the address prints 'arriving at 7 o'clock that evening' and the stars appearing).",
+    "source_passage_evidence": "ME-GB p.179 (leaf 236): 'General Sickles ... arriving at 7 o'clock that evening ... The sun disappeared, and presently the stars became dimly visible ... With my regiment of about 300 men and 18 officers I made a bed'"
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0279",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0279",
+   "unit_id": "us-5c-1d-vincent-20me",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "the colors of the 20th Maine, kept by Color-Sergeant Andrew J. Tozier who held them on the staff planted in the earth and defended them with bullet, bayonet and butt, alone",
+      "item_id": null
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "ME-GB-1898",
+   "part": null,
+   "report_id": "ME-S014",
+   "printed_page": 256,
+   "offset": 695454,
+   "quote": "At one moment it looked as if the colors of the Twentieth Maine must be lost. Buried from sight in smoke, when the black cloud lifted for a moment the colors were seen almost alone. All the Color-Guard and the flanks of the companies on its right and left were cut away ; but the Color-Sergeant, Andrew J. Tozier, was standing his ground, the staff planted on the earth, and supported within his left arm, while he had picked up a musket and was defending his colors with bullet, bayonet and butt, alone !",
+   "note": "Maine at Gettysburg (1898), the account of the Twentieth Maine on Little Round Top (p. 256): the passage prints no day. The regiment reached the heights southeast of Gettysburg 'at about 7 a. m., July 2' (Chamberlain, OR27-1-R196 p. 622), and the passage narrates the attack of Law's Alabamians and Robertson's Texans on the regiment, so as_of is 2 July (inferred). The words say that the color-sergeant kept the colors when the color-guard was cut away; they say nothing of the design."
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0279",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "value.items[0].printed says the staff was 'planted in the earth' where the print (p.256) says 'the staff planted on the earth, and supported within his left arm'; 'printed' is otherwise a close paraphrase. Page 256, unit, day 2 July (R196 p.622 7 a.m. July 2) all check.",
+    "proposed_correction": "Change 'planted in the earth' to 'planted on the earth' in value.items[0].printed.",
+    "source_passage_evidence": "ME-GB p.256 quote 'the staff planted on the earth, and supported within his left arm'"
+   }
+  ]
+ },
+ {
+  "id": "us-6c:0214",
+  "line": {
+   "type": "evidence",
+   "id": "us-6c:0214",
+   "unit_id": "us-6c-1d-torbert-15nj",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "Greek cross, red for the First Division",
+      "item_id": "badge_VI_red",
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-06-05/1863-07-31",
+   "source_id": "NJ-TOOMBS-1888",
+   "report_id": null,
+   "offset": 111906,
+   "quote": "Sixth Ar?ny Coips Badge - Greek Cross. First Division: Red. First, Second, Third, Fourth and Fifteenth New Jersey Regiments.",
+   "note": "Toombs, New Jersey Troops in the Gettysburg Campaign (1888), the list of corps badges of the New Jersey regiments in the campaign (the OCR reads \"Ar?ny Coips\" for Army Corps). The text volume has no page model; the book prints the list in its chapter on the organization of the army (p. 72). The badge list is in a book on the New Jersey troops in the Gettysburg campaign and gives no day; as_of is 5 June to 31 July 1863, the days that the book's title prints for the campaign ('from June 5 to July 31, 1863'), not days the book prints for the badges.",
+   "waive_rules": {
+    "NAME_TOKEN_MISREAD_HELD": "the quote is the text layer's own: it prints \"Coips\" and the scan of the held volume (the PDF of NJ-TOOMBS-1888, leaf 94, printed page 72) prints \"Corps\" there; the word is not what the line's value rests on (it is a misprint of the layer in a word of the passage, kept as printed by the layer)",
+    "ASOF_ENDPOINT": "The days 5 June and 31 July 1863 are printed on the title page of the volume ('FROM JUNE 5 TO JULY 31, 1863', offset 182), far from the quoted list in the chapter on the organization; the line is inferred and names them in the note."
+   },
+   "printed_page": 72
+  },
+  "first_readings": [
+   {
+    "id": "us-6c:0214",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "Quote keeps the text layer's misprint 'Ar?ny Coips' where the scan (leaf 94, p.72) prints 'Sixth Army Corps Badge'; the note and NAME_TOKEN_MISREAD_HELD waiver state this, so it is declared, not silent; value (Greek cross, red, First Division), page 72 and unit (15th NJ, Torbert's brigade) are right.",
+    "proposed_correction": "None needed for value; optional ocr_corrected quote with a 300 dpi crop.",
+    "source_passage_evidence": "Scan prints 'Sixth Army Corps Badge-Greek Cross. First Division: Red. First, Second, Third, Fourth and Fifteenth New Jersey Regiments.'"
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0321",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0321",
+   "unit_id": "us-3c-1d-ward-124ny",
+   "field": "commander",
+   "value": {
+    "name": "Francis M. Cummins",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "order": 2,
+    "role": "lieutenant colonel",
+    "change": {
+     "event": "wounded",
+     "date": "1863-07-02",
+     "detail": "wounded; the command passed to Captain Weygant"
+    }
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S001",
+   "printed_page": 46,
+   "offset": 146928,
+   "quote": "Lieutenant Colonel Cummins having been wounded, the command devolved on Capt. Charles H. Weygant",
+   "supersedes": "us-3c-1d:0043",
+   "note": "New York at Gettysburg vol. 1 (1900), p. 46; Ward: \"the lieutenant-colonel being severely wounded\" (OR27-1-R135 p. 494); Weygant's account says a shell injured him while he tried to save the guns (NY-GB-1900-v2 p. 869). The quote does not print the full name Francis M. Cummins (it is read from the order of battle or the report heading). The unit is named by the second anchor (\"The One hundred and twenty-fourth New York, an Orange County\" regiment, the opening of the regiment's account in the volume); the third anchor prints the name and rank 'Lieut. Col. Francis M. Cummins' in the order of battle, where the OCR garbles the regiment's heading, and the quote prints neither the full name nor the unit, so the line is inferred. The paragraph before the quote, in the account of Ward's brigade at the Devil's Den, names this action as the first infantry attack in the battle of the second day: 2 July.",
+   "anchor": [
+    {
+     "text": "here the first infantry attack in the battle of the second day was made.",
+     "offset": 145153
+    },
+    {
+     "text": "1879.] The One hundred and twenty-fourth New York, an Orange County",
+     "offset": 146400
+    },
+    {
+     "text": "2 wie ecosit s wiate ore Col. A. Van Horne Ellis. . Lieut. Col. Francis M. Cummins. Goth Pentisvivaniaesue eects este ee coe. --- Maj. John W.",
+     "offset": 420092
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0321",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "note-page-cite",
+    "what_is_wrong": "Note says Weygant's account of the shell injury to Lt Col Cummins is at NY-GB-1900-v2 p. 869; on the scan (leaf 448) and in the layer the sentence 'Lieutenant Colonel Cummins ... while in the act is so badly injured by a shell' is printed on p. 870 (p. 869 ends 'the thickest of the fray ... shricks'). Value, quote, p.46 and day are right (Ward OR27-1 p.494 'the lieutenant-colonel being severely wounded' confirmed).",
+    "proposed_correction": "In the note change 'NY-GB-1900-v2 p. 869' to 'NY-GB-1900-v2 p. 870'.",
+    "source_passage_evidence": "NY-GB-1900-v2 scan leaf 448 = printed p.870 prints the Cummins/shell paragraph; leaf 447 = p.869 does not"
+   }
+  ]
+ },
+ {
+  "id": "us-6c:0259",
+  "line": {
+   "type": "evidence",
+   "id": "us-6c:0259",
+   "unit_id": "us-6c-2d-neill-33ny",
+   "field": "detachment",
+   "value": {
+    "companies_absent": [],
+    "companies_present": null,
+    "strength_includes_detachment": null,
+    "detail": "A small detachment of three-years' men that remained in the field were attached to the Forty-ninth New York and on 1 October 1863 were permanently transferred to that regiment; the two-years' regiment was mustered out on 2 June 1863 (footnote)",
+    "attached": "Forty-ninth New York"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S001",
+   "printed_page": 71,
+   "offset": 241366,
+   "quote": "A small detachment of three-years' men that remained in the field were attached to the Forty-ninth New York, and on October 1, 1863, were permanently transferred to that regiment",
+   "note": "New York at Gettysburg vol. 1, the footnote of the account of the Second Division (Neill's brigade): \"The Thirty-third New York was a two-years' regiment which was mustered out June 2, 1863 - before the battle of Gettysburg.\" The footnote gives no day of the battle: the detachment of three-years' men is a state that the footnote carries from the muster-out of the regiment (2 June 1863) to the transfer of 1 October 1863, and the organization table (heading July 1-3, 1863) lists it at the battle; as_of is the table's span, not a day of the footnote. The footnote prints 2 June 1863 and 1 October 1863 and 'before the battle of Gettysburg', and no day of the battle: the span 1 to 3 July is the organization table's, a day read from another passage, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "The * The Thirty-third New York was a two-years'",
+     "offset": 241233
+    },
+    {
+     "text": "The Thirty-third New York was a two-years' regiment which was mustered out June 2, 1863",
+     "offset": 241242
+    }
+   ],
+   "waive_rules": {
+    "ASOF_CORPS_DAY1": "The footnote states an administrative state of the regiment, not a presence on the field: the three-years' men who stayed in the field were attached to the 49th New York from the muster-out of the regiment (2 June 1863) to the transfer of 1 October 1863. The state holds on every day of the battle, 1 to 3 July, wherever the Sixth Corps stood; the line asserts no arrival or action on 1 July.",
+    "ASOF_BEFORE_LEDGER_ARRIVAL": "The footnote states an administrative state of the regiment, not a presence on the field (the ASOF_CORPS_DAY1 waiver of this line): the state holds on every day of the battle, 1 to 3 July, wherever the Sixth Corps stood; the line asserts no arrival or action on 1 July."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-6c:0259",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "note-overstates",
+    "what_is_wrong": "Footnote (p.71) prints the muster-out 2 June 1863, the attachment of the detachment to the 49th NY and the transfer of 1 Oct 1863; it does not print when the attachment began. Note and ASOF waivers say the state is 'carried from the muster-out of the regiment (2 June 1863)'; that start is the lane's inference, not printed. Value and page are right.",
+    "proposed_correction": "Reword to say the attachment is dated only by its end (1 Oct 1863); the beginning is inferred from the muster-out.",
+    "source_passage_evidence": "NY-GB-1900 p.71 footnote layer: 'A small detachment of three-years' men that remained in the field were attached to the Forty-ninth New York, and on October 1, 1863, were permanently transferred to that regiment'"
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0196",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0196",
+   "unit_id": "US.SUP.MUSICIAN",
+   "field": "roster",
+   "value": {
+    "designation": "musicians",
+    "kind": "group",
+    "place": "the Army of the Potomac",
+    "engaged": "not_stated",
+    "detail": "14 commissioned officers, 187 enlisted men and 17 musicians"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S077",
+   "printed_page": 307,
+   "offset": 908446,
+   "quote": "The regiment, its nine companies now numbering 14 commissioned officers, 187 enlisted men and 17 musicians, did not arrive at Gettysburg until 10 o\u2019clock in the evening of the first day.",
+   "note": "New York at Gettysburg (1900), vol. 1, on the Forty-first New York (De Kalb regiment, Von Gilsa's brigade of the Eleventh Corps): the nine companies of the regiment, 'now numbering 14 commissioned officers, 187 enlisted men and 17 musicians', reached Gettysburg at 10 o'clock in the evening of the first day. The 17 musicians are counted apart from the enlisted men of the companies. The quoted sentence prints 'the first day' of the battle; the sentence before it prints 'July 1st' ('But the Forty-first was not engaged in this fighting on July 1st') and the corps reached Emmitsburg on 30 June, so as_of is 1 July 1863 (the evening of the regiment's arrival). Inferred. Scope of the passage: one regiment, the Forty-first New York (Von Gilsa's brigade, Eleventh Corps).",
+   "anchor": [
+    {
+     "text": "The corps arrived at Emmitsburg, Md., on June 30th",
+     "offset": 908251
+    }
+   ],
+   "as_of": "1863-07-01",
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 908424,
+     "text": "fighting on July 1st",
+     "context": {
+      "offset": 907943,
+      "text": "On June 12, 1863"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0196",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "scope",
+    "what_is_wrong": "Roster line for the generic musicians group (US.SUP.MUSICIAN, place 'the Army of the Potomac') whose value.detail '14 commissioned officers, 187 enlisted men and 17 musicians' is the strength of one regiment, the 41st New York of Von Gilsa's brigade, Eleventh Corps; the value omits the regiment (only the note names it), so it reads as an army-wide figure. The quote, page 307, day (first day, 10 p.m. arrival, 1 July) and figures are right.",
+    "proposed_correction": "Name the 41st New York in value.detail (e.g. 'the 41st New York, nine companies: 14 commissioned officers, 187 enlisted men and 17 musicians'), or move the datum to the 41st New York's own unit.",
+    "source_passage_evidence": "NY-GB-1900 v1 p.307: 'The regiment, its nine companies now numbering 14 commissioned officers, 187 enlisted men and 17 musicians, did not arrive at Gettysburg until 10 o'clock in the evening of the first day' (the Forty-first New York)"
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0281",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0281",
+   "unit_id": "us-11c-3d-krzyzanowski-119ny",
+   "field": "strength",
+   "value": {
+    "low": 300,
+    "high": 300,
+    "men": "officers_and_men",
+    "officers": 16,
+    "enlisted": 284,
+    "scope": "regiment, taken into action on 1 July (monument inscription)",
+    "text_figure": "Taken into action, 16 officers 284 MEN"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "NY-GB-1900-v2",
+   "part": null,
+   "report_id": "NY2-S024",
+   "printed_page": 806,
+   "offset": 1046846,
+   "quote": "119th K. Y. INFTY. 8nd brig. 3rd DIV. 11th CORPS JULY 1, 1863. (Reverse.) The State of New York dedicates this monument to the officers and soldiers OF THE IIQTH ReGIMENT N. Y. InFTY. WHO, AS PATRIOTIC CITIZENS OBEYED THE SUMMONS OF THEIR COUNTRY, OFFERING THEIR LIVES FOR THE Cause of Union and Liberty. Casualties, Killed ii, Wounded 70, Captured or Missing 59: Total, 140. Taken into action, 16 officers 284 MEN.",
+   "note": "New York at Gettysburg vol. 2, the inscription of the regiment's monument (OCR of the capitals is damaged: 'K. Y.', '8nd', 'IIQTH', 'ii'); the same inscription prints the casualties as killed 11, wounded 70, captured or missing 59, total 140. The quote names the regiment as '119th K. Y. INFTY' (OCR of N. Y. Infty) with its brigade and corps, so the line is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0281",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "Quote keeps the text layer's inscription misprints ('K. Y.', '8nd', 'IIQTH', 'ii') where the scan (leaf 379, p.806) prints 'N. Y. INFTY', '2ND BRIG', 'THE 119TH', 'KILLED 11'; the note names the damaged tokens, so it is declared, not silent. Value 16 officers + 284 men = 300 and the day 1 July agree with the scan.",
+    "proposed_correction": "None for value; optional ocr_corrected quote with a 300 dpi crop.",
+    "source_passage_evidence": "Scan p.806: '119TH N. Y. INFTY. 2ND BRIG. 3RD DIV. 11TH CORPS JULY 1, 1863 ... TAKEN INTO ACTION, 16 OFFICERS 284 MEN.'"
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0313",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0313",
+   "unit_id": "us-3c-1d-ward-124ny",
+   "field": "strength",
+   "value": {
+    "low": 238,
+    "high": 238,
+    "men": "officers_and_men",
+    "officers": 18,
+    "enlisted": 220,
+    "scope": "regiment, in the action of 2 July"
+   },
+   "basis": "taken_into_action",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "NY-GB-1900-v2",
+   "report_id": "NY2-S027",
+   "printed_page": 862,
+   "offset": 1199848,
+   "quote": "The Okange Hlossoms went into action on this spot with 18 officers and 220 men.",
+   "note": "New York at Gettysburg vol. 2 (1902), p. 862: the inscription on the 124th's monument (\"The Orange Blossoms went into action on this spot with 18 officers and 220 men. Lost in killed and wounded, 7 officers and 85 men\"); the orator at the dedication says \"Of 238 officers and men who came upon the field\" (p. 863).",
+   "waive_numbers": "total 238 = 18 officers + 220 men; the OCR reads \"Okange Hlossoms\"",
+   "anchor": [
+    {
+     "text": "you.\" (INSCRIPTIONS,) (Front.) 124th new YORK INFANTRY 2nd brigade,",
+     "offset": 1199669
+    },
+    {
+     "text": "YORK INFANTRY 2nd brigade, 1st division, 3rd corps. July 2, 1863. (Knvrsc.)",
+     "offset": 1199754
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0313",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "Quote keeps the text layer's inscription misprint 'The Okange Hlossoms' (print: Orange Blossoms); the waive_numbers text and the note name the OCR reading, so it is declared, not silent. Value 18 officers + 220 men = 238, page 862 and day (July 2, 1863 on the front) agree with the layer.",
+    "proposed_correction": "None for value; optional ocr_corrected quote with a 300 dpi crop.",
+    "source_passage_evidence": "NY-GB-1900 v2 p.862 inscription: '124th New York Infantry 2nd Brigade, 1st Division, 3rd Corps. July 2, 1863 ... went into action on this spot with 18 officers and 220 men'"
+   }
+  ]
+ }
+]
