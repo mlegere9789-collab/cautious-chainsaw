@@ -1,0 +1,176 @@
+[
+ {
+  "id": "us-12c:0146",
+  "line": {
+   "type": "evidence",
+   "id": "us-12c:0146",
+   "unit_id": "us-12c-1d-colgrove-13nj",
+   "field": "strength",
+   "value": {
+    "low": 347,
+    "high": 347,
+    "men": "officers_and_men",
+    "scope": "regiment"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R287",
+   "printed_page": 815,
+   "offset": 2864944,
+   "quote": "Thirteenth New Jersey, 347, making a total of 1,571",
+   "note": "Figure for the 13th New Jersey in Colgrove's footnote. Footnote at the foot of p. 815, to Colgrove's report of the Third Brigade: \"The number of officers and men carried into action by this brigade was as follows\". The scan reads the figures as quoted. The footnote prints no day; the day is read from the regiment's own report (Lieut. Col. Grimes, OR27-1-R289 pp. 818-819): on 1 July the regiment was 'held as a reserve' and supported a battery during the night, on 2 July it rested in double column and moved with the brigade to the left and back, and 'At 4 a. m. July 3, firing commenced by the enemy, and our regiment ... was soon engaged'. The brigade report (Colgrove, R286 pp. 812-814) has the brigade ordered to the left on the evening of 2 July, where 'the firing had entirely ceased', and its charge on the 3d, and Col. Cogswell of the Second Massachusetts reports 294 enlisted men 'taken into action by this regiment July 3' (R288 p. 818). The figure is that of the regiment as it went into action on 3 July.",
+   "anchor": [
+    {
+     "text": "The number of officers and men carried into action by this brigade was as follows :",
+     "offset": 2864703
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-12c:0146",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "note",
+    "what_is_wrong": "report_id R287 is the record the footnote sits under (Fesler), while the footnote is Colgrove's (R286); the note names R286 for other passages and does not explain R287 (us-12c:0141 does for a like case).",
+    "proposed_correction": "State that the footnote is printed at the foot of p.815 under the opening of Fesler's report (R287).",
+    "source_passage_evidence": "p.815 scan footnote: \"Thirteenth New Jersey, 347, making a total of 1,571\"; Grimes R289 p.818, Cogswell p.818 and Colgrove p.813 \"firing had entirely ceased\" verified. report_id R287 is only the record the footnote sits under (Fesler begins on p.815); the footnote is Colgrove's (R286) and the note, unlike us-12c:0141, does not say why R287."
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0210",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0210",
+   "unit_id": "us-art-reserve-mcgilvery-15ny",
+   "field": "horses",
+   "value": {
+    "present": null,
+    "serviceable": null,
+    "unserviceable": null,
+    "lost": 12,
+    "killed": null,
+    "note": "killed and wounded together"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R322",
+   "printed_page": 889,
+   "offset": 3138830,
+   "quote": "and 12 horses killed a;nd wounded.",
+   "note": "McMahon's report for 3 July (the OCR prints a;nd). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-03",
+     "offset": 3138734,
+     "text": "Our loss on the 3d was 1 man killed, 2 commissioned officers and 4 men wounded, and 12",
+     "context": {
+      "offset": 3136006,
+      "text": "Battery. Near Berlin, Md., July 17, 1863. Captain: I have"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0210",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "Quote keeps layer misprint \"a;nd\"; note names only the OCR reading, not the scan reading \"and\".",
+    "proposed_correction": "Add \"the scan (p. 889) prints and\" to the note.",
+    "source_passage_evidence": "p.889 scan: \"Our loss on the 3d was 1 man killed, 2 commissioned officers and 4 men wounded, and 12 horses killed and wounded.\" Quote keeps layer \"a;nd\"; the note says only that \"the OCR prints a;nd\" and does not name the scan reading \"and\"."
+   }
+  ]
+ },
+ {
+  "id": "cs-mclaws:0008",
+  "line": {
+   "type": "evidence",
+   "id": "cs-mclaws:0008",
+   "unit_id": "cs-1c-mclaws-kershaw",
+   "field": "roster",
+   "value": {
+    "designation": "Kershaw's brigade",
+    "kind": "brigade",
+    "place": "McLaws' division",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 283,
+   "offset": 1086884,
+   "quote": "Kershaw's Brigade. Brig. Gen. J. B. Kershaw.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 289,
+    "dpi": 130
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The corrected quote is the reading of the scan (p. 283); the text layer prints \"Kershair'tt\" for \"Kershaw's\" and \"Keeshaw.\" for \"Kershaw.\"."
+  },
+  "first_readings": [
+   {
+    "id": "cs-mclaws:0008",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "fidelity",
+    "what_is_wrong": "Name correction (Kershaw's, Kershaw) in an ocr_corrected quote with no image_read/300 dpi crop; the value states the name.",
+    "proposed_correction": "Add image_read (300 dpi crop of p.283, changes kind name, digit-scan-record entry) as on cs-pickett:0038; substance is correct.",
+    "source_passage_evidence": "p.283 scan prints \"Kershaw's Brigade. Brig. Gen. J. B. KERSHAW.\" The quote is ocr_corrected for two name tokens (layer \"Kershair'tt\", \"Keeshaw.\") that the value states (\"Kershaw's brigade\"), but the line carries only image {pdf_page 289, dpi 130}: no image_read block with a 300 dpi crop, unlike the same correction on cs-pickett:0038 (Armistead) and cs-mclaws:0006."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-1c:0041",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-1c:0041",
+   "unit_id": "CS.ART.Richardson",
+   "field": "roster",
+   "value": {
+    "designation": "Washington Artillery, Second Company",
+    "kind": "battery",
+    "place": "Washington (Louisiana) Artillery (Artillery Reserve)",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 285,
+   "offset": 1092690,
+   "quote": "Second Compaii v, Capt. J, B. Richardson.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle.  The OCR of this line is garbled; the names are read from the scan. The text layer prints \"Compaii\" for \"Company\" in the quote (read on the scan).",
+   "anchor": [
+    {
+     "text": "J. B. Walton. Washington {Louisiana) Artillery. Maj.",
+     "offset": 1092563
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-1c:0041",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "Quote keeps garbled layer text \"Compaii v,\" and \"J,\"; note covers only Compaii/Company.",
+    "proposed_correction": "Name all differences (Company, / J. B.) in the note or correct with image_read.",
+    "source_passage_evidence": "p.285 scan: \"Second Company, Capt. J. B. Richardson.\" The quote keeps the layer garble \"Compaii v,\" and \"J,\"; the note names only \"Compaii\" for \"Company\" and says \"the names are read from the scan\"."
+   }
+  ]
+ }
+]
