@@ -1,0 +1,610 @@
+{
+ "_doc": "Lines as origin/main-2hmypf (c6c4ef9b) held them before the FP7b lane B fixes: each is a hit of the rule named in \"rule\"; us-11c:0227 is a line of a group of another lane (FAMILIES-OTHER-B.json). Used by tests/governance/test_kit_evidence_fp7bb.py.",
+ "lines": {
+  "FP7BB_FALSE_SENTENCE": [
+   {
+    "type": "evidence",
+    "id": "cs-cav:0120",
+    "unit_id": "CS.CAV.4NC",
+    "field": "casualties",
+    "value": {
+     "killed": {
+      "total": 10
+     },
+     "wounded": {
+      "total": 61
+     },
+     "missing": {},
+     "total": 71,
+     "period": "1863-06-09/1863-08-01",
+     "scope": "regiment",
+     "row": [
+      10,
+      61,
+      71
+     ],
+     "row_columns": [
+      "killed",
+      "wounded",
+      "aggregate"
+     ],
+     "label_read": "4th North Carolina"
+    },
+    "basis": "casualty_return",
+    "tier": "documented",
+    "as_of": "1863-06-09/1863-08-01",
+    "source_id": "OR27-2",
+    "part": 2,
+    "report_id": "OR27-2-R427",
+    "printed_page": 334,
+    "offset": 1258863,
+    "quote": "4th North Carolina",
+    "quote_mode": "image_row",
+    "image": {
+     "pdf_page": 340,
+     "dpi": 250
+    },
+    "note": "Surgeon Guild's return, Killed and wounded in the Cavalry Division, from June 9 to August 1, 1863, inclusive (columns killed, wounded, total; no figure for the missing); its footnote refers to the inclosure to Stuart's report. The return prints the span June 9 to August 1, 1863, inclusive, and a footnote referring to the inclosure to Stuart's report; the inclosures there (OR27-2-R565, pp. 712-714) print separate returns for June 10-24 (near Middleburg and Upperville), for the march from Rector's Cross-Roads to Gettysburg including the battle at Hanover, and for the battle of Gettysburg on July 3. The unit is the row's printed designation under the brigade heading (Robertson's Brigade) and under the printed title of the return, which is the anchor and names the Cavalry Division; the grouping under a heading is the printed structure of the table.",
+    "anchor": [
+     {
+      "text": "Killed and wounded in the Cavalry Division, from June 9 to August 1, 1863, inclu-",
+      "offset": 1258721
+     }
+    ],
+    "waive_rules": {
+     "TIER_UNIT": "the quote is the row's printed designation of the regiment under the brigade heading (Robertson's Brigade) and the anchor is the printed title of the return, which names the Cavalry Division; the plan names this regiment by the surname of its colonel, which the return does not print, so the name rule cannot match the printed designation; the grouping under a heading is the printed structure of the table, as for the rows of the same return that stand at documented"
+    }
+   },
+   {
+    "type": "evidence",
+    "id": "cs-cav:0184",
+    "unit_id": "cs-cav-chambliss-2nc",
+    "field": "commander",
+    "value": {
+     "name": "W. A. Graham, Jr.",
+     "rank": "Captain",
+     "rank_printed": "Captain",
+     "order": 2,
+     "role": "officer commanding the remnant of the regiment on 3 July",
+     "change": {
+      "event": "wounded",
+      "date": "1863-07-03",
+      "detail": "wounded while supporting a section of Breathed's battery"
+     }
+    },
+    "basis": "state_volume",
+    "tier": "documented",
+    "as_of": "1863-07-03",
+    "source_id": "cs-cav:0015",
+    "report_id": null,
+    "printed_page": 98,
+    "offset": 242650,
+    "quote": "Captain Graham, as officer commanding, had a force of forty men. That afternoon, while supporting a section of Breathed's Battery, he was wounded.",
+    "note": "Clark vol. 2, Captain Graham's chapter on the Nineteenth North Carolina (Second Cavalry); Graham is the author. The anchor names the regiment: the chapter is that of the Nineteenth North Carolina (Second Cavalry), whose detail Captain Graham had charge of; the quote says only 'Captain Graham' and 'his command' (DEC-FP7P-UNITNAMED).",
+    "anchor": [
+     {
+      "text": "Second Lieutenants, John C. Baker and James A. Cole. Company K - Captain, W. A. Graham, Jr. ; First Lieutenant, John P. Lockhart; Second Lieutenants,",
+      "offset": 220055
+     },
+     {
+      "text": "all the intermission allowed. On the morning of 3 July, gathering up the fragments left from Hanover and",
+      "offset": 242478
+     },
+     {
+      "text": "Captain Graham had charge of the detail from the Nineteenth North Carolina.",
+      "offset": 241557
+     }
+    ]
+   },
+   {
+    "type": "evidence",
+    "id": "cs-art-1c:0123",
+    "unit_id": "CS.ART.Hampden",
+    "field": "guns",
+    "value": {
+     "pieces": [
+      {
+       "printed": "one 10-pounder Parrott",
+       "count": 1,
+       "type_id": "10pdr_parrott",
+       "note": "an axle of which is split and needs banding"
+      }
+     ],
+     "total": 1,
+     "state": "present",
+     "scope": "battery",
+     "note": "three brass 6-pounders were turned in to be recast into Napoleons"
+    },
+    "basis": "report_text",
+    "tier": "inferred",
+    "as_of": "1863-02-20",
+    "source_id": "OR-25-1",
+    "part": null,
+    "offset": 1681535,
+    "quote": "Captain Caskie's battery.—Has present one 10-pounder Parrott, an axle of which is split and needs banding, and turned in three brass 6-pounders, to be recastinto Napoleons",
+    "note": "Same report and same reading of the captain's name as the strength line of the Hampden Artillery: the battery 'has present one 10-pounder Parrott, an axle of which is split and needs banding' and 'turned in three brass 6-pounders, to be recast into Napoleons'. The held text prints 'batteryw-Has' where the page prints 'battery.—Has' (p. 635, 300 dpi, viewed; an em dash after the full stop, no letter between): the quote follows the page there (quote_mode ocr_corrected, the word is close to the held text's, same word count). The held text also prints 'recastinto' where the page prints 'recast into' (two words, set with a very narrow word space): the quote keeps the held text's 'recastinto', a layer token kept and named, because the corrected-quote mode takes a changed word only at an unchanged word count and an image_read takes only digits, ordinals, number words and names the line states; cutting the quote before it would drop 'Napoleons', which the value states (DEC-SCANAPPLY2-H-FIX-TOKENSPLIT). February 1863, 131 days before the first day of the battle; as_of is the dateline 'February 20, 1863' that follows the report's signature, the report's own date; the figures are of a tour of inspection on days the report does not print, before that date. The line is inferred because the report names the battery by its captain only.",
+    "anchor": [
+     {
+      "text": "Hpqrs. ARTILLERY Corps, February 20, 1863",
+      "offset": 1694044
+     }
+    ],
+    "printed_page": 635,
+    "quote_mode": "ocr_corrected",
+    "image": {
+     "pdf_page": 635,
+     "dpi": 300
+    }
+   },
+   {
+    "type": "evidence",
+    "id": "cs-art-1c:0125",
+    "unit_id": "CS.ART.Branch_NC",
+    "field": "guns",
+    "value": {
+     "pieces": [
+      {
+       "printed": "two Napoleons",
+       "count": 2,
+       "type_id": "napoleon_12pdr_m1857"
+      }
+     ],
+     "total": 2,
+     "state": "present",
+     "scope": "battery"
+    },
+    "basis": "report_text",
+    "tier": "inferred",
+    "as_of": "1863-02-20",
+    "source_id": "OR-25-1",
+    "part": null,
+    "offset": 1683122,
+    "quote": "Captain Latham's battery.—Has present two Napoleons in good order",
+    "note": "Same report and same reading of the captain's name as the strength line of the Branch Artillery: 'Captain Latham's battery. Has present two Napoleons in good order'. February 1863, 131 days before the first day of the battle; as_of is the dateline that follows the report's signature, the report's own date; the figures are of a tour of inspection on days the report does not print, before that date. The line is inferred because the report names the battery by its captain only. The figures and the captain's name stand on p. 635 as quoted (note reading fp7sah-or25-p635-latham). The dash after 'battery.' is the page's em dash (p. 635, 300 dpi, viewed): the held text prints a hyphen there, and the checker folds hyphen and dashes into one mark, so the quote can carry the page's mark in the exact mode without a corrected-quote entry or an image_read (an image_read change that changes nothing after folding is refused).",
+    "anchor": [
+     {
+      "text": "Hpqrs. ARTILLERY Corps, February 20, 1863",
+      "offset": 1694044
+     }
+    ],
+    "printed_page": 635
+   },
+   {
+    "type": "evidence",
+    "id": "cs-johnson:0242",
+    "unit_id": "cs-2c-johnson-nicholls",
+    "field": "strength",
+    "value": {
+     "low": 633,
+     "high": 633,
+     "men": "enlisted_only",
+     "scope": "brigade (Colonel Williams)",
+     "row": [
+      80,
+      633,
+      723
+     ],
+     "row_columns": [
+      "present_officers",
+      "present_men",
+      "aggregate_present"
+     ],
+     "label_read": "Total*",
+     "enlisted": 633
+    },
+    "basis": "present_for_duty",
+    "tier": "inferred",
+    "as_of": "1863-07-17",
+    "source_id": "OR27-3",
+    "part": 3,
+    "report_id": "OR27-3-D1987",
+    "printed_page": 1015,
+    "offset": 2772172,
+    "quote": "Total*",
+    "image": {
+     "pdf_page": 1021,
+     "dpi": 170
+    },
+    "quote_mode": "image_row",
+    "note": "Field return of troops commanded by Col. J. M. Williams: the Nicholls brigade of Johnson's division, which Colonel Williams commanded in the Gettysburg campaign (Johnson's report names 'Nicholls' brigade, Col. J. M. Williams commanding, consisting of the First, Second, Tenth, Fourteenth, and Fifteenth Louisiana Regiments'). The return is an inclosure to the letter that General Lee forwarded on 27 July 1863 with the request that recruits be sent to the regiments of the brigade, printed in the correspondence of the Official Records (vol. 27, part 3, p. 1015). The columns are 'Present for duty' (officers, men) and 'Aggregate'. The text layer of the table prints the label of this row, 'Total*', followed by its figures, and a row label for no other row but the 2d Louisiana ('2(1 Louisiana'); the quote is the row's own label, and the row, with its printed label, is read from the page scan (170 dpi, then 300 dpi on the table). The return is signed 'Camp near Martinsburg, Va., July 17, 1863': the strength is of 17 July, after the battle and the retreat, not of the days of the battle, and the unit is read from the scan and not from the quote, so the line stays inferred. The footnote of the table, 'Three hundred and ninety-nine present for duty, exclusive of those sick, in arrest, and on extra duty', is marked on the Total row: of the 713 officers and men in the columns, 399 are present for duty in the narrower sense of the footnote. Where the print does not add: the printed total (80 officers, 723 in the aggregate) is not the sum of the five regiment rows (79 officers, 722 in the aggregate; the 633 men add).",
+    "anchor": [
+     {
+      "text": "Field return of troops commanded by Ool. J. M. Williams.",
+      "offset": 2771878
+     }
+    ]
+   },
+   {
+    "type": "evidence",
+    "id": "cs-rodes:0198",
+    "unit_id": "cs-2c-rodes",
+    "field": "casualties",
+    "value": {
+     "killed": {},
+     "wounded": {},
+     "missing": {},
+     "total": 2500,
+     "period": "1863-07-01",
+     "scope": "division, its loss on 1 July up to the time Rodes's line was ready to renew the attack"
+    },
+    "basis": "report_statement",
+    "tier": "inferred",
+    "as_of": "1863-07-01",
+    "source_id": "OR27-2",
+    "part": 2,
+    "report_id": "OR27-2-R506",
+    "printed_page": 555,
+    "offset": 2066685,
+    "quote": "diminished as it had been by a loss of 2,500 men",
+    "note": "Rodes on 1 July (the sentence about attacking the Cemetery Hill line: \"by the time my line was in a condition to renew the attack\"; the report prints no hour for it). The text layer prints 3,600; the scan of p. 555 (read at 300 dpi) prints 2,500, and the paragraph that follows opens \"On July 2\". The figure is the loss of the division in the fighting of 1 July, up to the time Rodes's line was ready to renew the attack, as Rodes states it, not a figure for the whole of the battle, so it is not carried in the conflict set of the division's loss at Gettysburg.",
+    "anchor": [
+     {
+      "text": "a portion of Rodes' (O'Neal's) brigades, but",
+      "offset": 2057131
+     }
+    ],
+    "quote_mode": "ocr_corrected",
+    "image": {
+     "pdf_page": 561,
+     "dpi": 300
+    },
+    "distinct_basis": "This line is the loss of the division in the fighting of 1 July, up to the time Rodes's line was ready to renew the attack, as Rodes states it, while the other casualty lines of the division count the three days of the battle: a different period, so the figures are not rival values of one quantity.",
+    "image_read": {
+     "pdf_page": 561,
+     "dpi": 300,
+     "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+     "pdf_sha256": "fc7939064160129461ba31ab152fceb3dc2ea458c6025d441da8edee1db2519c",
+     "crop": {
+      "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0198.png",
+      "sha256": "d775aaf829209329f9940f0570c338663383802aeefdb07cb90ebb0e5231861c",
+      "box": [
+       98,
+       1150,
+       1423,
+       1252
+      ]
+     },
+     "ocr_reading": "diminished as it had been by a loss of 3,600 men",
+     "printed_reading": "diminished as it had been by a loss of 2,500 men",
+     "changes": [
+      {
+       "ocr": "3,600",
+       "printed": "2,500"
+      }
+     ]
+    }
+   }
+  ],
+  "FP7BB_ANCHOR_MISPRINT_SILENT": [
+   {
+    "type": "evidence",
+    "id": "cs-mclaws:0036",
+    "unit_id": "cs-1c-mclaws-barksdale-13ms",
+    "field": "roster",
+    "value": {
+     "designation": "13th Mississippi",
+     "kind": "regiment",
+     "place": "Barksdale's brigade",
+     "engaged": "not_stated"
+    },
+    "basis": "report_text",
+    "tier": "documented",
+    "as_of": "1863-07-01/1863-07-03",
+    "source_id": "OR27-2",
+    "part": 2,
+    "report_id": "OR27-2-R431",
+    "printed_page": 365,
+    "offset": 1351210,
+    "quote": "Thirteenth Mississippi Regiment 86",
+    "note": "Surgeon Patterson lists the wounded of McLaws' division left at Gettysburg by brigade and regiment. The list names the unit as part of the brigade under whose heading it stands (first anchor), and the title of the list (second anchor) names the division and the place. The figure beside the name is wounded men left, not a strength. The list prints no day of its own (the footnote 'Funkstown, Md., July 10, 1863' on the page before belongs to an asterisk on 'Anderson's brigade' in the casualty table of Hood's division and is not the list's date): as_of is the span of the battle at Gettysburg, 1 to 3 July 1863, the default window for a statement of the battle that names no day; the wounded were left after the fighting, which for this division began on 2 July (Longstreet's report, OR27-2-R430 p. 358: McLaws' division reached Marsh Creek, 4 miles from Gettysburg, a little after dark on 1 July). The roster fact is that the unit belonged to that brigade, and the brigade to the division.",
+    "anchor": [
+     {
+      "text": "BARKSDALE'S BRIGADE. Wounded.",
+      "offset": 1351175
+     },
+     {
+      "text": "Report of wounded of Major-General McLaws' division left at Oettysburg, Pa.,",
+      "offset": 1351006
+     }
+    ],
+    "waive_rules": {
+     "ASOF_BEFORE_LEDGER_ARRIVAL": "A roster fact of a list that prints no day (the unit belonged to the brigade of the list): it holds for the span of the battle, the default window of the list; the division's first day of fighting was 2 July (Longstreet, OR27-2-R430 p. 358: the division reached Marsh Creek, four miles from Gettysburg, a little after dark on 1 July), as the note says; no presence on the field on 1 July is claimed."
+    }
+   },
+   {
+    "type": "evidence",
+    "id": "cs-mclaws:0029",
+    "unit_id": "cs-1c-mclaws-semmes-50ga",
+    "field": "commander",
+    "value": {
+     "name": "W. R. Manning",
+     "rank": "Colonel",
+     "rank_printed": "Col.",
+     "order": 1
+    },
+    "basis": "organization_table",
+    "tier": "inferred",
+    "as_of": "1863-06-22",
+    "source_id": "OR27-2",
+    "part": 2,
+    "report_id": "OR27-2-R424",
+    "printed_page": 283,
+    "offset": 1087837,
+    "quote": "Col. W. R. Manning.",
+    "note": "The organization table prints, under Semmes' Brigade, '50th Georgia, Col. W. R. Manning.' (the text layer of the row is damaged: '5(Hh (ieor^ia. Col. W. R. Mannmg.'; the quote is the name and rank corrected from the scan, p. 283). The footnote of the page, which is the anchor, says 'Manning reported in command of Fiftieth Georgia, June 22'; the line is dated by the footnote, the table's own span being 1 to 3 July. The quoted row does not print the designation in readable text, so the line is inferred.",
+    "quote_mode": "ocr_corrected",
+    "image": {
+     "pdf_page": 289,
+     "dpi": 300
+    },
+    "anchor": [
+     {
+      "text": "Manning reported in command of Fiftieth Geoigia",
+      "offset": 1088939
+     }
+    ],
+    "image_read": {
+     "pdf_page": 289,
+     "dpi": 300,
+     "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+     "pdf_sha256": "fc7939064160129461ba31ab152fceb3dc2ea458c6025d441da8edee1db2519c",
+     "crop": {
+      "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-mclaws-0029.png",
+      "sha256": "4d7cc96d6c7931c7910334991f84fd989a2e48337585be686a3fefbc56f6defe",
+      "box": [
+       780,
+       815,
+       1350,
+       860
+      ]
+     },
+     "ocr_reading": "Col. W. R. Mannmg.",
+     "printed_reading": "Col. W. R. Manning.",
+     "changes": [
+      {
+       "ocr": "Mannmg.",
+       "printed": "Manning.",
+       "kind": "name"
+      }
+     ]
+    }
+   },
+   {
+    "type": "evidence",
+    "id": "cs-art-2c:0104",
+    "unit_id": "cs-2c-rodes-carter",
+    "field": "casualties",
+    "value": {
+     "killed": {
+      "total": 6
+     },
+     "wounded": {
+      "total": 35
+     },
+     "missing": {
+      "total": 24
+     },
+     "total": 65,
+     "period": "1863-07-01/1863-07-03",
+     "scope": "battalion",
+     "row": [
+      6,
+      35,
+      24,
+      65
+     ],
+     "row_columns": [
+      "killed",
+      "wounded",
+      "missing",
+      "aggregate"
+     ],
+     "label_read": "Total (Artillery Battalion)"
+    },
+    "basis": "corrected_return",
+    "tier": "inferred",
+    "as_of": "1863-07-01/1863-07-03",
+    "source_id": "OR27-2",
+    "part": 2,
+    "report_id": "OR27-2-R427",
+    "printed_page": 342,
+    "offset": 1273620,
+    "quote": "Totalt 6 35 24 65",
+    "quote_mode": "image_row",
+    "image": {
+     "pdf_page": 348,
+     "dpi": 170
+    },
+    "conflict": {
+     "key": "cs-2c-rodes-carter|casualties|1863-07-01-1863-07-03",
+     "alt": "B"
+    },
+    "note": "The Addenda return of casualties in the Army of Northern Virginia at the battle of Gettysburg, July 1-3 (four columns: killed, wounded, captured or missing, aggregate) as printed on p. 342; the figures were read from the scan. The page prints only the heading 'Artillery Battalion.' above the batteries of Carter, Fry, Page and Reese, whose rows are blank, and a row 'Total' with a footnote sign; the footnote says only 'Not reported in detail.' No battalion name is printed: the battalion is read as Carter's from the organization table (p. 287), from Pendleton's report (p. 348: 'accompanied by Carter's battalion') and from Guild's return (p. 332: Carter's Artillery Battalion, 5 killed, 36 wounded, 41 in all), so the line is inferred. The aggregate cell is a halftone blot on the scan; 65 is what the legible cells give (6 + 35 + 24). The text layer prints \"Totalt\" for \"Total†\" in the quote (read on the scan).",
+    "anchor": [
+     {
+      "text": "430 193 696 Carter's (Virerinia) battery (King",
+      "offset": 1273542
+     }
+    ]
+   },
+   {
+    "type": "evidence",
+    "id": "cs-art-2c:0105",
+    "unit_id": "cs-2c-res-art-1vaartbn",
+    "field": "casualties",
+    "value": {
+     "killed": {
+      "total": 3
+     },
+     "wounded": {
+      "total": 19
+     },
+     "missing": {},
+     "total": 22,
+     "period": "1863-07-01/1863-07-03",
+     "scope": "battalion",
+     "row": [
+      3,
+      19,
+      null,
+      22
+     ],
+     "row_columns": [
+      "killed",
+      "wounded",
+      "missing",
+      "aggregate"
+     ],
+     "label_read": "Total (Brown's Battalion)"
+    },
+    "basis": "corrected_return",
+    "tier": "inferred",
+    "as_of": "1863-07-01/1863-07-03",
+    "source_id": "OR27-2",
+    "part": 2,
+    "report_id": "OR27-2-R427",
+    "printed_page": 342,
+    "offset": 1273883,
+    "quote": "Totalt 3 19 22",
+    "quote_mode": "image_row",
+    "image": {
+     "pdf_page": 348,
+     "dpi": 170
+    },
+    "note": "The Addenda return of casualties in the Army of Northern Virginia at the battle of Gettysburg, July 1-3 (four columns: killed, wounded, captured or missing, aggregate) as printed on p. 342; the figures were read from the scan. Reserve Artillery, Brown's Battalion: the five batteries Dance's (Powhatan), Hupp's (Salem), Graham's (Rockbridge), Smith's (3d Richmond Howitzers), Watson's (2d Richmond Howitzers) are named and their rows are blank; the footnote says not reported in detail. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The unit was not engaged on 1 July: Dance's report has the First Virginia Artillery 'arrived on the ground on the evening of July 1, too late to participate in the engagement of that day' (OR27-2-R532 p. 604), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit. The text layer prints \"Totalt\" for \"Total†\" in the quote (read on the scan).",
+    "anchor": [
+     {
+      "text": "6 35 24 65 Total Rodes' division 421 1,728 701 3,853 RESERVE ARTILLERT. Brown's Battalion. Hupp^s (Virginia) battery (Salem Artillery) Smithes",
+      "offset": 1273629
+     }
+    ]
+   }
+  ],
+  "FP7BB_ROW_LETTER_SILENT": [
+   {
+    "type": "evidence",
+    "id": "cs-pickett:0117",
+    "unit_id": "cs-1c-pickett-kemper",
+    "field": "casualties",
+    "value": {
+     "killed": {
+      "total": 58
+     },
+     "wounded": {
+      "total": 356
+     },
+     "missing": {
+      "total": 317
+     },
+     "total": 731,
+     "period": "1863-07-01/1863-07-03",
+     "scope": "brigade",
+     "row": [
+      58,
+      356,
+      317,
+      731
+     ],
+     "row_columns": [
+      "killed",
+      "wounded",
+      "missing",
+      "aggregate"
+     ],
+     "label_read": "Total (Kemper)"
+    },
+    "basis": "corrected_return",
+    "tier": "documented",
+    "as_of": "1863-07-01/1863-07-03",
+    "source_id": "OR27-2",
+    "part": 2,
+    "report_id": "OR27-2-R427",
+    "printed_page": 339,
+    "offset": 1266532,
+    "quote": "Total M 356 317 731",
+    "quote_mode": "image_row",
+    "image": {
+     "pdf_page": 345,
+     "dpi": 170
+    },
+    "note": "The Addenda compilation (columns killed, wounded, captured or missing, aggregate). Its preface says that where the sum of the regimental losses does not tally with the brigade totals, the difference is due to disagreement between the detailed statement of the medical director, Surg. L. Guild, and the numbers reported by the brigade and other superior commanders, that the grand total generally adopts the commanders' figures, that the compilation can only be regarded as approximative, and that several of the reports indicate that many of the missing, especially in Pickett's division, were killed or wounded. Total as printed 58, 356, 317 (731). The unit was not engaged on 1 July: Pickett's division was 'not yet relieved from duty at Chambersburg' on 1 July (Longstreet's report, OR27-2-R430 p. 358), and Lee's report has 'Pickett's three brigades, which arrived' near the battle-field 'during the afternoon of the 2d' (OR27-2-R426 p. 320), so no loss of it is dated 1 July; as_of and period are the span the table prints, as on every row of the return, which dates no loss of any unit. Where the print does not add: the printed brigade total (58 killed, 356 wounded, 317 captured or missing, 731 in all) is not the sum of the regiment rows (62 killed, 400 wounded, none captured or missing, 462 in all); by the preface such a difference is due to disagreement between Guild's statement and the numbers reported by the commanders, and the page does not say whose figure this brigade total is.",
+    "conflict": {
+     "key": "cs-1c-pickett-kemper|casualties|loss-1863-07-01_to_1863-07-03",
+     "alt": "B"
+    }
+   }
+  ],
+  "FP7BB_LAYER_DASH_CLAIM": [
+   {
+    "type": "evidence",
+    "id": "us-11c:0227",
+    "unit_id": "us-11c",
+    "field": "dress",
+    "kit_field": "badge",
+    "value": {
+     "items": [
+      {
+       "printed": "crescent badge on the cap; First Division red, Second white, Third blue",
+       "item_id": null,
+       "share": "all",
+       "note": "the row prints 'Eleventh Corps, crescent'; the three colours are three catalog items"
+      }
+     ]
+    },
+    "basis": "report_text",
+    "tier": "inferred",
+    "as_of": "1863-03-21",
+    "source_id": "OR-25-1",
+    "report_id": null,
+    "offset": 409635,
+    "quote": "Eleventh Corps, crescent—First Division, red; Second, white; Third, blue.",
+    "note": "Circular of Hooker's headquarters of 21 March 1863 (Official Records, series I, volume 25, part 2, Union correspondence, p. 152 of the held scan): First Corps a sphere, Second a trefoil, Third a lozenge, Fifth a Maltese cross, Sixth a cross (Light Division, green), Eleventh a crescent, Twelfth a star, each First Division red, Second white, Third blue. The quote is the row of the Eleventh Corps: the page prints 'Eleventh Corps, crescent—First Division, red; Second, white; Third, blue.' (note reading fp7sah-or25-p152-circular); the held text has 'ame' where the page prints 'Eleventh' and a comma where the page prints the full stop, both corrected with image_read. The dash after 'crescent' is the page's em dash (the held text has a hyphen; the checker folds the two marks, so the quote carries the page's mark). Davis, Three Years in the Army (13th Massachusetts, 1894, p. 195), prints the same circular with \"Eleventh Corps — a crescent; red for the First Division; white for the Second; blue for the Third\". The cap and 'all the regiments' are the circular's preamble on the same page ('to be worn by the officers and enlisted men of all the regiments of the various corps mentioned', 'securely fastened upon the center of the top of the cap'), which stands before the list and not in the quote, and an anchor can only carry a heading or a caption: the line stays inferred (DEC-SCANAPPLY2-H-CIRCULAR).",
+    "waive_rules": {
+     "ASOF_SIBLING": "This is the corps-level line: the circular of Hooker's headquarters of 21 March 1863 (the day it was issued). The regiment lines that quote the same passage carry the state the circular gave, 21 March to 3 July 1863, as inferred lines; the share of the sentence is the same, the day is the day of issue against the span the state lasted."
+    },
+    "as_of_basis": [
+     {
+      "day": "1863-03-21",
+      "offset": 408657,
+      "text": "CIRCULAR. | HEADQUARTERS ARMY OF THE POTOMAGC, March 21, 1863."
+     }
+    ],
+    "quote_mode": "ocr_corrected",
+    "image": {
+     "pdf_page": 152,
+     "dpi": 300
+    },
+    "image_read": {
+     "pdf_page": 152,
+     "dpi": 300,
+     "pdf": "tmp/digits2/pdf/llserialset-or-s1-v25-pt2-02767.pdf",
+     "pdf_sha256": "01bf2391499569e9e428599b76a86e28003206da7da8f6f02c6e969aac17dc06",
+     "crop": {
+      "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/sa-h-or25-p152-eleventh.png",
+      "sha256": "ea65239768a9543a096dd9feee3c77bae8d72d2849d7311af1505a26962bcfa0",
+      "box": [
+       100,
+       1049,
+       1420,
+       1082
+      ]
+     },
+     "ocr_reading": "ame Corps, crescent-First Division, red; Second, white; Third, blue,",
+     "printed_reading": "Eleventh Corps, crescent—First Division, red; Second, white; Third, blue.",
+     "changes": [
+      {
+       "ocr": "ame",
+       "printed": "Eleventh",
+       "kind": "numberword"
+      },
+      {
+       "ocr": "blue,",
+       "printed": "blue."
+      }
+     ]
+    },
+    "printed_page": 152
+   }
+  ]
+ }
+}

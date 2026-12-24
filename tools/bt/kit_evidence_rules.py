@@ -141,6 +141,7 @@ RULE_CODES = RULE_CODES + ('FP5D1_CHECK_SUM_FALSE', 'FP5D1_SCAN_NOT_HELD_VOLUME'
 RULE_CODES = RULE_CODES + ('FP6E3_TOTAL_LABEL_IN_BLOCK', 'FP6E3_CORPS_TOTAL_LABEL', 'FP6E3_FALSE_SENTENCE', 'FP6E3_RANK_PRINTED_LT', 'FP6E3_PRINTED_NOT_IN_QUOTE', 'FP6E3_MISPRINT_QUOTE_SILENT', 'FP6E3_OFFSET_IN_WORD')          # FP6 fix lane E3 (kit_evidence_fp2e3.py)
 RULE_CODES = RULE_CODES + ('FP7F2_FALSE_SENTENCE', 'FP7F2_NOTE_EDIT_HISTORY', 'FP7F2_ENGAGED_PRINTED', 'FP7F2_SAME_ROW_LAYER_SILENT', 'FP7F2_QUOTE_MARK_SILENT')          # FP7 fix lane F2 (kit_evidence_fp2f2.py)
 RULE_CODES = RULE_CODES + ('FP7F3_NAME_QUOTE_NO_IMAGE_READ', 'FP7F3_LAYER_TOKEN_SILENT', 'FP7F3_FALSE_SENTENCE')          # FP7 fix lane F3 (kit_evidence_fp2f3.py)
+RULE_CODES = RULE_CODES + ('FP7BB_FALSE_SENTENCE', 'FP7BB_LAYER_DASH_CLAIM', 'FP7BB_ANCHOR_MISPRINT_SILENT', 'FP7BB_ROW_LETTER_SILENT')          # FP7b fix lane B (kit_evidence_fp7bB.py)
 RULE_LEVEL = {}     # every day-read rule stands at 'error' (day QC 5: the 26 groups hold no unwaived hit); a code listed here as 'warning' would only list its hits
 
 
@@ -148,6 +149,7 @@ ADVISORY = ('GAP_SEARCH_ALL_SOURCES', 'ASOF_NOTE_DAY_ONLY')     # QUOTE_NAMES_UN
 
 ADVISORY = ADVISORY + ('CONTEXT_DAYTOKEN_MISREAD', 'CONTEXT_FIGURE_MISREAD')     # QC 24 part B: a dateline context cannot be corrected, only quoted for its month and year (DEC-QC24B-CONTEXTQUOTE)
 ADVISORY = ADVISORY + ('FP7BA_LAYER_DASH_HYPHEN', 'FP7BA_ONLY_HEADING_FIRST_SENTENCE')     # FP7b lane A: warnings while cs-art-1c:0125, us-6c:0166 and us-2c-1d:0090 (groups of other lanes) hold a hit (fp7b/fix/FAMILIES-OTHER-A.json)
+ADVISORY = ADVISORY + ('FP7BB_ROW_LETTER_SILENT',)     # FP7b lane B: the 12 lines of us-1c, us-2c-1d, us-3c-2d, us-6c in FAMILIES-OTHER-B.json hold the hits: a warning until those lanes have fixed them (FP7BB_LAYER_DASH_CLAIM is an error: lane A rewrote the 27 lines of us-11c)
 # FP7 lane R (DEC-FP7R-PROMOTE): FP6P_MISPRINT_TOKEN_SILENT, FP7P_REPORT_UNIT_UNDESIGNATED, FP6E3_PRINTED_NOT_IN_QUOTE, FP7F2_SAME_ROW_LAYER_SILENT, FP7F2_QUOTE_MARK_SILENT, FP2F1_SIBLING_ROW_SILENT and
 # FP7F3_NAME_QUOTE_NO_IMAGE_READ are promoted to error: the 26 groups hold no hit of them (fp7/fix/APPLIED-R.md). The warnings that stay are by design (ASOF_NOTE_DAY_ONLY, GAP_SEARCH_ALL_SOURCES, CONTEXT_DAYTOKEN_MISREAD, CONTEXT_FIGURE_MISREAD).
 # FP2 lane R: SCAN_HELD_CLAIMED_UNHELD (FP1 lane A), VALUE_PRINTED_LAYER_MISPRINT (lane G), FP1H_EARLY_WAIVER_ONLY_DAY (lane H), SCAN_HELD_WAIVER_FALSE and TIME_OF_DAY_NOTE_VS_BASIS (lane C) are promoted to error: the 26 groups hold no hit of them (fp2/fix/APPLIED-R.md, DEC-FP2R-PROMOTE)

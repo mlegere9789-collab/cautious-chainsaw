@@ -1444,6 +1444,28 @@ def fp2f3_tests():
        not cs(quote_mode='ocr_corrected', quote='Lieut. Col. George E. Tayloe.', value={'name': 'George E. Tayloe'}) and not cs(quote='Lieut. Col. George E. Tayloe.', value={'name': 'George E. Tayloe'}))
 
 
+def fp7bb_tests():
+    import kit_evidence_fp7bB as Q
+    import kit_evidence_rules as RU
+    ok('FP7b lane B: the four rules are in the contract and the rule codes; the row letter is a warning (12 lines of other lanes hold hits), the others errors',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP7BB_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'cs-x:0900', 'source_id': 'OR27-2', 'quote': 'x', 'note': 'x', 'value': {}}
+
+    def cs(**kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw))})
+    ok('FP7BB_FALSE_SENTENCE fires on a rewritten false sentence and not on its true rewrite',
+       cs(note="the inclosures there (OR27-2-R565, pp. 712-714) print separate returns") == ['FP7BB_FALSE_SENTENCE'] and not cs(note="the inclosures there (OR27-2-R565, pp. 712-715) print separate returns")
+       and cs(note='the quote says only \'Captain Graham\' and \'his command\' (DEC-FP7P-UNITNAMED)') == ['FP7BB_FALSE_SENTENCE'])
+    ok('FP7BB_ANCHOR_MISPRINT_SILENT: an anchor that keeps Oettysburg needs the token in a text of the line',
+       cs(anchor=[{'text': "division left at Oettysburg, Pa.,", 'offset': 1}]) == ['FP7BB_ANCHOR_MISPRINT_SILENT']
+       and not cs(anchor=[{'text': "division left at Oettysburg, Pa.,", 'offset': 1}], note="The anchor keeps the layer's 'Oettysburg' for 'Gettysburg'.")
+       and not cs(anchor=[{'text': "division left at", 'offset': 1}]))
+    ok('FP7BB_ROW_LETTER_SILENT: a lone letter beside figures in an image_row quote needs a note that names it; an initial is not one',
+       cs(quote_mode='image_row', quote='Total M 356 317 731') == ['FP7BB_ROW_LETTER_SILENT']
+       and not cs(quote_mode='image_row', quote='Total M 356 317 731', note='The text layer prints M where the scan prints 58.')
+       and not cs(quote_mode='image_row', quote='Maj. J. A. Smith 356 317'))
+
+
 def fp2e1_tests():
     import kit_evidence_fp2e1 as Q
     import kit_evidence_rules as RU
@@ -1937,6 +1959,7 @@ def main():
     fp2e3_tests()
     fp2f2_tests()
     fp2f3_tests()
+    fp7bb_tests()
     fp2c2_tests()
     fp2c4_tests()
     fp2y_tests()

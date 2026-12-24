@@ -10415,19 +10415,25 @@
    "method": "read by eye on a 300 dpi render of the scanned page (pdf page 188 of cu31924077699761.pdf; crop kept in digit-reads): the corrected figures of the quote agree with the print; the second engine (tesseract 5.3.4) read '8' and was not followed: the eye reading of the crop decides"
   },
   "cs-heth:0034": {
-   "sha": "cec5f323743da51b",
+   "sha": "625a25bbf946a69a",
    "page": 289,
    "source_id": "OR27-2",
    "pdf_page": 295,
    "dpi": 300,
    "reading": "visual",
-   "verdict": "agree",
+   "verdict": "corrected",
    "numbers": [
     "5"
    ],
-   "crop_sha256": "3bc5ad3d58f9195c98b57ee083c7493c16d43245ab02427bb52dd5ea47a97d2f",
+   "corrections": [
+    {
+     "ocr": "5tli",
+     "printed": "5th"
+    }
+   ],
+   "crop_sha256": "7ca43d31bb45ef5ecffdcfee4179ad4a138cb79db75930698f30b113081de33d",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-heth-0034.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 295 of cu31924077728255.pdf; crop kept in digit-reads): the corrected figures of the quote agree with the print; the second engine (tesseract 5.3.4) read '8' and was not followed: the eye reading of the crop decides"
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 295 of cu31924077728255.pdf; crop kept in digit-reads): the row of Archer's brigade prints '5th Alabama Battalion, Maj. A. S. Van de Graaff.' over two lines; the quote is the designation on the first line, where the text layer prints '5tli'; DEC-OCR-NAME, DEC-FP4C5-IMAGEREAD, FP7B lane B"
   },
   "us-2c-1d:0052": {
    "sha": "a238282395dee30c",
@@ -21607,7 +21613,7 @@
    "method": "read by eye on a 300 dpi render of the scanned page (pdf page 293 of cu31924077728255.pdf; crop kept in digit-reads): the page prints '23d North Carolina :‡' and, on the line under it, 'Col. D. H. Christie.', where the text layer prints 'Cliristie'; DEC-OCR-NAME, FP6 lane E3"
   },
   "cs-mclaws:0053": {
-   "sha": "afd81fcc216be949",
+   "sha": "bdd6d2a3e7220374",
    "page": 368,
    "source_id": "OR27-2",
    "pdf_page": 374,
@@ -21617,8 +21623,8 @@
    "numbers": [],
    "corrections": [
     {
-     "ocr": "Maflfett)",
-     "printed": "Maffett)",
+     "ocr": "C] Maflfett)",
+     "printed": "C.] Maffett)",
      "kind": "name"
     }
    ],
@@ -21907,9 +21913,9 @@
      "kind": "name"
     }
    ],
-   "crop_sha256": "71ceb9860bbb8fa8f6868375a929486f8d7a53b9c1d00bf2a19202d66dec78b0",
+   "crop_sha256": "8897162c6b15a74048fb9003c310e9297835acbb0ab517c63cccfe64ae25b173",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0044.png",
-   "method": "300 dpi render of the volume page viewed by the probe lane (FP6 G1) against the layer line; tesseract on the crop for the second engine"
+   "method": "300 dpi render of the volume page (pdf page 293 of cu31924077728255.pdf) viewed against the layer line; the crop shows the row '23d North Carolina :‡' with 'Col. D. H. Christie.' and 'Capt. William H. Johnston.' (the quote keeps the layer's ': :j:' and 'Cliristie', which the line does not state); tesseract on the crop for the second engine; FP7B lane B"
   },
   "us-1c:0295": {
    "sha": "dba9785af33c20d3",
@@ -24780,6 +24786,52 @@
    "crop_sha256": "04a3d5aa233de1f235d1da7c593c8910f9c59d8fb5f826331d428027e43e27b1",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/sa-h-or25-p471-york.png",
    "method": "read by eye on a 300 dpi render of the scanned page (pdf page 471 of llserialset-or-s1-v25-pt2-02767.pdf; crop kept in digit-reads): the page prints the quote where the text layer prints the words of the change; DEC-OCR-NAME, DEC-SCANAPPLY2-H-CIRCULAR"
+  },
+  "cs-johnson:0022": {
+   "sha": "1014ea2821479128",
+   "page": 286,
+   "source_id": "OR27-2",
+   "pdf_page": 292,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "2"
+   ],
+   "corrections": [
+    {
+     "ocr": "Virginia.",
+     "printed": "Virginia,"
+    },
+    {
+     "ocr": "A.Naiienbousch.",
+     "printed": "A. Nadenbousch.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "a783f2a5dd951cbfa0fde6adca56d1fe6195832dcb1d2fc260bf63e470b8bfa7",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-johnson-0022.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 292 of cu31924077728255.pdf; crop kept in digit-reads): the page prints '2d Virginia, Col. J.Q. A.Nadenbousch.' (a narrow space after the initial A., which the layer drops) where the text layer prints '2d Virginia. Col. J.Q. A.Naiienbousch.'; DEC-OCR-NAME, FP7B lane B"
+  },
+  "cs-anderson:0035": {
+   "sha": "7202ba4548743859",
+   "page": 288,
+   "source_id": "OR27-2",
+   "pdf_page": 294,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "WElfiHT.",
+     "printed": "Wright.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "8a6511f6248ff4033bd362ad0c663c22efe159b86fbbb4c3405b9f145114f23c",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-anderson-0035.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 294 of cu31924077728255.pdf; crop kept in digit-reads): the third line of the heading block of Wright's Brigade prints 'Brig. Gen. A. R. WRIGHT.' (small capitals) where the text layer prints 'Brig. Gen. A. R. WElfiHT.'; DEC-OCR-NAME, FP7B lane B"
   }
  },
  "note_readings": {
