@@ -7,7 +7,7 @@ import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath }
 import { createRealHistory } from '../src/history/real.mjs';
 import { loadRawFromDisk, terrainMeta } from './history-report.mjs';
 import { approachAudit } from './approach-audit.mjs';
-import { siblingRule, RULE_ID, REGISTER, SIBLING_CODES, BLOCKING_CLASSES, OWN_ROUTE_CODE } from './sibling-rule.mjs';
+import { siblingRule, RULE_ID, REGISTER, SIBLING_CODES, BLOCKING_CLASSES, OWN_ROUTE_CODE, ROAD_CONFLICT_CODE } from './sibling-rule.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url)), BT = path.resolve(here, '../..');
 const J = f => JSON.parse(fs.readFileSync(path.join(BT, f), 'utf8'));
 export const OUT = 'app/data/sibling-approach.json', REVIEW = 'app/data/sibling-review.json', helpers = { civilDawn: m => m + 4 * 60 + 3 };
@@ -29,7 +29,7 @@ export function buildSibling({ raw = loadRawFromDisk({ reconstructions: false })
       '2. Stuart’s cavalry: the sibling rule is not applied; it is drawn only by a road documented for its own brigade or division.',
       '3. The unit must have a gate and a single-label day position (a Bachelder sheet); otherwise it is not drawn (it would only stand in a column at the edge).',
       '4. The record is attached at the highest formation below the corps all of whose leaf units are drawn by it or already have a nearer road. Tier plausible-procedural, marked modelled; it lists every sibling it rests on.'],
-    codes: Object.fromEntries(Object.keys(review.own_route_formations || {}).length ? [...SIBLING_CODES, OWN_ROUTE_CODE] : SIBLING_CODES), blocking_classes: BLOCKING_CLASSES,
+    codes: Object.fromEntries([...SIBLING_CODES, ...(Object.keys(review.own_route_formations || {}).length ? [OWN_ROUTE_CODE] : []), ...(Object.values(leaves).some(l => l.code === ROAD_CONFLICT_CODE[0]) ? [ROAD_CONFLICT_CODE] : [])]), blocking_classes: BLOCKING_CLASSES,
     ...(Object.keys(review.own_route_formations || {}).length ? { own_route_formations: review.own_route_formations } : {}),
     ...(Object.keys(review.nearest_formation_corroborated || {}).length ? { nearest_formation_corroborated: review.nearest_formation_corroborated } : {}),
     approach: res.approach, leaves, reviewed_claims: res.explicit,

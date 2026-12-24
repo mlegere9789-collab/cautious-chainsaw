@@ -12,7 +12,7 @@ import { Gazetteer, norm, boxCrossings } from '../src/history/gazetteer.mjs';
 import { loadLedgers, unusable } from './claim-ledger.mjs';
 import { loadRawFromDisk, terrainMeta } from './history-report.mjs';
 import { isApproachCandidate, isPositionRoadCandidate } from './build-claim-placement.mjs';
-import { SIBLING_CODES, chainOf } from './sibling-rule.mjs';
+import { SIBLING_CODES, chainOf, OWN_ROUTE_CODE, ROAD_CONFLICT_CODE } from './sibling-rule.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url)), BT = path.resolve(here, '../..');
 const J = f => JSON.parse(fs.readFileSync(path.join(BT, f), 'utf8'));
 export const OUT_MD = 'app/APPROACH-AUDIT.md', REVIEW = 'app/data/approach-review.json', SCAN = 'app/data/approach-record-scan.json', CURATION = 'app/data/claim-curation.json';
@@ -215,7 +215,8 @@ function auditMarkdownV5(A) {
 }
 
 const pct = (a, b) => (b ? (100 * a / b).toFixed(1) : '0.0') + '%';
-const sibText = (A, code) => (SIBLING_CODES.find(c => c[0] === code) || [])[1] || codeText(A, code);
+const EXTRA_CODES = [OWN_ROUTE_CODE, ROAD_CONFLICT_CODE];                              // round 16: written to the audit only when a leaf has them (no change to the file while none does)
+const sibText = (A, code) => (SIBLING_CODES.find(c => c[0] === code) || EXTRA_CODES.find(c => c[0] === code) || [])[1] || codeText(A, code);
 const BASIS_TEXT = { own: 'a road printed for the unit itself or for a formation below the corps (a PDF ledger row or a re-read claim of the Official Records)', corps: 'a road printed only for the corps, inherited down the line of command', modelled: 'a MODELLED road taken from the sibling formations of the corps (DEC-015)' };
 const REASON_ORDER = ['road_outside_ground', 'road_not_resolvable', 'route_not_a_road', 'reports_disagree', 'siblings_disagree', 'no_sibling_road', 'sibling_road_no_day_position', 'cavalry_own_road_only', 'no_figure'];
 // the tables shared by the audit and the notes
@@ -242,7 +243,7 @@ function v6Reasons(A, P) {
   const v = A.v6;
   P.push('| what became of it | leaf units (open gaps at v5) | with a single-label day position | reason |', '|---|---|---|---|');
   P.push(`| drawn by a modelled road | ${v.reasons.drawn.leaves} | ${v.reasons.drawn.day} | the sibling-road rule (DEC-015) |`);
-  for (const code of REASON_ORDER) if (v.reasons[code]) P.push(`| stays open | ${v.reasons[code].leaves} | ${v.reasons[code].day} | \`${code}\`: ${esc(sibText(A, code))} |`);
+  for (const code of [...REASON_ORDER, ...EXTRA_CODES.map(c => c[0]).filter(c => v.reasons[c])]) if (v.reasons[code]) P.push(`| stays open | ${v.reasons[code].leaves} | ${v.reasons[code].day} | \`${code}\`: ${esc(sibText(A, code))} |`);
   P.push('');
 }
 export function approachNotes(A) {
@@ -276,7 +277,7 @@ export function auditMarkdown(A) {
   v6Reasons(A, P);
   P.push('## Still undrawn (after v6): by formation', '', '| formation | name | leaf units (open at v5) | drawn by a modelled road | with a day position | reasons it stays open (leaf units) |', '|---|---|---|---|---|---|');
   for (const f of v.formations) P.push(`| \`${f.id}\` | ${esc(f.name)} | ${f.leaves} | ${f.drawn} | ${f.day} | ${Object.entries(f.reasons).sort((x, y) => REASON_ORDER.indexOf(x[0]) - REASON_ORDER.indexOf(y[0])).map(([k, n]) => `${k} ${n}`).join(', ') || '-'} |`);
-  P.push('', '## The reasons, in words', '', ...REASON_ORDER.map(c => `* \`${c}\`: ${sibText(A, c)}`), '');
+  P.push('', '## The reasons, in words', '', ...[...REASON_ORDER, ...EXTRA_CODES.map(c => c[0]).filter(c => v.reasons[c])].map(c => `* \`${c}\`: ${sibText(A, c)}`), '');
   P.push('## Reading of the table', '');
   P.push(`Written by hand from the rows above (\`tests/sibling.test.mjs\` checks that every record it names exists). **Drawn.** The First Corps units (Hood's division, McLaws' Barksdale and Cabell, the reserve artillery, Dearing's battalion) take the Chambersburg Pike because Kershaw's report prints "a point on the Gettysburg road, some 2 miles from that place" from Fayetteville (AP-41, concordance RC-03, for that passage only); Kershaw is the one documented sibling in the corps, which is a thin basis and is said on every card (DEC-015, EG-0070). The Fifth Corps units (Barnes' division, Crawford's Pennsylvania Reserves, Martin's artillery) take the Hanover Road because the two documented siblings, the 20th Maine (AP-04, a road read from "night march from Hanover") and Day's division (AP-11, "Gettysburg and Hanover road"), agree and nothing on the line of command names another approach: the claims that name the Taneytown road or the Baltimore pike say where the divisions moved or stood on the field. **Stays open.** The Eleventh Corps (${cnt(r => r.code === 'route_not_a_road')} leaf units): Howard's own orders send the balance of the corps by "the road past Horner's Mills", which the repository cannot place (RC-07), so the sibling road of the First Division (AP-10) is not extended. The Third Corps' Second Division keeps AP-07, the Black Horse Tavern Road, which does not cross the loaded ground (${cnt(r => r.code === 'road_outside_ground')} leaf units). Johnson's division (Second Corps, ${cnt(r => r.code === 'road_not_resolvable')} leaf units): its reports name the road from Scotland and a railroad. Jones' battalion (Second Corps): the reports disagree. The Second Corps' reserve artillery, the Union cavalry's First and Third Divisions and the cavalry artillery (${cnt(r => r.code === 'siblings_disagree')} leaf units): the documented siblings of the corps name different roads (Early the Harrisburg Road, Rodes the Carlisle Road, Johnson's brigades the Chambersburg Pike; Merritt the Emmitsburg Road, Gregg the Hanover Road), so none is chosen. Semmes', Wofford's and Pickett's brigades (${cnt(r => r.code === 'sibling_road_no_day_position')} leaf units) have no single-label day position: they would only stand in a column at the edge of the ground, so they are not drawn. Stuart's cavalry (${cnt(r => r.code === 'cavalry_own_road_only')} leaf units): only earlier marches are printed and no unit has a day position. Four entries have no figure.`, '');
   { // brief rule 3: the moves after arrival, the orders and the positions inside the field were re-read; where the claims identify the arrival day and the unit has a gate and a day position, the sibling rule applies

@@ -9,7 +9,7 @@
  // what the reasons are called in the audit (the old codes stay for the open gaps that keep them)
  export const SIBLING_CODES = [
    ['siblings_disagree', 'the documented sibling formations of the corps name different roads (for example the Second Corps: Early the Harrisburg Road, Rodes the Carlisle Road): none is chosen'],
-@@ -70,7 +72,15 @@
+@@ -72,7 +74,15 @@
      // Stuart's cavalry: the sibling rule is not applied (clause 2)
      if (ch.includes('cs-cav-div')) { say('open', 'cavalry_own_road_only', SIBLING_CODES.find(c => c[0] === 'cavalry_own_road_only')[1]); continue; }
      // (a) the documented siblings of the corps
@@ -26,7 +26,7 @@
      if (!sibs.length) { say('open', 'no_sibling_road', SIBLING_CODES.find(c => c[0] === 'no_sibling_road')[1]); continue; }
      const roads = [...new Set(sibs.map(a => roadId(a.road)))];
      if (roads.length > 1) { say('open', 'siblings_disagree', `${SIBLING_CODES.find(c => c[0] === 'siblings_disagree')[1]} (${[...new Set(sibs.map(a => `${a.road} (${a.id}, ${a.unit})`))].join('; ')})`, { roads: [...new Set(sibs.map(a => a.road))] }); continue; }
-@@ -82,7 +92,7 @@
+@@ -84,7 +94,7 @@
      // (c) a gate and a day position
      const gate = gateOf(u.id);
      if (!Number.isFinite(gate) || !hasDay(u)) { say('open', 'sibling_road_no_day_position', SIBLING_CODES.find(c => c[0] === 'sibling_road_no_day_position')[1], { road, siblings: sibs.map(a => a.id) }); continue; }
@@ -35,8 +35,8 @@
      for (const r of mine) explicit.add(r.claim);
    }
    // clause 3: attach at the highest formation below the corps all of whose leaves are drawn by the rule or already have a nearer road
-@@ -90,23 +100,23 @@
-   const okLeaf = (u, x) => { if (u.render.status === 'not_on_field' || !L5.plans.get(u.id)) return true; const v = verdict.get(u.id); if (v) return v.status === 'sibling'; const info = PL.approachInfo(u.id); return !!info && chainOf(by, u.id).indexOf(info.owner) < chainOf(by, u.id).indexOf(x); };
+@@ -92,23 +102,23 @@
+   const okLeaf = (u, x) => { if (u.render.status === 'not_on_field' || !L5.plans.get(u.id) || PL.roadConflictOf(u.id)) return true; const v = verdict.get(u.id); if (v) return v.status === 'sibling'; const info = PL.approachInfo(u.id); return !!info && chainOf(by, u.id).indexOf(info.owner) < chainOf(by, u.id).indexOf(x); };
    const allOk = x => leavesUnder(x).every(u => okLeaf(u, x)) && by.get(x).level !== 'corps' && by.get(x).level !== 'army';
    const nodeOf = new Map();
 -  for (const u of open) { const v = verdict.get(u.id); if (v.status !== 'sibling') continue; const ch = chainOf(by, u.id); let node = u.id; for (let i = 1; i < ch.length; i++) { if (allOk(ch[i])) node = ch[i]; else break; } nodeOf.set(u.id, node); }

@@ -31,6 +31,7 @@ export const SIBLING_CODES = [
 
 // written to data/sibling-approach.json (codes) only while data/sibling-review.json lists own_route_formations
 export const OWN_ROUTE_CODE = ['own_route_formation', 'the formation the unit belongs to has its own route: its own reports contradict the road of every sibling formation (data/sibling-review.json own_route_formations), so no sibling road is taken for it until a road is documented for its own line of command'];
+export const ROAD_CONFLICT_CODE = ['road_conflict_no_place', 'the road of the unit is carried as a conflict of sources (every reading selectable), but the record gives the unit no place on the loaded ground that it can reach: nothing is drawn where no place exists (no sibling road is taken for it)'];
 export function chainOf(by, id) { const o = []; for (let u = by.get(id); u; u = u.parent ? by.get(u.parent) : null) o.push(u.id); return o; }
 
 // L5: the layer built without the sibling records; rows: the claim rows of the audit of that layer; review: data/sibling-review.json; leafReason: the audit's reason for each open leaf of L5
@@ -38,8 +39,7 @@ export function siblingRule({ L5, rows, review, leafReason, gateOf, firstId = nu
   const by = new Map(L5.units.map(u => [u.id, u])), gaz = L5.gazetteer, PL = L5.placement, errors = [];
   const box = PL.box, crosses = road => boxCrossings(gaz.resolve(road).line, box).some(c => c.inward) || boxCrossings(gaz.resolve(road).line.slice().reverse(), box).some(c => c.inward);
   const roadId = road => gaz.resolve(road).id;
-  // a unit whose road is carried as a conflict of sources (placement.mjs road_conflicts, DEC-CIN16-ENGINE-1) has a road of its own, drawn or not (it stays undrawn where the record gives it no place): it is no leaf of this rule
-  const open = L5.units.filter(u => !u.children.length && u.render.status === 'not_drawn' && !PL.roadConflictOf(u.id));
+  const open = L5.units.filter(u => !u.children.length && u.render.status === 'not_drawn');
   const reconUnits = new Set(); for (const e of (recon && recon.positions) || []) for (const x of e.units) reconUnits.add(x);
   const hasRecon = u => chainOf(by, u.id).some(x => reconUnits.has(x));      // round 12 (DEC-CIN12-1): a unit with a reconstructed stop stands somewhere, not in a column at the edge
   const hasDay = u => !!(u.day_positions && u.day_positions.days.some(d => d.status === 'single')) || hasRecon(u);
@@ -51,6 +51,8 @@ export function siblingRule({ L5, rows, review, leafReason, gateOf, firstId = nu
   for (const u of open) {
     const ch = chainOf(by, u.id), plan = L5.plans.get(u.id), top = ch.length >= 2 ? ch[ch.length - 2] : ch[0], v5code = reasonCode.get(u.id);
     const say = (status, code, why, extra = {}) => verdict.set(u.id, { status, code, why, top, ...extra });
+    // a unit whose road is carried as a conflict of sources (placement.mjs road_conflicts, DEC-CIN16-ENGINE-1) has a road of its own, drawn or not: where it is not drawn the record gives it no place; no sibling road is taken for it
+    if (PL.roadConflictOf(u.id)) { say('open', ROAD_CONFLICT_CODE[0], `${ROAD_CONFLICT_CODE[1]} (${PL.roadConflictOf(u.id).id})`); continue; }
     if (!plan) { say('open', 'no_figure', 'a headquarters, staff or grouping entry: the record gives it no figure'); continue; }
     if (plan.blocked) { say('open', 'reports_disagree', plan.reason); continue; }
     if (plan.approach && /does not cross/.test(plan.reason)) { say('open', 'road_outside_ground', plan.reason); continue; }
@@ -87,7 +89,7 @@ export function siblingRule({ L5, rows, review, leafReason, gateOf, firstId = nu
   }
   // clause 3: attach at the highest formation below the corps all of whose leaves are drawn by the rule or already have a nearer road
   const leavesUnder = x => L5.units.filter(u => !u.children.length && chainOf(by, u.id).includes(x));
-  const okLeaf = (u, x) => { if (u.render.status === 'not_on_field' || !L5.plans.get(u.id)) return true; const v = verdict.get(u.id); if (v) return v.status === 'sibling'; const info = PL.approachInfo(u.id); return !!info && chainOf(by, u.id).indexOf(info.owner) < chainOf(by, u.id).indexOf(x); };
+  const okLeaf = (u, x) => { if (u.render.status === 'not_on_field' || !L5.plans.get(u.id) || PL.roadConflictOf(u.id)) return true; const v = verdict.get(u.id); if (v) return v.status === 'sibling'; const info = PL.approachInfo(u.id); return !!info && chainOf(by, u.id).indexOf(info.owner) < chainOf(by, u.id).indexOf(x); };
   const allOk = x => leavesUnder(x).every(u => okLeaf(u, x)) && by.get(x).level !== 'corps' && by.get(x).level !== 'army';
   const nodeOf = new Map();
   for (const u of open) { const v = verdict.get(u.id); if (v.status !== 'sibling') continue; const ch = chainOf(by, u.id); let node = u.id; for (let i = 1; i < ch.length; i++) { if (allOk(ch[i])) node = ch[i]; else break; } nodeOf.set(u.id, node); }
