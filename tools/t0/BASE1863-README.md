@@ -34,7 +34,11 @@ with post-1863 features removed and 1863 features added from period maps. This g
 (tree 4.01 MB / 127 files without the group, 38.72 MB / 2,012 with it; the entry bundle grows by 13,795 bytes to 2,319,366). `sw.js` grows from 1,433 to 2,250 bytes, `_headers` by 91 bytes.
 The 29.3 MB pyramid of `docs/basemap1863/tiles` is therefore not shipped as is (z17 dropped, edge tiles re-encoded); the committed pyramid is untouched.
 
-Version hash at the time of writing: `v1-65d491b8`. `BASE1863.json` embeds it; regenerate both after any change of the pyramid (`stage_assets.py`, then `node tools/t0/base1863/build-base1863.mjs`).
+Version hash: the stager computes it from the bytes (`v1-` + the first 8 hex of the sha256 of the sorted lines "path sha256" of every file but `index.json`) and writes it to `<stage>/VERSION`; nothing else may name it by hand.
+`BASE1863.json` embeds it; regenerate after any change of the pyramid (`stage_assets.py`, then `node tools/t0/base1863/build-base1863.mjs --stage <stage> --dest <file> [--base <registered patch>]`, which refuses a stage whose VERSION, directory name and `index.json` disagree).
+Two pyramids exist and must never share a name: `v1-65d491b8` is the pyramid of the owner's Windows build (frozen trains R1d to R1g, `patches/BASE1863.json`; its bytes are not in this repository), `v1-22e20fb7` is the one this repository builds
+from its committed sources (train R1h, `patches/BASE1863@R1h.json`, file list `docs/basemap1863/REBUILD-2026-12-24.pyramid-v1-22e20fb7.tsv`; 96 of 1,885 files equal the Windows pyramid, so it is not claimed to be it).
+`tools/ship/pack_zip.py` and `tools/release/windows_zip_audit.py` refuse a `tiles1863/<version>/` directory whose name is not the stager's hash of its files (DEC-TILES-ADOPT-1, docs/release/TILES-ADOPT-2026-12-24.md).
 
 ## The map (`gtb63.js`, injected before `T4`, the function that adds the product's own layers)
 

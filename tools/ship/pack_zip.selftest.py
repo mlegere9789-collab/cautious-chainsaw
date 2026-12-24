@@ -9,7 +9,7 @@ Cases: 1 an honest dist packs, the files sit at the zip root, no directory entri
 4 a missing file, 5 a manifest entry without a digest, 6 a wrong tree digest, 7 an unreadable manifest: each is refused with exit 1 and no zip is left
 that looks finished; 8 a dist without a manifest is packed and says nothing was cross-checked; 9 --staging adds `X-Robots-Tag: noindex` to the
 `/*` block of _headers and changes nothing else, while the production zip never carries it (and a production dist whose _headers already has it is
-refused); 10 when release/R1c/dist exists: the real train packs, equals the dist file for file, and the printed tree digest is the manifest's.
+refused); 11 names that break on Windows; 12 a tile pyramid named after its content packs, a pyramid under another name, a changed tile or a stray file is refused; 10 when release/R1c/dist exists: the real train packs, equals the dist file for file, and the printed tree digest is the manifest's.
 Exit 0 all cases passed, 1 a case failed.
 """
 import hashlib
@@ -224,6 +224,37 @@ def _():
     rc, o = pack(dist, os.path.join(base, 's.zip'))
     assert rc != 0 and 'symbolic link' in o, (rc, o)
     return '6 unsafe names and a symlink refused'
+
+
+@case('12 a tile pyramid under /tiles1863/<version>/ must be named after its own content: the right name packs, another pyramid under a name that is not its hash is refused')
+def _():
+    items = {'11/1/1.webp': b'tile-a', '11/1/2.webp': b'tile-b', 'changed/13/1/1.png': b'png', 'overlays.json': b'{}', 'ABOUT.txt': b'about'}
+
+    def pyramid(version, tweak=None):
+        h = hashlib.sha256()
+        for k in sorted(items):
+            h.update(('%s %s\n' % (k, sha(items[k]))).encode())
+        th = h.hexdigest()
+        ver = version or 'v1-' + th[:8]
+        files = dict(FILES)
+        for k, v in items.items():
+            files['tiles1863/%s/%s' % (ver, k)] = v
+        files['tiles1863/%s/index.json' % ver] = json.dumps({'version': ver, 'tree_hash': th}).encode()
+        if tweak:
+            files.update(tweak(ver))
+        return ver, files
+    ver, files = pyramid(None)
+    dist, base = make('pyr-ok', files=files)
+    out = os.path.join(base, 'p.zip')
+    rc, o = pack(dist, out)
+    assert rc == 0 and ('pyramid tiles1863/%s/' % ver) in o, (rc, o)
+    # the R1g stand-in: other bytes under the name of another pyramid (index.json and name agree with each other, the content does not)
+    refused('pyr-standin', 'I-NAMECONTENT', files=pyramid('v1-65d491b8')[1])
+    # a tile changed after the stager wrote the directory: the name no longer is its hash
+    refused('pyr-tile', 'I-NAMECONTENT', files=pyramid(None, lambda v: {'tiles1863/%s/11/1/1.webp' % v: b'tile-X'})[1])
+    # a file that no pyramid holds
+    refused('pyr-stray', 'I-STRAY', files=pyramid(None, lambda v: {'tiles1863/%s/Thumbs.db' % v: b'x'})[1])
+    return 'right name packs; stand-in name, changed tile and stray file refused'
 
 
 @case('10 the real R1c dist (when built) packs and equals the dist; the manifest line carries its tree digest')

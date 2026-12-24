@@ -7,7 +7,7 @@
 #   TICK   MAX seconds passed (default 10800 = 3 hours): the scheduled governor step
 # usage: tools/horde/watch.sh [MAX_SECONDS]      env: STALL_MIN, DISK_GB
 MAX=${1:-10800}; STALL_MIN=${STALL_MIN:-30}; DISK_GB=${DISK_GB:-3}
-ROOT=$(ls -d /root/.claude/projects/*/*/subagents/workflows 2>/dev/null | head -1)
+ROOT=$(ls -d /root/.claude/projects/*/*/subagents 2>/dev/null | head -1)   # the whole subagents dir: workflow agents live in subagents/workflows/*, plain agents directly in subagents/
 T0=$(date +%s)
 while true; do
   sleep 120

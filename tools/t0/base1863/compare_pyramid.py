@@ -6,6 +6,8 @@
 Prints, per kind and zoom, how many files are byte-identical.  Also recomputes the version name from the reference hashes with the stager's own rule
 (sha256 over the sorted lines "path sha256" of every file except index.json, first 8 hex): if it equals the reference folder name the list is a valid reference.
 Only hashes and sizes are compared; pixel differences need the reference files themselves.
+The default --ref-prefix names the pyramid of the owner's Windows build (the REFERENCE this tool compares against); it is not a name this build produces: the stager names its own output
+after its own bytes (DEC-TILES-ADOPT-1).
 """
 import argparse, collections, hashlib, os, sys
 

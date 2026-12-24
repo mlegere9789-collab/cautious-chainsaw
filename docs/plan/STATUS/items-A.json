@@ -2194,15 +2194,15 @@
    "chapter": "02",
    "title": "HDR-11 (fixed-name files never immutable) red in the container",
    "status": "OWNER_ONLY",
-   "evidence": "headers.R1c 16/18 in suites-r1g-full2.json (HDR-11 red; HDR-23 skipped, it needs --online); green on the Windows machine for R1f. Triaged 2026-11-13: the failing assertion is the first one of HDR-11, 'tiles1863 directories whose name is not the hash of their files'. release/R1g/dist/tiles1863/v1-65d491b8 holds this container's stand-in pyramid, whose files hash to v1-22e20fb7 (VER-TILES; log tmp/r1h-cand/statusA/hdr11-nobrowser.log). On a hard-linked scratch copy of the dist with that one directory renamed to its computed hash, HDR-11 passes in full (hdr11-renamed.log), so the header rules are not at fault. The release workstream's own triage of 2026-11-16 (docs/accept/R1G-STATUS.md, the line 'R1g triage-functional agent, INTERIM') agrees: HDR-11 and T0-B63-11 fail identically on R1g and on frozen R1f (2 of 2 runs each) and pass on R1c (no tiles); with only the tile-hash assertion turned into a note both pass on R1g and on R1f: ENVIRONMENT (the Linux stand-in tiles). Its verdict file docs/accept/R1G-TRIAGE-functional.json is not written yet.",
-   "next_step": "Closes with VER-TILES: pack the final zip with the owner's tile pyramid and re-run the headers suite there; the header rules themselves are not at fault.",
+   "evidence": "headers.R1c 16/18 in suites-r1g-full2.json (HDR-11 red; HDR-23 skipped, it needs --online); green on the Windows machine for R1f. Triaged 2026-11-13: the failing assertion is the first one of HDR-11, 'tiles1863 directories whose name is not the hash of their files'. release/R1g/dist/tiles1863/v1-65d491b8 holds this container's stand-in pyramid, whose files hash to v1-22e20fb7 (VER-TILES; log tmp/r1h-cand/statusA/hdr11-nobrowser.log). On a hard-linked scratch copy of the dist with that one directory renamed to its computed hash, HDR-11 passes in full (hdr11-renamed.log), so the header rules are not at fault. The release workstream's own triage of 2026-11-16 (docs/accept/R1G-STATUS.md, the line 'R1g triage-functional agent, INTERIM') agrees: HDR-11 and T0-B63-11 fail identically on R1g and on frozen R1f (2 of 2 runs each) and pass on R1c (no tiles); with only the tile-hash assertion turned into a note both pass on R1g and on R1f: ENVIRONMENT (the Linux stand-in tiles). Its verdict file docs/accept/R1G-TRIAGE-functional.json is not written yet. 2026-12-24: with the R1h pack rebuilt so that the pyramid directory is named after its own content (v1-22e20fb7, DEC-TILES-ADOPT-1) HDR-11 passes in the container (node tests/t0/headers.spec.mjs --no-browser --dist <R1h dist>: 14/18, 4 skipped for no browser, 0 failed).",
+   "next_step": "Closed in the container by the content-hash name of the pyramid (VER-TILES, DEC-TILES-ADOPT-1); re-run the headers suite with a browser on the Windows machine on the zip that is published.",
    "size": "S",
    "files": [
     "tests/t0/headers.spec.mjs"
    ],
    "owner_workstream": "release",
    "kind": "verification debt",
-   "owner_step": "Pack the final deploy zip on the machine that holds the original tile pyramid (see VER-TILES), then run node tests/t0/headers.spec.mjs --dist <that dist> there."
+   "owner_step": "Run node tests/t0/headers.spec.mjs --dist <the dist of the published zip> on the Windows machine (browser tests HDR-20 to HDR-22)."
   },
   {
    "id": "VER-LAYOUT-TIMING",
@@ -2238,15 +2238,15 @@
   {
    "id": "VER-TILES",
    "chapter": "02",
-   "title": "Tile pyramid in zips packed in the container is a stand-in",
+   "title": "Tile pyramid: the zips packed in the container carry the rebuilt pyramid under its own name",
    "status": "OWNER_ONLY",
-   "evidence": "R1G-STATUS 2026-11-04 20:35: only 96 of 1,885 tile files equal the Windows pyramid; the path /tiles1863/v1-65d491b8/ is immutable.",
-   "next_step": "Owner packs the final zip on the Windows machine (or supplies tools/t0/overlay/R1d/tiles1863/ to the container).",
+   "evidence": "R1G-STATUS 2026-11-04 20:35: only 96 of 1,885 tile files equal the Windows pyramid; the path /tiles1863/v1-65d491b8/ is immutable. 2026-12-24 (DEC-TILES-ADOPT-1, docs/release/TILES-ADOPT-2026-12-24.md): the R1h pack ships the pyramid this repository builds under its own content-hash name /tiles1863/v1-22e20fb7/ (tools/t0/patches/BASE1863@R1h.json); v1-65d491b8 stays the name of the owner's Windows pyramid and is no longer in the container's pack; tools/ship/pack_zip.py and tools/release/windows_zip_audit.py refuse a pyramid directory whose name is not the stager's hash of its files. The rebuilt pyramid is NOT claimed to equal the Windows one (96 of 1,885 files identical).",
+   "next_step": "Owner publishes the R1h zip (drag and drop); nothing else is needed for the tiles. The Windows pyramid, if it is ever wanted, ships under its own name v1-65d491b8, never under v1-22e20fb7.",
    "size": "S",
    "files": [
     "tools/t0/base1863/stage_assets.py"
    ],
-   "owner_step": "Pack the deploy zip on the machine that holds the original tile pyramid.",
+   "owner_step": "Publish the R1h zip; the tiles need no other step.",
    "kind": "verification debt"
   },
   {

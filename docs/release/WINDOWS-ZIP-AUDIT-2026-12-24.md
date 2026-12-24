@@ -67,3 +67,7 @@ python3 -I tools/release/windows_zip_audit.py --zip <gettysburg-BT-staging-*.zip
 python3 -m pytest tests/release/test_windows_zip_audit.py
 ```
 Exit 0 means no ERROR; 1 at least one; 2 a usage error. `--json` writes every finding.
+
+## Update, 2026-12-24 (later)
+
+Failure 1 (immutable path) and its companion finding are closed by DEC-TILES-ADOPT-1 (`docs/release/TILES-ADOPT-2026-12-24.md`): the R1h pack ships the rebuilt pyramid under its own content-hash name `tiles1863/v1-22e20fb7/`, the packer and this audit now refuse a pyramid directory whose name is not the hash of its files, and the audit of the rebuilt packs passes with 0 errors. The R1h pack described above (release id 52cec836) is superseded by release id 69b0ea3c.

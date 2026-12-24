@@ -1,0 +1,140 @@
+{
+ "lane": "P (tier probe, FP7)",
+ "base": "origin/main-2hmypf de641a7e: 7,053 evidence lines in the 26 groups, 3,587 at tier documented, 164 of them with a waiver (every one read)",
+ "method": "script over every line (waiver keys and reasons grouped by template; note and waiver admissions; the plan's search terms against the quote, the row label read from the scan and the anchors; the day tokens against the quote and the anchors with their offsets); each family read whole when it had fewer than 30 lines, a sample of at least 10 otherwise, every sentence of a waiver checked against the held text or the plan's record; every edited line re-read whole after the edit",
+ "families": [
+  {
+   "family": "TIER_UNIT and TIER_UNIT_NAME waivers",
+   "lines": 68,
+   "read": 68,
+   "parts": {
+    "the quote prints the unit's own designation (the plan's short name or a colonel's surname does not match the phrase)": 26,
+    "image_row, the row label read from the scan names the unit": 31,
+    "an anchor prints the designation": 8,
+    "block heading of a brigade staff row (unit_id null)": 2,
+    "examples:0008 (examples.jsonl is not one of the 26 groups)": 1
+   },
+   "verdict": "stand at documented: in every part the source prints the designation of the unit in the quote, in the label of the row read from the scan (DEC-QC19-A-IMGNAME) or in an anchor of the same report; the waiver only says that the checker's name patterns (the plan's search terms) cannot match it",
+   "defect": "five waivers state a fact about the plan that the plan's record does not hold (army-hq:0029 'Engineer Brigade' for 'Pioneers and engineers'; cs-cav:0095, 0096 'McNeill' for the term 'printed'; cs-cav:0121, 0144 a colonel's surname for the term 'printed'): the texts were rewritten, the tier is unchanged (DEC-FP7P-WAIVERTEXT)",
+   "cs-cav six (DEC-FP6E3-CAVTIER)": "cs-cav:0120, 0121, 0141, 0142, 0143, 0144: the quote is the row's own printed designation ('4th North Carolina', '6th Virginia') under the printed brigade heading and the anchor is the printed title of the return that names the Cavalry Division; the plan's search terms are the colonel's surname for four of them (Ferebee, Flournoy, Marshall, Lomax) and the placeholder 'printed' for 5th North Carolina and 12th Virginia: the waiver is true in substance, the decision stands"
+  },
+  {
+   "family": "ASOF_* waivers (ASOF_BEFORE_LEDGER_ARRIVAL 17, ASOF_REPORT_DAY 6, ASOF_WIDE 3, ASOF_NARROW 2, ASOF_ENDPOINT 2, ASOF_CORPS_DAY1 2, ASOF_ARRIVAL 1, ASOF_POINT 1, ASOF_SIGNATURE 1, ASOF_SRC_DAY 1) and the day-note waivers (NOTE_DAY1_ARRIVAL 4, RETURN_ROW_FIRST_DAY 2, ONEDAY_REPORT_WIDE 1, STRAY_ANCHOR_NAME 1)",
+   "lines": 41,
+   "read": 41,
+   "verdict": "stand, with one exception on another lane: the passage names the battle ('Gettysburg fight', 'left at Gettysburg', the inclosure block 'At Gettysburg', Fox's table 'Gettysburg') or the line is the heading, the signature or a row of a table whose heading prints the span (DEC-QC19-HEADING, DEC-QC27B-OWNREPORTSPAN, DEC-QC27B-ARRIVALLEDGER); the signature and own-heading waivers (cs-cav:0182, cs-heth:0152, us-cav:0132, us-5c:0228) are true on the held text",
+   "exception": "us-3c-2d:0131 (ASOF_NARROW: the day 2 July is read from other sentences of the report) is a confirmed FP7a defect of lane F2 and is not touched here"
+  },
+  {
+   "family": "CLAIM_TOKENS_IN_SUPPORT, ENGAGED_NO_UNSUPPORTED, VALUE_DATUM_NOT_CARRIED and the other value waivers",
+   "lines": 27,
+   "read": 27,
+   "verdict": "stand: they are value or figure waivers, not tier waivers; the footnote that says 'Not engaged' (us-art-reserve-horse:0052, 0055, 0057) is printed on the same page 3,000 characters after the quote, in the next record of the volume where no anchor can stand"
+  },
+  {
+   "family": "CROP_TOKEN_*, NAME_TOKEN_MISREAD*, FIGURE_TOKEN_MISREAD (scan reading waivers)",
+   "lines": 28,
+   "read": 28,
+   "verdict": "stand: each says which token of the layer the 300 dpi crop does not show or the scan prints differently; no tier rests on them"
+  }
+ ],
+ "probes_without_waiver": [
+  {
+   "probe": "unit named by an officer's name only (battery, regiment, battalion, company; the plan's search terms matched only a surname)",
+   "candidates": 151,
+   "read": "151 listed with quote and anchors; the lines that name the unit by a printed designation in a table row were set aside, every report line was read in the source",
+   "fixed": {
+    "anchored with the heading of the report that prints the battery": [
+     "us-art-corps:0139",
+     "us-art-corps:0227",
+     "us-art-corps:0204",
+     "us-art-corps:0226",
+     "us-art-corps:0266",
+     "cs-art-1c:0100"
+    ],
+    "anchored with the title page of the battery's own history (DEC-SCANAPPLY-CRAFTTITLE)": [
+     "us-art-reserve-horse:0277",
+     "us-art-reserve-horse:0279"
+    ],
+    "anchor widened to start at the designation": [
+     "us-art-corps:0209"
+    ],
+    "anchored with the heading of the entry": [
+     "us-cav:0057",
+     "us-cav:0115"
+    ],
+    "anchored with the sentence that names the regiment": [
+     "cs-cav:0184"
+    ],
+    "lowered to inferred": [
+     "us-art-corps:0047",
+     "us-art-corps:0048",
+     "us-art-corps:0286",
+     "us-art-corps:0287"
+    ]
+   }
+  },
+  {
+   "probe": "documented non-table lines whose note says that the quote prints no day",
+   "candidates": 72,
+   "read": 72,
+   "lowered": [
+    "us-1c:0288",
+    "cs-art-2c:0093",
+    "us-2c-1d:0418"
+   ],
+   "kept": "the other lines name the battle or the report's action as a whole, or an anchor in the same section prints the day (DEC-QC22-PRINTEDDAY, DEC-QC27B-OWNREPORTSPAN)"
+  },
+  {
+   "probe": "documented lines whose day stands only in an anchor after the quote or a fragment",
+   "candidates": 159,
+   "read": "the 41 fragment anchors by text and offset, 20 contexts of the lines with an anchor after the quote in the source text",
+   "fixed": [],
+   "kept": "the anchors print the day of the same section; us-art-corps:0151 (anchor 'of the 1st and the a.') is the one defect and belongs to lane F1"
+  },
+  {
+   "probe": "documented lines of units that the plan does not carry (unit_id null)",
+   "candidates": 83,
+   "read": "83 by script (the distinctive words of unit_name in the quote, the row label read from the scan and the anchors); the 7 that the script missed read in the source",
+   "fixed": [],
+   "kept": "the unit_name designation is printed in the quote, the row label read from the scan or an anchor in every line (us-2c-1d:0120, 0121 are block headings)"
+  },
+  {
+   "probe": "as_of_basis items on documented lines",
+   "candidates": 18,
+   "read": 18,
+   "fixed": [],
+   "kept": "each item stands in the report of the quote (its own dateline or entry heading); none cites the line's own scope"
+  }
+ ],
+ "lowered_to_inferred": [
+  "us-art-corps:0047",
+  "us-art-corps:0048",
+  "us-art-corps:0286",
+  "us-art-corps:0287",
+  "us-1c:0288",
+  "cs-art-2c:0093",
+  "us-2c-1d:0418"
+ ],
+ "anchored_and_kept": [
+  "us-art-corps:0139",
+  "us-art-corps:0204",
+  "us-art-corps:0209",
+  "us-art-corps:0226",
+  "us-art-corps:0227",
+  "us-art-corps:0266",
+  "cs-art-1c:0100",
+  "cs-cav:0184",
+  "us-art-reserve-horse:0277",
+  "us-art-reserve-horse:0279",
+  "us-cav:0057",
+  "us-cav:0115"
+ ],
+ "waiver_text_corrected": [
+  "army-hq:0029",
+  "cs-cav:0095",
+  "cs-cav:0096",
+  "cs-cav:0121",
+  "cs-cav:0144"
+ ]
+}

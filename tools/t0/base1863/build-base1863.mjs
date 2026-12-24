@@ -2,7 +2,15 @@
 // Generates tools/t0/patches-next/BASE1863.json from tools/t0/base1863/gtb63.js and the staged tile set (stage_assets.py).
 //
 //   python tools/t0/base1863/stage_assets.py                 # -> tmp/b1863/group/stage/tiles1863/<ver>/ (the files the site serves) + VERSION
-//   node   tools/t0/base1863/build-base1863.mjs [--stage tmp/b1863/group/stage]
+//   node   tools/t0/base1863/build-base1863.mjs [--stage tmp/b1863/group/stage] [--dest tools/t0/patches/BASE1863@R1h.json --base tools/t0/patches/BASE1863.json]
+//
+// The version in the patch is read from the stager's own VERSION file and checked against <stage>/tiles1863/<VER>/index.json: a stage whose VERSION, directory name and index.json
+// disagree is refused, so a patch can never name a pyramid directory that the stager did not build.  Without --dest the file goes to patches-next/BASE1863.json (the authoring place of the
+// frozen trains R1d..R1g, which name v1-65d491b8: leave it alone); a train that adopts another pyramid gets its own variant, tools/t0/patches/BASE1863@<train>.json (docs/release/TILES-ADOPT-2026-12-24.md).
+// --base <registered patch file> makes that variant: the registered patches stay exactly as they are (this generator has moved on since they were registered: it now also emits the
+// page patches of the later owner requirement, which are not part of any registered train), and only what depends on the pyramid is replaced: the runtime patch B63:engine+roads-data with the
+// new VER and CFG (version name, ground colour, attribution, legend) and the version in the description.  The swap is proved: the registered runtime, with its own VER and CFG text replaced by
+// the new ones, must equal the runtime this generator builds now, byte for byte; if gtb63.js had changed meanwhile the script stops instead of mixing two runtimes.
 //   python tools/t0/base1863/b63_build.py --train R1c --out tmp/b1863/group/R1c      # scratch build with the group (see BASE1863-README.md)
 //
 // The patch file is inert (patches-next, like MON.json and CLOCK.json) until the integrator registers it.  Every anchor is asserted exactly once (expect: 1).
@@ -16,7 +24,11 @@ const argv = process.argv.slice(2);
 const opt = (n, d) => { const i = argv.indexOf(`--${n}`); return i >= 0 ? argv[i + 1] : d; };
 const STAGE = path.resolve(REPO, opt('stage', 'tmp/b1863/group/stage'));
 const VER = fs.readFileSync(path.join(STAGE, 'VERSION'), 'utf8').trim();
+if (!/^v1-[0-9a-f]{8}$/.test(VER)) throw new Error(`${path.join(STAGE, 'VERSION')} holds ${JSON.stringify(VER)}, not a version name v1-<8 hex>`);
 const IDX = JSON.parse(fs.readFileSync(path.join(STAGE, 'tiles1863', VER, 'index.json'), 'utf8'));
+if (IDX.version !== VER) throw new Error(`index.json of ${VER} says version ${IDX.version}: the stage is inconsistent`);
+const dirs = fs.readdirSync(path.join(STAGE, 'tiles1863'));
+if (dirs.length !== 1 || dirs[0] !== VER) throw new Error(`${path.join(STAGE, 'tiles1863')} holds ${JSON.stringify(dirs)}, expected exactly [${JSON.stringify(VER)}]`);
 
 const CFG = {
   wide: IDX.wide, detail: IDX.detail, changed: { minzoom: IDX.changed.minzoom, maxzoom: IDX.changed.maxzoom },
@@ -83,6 +95,32 @@ const out = {
     'Needs the overlay files of tools/t0/base1863/stage_assets.py and the service-worker and headers additions of tools/t0/base1863/b63_build.py (BASE1863-README.md).',
   patches,
 };
-const dest = path.join(REPO, 'tools', 't0', 'patches-next', 'BASE1863.json');
+const BASE = opt('base', null);
+if (BASE) {
+  const base = JSON.parse(fs.readFileSync(path.resolve(REPO, BASE), 'utf8'));
+  const ENG = 'B63:engine+roads-data';
+  const oldEng = base.patches.find((p) => p.id === ENG), newEng = patches.find((p) => p.id === ENG);
+  if (!oldEng || !newEng || oldEng.find !== newEng.find) throw new Error(`${ENG} is not the same patch in ${BASE} and in this generator`);
+  const m = /const VER = "(v1-[0-9a-f]{8})", B = "\/tiles1863\/" \+ VER \+ "\/", CFG = /.exec(oldEng.repl);
+  if (!m) throw new Error(`no VER/CFG header in the runtime patch of ${BASE}`);
+  const oldVer = m[1], at = m.index + m[0].length;
+  let depth = 0, inStr = false, end = -1;                       // the CFG text is one JSON object: find its end, strings and escapes respected
+  for (let i = at; i < oldEng.repl.length; i++) {
+    const c = oldEng.repl[i];
+    if (inStr) { if (c === '\\') i++; else if (c === '"') inStr = false; continue; }
+    if (c === '"') inStr = true; else if (c === '{') depth++; else if (c === '}' && --depth === 0) { end = i + 1; break; }
+  }
+  if (end < 0) throw new Error('the CFG object of the registered runtime does not end');
+  const oldCfgText = oldEng.repl.slice(at, end);
+  JSON.parse(oldCfgText);
+  const swapped = oldEng.repl.replace(oldCfgText, JSON.stringify(CFG)).replace('const VER = "' + oldVer + '"', 'const VER = "' + VER + '"');
+  if (swapped !== newEng.repl) throw new Error(`the registered runtime of ${BASE} differs from this generator's runtime in more than VER and CFG (gtb63.js changed since it was registered?)`);
+  if (!base.description.includes(oldVer)) throw new Error('the description of ' + BASE + ' does not name ' + oldVer);
+  if (JSON.stringify(base.patches.filter((p) => p.id !== ENG)).includes(oldVer)) throw new Error(oldVer + ' occurs in a registered patch other than the runtime: not a pure VER/CFG swap');
+  out.patches = base.patches.map((p) => (p.id === ENG ? newEng : p));
+  out.description = base.description.split(oldVer).join(VER);
+  console.log(`rebased on ${BASE}: ${out.patches.length} registered patches kept, runtime swapped ${oldVer} -> ${VER} (ground ${IDX.ground.colour}, ${IDX.classes.length} legend classes)`);
+}
+const dest = path.resolve(REPO, opt('dest', path.join('tools', 't0', 'patches-next', 'BASE1863.json')));
 fs.writeFileSync(dest, JSON.stringify(out, null, 1) + '\n');
-console.log(`BASE1863.json: ${patches.length} patches, runtime ${rt.length} chars, tile set ${VER} -> ${path.relative(REPO, dest)}`);
+console.log(`BASE1863.json: ${out.patches.length} patches, runtime ${rt.length} chars, tile set ${VER} -> ${path.relative(REPO, dest)}`);
