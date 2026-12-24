@@ -1,0 +1,374 @@
+[
+ {
+  "id": "us-art-reserve-horse:0147",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0147",
+   "unit_id": "us-art-reserve-ransom-3usf",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "six 12-pounders",
+      "count": 6,
+      "type_id": null,
+      "type_candidates": [
+       "napoleon_12pdr_m1857",
+       "12pdr_howitzer"
+      ]
+     }
+    ],
+    "total": 6,
+    "state": "present",
+    "scope": "battery"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R028",
+   "printed_page": 235,
+   "offset": 777361,
+   "quote": "(F and K, Third United States, six 12-pounders)",
+   "note": "Hunt on the Artillery Reserve batteries (Turnbull's, F and K, 3d US, one entry for the two batteries) that General Tyler brought up and that were ordered forward to join Humphreys' division; the sentence begins \"In the meantime\" and stands after the one that dates the arrival of McGilvery's batteries \"about 3.30 p. m.\". The quote prints no day: 2 July is read from the anchor, the sentence \"The batteries of the Second Corps were posted on the morning of the 2d\", which stands in the same account 3,587 characters after the start of the quote and dates another event, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "The batteries of the Second Corps were posted on the morning of the 2d by its chief of artillery.",
+     "offset": 780948
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0147",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "note-convention",
+    "what_is_wrong": "Turnbull's F and K is one entry of six guns, stored as total 6 on both us-art-reserve-ransom-3usf and 3usk; note says only 'one entry for the two batteries' and not that the six guns are the same guns, not additive (DEC-FP1E-PAIRS; the Thompson C and F lines 0159/0160 say so)",
+    "proposed_correction": "add to the note: the six guns stand once; the two lines of F and K are the same guns, not additive",
+    "source_passage_evidence": "scan p.235 prints 'Turnbull's (F and K, Third United States, six 12-pounders)'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0148",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0148",
+   "unit_id": "us-art-reserve-ransom-3usk",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "six 12-pounders",
+      "count": 6,
+      "type_id": null,
+      "type_candidates": [
+       "napoleon_12pdr_m1857",
+       "12pdr_howitzer"
+      ]
+     }
+    ],
+    "total": 6,
+    "state": "present",
+    "scope": "battery"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R028",
+   "printed_page": 235,
+   "offset": 777361,
+   "quote": "(F and K, Third United States, six 12-pounders)",
+   "note": "Hunt on the Artillery Reserve batteries (Turnbull's, F and K, 3d US, one entry for the two batteries) that General Tyler brought up and that were ordered forward to join Humphreys' division; the sentence begins \"In the meantime\" and stands after the one that dates the arrival of McGilvery's batteries \"about 3.30 p. m.\". The quote prints no day: 2 July is read from the anchor, the sentence \"The batteries of the Second Corps were posted on the morning of the 2d\", which stands in the same account 3,587 characters after the start of the quote and dates another event, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "The batteries of the Second Corps were posted on the morning of the 2d by its chief of artillery.",
+     "offset": 780948
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0148",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "note-convention",
+    "what_is_wrong": "same as us-art-reserve-horse:0147: one count of six for two batteries, note lacks 'not additive'",
+    "proposed_correction": "same note sentence as for 0147",
+    "source_passage_evidence": "scan p.235"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0599",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0599",
+   "unit_id": "us-1c-3d-biddle-80ny",
+   "field": "officer",
+   "value": {
+    "name": "Baldwin",
+    "rank": "Captain",
+    "rank_printed": "Captain",
+    "role": "company",
+    "company": "K",
+    "event": "other",
+    "note": "detailed with Company K to occupy the house and buildings already spoken of, on the brigade's left some 30 rods in advance (the report prints no farm name); no given name is printed here; the list of officers killed (OR27-1-R013 p. 189) has Capt. Ambrose N. Baldwin, 80th Infantry"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R057",
+   "printed_page": 320,
+   "offset": 1100982,
+   "quote": "Captain Baldwin, Company K, was detailed for that dutj', and soon gained possession of the buildings.",
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quote and the text around it state no day. Day: the report's narrative runs from July 1 (\"Marched with brigade at 8 a. m., July 1\") through the detail of Capt. Baldwin and the company's return \"that evening on Cemetery Hill\". The text layer prints \"dutj',\" for \"duty,\" in the quote; the scan (p. 320) reads \"duty,\" (note reading fp6e1-or27p1-p320-baldwin)."
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0599",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "value-note-unprinted",
+    "what_is_wrong": "value.note says the house and buildings lie 'on the brigade's left some 30 rods in advance'; Gates (Twentieth NY State Militia, R057 p.320) prints 'now on our left and some 30 rods in advance of us', 'our' being the regiment (the other regiments of the brigade had already moved back; he says 'save mine')",
+    "proposed_correction": "say 'on the regiment's left' (or quote 'on our left')",
+    "source_passage_evidence": "scan p.320: 'ordered to throw out a company of skirmishers to occupy the house and buildings already spoken of, and now on our left and some 30 rods in advance of us. Captain Baldwin, Company K, was detailed for that duty'; scan reads 'duty,' (crop fp6e1-or27p1-p320-baldwin)"
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0252",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0252",
+   "unit_id": "us-1c-art-1nyl",
+   "field": "commander",
+   "value": {
+    "name": "Gilbert H. Reynolds",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1,
+    "role": "commanding the battery",
+    "change": {
+     "event": "wounded",
+     "date": null,
+     "detail": "received a severe wound in the right eye"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R071",
+   "printed_page": 356,
+   "offset": 1239104,
+   "quote": "Captain Reynolds received a severe wound in the right eye",
+   "supersedes": "us-art-corps:0025",
+   "note": "The organization table gives the order of succession; the report tells the change but no day for it. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. Neither the quote nor the text around it states the day, so the date of the change is left empty; as_of is 1 July 1863: the report names the morning of the 1st and no other day until July 3 after the sentence. The quote prints the surname; the full name Gilbert H. Reynolds is that of the organization table (OR27-1 p. 157: \"Capt. Gilbert H. Reynolds\").",
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 1229719,
+     "text": "About 8 o'clock on the morning of the 1st, we received orders to march to Gettysburg, no intimation, however, being",
+     "context": {
+      "offset": 1229081,
+      "text": "Artillery Brigade, First Corps, July 17, 1863. General . I have"
+     }
+    }
+   ],
+   "derived_from": [
+    "us-art-corps:0025"
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0252",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note-false-sentence",
+    "what_is_wrong": "note says 'the report names the morning of the 1st and no other day until July 3 after the sentence'; after the quoted sentence Wainwright's report prints 'the next day's engagement' (Hall's battery) and then the heading 'July 2.' (layer 'Jvly 2.') about 6,000 characters later; July 3 is the third heading, not the next day named",
+    "proposed_correction": "change to: the report names the morning of the 1st and no other day until its next heading, July 2, after the sentence (as_of 1863-07-01 and the empty change date stand)",
+    "source_passage_evidence": "R071 pp.356-358: '...Four officers were struck while in position on Seminary Hill...' ... 'where he remained during the next day's engagement ... Jvly 2. - During the morning several moving columns of the enemy were shelled'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0264",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0264",
+   "unit_id": "us-3c-art-4usk",
+   "field": "commander",
+   "value": {
+    "name": "Francis W. Seeley",
+    "rank": "First Lieutenant",
+    "rank_printed": "Lieut.",
+    "order": 1,
+    "role": "commanding the battery",
+    "change": {
+     "event": "wounded",
+     "date": null,
+     "detail": "badly wounded at about 5.30 p.m."
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R181",
+   "printed_page": 584,
+   "offset": 2047703,
+   "quote": "About 5.30 p. m. Lieutenant Seeley was badly wounded, and the command devolved upon Second Lieut. Robert James.",
+   "supersedes": "us-art-corps:0057",
+   "note": "The organization table gives the order of succession. Neither the quote nor the text around it states the day, so the date of the change is left empty; as_of is 2 July 1863 because the report dates the battery action to July 2 (as_of_basis).",
+   "anchor": [
+    {
+     "text": "to the right, and near the extreme left of the line held by the corps, was Seeley's. With the exception of almost continual skirmishing between",
+     "offset": 2038518
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 2036000,
+     "text": "Early on the morning of July 2, Randolph's and Clark's batteries were placed in position on the line",
+     "context": {
+      "offset": 2034507,
+      "text": "Army Corps, September 2, 1863. Captain: I have"
+     }
+    }
+   ],
+   "derived_from": [
+    "us-art-corps:0057"
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0264",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "value-rank-unsourced",
+    "what_is_wrong": "value.rank is 'First Lieutenant' but the quote prints only 'Lieutenant Seeley' (rank_printed 'Lieut.') and no anchor or note sentence gives 'First'; the superseded table line us-art-corps:0057 had 'Lieutenant'. 'First Lieut. F. W. Seeley' is printed in Seeley's own report on p.590 (R185), another passage the note does not cite",
+    "proposed_correction": "either keep rank 'Lieutenant' or add a note sentence that 'First Lieut. F. W. Seeley' is read from Seeley's own report (p.590)",
+    "source_passage_evidence": "scan p.584: 'About 5.30 p. m. Lieutenant Seeley was badly wounded, and the command devolved upon Second Lieut. Robert James.'; p.590: 'First Lieut. F. W. Seeley, Fourth U. S. Artillery'"
+   }
+  ]
+ },
+ {
+  "id": "us-art-corps:0265",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0265",
+   "unit_id": "us-3c-art-4usk",
+   "field": "commander",
+   "value": {
+    "name": "Robert James",
+    "rank": "Second Lieutenant",
+    "rank_printed": "Lieut.",
+    "order": 2,
+    "role": "commanding the battery",
+    "change": {
+     "event": "assumed_command",
+     "date": null,
+     "detail": "took command when Lieutenant Seeley was wounded at about 5.30 p.m."
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R181",
+   "printed_page": 584,
+   "offset": 2047703,
+   "quote": "About 5.30 p. m. Lieutenant Seeley was badly wounded, and the command devolved upon Second Lieut. Robert James.",
+   "supersedes": "us-art-corps:0058",
+   "note": "The organization table gives the order of succession; the report tells the change but no day for it. Neither the quote nor the text around it states the day, so the date of the change is left empty; as_of is 2 July 1863 because the report dates the battery action to July 2 (as_of_basis).",
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 2036000,
+     "text": "Early on the morning of July 2, Randolph's and Clark's batteries were placed in position on the line",
+     "context": {
+      "offset": 2034507,
+      "text": "Army Corps, September 2, 1863. Captain: I have"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0265",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "rank-printed",
+    "what_is_wrong": "value.rank_printed is 'Lieut.' (the table's print, line 0058) while the quote prints 'Second Lieut. Robert James'; rank is taken from the quote but rank_printed is not as the quote prints it",
+    "proposed_correction": "rank_printed 'Second Lieut.'",
+    "source_passage_evidence": "scan p.584 'Second Lieut. Robert James'"
+   }
+  ]
+ },
+ {
+  "id": "us-6c:0166",
+  "line": {
+   "type": "evidence",
+   "id": "us-6c:0166",
+   "unit_id": "us-6c-3d-wheaton-139pa",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {
+     "officers": 3,
+     "enlisted": 17
+    },
+    "missing": {},
+    "total": null,
+    "period": "1863-07-02/1863-07-03",
+    "scope": "regiment"
+   },
+   "basis": "report_statement",
+   "tier": "documented",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R237",
+   "printed_page": 688,
+   "offset": 2408563,
+   "quote": "Three officers wounded, 1- Capt. Jeremiah M. Sample- mortally ; enlisted men, 17 wounded, two of whom have since died.",
+   "note": "Moody's report of 3 August 1863 (\"the battle of the 2d and the affair of the 3d\"): 3 officers wounded (one of them Captain Jeremiah M. Sample, mortally) and 17 enlisted men wounded, two of whom have since died; he prints no killed. The return (OR27-1 p. 182) gives for the same regiment 1 enlisted man killed and 3 officers and 16 enlisted men wounded (19 wounded, 20 in all). Moody's 20 wounded (3 officers and 17 enlisted men) and the return's 19 wounded (3 officers and 16 enlisted men, with 1 enlisted man killed) differ and are carried as a source conflict, with no default; the enlisted men are 17 in each (17 wounded in the report; 1 killed and 16 wounded in the return). The page prints the dashes of the quoted sentence as dashes with no space after them and a space before the semicolon; the text layer prints a hyphen and a space after each dash (the scan, p. 688, pdf page 712, 300 dpi).",
+   "anchor": [
+    {
+     "text": "Infantry. Hdqrs. 139th Pennsylvania Volunteers, August 3,",
+     "offset": 2406905
+    },
+    {
+     "text": "Our casualties in the battle of the 2d and the affair of the 3d (which have already been officially reported) were as follows : Three officers wounded, 1- Capt.",
+     "offset": 2408411
+    }
+   ],
+   "conflict": {
+    "key": "us-6c-3d-wheaton-139pa|casualties|total-loss-at-gettysburg",
+    "alt": "A"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-6c:0166",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note-false-layer-reading",
+    "what_is_wrong": "the note says 'the text layer prints a hyphen and a space after each dash'; the layer prints an em dash (U+2014) followed by a space ('1\u2014 Capt. Jeremiah M. Sample\u2014 mortally ;'). The quote keeps a spaced hyphen, a normalised form, which the note should declare as such. The page prints '1\u2014Capt. Jeremiah M. Sample\u2014mortally ;'",
+    "proposed_correction": "rewrite the sentence: the page prints em dashes joined to the words and a space before the semicolon; the text layer prints an em dash and a space after it; the quote gives the dashes as spaced hyphens (the checker folds the marks, DEC-SCANAPPLY2-CFIX-2), no word differing",
+    "source_passage_evidence": "scan p.688: 'Three officers wounded, 1\u2014Capt. Jeremiah M. Sample\u2014mortally ; enlisted men, 17 wounded, two of whom have since died.'; raw layer at offset prints U+2014 after '1' and 'Sample'"
+   }
+  ]
+ }
+]
