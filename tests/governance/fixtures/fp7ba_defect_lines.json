@@ -1,0 +1,648 @@
+{
+ "_doc": "Lines as origin/main-2hmypf (c6c4ef9b) held them before FP7b lane A (tests/governance/test_kit_evidence_fp7ba.py); dash.raw is the OR-25-1 text layer at the quote of cs-art-1c:0125 (offset 1683122), which prints an em dash",
+ "false_sentences": [
+  {
+   "type": "evidence",
+   "id": "us-11c:0227",
+   "unit_id": "us-11c",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "crescent badge on the cap; First Division red, Second white, Third blue",
+      "item_id": null,
+      "share": "all",
+      "note": "the row prints 'Eleventh Corps, crescent'; the three colours are three catalog items"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-03-21",
+   "source_id": "OR-25-1",
+   "report_id": null,
+   "offset": 409635,
+   "quote": "Eleventh Corps, crescent—First Division, red; Second, white; Third, blue.",
+   "note": "Circular of Hooker's headquarters of 21 March 1863 (Official Records, series I, volume 25, part 2, Union correspondence, p. 152 of the held scan): First Corps a sphere, Second a trefoil, Third a lozenge, Fifth a Maltese cross, Sixth a cross (Light Division, green), Eleventh a crescent, Twelfth a star, each First Division red, Second white, Third blue. The quote is the row of the Eleventh Corps: the page prints 'Eleventh Corps, crescent—First Division, red; Second, white; Third, blue.' (note reading fp7sah-or25-p152-circular); the held text has 'ame' where the page prints 'Eleventh' and a comma where the page prints the full stop, both corrected with image_read. The dash after 'crescent' is the page's em dash (the held text has a hyphen; the checker folds the two marks, so the quote carries the page's mark). Davis, Three Years in the Army (13th Massachusetts, 1894, p. 195), prints the same circular with \"Eleventh Corps — a crescent; red for the First Division; white for the Second; blue for the Third\". The cap and 'all the regiments' are the circular's preamble on the same page ('to be worn by the officers and enlisted men of all the regiments of the various corps mentioned', 'securely fastened upon the center of the top of the cap'), which stands before the list and not in the quote, and an anchor can only carry a heading or a caption: the line stays inferred (DEC-SCANAPPLY2-H-CIRCULAR).",
+   "waive_rules": {
+    "ASOF_SIBLING": "This is the corps-level line: the circular of Hooker's headquarters of 21 March 1863 (the day it was issued). The regiment lines that quote the same passage carry the state the circular gave, 21 March to 3 July 1863, as inferred lines; the share of the sentence is the same, the day is the day of issue against the span the state lasted."
+   },
+   "as_of_basis": [
+    {
+     "day": "1863-03-21",
+     "offset": 408657,
+     "text": "CIRCULAR. | HEADQUARTERS ARMY OF THE POTOMAGC, March 21, 1863."
+    }
+   ],
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 152,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 152,
+    "dpi": 300,
+    "pdf": "tmp/digits2/pdf/llserialset-or-s1-v25-pt2-02767.pdf",
+    "pdf_sha256": "01bf2391499569e9e428599b76a86e28003206da7da8f6f02c6e969aac17dc06",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/sa-h-or25-p152-eleventh.png",
+     "sha256": "ea65239768a9543a096dd9feee3c77bae8d72d2849d7311af1505a26962bcfa0",
+     "box": [
+      100,
+      1049,
+      1420,
+      1082
+     ]
+    },
+    "ocr_reading": "ame Corps, crescent-First Division, red; Second, white; Third, blue,",
+    "printed_reading": "Eleventh Corps, crescent—First Division, red; Second, white; Third, blue.",
+    "changes": [
+     {
+      "ocr": "ame",
+      "printed": "Eleventh",
+      "kind": "numberword"
+     },
+     {
+      "ocr": "blue,",
+      "printed": "blue."
+     }
+    ]
+   },
+   "printed_page": 152
+  },
+  {
+   "type": "evidence",
+   "id": "us-11c:0238",
+   "unit_id": "us-11c-2d-coster-154ny",
+   "field": "dress",
+   "kit_field": "badge",
+   "value": {
+    "items": [
+     {
+      "printed": "crescent on the cap, white for the Second Division",
+      "item_id": "badge_XI_white",
+      "share": "all",
+      "note": "the colour is the division's by the circular of 21 March 1863 (the circular as printed in the corps passage); no passage names this regiment's badge"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-03-21/1863-07-03",
+   "source_id": "OR-25-1",
+   "report_id": null,
+   "offset": 409635,
+   "quote": "Eleventh Corps, crescent—First Division, red; Second, white; Third, blue.",
+   "note": "Inferred from the circular of 21 March 1863 that gave every regiment of the Eleventh Corps the crescent, red for the First Division, white for the Second, blue for the Third; no regimental text held locally names the badge of this regiment. The circular is headed Headquarters Army of the Potomac, March 21, 1863 (p. 152, above the list of badges; note reading fp7sah-or25-p152-circular) and orders the badges worn from then; as_of runs from that date to the end of the battle, 3 July 1863, because the badge worn on 1 to 3 July is inferred from the circular and no later change is named. The quote itself states no day. The quote names the corps: the row prints 'Eleventh Corps, crescent' on the page (the held text has 'ame' where the page prints 'Eleventh' and a comma where the page prints the full stop; image_read). The dash after 'crescent' is the page's em dash (the held text has a hyphen; the checker folds the two marks, so the quote carries the page's mark). The organization table places the regiment in the Second Division of the Eleventh Corps. The tables of the organization of the Army of the Potomac of 31 January 1863 (OR-25-1 pp. 26-27) and of 31 May 1863 (OR-25-1 p. 582), which bracket the date of the circular, both place the regiment in the Second Division. The two tables were read on the scan (note reading fp7sah-or25-p27-jan for 31 January 1863, note reading fp7sah-or25-p582-may for 31 May 1863).",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 152,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 152,
+    "dpi": 300,
+    "pdf": "tmp/digits2/pdf/llserialset-or-s1-v25-pt2-02767.pdf",
+    "pdf_sha256": "01bf2391499569e9e428599b76a86e28003206da7da8f6f02c6e969aac17dc06",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/sa-h-or25-p152-eleventh.png",
+     "sha256": "ea65239768a9543a096dd9feee3c77bae8d72d2849d7311af1505a26962bcfa0",
+     "box": [
+      100,
+      1049,
+      1420,
+      1082
+     ]
+    },
+    "ocr_reading": "ame Corps, crescent-First Division, red; Second, white; Third, blue,",
+    "printed_reading": "Eleventh Corps, crescent—First Division, red; Second, white; Third, blue.",
+    "changes": [
+     {
+      "ocr": "ame",
+      "printed": "Eleventh",
+      "kind": "numberword"
+     },
+     {
+      "ocr": "blue,",
+      "printed": "blue."
+     }
+    ]
+   },
+   "printed_page": 152
+  },
+  {
+   "type": "evidence",
+   "id": "army-hq:0136",
+   "unit_id": "US.SUP.MEDICAL",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "red flags marking the hospitals (tented asylums)",
+      "item_id": null,
+      "share": null
+     }
+    ],
+    "statement": "the red flags beckoned them to their tented asylums"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "source_id": "HASKELL-1908",
+   "report_id": null,
+   "printed_page": 165,
+   "offset": 245300,
+   "quote": "the red flags beckoned them to their tented asylums, and there they gathered, in numbers a great army, a mutilated, bruised mass of humanity.",
+   "note": "Haskell, The Battle of Gettysburg (1908): the wounded were drawn to the field hospitals by 'the red flags'. Haskell's flags are red; the circular of the army's headquarters of 24 March 1862 (separate line) names a yellow flag for hospitals. Inferred. The sentence is Haskell's picture of the hospitals after the battle and gives no share of the hospitals that flew the flag. Page: the cited text is the Wisconsin History Commission reprint of November 1908, and printed_page 165 is read from the folios that its text layer prints at the foot of the pages ('[164]' before the passage and '[165]' after it); the scan held for this source is of another printing, described next. The held scan of the printing of the Commandery of the State of Massachusetts (battleofgettysbu01hask, 1908; a different typesetting from the held text layer, which is the Wisconsin History Commission reprint of November 1908 (battleofgettysbu00haskuoft) with other pagination, punctuation and capitals) prints the passage on its p. 84 (pdf page 100, 300 dpi): 'the red flags beckoned them to their tented asylums; and there they gathered in numbers, a great army: a mutilated, bruised mass of humanity'; the words of the claim agree, the quote keeps the punctuation of the held reprint, which differs from the Commandery print in four places inside the quoted span: the print has a semicolon after 'asylums' (the quote a comma); the print has no comma after 'gathered' (the quote adds one: 'gathered,'); the print has a comma after 'numbers' (the quote has none: 'in numbers a great army'); the print has a colon after 'army' (the quote a comma). The words agree; the four marks were compared on the 300 dpi image of pdf page 100."
+  },
+  {
+   "type": "evidence",
+   "id": "army-hq:0151",
+   "unit_id": "CS.SCSSBN",
+   "field": "roster",
+   "value": {
+    "designation": "battalion of sharpshooters, led by the gallant Haskell",
+    "kind": "battalion",
+    "place": "skirmishers of the brigade of the report",
+    "engaged": "yes"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R557",
+   "printed_page": 663,
+   "offset": 2471339,
+   "quote": "This battalion of sharpshooters, led by the gallant Haskell, made a UKjst intrepid charge upon the Yankee skirmishers",
+   "note": "Report of the brigade commander (Perrin, OR27-2-R557 p. 663), which describes the first day's fight and then 'The next day'; the afternoon of 2 July is read from that sequence and from 'Early next morning (the 3d)': the order to push the skirmish line forward to the road in front of Cemetery Hill was given to Capt. William T. Haskell, 'in command of a select battalion of sharpshooters, acting as skirmishers' (the sentence before the quote), and this battalion charged the Yankee skirmishers; Haskell was mortally wounded there. The division report prints the same words and names Haskell as of the First South Carolina Volunteers [Provisional Army]. The kit record is called the South Carolina sharpshooter battalion without a designation; the identification with this battalion is the one body of South Carolina men called a battalion of sharpshooters in the reports of the battle, and is not stated by the passage. Inferred. The text layer prints 'UKjst' for 'most' in the quote; the scan (p. 663) reads 'made a most intrepid charge'.",
+   "anchor": [
+    {
+     "text": "I communicated this order to Capt. William T. Haskell, in command of a select",
+     "offset": 2471025
+    }
+   ],
+   "waive_rules": {
+    "ASOF_SRC_DAY": "Perrin's report prints the day only as 'The next day' after the first-day fight and, a paragraph later, 'Early next morning (the 3d)'; no text prints the figure 2 of the day of the Haskell charge, which is read from those two phrases."
+   }
+  },
+  {
+   "type": "evidence",
+   "id": "us-1c:0245",
+   "unit_id": "us-1c-2d-paul-13ma",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "a dark-blue loose jacket of flannel",
+      "item_id": null
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-07-30/1861-07-31",
+   "source_id": "us-1c:0218",
+   "part": null,
+   "printed_page": null,
+   "offset": 73041,
+   "quote": "The uniform of the regiment consists of a dark-blue loose jacket of flannel, light-blue cloth pants, and regulation cap.",
+   "note": "Davis, the New York Herald of 31 July 1861 on the regiment's passage through New York (the quoted sentence is in the last paragraph of the Herald's piece); the history names no later change of dress. The Herald piece, headed '[From the \"New York Herald,\" July 31, 1861.]' (page xxxv of the front matter; the folio is a roman numeral, so printed_page, which the contract keeps as an integer, stays null), says the regiment 'arrived in this city yesterday'; the history prints the first sentence of Chapter I, on the first page of the narrative (no folio is printed there), as 'The Thirteenth Regiment left New York, Tuesday, July 30, 1861' (the text layer reads the year as 1S61 there and in the Herald's heading; both strings of as_of_basis are copied from the text layer exactly, as the checker requires, and so carry that misprint: the leaf prints 1861 in both places); as_of is 30 to 31 July 1861: the observation is of 30 July, reported on 31 July.",
+   "anchor": [
+    {
+     "text": "WAR - THE THIRTEENTH MASSACHUSETTS VOLUNTEERS EN ROUTE",
+     "offset": 70697
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1861-07-31",
+     "offset": 70602,
+     "text": "From the \" New York Herald,\" July 31, 1S61.]"
+    },
+    {
+     "day": "1861-07-30",
+     "offset": 73301,
+     "text": "left New York, Tuesday, July 30, 1S61"
+    }
+   ],
+   "waive_rules": {
+    "FP4C3_PAGE_NULL_HELD": "The scan was read: the page prints the roman-numeral folio xxxv (front matter of the 1894 printing), and printed_page is an integer in the contract, so it stays null; the folio is named in the note."
+   }
+  },
+  {
+   "type": "evidence",
+   "id": "us-1c:0246",
+   "unit_id": "us-1c-2d-paul-13ma",
+   "field": "dress",
+   "kit_field": "trousers",
+   "value": {
+    "items": [
+     {
+      "printed": "light-blue cloth pants",
+      "item_id": null
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-07-30/1861-07-31",
+   "source_id": "us-1c:0218",
+   "part": null,
+   "printed_page": null,
+   "offset": 73041,
+   "quote": "The uniform of the regiment consists of a dark-blue loose jacket of flannel, light-blue cloth pants, and regulation cap.",
+   "note": "Davis, the New York Herald of 31 July 1861 on the regiment's passage through New York (the quoted sentence is in the last paragraph of the Herald's piece); the history names no later change of dress. The Herald piece, headed '[From the \"New York Herald,\" July 31, 1861.]' (page xxxv of the front matter; the folio is a roman numeral, so printed_page, which the contract keeps as an integer, stays null), says the regiment 'arrived in this city yesterday'; the history prints the first sentence of Chapter I, on the first page of the narrative (no folio is printed there), as 'The Thirteenth Regiment left New York, Tuesday, July 30, 1861' (the text layer reads the year as 1S61 there and in the Herald's heading; both strings of as_of_basis are copied from the text layer exactly, as the checker requires, and so carry that misprint: the leaf prints 1861 in both places); as_of is 30 to 31 July 1861: the observation is of 30 July, reported on 31 July.",
+   "anchor": [
+    {
+     "text": "WAR - THE THIRTEENTH MASSACHUSETTS VOLUNTEERS EN ROUTE",
+     "offset": 70697
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1861-07-31",
+     "offset": 70602,
+     "text": "From the \" New York Herald,\" July 31, 1S61.]"
+    },
+    {
+     "day": "1861-07-30",
+     "offset": 73301,
+     "text": "left New York, Tuesday, July 30, 1S61"
+    }
+   ],
+   "waive_rules": {
+    "FP4C3_PAGE_NULL_HELD": "The scan was read: the page prints the roman-numeral folio xxxv (front matter of the 1894 printing), and printed_page is an integer in the contract, so it stays null; the folio is named in the note."
+   }
+  },
+  {
+   "type": "evidence",
+   "id": "us-1c:0247",
+   "unit_id": "us-1c-2d-paul-13ma",
+   "field": "dress",
+   "kit_field": "headgear",
+   "value": {
+    "items": [
+     {
+      "printed": "regulation cap",
+      "item_id": null
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-07-30/1861-07-31",
+   "source_id": "us-1c:0218",
+   "part": null,
+   "printed_page": null,
+   "offset": 73041,
+   "quote": "The uniform of the regiment consists of a dark-blue loose jacket of flannel, light-blue cloth pants, and regulation cap.",
+   "note": "Davis, the New York Herald of 31 July 1861 on the regiment's passage through New York (the quoted sentence is in the last paragraph of the Herald's piece); the history names no later change of dress. The Herald piece, headed '[From the \"New York Herald,\" July 31, 1861.]' (page xxxv of the front matter; the folio is a roman numeral, so printed_page, which the contract keeps as an integer, stays null), says the regiment 'arrived in this city yesterday'; the history prints the first sentence of Chapter I, on the first page of the narrative (no folio is printed there), as 'The Thirteenth Regiment left New York, Tuesday, July 30, 1861' (the text layer reads the year as 1S61 there and in the Herald's heading; both strings of as_of_basis are copied from the text layer exactly, as the checker requires, and so carry that misprint: the leaf prints 1861 in both places); as_of is 30 to 31 July 1861: the observation is of 30 July, reported on 31 July.",
+   "anchor": [
+    {
+     "text": "WAR - THE THIRTEENTH MASSACHUSETTS VOLUNTEERS EN ROUTE",
+     "offset": 70697
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1861-07-31",
+     "offset": 70602,
+     "text": "From the \" New York Herald,\" July 31, 1S61.]"
+    },
+    {
+     "day": "1861-07-30",
+     "offset": 73301,
+     "text": "left New York, Tuesday, July 30, 1S61"
+    }
+   ],
+   "waive_rules": {
+    "FP4C3_PAGE_NULL_HELD": "The scan was read: the page prints the roman-numeral folio xxxv (front matter of the 1894 printing), and printed_page is an integer in the contract, so it stays null; the folio is named in the note."
+   }
+  },
+  {
+   "type": "evidence",
+   "id": "us-12c:0296",
+   "unit_id": "us-12c-2d-candy-29oh",
+   "field": "officer",
+   "value": {
+    "name": "Wilbur F. Stevens",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "role": "field",
+    "event": "wounded",
+    "note": "struck in the neck by a spent ball, with very severe pain and giddiness; turned the command over to Captain Hayes and was given leave to go to the rear"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "anchor": [
+    {
+     "text": "by this regiment (Twenty-ninth Ohio \"Volunteer Infantry) in",
+     "offset": 2962964
+    },
+    {
+     "text": "Report of Capt. Wilbur F. Stevens, Twenty-ninth Ohio Infantry. In t",
+     "offset": 2962565
+    }
+   ],
+   "note": "Stevens's own report of 4 July; the report names the 29th Ohio and Stevens only in its heading (anchors). The ball struck him on the morning of 3 July, fifteen minutes before the order to move to the intrenchments. The text layer prints 'j-egiment' for 'regiment' in the quote.",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R297",
+   "printed_page": 842,
+   "offset": 2964655,
+   "quote": "I was struck in the neck with a spent ball, causing very severe pain and giddiness, from which cause I turned the command of the j-egiment over to Capt. E. Hayes",
+   "as_of_basis": [
+    {
+     "day": "1863-07-03",
+     "offset": 2964370,
+     "text": "The firing commenced about 3.45 o'clock on the morning of the 3d instant.",
+     "context": {
+      "offset": 2962655,
+      "text": "PITS, NEAR Gettysburg, Pa., July 4, 1863. Sir : In compliance"
+     }
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-12c:0297",
+   "unit_id": "us-12c-2d-candy-29oh",
+   "field": "commander",
+   "value": {
+    "name": "Wilbur F. Stevens",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 3,
+    "role": "commanding the regiment",
+    "change": {
+     "event": "assumed_command",
+     "date": "1863-07-03",
+     "detail": "resumed command at 4.30 p. m."
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "anchor": [
+    {
+     "text": "by this regiment (Twenty-ninth Ohio \"Volunteer Infantry) in",
+     "offset": 2962964
+    },
+    {
+     "text": "Report of Capt. Wilbur F. Stevens, Twenty-ninth Ohio Infantry. In t",
+     "offset": 2962565
+    }
+   ],
+   "note": "Stevens's own report of 4 July: Stevens resumed command at 4.30 p. m. of the 3d, after the command had been Captain Hayes's from the morning; the report names the regiment and Stevens only in its heading (anchors). The order 3 is the third holder in the succession of the day (Stevens, Hayes, Stevens).",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R297",
+   "printed_page": 842,
+   "offset": 2965293,
+   "quote": "I resumed command at 4.30 p. m.",
+   "as_of_basis": [
+    {
+     "day": "1863-07-03",
+     "offset": 2964973,
+     "text": "I returned to the regiment (it being then in the intrenchments) about 12 m. of the 3d instant, but not feeling able to resume command.",
+     "context": {
+      "offset": 2962655,
+      "text": "PITS, NEAR Gettysburg, Pa., July 4, 1863. Sir : In compliance"
+     }
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-1c:0599",
+   "unit_id": "us-1c-3d-biddle-80ny",
+   "field": "officer",
+   "value": {
+    "name": "Baldwin",
+    "rank": "Captain",
+    "rank_printed": "Captain",
+    "role": "company",
+    "company": "K",
+    "event": "other",
+    "note": "detailed with Company K to occupy the house and buildings already spoken of, on the brigade's left some 30 rods in advance (the report prints no farm name); no given name is printed here; the list of officers killed (OR27-1-R013 p. 189) has Capt. Ambrose N. Baldwin, 80th Infantry"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R057",
+   "printed_page": 320,
+   "offset": 1100982,
+   "quote": "Captain Baldwin, Company K, was detailed for that dutj', and soon gained possession of the buildings.",
+   "note": "The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The quote and the text around it state no day. Day: the report's narrative runs from July 1 (\"Marched with brigade at 8 a. m., July 1\") through the detail of Capt. Baldwin and the company's return \"that evening on Cemetery Hill\". The text layer prints \"dutj',\" for \"duty,\" in the quote; the scan (p. 320) reads \"duty,\" (note reading fp6e1-or27p1-p320-baldwin)."
+  },
+  {
+   "type": "evidence",
+   "id": "us-1c:0187",
+   "unit_id": "us-1c-2d-paul",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "officers": 2,
+     "enlisted": 49
+    },
+    "wounded": {
+     "officers": 36,
+     "enlisted": 321
+    },
+    "missing": {
+     "officers": 40,
+     "enlisted": 593
+    },
+    "total": 1041,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "Paul's brigade: staff and its regiments (the transferred regiment only for its losses after the first day)",
+    "row": [
+     2,
+     49,
+     36,
+     321,
+     40,
+     593,
+     1041
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "Total First Brigade",
+    "note": "The OCR scrambles the columns of the return (labels and figures come apart); the figures were read from the scanned page and the six cells add to the printed aggregate."
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 173,
+   "offset": 580677,
+   "quote": "Total Fii'st Brigade 2 49 36 321 40 .593 1,041",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 197,
+    "dpi": 260
+   },
+   "checks": [
+    "the six cells add to the printed aggregate 1,041",
+    "the staff row and the six regiment rows add to 2, 49, 36, 321, 40, 593, 1,041"
+   ],
+   "anchor": [
+    {
+     "text": "Paul. Col. Adrian R.",
+     "offset": 580281
+    }
+   ],
+   "note": "The scope follows the footnote of p. 173 (the double dagger on the 11th Pennsylvania row): 'Transferred, on afternoon of July 1, from the Second to the First Brigade. Its losses after July 1 are reported with the latter brigade.' The OCR prints the label as \"Total Fii'st Brigade\" and the aggregate of the Total row's sixth cell as \".593\"; the scan (p. 173) reads \"Total First Brigade\" and 593 (note reading fp6e1-or27p1-p173-label-1b)."
+  }
+ ],
+ "only_heading": [
+  {
+   "type": "evidence",
+   "id": "us-12c:0296",
+   "unit_id": "us-12c-2d-candy-29oh",
+   "field": "officer",
+   "value": {
+    "name": "Wilbur F. Stevens",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "role": "field",
+    "event": "wounded",
+    "note": "struck in the neck by a spent ball, with very severe pain and giddiness; turned the command over to Captain Hayes and was given leave to go to the rear"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "anchor": [
+    {
+     "text": "by this regiment (Twenty-ninth Ohio \"Volunteer Infantry) in",
+     "offset": 2962964
+    },
+    {
+     "text": "Report of Capt. Wilbur F. Stevens, Twenty-ninth Ohio Infantry. In t",
+     "offset": 2962565
+    }
+   ],
+   "note": "Stevens's own report of 4 July; the report names the 29th Ohio and Stevens only in its heading (anchors). The ball struck him on the morning of 3 July, fifteen minutes before the order to move to the intrenchments. The text layer prints 'j-egiment' for 'regiment' in the quote.",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R297",
+   "printed_page": 842,
+   "offset": 2964655,
+   "quote": "I was struck in the neck with a spent ball, causing very severe pain and giddiness, from which cause I turned the command of the j-egiment over to Capt. E. Hayes",
+   "as_of_basis": [
+    {
+     "day": "1863-07-03",
+     "offset": 2964370,
+     "text": "The firing commenced about 3.45 o'clock on the morning of the 3d instant.",
+     "context": {
+      "offset": 2962655,
+      "text": "PITS, NEAR Gettysburg, Pa., July 4, 1863. Sir : In compliance"
+     }
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-2c-1d:0090",
+   "unit_id": "us-2c-1d-brooke-64ny",
+   "field": "commander",
+   "value": {
+    "name": "Leman W. Bradley",
+    "rank": "Major",
+    "rank_printed": "Maj.",
+    "order": 2,
+    "role": "major",
+    "change": {
+     "event": "assumed_command",
+     "date": null,
+     "detail": "the command devolved on Major Bradley, Col. Bingham being wounded and at the division hospital"
+    }
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R094",
+   "printed_page": 406,
+   "offset": 1423611,
+   "quote": "Colonel Bingham being wounded and at division hospital, the command of the regiment devolved upon Major Bradley.",
+   "supersedes": "us-2c-1d:0057",
+   "note": "Report of the 64th New York, 17 July (OR27-1-R094). Rank and order as printed in the organization table. Tier inferred: the quote names Major Bradley by surname only; Maj. Leman W. Bradley and the 64th New York are named together only by the report heading (anchors), not in one passage with the sentence quoted. The paragraph that holds the quote begins \"On the morning of the 3d, the Sixty-fourth was in line on the left of the brigade\", and the line is dated to that morning, when Major Bradley is shown in command. The report prints no day for the devolution: it says that the regiment went into the engagement on July 2 under Col. Bingham and, on the morning of the 3d, that Col. Bingham was wounded and at the division hospital, so the colonel fell in the action of the 2d or before the morning of the 3d.",
+   "anchor": [
+    {
+     "text": "Reports of Maj. Leman W. Bradley",
+     "offset": 1422234
+    },
+    {
+     "text": "part taken by the Sixty-fourth Regiment New York Volunteers at the battle of Gettysburg",
+     "offset": 1422407
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-03",
+     "offset": 1423255,
+     "text": "and men. 1 1 1 s & Oommiisionert officers ' 4 11 7 B4 ■■'is 11 Enlisted men 83 Total 15 61 18 94 On the morning of the 3d, the Sixty-fourth was in line on the left of the brigade, and mustered",
+     "context": {
+      "offset": 1422307,
+      "text": "fantry. Pleasant Valley, Md., July 17, 1863. Sir : I have"
+     }
+    }
+   ]
+  }
+ ],
+ "dash": {
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-1c:0125",
+   "unit_id": "CS.ART.Branch_NC",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "two Napoleons",
+      "count": 2,
+      "type_id": "napoleon_12pdr_m1857"
+     }
+    ],
+    "total": 2,
+    "state": "present",
+    "scope": "battery"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-02-20",
+   "source_id": "OR-25-1",
+   "part": null,
+   "offset": 1683122,
+   "quote": "Captain Latham's battery.—Has present two Napoleons in good order",
+   "note": "Same report and same reading of the captain's name as the strength line of the Branch Artillery: 'Captain Latham's battery. Has present two Napoleons in good order'. February 1863, 131 days before the first day of the battle; as_of is the dateline that follows the report's signature, the report's own date; the figures are of a tour of inspection on days the report does not print, before that date. The line is inferred because the report names the battery by its captain only. The figures and the captain's name stand on p. 635 as quoted (note reading fp7sah-or25-p635-latham). The dash after 'battery.' is the page's em dash (p. 635, 300 dpi, viewed): the held text prints a hyphen there, and the checker folds hyphen and dashes into one mark, so the quote can carry the page's mark in the exact mode without a corrected-quote entry or an image_read (an image_read change that changes nothing after folding is refused).",
+   "anchor": [
+    {
+     "text": "Hpqrs. ARTILLERY Corps, February 20, 1863",
+     "offset": 1694044
+    }
+   ],
+   "printed_page": 635
+  },
+  "raw": "Captain Latham’s battery.—Has present two Napoleons in good order; \nam",
+  "start": 0,
+  "end": 65
+ }
+}

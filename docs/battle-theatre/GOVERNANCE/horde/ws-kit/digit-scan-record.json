@@ -14375,24 +14375,29 @@
    "method": "read by eye on a 300 dpi render of the scanned page (pdf page 296 of cu31924077728255.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints 'Rockbridge (Virginia)' where the text layer prints 'Rockljridge (\\' irginia)'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS"
   },
   "us-12c:0011": {
-   "sha": "22022def8abcc309",
+   "sha": "833ff11310d1046f",
    "page": 165,
    "source_id": "OR27-1",
    "pdf_page": 189,
    "dpi": 300,
-   "reading": "visual+tesseract",
+   "reading": "visual",
    "verdict": "corrected",
    "numbers": [],
    "corrections": [
+    {
+     "ocr": "Tliird Bi-igade.",
+     "printed": "Third Brigade.",
+     "kind": "name"
+    },
     {
      "ocr": "Rugeb.",
      "printed": "Ruger.",
      "kind": "name"
     }
    ],
-   "crop_sha256": "0c80476a6cb948f60c478cceedbd61171db1b366ef5a0e0a5ae0bc31f423548f",
-   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-12c-0011.png",
-   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 189 of cu31924077699761.pdf; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints 'Ruger.' where the text layer prints 'Rugeb.'; DEC-OCR-DIGIT, DEC-QC25A-FIGURETOKENS"
+   "crop_sha256": "80e91891361299915167acbecdd97c37e4f291cd17703d11f93498d90790cf22",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-12c-0012.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 189 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Third Brigade. Brig. Gen. Thomas H. Ruger. Col. Silas Colgrove.' where the text layer prints 'Tliird Bi-igade. Brig. Gen. Thomas H. Rugeb. Col. Silas Colgrove.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD (FP4 clean-up lane K1)"
   },
   "us-art-corps:0255": {
    "sha": "bc3205906416cb56",

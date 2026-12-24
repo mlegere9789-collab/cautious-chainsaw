@@ -1166,6 +1166,27 @@ def fp7bc_tests():
        and not cs({'type': 'evidence', 'id': 'x', 'note': 'Wainwright: no other day until its next heading, July 2.'}))
 
 
+def fp7ba_tests():
+    import kit_evidence_fp7ba as Q
+    import kit_evidence_rules as RU
+    ok('FP7b lane A: the three rules are in the contract and the rule codes; the two that still have hits in other groups are warnings, the false-sentence rule is an error',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP7BA_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'us-12c:9000', 'quote': 'x', 'note': 'x', 'value': {}}
+    def cs(src=None, start=None, end=None, **kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw), src, start, end)})
+    class S:
+        raw = "Captain Latham\u2019s battery.\u2014Has present two Napoleons"
+    ok('FP7BA_LAYER_DASH_HYPHEN: a note that says the layer prints a hyphen where the layer prints an em dash is a hit; a layer hyphen or a note without the claim is not',
+       cs(S, 0, len(S.raw), note='the held text prints a hyphen there') == ['FP7BA_LAYER_DASH_HYPHEN'] and not cs(S, 0, len(S.raw), note='the held text prints the same dash')
+       and not cs(None, None, None, note='the held text prints a hyphen there'))
+    ok('FP7BA_ONLY_HEADING_FIRST_SENTENCE: a note that says only the heading names the regiment while an anchor is the first sentence naming it is a hit; a heading-only anchor is not',
+       cs(note='the unit is named only by the report heading', anchor=[{'text': 'by this regiment (Twenty-ninth Ohio Volunteer Infantry) in', 'offset': 1}]) == ['FP7BA_ONLY_HEADING_FIRST_SENTENCE']
+       and not cs(note='the unit is named only by the report heading', anchor=[{'text': 'Report of Capt. Wilbur F. Stevens, Twenty-ninth Ohio Infantry.', 'offset': 1}]))
+    ok('FP7BA_FALSE_SENTENCE: a rewritten false sentence is a hit, its true rewrite is not',
+       cs(note='the history names no later change of dress.') == ['FP7BA_FALSE_SENTENCE'] and not cs(note='the history prints on p. 9 that the hats reached the regiment')
+       and cs(value={'note': "on the brigade's left some 30 rods in advance"}) == ['FP7BA_FALSE_SENTENCE'])
+
+
 def fp2d1_tests():
     import kit_evidence_fp2d1 as Q
     import kit_evidence_rules as RU
@@ -1905,6 +1926,7 @@ def main():
     fp5p_tests()
     fp6p_tests()
     fp7p_tests()
+    fp7ba_tests()
     fp7bc_tests()
     fp2c3_tests()
     fp2d1_tests()

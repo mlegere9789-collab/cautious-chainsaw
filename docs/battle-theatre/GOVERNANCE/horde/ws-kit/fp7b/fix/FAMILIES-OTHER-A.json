@@ -1,0 +1,77 @@
+{
+ "_doc": "FP7b lane A: hits of the families of lane A found outside its five groups (us-11c, army-hq, us-12c, us-1c, us-5c); lane A did not edit them. Each entry: id, family, what to check.",
+ "families": {
+  "layer_dash_hyphen (a note says the held OR-25-1 text prints a hyphen where the layer prints an em dash, U+2014)": [
+   {
+    "id": "cs-art-1c:0125",
+    "what": "note says 'the held text prints a hyphen there' for the dash after 'battery.'; the OR-25-1 layer at offset 1683122 prints 'battery.—Has' (em dash). The rule FP7BA_LAYER_DASH_HYPHEN fires (warning)."
+   },
+   {
+    "id": "us-6c:0166",
+    "what": "note says the text layer prints a hyphen and a space after each dash of the quoted sentence; the layer of OR27-1 (offset 2408563) prints '1— Capt.' and 'Sample— mortally' with U+2014 followed by a space. The rule FP7BA_LAYER_DASH_HYPHEN fires (warning)."
+   },
+   {
+    "id": "cs-art-1c:0123",
+    "what": "note says the held text prints 'batteryw-Has' where the page prints 'battery.—Has'; the layer at offset 1681520 prints 'batteryw—Has' (em dash, the letter w), so 'batteryw-Has' with a hyphen is not what the layer holds. Not caught by the rule (no word 'hyphen')."
+   }
+  ],
+  "only_heading_but_first_sentence_names_the_unit (a note says the unit/man is named only by the heading while an anchor is the first sentence of the report naming the regiment)": [
+   {
+    "id": "us-2c-1d:0090",
+    "what": "note: 'Bradley and the 64th New York are named together only by the report heading (anchors)'; the second anchor ('part taken by the Sixty-fourth Regiment New York Volunteers at the battle of Gettysburg', offset 1422407) is the first sentence of the report. Rule FP7BA_ONLY_HEADING_FIRST_SENTENCE fires (warning)."
+   },
+   {
+    "id": "us-3c-1d:0082",
+    "what": "to read: note 'the Fourth Maine is named only by the heading of the report'; second anchor ('Volunteers. On thi morning of the 2d ...') is a body sentence; check whether it names the regiment"
+   },
+   {
+    "id": "us-3c-1d:0085",
+    "what": "to read: note 'the unit is named only by the heading of the report'; second anchor 'We left Emmitsburg at 3 a. m. on the 2d' is a body sentence"
+   },
+   {
+    "id": "us-3c-1d:0225",
+    "what": "to read: note 'The unit is named only by the heading of the report, the anchors print the unit in the heading ... and his name in the sentence about the detachment'; third anchor 'this regiment was posted so' prints the regiment in the body"
+   }
+  ],
+  "value_rests_on_a_footnote_that_neither_quote_nor_anchor_carries (organization-table lines whose value says 'footnote ... not engaged / marked * ...' with no anchor holding the footnote; us-12c:0014 was the ruled line)": [
+   {
+    "id": "cs-cav:0093",
+    "what": "value: 'the footnote of p. 291 reads Mounted ...', 0 anchors"
+   },
+   {
+    "id": "cs-mclaws:0010",
+    "what": "value: 'Footnote of the table: no reports on file for this brigade', 0 anchors"
+   },
+   {
+    "id": "us-cav:0069",
+    "what": "value: 'Footnote *: served with the Sixth Army Corps, and on the right flank', 0 anchors"
+   },
+   {
+    "id": "us-cav:0077",
+    "what": "value: 'Footnote: serving as light artillery', 0 anchors"
+   },
+   {
+    "id": "us-art-reserve-horse:0055",
+    "what": "value: 'marked * (not engaged)', 0 anchors"
+   },
+   {
+    "id": "us-art-reserve-horse:0057",
+    "what": "value: 'marked * (not engaged)', 0 anchors"
+   },
+   {
+    "id": "us-2c-1d:0068",
+    "what": "value cites the footnote ('cut off at ...'), 0 anchors"
+   },
+   {
+    "id": "us-2c-2d3d:0065",
+    "what": "value: '(attached to the 1st Minnesota)', 0 anchors"
+   }
+  ],
+  "ocr_garble_kept_in_printed_reading": [
+   {
+    "id": "us-3c-1d:0143",
+    "what": "quote and image_read.printed_reading carry 'tlie' (a layer garble for 'the'); read the scan to see whether the page prints it (probe: the only such hit of the 26 groups for the tokens Tliird, Bi-ig, tlie, wliich, Eegiment, Kegiment, Eeport)"
+   }
+  ]
+ }
+}
