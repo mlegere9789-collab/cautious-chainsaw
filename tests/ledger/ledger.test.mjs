@@ -72,8 +72,9 @@ test('the pitch rows 1-4, 6, 12-15 and 18 are covered; unverified secondary figu
 
 test('prose facts the explanations lean on: the candidate time anchors and the site corps sum', () => {
   const a = JSON.parse(fs.readFileSync(path.join(ROOT, 'data-src', 'time', 'time_anchors.json'), 'utf8'));
-  assert.equal(a.anchors.find((x) => x.tick === 518).t, '1863-07-03T13:07');
-  const t28 = a.anchors.find((x) => x.tick === 28); assert.equal(t28.t, '1863-07-01T10:15'); assert.equal(t28.review_flag, 'evidence-weak'); assert.equal(t28.state, 'proposed');
+  // DEC-REGRESS-5 (2026-12-24): the adjudication of 2026-10-18 (ADJ-2026-10-18) moved tick 518 from 13:07 to 13:00 (nine reports say about 13:00) and tick 28 from 'proposed, evidence-weak' to 'reviewed'; no prose of the ledger names 13:07
+  assert.equal(a.anchors.find((x) => x.tick === 518).t, '1863-07-03T13:00');
+  const t28 = a.anchors.find((x) => x.tick === 28); assert.equal(t28.t, '1863-07-01T10:15'); assert.equal(t28.review_flag, 'none'); assert.equal(t28.state, 'reviewed'); assert.equal(t28.decision, 'ADJ-2026-10-18');
   assert.equal(23049 - 242 - 4, 22803);
   assert.equal(23138 - 23049, 89);
   assert.equal(6643 - 5365, 1278);

@@ -86,8 +86,10 @@ export function loadInputs({ asOf }) {
   // ---- time anchors
   const anchorStates = anchors.anchors.reduce((m, a) => { m[a.state] = (m[a.state] || 0) + 1; return m; }, {});
   const anchorStatus = anchors.anchors.reduce((m, a) => { m[a.status] = (m[a.status] || 0) + 1; return m; }, {});
-  const timeInfo = { total: anchors.anchors.length, states: anchorStates, status: anchorStatus, proposed: anchorStates.proposed || 0, needDecision: anchorStatus.R || 0, notice: anchors.notice };
-  claim('no-anchor-is-reviewed', 'every one of the time anchors is in state proposed (none reviewed, confirmed or signed)', timeInfo.proposed === timeInfo.total, INPUT_FILES.anchors);
+  const timeInfo = { total: anchors.anchors.length, states: anchorStates, status: anchorStatus, proposed: anchorStates.proposed || 0, reviewed: anchorStates.reviewed || 0, contested: anchorStates.contested || 0, signed: anchorStates.signed || 0, needDecision: anchorStatus.R || 0, notice: anchors.notice };
+  // DEC-REGRESS-3 (2026-12-24; request main-site-copy-suite-anchor-states): the claim that matters is that no anchor is signed and no decision on file names a person; the toolchain's own adjudication (decision ids ADJ-*) is not a historian's sign-off
+  const namedDecisions = anchors.anchors.filter((a) => a.decision && !/^ADJ-\d{4}-\d{2}-\d{2}$/.test(String(a.decision)));
+  claim('no-anchor-is-signed', 'none of the time anchors is signed, and no decision on file for an anchor names a historian or the owner (the only decision id is the toolchain adjudication ADJ-*)', timeInfo.signed === 0 && namedDecisions.length === 0 && anchors.anchors.every((a) => ['proposed', 'reviewed', 'contested'].includes(a.state)), INPUT_FILES.anchors);
 
   // ---- casualties: the bases inside the site's own data, and the authorities listed (not chosen)
   const m = facts.casualties.site_figures_measured;
@@ -123,8 +125,8 @@ export function loadInputs({ asOf }) {
   claim('find-ancestor-lists-regiments-not-soldiers', 'the Find Your Ancestor page says individual soldiers are not part of the dataset and points to the National Park Service system', /individual soldiers who fought here aren.t part of this site.s dataset/.test(fa) && /Civil War Soldiers and Sailors System/.test(fa), INPUT_FILES.findAncestor);
   const notes = read(INPUT_FILES.notesR1c);
   claim('r1c-not-deployed', 'the R1c release notes say the release is built and tested locally and not deployed', /NOT DEPLOYED/.test(notes), INPUT_FILES.notesR1c);
-  claim('r1c-chrome-only', 'the R1c release notes say every test ran in headless Chrome on Windows against localhost and that no iOS, Firefox or Samsung browser has run it', /headless Chrome 153 on Windows against localhost/.test(notes) && /iOS\/WebKit, Firefox or Samsung Internet/.test(notes), INPUT_FILES.notesR1c);
-  claim('r1c-lighthouse-a11y-100', 'the R1c release notes record Lighthouse accessibility 100', /accessibility 100/.test(notes), INPUT_FILES.notesR1c);
+  claim('r1c-chrome-only', 'the R1c release notes say every test ran in headless Chrome on Windows against localhost and that no iOS, Firefox or Samsung browser has run it', /headless Chrome 153 on Windows against localhost/.test(notes) && /iOS\/WebKit, Firefox,? (?:or )?Samsung Internet/.test(notes), INPUT_FILES.notesR1c);
+  claim('r1c-lighthouse-a11y-100', 'the R1c release notes record Lighthouse accessibility 100', /[Aa]ccessibility(?: score)?[^\n]{0,160}\*\*100\*\* on R1b and R1c/.test(notes), INPUT_FILES.notesR1c);
   const corpus = read(INPUT_FILES.corpusDoc);
   claim('corpus-not-shipped', 'CORPUS.md says the Official Records corpus is built and tested and not shipped', /built and tested, \*\*not shipped\*\*/.test(corpus), INPUT_FILES.corpusDoc);
   const credit = read('tools/t0/patches/CP.json').includes('Created by Mike Legere');
@@ -145,13 +147,16 @@ export function loadInputs({ asOf }) {
   let storyCount = 0;
   for (const n of [1, 2, 3]) for (const v of readJson(`baseline/dist/data/vignettes_part${n}.json`).vignettes) { storyCount++; Object.keys(v).forEach((k) => storyKeys.add(k)); }
   claim('stories-carry-no-citation-field', 'no story record has a citation, source or page field (the live story files list their works once, at file level)', storyCount === facts.content.vignettes && ![...storyKeys].some((k) => /cite|citation|source|page/i.test(k)), 'baseline/dist/data/vignettes_part1..3.json');
-  const gitMsg = (rev) => { try { return execFileSync('git', ['show', '-s', '--format=%B', rev], { cwd: REPO, encoding: 'utf8' }); } catch { return ''; } };
-  const g1 = gitMsg('838b311'); const g2 = gitMsg('f348b34');
-  claim('git-838b311-axe-and-targets', 'commit 838b311 records: sub-pages pass axe with 0 serious or critical violations on 25 pages at 1440, 375, 320, 412 and 768 px; 44 px (touch) and 24 px (mouse) targets; no text under 12 px', g1.includes('0 serious/critical, 25 pages, 1440/375/320/412/768') && g1.includes('44 px (touch) / 24 px (mouse) targets') && g1.includes('no text under 12 px'), 'git show 838b311');
-  claim('git-f348b34-lighthouse', 'commit f348b34 records: Lighthouse 13.5 accessibility 100 on / for R1b and R1c, mobile and desktop, with and without tiles; R0 and R1a stay 90', g2.includes('Lighthouse 13.5 accessibility 100 on / for R1b and R1c, mobile and desktop, with and without tiles (R0/R1a stay 90'), 'git show f348b34');
+  // DEC-REGRESS-3 (2026-12-24): the two commits these claims used to read (838b311, f348b34) are not in the repository's history any more; the same facts are read from the files that record them
+  const readme = read('tests/README.md'), pagesFixes = read('tests/t0/pages-fixes.spec.mjs');
+  claim('notes-axe-25-pages', 'the R1c release notes record the sub-page suite pagesfix.R1c: axe 0 serious or critical on 25 pages at 1440, 375 and 320 px', /axe 0 serious\/critical on 25 pages at 1440\/375\/320/.test(notes), INPUT_FILES.notesR1c);
+  claim('notes-lighthouse-r1b-r1c-100-r0-r1a-90', 'the R1c release notes record Lighthouse accessibility 100 on R1b and R1c and 90 on legacy, R0 and R1a, with and without tiles', /\*\*100\*\* on R1b and R1c, 90 on legacy, R0 and R1a/.test(notes) && /with and without tiles/.test(notes), INPUT_FILES.notesR1c);
+  claim('pages-fixes-targets-and-text', 'tests/README.md names the sub-page test (44/24 px targets, no text under 12 px) and tests/t0/pages-fixes.spec.mjs holds the 44 px touch and 24 px mouse limits', /44\/24 px targets, no text under 12 px/.test(readme) && /const LIM = touch \? 44 : 24/.test(pagesFixes), 'tests/README.md; tests/t0/pages-fixes.spec.mjs');
   claim('qc-link-claims', 'QC-REPORT.md says 1,940 of 2,046 links (94.8%) go to hosts that refuse automated clients', qcMd.includes('1,940 of 2,046 links (94.8%)'), INPUT_FILES.qc);
-  claim('corpus-numbers', 'CORPUS.md says 588 of the 589 reports are found and 8,232 passages', /588 of the 589 numbered reports are found/.test(corpus) && /8,232 citable passages/.test(corpus), INPUT_FILES.corpusDoc);
+  // DEC-REGRESS-3 (2026-12-24): the passage count is read from CORPUS.md (the corpus was rebuilt: 8,414 passages, not the 8,232 of the first build)
+  const passMatch = /cut into ([\d,]+) citable passages/.exec(corpus), corpusPassages = passMatch ? passMatch[1] : null;
+  claim('corpus-numbers', 'CORPUS.md says 588 of the 589 reports are found and gives its count of citable passages', /588 of the 589 numbered reports are found/.test(corpus) && !!corpusPassages, INPUT_FILES.corpusDoc);
   const hashes = Object.fromEntries(Object.entries(INPUT_FILES).map(([k, rel]) => [rel, sha256(rel).slice(0, 16)]));
   const sha = (rel) => (fs.existsSync(path.join(REPO, rel)) && fs.statSync(path.join(REPO, rel)).isFile() ? sha256(rel).slice(0, 16) : null);
-  return { asOf, sha, bio, publicContact: ADDRESS, facts, reg, qcCounts: qc, timeInfo, cas, help, features, parity, dataVersion, quality, hashes, claims, getFact: (p) => getPath(facts, p) };
+  return { corpusPassages, asOf, sha, bio, publicContact: ADDRESS, facts, reg, qcCounts: qc, timeInfo, cas, help, features, parity, dataVersion, quality, hashes, claims, getFact: (p) => getPath(facts, p) };
 }

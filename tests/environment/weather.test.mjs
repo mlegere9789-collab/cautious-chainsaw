@@ -51,7 +51,8 @@ test('Measured is only used for instrument readings', () => {
   const w = weather();
   for (const o of w.observations) { if (o.badge === 'Measured') assert.ok(['temperature', 'temperature_month_max', 'precipitation'].includes(o.element), o.id); }
   for (const o of w.observations.filter((x) => ['sky', 'thunder', 'wind', 'wind_direction'].includes(x.element) && x.verification.level !== 'two_independent_scans')) assert.notEqual(o.badge, 'Measured', o.id);
-  assert.equal(w.observations.filter((o) => o.badge === 'Measured').length, 34);
+  assert.equal(w.observations.filter((o) => o.badge === 'Measured').length, 33);      // 34 before DEC-REGRESS-4: the June 25-27 rain total (printed "1, - 280", garbled in the only transcription) is Reported with no stored number (VERIFY-W14)
+  assert.equal(w.observations.find((o) => o.id === 'W-1863-06-25-precip-total').value, null);
 });
 
 test('every Notes quote is in at least two scans, with printed page and leaf', () => {

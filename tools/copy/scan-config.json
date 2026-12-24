@@ -24,6 +24,18 @@
     {
       "glob": "data/placement_schema.json",
       "why": "schema documentation, not rendered"
+    },
+    {
+      "glob": "trust-manifest.json",
+      "why": "candidates/trust-pages: the provenance record of the build (claims, hashes, file names); no visitor reads it (DEC-REGRESS-8, VER-LINT-03)"
+    },
+    {
+      "glob": "guide-manifest.json",
+      "why": "candidates/user-guide: the provenance record of the build; no visitor reads it (DEC-REGRESS-8, VER-LINT-03)"
+    },
+    {
+      "glob": "README.md",
+      "why": "candidates/*: a note for the people who build the candidate folder; not served (DEC-REGRESS-8, VER-LINT-03)"
     }
   ],
   "jsSkipRegions": [

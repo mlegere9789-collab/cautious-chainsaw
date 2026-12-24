@@ -940,7 +940,7 @@ suite.test('T0-MONL-12', 'the Walkthrough is untouched: its code and data are by
   const region = (txt) => { const a = txt.indexOf('d2=[{id:1,name:"McPherson Ridge"'), b = txt.indexOf('const ln={ink:'); assert(a > 0 && b > a, 'Walkthrough region markers not found in the entry'); return txt.slice(a, b); };
   if (HAS_MON) {
     // trains R1d and R1e register every Release 1 group, so a build without MON alone cannot be made (the other groups anchor on it): its control is the published train R1c, whose Walkthrough the guard proves untouched
-    if (!CONTROL && (VERSION.train === 'R1d' || VERSION.train === 'R1e' || VERSION.train === 'R1f' || VERSION.train === 'R1g')) CONTROL = path.join('release', 'R1c', 'dist');
+    if (!CONTROL && ['R1d', 'R1e', 'R1f', 'R1g', 'R1h'].includes(VERSION.train)) CONTROL = path.join('release', 'R1c', 'dist');
     if (!CONTROL) {
       const out = path.join(REPO, 'tmp', 'mon-fix', `ctl-${VERSION.train}`);
       if (!fs.existsSync(path.join(out, 'dist', 'version.json'))) {
@@ -950,7 +950,7 @@ suite.test('T0-MONL-12', 'the Walkthrough is untouched: its code and data are by
       CONTROL = path.join(out, 'dist');
     }
     const cv = JSON.parse(fs.readFileSync(path.join(path.resolve(REPO, CONTROL), 'version.json'), 'utf8'));
-    assert(!cv.groups.includes('MON') && (cv.train === VERSION.train || ((VERSION.train === 'R1d' || VERSION.train === 'R1e' || VERSION.train === 'R1f' || VERSION.train === 'R1g') && cv.train === 'R1c')), `the control tree must be the same train without MON (it is ${cv.train} ${cv.groups})`);
+    assert(!cv.groups.includes('MON') && (cv.train === VERSION.train || (['R1d', 'R1e', 'R1f', 'R1g', 'R1h'].includes(VERSION.train) && cv.train === 'R1c')), `the control tree must be the same train without MON (it is ${cv.train} ${cv.groups})`);
     const ctl = fs.readFileSync(path.join(path.resolve(REPO, CONTROL), 'assets', cv.entry), 'utf8');
     const a = region(ENTRY_TEXT); let b = region(ctl);
     // train R1f (group PERF5) changes the Walkthrough's map effect on purpose: the expected region is the control's with exactly the registered PERF5-wt-* edits (tests/t0/perf5-region.mjs); nothing else may differ

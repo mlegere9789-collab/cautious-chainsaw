@@ -133,7 +133,8 @@ class Q23App(unittest.TestCase):
         self.assertNotIn('1 works', oo['tray_text'])      # one work: the singular, not "1 works"
 
     def test_a_work_with_no_place_is_a_problem_when_the_overlay_draws_no_tray(self):
-        self.edit('overlay.mjs', 'if (this.show && opts.gaps && (opts.gaps.units > 0 || opts.gaps.works > 0)) this.drawGapTray(c, opts.gaps);', '')
+        # DEC-REGRESS-5 (2026-12-24): since the software-GL review the overlay also keeps the gaps it drew (`_trayGaps`) so the caller can repaint the tray last; the mutation removes the whole call
+        self.edit('overlay.mjs', 'if (this.show && opts.gaps && (opts.gaps.units > 0 || opts.gaps.works > 0)) { this.drawGapTray(c, opts.gaps); this._trayGaps = opts.gaps; }', '')
         nop = dict(OBJECTS[0], id='W-NOPLACE', at=None, line=None)
         oo = self.with_objects([nop])['overlay_objects']
         self.assertTrue(any('W-NOPLACE' in p and 'neither a mapped line nor a place' in p for p in oo['problems']), oo['problems'])
@@ -186,7 +187,7 @@ class Q23App(unittest.TestCase):
         self.assertTrue(any('W-NOPLACE' in p and 'cannot be read' in p for p in oo['problems']), oo['problems'])
 
     def test_the_tray_is_not_credited_when_the_overlay_does_not_record_that_it_drew_one(self):
-        self.edit('overlay.mjs', 'this.gapTray = { units: g.units, works: g.works };', '')
+        self.edit('overlay.mjs', 'this.gapTray = { units: g.units, works: g.works };', '', every=True)      # the compact and the full tray both record it
         nop = dict(OBJECTS[0], id='W-NOPLACE', at=None, line=None)
         oo = self.with_objects([nop])['overlay_objects']
         self.assertTrue(any('W-NOPLACE' in p and 'draws no gap tray' in p for p in oo['problems']), oo['problems'])
@@ -259,7 +260,8 @@ class Q23App(unittest.TestCase):
         self.assertGreater(r['overlay_units']['modes']['glyph']['problem_count'], 0)
 
     def test_overlay_that_loses_the_outline_pattern_in_footprint_mode_is_reported(self):
-        self.edit('overlay.mjs', 'c.strokeStyle = S.color; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]); drawn = true;', 'c.strokeStyle = S.color; c.stroke(); drawn = true;')
+        # the footprint outline of a unit (near view; the film view's plate width FP is applied between the dash and the stroke) loses its dash pattern
+        self.edit('overlay.mjs', 'c.strokeStyle = S.color; c.setLineDash(S.dash); if (FP) c.lineWidth = FP.lineW; c.stroke();', 'c.strokeStyle = S.color; if (FP) c.lineWidth = FP.lineW; c.stroke();')
         r = self.run_child()
         self.assertGreater(r['overlay_units']['modes']['footprint']['problem_count'], 0)
 

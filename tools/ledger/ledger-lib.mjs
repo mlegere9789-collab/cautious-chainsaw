@@ -251,9 +251,11 @@ export async function validateLedger(data, opts = {}) {
       const src = sources[val.source];
       if (!src) { err(`${row.id}.${val.id}: unknown source ${val.source}`); continue; }
       if (!['A1', 'A2', 'B', 'S'].includes(val.tier)) err(`${row.id}.${val.id}: bad tier ${val.tier}`);
-      if (val.tier !== src.tier && !(src.id === 'weather-by-day')) err(`${row.id}.${val.id}: value tier ${val.tier} differs from the source tier ${src.tier}`);
-      if (val.tier === 'A1' && src.id !== 'weather-by-day' && !(src.imprint_year && src.imprint_year <= 1930)) err(`${row.id}.${val.id}: tier A1 needs an imprint year before 1931 (source ${src.id} says ${src.imprint_year})`);
+      if (val.tier !== src.tier) err(`${row.id}.${val.id}: value tier ${val.tier} differs from the source tier ${src.tier}`);
+      if (val.tier === 'A1' && !(src.imprint_year && src.imprint_year <= 1930)) err(`${row.id}.${val.id}: tier A1 needs an imprint year before 1931 (source ${src.id} says ${src.imprint_year})`);
       if (val.tier === 'B' && !(src.rights && /facts only|secondary/i.test(src.rights))) err(`${row.id}.${val.id}: tier B sources must state facts-only/secondary in their rights line`);
+      // DEC-REGRESS-6 (2026-12-24; VERIFY-L2, L8): a printed A1 value carries an integer page; a typed transcription of a page nobody here saw is not A1 (the project's own derived file is tier S)
+      if (val.tier === 'A1' && !Number.isInteger(val.page)) err(`${row.id}.${val.id}: a printed A1 value needs an integer page (${val.page})`);
       if (LINK_OUT_ONLY.test(`${val.authority} ${src.title}`)) err(`${row.id}.${val.id}: link-out-only source`);
       for (const k of Object.keys(val)) if (FORBIDDEN_KEYS.includes(k.toLowerCase())) err(`${row.id}.${val.id}: forbidden key ${k}`);
       if (!val.what_is_counted || val.what_is_counted.length < 15) err(`${row.id}.${val.id}: what_is_counted is required`);
@@ -333,6 +335,13 @@ export async function validateLedger(data, opts = {}) {
       if (!stored) continue;
       for (const [name, g] of Object.entries(got)) { const st = stored[name]; if (!st || JSON.stringify(st.methods) !== JSON.stringify(g.methods) || st.checksum !== g.checksum) err(`${row.id}.${val.id}: the recorded verification of ${name} (${st ? st.methods.join('+') : 'none'}) differs from the recomputation (${g.methods.join('+')})`); }
     }
+  }
+  // DEC-REGRESS-6 (VERIFY-L3, L4): the summary block is recomputed, not trusted
+  if (data.summary) {
+    const allVals = (data.rows || []).flatMap((r) => r.values || []); let nf = 0, two = 0, ck = 0, one = 0;
+    for (const x of allVals) for (const m of Object.values(((x.verification || {}).figures) || {})) { nf++; if ((m.methods || []).length >= 2) two++; else if (m.checksum) ck++; else one++; }
+    const want = { rows: (data.rows || []).length, values: allVals.length, quotes: (data.quotes || []).length, figures: nf, figures_two_extraction_methods: two, figures_ocr_plus_checksum: ck, figures_single_method: one };
+    for (const [k, v] of Object.entries(want)) if (data.summary[k] !== v) err(`summary.${k} is ${data.summary[k]} but the ledger holds ${v}`);
   }
   return { errors, warnings, metrics, details };
 }
