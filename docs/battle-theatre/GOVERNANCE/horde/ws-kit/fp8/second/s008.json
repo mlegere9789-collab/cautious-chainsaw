@@ -1,0 +1,422 @@
+[
+ {
+  "id": "cs-rodes:0046",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0046",
+   "unit_id": "cs-2c-rodes-ramseur",
+   "field": "commander",
+   "value": {
+    "name": "S. D. Ramseur",
+    "rank": "Brigadier General",
+    "rank_printed": "Brig. Gen.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 287,
+   "offset": 1098065,
+   "quote": "Ramseur's Brigade. Brig. Gen. S. D. Ramseur,",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle."
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0046",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity_punctuation (layer misprint kept, silent note)",
+    "what_is_wrong": "Quote ends 'S. D. Ramseur,' (the layer's comma). The scan prints 'Brig. Gen. S. D. RAMSEUR.' with a full stop. Note is the standard sentence and does not mention it.",
+    "proposed_correction": "End the quote at 'Ramseur.' (ocr_corrected, name the layer's comma in the note) or cut the quote before the final mark.",
+    "source_passage_evidence": "OR27-2 p. 287 (pdf 293), Ramseur's Brigade heading: 'Brig. Gen. S. D. RAMSEUR.' with a clear full stop; layer offset 1098065 prints 'Ramseur,'."
+   }
+  ]
+ },
+ {
+  "id": "cs-rodes:0067",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0067",
+   "unit_id": "cs-2c-rodes-oneal-12al",
+   "field": "roster",
+   "value": {
+    "designation": "12th Alabama",
+    "kind": "regiment",
+    "place": "O'Neal's brigade",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 287,
+   "offset": 1098595,
+   "quote": "12th Alabama. Col. S. B. Pickens.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The table prints O'Neal's Brigade; the same brigade is called Rodes' brigade in other reports (O'Neal's report is headed 'commanding Rodes' brigade', OR27-2-R523 p. 591; R506 p. 560 has 'Rodes' old brigade, under Colonel O'Neal'), so the name stands only in the note (DEC-QC24C-TABLEHEADING)."
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0067",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity_punctuation (layer misprint kept, silent note)",
+    "what_is_wrong": "Quote '12th Alabama. Col. S. B. Pickens.' keeps the layer's full stop after 'Alabama'; the scan prints '12th Alabama, Col. S. B. Pickens.' (a tailed comma, like '26th Alabama, Lieut. Col. John C. Goodgame.' below it). The note (about O'Neal's/Rodes' brigade naming) does not mention it.",
+    "proposed_correction": "Quote '12th Alabama, Col. S. B. Pickens.' as ocr_corrected with the layer's full stop named in the note.",
+    "source_passage_evidence": "OR27-2 p. 287 (pdf 293), O'Neal's Brigade list: '12th Alabama, Col. S. B. Pickens.'; layer prints '12th  Alabama.  Col.' at offset 1098595."
+   }
+  ]
+ },
+ {
+  "id": "cs-art-2c:0057",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-2c:0057",
+   "unit_id": "CS.ART.Amherst",
+   "field": "commander",
+   "value": {
+    "name": "T. J. Kirkpatrick",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 288,
+   "offset": 1100110,
+   "quote": "Amherst (Virginia) Artillery, Capt. T. J. Kirkpatrick.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 294,
+    "dpi": 300
+   },
+   "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 288) prints the commander of the unit. The table does not show changes of command inside the battle. The text layer prints a full stop after \"Artillery\" where the scan prints a comma; the corrected quote was read from the scan."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-2c:0057",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "note_false_scan_reading (substantive)",
+    "what_is_wrong": "The note says the text layer prints a full stop after 'Artillery' where the scan prints a comma, and the quote is corrected to 'Artillery, Capt.'. At 300 dpi (and in a 600 dpi re-render of the same 300 dpi scan) the mark after 'Artillery' in the Amherst row is a bare baseline dot with no tail, unlike the tailed commas of 'Georgia Battery, Capt.' and 'Fluvanna (Virginia) Artillery, Capt.' on the same page; the scan prints 'Artillery. Capt.', as the text layer does.",
+    "proposed_correction": "Quote 'Amherst (Virginia) Artillery. Capt. T. J. Kirkpatrick.' with quote_mode exact (or drop the false sentence from the note); value unchanged.",
+    "source_passage_evidence": "OR27-2 p. 288 (pdf 294): 'Amherst (Virginia) Artillery. Capt. T. J. Kirkpatrick.' first column, right half of the page; neighbouring commas visibly tailed."
+   }
+  ]
+ },
+ {
+  "id": "cs-anderson:0050",
+  "line": {
+   "type": "evidence",
+   "id": "cs-anderson:0050",
+   "unit_id": "cs-3c-anderson-perry-2fl",
+   "field": "roster",
+   "value": {
+    "designation": "2nd Florida",
+    "kind": "regiment",
+    "place": "Perry's brigade",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 288,
+   "offset": 1101483,
+   "quote": "2d Florida, Maj. W. R. Moore,",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle."
+  },
+  "first_readings": [
+   {
+    "id": "cs-anderson:0050",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity_punctuation (layer misprint kept, silent note)",
+    "what_is_wrong": "Quote ends '2d Florida, Maj. W. R. Moore,' with the layer's final comma; the scan prints a full stop after 'Moore' (and a tailed comma after 'Florida'). Standard note is silent.",
+    "proposed_correction": "Quote '2d Florida, Maj. W. R. Moore.' (ocr_corrected, final mark named in the note) or cut the quote after 'Moore'.",
+    "source_passage_evidence": "OR27-2 p. 288 (pdf 294), Perry's Brigade: '2d Florida, Maj. W. R. Moore.'; layer offset 1101483 prints 'Moore,'."
+   }
+  ]
+ },
+ {
+  "id": "cs-anderson:0053",
+  "line": {
+   "type": "evidence",
+   "id": "cs-anderson:0053",
+   "unit_id": "cs-3c-anderson-perry-5fl",
+   "field": "commander",
+   "value": {
+    "name": "R. N. Gardner",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 288,
+   "offset": 1101521,
+   "quote": "5th Florida, Capt. R. N. Gardner.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The quote is the entry as the scan prints it; the text layer prints it as '\u25a0'jth Florida, Capt. R. N. Gardner'.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 294,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 294,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+    "pdf_sha256": "fc7939064160129461ba31ab152fceb3dc2ea458c6025d441da8edee1db2519c",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-anderson-0053.png",
+     "sha256": "d18291af1b93eaafc19a5619ae18b3dc35490874a9f0be9271a9e5b1f970267d",
+     "box": [
+      622,
+      1742,
+      1324,
+      1793
+     ]
+    },
+    "ocr_reading": "\u25a0'jth Florida, Capt. R. N. Gardner.",
+    "printed_reading": "5th Florida, Capt. R. N. Gardner.",
+    "changes": [
+     {
+      "ocr": "\u25a0'jth",
+      "printed": "5th"
+     }
+    ]
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-anderson:0053",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity_punctuation (corrected quote not what the scan prints)",
+    "what_is_wrong": "Corrected quote '5th Florida, Capt. R. N. Gardner.' and note 'the quote is the entry as the scan prints it'; the scan prints '5th Florida. Capt. R. N. Gardner.' (bare dot after 'Florida', unlike the tailed comma after '2d Florida'). The layer's comma was kept.",
+    "proposed_correction": "Quote '5th Florida. Capt. R. N. Gardner.' (changes: the ordinal mark and the full stop) or state the punctuation difference in the note.",
+    "source_passage_evidence": "OR27-2 p. 288 (pdf 294): rows '2d Florida, Maj. W. R. Moore.' / '5th Florida. Capt. R. N. Gardner.' / '8th Florida. Col. David Lang.'; the stored crop shows the same dot."
+   }
+  ]
+ },
+ {
+  "id": "cs-anderson:0054",
+  "line": {
+   "type": "evidence",
+   "id": "cs-anderson:0054",
+   "unit_id": "cs-3c-anderson-perry-8fl",
+   "field": "roster",
+   "value": {
+    "designation": "8th Florida",
+    "kind": "regiment",
+    "place": "Perry's brigade",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 288,
+   "offset": 1101563,
+   "quote": "8th Florida, Col. David Lang.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 294,
+    "dpi": 300
+   },
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The text layer prints 'Hth' for '8th'; the quote is what the page prints.",
+   "image_read": {
+    "pdf_page": 294,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+    "pdf_sha256": "fc7939064160129461ba31ab152fceb3dc2ea458c6025d441da8edee1db2519c",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-anderson-0054.png",
+     "sha256": "3ece0fc001313cf3dbc1a1d5c5c9439843231cd9f9294a55d9e7bfd55d3ed025",
+     "box": [
+      768,
+      1758,
+      1272,
+      1820
+     ]
+    },
+    "ocr_reading": "Hth Florida, Col. David Lang.",
+    "printed_reading": "8th Florida, Col. David Lang.",
+    "changes": [
+     {
+      "ocr": "Hth",
+      "printed": "8th"
+     }
+    ]
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-anderson:0054",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity_punctuation (corrected quote not what the scan prints)",
+    "what_is_wrong": "Quote '8th Florida, Col. David Lang.' with note 'the quote is what the page prints'; the scan prints '8th Florida. Col. David Lang.' with a bare dot after 'Florida' (layer comma kept). Ordinal 8th itself is right and the crop is held.",
+    "proposed_correction": "Quote '8th Florida. Col. David Lang.' or name the punctuation difference in the note.",
+    "source_passage_evidence": "OR27-2 p. 288 (pdf 294), Perry's Brigade third row; stored crop digit-reads/cs-anderson-0054.png."
+   }
+  ]
+ },
+ {
+  "id": "cs-anderson:0055",
+  "line": {
+   "type": "evidence",
+   "id": "cs-anderson:0055",
+   "unit_id": "cs-3c-anderson-perry-8fl",
+   "field": "commander",
+   "value": {
+    "name": "David Lang",
+    "rank": "Colonel",
+    "rank_printed": "Col.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 288,
+   "offset": 1101563,
+   "quote": "8th Florida, Col. David Lang.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The quote is the entry as the scan prints it; the text layer prints it as 'Hth Florida, Col. David Lang'.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 294,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 294,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+    "pdf_sha256": "fc7939064160129461ba31ab152fceb3dc2ea458c6025d441da8edee1db2519c",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-anderson-0055.png",
+     "sha256": "516deb64f04bb77138f7cae7bf2b86e98fe0b5a35b8c69851bc91236b8807350",
+     "box": [
+      623,
+      1763,
+      1272,
+      1815
+     ]
+    },
+    "ocr_reading": "Hth Florida, Col. David Lang.",
+    "printed_reading": "8th Florida, Col. David Lang.",
+    "changes": [
+     {
+      "ocr": "Hth",
+      "printed": "8th"
+     }
+    ]
+   },
+   "waive_rules": {
+    "CROP_TOKEN_ABSENT": "the crop was viewed at 300 dpi: it shows '8th Florida, Col. David Lang.' (the row above is cut at the top edge); neither engine reads the ordinal 8th"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-anderson:0055",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity_punctuation (corrected quote not what the scan prints; waiver sentence repeats it)",
+    "what_is_wrong": "As cs-anderson:0054: the quote '8th Florida, Col. David Lang.' and the CROP_TOKEN_ABSENT waiver ('the crop shows ... Col. David Lang.' with the comma) give a comma where the scan prints a full stop after 'Florida'. Facts of the line (David Lang, Colonel, 8th Florida, p. 288) are right.",
+    "proposed_correction": "Quote with a full stop after 'Florida' (or note the difference) and adjust the waiver text.",
+    "source_passage_evidence": "OR27-2 p. 288 (pdf 294); crop digit-reads/cs-anderson-0055.png."
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0218",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0218",
+   "unit_id": "cs-cav-robertson-jones-imboden",
+   "field": "roster",
+   "value": {
+    "designation": "Robertson's and Jones's brigades; Imboden's command",
+    "kind": "group",
+    "place": "Stuart's Division (Robertson's and Jones's brigades); Imboden's command is printed as a command of its own after the division",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1106607,
+   "quote": "Robertson's Brigade. Brg. Gen. Beverly H. Robertson.*",
+   "note": "The organization table prints the units of the cavalry and their commanders; its heading prints 'at the battle of Gettysburg, July 1-3' (without the year) and its footnotes mark Robertson (commanded his own and W. E. Jones' brigade) and the 1st Maryland Battalion (serving with Ewell's corps). The OCR of this page misprints some names and the order of its two columns; the scan was read for each line. Robertson's Brigade is on p. 290, with the footnote that he commanded his own and W. E. Jones' brigade; Jones' Brigade and Imboden's Command (a heading of its own after the Stuart Horse Artillery) are on p. 291; the quote names only Robertson, so the group is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0218",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity_layer_misprint_kept",
+    "what_is_wrong": "Quote 'Brg. Gen. Beverly H. Robertson.*' keeps the layer's 'Brg.'; the scan prints 'Br'g. Gen. BEVERLY H. ROBERTSON.*' (the i of 'Brig.' is damaged, the word is Brig.). The note only says the OCR misprints some names and that the scan was read for each line; it does not name this token. Facts (Robertson, Brigadier General, footnote on his own and W. E. Jones' brigade, Jones' and Imboden on p. 291) verified against pdf pp. 296-297.",
+    "proposed_correction": "Name the layer's 'Brg.' and the scan's 'Brig.' in the note, or quote ocr_corrected 'Brig. Gen. Beverly H. Robertson.*'.",
+    "source_passage_evidence": "OR27-2 p. 290 (pdf 296), Robertson's Brigade heading; p. 291 (pdf 297) Jones' Brigade and Imboden's Command."
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0219",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0219",
+   "unit_id": "cs-cav-robertson-jones-imboden",
+   "field": "commander",
+   "value": {
+    "name": "Beverly H. Robertson",
+    "rank": "Brigadier General",
+    "rank_printed": "Brig. Gen.",
+    "order": 1,
+    "role": "commanded his own and W. E. Jones' brigade"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 290,
+   "offset": 1106607,
+   "quote": "Robertson's Brigade. Brg. Gen. Beverly H. Robertson.*",
+   "note": "The organization table prints the units of the cavalry and their commanders; its heading prints 'at the battle of Gettysburg, July 1-3' (without the year) and its footnotes mark Robertson (commanded his own and W. E. Jones' brigade) and the 1st Maryland Battalion (serving with Ewell's corps). The OCR of this page misprints some names and the order of its two columns; the scan was read for each line."
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0219",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity_layer_misprint_kept",
+    "what_is_wrong": "Same quote as cs-cav:0218: layer 'Brg.' kept where the scan prints 'Brig.' (damaged i), the note does not name it.",
+    "proposed_correction": "Name the token in the note or correct the quote.",
+    "source_passage_evidence": "OR27-2 p. 290 (pdf 296)."
+   }
+  ]
+ }
+]
