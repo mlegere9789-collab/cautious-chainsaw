@@ -1,0 +1,147 @@
+diff --git a/docs/battle-theatre/app/src/crowd/lod.mjs b/docs/battle-theatre/app/src/crowd/lod.mjs
+index a19065b1..c891e85d 100644
+--- a/docs/battle-theatre/app/src/crowd/lod.mjs
++++ b/docs/battle-theatre/app/src/crowd/lod.mjs
+@@ -31,6 +31,15 @@ export const LOD_Q = 65534;
+ // cannot hide a five-fold jump of area, so the dab narrows to the figure's footprint as the figure grows: from the whole quad at lowPx pixels (the earlier look of a small figure, kept) to a strip w wide that leaves top
+ // and bottom of the quad's height empty at dabPx, where the baked view takes over.
+ export const LOD_DAB = Object.freeze({ w: 0.21, top: 0.105, bottom: 0.018, lowPx: 3 });
++// Software-GL review 2026-12-24, defect D6 (a division at 700 m was a continuous dark slab, at 420 m a row of flat grey blocks): below 3 px the dab was the WHOLE impostor quad, 1.55 m wide for a man 0.5 m across and 0.5 to 0.6 m from the next, so at 700 m
++// (2.1 px a metre) the quads of a rank overlapped into one band and a man was no longer a figure. Now the dab keeps the width of a man down to LOD_FAR.minPx pixels (never less), with the head, coat and legs in three tones and a per-man brightness (a rhythm
++// along the rank, as a rank of men has), so a rank is a row of upright figures with the ground showing between them where the pixels allow. Every figure is still drawn once (one instance per man: nothing is culled or capped); only the shape and tone of a
++// far figure changed. Presentation only, plausible-procedural: the dab colours are the figure's own coat, trousers and hair materials.
++export const LOD_FAR = Object.freeze({ minPx: 1.2, head: 0.78, toneBase: 0.84, toneSpan: 0.32, legTone: 0.78 });
++// the share of the impostor quad's width the dab fills, from the quad's own width in pixels (qwPx, after the 1.7 px minimum): the width of a man (LOD_DAB.w of the quad) or LOD_FAR.minPx pixels, whichever is more, never more than the quad
++export const dabWidthShare = qwPx => Math.min(1, Math.max(LOD_DAB.w, LOD_FAR.minPx / Math.max(qwPx, 0.001)));
++// k of the shader (0 = the whole quad, 1 = the baked silhouette): the narrower of the old rule (by height) and the one by width
++export function dabKFar(hpx, qwPx) { const t = Math.min(1, Math.max(0, (hpx - LOD_DAB.lowPx) / (LOD_FADE.dabPx - LOD_DAB.lowPx))), old = t * t * (3 - 2 * t); return Math.max(old, (1 - dabWidthShare(qwPx)) / (1 - LOD_DAB.w)); }
+ const H30 = Math.PI / 6;
+ 
+ // ---------------------------------------------------------------------------------------------------- options and radii
+diff --git a/docs/battle-theatre/app/src/crowd/shaders-gl.mjs b/docs/battle-theatre/app/src/crowd/shaders-gl.mjs
+index ef5d514f..7372007e 100644
+--- a/docs/battle-theatre/app/src/crowd/shaders-gl.mjs
++++ b/docs/battle-theatre/app/src/crowd/shaders-gl.mjs
+@@ -4,7 +4,7 @@
+ //   IMP    far impostors: one instance per world figure (all of them), placed by the prototype's own place() from the unit / soldier tables; the baked views carry material ids, colours come from the outfit variant.
+ import { MATC, NSLOT } from './tables.mjs';
+ import { FLAG_CONST } from './flag-shader.mjs';
+-import { LOD_DAB } from './lod.mjs';
++import { LOD_DAB, LOD_FAR } from './lod.mjs';
+ import { FLAG_GLSL } from './flag-shader.mjs';
+ import { MAT } from '../figures3d/palette.mjs';
+ import { FAR_CLOTH } from './far-cloth.mjs';
+@@ -98,11 +98,12 @@ void main() {
+   float ppm = meta.y, hm = meta.x; float qh = 64.0 / ppm * sc, qw = 48.0 / ppm * sc, yb = (hm * 0.5 - 32.0 / ppm) * sc;
+   float pxPerM = scr.y * 0.5 / (misc.x * dist), hpx = qh * pxPerM, cover = 1.0, dm = b > 0.0 ? 1.0 - bandS(hpx * fsc, uR.w, b) : (hpx < uR.w ? 1.0 : 0.0);
+   if (hpx < 3.0) { qh = max(qh, 3.0 / pxPerM); qw = max(qw, 1.7 / pxPerM); cover = clamp(hpx / 3.0, 0.12, 1.0); }
++  float kFar = b > 0.0 ? max(smoothstep(${LOD_DAB.lowPx.toFixed(1)}, uR.w, hpx * fsc), (1.0 - min(1.0, max(${LOD_DAB.w.toFixed(3)}, ${LOD_FAR.minPx.toFixed(2)} / max(qw * pxPerM, 0.001)))) / ${(1 - LOD_DAB.w).toFixed(3)}) : 0.0;      // D6: the dab keeps the width of a man (or minPx pixels) at every size (lod.mjs dabKFar)
+   vec3 toCam = normalize(vec3(-d3.x, 0.0, -d3.z)); vec3 right = vec3(toCam.z, 0.0, -toCam.x); float cx = float(gl_VertexID & 1) * 2.0 - 1.0; float cy = float((gl_VertexID >> 1) & 1);
+   vec3 wp = p.pos + right * (cx * qw * 0.5) + vec3(0.0, yb + cy * qh, 0.0); gl_Position = vp * vec4(wp, 1.0); vWp = wp; vQ = vec2(cx * 0.5 + 0.5, cy);
+   float hh = p.head, c = cos(hh), s = sin(hh); float dxm = toCam.x * c - toCam.z * s, dzm = toCam.x * s + toCam.z * c; float yaw = atan(dxm, dzm); if (yaw < 0.0) yaw += 6.2831853;
+   float yn = yaw / 6.2831853 * 8.0, view = b > 0.0 ? mod(floor(yn), 8.0) : mod(floor(yn + 0.5), 8.0), fv = b > 0.0 ? fract(yn) : 0.0;      // the eight baked views stand at whole numbers of yn; between two the fragment takes the next view with the share fv
+-  vV = vec4(view, float(cls), cover, hash1(uint(gl_InstanceID))); vW = w; vRt = right; vF = vec4(lo / 65534.0, dm, fv, b > 0.0 ? smoothstep(${LOD_DAB.lowPx.toFixed(1)}, uR.w, hpx * fsc) : 0.0);      // w: the dab narrows to the figure's footprint as the figure grows (LOD_DAB)
++  vV = vec4(view, float(cls), cover, hash1(uint(gl_InstanceID))); vW = w; vRt = right; vF = vec4(lo / 65534.0, dm, fv, kFar);      // w: the dab narrows to the figure's footprint as the figure grows (LOD_DAB)
+ }`;
+ export const IMP_FS = `uniform highp sampler2DArray uImp; in vec3 vWp; in vec2 vQ; flat in uvec4 vW; flat in vec4 vV; flat in vec3 vRt; flat in vec4 vF; out vec4 o;
+ void main() {
+@@ -110,7 +111,8 @@ void main() {
+   float u = vF.x > 0.0 ? (n - vF.x) / (1.0 - vF.x) : n; if (u > vV.z) discard; float uu = vV.z < 1.0 ? u / vV.z : u;      // u, uu: uniform numbers again (the share kept, the share of the dab)
+   vec3 toCam = normalize(cam.xyz - vWp); vec3 hc = normalize(vec3(toCam.x, 0.0, toCam.z));
+   if (uu < vF.y) { float fw = mix(1.0, ${LOD_DAB.w.toFixed(3)}, vF.w), mt = ${LOD_DAB.top.toFixed(3)} * vF.w, mb = ${LOD_DAB.bottom.toFixed(3)} * vF.w; if (abs(vQ.x - 0.5) > 0.5 * fw || vQ.y < mb || vQ.y > 1.0 - mt) discard;
+-    int mm = vQ.y > 0.45 ? ${MATC.COAT} : ${MATC.TROUSERS}; MatR m = resolveMat(mm, vW); o = vec4(fogged(lit(m.alb, m.rough, m.metal, normalize(hc * 0.7 + vec3(0.0, 0.7, 0.0)), vWp, 1.0, 0.8), vWp), 1.0); return; }
++    int mm = vQ.y > ${LOD_FAR.head.toFixed(2)} ? ${MATC.HAIR} : vQ.y > 0.45 ? ${MATC.COAT} : ${MATC.TROUSERS}; MatR m = resolveMat(mm, vW); float tone = ${LOD_FAR.toneBase.toFixed(2)} + ${LOD_FAR.toneSpan.toFixed(2)} * fract(vV.w * 11.3 + 0.17); if (mm == ${MATC.TROUSERS}) tone *= ${LOD_FAR.legTone.toFixed(2)};      // D6: head, coat and legs in three tones, a brightness of its own for every man
++    o = vec4(fogged(lit(m.alb * tone, m.rough, m.metal, normalize(hc * 0.7 + vec3(0.0, 0.7, 0.0)), vWp, 1.0, 0.8), vWp), 1.0); return; }
+   float view = vV.x; if (vF.z > 0.0 && fract(ign(gl_FragCoord.yx) + fract(vV.w * 7.0 + 0.37)) < vF.z) view = mod(view + 1.0, 8.0);
+   int px = int(view) * 48 + clamp(int(vQ.x * 48.0), 0, 47), py = clamp(int((1.0 - vQ.y) * 64.0), 0, 63); vec4 t = texelFetch(uImp, ivec3(px, py, int(vV.y)), 0); int mat = int(t.r * 255.0 + 0.5); if (mat == 0) discard;
+   if (((vW.w >> 16u) & 255u) > 0u && (mat == ${MAT.FLAG_WHITE} || mat == ${MAT.FLAG_RED} || mat == ${MAT.GAP})) discard;      // round 11 (DEC-CIN11-2): the cloth of a bearer beyond the figure levels is the far cloth pass's (a small cloth with the real pattern and the wind), not the baked slab
+diff --git a/docs/battle-theatre/app/src/crowd/shaders-wgsl.mjs b/docs/battle-theatre/app/src/crowd/shaders-wgsl.mjs
+index 4ee27cba..49d245dc 100644
+--- a/docs/battle-theatre/app/src/crowd/shaders-wgsl.mjs
++++ b/docs/battle-theatre/app/src/crowd/shaders-wgsl.mjs
+@@ -1,7 +1,7 @@
+ // WGSL of the figure pass (WebGPU): the same three programs as shaders-gl.mjs (MID: bone-matrix texture, NEAR: CPU palette, IMP: far impostors), appended to the prototype's own common(K) (frame block, units / soldier tables,
+ // hAt, place, shadowAt, lit, fogged ...). Bind group 1 holds this pass's data; see gpu.mjs.
+ import { MATC, NSLOT } from './tables.mjs';
+-import { LOD_DAB } from './lod.mjs';
++import { LOD_DAB, LOD_FAR } from './lod.mjs';
+ import { FLAG_WGSL, FLAG_CONST } from './flag-shader.mjs';
+ import { MAT } from '../figures3d/palette.mjs';
+ import { FAR_CLOTH } from './far-cloth.mjs';
+@@ -99,19 +99,20 @@ struct IOut { @builtin(position) pos: vec4f, @location(0) wp: vec3f, @location(1
+   let ppm = imeta.y; let hm = imeta.x; var qh = 64.0 / ppm * sc; var qw = 48.0 / ppm * sc; let yb = (hm * 0.5 - 32.0 / ppm) * sc;
+   let pxPerM = F.scr.y * 0.5 / (F.misc.x * dist); let hpx = qh * pxPerM; var cover = 1.0; var dm = select(0.0, 1.0, hpx < cfg.dab); if (b > 0.0) { dm = 1.0 - bandS(hpx * fsc, cfg.dab, b); }
+   if (hpx < 3.0) { qh = max(qh, 3.0 / pxPerM); qw = max(qw, 1.7 / pxPerM); cover = clamp(hpx / 3.0, 0.12, 1.0); }
++  var kFar = 0.0; if (b > 0.0) { kFar = max(smoothstep(${LOD_DAB.lowPx.toFixed(1)}, cfg.dab, hpx * fsc), (1.0 - min(1.0, max(${LOD_DAB.w.toFixed(3)}, ${LOD_FAR.minPx.toFixed(2)} / max(qw * pxPerM, 0.001)))) / ${(1 - LOD_DAB.w).toFixed(3)}); }      // D6: the dab keeps the width of a man (or minPx pixels) at every size (lod.mjs dabKFar)
+   let toCam = normalize(vec3f(-d3.x, 0.0, -d3.z)); let right = vec3f(toCam.z, 0.0, -toCam.x); let cx = f32(vi & 1u) * 2.0 - 1.0; let cy = f32((vi >> 1u) & 1u);
+   let wp = p.pos + right * (cx * qw * 0.5) + vec3f(0.0, yb + cy * qh, 0.0); o.pos = F.vp * vec4f(wp, 1.0); o.wp = wp; o.q = vec2f(cx * 0.5 + 0.5, cy);
+   let c = cos(p.head); let s = sin(p.head); let dxm = toCam.x * c - toCam.z * s; let dzm = toCam.x * s + toCam.z * c; var yaw = atan2(dxm, dzm); if (yaw < 0.0) { yaw += 6.2831853; }
+   let yn = yaw / 6.2831853 * 8.0; var view = floor(yn + 0.5) % 8.0; var fv = 0.0; if (b > 0.0) { view = floor(yn) % 8.0; fv = fract(yn); }      // the eight baked views stand at whole numbers of yn; between two the fragment takes the next view with the share fv
+-  o.v = vec4f(view, f32(cls), cover, hsh(ii * 7u + 3u)); o.w = w; o.rt = right; var kd = 0.0; if (b > 0.0) { kd = smoothstep(${LOD_DAB.lowPx.toFixed(1)}, cfg.dab, hpx * fsc); } o.f = vec4f(lo / 65534.0, dm, fv, kd); return o;      // w: the dab narrows to the figure's footprint as the figure grows (LOD_DAB)
++  o.v = vec4f(view, f32(cls), cover, hsh(ii * 7u + 3u)); o.w = w; o.rt = right; o.f = vec4f(lo / 65534.0, dm, fv, kFar); return o;      // w: the dab narrows to the figure's footprint as the figure grows (LOD_DAB)
+ }
+ @fragment fn fs_imp(i: IOut) -> @location(0) vec4f {
+   let fc = fragXY(i.pos); let n = fract(ign(fc) + i.v.w); if (n < i.f.x) { discard; }                                          // [0, lo) is kept by the 3D levels
+   var u = n; if (i.f.x > 0.0) { u = (n - i.f.x) / (1.0 - i.f.x); } if (u > i.v.z) { discard; } var uu = u; if (i.v.z < 1.0) { uu = u / i.v.z; }      // u, uu: uniform numbers again (the share kept, the share of the dab)
+   let toCam = normalize(F.cam.xyz - i.wp); let hc = normalize(vec3f(toCam.x, 0.0, toCam.z));
+   if (uu < i.f.y) { let fw = mix(1.0, ${LOD_DAB.w.toFixed(3)}, i.f.w); let mt = ${LOD_DAB.top.toFixed(3)} * i.f.w; let mb = ${LOD_DAB.bottom.toFixed(3)} * i.f.w; if (abs(i.q.x - 0.5) > 0.5 * fw || i.q.y < mb || i.q.y > 1.0 - mt) { discard; }
+-    let mm = select(${MATC.TROUSERS}, ${MATC.COAT}, i.q.y > 0.45); let m = resolveMat(mm, i.w);
+-    return vec4f(fogged(lit(m.alb, m.rough, m.metal, normalize(hc * 0.7 + vec3f(0.0, 0.7, 0.0)), i.wp, 1.0, 0.8), i.wp), 1.0); }
++    var mm = select(${MATC.TROUSERS}, ${MATC.COAT}, i.q.y > 0.45); if (i.q.y > ${LOD_FAR.head.toFixed(2)}) { mm = ${MATC.HAIR}; } let m = resolveMat(mm, i.w); var tone = ${LOD_FAR.toneBase.toFixed(2)} + ${LOD_FAR.toneSpan.toFixed(2)} * fract(i.v.w * 11.3 + 0.17); if (mm == ${MATC.TROUSERS}) { tone = tone * ${LOD_FAR.legTone.toFixed(2)}; }      // D6: head, coat and legs in three tones, a brightness of its own for every man
++    return vec4f(fogged(lit(m.alb * tone, m.rough, m.metal, normalize(hc * 0.7 + vec3f(0.0, 0.7, 0.0)), i.wp, 1.0, 0.8), i.wp), 1.0); }
+   var view = i.v.x; if (i.f.z > 0.0 && fract(ign(vec2f(fc.y, fc.x)) + fract(i.v.w * 7.0 + 0.37)) < i.f.z) { view = (view + 1.0) % 8.0; }
+   let px = i32(view) * 48 + clamp(i32(i.q.x * 48.0), 0, 47); let py = clamp(i32((1.0 - i.q.y) * 64.0), 0, 63); let t = textureLoad(impT, vec2<i32>(px, py), i32(i.v.y), 0); let mat = i32(t.r * 255.0 + 0.5); if (mat == 0) { discard; }
+   if (((i.w.w >> 16u) & 255u) > 0u && (mat == ${MAT.FLAG_WHITE} || mat == ${MAT.FLAG_RED} || mat == ${MAT.GAP})) { discard; }      // round 11 (DEC-CIN11-2): the cloth of a bearer beyond the figure levels is the far cloth pass's
+diff --git a/docs/battle-theatre/app/tests/d6-far-dab.test.mjs b/docs/battle-theatre/app/tests/d6-far-dab.test.mjs
+new file mode 100644
+index 00000000..08dd25bf
+--- /dev/null
++++ b/docs/battle-theatre/app/tests/d6-far-dab.test.mjs
+@@ -0,0 +1,47 @@
++// Software-GL review 2026-12-24, defect D6 (staged patch visual-d4-d7): the far level of detail of the crowd. At 700 m a division was a continuous dark band, at 420 m a row of flat grey blocks. Cause: below 3 px the flat dab of the impostor was the WHOLE
++// quad (1.55 m wide: three men's width) and the quads of a rank, 0.5 to 0.6 m apart, overlapped into one band. Now the dab keeps the width of a man (never less than LOD_FAR.minPx pixels), in three tones with a brightness of its own for every man.
++// Every figure is still one instance with its own dab (no cap, no culling): what is pinned here is the shape, the continuity with the baked view and that both shader ports repeat the same arithmetic.
++//   node --test docs/battle-theatre/app/tests/d6-far-dab.test.mjs
++import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
++import { LOD_DAB, LOD_FAR, LOD_FADE, dabWidthShare, dabKFar, dabFootprint } from '../src/crowd/lod.mjs';
++import { IMP_VS, IMP_FS } from '../src/crowd/shaders-gl.mjs';
++import { wgsl as wgslOf } from '../src/crowd/shaders-wgsl.mjs';
++const wgsl = wgslOf('/*common*/ fn hsh(n0: u32) -> f32 { return 0.0; }');
++// the quad of the impostor is 48 x 64 texels: its width in pixels at an apparent height hpx (the shader clamps it to 1.7 px below 3 px)
++const qwPx = hpx => (hpx < 3 ? Math.max(0.75 * hpx, 1.7) : 0.75 * hpx), dabW = hpx => (1 - (1 - LOD_DAB.w) * dabKFar(hpx, qwPx(hpx))) * qwPx(hpx), oldW = hpx => { const k = (() => { const t = Math.min(1, Math.max(0, (hpx - 3) / 4)); return t * t * (3 - 2 * t); })(); return (1 - (1 - LOD_DAB.w) * k) * qwPx(hpx); };
++
++test('a far dab is as wide as a man and never thinner than LOD_FAR.minPx pixels (or than the old silhouette-width dab where that is narrower); the whole quad (the old dab) was nearly twice that at 3 px', () => {
++  for (let h = 1.5; h <= 6.99; h += 0.25) { const w = dabW(h); assert.ok(w >= Math.min(LOD_FAR.minPx, oldW(h)) - 1e-9, `${h}: ${w}`);  /* from about 5.7 px the narrower old rule (the baked silhouette's width) is the one in force: unchanged */ assert.ok(w <= oldW(h) + 1e-9, `never wider than the old dab at ${h}`); }
++  assert.ok(Math.abs(dabW(3) - LOD_FAR.minPx) < 1e-9 && oldW(3) > 1.8 * dabW(3), `at 3 px: ${dabW(3)} against ${oldW(3)}`);
++  assert.equal(dabWidthShare(1000), LOD_DAB.w, 'a big quad: the width of the baked silhouette'); assert.equal(dabWidthShare(0.5), 1, 'a quad thinner than minPx is filled whole');
++});
++test('the dab joins the baked view without a jump: its width at the hand-over (7 px) is the old silhouette width, and k never falls as the figure grows', () => {
++  assert.ok(Math.abs(dabKFar(7, qwPx(7)) - 1) < 0.02, 'k at 7 px ' + dabKFar(7, qwPx(7))); assert.ok(Math.abs(dabW(7) - dabFootprint(7, 0.075).w * qwPx(7)) < 0.05 * qwPx(7), 'the same width as before at 7 px: ' + dabW(7) + ' vs ' + dabFootprint(7, 0.075).w * qwPx(7));
++  let prev = -1; for (let h = 1; h <= 7; h += 0.05) { const k = dabKFar(h, qwPx(h)); assert.ok(k >= 0 && k <= 1 + 1e-9, 'k in [0, 1] at ' + h); if (h >= 3) assert.ok(k >= prev - 1e-9, 'k is monotone from 3 px: ' + h); prev = k; }
++  const w = h => dabW(h); for (let h = 3; h < 6.9; h += 0.05) assert.ok(Math.abs(w(h + 0.05) - w(h)) < 0.12, 'no jump of the width at ' + h);
++});
++test('a rank of men 0.55 m apart: at 700 m (2.1 px a metre) the old dabs overlapped by more than half, the new ones do not overlap; at 420 m (3.5 px a metre) a gap of the ground shows between two men', () => {
++  for (const [dist, hpx] of [[700, 2.1 * 1.75], [420, 3.5 * 1.75]]) {
++    const ppm = hpx / 1.75, spacing = 0.55 * ppm, wn = dabW(hpx), wo = oldW(hpx);
++    if (dist === 700) { assert.ok(wo > spacing, `control: the old dab (${wo.toFixed(2)} px) is wider than the spacing (${spacing.toFixed(2)} px) at ${dist} m`); assert.ok(1 - spacing / wo > 0.5, 'and overlaps its neighbour by more than half: ' + (1 - spacing / wo).toFixed(2)); }
++    assert.ok(wn <= spacing + 0.1, `the new dab (${wn.toFixed(2)} px) fits the spacing (${spacing.toFixed(2)} px) at ${dist} m`); assert.ok(wn <= wo + 1e-9, 'never wider than the old dab');
++  }
++  const hpx = 3.5 * 1.75; assert.ok(0.55 * 3.5 - dabW(hpx) > 0.25, 'a gap of ' + (0.55 * 3.5 - dabW(hpx)).toFixed(2) + ' px between the figures of a rank at 420 m');
++});
++test('both ports repeat the one formula: the width share, the k, the head / coat / leg tones and the per-man brightness (GLSL and WGSL carry the same constants, written from lod.mjs)', () => {
++  const k = `(1.0 - min(1.0, max(${LOD_DAB.w.toFixed(3)}, ${LOD_FAR.minPx.toFixed(2)} / max(qw * pxPerM, 0.001)))) / ${(1 - LOD_DAB.w).toFixed(3)}`;
++  assert.ok(IMP_VS.includes(k) && IMP_VS.includes(`max(smoothstep(${LOD_DAB.lowPx.toFixed(1)}, uR.w, hpx * fsc), ${k})`), 'GLSL vertex'); assert.match(IMP_VS, /vF = vec4\(lo \/ 65534\.0, dm, fv, kFar\);/);
++  const tone = `${LOD_FAR.toneBase.toFixed(2)} + ${LOD_FAR.toneSpan.toFixed(2)} * fract(`; assert.ok(IMP_FS.includes(`vQ.y > ${LOD_FAR.head.toFixed(2)} ?`) && IMP_FS.includes(tone + 'vV.w * 11.3 + 0.17)') && IMP_FS.includes(`tone *= ${LOD_FAR.legTone.toFixed(2)}`), 'GLSL fragment');
++  assert.ok(wgsl.includes(`max(smoothstep(${LOD_DAB.lowPx.toFixed(1)}, cfg.dab, hpx * fsc), ${k})`), 'WGSL vertex'); assert.match(wgsl, /o\.f = vec4f\(lo \/ 65534\.0, dm, fv, kFar\);/);
++  assert.ok(wgsl.includes(`if (i.q.y > ${LOD_FAR.head.toFixed(2)}) { mm = `) && wgsl.includes(`${LOD_FAR.toneBase.toFixed(2)} + ${LOD_FAR.toneSpan.toFixed(2)} * fract(i.v.w * 11.3 + 0.17)`) && wgsl.includes(`tone = tone * ${LOD_FAR.legTone.toFixed(2)}`), 'WGSL fragment');
++  assert.ok(fs.readFileSync(new URL('../src/crowd/shaders-wgsl.mjs', import.meta.url), 'utf8').includes('import { LOD_DAB, LOD_FAR }'), 'one source of the constants');
++});
++test('what the dab tones are: tone 1 is a quarter dimmer to a tenth brighter (0.84 to 1.16), the legs darker again; the brightness is the figure\'s own hash, so a rank is not one flat tone and the same man has the same tone every frame', () => {
++  assert.ok(LOD_FAR.toneBase > 0.8 && LOD_FAR.toneBase + LOD_FAR.toneSpan < 1.2 && LOD_FAR.legTone < 1 && LOD_FAR.head > 0.45 && LOD_FAR.head < 0.9);
++  const tone = h => LOD_FAR.toneBase + LOD_FAR.toneSpan * (((h * 11.3 + 0.17) % 1 + 1) % 1); let lo = 9, hi = 0; for (let i = 0; i < 1000; i++) { const t = tone((i * 0.6180339887) % 1); lo = Math.min(lo, t); hi = Math.max(hi, t); } assert.ok(lo >= 0.84 - 1e-9 && hi <= 1.16 + 1e-9 && hi - lo > 0.28, `spread ${lo.toFixed(2)}..${hi.toFixed(2)}`);
++  assert.equal(tone(0.3), tone(0.3), 'a function of the hash alone: nothing of the frame or the pixel');
++});
++test('what did NOT change: the hand-over radii, the 15 percent cross-fade, one instance per figure (no cap, no culling) and the baked views; the old pins stay (crowd-lod.test.mjs)', () => {
++  assert.equal(LOD_FADE.dabPx, 7); assert.deepEqual({ ...LOD_DAB }, { w: 0.21, top: 0.105, bottom: 0.018, lowPx: 3 }); assert.match(IMP_VS, /Pl p = place\(gl_InstanceID, cam\.w\);/); assert.match(IMP_VS, /if \(hpx < 3\.0\) \{ qh = max\(qh, 3\.0 \/ pxPerM\); qw = max\(qw, 1\.7 \/ pxPerM\); cover = clamp\(hpx \/ 3\.0, 0\.12, 1\.0\); \}/, 'the share kept below 3 px is the old one');
++  assert.ok(!/budget|cap\(|culled/i.test(IMP_VS.replace(/\/\/[^\n]*/g, '')), 'no cap or culling in the impostor program');
++});

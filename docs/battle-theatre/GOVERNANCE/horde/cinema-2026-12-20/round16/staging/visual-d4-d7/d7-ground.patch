@@ -1,0 +1,137 @@
+diff --git a/docs/battle-theatre/app/tests/d6-d7-wgsl.mjs b/docs/battle-theatre/app/tests/d6-d7-wgsl.mjs
+new file mode 100644
+index 00000000..75880833
+--- /dev/null
++++ b/docs/battle-theatre/app/tests/d6-d7-wgsl.mjs
+@@ -0,0 +1,21 @@
++// Software-GL review 2026-12-24, D6 and D7 (staged patch visual-d4-d7): the WGSL the patch touches, compiled by the browser's own WebGPU implementation (the software adapter), each with a negative control: the terrain program of the
++// prototype (D7: footprint-weighted detail) and the crowd program of the figure pass (D6: the far dab), assembled exactly as webgpu.mjs and crowd/gpu.mjs assemble them (common(K) + the program).
++// This says the text is valid WGSL for that implementation and nothing about how it looks (a headless capture of the WebGPU canvas is blank on a software adapter).
++//   tools/horde/bench.sh node docs/battle-theatre/app/tests/d6-d7-wgsl.mjs
++import { startServer, launch } from './lib.mjs'; import * as P from '../../render/prototype/src/shaders.mjs'; import * as C from '../src/crowd/shaders-wgsl.mjs';
++const K = { frames: 32, frow: '0.0,0.0,0.0,0.0,0.0,0.0,0.0', hrow: '0.0,0.0,0.0' }, SRC = { terrain: P.terrainWGSL(K), crowd: C.wgsl(P.common(K)) };      // assembled in node (the page has no import map for the crowd's modules)
++const S = await startServer(10798), B = await launch(); const ctx = await B.newContext(), page = await ctx.newPage(); let ok = true;
++try {
++  await page.goto(S.base.replace('app/index.html', 'app/styles.css')).catch(() => { });
++  const r = await page.evaluate(async SRC => {
++    const a = await navigator.gpu.requestAdapter(); if (!a) return { noAdapter: true }; const d = await a.requestDevice();
++    const msgs = async src => { const mod = d.createShaderModule({ code: src }); const info = await mod.getCompilationInfo(); return info.messages.map(x => `${x.type}:${x.lineNum}:${x.message}`); }; const out = {};
++    for (const [name, from, to] of [['terrain', 'let n1 = vnoise(wp.xz * 0.9);', 'let n1 = vnoise(wp.xz * 0.9) + nonsense;'], ['crowd', 'var kFar = 0.0;', 'var kFar = nonsense;']]) {
++      const src = SRC[name]; if (!src.includes(from)) { out[name] = { threw: 'the control anchor is not in the text' }; continue; }
++      let good; try { good = await msgs(src); } catch (e) { out[name] = { threw: String(e).slice(0, 300) }; continue; } out[name] = { good, bad: await msgs(src.replace(from, to)) };
++    }
++    return out;
++  }, SRC);
++  console.log(JSON.stringify(r)); if (r.noAdapter) { console.log('NOT RUN: no WebGPU adapter'); } else for (const [n, v] of Object.entries(r)) { const good = !v.threw && v.good.every(x => !x.startsWith('error')) && v.bad.some(x => x.startsWith('error')); console.log(n, good ? 'ok' : 'FAIL'); ok = ok && good; }
++} catch (e) { console.error(e); ok = false; }
++await ctx.close(); await B.close(); await S.close(); console.log(ok ? 'RESULT ok' : 'RESULT FAIL'); process.exit(ok ? 0 : 1);
+diff --git a/docs/battle-theatre/app/tests/d7-ground.test.mjs b/docs/battle-theatre/app/tests/d7-ground.test.mjs
+new file mode 100644
+index 00000000..0b7aa4bd
+--- /dev/null
++++ b/docs/battle-theatre/app/tests/d7-ground.test.mjs
+@@ -0,0 +1,54 @@
++// Software-GL review 2026-12-24, defect D7 (staged patch visual-d4-d7): the ground that the 1863 cover does not draw (render/prototype/src/webgl2.mjs terrainFS, shaders.mjs terrainWGSL) at a grazing angle and at low sun.
++// Cause found (probes on the frames, `?fx=off` and the ground-cover switch): (1) the aerial base the terrain shows where no cover is drawn is smeared into streaks along the view by its footprint ratio, which the driver's anisotropic filtering
++// has to undo (the sampler asked for a fixed 8); (2) the two octaves of procedural detail added to it (cells of 1.11 m and 0.2 m) were weighted by the distance alone, so at a grazing angle a pixel spans many cells and the octave was white noise at pixel scale
++// (streaks and shimmer) whatever the driver does. The pale lilac-grey blotch of day-mass-ridge is NOT this shader: it stays with the ground cover switched off and goes with the effects switched off (`?fx=off`), it is the effects pass's far-smoke fog
++// (see the review's D7 row).
++// The patch: each octave fades with the pixel's footprint on the ground (dFdx / dpdx of the world position), as a mip map does, in both shader ports; the anisotropy asked for is the driver's maximum up to 16 (GL) and 16 (WebGPU).
++//   node --test docs/battle-theatre/app/tests/d7-ground.test.mjs
++import { execFileSync } from 'node:child_process'; import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import { fileURLToPath } from 'node:url'; import path from 'node:path';
++const HERE = path.dirname(fileURLToPath(import.meta.url)), P = f => fs.readFileSync(path.join(HERE, '../../render/prototype/src', f), 'utf8').replace(/\r\n/g, '\n');
++const GL = P('webgl2.mjs'), WG = P('shaders.mjs'), GP = P('webgpu.mjs');
++const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
++const weight = (fw, cell) => 1 - smooth(0.5, 1.5, fw / cell);         // the shader's w1 (cell 1.11) and w2 (cell 0.2)
++const terrain = s => { const a = Math.max(s.indexOf('const terrainFS'), s.indexOf('export const terrainWGSL')); assert.ok(a >= 0, 'the terrain program is in the file'); return s.slice(a, s.indexOf('`;', s.indexOf('`', a + 30) + 1) + 2); };
++
++test('the weight of an octave: 1 while a pixel is under half a cell, 0 from one and a half cells, smooth and falling between (a mip map for procedural detail)', () => {
++  for (const cell of [1.11, 0.2]) {
++    assert.equal(weight(0.4 * cell, cell), 1); assert.equal(weight(0.5 * cell, cell), 1); assert.equal(weight(1.5 * cell, cell), 0); assert.equal(weight(10 * cell, cell), 0);
++    let prev = 1; for (let k = 0.5; k <= 1.5; k += 0.01) { const w = weight(k * cell, cell); assert.ok(w <= prev + 1e-12, 'monotone at ' + k); assert.ok(Math.abs(w - prev) < 0.03, 'no jump at ' + k); prev = w; }
++  }
++});
++test('what it removes: the amplitude of detail that cannot be resolved. A ground line sampled at one pixel per 0.9 m (a pixel at a grazing angle) carried 0.45 of white noise from the 0.2 m octave; now none, and the 1.11 m octave keeps most of its amplitude', () => {
++  const fw = 0.9; assert.equal(weight(fw, 0.2), 0, 'the fine octave is gone at 0.9 m a pixel'); assert.ok(weight(fw, 1.11) > 0.7, 'the coarse one stays ' + weight(fw, 1.11));
++  // the variance of an octave seen at pixel spacing fw (value noise: one random value per cell, smooth between): with the weight it falls to zero where the old code left it whole (control)
++  const hv = i => { let x = (i * 73856093) >>> 0; x ^= x >>> 13; x = Math.imul(x, 1274126177) >>> 0; return (x ^ (x >>> 16)) / 4294967296; };
++  const vnoise = x => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return hv(i) * (1 - u) + hv(i + 1) * u; }, variance = (cell, fw2, w) => { let m = 0, m2 = 0, n = 4000; for (let k = 0; k < n; k++) { const v = (vnoise((k * fw2 + 17.3) / cell) - 0.5) * 0.45 * w; m += v; m2 += v * v; } m /= n; return m2 / n - m * m; };
++  const old = variance(0.2, 0.9, 1), now = variance(0.2, 0.9, weight(0.9, 0.2)); assert.ok(old > 0.004, 'control: the old octave still carried variance ' + old); assert.equal(now, 0, 'the filtered octave carries none');
++  const near = variance(0.2, 0.05, weight(0.05, 0.2)), nearOld = variance(0.2, 0.05, 1); assert.ok(Math.abs(near - nearOld) < 1e-12, 'close to the ground (5 cm a pixel) nothing changes');
++});
++test('the GLSL and the WGSL terrain programs repeat one formula: the footprint is the larger of |dFdx| and |dFdy| of the ground position, the cells are 1.11 m and 0.2 m, the fade is smoothstep(0.5, 1.5, footprint / cell), both octaves are weighted', () => {
++  const g = terrain(GL), w = terrain(WG);
++  assert.ok(g.includes('vec2 fpw = max(abs(dFdx(wp.xz)), abs(dFdy(wp.xz))); float fw = max(fpw.x, fpw.y), w1 = 1.0 - smoothstep(0.5, 1.5, fw / 1.11), w2 = 1.0 - smoothstep(0.5, 1.5, fw / 0.2);'), 'GLSL weights');
++  assert.ok(g.includes('(n1 - 0.5) * 0.5 * w1 + (n2 - 0.5) * 0.45 * w2'), 'GLSL uses them');
++  assert.ok(w.includes('let fpw = max(abs(dpdx(wp.xz)), abs(dpdy(wp.xz))); let fw = max(fpw.x, fpw.y); let w1 = 1.0 - smoothstep(0.5, 1.5, fw / 1.11); let w2 = 1.0 - smoothstep(0.5, 1.5, fw / 0.2);'), 'WGSL weights');
++  assert.ok(w.includes('(n1 - 0.5) * 0.5 * w1 + (n2 - 0.5) * 0.45 * w2'), 'WGSL uses them');
++  assert.ok(g.includes('vnoise(wp.xz * 0.9)') && g.includes('vnoise(wp.xz * 5.0)') && w.includes('vnoise(wp.xz * 0.9)') && w.includes('vnoise(wp.xz * 5.0)'), '1/0.9 = 1.11 m and 1/5 = 0.2 m are the octaves\' own cells');
++  assert.ok(g.includes('near * ((n1') && w.includes('near * ((n1'), 'still faded by distance too (the old rule is kept, the footprint is added)'); assert.ok(g.includes('float near = 1.0 - smoothstep(10.0, 220.0, dist)') && w.includes('let near = 1.0 - smoothstep(10.0, 220.0, dist)'));
++});
++test('the derivatives are taken where the whole quad runs the same code (WGSL needs uniform control flow): in the body of the fragment function, before any branch', () => {
++  const w = terrain(WG), i = w.indexOf('dpdx(wp.xz)'), fn = w.indexOf('@fragment fn fs'); assert.ok(fn > 0 && i > fn); assert.ok(!/\bif\s*\(/.test(w.slice(fn, i)), 'no branch before the derivative');
++});
++test('anisotropy: the aerial asks for the driver\'s maximum up to 16 (it was a fixed 8), the WebGPU sampler for 16; the extension is still optional (no extension: nothing is set, as before)', () => {
++  assert.ok(GL.includes("const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(16, gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT) || 8));"), 'GL');
++  assert.ok(GP.includes("addressModeU: 'repeat', addressModeV: 'repeat', maxAnisotropy: 16 }"), 'WebGPU'); assert.ok(!GL.includes('MAX_ANISOTROPY_EXT, 8)'), 'control: the fixed 8 is gone');
++  // WebGPU requires every filter of an anisotropic sampler to be linear: the wrap sampler's are
++  const m = /wrap: this\.dev\.createSampler\(\{([^}]*)\}\)/.exec(GP); assert.ok(m && /magFilter: 'linear'/.test(m[1]) && /minFilter: 'linear'/.test(m[1]) && /mipmapFilter: 'linear'/.test(m[1]), 'all linear');
++});
++test('nothing else of the terrain program changed: the aerial lookup, the normal from the height field, the light, the fog (the diff of the program is the two lines above)', () => {
++  const g = terrain(GL); for (const t of ['texture(uAerial, uv).rgb', 'float e = 3.0;', 'vec3 col = lit(alb * vec3(1.0, 1.02, 0.95), 0.9, 0.0, N, wp, shadowAt(wp), 1.0); o = vec4(fogged(col, wp), 1.0);']) assert.ok(g.includes(t), t);
++  const w = terrain(WG); for (const t of ['textureSample(aerialTex, wrapS, uv).rgb', 'let e = 3.0;', 'var col = lit(alb * vec3f(1.0, 1.02, 0.95), 0.9, 0.0, N, wp, sh, 1.0);']) assert.ok(w.includes(t), t);
++});
++test('the three render files the patch touches parse as modules (a first version put a // comment in the middle of the aerial line and swallowed the rest of it: the strings above were right and the theatre did not start)', () => {
++  for (const f of ['webgl2.mjs', 'shaders.mjs', 'webgpu.mjs']) execFileSync(process.execPath, ['--check', path.join(HERE, '../../render/prototype/src', f)], { stdio: 'pipe' });
++  assert.match(GL, /MAX_TEXTURE_MAX_ANISOTROPY_EXT\) \|\| 8\)\);\/\* D7: [^\n]*\*\/ this\.t\.aerial = t;/, 'the code after the anisotropy line is still on the line, not in a comment');
++});
+diff --git a/docs/battle-theatre/render/prototype/src/shaders.mjs b/docs/battle-theatre/render/prototype/src/shaders.mjs
+index bd732c6d..d35d0920 100644
+--- a/docs/battle-theatre/render/prototype/src/shaders.mjs
++++ b/docs/battle-theatre/render/prototype/src/shaders.mjs
+@@ -116,7 +116,8 @@ fn vnoise(p: vec2f) -> f32 { let i = floor(p); let f = fract(p); let u = f * f *
+   let wp = in.wp; let uv = vec2f(wp.x / F.terr.x + 0.5, wp.z / F.terr.y + 0.5);
+   var alb = textureSample(aerialTex, wrapS, uv).rgb;
+   let dist = length(wp - F.cam.xyz); let near = 1.0 - smoothstep(10.0, 220.0, dist);
+-  let n1 = vnoise(wp.xz * 0.9); let n2 = vnoise(wp.xz * 5.0); alb = alb * (1.0 + near * ((n1 - 0.5) * 0.5 + (n2 - 0.5) * 0.45));
++  let fpw = max(abs(dpdx(wp.xz)), abs(dpdy(wp.xz))); let fw = max(fpw.x, fpw.y); let w1 = 1.0 - smoothstep(0.5, 1.5, fw / 1.11); let w2 = 1.0 - smoothstep(0.5, 1.5, fw / 0.2);      // software-GL review 2026-12-24 (D7): an octave of the ground's detail fades out as the pixel grows past its cell (the same as the GLSL terrain program)
++  let n1 = vnoise(wp.xz * 0.9); let n2 = vnoise(wp.xz * 5.0); alb = alb * (1.0 + near * ((n1 - 0.5) * 0.5 * w1 + (n2 - 0.5) * 0.45 * w2));
+   let e = 3.0; let hx = hAt(wp.x + e, wp.z) - hAt(wp.x - e, wp.z); let hz = hAt(wp.x, wp.z + e) - hAt(wp.x, wp.z - e);
+   let N = normalize(vec3f(-hx, 2.0 * e, -hz));
+   let sh = shadowAt(wp);
+diff --git a/docs/battle-theatre/render/prototype/src/webgl2.mjs b/docs/battle-theatre/render/prototype/src/webgl2.mjs
+index 2a79a67f..e8200798 100644
+--- a/docs/battle-theatre/render/prototype/src/webgl2.mjs
++++ b/docs/battle-theatre/render/prototype/src/webgl2.mjs
+@@ -70,7 +70,8 @@ const terrainFS = `in vec3 vWp; out vec4 o;
+ float vnoise(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f); uvec2 ii = uvec2(ivec2(i) + ivec2(4096));
+   float a = hsh((ii.x * 73856093u) ^ (ii.y * 19349663u)); float b = hsh(((ii.x + 1u) * 73856093u) ^ (ii.y * 19349663u)); float c = hsh((ii.x * 73856093u) ^ ((ii.y + 1u) * 19349663u)); float d = hsh(((ii.x + 1u) * 73856093u) ^ ((ii.y + 1u) * 19349663u)); return mix(mix(a, b, u.x), mix(c, d, u.x), u.y); }
+ void main() { vec3 wp = vWp; vec2 uv = vec2(wp.x / terr.x + 0.5, wp.z / terr.y + 0.5); vec3 alb = texture(uAerial, uv).rgb; float dist = length(wp - cam.xyz); float near = 1.0 - smoothstep(10.0, 220.0, dist);
+-  float n1 = vnoise(wp.xz * 0.9); float n2 = vnoise(wp.xz * 5.0); alb = alb * (1.0 + near * ((n1 - 0.5) * 0.5 + (n2 - 0.5) * 0.45));
++  vec2 fpw = max(abs(dFdx(wp.xz)), abs(dFdy(wp.xz))); float fw = max(fpw.x, fpw.y), w1 = 1.0 - smoothstep(0.5, 1.5, fw / 1.11), w2 = 1.0 - smoothstep(0.5, 1.5, fw / 0.2);      // software-GL review 2026-12-24 (D7): an octave of the ground's detail fades out as the pixel grows past its cell (1.11 m and 0.2 m), the way a mip map does: at a grazing angle or a distance it was white noise at pixel scale (streaks and shimmer), whatever the driver's texture filtering
++  float n1 = vnoise(wp.xz * 0.9); float n2 = vnoise(wp.xz * 5.0); alb = alb * (1.0 + near * ((n1 - 0.5) * 0.5 * w1 + (n2 - 0.5) * 0.45 * w2));
+   float e = 3.0; float hx = hAt(wp.x + e, wp.z) - hAt(wp.x - e, wp.z); float hz = hAt(wp.x, wp.z + e) - hAt(wp.x, wp.z - e); vec3 N = normalize(vec3(-hx, 2.0 * e, -hz));
+   vec3 col = lit(alb * vec3(1.0, 1.02, 0.95), 0.9, 0.0, N, wp, shadowAt(wp), 1.0); o = vec4(fogged(col, wp), 1.0); }`;
+ const skyVS = `out vec2 vN; void main() { vec2 p = vec2((gl_VertexID == 1) ? 3.0 : -1.0, (gl_VertexID == 2) ? 3.0 : -1.0); vN = p; gl_Position = vec4(p, 0.9999, 1.0); }`;
+@@ -193,7 +194,7 @@ export class GLRenderer {
+     // aerial with mips
+     { const base = o.base || './'; const blob = await (await fetch(base + 'data/aerial.jpg')).blob(); const bmp = await createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+       gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, bmp); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT); const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8); this.t.aerial = t; this.track('textures', 'aerial srgb+mips', bmp.width * bmp.height * 4 * 4 / 3); }
++      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT); const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(16, gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT) || 8));/* D7: the most the driver gives (to 16), not a fixed 8: at low sun the ground is seen at 5 to 10 degrees and the aerial smears into streaks by the ratio of its footprint */ this.t.aerial = t; this.track('textures', 'aerial srgb+mips', bmp.width * bmp.height * 4 * 4 / 3); }
+     // shadow maps
+     this.t.sh = [0, 1].map(() => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT32F, o.shadowSize, o.shadowSize); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LESS); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); this.track('textures', 'shadow maps 2x', o.shadowSize * o.shadowSize * 4); return t; });
+     this.fbSh = this.t.sh.map(t => { const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, t, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); return f; });
+diff --git a/docs/battle-theatre/render/prototype/src/webgpu.mjs b/docs/battle-theatre/render/prototype/src/webgpu.mjs
+index 98df7fc4..536c0cda 100644
+--- a/docs/battle-theatre/render/prototype/src/webgpu.mjs
++++ b/docs/battle-theatre/render/prototype/src/webgpu.mjs
+@@ -61,7 +61,7 @@ export class GPURenderer {
+     this.impO = { foot: { views: 8, frames: 8, cw: 32, ch: 48, W: sf.W, H: sf.H, qh: 2.03, qw: 1.354, midy: 1.0, nclips: 7 }, mnt: { views: 8, frames: 8, cw: 64, ch: 64, W: sh.W, H: sh.H, qh: 2.81, qw: 2.81, midy: 1.35, nclips: 3 } };
+     this.shadowTex = this.dev.createTexture({ size: [o.shadowSize, o.shadowSize, 2], format: 'depth32float', usage: TU.RENDER_ATTACHMENT | TU.TEXTURE_BINDING }); this.track('textures', 'shadow maps 2x', o.shadowSize * o.shadowSize * 4 * 2);
+     this.shadowViews = [0, 1].map(i => this.shadowTex.createView({ dimension: '2d', baseArrayLayer: i, arrayLayerCount: 1 })); this.shadowArr = this.shadowTex.createView({ dimension: '2d-array' });
+-    this.samplers = { clamp: this.dev.createSampler({ magFilter: 'linear', minFilter: 'linear', addressModeU: 'clamp-to-edge', addressModeV: 'clamp-to-edge' }), wrap: this.dev.createSampler({ magFilter: 'linear', minFilter: 'linear', mipmapFilter: 'linear', addressModeU: 'repeat', addressModeV: 'repeat', maxAnisotropy: 8 }), cmp: this.dev.createSampler({ compare: 'less', magFilter: 'linear', minFilter: 'linear' }) };
++    this.samplers = { clamp: this.dev.createSampler({ magFilter: 'linear', minFilter: 'linear', addressModeU: 'clamp-to-edge', addressModeV: 'clamp-to-edge' }), wrap: this.dev.createSampler({ magFilter: 'linear', minFilter: 'linear', mipmapFilter: 'linear', addressModeU: 'repeat', addressModeV: 'repeat', maxAnisotropy: 16 }), cmp: this.dev.createSampler({ compare: 'less', magFilter: 'linear', minFilter: 'linear' }) };
+     this.evB = this.buf('events', 4096 * 32, S); this.fx = new FX(w);
+     this.buildPipelines(); this.makeBindGroups(); this.resize(this.canvas.width, this.canvas.height);
+     this.qs = this.hasTS ? this.dev.createQuerySet({ type: 'timestamp', count: 12 }) : null; this.qResolve = this.hasTS ? this.dev.createBuffer({ size: 96, usage: U.QUERY_RESOLVE | U.COPY_SRC }) : null;

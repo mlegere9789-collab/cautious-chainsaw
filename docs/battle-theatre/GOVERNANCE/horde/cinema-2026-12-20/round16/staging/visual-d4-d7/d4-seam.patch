@@ -1,0 +1,292 @@
+diff --git a/docs/battle-theatre/app/src/ext/vegetation/coverage.mjs b/docs/battle-theatre/app/src/ext/vegetation/coverage.mjs
+index 87ce9ea5..16b81a7a 100644
+--- a/docs/battle-theatre/app/src/ext/vegetation/coverage.mjs
++++ b/docs/battle-theatre/app/src/ext/vegetation/coverage.mjs
+@@ -3,6 +3,7 @@
+ // feather into each other, only the outer edge of the cover does), 4 m cells, blurred by three box passes of one cell (about 12 m); the outline is where the blurred coverage is one half. Nothing outside an outline is ever drawn, no colour, state or outline is changed,
+ // and the tier overlay (which paints the polygons in the colour of their tier) turns the feather off. Plausible-procedural, marked in the layer's notice.
+ import { clamp } from './model.mjs';
++import { LAYER } from './mesh.mjs';
+ export const FEATHER = Object.freeze({ cell: 4, passes: 3, radius: 1, edge0: 0.5, edge1: 0.95, classes: Object.freeze(['field', 'wheatfield', 'cleared', 'marsh', 'boulder', 'yard', 'orchard', 'scatter', 'woods']) });
+ /** the shader's smoothstep(edge0, edge1, cov), cov in 0..1 */
+ export function featherAlpha(cov) { const t = clamp((cov - FEATHER.edge0) / (FEATHER.edge1 - FEATHER.edge0), 0, 1); return t * t * (3 - 2 * t); }
+@@ -29,3 +30,39 @@ export function buildCoverage(model, project, ground, o = FEATHER) {
+   for (let i = 0; i < tex.length; i++) tex[i] = Math.round(a[i]);
+   return { tex, nx, nz, x0, z0, W, H, cell };
+ }
++
++// Software-GL review 2026-12-24, defect D4 (the "seams between two grounds" that DEC-CIN10-7 left hard: "a blend there would need the neighbour's colour: a per-unit mask is the next step"). This is that mask: a raster of WHICH ground-cover unit
++// stands on top at each cell (the unit's index + 1 in model.units, 0 where nothing is drawn), the same cell as the coverage raster. The decal program reads the units round a fragment from it and takes their colour from the state texture it
++// already reads, so a fragment near the seam of two grounds blends toward its neighbour's colour (a plain colour mix over about 8 m each side of the outline; no outline, colour, state or area of the data changes, and the tier overlay still paints exactly).
++// Which unit is on top is the draw order of buildDecals: the higher layer (mesh.mjs LAYER), then the later unit. The decal mesh is the unit's FIRST ring (holes are not cut out of it: mesh.mjs), so the raster is the first ring too.
++export const SEAM = Object.freeze({ cell: 4, near: 3.5, far: 8, maxShare: 0.5, skipBeyond: 1500 });
++/** { tex: Uint16Array(nx * nz) (unit index + 1, 0 = none), nx, nz, x0, z0, W, H, cell } */
++export function buildGroundIds(model, project, ground, o = SEAM) {
++  const cell = o.cell, W = ground.W, H = ground.H, nx = Math.ceil(W / cell), nz = Math.ceil(H / cell), x0 = -W / 2, z0 = -H / 2, tex = new Uint16Array(nx * nz), top = new Int16Array(nx * nz).fill(-1);
++  const U = model.units; if (U.length >= 65535) throw new RangeError('buildGroundIds: more units than a 16-bit id holds');
++  for (let ui = 0; ui < U.length; ui++) {
++    const u = U[ui]; if (!u.rings || !u.rings.length) continue; const r = u.rings[0], n = r.length / 2; if (n < 3) continue; const layer = LAYER[u.cls] ?? 0, edges = []; let zmin = 1e18, zmax = -1e18; const P = [];
++    for (let i = 0; i < r.length; i += 2) P.push(project(r[i], r[i + 1]));
++    for (let i = 0; i < n; i++) { const A = P[i], B = P[(i + 1) % n]; if (A[1] === B[1]) continue; edges.push(A[1] < B[1] ? [A[0], A[1], B[0], B[1]] : [B[0], B[1], A[0], A[1]]); zmin = Math.min(zmin, A[1], B[1]); zmax = Math.max(zmax, A[1], B[1]); }
++    if (!edges.length) continue;
++    const j0 = clamp(Math.floor((zmin - z0) / cell), 0, nz - 1), j1 = clamp(Math.floor((zmax - z0) / cell), 0, nz - 1);
++    for (let j = j0; j <= j1; j++) {
++      const z = z0 + (j + 0.5) * cell, xs = []; for (const [ax, az, bx, bz] of edges) if (z >= az && z < bz) xs.push(ax + (bx - ax) * (z - az) / (bz - az)); if (xs.length < 2) continue; xs.sort((a, b) => a - b);
++      for (let k = 0; k + 1 < xs.length; k += 2) { const i0 = clamp(Math.ceil((xs[k] - x0) / cell - 0.5), 0, nx), i1 = clamp(Math.floor((xs[k + 1] - x0) / cell - 0.5), -1, nx - 1); for (let i = i0; i <= i1; i++) { const q = j * nx + i; if (layer >= top[q]) { top[q] = layer; tex[q] = ui + 1; } } }
++    }
++  }
++  return { tex, nx, nz, x0, z0, W, H, cell };
++}
++/**
++ * The share of its neighbourhood that belongs to OTHER grounds, as the shader takes it: 8 taps on a ring of SEAM.far metres (weight 1/2 each) and 8 on a ring of SEAM.near (weight 1), over their total weight 12; the fragment's colour is
++ * mixed toward the mean colour of those neighbours by min(share, SEAM.maxShare), so it is 1/2 on the outline between two grounds (the colour is continuous across it) and 0 farther than SEAM.far from every other ground. Pure: the same
++ * arithmetic as DECAL_FS (tests/d4-seam.test.mjs pins the text and the numbers). ids: the raster of buildGroundIds; (x, z) the fragment; own: its unit index.
++ */
++export function seamShare(ids, x, z, own, o = SEAM) {
++  let cnt = 0, tot = 0, other = 0;
++  for (const [R, wt] of [[o.far, 0.5], [o.near, 1]]) for (let k = 0; k < 8; k++) {
++    const a = k * Math.PI / 4 + Math.PI / 8, tx = x + Math.cos(a) * R, tz = z + Math.sin(a) * R, i = clamp(Math.floor((tx - ids.x0) / ids.cell), 0, ids.nx - 1), j = clamp(Math.floor((tz - ids.z0) / ids.cell), 0, ids.nz - 1), id = ids.tex[j * ids.nx + i] - 1;
++    tot += wt; if (id >= 0 && id !== own) { cnt += wt; other++; }
++  }
++  return { share: cnt / tot, mix: Math.min(cnt / tot, o.maxShare), other };
++}
+diff --git a/docs/battle-theatre/app/src/ext/vegetation/gl.mjs b/docs/battle-theatre/app/src/ext/vegetation/gl.mjs
+index 5cf32c0e..ff85358f 100644
+--- a/docs/battle-theatre/app/src/ext/vegetation/gl.mjs
++++ b/docs/battle-theatre/app/src/ext/vegetation/gl.mjs
+@@ -5,11 +5,12 @@
+ import { buildApron } from './apron.mjs';
+ import { LAYER, CHUNK_M, TREE_STRIDE, selectChunks } from './mesh.mjs';
+ import { stateAt, sceneMinute } from './model.mjs';
++import { SEAM } from './coverage.mjs';
+ import { SHELL, SHELL_VS, SHELL_FS, buildShellChunks, refineChunk, selectShellChunks, ChunkCache } from './shell.mjs';
+ import { perspective, lookAt, mul, frustumPlanes, sphereInFrustum } from '../../../../render/prototype/src/math.mjs';
+ 
+ export const STATE_TEX_W = 1024;
+-let TEX_STATE = 28, TEX_VISIT = 29, TEX_COV = 27;               // texture units: above the renderer's own (0 to 15), the weather's (12 to 15) and the crowd's (16 to 23); lowered to the last two a small driver offers
++let TEX_STATE = 28, TEX_VISIT = 29, TEX_COV = 27, TEX_IDS = 26;               // texture units: above the renderer's own (0 to 15), the weather's (12 to 15) and the crowd's (16 to 23); lowered to the last two a small driver offers
+ export const CROPCODE = { forest_floor: 0, wheat: 1, rye: 2, barley: 3, oats: 4, corn: 5, hay: 6, pasture: 7, open_rock: 8, marsh: 9, rock: 10 };
+ export const STAGECODE = { being_cut: 1, cut_shocked: 2, stubble: 3, mown: 4, hay_stubble: 5, plowed: 6, winter_grain_sprouts: 7, corn_stubble: 8, dormant_grass: 9, dormant_marsh: 9, rock: 10, shaded_litter: 11, leaf_litter: 11 };
+ const TIERCODE = { documented: 0, inferred: 1, 'plausible-procedural': 2, 'open gap': 3 };
+@@ -109,8 +110,19 @@ void main() {
+ }`;
+ 
+ const DECAL_FS = /* glsl */`
+-uniform sampler2D uVisit; uniform float uT; uniform vec4 uGrid; uniform float uOverlay; uniform float uVisitOn; uniform vec3 uTierCol[4]; uniform sampler2D uCov; uniform vec4 uCovG;
++uniform sampler2D uVisit; uniform float uT; uniform vec4 uGrid; uniform float uOverlay; uniform float uVisitOn; uniform vec3 uTierCol[4]; uniform sampler2D uCov; uniform vec4 uCovG; uniform highp usampler2D uIds; uniform vec4 uIdG;
+ in vec3 vWp; flat in float vU; out vec4 o;
++// software-GL review 2026-12-24, D4: the colour a unit's ground has seen from this far (a wood is its canopy beyond 70 m), and the colour of the grounds round a fragment (coverage.mjs buildGroundIds / seamShare: the same taps and weights)
++vec3 groundAlb(int u, float dist) { vec4 s0 = stx(u, 0); vec3 a = s2l(s0.rgb); if (int(s0.w + 0.5) == 0) a = mix(a, s2l(stx(u, 3).yzw), 0.9 * smoothstep(70.0, 520.0, dist)); return a; }
++vec3 seamAlb(int u, vec2 xz, float dist, vec3 own) {
++  if (uIdG.z <= 0.0 || uOverlay > 0.5 || dist > ${SEAM.skipBeyond.toFixed(1)}) return own;
++  ivec2 sz = textureSize(uIds, 0); vec3 acc = vec3(0.0); float cnt = 0.0;
++  for (int r = 0; r < 2; r++) { float R = r == 0 ? ${SEAM.far.toFixed(1)} : ${SEAM.near.toFixed(1)}, wt = r == 0 ? 0.5 : 1.0;
++    for (int k = 0; k < 8; k++) { float an = float(k) * 0.7853982 + 0.3926991; ivec2 c = clamp(ivec2(floor((xz + vec2(cos(an), sin(an)) * R - uIdG.xy) * uIdG.z)), ivec2(0), sz - 1); int n = int(texelFetch(uIds, c, 0).r) - 1;
++      if (n >= 0 && n != u) { acc += groundAlb(n, dist) * wt; cnt += wt; } } }
++  if (cnt <= 0.0) return own;
++  return mix(own, acc / cnt, min(cnt / 12.0, ${SEAM.maxShare.toFixed(2)}));
++}
+ void main() {
+   // round 10 (DEC-CIN10-7, gap G6): the feather of the cover (coverage.mjs): inside the outline, opacity 0 at the outline to 1 about 10 m in; the tier overlay paints the polygons exactly; presentation only
+   float a = 1.0; if (uCovG.z > 0.0) { float cov = texture(uCov, (vWp.xz - uCovG.xy) * uCovG.zw).r; a = smoothstep(0.50, 0.95, cov); } if (uOverlay > 0.5) a = 1.0; if (a < 0.01) discard;
+@@ -121,6 +133,7 @@ void main() {
+   vec2 xz = vWp.xz; float dist = length(vWp - cam.xyz);
+   vec3 alb = s2l(s0.rgb);
+   if (crop == 0) alb = mix(alb, s2l(s3.yzw), 0.9 * smoothstep(70.0, 520.0, dist));      // seen from far off, a wood is its canopy (in winter its bare crowns), not its floor; close to, the floor
++  alb = seamAlb(u, xz, dist, alb);      // round 17 (DEC-CIN16-VISUAL-1, D4): near the seam of two grounds the colour goes over to the neighbour's: no hard line between a woodlot floor and a field
+   float n1 = vn2(xz * 0.045), n2 = vn2(xz * 0.31), n3 = vn2(xz * 1.9), n4 = vn2(xz * 7.3);
+   bool ground = crop >= 1 && crop <= 7;
+   float trV = (uVisitOn > 0.5 && ground) ? visitSoft(uVisit, uGrid, uT, xz) : 0.0;
+@@ -384,7 +397,7 @@ export class VegGL {
+   constructor(host, model, decals, trees, opts = {}) {
+     this.host = host; this.R = host.R; this.gl = host.R.gl; this.model = model; this.decals = decals; this.trees = trees; this.dead = false; this.stats = { decalTris: decals.triangles, trees: trees.n, treesDrawn: 0, chunksNear: 0, chunksFar: 0, stateWrites: 0 };
+     const gl = this.gl, R = this.R; this.wind = { dirX: 0, dirZ: 0, speed: 0, t: 0, share: 0 }; this.on = { ground: true, trees: true, overlay: false, visit: true, shell: false, feather: true, apron: true }; this.ground = opts.ground || null; this.shell = null; this.shellWhy = '';
+-    const units = gl.getParameter(gl.MAX_COMBINED_TEXTURE_IMAGE_UNITS); if (units < 30) { TEX_STATE = units - 3; TEX_VISIT = units - 2; TEX_COV = units - 4; } else { TEX_STATE = 28; TEX_VISIT = 29; TEX_COV = 27; }
++    const units = gl.getParameter(gl.MAX_COMBINED_TEXTURE_IMAGE_UNITS); if (units < 30) { TEX_STATE = units - 3; TEX_VISIT = units - 2; TEX_COV = units - 4; TEX_IDS = units - 5; } else { TEX_STATE = 28; TEX_VISIT = 29; TEX_COV = 27; TEX_IDS = 26; }
+     const H = COMMON, made = [];
+     try {
+       const mk = (name, vs, fs) => { const p = R.prog(name, vs, fs); made.push(p); return p; };
+@@ -398,8 +411,8 @@ export class VegGL {
+     }
+     const set = (p, f) => { gl.useProgram(p); f(p); };
+     for (const k of ['decal', 'tree', 'shadow']) set(this.P[k], p => { const l = gl.getUniformLocation(p, 'uVegState'); if (l) gl.uniform1i(l, TEX_STATE); });
+-    set(this.P.decal, p => { const l = gl.getUniformLocation(p, 'uVisit'); if (l) gl.uniform1i(l, TEX_VISIT); const c = gl.getUniformLocation(p, 'uCov'); if (c) gl.uniform1i(c, TEX_COV); });
+-    this.U = { decal: Object.fromEntries(['uT', 'uGrid', 'uOverlay', 'uVisitOn', 'uTierCol', 'uCovG'].map(n => [n, gl.getUniformLocation(this.P.decal, n)])), tree: Object.fromEntries(['uFar', 'uTrunk', 'uSpA', 'uSpB', 'uSpC', 'uWind', 'uSway', 'uReveal', 'uNearBranch'].map(n => [n, gl.getUniformLocation(this.P.tree, n)])), shadow: Object.fromEntries(['uFar', 'uTrunk', 'uSpC', 'uWind', 'uSway', 'uNearBranch', 'uReveal'].map(n => [n, gl.getUniformLocation(this.P.shadow, n)])) };
++    set(this.P.decal, p => { const l = gl.getUniformLocation(p, 'uVisit'); if (l) gl.uniform1i(l, TEX_VISIT); const c = gl.getUniformLocation(p, 'uCov'); if (c) gl.uniform1i(c, TEX_COV); const d = gl.getUniformLocation(p, 'uIds'); if (d) gl.uniform1i(d, TEX_IDS); });
++    this.U = { decal: Object.fromEntries(['uT', 'uGrid', 'uOverlay', 'uVisitOn', 'uTierCol', 'uCovG', 'uIdG'].map(n => [n, gl.getUniformLocation(this.P.decal, n)])), tree: Object.fromEntries(['uFar', 'uTrunk', 'uSpA', 'uSpB', 'uSpC', 'uWind', 'uSway', 'uReveal', 'uNearBranch'].map(n => [n, gl.getUniformLocation(this.P.tree, n)])), shadow: Object.fromEntries(['uFar', 'uTrunk', 'uSpC', 'uWind', 'uSway', 'uNearBranch', 'uReveal'].map(n => [n, gl.getUniformLocation(this.P.shadow, n)])) };
+     const buf = (target, data, usage = gl.STATIC_DRAW) => { const b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, data, usage); return b; };
+     this.mem = 0;
+     // ground cover
+@@ -421,7 +434,7 @@ export class VegGL {
+     this.tex = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + TEX_STATE); gl.bindTexture(gl.TEXTURE_2D, this.tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, STATE_TEX_W, this.rows);
+     for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
+     this.mem += this.stateBuf.byteLength;
+-    this.visitTex = null; this.grid = null; this.tq = null; this.choicesKey = null; this.cov = opts.coverage || null; this.covTex = null; if (this.cov) this._makeCoverage();
++    this.visitTex = null; this.grid = null; this.tq = null; this.choicesKey = null; this.cov = opts.coverage || null; this.covTex = null; if (this.cov) this._makeCoverage(); this.ids = opts.groundIds || null; this.idsTex = null; if (this.ids) this._makeIds();
+     this.spA = new Float32Array(24 * 3); this.spB = new Float32Array(24 * 3); this.spC = new Float32Array(24 * 3); model.speciesList.forEach((n, i) => this.spC.set(SPECIES_LOOK[n] || DEFAULT_LOOK, i * 3)); const lin = c => c.map(v => Math.pow(Math.max(0, v), 2.2)); model.speciesList.forEach((n, i) => { const c = model.species[n].color; this.spA.set(lin(c[0]), i * 3); this.spB.set(lin(c[1]), i * 3); });
+     this.tierCol = new Float32Array([0.30, 0.78, 0.38, 0.95, 0.72, 0.18, 0.62, 0.36, 0.86, 0.60, 0.60, 0.60].map(v => Math.pow(v, 2.2)));
+     // the colour of a woodlot seen from above: the mean of its species' mid colours (the data's shares), sRGB; the leaf cover mixes it with bare crowns at each time
+@@ -460,6 +473,13 @@ export class VegGL {
+     unpackPlain(gl); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, c.nx, c.nz, gl.RED, gl.UNSIGNED_BYTE, c.tex); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.activeTexture(gl.TEXTURE0); this.mem += c.tex.byteLength;
+   }
+ 
++  /** software-GL review 2026-12-24, D4 (coverage.mjs buildGroundIds): which ground is on top at each 4 m cell, R16UI, nearest, on its own unit; the decal program reads the grounds round a fragment from it to blend a seam toward the neighbour's colour */
++  _makeIds() {
++    const gl = this.gl, d = this.ids; this.idsTex = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + TEX_IDS); gl.bindTexture(gl.TEXTURE_2D, this.idsTex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.R16UI, d.nx, d.nz);
++    for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
++    unpackPlain(gl); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, d.nx, d.nz, gl.RED_INTEGER, gl.UNSIGNED_SHORT, d.tex); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.activeTexture(gl.TEXTURE0); this.mem += d.tex.byteLength;
++  }
++
+   /** the table of first visits (grid from plan.mjs): uploaded whole when the plan is done (or on a refresh while it runs) */
+   setVisit(grid) {
+     const gl = this.gl; this.grid = grid;
+@@ -530,6 +550,7 @@ export class VegGL {
+       const P = this.P.decal, U = this.U.decal; gl.useProgram(P); gl.uniform1f(U.uT, tMin); gl.uniform1f(U.uOverlay, o.overlay ? 1 : 0); gl.uniform1f(U.uVisitOn, o.visit && this.grid ? 1 : 0); gl.uniform3fv(U.uTierCol, this.tierCol);
+       const g = this.grid; gl.uniform4f(U.uGrid, g ? g.x0 : 0, g ? g.z0 : 0, g ? 1 / (g.nx * g.cell) : 1, g ? 1 / (g.nz * g.cell) : 1);
+       const cv = this.cov && this.covTex && this.on.feather !== false ? this.cov : null; if (cv) { gl.activeTexture(gl.TEXTURE0 + TEX_COV); gl.bindTexture(gl.TEXTURE_2D, this.covTex); gl.uniform4f(U.uCovG, cv.x0, cv.z0, 1 / cv.W, 1 / cv.H); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); } else gl.uniform4f(U.uCovG, 0, 0, 0, 0);
++      const sm = this.ids && this.idsTex && this.on.feather !== false && !o.overlay ? this.ids : null; if (sm) { gl.activeTexture(gl.TEXTURE0 + TEX_IDS); gl.bindTexture(gl.TEXTURE_2D, this.idsTex); gl.uniform4f(U.uIdG, sm.x0, sm.z0, 1 / sm.cell, 1); } else gl.uniform4f(U.uIdG, 0, 0, 0, 0);       // the seam blend goes with the feather switch and is off while the tier overlay paints the polygons exactly
+       gl.bindVertexArray(this.V.decal); gl.drawArrays(gl.TRIANGLES, 0, this.decals.triangles * 3); if (cv) gl.disable(gl.BLEND);
+       if (o.shell && this.shell && !o.overlay) this._drawShell(gl, cam, tMin);       // the standing crop near the camera, over the ground cover (not while the tier overlay paints the ground)
+     }
+diff --git a/docs/battle-theatre/app/src/ext/vegetation/index.mjs b/docs/battle-theatre/app/src/ext/vegetation/index.mjs
+index 4df790c5..725e69d5 100644
+--- a/docs/battle-theatre/app/src/ext/vegetation/index.mjs
++++ b/docs/battle-theatre/app/src/ext/vegetation/index.mjs
+@@ -6,7 +6,7 @@
+ import { APRON_NOTICE } from './apron.mjs';
+ import { VegModel, stateAt, checkVegetation, scenarioOption, isoMin, minToIso, TIERS, weakest, SEASON_SPLIT, sceneMinute } from './model.mjs';
+ import { buildDecals, buildTrees, LAYER } from './mesh.mjs';
+-import { buildCoverage } from './coverage.mjs';
++import { buildCoverage, buildGroundIds } from './coverage.mjs';
+ import { VegGL } from './gl.mjs';
+ import { makeGrid, rasterMask, VisitPlanner, stageProvider } from './plan.mjs';
+ import { SHELL } from './shell.mjs';
+@@ -47,7 +47,8 @@ export async function init(ctx) {
+     s.underKey = scenarioOption(model, effChoices(s), 'CF-VEG-UNDER'); addWitnessTrees(s, trees, model, project);
+     s.build = { decalMs: 0, ms: Math.round(performance.now() - t0), decalTriangles: decals.triangles, trees: trees.n, notClean: decals.notClean };
+     let coverage = null; try { coverage = buildCoverage(model, project, ground); } catch (e) { console.warn('vegetation: no feather', e); }      // round 10 (DEC-CIN10-7): the feather of the ground cover's edge: a presentation aid, a raster of the outlines (coverage.mjs)
+-    s.gl = new VegGL(ctx.host, model, decals, trees, { ground, shell: wantShell(), coverage }); s.trees = trees;
++    let groundIds = null; try { groundIds = buildGroundIds(model, project, ground); } catch (e) { console.warn('vegetation: no seam blend', e); }      // software-GL review 2026-12-24, D4: which ground is on top at each cell, for the blend at the seam of two grounds (coverage.mjs)
++    s.gl = new VegGL(ctx.host, model, decals, trees, { ground, shell: wantShell(), coverage, groundIds }); s.trees = trees;
+     s.hook = ctx.host.addSceneHook({ scene: (gl, R) => { if (S && S.on && S.cam) S.gl.scene(gl, R, S.cam, S.t); }, shadow: (gl, c, R) => { if (S && S.on && S.cam) S.gl.shadow(gl, c, R, S.cam); } });
+     startPlanner(s);
+     s.status = 'drawn on WebGL2';
+@@ -221,7 +222,7 @@ function renderPanel(box, th, sc) {
+     <label class="check"><input type="checkbox" id="veg-trees" ${s.gl && s.gl.on.trees ? 'checked' : ''}> Show the trees</label>
+     <label class="check"><input type="checkbox" id="veg-tiers" ${s.gl && s.gl.on.overlay ? 'checked' : ''}> Show the tier on the ground (hatching and tint)</label>
+     ${s.shellToggle ? `<label class="check"><input type="checkbox" id="veg-crop" ${s.gl && s.gl.on.shell ? 'checked' : ''}> Show standing crops near the camera (stacked layers, within ${SHELL.range} m: a stand-in for single plants; their height, stage, colour, cut, trampling and flattening are the state of the data)</label>${s.gl && s.gl.shellWhy ? `<p class="mini">The standing crop is not drawn on this graphics driver: ${esc(s.gl.shellWhy)}</p>` : ''}` : ''}
+-    <label class="check"><input type="checkbox" id="veg-feather" ${!s.gl || s.gl.on.feather !== false ? 'checked' : ''}> Feather the edge of the ground cover about 10 m inside each outline (a presentation aid, plausible-procedural: the outlines, colours and states of the fields and woodlot floors are the data's and no area is added; the tier overlay draws them exactly)</label>
++    <label class="check"><input type="checkbox" id="veg-feather" ${!s.gl || s.gl.on.feather !== false ? 'checked' : ''}> Feather the edge of the ground cover about 10 m inside each outline, and blend the colour of two grounds that meet over about 8 m on each side of their line (a presentation aid, plausible-procedural: the outlines, colours and states of the fields and woodlot floors are the data's and no area is added; the tier overlay draws them exactly)</label>
+     <label class="check"><input type="checkbox" id="veg-apron" ${!s.gl || s.gl.on.apron !== false ? 'checked' : ''}> ${esc(APRON_NOTICE)}</label>
+     <label class="check"><input type="checkbox" id="veg-reveal" ${(s.reveal == null ? true : s.reveal) ? 'checked' : ''}> Thin the crowns where the camera looks down at a wood, so that the men under them show (a presentation aid, on by default in every view and acting only where men stand under the thinned crowns: the trees are not moved, removed or counted out, trunks and shadows stay)</label>
+     <label class="check"><input type="checkbox" id="veg-visit" ${s.gl && s.gl.on.visit ? 'checked' : ''}> Trample the fields where the troops the theatre draws walked (the events of the record trample them in any case)</label>
+diff --git a/docs/battle-theatre/app/tests/cinema10-feather.test.mjs b/docs/battle-theatre/app/tests/cinema10-feather.test.mjs
+index a6911482..3bcb5ed3 100644
+--- a/docs/battle-theatre/app/tests/cinema10-feather.test.mjs
++++ b/docs/battle-theatre/app/tests/cinema10-feather.test.mjs
+@@ -32,5 +32,5 @@ test('a unit that is not ground cover (a building, a road class not in the class
+ test('the product wires it: the coverage is built with the decals, uploaded as an R8 texture on its own unit, read by the decal program (feather off while the tier overlay paints the polygons), drawn blended, and the vegetation notice says so', () => {
+   const g = fs.readFileSync(new URL('../src/ext/vegetation/gl.mjs', import.meta.url), 'utf8'), ix = fs.readFileSync(new URL('../src/ext/vegetation/index.mjs', import.meta.url), 'utf8');
+   assert.ok(/uniform sampler2D uCov; uniform vec4 uCovG;/.test(g)); assert.ok(/if \(uOverlay > 0\.5\) a = 1\.0;/.test(g), 'the tier overlay is exact'); assert.ok(/if \(a < 0\.01\) discard;/.test(g)); assert.ok(/gl\.enable\(gl\.BLEND\); gl\.blendFunc\(gl\.SRC_ALPHA, gl\.ONE_MINUS_SRC_ALPHA\)/.test(g), 'blended'); assert.ok(/R8/.test(g));
+-  assert.ok(/coverage = buildCoverage\(model, project, ground\);/.test(ix), 'built with the decals'); assert.ok(/\{ ground, shell: wantShell\(\), coverage \}/.test(ix), 'and given to the layer'); assert.ok(/feather/i.test(ix), 'said in the layer\'s own words');
++  assert.ok(/coverage = buildCoverage\(model, project, ground\);/.test(ix), 'built with the decals'); assert.ok(/\{ ground, shell: wantShell\(\), coverage, groundIds \}/.test(ix), 'and given to the layer (with the raster of which ground is on top: round 17, tests/d4-seam.test.mjs)'); assert.ok(/feather/i.test(ix), 'said in the layer\'s own words');
+ });
+diff --git a/docs/battle-theatre/app/tests/d4-seam.test.mjs b/docs/battle-theatre/app/tests/d4-seam.test.mjs
+new file mode 100644
+index 00000000..b13e1bd9
+--- /dev/null
++++ b/docs/battle-theatre/app/tests/d4-seam.test.mjs
+@@ -0,0 +1,64 @@
++// Software-GL review 2026-12-24, defect D4 (staged patch visual-d4-d7): the seams between two grounds of the vegetation layer. DEC-CIN10-7 feathered the OUTER edge of the cover and left the seam between two grounds hard ("a blend there would
++// need the neighbour's colour: a per-unit mask is the next step"): a woodlot floor beside a field was a dark polygon with a straight edge (at night a black slab under a wood; in November a dark-brown mass with a hard tan wedge).
++// This is the next step: coverage.mjs buildGroundIds (which ground is on top at each 4 m cell), seamShare (the share of the neighbourhood that is another ground) and the shader that mixes toward the neighbour's colour.
++//   node --test docs/battle-theatre/app/tests/d4-seam.test.mjs
++import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
++import { buildGroundIds, seamShare, SEAM, buildCoverage } from '../src/ext/vegetation/coverage.mjs';
++import { LAYER } from '../src/ext/vegetation/mesh.mjs';
++const rect = (x0, z0, x1, z1) => [x0, z0, x1, z0, x1, z1, x0, z1], ident = (x, z) => [x, z];
++const model = us => ({ units: us.map((u, i) => ({ id: 'u' + i, cls: u.cls || 'field', rings: [u.ring] })) });
++const at = (ids, x, z) => ids.tex[Math.floor((z - ids.z0) / ids.cell) * ids.nx + Math.floor((x - ids.x0) / ids.cell)] - 1;
++const G = { W: 400, H: 400 };
++const src = f => fs.readFileSync(new URL('../src/ext/vegetation/' + f, import.meta.url), 'utf8');
++
++test('buildGroundIds: each cell holds the index of the unit drawn there (index + 1, 0 where nothing is drawn); two touching grounds meet on the line between them', () => {
++  const ids = buildGroundIds(model([{ ring: rect(-100, -100, 0, 100) }, { ring: rect(0, -100, 100, 100) }]), ident, G);
++  assert.equal(ids.cell, SEAM.cell); assert.equal(ids.tex.constructor, Uint16Array); assert.equal(at(ids, -50, 0), 0); assert.equal(at(ids, 50, 0), 1); assert.equal(at(ids, -150, 0), -1, 'nothing outside'); assert.equal(at(ids, 50, 150), -1);
++  assert.equal(at(ids, -2, 0), 0); assert.equal(at(ids, 2, 0), 1);
++});
++test('buildGroundIds: where two grounds overlap the one that is drawn on top wins (the higher layer, then the later unit): a woodlot floor over a field, the later of two fields', () => {
++  assert.ok(LAYER.woods > LAYER.field);
++  const a = buildGroundIds(model([{ ring: rect(-100, -100, 100, 100), cls: 'woods' }, { ring: rect(-50, -50, 50, 50), cls: 'field' }]), ident, G); assert.equal(at(a, 0, 0), 0, 'the wood (layer 3) is over the field (layer 0) whatever the order'); assert.equal(at(a, 80, 0), 0);
++  const b = buildGroundIds(model([{ ring: rect(-100, -100, 100, 100) }, { ring: rect(-50, -50, 50, 50) }]), ident, G); assert.equal(at(b, 0, 0), 1, 'same layer: the later unit'); assert.equal(at(b, 80, 0), 0);
++});
++test('buildGroundIds: only the first ring is the ground (the decal mesh has no hole: mesh.mjs), a degenerate ring adds nothing and does not throw, a unit with no ring is skipped', () => {
++  const m = { units: [{ id: 'a', cls: 'field', rings: [rect(-100, -100, 100, 100), rect(-30, -30, 30, 30)] }, { id: 'b', cls: 'field', rings: [[0, 0, 1, 1]] }, { id: 'c', cls: 'field', rings: [] }, { id: 'd', cls: 'field' }] };
++  const ids = buildGroundIds(m, ident, G); assert.equal(at(ids, 0, 0), 0, 'the hole is not cut out'); assert.equal(at(ids, 60, 0), 0); assert.equal(ids.tex.filter(v => v === 2).length, 0);
++  assert.throws(() => buildGroundIds({ units: new Array(65535).fill({ cls: 'field', rings: [] }) }, ident, G), RangeError);
++});
++test('seamShare: 0 deep inside a ground, one half on the line between two grounds, never above SEAM.maxShare, 0 again farther than SEAM.far from the other ground; symmetric about the line', () => {
++  const ids = buildGroundIds(model([{ ring: rect(-100, -100, 0, 100) }, { ring: rect(0, -100, 100, 100) }]), ident, G);
++  const left = x => seamShare(ids, x, 3.3, 0), right = x => seamShare(ids, x, 3.3, 1);
++  assert.equal(left(-40).share, 0); assert.equal(left(-SEAM.far - 3).share, 0); assert.equal(right(SEAM.far + 3).share, 0);
++  for (const x of [-0.7, -0.2]) { const s = left(x); assert.ok(s.share > 0.38 && s.share <= 0.62, 'at the line ' + JSON.stringify(s)); assert.ok(s.mix > 0.38 && s.mix <= SEAM.maxShare); }
++  for (const x of [0.2, 0.7]) { const s = right(x); assert.ok(s.share > 0.38 && s.share <= 0.62, 'from the other side ' + JSON.stringify(s)); }
++  let prev = 1; for (let x = -1; x >= -SEAM.far - 1; x -= 1) { const s = left(x).share; assert.ok(s <= prev + 1e-9, 'falls away from the line at ' + x); prev = s; } assert.ok(left(-5).share > 0 && left(-5).share < left(-1).share, 'a ramp, not a step');
++  for (const d of [-9, -6, -3, -1, 1, 3, 6, 9]) assert.ok(left(d).mix <= SEAM.maxShare + 1e-12 && right(-d).mix <= SEAM.maxShare + 1e-12);
++});
++test('seamShare: ground with nothing beside it (the outer edge of the cover: the feather\'s) is not a seam; a small island of one ground inside another goes over to its neighbour by at most SEAM.maxShare', () => {
++  const edge = buildGroundIds(model([{ ring: rect(-100, -100, 0, 100) }]), ident, G); for (const x of [-30, -3, -0.5]) assert.equal(seamShare(edge, x, 0, 0).share, 0, 'outer edge at ' + x);
++  const isl = buildGroundIds(model([{ ring: rect(-100, -100, 100, 100) }, { ring: rect(-3, -3, 3, 3), cls: 'woods' }]), ident, G); const s = seamShare(isl, 0, 0, 1); assert.ok(s.share > 0.3 && s.mix <= SEAM.maxShare, 'a small island looks mostly toward its neighbour: ' + s.share);
++  const all = { tex: new Uint16Array(100 * 100).fill(1), nx: 100, nz: 100, x0: -200, z0: -200, cell: 4 }; const t = seamShare(all, 0, 0, 7); assert.equal(t.share, 1, 'every tap is another ground'); assert.equal(t.mix, SEAM.maxShare, 'capped: an island never turns wholly into its neighbour');
++});
++test('the colour is continuous across the seam: the mix of the shader (own colour toward the neighbour\'s by seamShare.mix) has no step on the line, where the old hard edge had the whole difference (negative control)', () => {
++  const ids = buildGroundIds(model([{ ring: rect(-100, -100, 0, 100), cls: 'woods' }, { ring: rect(0, -100, 100, 100) }]), ident, G), A = 0.12, B = 0.55;       // a woodlot floor beside a field, luminance
++  const colour = (x, soften) => { const own = x < 0 ? 0 : 1, c = own === 0 ? A : B, o = own === 0 ? B : A, m = soften ? seamShare(ids, x, 3.3, own).mix : 0; return c + (o - c) * m; };
++  let worstNew = 0, worstOld = 0; for (let x = -20; x < 20; x += 0.25) { worstNew = Math.max(worstNew, Math.abs(colour(x + 0.25, true) - colour(x, true))); worstOld = Math.max(worstOld, Math.abs(colour(x + 0.25, false) - colour(x, false))); }
++  assert.ok(Math.abs(worstOld - (B - A)) < 1e-9, 'control: the hard edge is a step of the whole difference ' + worstOld); assert.ok(worstNew < 0.35 * (B - A), `the blended seam has no step: largest jump of a quarter metre ${worstNew.toFixed(3)} against ${(B - A).toFixed(3)}`);
++  assert.ok(Math.abs(colour(-0.1, true) - colour(0.1, true)) < 0.12 * (B - A), 'the two sides of the line agree');
++  const none = buildGroundIds(model([{ ring: rect(-100, -100, 0, 100), cls: 'woods' }]), ident, G); assert.equal(seamShare(none, -1, 0, 0).mix, 0, 'control: with no neighbour recorded nothing is blended');
++});
++test('the shader repeats the arithmetic of seamShare (the same rings, weights, cap and angles), reads the ids from a usampler2D, and is off while the tier overlay paints or the feather switch is off', () => {
++  const g = src('gl.mjs');
++  assert.match(g, /uniform highp usampler2D uIds; uniform vec4 uIdG;/); assert.ok(g.includes('0.7853982 + 0.3926991'), 'taps at k * 45 degrees + 22.5'); assert.ok(g.includes('wt = r == 0 ? 0.5 : 1.0'), 'weights 1/2 on the far ring, 1 on the near'); assert.ok(g.includes('min(cnt / 12.0, ${SEAM.maxShare.toFixed(2)})'), 'over the total weight 12, capped');
++  assert.ok(g.includes('R = r == 0 ? ${SEAM.far.toFixed(1)} : ${SEAM.near.toFixed(1)}'), 'rings from SEAM'); assert.equal(8 * 0.5 + 8 * 1, 12);
++  assert.match(g, /if \(uIdG\.z <= 0\.0 \|\| uOverlay > 0\.5 \|\| dist > \$\{SEAM\.skipBeyond\.toFixed\(1\)\}\) return own;/); assert.match(g, /alb = seamAlb\(u, xz, dist, alb\);/);
++  assert.match(g, /vec3 groundAlb\(int u, float dist\)/, 'the neighbour\'s colour comes from the state texture the program already reads');
++  assert.match(g, /gl\.texStorage2D\(gl\.TEXTURE_2D, 1, gl\.R16UI, d\.nx, d\.nz\)/); assert.match(g, /gl\.RED_INTEGER, gl\.UNSIGNED_SHORT/); assert.match(g, /gl\.TEXTURE_MIN_FILTER, gl\.NEAREST/);
++  assert.match(g, /this\.on\.feather !== false && !o\.overlay \? this\.ids : null/); assert.match(g, /gl\.uniform4f\(U\.uIdG, 0, 0, 0, 0\)/);
++  assert.ok(/TEX_IDS = units - 5/.test(g) && /TEX_IDS = 26/.test(g), 'its own texture unit, next to coverage (27), state (28) and visits (29)');
++  const ix = src('index.mjs'); assert.match(ix, /groundIds = buildGroundIds\(model, project, ground\)/); assert.match(ix, /\{ ground, shell: wantShell\(\), coverage, groundIds \}/); assert.match(ix, /blend the colour of two grounds that meet/);
++});
++test('the feather of the outer edge is unchanged (cinema10-feather): the coverage raster is not touched by the id raster', () => {
++  const cov = buildCoverage(model([{ ring: rect(-100, -100, 0, 100) }, { ring: rect(0, -100, 100, 100) }]), ident, G); assert.ok(cov.tex[Math.floor((0 - cov.z0) / cov.cell) * cov.nx + Math.floor((0 - cov.x0) / cov.cell)] > 250, 'still one cover over the seam');
++});
+diff --git a/docs/battle-theatre/app/tests/vegetation-glsl-dump.mjs b/docs/battle-theatre/app/tests/vegetation-glsl-dump.mjs
+index 904294c3..64cb38fe 100644
+--- a/docs/battle-theatre/app/tests/vegetation-glsl-dump.mjs
++++ b/docs/battle-theatre/app/tests/vegetation-glsl-dump.mjs
+@@ -32,9 +32,9 @@ progs.push({ name: 'veg-shell', vs: COMMON + SHELL_VS, fs: COMMON + SHELL_FS });
+ for (const p of progs) { const a = assemble(p.vs, p.fs); fs.writeFileSync(path.join(out, p.name + '.vert'), a.vs); fs.writeFileSync(path.join(out, p.name + '.frag'), a.fs); }
+ 
+ // the uniforms the layer looks up for each program, read from its source
+-const SET = { 'veg-decal': ['uVegState', 'uVisit', 'uT', 'uGrid', 'uOverlay', 'uVisitOn', 'uTierCol', 'uCov', 'uCovG'], 'veg-tree': ['uVegState', 'uFar', 'uTrunk', 'uSpA', 'uSpB', 'uSpC', 'uWind', 'uSway', 'uReveal', 'uNearBranch'], 'veg-tree-shadow': ['uVegState', 'uFar', 'uTrunk', 'uSpC', 'uWind', 'uSway', 'uNearBranch', 'uReveal'], 'veg-shell': ['uVegState', 'uVisit', 'uT', 'uGrid', 'uVisitOn', 'uRange', 'uLayers', 'uWind', 'uSway', 'uCov', 'uCovG'], 'veg-apron': [] };
++const SET = { 'veg-decal': ['uVegState', 'uVisit', 'uT', 'uGrid', 'uOverlay', 'uVisitOn', 'uTierCol', 'uCov', 'uCovG', 'uIds', 'uIdG'], 'veg-tree': ['uVegState', 'uFar', 'uTrunk', 'uSpA', 'uSpB', 'uSpC', 'uWind', 'uSway', 'uReveal', 'uNearBranch'], 'veg-tree-shadow': ['uVegState', 'uFar', 'uTrunk', 'uSpC', 'uWind', 'uSway', 'uNearBranch', 'uReveal'], 'veg-shell': ['uVegState', 'uVisit', 'uT', 'uGrid', 'uVisitOn', 'uRange', 'uLayers', 'uWind', 'uSway', 'uCov', 'uCovG'], 'veg-apron': [] };
+ const shellSrc = fs.readFileSync(path.join(APP, 'src/ext/vegetation/gl.mjs'), 'utf8');
+-for (const [prog, key, list] of [['decal', 'decal', SET['veg-decal'].slice(2).filter(n => n !== 'uCov')], ['tree', 'tree', SET['veg-tree'].slice(1)], ['shadow', 'shadow', SET['veg-tree-shadow'].slice(1)]]) {
++for (const [prog, key, list] of [['decal', 'decal', SET['veg-decal'].slice(2).filter(n => n !== 'uCov' && n !== 'uIds')], ['tree', 'tree', SET['veg-tree'].slice(1)], ['shadow', 'shadow', SET['veg-tree-shadow'].slice(1)]]) {
+   const re = new RegExp(key + ': Object\\.fromEntries\\(\\[([^\\]]*)\\]'), mm = re.exec(shellSrc); if (!mm) throw new Error('gl.mjs: no list of uniforms for ' + prog);
+   const found = [...mm[1].matchAll(/'(\w+)'/g)].map(x => x[1]); if (found.join() !== list.join()) throw new Error(`gl.mjs looks up ${found.join()} for ${prog}, this test expects ${list.join()}`);
+ }
+diff --git a/docs/battle-theatre/app/tests/vegetation-glsl.py b/docs/battle-theatre/app/tests/vegetation-glsl.py
+index 67de853d..01d04acf 100644
+--- a/docs/battle-theatre/app/tests/vegetation-glsl.py
++++ b/docs/battle-theatre/app/tests/vegetation-glsl.py
+@@ -82,7 +82,7 @@ for nme in PROGS:
+ 
+ # ---- 3. the uniforms gl.mjs looks up and sets, with the type of its setter (gl.uniform1i for a sampler unit, 1f, 4f, 3fv)
+ EXPECT = {
+-  'veg-decal': {'uVegState': 'sampler2D', 'uVisit': 'sampler2D', 'uT': 'float', 'uGrid': 'vec4', 'uOverlay': 'float', 'uVisitOn': 'float', 'uTierCol': 'vec3', 'uCov': 'sampler2D', 'uCovG': 'vec4'},
++  'veg-decal': {'uVegState': 'sampler2D', 'uVisit': 'sampler2D', 'uT': 'float', 'uGrid': 'vec4', 'uOverlay': 'float', 'uVisitOn': 'float', 'uTierCol': 'vec3', 'uCov': 'sampler2D', 'uCovG': 'vec4', 'uIds': 'usampler2D', 'uIdG': 'vec4'},
+   'veg-tree': {'uVegState': 'sampler2D', 'uFar': 'float', 'uTrunk': 'float', 'uSpA': 'vec3', 'uSpB': 'vec3', 'uSpC': 'vec3', 'uWind': 'vec4', 'uSway': 'float', 'uReveal': 'vec4', 'uNearBranch': 'float'},
+   'veg-tree-shadow': {'uVegState': 'sampler2D', 'uFar': 'float', 'uSpC': 'vec3', 'uWind': 'vec4', 'uSway': 'float', 'uNearBranch': 'float', 'uReveal': 'vec4'},
+   'veg-shell': {'uVegState': 'sampler2D', 'uVisit': 'sampler2D', 'uT': 'float', 'uGrid': 'vec4', 'uVisitOn': 'float', 'uRange': 'float', 'uLayers': 'float', 'uWind': 'vec4', 'uSway': 'float', 'uCov': 'sampler2D', 'uCovG': 'vec4'}, 'veg-apron': {}}

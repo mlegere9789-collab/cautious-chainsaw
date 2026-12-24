@@ -1,0 +1,94 @@
+{
+ "base": "df16f34c543266c3b2dbafa42f62338887d3242a",
+ "branch": "df16f34c",
+ "patches": [
+  {
+   "id": "d4",
+   "title": "D4 vegetation ground layer: the seam between two grounds blends toward the neighbour's colour (DEC-CIN16-VISUAL-1)",
+   "file": "d4-seam.patch",
+   "files": [
+    "docs/battle-theatre/app/src/ext/vegetation/coverage.mjs",
+    "docs/battle-theatre/app/src/ext/vegetation/gl.mjs",
+    "docs/battle-theatre/app/src/ext/vegetation/index.mjs",
+    "docs/battle-theatre/app/tests/d4-seam.test.mjs",
+    "docs/battle-theatre/app/tests/cinema10-feather.test.mjs",
+    "docs/battle-theatre/app/tests/vegetation-glsl-dump.mjs",
+    "docs/battle-theatre/app/tests/vegetation-glsl.py"
+   ],
+   "after": {
+    "docs/battle-theatre/app/src/ext/vegetation/coverage.mjs": "49933a2c44a31a73e87e7f071a7333897fb8f22b88b95372757bacfd3f82f493",
+    "docs/battle-theatre/app/src/ext/vegetation/gl.mjs": "54e3f9297268196659b918032e8f741e3e3b5483212fcc2022df5825f482b2a4",
+    "docs/battle-theatre/app/src/ext/vegetation/index.mjs": "e07148cac0361a97db8489bf086abb2df2864500e51d8f6b6489bc37708065b8",
+    "docs/battle-theatre/app/tests/d4-seam.test.mjs": "b65662217e79a73ec8068f91bb8eab60eb384a18f1d7960d2d7192b1571ad6d4",
+    "docs/battle-theatre/app/tests/cinema10-feather.test.mjs": "d2d55e7be1f17d466fe4d94574ab9e69fe8ef9cc1b394996e20b4f6ad7b0d0b7",
+    "docs/battle-theatre/app/tests/vegetation-glsl-dump.mjs": "4319aae6ed131b5f9edfeb267ba6447be1c9623bad8123f4e87567055eaade95",
+    "docs/battle-theatre/app/tests/vegetation-glsl.py": "5015a24d3c96725ae7d4dd913c60334413693cfeca09260a7703bd24d3b919c1"
+   },
+   "bytes": 37990
+  },
+  {
+   "id": "d5",
+   "title": "D5 map labels: wrapped and never cut inside a number, painted over the structure outlines, badges moved off labels (DEC-CIN16-VISUAL-2)",
+   "file": "d5-labels.patch",
+   "files": [
+    "docs/battle-theatre/app/src/label-placer.mjs",
+    "docs/battle-theatre/app/src/overlay.mjs",
+    "docs/battle-theatre/app/src/theatre.mjs",
+    "docs/battle-theatre/app/src/structures/overlay.mjs",
+    "docs/battle-theatre/app/src/ext/site-places.mjs",
+    "docs/battle-theatre/app/src/ext/monuments.mjs",
+    "docs/battle-theatre/app/tests/d5-labels.test.mjs",
+    "docs/battle-theatre/app/tests/cinema10-cue-plan.test.mjs"
+   ],
+   "after": {
+    "docs/battle-theatre/app/src/label-placer.mjs": "d823a9554158ec8ccfe50b537df9fd1484cdc2e271335b444a07400961f54beb",
+    "docs/battle-theatre/app/src/overlay.mjs": "526e3a403140f57b39897083f74a7562a8526f97721157f7f7a04dd6c532dd4b",
+    "docs/battle-theatre/app/src/theatre.mjs": "3d68b6dbc83713e33133d192afacffd75ef3c40ff5902cf09e4aac0b2b1fe416",
+    "docs/battle-theatre/app/src/structures/overlay.mjs": "c265d10a2be8d29f24ee4a4d7d998db0a218cf0bddc1f98fc7b9d69c14d4b5cb",
+    "docs/battle-theatre/app/src/ext/site-places.mjs": "a7b417b886fb0d6c1682f5d2124b83f4a2f24b352ccf6135c021c36a0b91fe77",
+    "docs/battle-theatre/app/src/ext/monuments.mjs": "8605b56fd6ef1cb1bca408eb9d50e68176bd8bc86523c1f876e300717d6e6541",
+    "docs/battle-theatre/app/tests/d5-labels.test.mjs": "14834d5ea2a0bee0259bf273d170e7670a87568c2f4898f868a2034515ad8e06",
+    "docs/battle-theatre/app/tests/cinema10-cue-plan.test.mjs": "955ae3a2b158fb963b5ed0f88b21a32a0897d15410c229712ee803cdf0179cf3"
+   },
+   "bytes": 52060
+  },
+  {
+   "id": "d6",
+   "title": "D6 crowd far level of detail: the dab keeps the width of a man, in three tones (DEC-CIN16-VISUAL-3)",
+   "file": "d6-far-dab.patch",
+   "files": [
+    "docs/battle-theatre/app/src/crowd/lod.mjs",
+    "docs/battle-theatre/app/src/crowd/shaders-gl.mjs",
+    "docs/battle-theatre/app/src/crowd/shaders-wgsl.mjs",
+    "docs/battle-theatre/app/tests/d6-far-dab.test.mjs"
+   ],
+   "after": {
+    "docs/battle-theatre/app/src/crowd/lod.mjs": "6ff429a37128d8c550cfc73bd84b06651c2fdc9bb2496240b28071cb377f2aff",
+    "docs/battle-theatre/app/src/crowd/shaders-gl.mjs": "3bbc2fddc2b3c9b1f39757869cb7a9eda1ea38c306b0dca166fda5ea437b2bc4",
+    "docs/battle-theatre/app/src/crowd/shaders-wgsl.mjs": "ae93d3084d75ddd967db14f1c39f6e561937d1f4af5aac59ca843585c2201fc8",
+    "docs/battle-theatre/app/tests/d6-far-dab.test.mjs": "cdf2b4b80cbf6e9a7d22dcde641f2a1413afbeddb334cc2376951183acfa6059"
+   },
+   "bytes": 20316
+  },
+  {
+   "id": "d7",
+   "title": "D7 ground shader: detail octaves fade with the pixel footprint, anisotropy to the driver maximum (DEC-CIN16-VISUAL-4)",
+   "file": "d7-ground.patch",
+   "files": [
+    "docs/battle-theatre/render/prototype/src/webgl2.mjs",
+    "docs/battle-theatre/render/prototype/src/shaders.mjs",
+    "docs/battle-theatre/render/prototype/src/webgpu.mjs",
+    "docs/battle-theatre/app/tests/d7-ground.test.mjs",
+    "docs/battle-theatre/app/tests/d6-d7-wgsl.mjs"
+   ],
+   "after": {
+    "docs/battle-theatre/render/prototype/src/webgl2.mjs": "9e854626f6c2cb444e3f1f27b7a70609e9be67e60f50a77c28e6bdcde63cb647",
+    "docs/battle-theatre/render/prototype/src/shaders.mjs": "e3d042f10d44b0e8fa9ed570e7cf270fe4056dfcf8f35108bf45bce38f1e10ee",
+    "docs/battle-theatre/render/prototype/src/webgpu.mjs": "e2af52119a1b891b0358493e555bdfe48eccef0f0b73ee4c81a00b2d24c17396",
+    "docs/battle-theatre/app/tests/d7-ground.test.mjs": "44048bd42bc3be084cc5f40cf4466636bdb18319190586e4dc1efe538e80b9f4",
+    "docs/battle-theatre/app/tests/d6-d7-wgsl.mjs": "9e47b4c9f3e1079c15ae36e32005ef6987ea9fbef763f4271b315a03c40833d4"
+   },
+   "bytes": 20038
+  }
+ ]
+}

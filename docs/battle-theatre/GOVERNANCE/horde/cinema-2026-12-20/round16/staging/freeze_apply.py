@@ -4,6 +4,7 @@
     python3 -I freeze_apply.py --root DIR            DRY RUN of every step in order (each step's own dry run; nothing is written)
     python3 -I freeze_apply.py --root DIR --apply    applies step by step; stops at the first step that fails (a step that fails writes nothing itself)
     python3 -I freeze_apply.py --root DIR --apply --from N      resume from step N (every step is idempotent: a second run says ALREADY)
+    python3 -I freeze_apply.py --root DIR --apply --from N --to M   only the steps N to M (e.g. --from 7.7 --to 7.7: the visual patches alone on a tree that has the earlier steps, or none of them: they touch files no other step touches)
 Never run it on the main checkout without a decision of the integrator: it writes keyed files.  --root defaults to the checkout this file sits in.
 
 Order and why (conflicts found in the rehearsal are in FREEZE-REHEARSAL.md):
@@ -19,6 +20,10 @@ Order and why (conflicts found in the rehearsal are in FREEZE-REHEARSAL.md):
   7.5 register-links        R16-2 (Q23.8) and R16-Q19.3: code.diff (builders, history layer, gate adapter and gate library), the 47 register entries EG-D16-* and EG-VEG-G*, the register links of the open-gap data, the recorded relations of the sources of the new rows
                             (tools/bt/gates/lib/source_relations.json), conflict-defaults.json and kit_specs.json rebuilt.  Before 8: structures3d.json, claim-dispositions.json and placement-claims.json carry hashes of what it writes.
   7.6 routes ledger rows    READ-ONLY check of routes/ledger-sources.json and ledger-rows-r16.jsonl against the held texts (not applied: the rows wait for a second reader; see routes/ledger_rows.py).
+  7.7 visual-d4-d7          the four patches of the software-GL review of 2026-12-24 (docs/accept/SOFTWARE-GL-REVIEW-2026-12-24.md, DEC-CIN16-VISUAL-1..5): D4 the seam between two grounds blends toward the neighbour's colour
+                            (vegetation ground layer), D5 map labels wrapped, never cut inside a number, painted over the structure outlines, hospital badges moved off labels, D6 the crowd's far dab has the width of a man in three
+                            tones, D7 the ground's detail octaves fade with the pixel footprint and the anisotropy asked for is the driver's maximum.  Code and their own tests only (docs/battle-theatre/app/src, render/prototype/src,
+                            app/tests): no data file, so no derived file depends on them; they change the behaviour-cache key like every src edit of the freeze.  Before 8 only by convention (the builders do not read them).
     (not in this script, not ready: R16-5 reconstructions, the Q05.5 register entries: FREEZE-REHEARSAL.md section 5; the R16-2 links are step 7.5 since 2026-12-24, the road conflicts step 6)
   8 derived                 the node builders of DERIVED, in that order (see the comment above it), then the checks of section 3 of FREEZE-REHEARSAL.md.
 """
@@ -60,6 +65,7 @@ def steps(root):
         (7, 'tests (literal counts, cinema16-roads, cinema16-road-conflicts-data)', py + [b('tests', 'apply_tests.py'), '--root', root], [], HERE),
         (7.5, 'register-links (R16-2 register links, Q19.3 relations; code.diff, entries, data)', py + [b('register-links', 'apply_links.py'), '--root', root], [], HERE),
         (7.6, 'routes ledger rows: read-only check against the held texts', py + [b('routes', 'ledger_rows.py'), '--root', root, '--check'], 'readonly', HERE),
+        (7.7, 'visual-d4-d7 (D4 seam blend, D5 labels, D6 far dab, D7 ground detail: code and tests)', py + [b('visual-d4-d7', 'apply_patch.py'), '--root', root], [], HERE),
     ] + [(8, 'derived: ' + t, ([sys.executable, '-I'] if t.endswith('.py') else ['node']) + [os.path.join(root, 'docs', 'battle-theatre', 'app', 'tools', t)], None, root) for t in DERIVED]
 
 
@@ -68,10 +74,11 @@ def main():
     ap.add_argument('--root', default=default_root())
     ap.add_argument('--apply', action='store_true')
     ap.add_argument('--from', dest='start', type=float, default=1)
+    ap.add_argument('--to', dest='stop', type=float, default=99)
     a = ap.parse_args()
     root = os.path.abspath(a.root)
     for n, name, cmd, extra, cwd in steps(root):
-        if n < a.start:
+        if n < a.start or n > a.stop:
             continue
         if extra == 'readonly':           # a check that writes nothing, run in the dry run and in the apply; a failure is reported and does not stop the run (the held texts may be absent from a scratch tree)
             r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
