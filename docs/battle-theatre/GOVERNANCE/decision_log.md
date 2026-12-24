@@ -3839,3 +3839,26 @@ Record: horde/ws-kit/fp7/fix/APPLIED-SA-D-FIX.md, APPLIED-SA-D-FIX.jsonl (7 re-r
 ### DEC-SCANAPPLY2-D-FIX-CARRY. us-art-corps:0292-0296 no longer say that the order lists what each man was to carry
 - Position taken under the delegation (reversible): Lewis p. 179 introduces the list only as 'An extract from an order read in line'; the recipients are 'each cannoneer' and 'each driver'. 'Carry' and 'each man' were a gloss and are removed from the statements, the value notes and the notes; no other wording of the group has it. Items, quote, day, tier unchanged.
 - Basis: Law cl. 4.
+
+## DEC-SCANAPPLY2-E (2026-12-24): twelve us-1c lines of Davis (13th Massachusetts), Small (16th Maine) and Miller read against the newly held scans; delegated, reversible; NOT owner decisions
+Evidence: horde/ws-kit/fp7/fix/APPLIED-SA-E.md, APPLIED-SA-E-VERIFY.jsonl, CHANGED-IDS-SA-E.json. Scans: tmp/digits2/pdf/threeyearsinarmy00davis.pdf (1894 printing), sixteenthmainere00small.pdf, historicviewsofg00mill_0.pdf (1909 printing), pages rendered at 300 dpi and looked at. Nothing deployed.
+
+### DEC-SCANAPPLY2-E-PAGES. The printed page is entered where the scan prints an integer folio
+- Position taken under the delegation (reversible): us-1c:0413 and 0412 p. 195 (Davis, the corps-badge circular, which begins on p. 194), 0065 p. 127, 0248 p. 134, 0316 p. 138, 0401 p. 111, 0465 p. 114 (Small). Each was read on its leaf: the folio is the running-head number, not the pdf leaf (Davis leaf 255 = p. 195, Small leaf 147 = p. 127).
+- Basis: Law cl. 4, 7; DEC-FP3Z-PAGES.
+
+### DEC-SCANAPPLY2-E-FOLIO. A roman folio and an unnumbered plate page are named in the note; printed_page stays null with a recorded waiver
+- Position taken under the delegation (reversible): us-1c:0244-0247 quote the New York Herald piece on the page of the front matter that Davis' 1894 printing numbers xxxv; the contract keeps printed_page an integer, so entering 35 would misstate the page. us-1c:0765 (Miller) stands on an unnumbered plate page of the 1909 printing (no folio printed). No page is guessed; the note says what the print has and waive_rules.FP4C3_PAGE_NULL_HELD carries the reason. If the owner wants a roman or plate marker in the contract, the five lines name it already.
+- Basis: Law cl. 3, 4, 7.
+
+### DEC-SCANAPPLY2-E-DAY. The day of Major Leavitt's arrival and of Farnham's return is read in Small's own entries
+- Position taken under the delegation (reversible): us-1c:0065 stands in the entry that carries the margin date 'July 4.' on p. 126 (the paragraph before it ends 'Worth rejoined the regiment on the morning of the fourth.'); p. 127 prints no later margin date before the sentence. The note no longer says that the scan is not held or that the layer damages the margin date; Maine at Gettysburg (1898) stays as a second witness. us-1c:0316 prints 'July 25.' in the margin beside 'Marched at seven.' (p. 138). Tiers and as_of unchanged (the unit is named by an anchor, not by the quote: inferred).
+- Basis: Law cl. 4.
+
+### DEC-SCANAPPLY2-E-IMAGEREAD. us-1c:0412 reads 'First Division' where the text layer reads 'Firsl'
+- Position taken under the delegation (reversible): quote corrected to the print ('First Corps - a sphere' with the print's em dash; 'First Division') with image_read (kind numberword, 300 dpi crop of pdf leaf 255, digit-scan-record entry), the two crop word tables (qc26/CROPTOKENS.json, qc27/CROPTOKENS2.json) extended by the crop only. The line stays documented (Davis prints the circular of 21 March 1863 in full).
+- Basis: Law cl. 4; DEC-OCR-NAME.
+
+### DEC-SCANAPPLY2-E-PROBE. Probe over the group and the sources
+- Position taken under the delegation (reversible): the lines of us-1c that cite us-1c:0218, 0219 or 0749 are exactly the twelve above; 0222-0238 and 0750-0753 cite Curtis (us-1c:0216), a scan acquired in the same lane, and belong to another batch. The Miller note's Fremantle claim (p. 254) was checked in the held text layer of threemonthsinsou00frem.pdf and agrees. No source conflict was resolved, no gap opened, no tier changed.
+- Basis: Law cl. 4, 6.
