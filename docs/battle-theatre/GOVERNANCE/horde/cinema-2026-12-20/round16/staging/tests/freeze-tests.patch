@@ -40,10 +40,35 @@ index b4f99ad1..098902ac 100644
    let same = 0;
    for (const d of r7.day_stops) { if (d.state || !d.applied || d.merged_into) continue; const u = L.units.find(x => x.id === d.unit); if (u.day_positions.days.some(e => e.items.some(it => it.state))) continue; const o = r6.day_stops.find(x => x.unit === d.unit && x.id === d.id); if (!o || !o.applied) continue; assert.ok(Math.abs(o.arrive - d.arrive) < 1e-9, `${d.unit} ${d.id}`); same++; }
 diff --git a/docs/battle-theatre/app/tests/history.test.mjs b/docs/battle-theatre/app/tests/history.test.mjs
-index 304c629f..da6354ee 100644
+index 304c629f..05f296d0 100644
 --- a/docs/battle-theatre/app/tests/history.test.mjs
 +++ b/docs/battle-theatre/app/tests/history.test.mjs
-@@ -340,7 +340,7 @@ test('activities and departures exist only where a clause prints them: every bui
+@@ -286,17 +286,22 @@ test('ledger time versus the edge of the loaded ground is a reported data proper
+ test('approaches: every drawn unit takes the nearest printed road of its own line of command; the tier is inferred below the corps and plausible-procedural under a corps-level road; the card says so; no unit without a printed road in its chain is drawn', () => {
+   const P = { approach: L.placement.ap }, byAp = new Map(P.approach.map(a => [a.id, a])), U = new Map(raw.units.units.map(u => [u.id, u]));
+   const chain = id => { const o = []; for (let u = U.get(id); u; u = U.get(u.parent)) o.push(u.id); return o; };
+-  let inf = 0, proc = 0, mod = 0;
++  let inf = 0, proc = 0, mod = 0, conf = 0;
+   for (const u of L.units) {
+     const own = chain(u.id).map(x => P.approach.find(a => a.unit === x)).find(Boolean);
+     if (!u.drawn) { if (u.render.status === 'not_drawn') assert.ok(!own || !L.plans.get(u.id) || L.plans.get(u.id).status === 'unresolved', `${u.id}: not drawn although a road is printed in its chain`); continue; }
+     assert.ok(own, `${u.id} is drawn without a printed road in its chain`); assert.equal(u.approach.id, own.id); const owner = U.get(own.unit), corps = owner.level === 'corps';
++    if (own.kind === 'conflict') {                                  // round 16 (DEC-CIN16-ENGINE-1): the road is the starting view of a road conflict: its own record, its tier is the reading's, the card says the sources disagree and that the view is a delegated choice
++      assert.equal(u.approach.kind, 'conflict'); assert.equal(u.approach.tier, own.tier); assert.equal(u.approach.modelled, own.modelled); assert.equal(u.approach.inherited, false); assert.equal(u.approach.owner, own.unit); assert.ok(u.approach.road_conflict.readings.length >= 2);
++      assert.match(u.notes, new RegExp(`Approach ${own.id}: the sources do not settle the road of this unit`)); assert.match(u.notes, /Default chosen under delegated authority, reversible by the owner/); assert.match(u.notes, new RegExp(`the starting view is ${own.road}`));
++      const a = L.arrivals({}).find(x => x.unit === u.id); assert.ok(a.entry && a.entry_status.includes(own.id)); assert.ok(['inferred', 'plausible-procedural'].includes(a.tier)); conf++; continue;
++    }
+     const modelled = own.kind === 'sibling'; assert.equal(u.approach.tier, corps || modelled ? 'plausible-procedural' : own.tier); assert.equal(u.approach.modelled, modelled); assert.equal(u.approach.inherited, own.unit !== u.id); assert.equal(u.approach.owner, own.unit); if (modelled) mod++; else if (corps) proc++; else inf++;
+     assert.match(u.notes, new RegExp(`Approach ${own.id}: ${own.road}`)); assert.match(u.notes, /order of march within a column is an open gap/); assert.match(u.notes, modelled ? /MODELLED APPROACH \(plausible-procedural; evidence gap EG-0070/ : corps ? /only the corps-level road is printed/ : /Approach tier inferred/); assert.match(u.notes, /EG-0005/);
+     assert.ok(u.approach.column.index >= 1 && u.approach.column.index <= u.approach.column.size);
+     const a = L.arrivals({}).find(x => x.unit === u.id); assert.ok(a.entry && a.entry_status.includes(own.id)); if (corps) assert.equal(a.tier, 'plausible-procedural'); assert.ok(['inferred', 'plausible-procedural'].includes(a.tier));
+   }
+-  assert.ok(inf >= 30 && proc >= 30 && mod >= 30, `${inf} inferred, ${proc} plausible-procedural (corps-level road), ${mod} modelled`);
++  assert.ok(inf >= 30 && proc >= 30 && mod >= 30, `${inf} inferred, ${proc} plausible-procedural (corps-level road), ${mod} modelled`); assert.equal(conf, 1, 'Jones\' battalion is the one drawn unit whose road is a road conflict (the two reserve battalions have no place)');
+   // an approach whose road never enters the loaded ground gives no entry and says why on the card (AP-07)
+   const u = L.units.find(x => x.id === 'us-3c-2d-carr-1ma'); assert.equal(u.drawn, false); assert.match(u.render.reason, /Black Horse Tavern Road.*does not cross into the loaded ground/);
+   // column order is roster (ledger) order within one road
+@@ -340,7 +345,7 @@ test('activities and departures exist only where a clause prints them: every bui
  });
  
  test('what is drawn: only units with a printed road of approach; every drawn unit has an entry, every other leaf says why not; counts add up', () => {
@@ -52,6 +77,37 @@ index 304c629f..da6354ee 100644
    const { arrivals } = L.both({}), A = new Map(arrivals.map(a => [a.unit, a]));
    for (const u of L.units) {
      if (u.drawn) { assert.ok(A.get(u.id).entry, `${u.id}: drawn without an entry`); assert.ok(u.strength.drawn > 0); assert.equal(u.tier, 'plausible-procedural'); }
+diff --git a/docs/battle-theatre/app/tests/ledgerE.test.mjs b/docs/battle-theatre/app/tests/ledgerE.test.mjs
+index 99cf6a70..11cace2e 100644
+--- a/docs/battle-theatre/app/tests/ledgerE.test.mjs
++++ b/docs/battle-theatre/app/tests/ledgerE.test.mjs
+@@ -124,7 +124,7 @@ test('the 84th Pennsylvania: documented absent, not drawn, no arrival, no figure
+   const leaves = L.units.filter(x => !x.children.length && x.strength.kind === 'procedural' && x.strength.share > 0 && L.units.find(y => y.id === 'us-3c') && (x.id.startsWith('us-3c-') )); for (const x of leaves) assert.equal(x.strength.share, pool.share, x.id);
+   assert.ok(leaves.length === 30 && !leaves.some(x => x.id === ABS), 'the 42 leaf units of the pool: 12 of them now carry an adopted documented figure (verified table) and take no share, the other 30 still take the pool share');
+   assert.equal(L.counts.documented_absent, 1); assert.equal(L.counts.not_on_field, L7.counts.not_on_field + 1); const c = L.counts; assert.equal(c.moving + c.edge_only + c.not_drawn + c.aggregate + c.not_on_field, 726);
+-  assert.equal(L.units.filter(x => x.drawn).reduce((a, x) => a + x.strength.drawn, 0), 128079);
++  assert.equal(L.units.filter(x => x.drawn).reduce((a, x) => a + x.strength.drawn, 0), 133305);
+   // the source files are not edited: the roster still lists it as on the field and the arrival checker's inputs are untouched
+   assert.equal(raw.units.units.find(x => x.id === ABS).status, 'on_field'); assert.equal(u.status, 'documented_absent'); assert.match(u.notes, /Ledger status: documented absent\./);
+   const ledgerRows = raw.arrivals.rows; assert.ok(ledgerRows.length > 40);
+@@ -175,13 +175,14 @@ test('purity: arrivals, events and the report are the same whatever the order of
+ 
+ test('counts: the notes say what the layer is, and every number of the v8 section is computed', () => {
+   const R = ledgerEReport(raw, TM), notes = fs.readFileSync(path.join(BT, 'app/HISTORY-LAYER-NOTES.md'), 'utf8');
+-  assert.equal(R.before.drawn, 430); assert.equal(R.after.drawn, 439); assert.equal(R.after.drawn, L.counts.drawn); assert.equal(R.after.open_gap, 108); assert.equal(R.before.open_gap, 118); assert.equal(R.after.figures, 128079); assert.equal(R.before.figures, 125016);
++  assert.equal(R.before.drawn, 448); assert.equal(R.after.drawn, 457);   // round 16: +17 (Johnson's division, the nearest-formation rule) and +1 (Jones' battalion, CF-ROAD-2C-JONES) in both layers
++   assert.equal(R.after.drawn, L.counts.drawn); assert.equal(R.after.open_gap, 90); assert.equal(R.before.open_gap, 100); assert.equal(R.after.figures, 133305); assert.equal(R.before.figures, 130242);
+   assert.equal(R.claims.total, 200); assert.deepEqual([R.claims.by_tier.documented, R.claims.by_tier.inferred], [61, 139]); assert.equal(R.claims.admitted, 7); assert.deepEqual([R.claims.admitted_by_tier.documented, R.claims.admitted_by_tier.inferred], [3, 4]);
+   assert.equal(R.newly.length, 9); assert.equal(R.gates_moved, 0); assert.equal(R.after.defects, 0); assert.equal(R.strength_shares_changed.length, 30); assert.ok(R.strength_shares_changed.every(c => c.from === 249 && c.to === 255));
+-  assert.ok(notes.includes('## History layer v8: ledger E, the state regimental volumes (contract 1.8, DEC-023E)')); assert.ok(notes.includes('| units drawn | 430 | 439 | +9 |')); assert.ok(notes.includes('**Previously undrawn units now drawn: 9**')); assert.ok(notes.includes('| **claims admitted** (drive an entry, support one, are recorded, or establish a documented absence) | 7: 3 documented, 4 inferred |'));
++  assert.ok(notes.includes('## History layer v8: ledger E, the state regimental volumes (contract 1.8, DEC-023E)')); assert.ok(notes.includes('| units drawn | 448 | 457 | +9 |')); assert.ok(notes.includes('**Previously undrawn units now drawn: 9**')); assert.ok(notes.includes('| **claims admitted** (drive an entry, support one, are recorded, or establish a documented absence) | 7: 3 documented, 4 inferred |'));
+   for (const spec of ['real', 'arrival', 'scrub', 'leak', 'casualties', 'ui', 'perf']) assert.ok(notes.includes(spec), `the notes list the ${spec} Playwright spec`);
+   assert.ok(notes.includes('The 84th Pennsylvania: documented absence')); assert.ok(notes.includes('With the supply train at Taneytown (documented, regimental account), not engaged'));
+-  assert.equal(Object.values(doc.ledgers).filter(l => l.included).length, 5); assert.equal(disp.rows.length, 3703);
++  assert.equal(Object.values(doc.ledgers).filter(l => l.included).length, 5); assert.equal(disp.rows.length, 3707);   // round 16: +4, the Pendleton and Brown rows of the two reserve battalions
+   const gov = path.join(BT, 'GOVERNANCE'); assert.ok(fs.existsSync(path.join(gov, 'register/EG-E-84PA.md'))); const dl = fs.readFileSync(path.join(gov, 'decision_log.md'), 'utf8'); assert.ok(dl.includes('## DEC-023E')); const eg = fs.readFileSync(path.join(gov, 'register/EG-E-84PA.md'), 'utf8'); assert.match(eg, /\| Confidence tier \| documented/); assert.match(eg, /OR27-1-R168/);
+ });
+ 
 diff --git a/docs/battle-theatre/app/tests/scenario-defaults.test.mjs b/docs/battle-theatre/app/tests/scenario-defaults.test.mjs
 index 7baf3f9c..7045b19f 100644
 --- a/docs/battle-theatre/app/tests/scenario-defaults.test.mjs
@@ -91,7 +147,7 @@ index 7baf3f9c..7045b19f 100644
  test('the delegated option text carries the time the default names (it drives the arrival of the linked units)', () => {
    const t = id => conf.find(c => c.id === id).options[0].text;
 diff --git a/docs/battle-theatre/app/tests/sibling.test.mjs b/docs/battle-theatre/app/tests/sibling.test.mjs
-index 02023fbc..0ecbd9e9 100644
+index 02023fbc..63956cc7 100644
 --- a/docs/battle-theatre/app/tests/sibling.test.mjs
 +++ b/docs/battle-theatre/app/tests/sibling.test.mjs
 @@ -46,7 +46,7 @@ test('the rule: a record rests on every documented sibling formation of its corp
@@ -103,7 +159,7 @@ index 02023fbc..0ecbd9e9 100644
    for (const u of L5.units) { const w = by.get(u.id); if (u.drawn) { assert.ok(w.drawn && w.approach.id === u.approach.id && w.approach.tier === u.approach.tier, `${u.id}: its road changed`); } }
    for (const u of newly) { assert.equal(u.approach.modelled, true); assert.equal(u.approach.tier, 'plausible-procedural'); assert.equal(u.approach.register, 'EG-0070'); assert.ok(sibAps.some(a => a.id === u.approach.id && a.leaves.includes(u.id))); }
  });
-@@ -55,12 +55,15 @@ test('what stays open and why: the disagreement block, claims that name a road t
+@@ -55,26 +55,29 @@ test('what stays open and why: the disagreement block, claims that name a road t
    const code = id => doc.leaves[id].code, open = Object.entries(doc.leaves).filter(([, v]) => v.status === 'open');
    assert.equal(open.length + newly.length, A5.openLeaves);
    // siblings that disagree: the Second Corps (Early the Harrisburg Road, Rodes the Carlisle Road, Johnson’s brigades the Chambersburg Pike) and the Union cavalry corps
@@ -124,9 +180,10 @@ index 02023fbc..0ecbd9e9 100644
    // a sibling road exists for Semmes, Wofford and Pickett, but no single-label day position: not drawn
    for (const id of ['cs-1c-mclaws-semmes-10ga', 'cs-1c-mclaws-wofford-16ga', 'cs-1c-pickett-kemper-1va']) { assert.equal(code(id), 'sibling_road_no_day_position', id); assert.equal(by.get(id).drawn, false); assert.ok(!by5.get(id).day_positions || !by5.get(id).day_positions.days.some(d => d.status === 'single')); }
    // Stuart’s cavalry: the sibling rule is not applied; none has a day position
-@@ -68,13 +71,13 @@ test('what stays open and why: the disagreement block, claims that name a road t
+   const cav = open.filter(([id]) => id.startsWith('cs-cav-')); assert.equal(cav.length, 16); for (const [id, v] of cav) { assert.equal(v.code, 'cavalry_own_road_only', id); assert.equal(v.day_position, false, id); assert.equal(by.get(id).drawn, false); }
    // no open unit with a single-label day position and a road-free line of command is left without a reason; every open code is a known one
-   const known = new Set([...SIBLING_CODES.map(c => c[0]), 'road_outside_ground', 'road_not_resolvable', 'route_not_a_road', 'reports_disagree', 'no_figure']); for (const [id, v] of open) { assert.ok(known.has(v.code), `${id}: ${v.code}`); assert.ok(v.why && v.why.length > 20, id); }
+-  const known = new Set([...SIBLING_CODES.map(c => c[0]), 'road_outside_ground', 'road_not_resolvable', 'route_not_a_road', 'reports_disagree', 'no_figure']); for (const [id, v] of open) { assert.ok(known.has(v.code), `${id}: ${v.code}`); assert.ok(v.why && v.why.length > 20, id); }
++  const known = new Set([...SIBLING_CODES.map(c => c[0]), 'road_outside_ground', 'road_not_resolvable', 'route_not_a_road', 'reports_disagree', 'no_figure', 'own_route_formation', 'road_conflict_no_place']); for (const [id, v] of open) { assert.ok(known.has(v.code), `${id}: ${v.code}`); assert.ok(v.why && v.why.length > 20, id); }
    for (const id of ['us-aop-hq', 'us-hancock-acting', 'cs-anv-hq', 'cs-1c-art']) assert.equal(code(id), 'no_figure');
 -  assert.equal(L.counts.not_drawn, A5.openLeaves - 56); assert.equal(L.counts.drawn, L5.counts.drawn + 56); assert.equal(L.counts.total, 726);
 +  assert.equal(L.counts.not_drawn, A5.openLeaves - 73); assert.equal(L.counts.drawn, L5.counts.drawn + 73); assert.equal(L.counts.total, 726);
@@ -161,9 +218,10 @@ index 02023fbc..0ecbd9e9 100644
    assert.equal(fs.readFileSync(path.join(BT, OUT_MD), 'utf8'), auditMarkdown(A), 'APPROACH-AUDIT.md is stale: run node docs/battle-theatre/app/tools/approach-audit.mjs');
    const v = A.v6; assert.equal(v.before.drawn, L5.counts.drawn); assert.equal(v.after.drawn, L.counts.drawn); assert.equal(v.gatesMoved, 0); assert.equal(v.early, 0); assert.equal(v.defects, 0);
 -  assert.equal(v.after.basis.own + v.after.basis.corps + v.after.basis.modelled, L.counts.drawn); assert.equal(v.after.basis.modelled, 56); assert.equal(v.after.tier.documented, 0); assert.equal(v.after.tier.inferred, v.after.basis.own); assert.equal(v.after.tier['plausible-procedural'], v.after.basis.corps + v.after.basis.modelled);
+-  assert.equal(v.after.basisFigures.modelled, newly.reduce((n, u) => n + u.strength.drawn, 0));
 +  assert.equal(v.after.basis.own + v.after.basis.corps + v.after.basis.modelled, L.counts.drawn); assert.equal(v.after.basis.modelled, 74);   // 73 sibling records' units and Jones' battalion (the starting view of CF-ROAD-2C-JONES is a modelled road taken from the division)
 +   assert.equal(v.after.tier.documented, 0); assert.equal(v.after.tier.inferred, v.after.basis.own); assert.equal(v.after.tier['plausible-procedural'], v.after.basis.corps + v.after.basis.modelled);
-   assert.equal(v.after.basisFigures.modelled, newly.reduce((n, u) => n + u.strength.drawn, 0));
++  assert.equal(v.after.basisFigures.modelled, newly.reduce((n, u) => n + u.strength.drawn, 0) + by.get('cs-2c-early-jones').strength.drawn);   // round 16: and the starting view of CF-ROAD-2C-JONES (a modelled road, the division's)
    assert.equal(Object.values(v.reasons).reduce((a, b) => a + b.leaves, 0), A.openLeaves); assert.equal(v.open_leaves, L.units.filter(u => !u.children.length && u.render.status === 'not_drawn').length);
    const md = fs.readFileSync(path.join(BT, OUT_MD), 'utf8'); for (const id of md.match(/AP-\d\d/g)) assert.ok(L.placement.ap.some(a => a.id === id), `${id} exists`);
    for (const re of [/\| units drawn \| 374 \| 430 \| \+56 \|/, /430 are drawn \(59\.2%\)/, /a MODELLED road taken from the sibling formations of the corps \(DEC-015\)\| plausible-procedural \| 56 \| 7\.7%/.source.replace('\\|', '|')]) { /* the exact wording is checked below */ }
