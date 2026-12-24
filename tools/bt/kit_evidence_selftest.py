@@ -1179,6 +1179,33 @@ def fp7br2_tests():
        and not cs({'type': 'evidence', 'id': 'x', 'note': 'the Second Corps is named by the report heading (anchor) and by the narrative of the report, not by the quoted sentence.'}))
 
 
+def fp8a_tests():
+    import kit_evidence_fp8a as Q
+    import kit_evidence_rules as RU
+    ok('FP8 lane A: the five rules are in the contract and the rule codes, at the level of FP8A_WARNING_CODES',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP8A_WARNING_CODES else 'error') for c in Q.CODES))
+
+    def cs(o):
+        return sorted({c for c, _m in Q.line_findings(o)})
+    ok('FP8A_FALSE_SENTENCE: the Black Hats of the 24th Michigan given to another regiment is a hit, the 24th Michigan itself and the corrected sentence are not',
+       cs({'type': 'evidence', 'id': 'x', 'unit_id': 'us-1c-1d-meredith-6wi', 'note': "The same book prints (p. 142) that the regiment was furnished with the 'Black Hats' 'peculiar to the Iron Brigade'."}) == ['FP8A_FALSE_SENTENCE']
+       and not cs({'type': 'evidence', 'id': 'x', 'unit_id': 'us-1c-1d-meredith-24mi', 'note': "The same book prints (p. 142) that the regiment was furnished with the 'Black Hats' 'peculiar to the Iron Brigade'."})
+       and not cs({'type': 'evidence', 'id': 'x', 'unit_id': 'us-1c-1d-meredith-6wi', 'note': "The same book prints (p. 142), in its narrative of the Twenty-fourth Michigan, that that regiment was furnished with the 'Black Hats'."}))
+    ok('FP8A_LAYER_WORD_SILENT: a quote with the layer word is a hit unless a text of the line names it',
+       cs({'type': 'evidence', 'id': 'x', 'quote': "My loss diiring the two and a half hours' fighting was 7 men wounded", 'note': 'Ames for 2 July.'}) == ['FP8A_LAYER_WORD_SILENT']
+       and not cs({'type': 'evidence', 'id': 'x', 'quote': "My loss diiring the two and a half hours' fighting was 7 men wounded", 'note': "The text layer prints 'diiring' for 'during'."}))
+    ok('FP8A_BRACKET_MISPRINT_SILENT: an opening bracket with no closing bracket within 50 characters is a hit unless the line speaks of a bracket',
+       cs({'type': 'evidence', 'id': 'x', 'quote': 'Lieutenant [Samuel M.] Morgan, acting assistant adjutant-general ; Lieutenant [Frederick M. j Hallock, aide-de-camp, and Lieutenants Bratton and Mead', 'note': 'x.'}) == ['FP8A_BRACKET_MISPRINT_SILENT']
+       and not cs({'type': 'evidence', 'id': 'x', 'quote': 'Lieutenant [Samuel M.] Morgan, acting assistant adjutant-general ; Lieutenant [Frederick M. j Hallock, aide-de-camp, and Lieutenants Bratton and Mead', 'note': "The layer prints the letter 'j' for the closing bracket."}))
+    ok('FP8A_ENGAGED_UNSUPPORTED: state engaged at documented with no engagement word in the quote and the anchors is a hit; an anchor that says engagement is not',
+       cs({'type': 'evidence', 'id': 'x', 'tier': 'documented', 'basis': 'report_text', 'value': {'state': 'engaged'}, 'quote': "one section of 12-pounder Napoleons (K, Fifth U. S. Artillery)", 'anchor': [{'text': 'On the morning of the 2d, the batteries moved.'}]}) == ['FP8A_ENGAGED_UNSUPPORTED']
+       and not cs({'type': 'evidence', 'id': 'x', 'tier': 'documented', 'basis': 'report_text', 'value': {'state': 'engaged'}, 'quote': "one section of 12-pounder Napoleons", 'anchor': [{'text': 'In this engagement, or artillery duel, Lieutenant Geary had 1 killed'}]})
+       and not cs({'type': 'evidence', 'id': 'x', 'tier': 'inferred', 'basis': 'report_text', 'value': {'state': 'engaged'}, 'quote': "one section of 12-pounder Napoleons"}))
+    ok('FP8A_COLUMN_ORDER_CLAIM: the stock sentence about the order of the two columns is a hit',
+       cs({'type': 'evidence', 'id': 'x', 'note': 'The OCR of this page misprints some names and the order of its two columns; the scan was read for each line.'}) == ['FP8A_COLUMN_ORDER_CLAIM']
+       and not cs({'type': 'evidence', 'id': 'x', 'note': 'The OCR of this page misprints some names; the scan was read for each line.'}))
+
+
 def fp7ba_tests():
     import kit_evidence_fp7ba as Q
     import kit_evidence_rules as RU
@@ -1964,6 +1991,7 @@ def main():
     fp7ba_tests()
     fp7bc_tests()
     fp7br2_tests()
+    fp8a_tests()
     fp2c3_tests()
     fp2d1_tests()
     fp2aa_tests()

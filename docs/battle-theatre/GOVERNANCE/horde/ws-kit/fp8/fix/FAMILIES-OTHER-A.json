@@ -1,0 +1,199 @@
+{
+ "_doc": "FP8 fix lane A: hits of the families of lane A in groups of the other lanes (B: the 13 cs groups, C: us-2c-1d, us-2c-2d3d, us-3c-1d, us-3c-2d, us-6c, us-cav). Lane A edited none of these lines. Candidates are listed with the test that found them; each is to be read against the source by the lane that owns the group. Probe date 2026-12-24 on the tree f88b09cd.",
+ "cs_cav_column_order_sentence": {
+  "what": "the stock note sentence 'The OCR of this page misprints some names and the order of its two columns' (FP8 second readers s009/s010: false for OR27-2 p. 291, whose layer reads Jones's and W. H. F. Lee's brigades in the printed order; true only of p. 290, where the layer prints 'STUARTS / Maj. Gen. J. Hampton's Brigade ... division. E. B. Stuart' out of order). All 90 hits are in cs-cav; no other group holds the sentence or a claim about the order of columns that reads like it (grep over every note, value note and waiver of the 26 groups). Read each line's page: only the lines of p. 290 may keep the claim; the lines of p. 291 carry the sentence 'misprints some names'. The second readers also found: cs-cav:0062 quote keeps 'Maj.C.' (the scan prints 'Maj. C.'), cs-cav:0218 and 0219 keep the layer 'Brg.' for the page's damaged 'Brig.', cs-cav:0211 keeps 'W. II. F. Lee' (scan 'W. H. F. Lee'), cs-cav:0262 state engaged unsupported.",
+  "ids": [
+   "cs-cav:0018",
+   "cs-cav:0019",
+   "cs-cav:0020",
+   "cs-cav:0021",
+   "cs-cav:0022",
+   "cs-cav:0023",
+   "cs-cav:0024",
+   "cs-cav:0025",
+   "cs-cav:0026",
+   "cs-cav:0027",
+   "cs-cav:0028",
+   "cs-cav:0029",
+   "cs-cav:0030",
+   "cs-cav:0031",
+   "cs-cav:0032",
+   "cs-cav:0033",
+   "cs-cav:0034",
+   "cs-cav:0035",
+   "cs-cav:0036",
+   "cs-cav:0037",
+   "cs-cav:0038",
+   "cs-cav:0039",
+   "cs-cav:0040",
+   "cs-cav:0041",
+   "cs-cav:0042",
+   "cs-cav:0043",
+   "cs-cav:0044",
+   "cs-cav:0045",
+   "cs-cav:0046",
+   "cs-cav:0047",
+   "cs-cav:0048",
+   "cs-cav:0049",
+   "cs-cav:0050",
+   "cs-cav:0051",
+   "cs-cav:0052",
+   "cs-cav:0053",
+   "cs-cav:0054",
+   "cs-cav:0055",
+   "cs-cav:0056",
+   "cs-cav:0057",
+   "cs-cav:0058",
+   "cs-cav:0059",
+   "cs-cav:0060",
+   "cs-cav:0061",
+   "cs-cav:0062",
+   "cs-cav:0063",
+   "cs-cav:0064",
+   "cs-cav:0065",
+   "cs-cav:0066",
+   "cs-cav:0067",
+   "cs-cav:0068",
+   "cs-cav:0069",
+   "cs-cav:0070",
+   "cs-cav:0071",
+   "cs-cav:0072",
+   "cs-cav:0073",
+   "cs-cav:0074",
+   "cs-cav:0075",
+   "cs-cav:0076",
+   "cs-cav:0077",
+   "cs-cav:0078",
+   "cs-cav:0079",
+   "cs-cav:0080",
+   "cs-cav:0081",
+   "cs-cav:0082",
+   "cs-cav:0083",
+   "cs-cav:0084",
+   "cs-cav:0085",
+   "cs-cav:0086",
+   "cs-cav:0087",
+   "cs-cav:0088",
+   "cs-cav:0089",
+   "cs-cav:0090",
+   "cs-cav:0091",
+   "cs-cav:0092",
+   "cs-cav:0093",
+   "cs-cav:0094",
+   "cs-cav:0095",
+   "cs-cav:0096",
+   "cs-cav:0097",
+   "cs-cav:0098",
+   "cs-cav:0099",
+   "cs-cav:0100",
+   "cs-cav:0215",
+   "cs-cav:0216",
+   "cs-cav:0217",
+   "cs-cav:0218",
+   "cs-cav:0219",
+   "cs-cav:0220",
+   "cs-cav:0221"
+  ]
+ },
+ "state_engaged_not_printed": {
+  "what": "value.state 'engaged' at tier documented while neither the quote nor an anchor holds a word of an engagement (rule FP8A_ENGAGED_UNSUPPORTED, warning): cs-cav:0262 (confirmed defect of the FP8 sample), cs-art-3c:0075 (quote 'Marye's section of rifled guns was run forward'; the note's 'opened on the woods' is not in the quote or an anchor), cs-art-1c:0100 and cs-art-2c:0075 (the quote is a table row or a list of names; the page heading 'guns engaged' is not in the quote: read, anchor the heading or set present). us-art-corps:0278 (lane A) had the same fault and is fixed.",
+  "ids": [
+   "cs-cav:0262",
+   "cs-art-3c:0075",
+   "cs-art-1c:0100",
+   "cs-art-2c:0075"
+  ]
+ },
+ "bracket_closing_letter_silent": {
+  "what": "a quote with an opening bracket whose closing bracket the layer printed as a letter (J) and no text of the line names it (rule FP8A_BRACKET_MISPRINT_SILENT, warning); the family of us-1c:0522-0525 ('[Frederick M. j Hallock') fixed by lane A",
+  "ids": [
+   "cs-cav:0235",
+   "cs-rodes:0209",
+   "cs-rodes:0210"
+  ]
+ },
+ "layer_space_before_hyphen": {
+  "what": "quotes that keep the layer's 'word -word' spacing ('Forty -fourth') beside a scan that prints the compound unbroken; the second reader of us-1c:0551 proposes one declared convention across the groups (DEC-FP8A-HYPHENSPACE); the lines of lane A with a note naming the layer's word are us-1c:0551, 0552; unnamed hits elsewhere",
+  "ids": [
+   "cs-heth:0157",
+   "us-2c-1d:0168",
+   "us-2c-2d3d:0201",
+   "us-2c-2d3d:0441",
+   "us-3c-1d:0280",
+   "us-3c-1d:0283"
+  ]
+ },
+ "layer_word_candidates_not_named_in_the_line": {
+  "what": "quote tokens that are no word of the tesseract English word list, are not names the line states and are named by no text of the line (script over every quote of the 26 groups outside lane A; real English words missing from the list are not listed: haversack, sabers, zouave, ...). To be read against the scan: a layer misprint kept silently is the family of 'diiring' (us-art-reserve-horse:0140). Lane A found and fixed the same shape in its groups (us-1c:0160, 0243, 0249-0251, 0477, 0572, 0574, 0590, 0735, us-12c:0245, 0246, army-hq:0138, 0143, us-art-reserve-horse:0140)",
+  "ids": {
+   "us-2c-1d:0356": [
+    "fJohn"
+   ],
+   "us-2c-1d:0357": [
+    "fjames"
+   ],
+   "us-2c-1d:0364": [
+    "fjohn"
+   ],
+   "us-2c-1d:0371": [
+    "fWilliam"
+   ],
+   "us-2c-1d:0406": [
+    "oftdecimated"
+   ],
+   "us-2c-2d3d:0318": [
+    "bril liant"
+   ],
+   "us-2c-2d3d:0369": [
+    "appeanng",
+    "throaghoat"
+   ],
+   "us-2c-2d3d:0370": [
+    "appeanng",
+    "throaghoat"
+   ],
+   "us-2c-2d3d:0545": [
+    "obooone"
+   ],
+   "us-3c-1d:0264": [
+    "mencement"
+   ],
+   "us-3c-1d:0402": [
+    "sinall"
+   ],
+   "us-3c-2d:0140": [
+    "tfir",
+    "aptrrnoon",
+    "wiiu",
+    "TiiiH",
+    "hksistinc"
+   ],
+   "us-3c-2d:0141": [
+    "KKtilMKNT",
+    "MKSISTINt",
+    "tiik"
+   ],
+   "us-3c-2d:0142": [
+    "SUPl'ORTED"
+   ],
+   "us-3c-2d:0145": [
+    "EmMITSBURC"
+   ],
+   "us-3c-2d:0194": [
+    "fownd"
+   ],
+   "us-3c-2d:0195": [
+    "quicking"
+   ],
+   "cs-pickett:0160": [
+    "works'was"
+   ],
+   "cs-pickett:0158": [
+    "unexpectantly"
+   ]
+  }
+ },
+ "tesseract_page_probe": {
+  "what": "lane A ran tesseract (300 dpi) over the 274 OR27 pages that carry quotes of its seven groups and compared every quote with the page by token alignment; the same probe over the OR27 pages of the other 19 groups was not run (about 1,000 pages): it found 6 silent layer words in lane A's groups that no dictionary probe sees (valid-word swaps are not seen: 'TOE' for 'THE'). Script: tmp/claude scratch tcmp.py described in APPLIED-A.md; it needs only tesseract and the leaf map."
+ }
+}
