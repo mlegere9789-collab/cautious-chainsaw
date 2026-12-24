@@ -1,0 +1,157 @@
+[
+ {
+  "id": "us-art-corps:0141",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0141",
+   "unit_id": "us-5c-art-3ma",
+   "field": "guns",
+   "value": {
+    "pieces": [
+     {
+      "printed": "six 12-pounders",
+      "count": 6,
+      "type_id": null,
+      "type_candidates": [
+       "napoleon_12pdr_m1857",
+       "12pdr_howitzer"
+      ]
+     }
+    ],
+    "total": 6,
+    "state": "present",
+    "scope": "battery"
+   },
+   "basis": "report_text",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R028",
+   "printed_page": 236,
+   "offset": 782401,
+   "quote": "Walcott's (C, Massachusetts Artillery, six 12-pounders)",
+   "note": "Hunt, on the arrival of the Fifth Corps batteries on 2 July. The quote prints no day: the day is that of Hunt's account in which it stands, whose anchor, the opening sentence of the account two paragraphs above on the same page (p. 236), dates the posting of the Second Corps batteries to 'the morning of the 2d'; the paragraph between them (the Third Corps falling back 'about 6 p. m.') and the paragraph of the quote carry no heading or dateline of another day; the arrival of the Fifth Corps batteries is told in the same account of 2 July.",
+   "anchor": [
+    {
+     "text": "The batteries of the Second Corps were posted on the morning of the 2d by its chief of artillery.",
+     "offset": 780948
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0141",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "tier",
+    "what_is_wrong": "Tier documented although the note itself says the day is not in the quote and is read from an anchor (the opening sentence of the Second Corps paragraph 'posted ... on the morning of the 2d', about 1,450 characters before, in another paragraph); sister lines of the same method (us-art-corps:0135 and us-art-reserve-horse:0182, anchor 4,258 and 9,800 characters away) are inferred. The passage printed for the Fifth Corps says only 'arrived on the field between 4 and 5 p. m.'",
+    "proposed_correction": "Make the line inferred (day read from the anchor), or state why the day is printed beside the quote.",
+    "source_passage_evidence": "OR27-1 p. 236: 'The batteries of the Second Corps were posted on the morning of the 2d ... The artillery of the Fifth Corps arrived on the field between 4 and 5 p. m. Hazlett's (D, ...), Walcott's (C, Massachusetts Artillery, six 12-pounders)'"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0724",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0724",
+   "unit_id": "us-1c-3d-stannard-13vt",
+   "field": "detachment",
+   "value": {
+    "companies_absent": [],
+    "strength_includes_detachment": null,
+    "attached": "the Vermont brigade under General Stannard (12th to 16th Regiments) 'reported to me about twilight' on 1 July; the Twelfth and Fifteenth were to guard the wagon train; the remaining regiments, the 13th among them, stood in line with Sickles' troops on the night of the 1st",
+    "detail": "on the evening of 1 July the general resumed command of the Third Division; the brigade reported to him about twilight of the same day; the regiments other than the Twelfth and Fifteenth joined him the next morning"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R029",
+   "printed_page": 258,
+   "offset": 872573,
+   "quote": "on the evening of July 1, 1 resumed command of the Third Division of the First Corps, consisting of Rowley's and Dana's brigades. A third brigade of Vermont troops, under General Stannard, also reported to me about twilight ot the same day. It consisted of the Twelfth, Thirteenth, Fourteenth, Fifteenth, and Sixteenth Regiments. The Twelfth and Fifteenth had been directed to act as a guard to the wagon train.",
+   "conflict": {
+    "key": "us-1c-3d-stannard-13vt|detachment|arrival",
+    "alt": "E"
+   },
+   "note": "Doubleday's report (R029): 'about twilight' on the evening of 1 July for the brigade, and 'They joined me the next morning' for the remaining regiments, the 13th among them (anchor); the hour is not given in figures; alternatives A to D are the others of the set.",
+   "anchor": [
+    {
+     "text": "The Fifteenth came up the next morning, but was again ordered back for the same purpose. The remaining regiments, having marched with General Sickles' troops through some mistake, were placed in the same line with them on the night of the 1st. They joined me the next morning",
+     "offset": 873057
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0724",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "fidelity",
+    "what_is_wrong": "Quote keeps two text-layer misprints silently: 'July 1, 1 resumed command' (the scan p. 258 prints 'I resumed') and 'about twilight ot the same day' (scan prints 'of the same day'); the note does not mention either.",
+    "proposed_correction": "Add a note naming the layer reading and the scan reading ('1 resumed' for 'I resumed'; 'ot' for 'of'), or correct the quote with quote_mode ocr_corrected and a crop.",
+    "source_passage_evidence": "Scan p. 258 (pdf 282): 'on the evening of July 1, I resumed command ... also reported to me about twilight of the same day.'"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0756",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0756",
+   "unit_id": "us-1c-1d-meredith-7wi",
+   "field": "dress",
+   "kit_field": "flag_or_instrument",
+   "value": {
+    "items": [
+     {
+      "printed": "the color-bearer wounded as the regiment retired into the town, a charge of grape and canister shivering the flag-staff into a number of pieces",
+      "item_id": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R036",
+   "printed_page": 281,
+   "offset": 960128,
+   "quote": "Sergt. Daniel McDermott, color-bearer, who was severely wounded just as we were entering the town, retiring, by a charge of grape and canister, the same charge shivering the flag-staff into a number of pieces",
+   "note": "Report of the Seventh Wisconsin on 1 July: Sergeant Daniel McDermott, color-bearer, was severely wounded as the regiment was retiring into the town, the same charge of grape and canister shivering the flag-staff into a number of pieces. The words say that the regiment had a color-bearer and a staff on the day; they do not describe the flag.",
+   "anchor": [
+    {
+     "text": "Seventh Wisconsin",
+     "offset": 952960
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 949578,
+     "text": "owing report of the part taken by the Seventh Eegiment Wisconsin Volunteer Infantry, under my command, in the engagement at Gettysburg on July 1: We left our camp, on the road running from Emmitsburg to Gettysburg",
+     "context": {
+      "offset": 949493,
+      "text": "Volunteers, November 18, 1863. Sir: I have the"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0756",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "value.items[0].share is 'all' but the quote prints no share word or quantity (it names one color-bearer and the flag-staff); PLAN: share only when the passage gives one. Other flag_or_instrument lines of the corps carry null.",
+    "proposed_correction": "Drop share (null) or state in the note that 'all' is the convention for the unit's own color.",
+    "source_passage_evidence": "Quote at p. 281: 'Sergt. Daniel McDermott, color-bearer, who was severely wounded ... shivering the flag-staff into a number of pieces'"
+   }
+  ]
+ }
+]
