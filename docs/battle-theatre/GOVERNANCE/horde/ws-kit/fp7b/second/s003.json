@@ -1,0 +1,106 @@
+[
+ {
+  "id": "us-art-corps:0194",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0194",
+   "unit_id": "us-12c-art-4usf",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {
+     "enlisted": 1
+    },
+    "missing": {},
+    "total": 1,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "battery",
+    "row": [
+     null,
+     null,
+     null,
+     1,
+     null,
+     null,
+     1
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "4th United States, Battery F"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 185,
+   "offset": 603147,
+   "quote": "Lieut. Edward B. Muelehberg.",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 209,
+    "dpi": 300
+   },
+   "checks": [
+    "the figures of the row add to the printed aggregate 1"
+   ],
+   "note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, p. 185); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 300 dpi and added up. The OCR lacks the row label; the quote is the commander line that heads the block. The unit was not engaged on 1 July: Muhlenberg's report has the brigade at Two Taverns on 1 July; of its four batteries the two with the First Division, F, Fourth United States, and M, First New York, moved 'about noon' away from the pike and took position about the same distance from the town; the artillery was 'held in reserve' on the 2d, and Battery F 'remained in park' at the base of Slocum's Hill while Knap's guns were placed in position at 3.30 p. m. (OR27-1-R314 pp. 869-870), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit. The OCR prints the commander as \"Edward B. Muelehberg\"; the scan (p. 185) prints \"Lieut. EDWARD D. MUHLENBERG.\" in small capitals (note reading fp6e1-or27p1-p185-muhlenberg)."
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0194",
+    "sample": "chg",
+    "verdict": "borderline",
+    "what_is_wrong": "The note says the two First-Division batteries (F 4th US, M 1st NY) \"moved 'about noon' away from the pike and took position about the same distance from the town\"; Muhlenberg (R314 p. 869) says they \"took position on tolerably favorable ground about 1\u00bd miles from\" Gettysburg, and \"about the same distance\" is said only of the two Second-Division batteries. As written the phrase has no antecedent.",
+    "proposed_correction": "Write \"took position about 1\u00bd miles from Gettysburg\" for the First-Division batteries.",
+    "source_passage_evidence": "OR27-1 p. 869 (R314, offset 3061726): \"About noon of the same day, the two batteries attached to it moved with the First Division ... took position ... about 1\u00bd miles from it; the two batteries moving with the Second Division ... encamped about the same distance from the town.\"",
+    "class": "note-wording"
+   }
+  ]
+ },
+ {
+  "id": "us-3c-1d:0163",
+  "line": {
+   "type": "evidence",
+   "id": "us-3c-1d:0163",
+   "unit_id": "us-3c-1d-ward-3me",
+   "field": "officer",
+   "value": {
+    "name": "John C. Keene",
+    "rank": "Captain",
+    "role": "company",
+    "rank_printed": "Capt.",
+    "event": "killed"
+   },
+   "basis": "casualty_list",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 188,
+   "offset": 609015,
+   "quote": "Capt. John C. Keene, 3d Infantry. Ldeut. Charles S. McCobb, 4th Infantry. Ldeut. Orpheus Roberts, 4th Infantry.",
+   "note": "The list of officers killed of the return (OR27-1-R013 p. 188, by state and regiment) Lakeman: \"Captain Keene, of the color company ... pierced by four bullets\" (OR27-1-R143 p. 508). The quote prints the regiment's number and arm ('3d Infantry') but not its state, which the heading of the list above the entries gives; the line is inferred. as_of is 2 July: the list gives no day for the officer; Lakeman's report (OR27-1-R143 pp. 507-508), written as the part taken by the regiment 'on the 2d instant', has Captain Keene of the color company fall in the fight that ended at dusk, after which the men 'lay on their arms during the night'; no source puts him on another day. The text layer prints \"Ldeut\" for \"Lieut\" in the quote (read on the scan)."
+  },
+  "first_readings": [
+   {
+    "id": "us-3c-1d:0163",
+    "sample": "chg",
+    "verdict": "borderline",
+    "what_is_wrong": "The note sentence \"The list of officers killed of the return (OR27-1-R013 p. 188, by state and regiment) Lakeman: \"Captain Keene, of the color company ... pierced by four bullets\" (OR27-1-R143 p. 508).\" has no verb or full stop: it reads as if Lakeman were part of the list. Facts are right (p. 188 prints \"Capt. John C. Keene, 3d Infantry.\"; Lakeman R143 p. 508 prints \"Captain Keene, of the color company, ... fell, the former pierced by four bullets\"; his report opens \"on the 2d instant\").",
+    "proposed_correction": "Insert a full stop and a connective: \"... by state and regiment). Lakeman's report prints: \"Captain Keene, of the color company ... pierced by four bullets\" (OR27-1-R143 p. 508).\"",
+    "source_passage_evidence": "OR27-1 p. 508 (scan p. 508 / layer offset 1773077); p. 188 scan row \"Capt. John C. Keene, 3d Infantry.\"",
+    "class": "note-wording"
+   }
+  ]
+ }
+]
