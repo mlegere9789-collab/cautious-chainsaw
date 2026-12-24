@@ -1,0 +1,86 @@
+[
+ {
+  "id": "army-hq:0106",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0106",
+   "unit_id": "default.confederate.infantry",
+   "field": "dress",
+   "kit_field": "shoes",
+   "value": {
+    "items": [
+     {
+      "printed": "house shoes made from the products of the loom, the cobbler putting on only the soles",
+      "item_id": null,
+      "share": null
+     }
+    ],
+    "statement": "splendid and serviceable house shoes made from the products of the loom"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "source_id": "army-hq:0071",
+   "report_id": null,
+   "offset": 1154894,
+   "quote": "almost the entire Southern Army was clothed by cloth carded, spun, and woven by hand, and mostly by the white ladies of the South? Hats and caps were made at home from the colored jeans. Beautiful hats were made out of straw, and so adapt had the makers become in utilizing home commodities, that ladies' hats were made out of wheat, oat, and rice straw. Splendid and serviceable house shoes were made from the products of the loom, the cobbler only putting on the soles.",
+   "note": "Dickert, History of Kershaw's Brigade, same passage: 'house shoes' made from the products of the loom with soles put on by the cobbler. Undated; speaks of the war as a whole. Inferred. The statement is carried beside the other statements of the same field of this default (a conflict set of different observers and places); none is chosen.",
+   "conflict": {
+    "key": "default.confederate.infantry|dress|shoes|sources",
+    "alt": "C"
+   }
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0106",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "value.items[0].printed reorders the print: 'the cobbler putting on only the soles' where the quote prints 'the cobbler only putting on the soles' (word order changed inside a string the schema defines as the printed words)",
+    "proposed_correction": "printed: 'house shoes made from the products of the loom, the cobbler only putting on the soles'",
+    "source_passage_evidence": "Dickert (Gutenberg 13124): 'Splendid and serviceable house shoes were made from the products of the loom, the cobbler only putting on the soles.'; quote, note, tier otherwise supported; scan not held"
+   }
+  ]
+ },
+ {
+  "id": "cs-cav:0211",
+  "line": {
+   "type": "evidence",
+   "id": "cs-cav:0211",
+   "unit_id": "cs-cav-chambliss",
+   "field": "strength",
+   "value": {
+    "low": 1200,
+    "high": 1200,
+    "men": "not_stated",
+    "scope": "W. H. F. Lee's brigade",
+    "text_figure": "1,200 men"
+   },
+   "basis": "estimate_in_report",
+   "tier": "documented",
+   "as_of": "1863-03-31",
+   "source_id": "cs-cav:0001",
+   "report_id": null,
+   "printed_page": 225,
+   "offset": 529802,
+   "quote": "General Fitzhugh Lee estimated his own brigade at 1,500 men, and that of W. II. F. Lee at 1,200 men.",
+   "note": "Same sentence of McClellan: Fitz. Lee's estimate of his cousin's brigade.",
+   "anchor": [
+    {
+     "text": "This estimate is based on the monthly report of March 31, 1863",
+     "offset": 529923
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-cav:0211",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "fidelity",
+    "what_is_wrong": "Quote keeps the text layer's misprint 'W. II. F. Lee' (the scan, McClellan p.225 footnote 1, prints 'W. H. F. Lee'), a name letter, with no image_read and a note that is silent about it; the note also drops the caveat printed in the next sentence of the same footnote ('This estimate is based on the monthly report of March 31, 1863, and is probably an over-estimate')",
+    "proposed_correction": "quote: '...and that of W. H. F. Lee at 1,200 men.' with an image_read (name letter H, 300 dpi crop) or a note naming the layer's 'II'; add to the note that McClellan calls the estimate 'probably an over-estimate'",
+    "source_passage_evidence": "McClellan, Life and Campaigns of Stuart p.225 (pdf 265) footnote 1: 'In his Chancellorsville Address General Fitzhugh Lee estimated his own brigade at 1,500 men, and that of W. H. F. Lee at 1,200 men. This estimate is based on the monthly report of March 31, 1863, and is probably an over-estimate.'"
+   }
+  ]
+ }
+]
