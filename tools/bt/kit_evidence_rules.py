@@ -117,6 +117,7 @@ RULE_CODES = RULE_CODES + ('FP7BR2_FALSE_SENTENCE',)          # FP7b residual la
 RULE_CODES = RULE_CODES + ('FP8A_FALSE_SENTENCE', 'FP8A_LAYER_WORD_SILENT', 'FP8A_BRACKET_MISPRINT_SILENT', 'FP8A_ENGAGED_UNSUPPORTED')          # FP8 fix lane A (kit_evidence_fp8a.py)
 RULE_CODES = RULE_CODES + ('FP8B_STOCK_COLUMN_ORDER', 'FP8B_ORGROW_END_COMMA', 'FP8B_ENGAGED_NOT_CARRIED')          # FP8 fix lane B (kit_evidence_fp8b.py)
 RULE_CODES = RULE_CODES + ('FP8C_FALSE_SENTENCE', 'FP8C_NEGATIVE_UNSOURCED', 'FP8C_COLUMN_ORDER_STOCK', 'FP8C_WAIVER_QUOTE_UNPRINTED')          # FP8 fix lane C (kit_evidence_fp8c.py)
+RULE_CODES = RULE_CODES + ('FP8R3_LAYER_WORD_SILENT', 'FP8R3_HYPHEN_SPACE_SILENT', 'FP8R3_GLYPH_SILENT', 'FP8R3_BRACKET_SPACE_SILENT', 'FP8R3_MARK_SPACING_SILENT', 'FP8R3_DASH_FORM_SILENT', 'FP8R3_UNIT_BY_CAPTAIN_DOCUMENTED')          # FP8 residual lane R3 (kit_evidence_fp8r3.py)
 RULE_CODES = RULE_CODES + ('FP2Y_OCR_CORRECTED_GLITCH', 'FP2Y_NOTE_KIT_RECKONS', 'FP2Y_BASIS_KIND_LEFT_CAMP', 'FP2Y_QUOTE_CARRIES_UNQUOTED', 'FP2Y_FALSE_SENTENCE')          # FP3 fix lane Y (kit_evidence_fp2y.py)
 RULE_CODES = RULE_CODES + ('FP2C5_PAGE_NULL_SCAN_HELD', 'FP2C5_QUOTE_DAMAGED_WORD_SILENT', 'FP2C5_FALSE_SENTENCE')          # FP4 fix lane C5 (kit_evidence_fp2c5.py)
 RULE_CODES = RULE_CODES + ('FP2D2_FALSE_SENTENCE', 'FP2D2_QUOTE_LAYER_WORD_SILENT', 'FP2D2_AGGREGATE_CELL_BLOT', 'FP2D2_ROSTER_ROW_DAY_UNNAMED')          # FP5 fix lane D2 (kit_evidence_fp2d2.py)
@@ -152,14 +153,12 @@ RULE_LEVEL = {}     # every day-read rule stands at 'error' (day QC 5: the 26 gr
 ADVISORY = ('GAP_SEARCH_ALL_SOURCES', 'ASOF_NOTE_DAY_ONLY')     # QUOTE_NAMES_UNIT_DESIG (QC 18) stands at error: the 26 groups hold no unwaived hit (every line that carried the sentence was read against its source); rules whose hits are listed as warnings (ASOF_NOTE_DAY_ONLY counts the inferred lines whose day rests on the note because the report prints no controlling mention of it; ASOF_NOTE_DAY_UNPROVEN, the error, asks for the item where it does). CLAIM_TOKENS_IN_SUPPORT and QUOTE_NAMES_UNIT stand at error (their hits were read against the held text and repaired). ASOF_DAY_IN_SUPPORT stands at error since QC 15 (the structured as_of_basis proves the days that the quote and the anchors do not carry; the 35 lines that stood in the way are repaired); GAP_SEARCH_ALL_SOURCES until every gap passage has a recorded disposition
 
 ADVISORY = ADVISORY + ('CONTEXT_DAYTOKEN_MISREAD', 'CONTEXT_FIGURE_MISREAD')     # QC 24 part B: a dateline context cannot be corrected, only quoted for its month and year (DEC-QC24B-CONTEXTQUOTE)
-ADVISORY = ADVISORY + ('FP8B_ENGAGED_NOT_CARRIED',)     # FP8 lane B: us-art-corps:0278 (a line of another lane) holds the one hit; the coordinator promotes it by emptying FP8B_WARNING_CODES and this entry
-ADVISORY = ADVISORY + ('FP8C_NEGATIVE_UNSOURCED', 'FP8C_WAIVER_QUOTE_UNPRINTED')          # FP8 lane C: hits in groups of other lanes (cs-cav, cs-art-2c) stand until that lane has rewritten them (fp8/fix/FAMILIES-OTHER-C.json)
 # FP7 lane R (DEC-FP7R-PROMOTE): FP6P_MISPRINT_TOKEN_SILENT, FP7P_REPORT_UNIT_UNDESIGNATED, FP6E3_PRINTED_NOT_IN_QUOTE, FP7F2_SAME_ROW_LAYER_SILENT, FP7F2_QUOTE_MARK_SILENT, FP2F1_SIBLING_ROW_SILENT and
 # FP7F3_NAME_QUOTE_NO_IMAGE_READ are promoted to error: the 26 groups hold no hit of them (fp7/fix/APPLIED-R.md). The warnings that stay are by design (ASOF_NOTE_DAY_ONLY, GAP_SEARCH_ALL_SOURCES, CONTEXT_DAYTOKEN_MISREAD, CONTEXT_FIGURE_MISREAD).
 # FP2 lane R: SCAN_HELD_CLAIMED_UNHELD (FP1 lane A), VALUE_PRINTED_LAYER_MISPRINT (lane G), FP1H_EARLY_WAIVER_ONLY_DAY (lane H), SCAN_HELD_WAIVER_FALSE and TIME_OF_DAY_NOTE_VS_BASIS (lane C) are promoted to error: the 26 groups hold no hit of them (fp2/fix/APPLIED-R.md, DEC-FP2R-PROMOTE)
 
-# FP8 lane A: FP8A_BRACKET_MISPRINT_SILENT has three hits in groups of lane B (cs-cav:0235, cs-rodes:0209, 0210): a warning until they are fixed (kit_evidence_fp8a.FP8A_WARNING_CODES; fp8/fix/FAMILIES-OTHER-A.json)
-ADVISORY = ADVISORY + ('FP8A_BRACKET_MISPRINT_SILENT',)
+
+# FP8 residual lane R3 (DEC-FP8R3-PROMOTE): FP8A_BRACKET_MISPRINT_SILENT, FP8B_ENGAGED_NOT_CARRIED, FP8C_NEGATIVE_UNSOURCED and FP8C_WAIVER_QUOTE_UNPRINTED are promoted to error: the 26 groups hold no hit of them (fp8/fix/APPLIED-R3.md). The warnings that stay are by design (ASOF_NOTE_DAY_ONLY, GAP_SEARCH_ALL_SOURCES, CONTEXT_DAYTOKEN_MISREAD, CONTEXT_FIGURE_MISREAD).
 
 def level(code):
     return 'warning' if code in ADVISORY else RULE_LEVEL.get(code, 'error')

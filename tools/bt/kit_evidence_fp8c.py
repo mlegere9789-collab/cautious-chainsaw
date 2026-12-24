@@ -5,13 +5,13 @@ us-cav) repaired its lines and probed the 26 groups for the families (fp8/fix/AP
 
     FP8C_FALSE_SENTENCE        (error, 0 hits in the 26 groups) a note, value note or waiver that holds a sentence that lane C found false against the source and rewrote (the table FALSE_SENTENCES: a rank the
                                report does not print, a page that is not the passage's, a waiver that says a page prints no day number where it prints one, ...)
-    FP8C_NEGATIVE_UNSOURCED    (warning) a sentence that says a unit 'was not on the field on 1 July' and names no source for it (a report, an address, a page); 2 lines of cs-cav stand open in another lane
+    FP8C_NEGATIVE_UNSOURCED    (error since FP8 residual lane R3: 0 hits) a sentence that says a unit 'was not on the field on 1 July' and names no source for it (a report, an address, a page); the 3 lines of cs-cav that held it name their sources
     FP8C_COLUMN_ORDER_STOCK    (error since lane B rewrote the 43 lines of cs-cav: 0 hits in the 26 groups) the stock sentence 'misprints some names and the order of its two columns' on a line whose page is not p. 290 of OR27-2, the one page of the cs-cav lines whose layer
                                misprints the order of its columns (FP8 batch 009: 90 lines of cs-cav carried it; the second reader found it false for p. 291; lane B rewrote the 43 lines of p. 291)
-    FP8C_WAIVER_QUOTE_UNPRINTED (warning) a phrase that a waiver puts in quotation marks and that no held text near the quote prints (the machinery of NOTE_QUOTE_UNPRINTED, applied to waive_rules and waive_numbers;
-                               FP8 us-3c-1d:0295 had put words in quotation marks that the address does not print); hits of other lanes' groups stand as warnings
+    FP8C_WAIVER_QUOTE_UNPRINTED (error since FP8 residual lane R3: 0 hits) a phrase that a waiver puts in quotation marks and that no held text near the quote prints (the machinery of NOTE_QUOTE_UNPRINTED, applied to waive_rules and waive_numbers;
+                               FP8 us-3c-1d:0295 had put words in quotation marks that the address does not print); the five lines of cs-art-2c that held it no longer quote the plan's short names
 
-The warnings become errors when the lane that owns the hits has rewritten them (listed in fp8/fix/FAMILIES-OTHER-C.json)."""
+Lane R3 rewrote the lines listed in fp8/fix/FAMILIES-OTHER-C.json and promoted both rules to error."""
 import re
 import os
 import sys
@@ -22,7 +22,7 @@ sys.path.insert(0, HERE)
 CODES = ('FP8C_FALSE_SENTENCE', 'FP8C_NEGATIVE_UNSOURCED', 'FP8C_COLUMN_ORDER_STOCK', 'FP8C_WAIVER_QUOTE_UNPRINTED')
 LINE_CODES = CODES
 GROUP_CODES = ()
-FP8C_WARNING_CODES = ('FP8C_NEGATIVE_UNSOURCED', 'FP8C_WAIVER_QUOTE_UNPRINTED')
+FP8C_WARNING_CODES = ()          # promoted to error by FP8 residual lane R3 (DEC-FP8R3-PROMOTE): cs-cav:0117-0119 name their sources, cs-art-2c:0022, 0023, 0034, 0035, 0082 no longer quote the plan's short names; the 26 groups hold no hit
 
 # (pattern, what the source prints)
 FALSE_SENTENCES = [

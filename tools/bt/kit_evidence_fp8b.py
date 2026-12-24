@@ -13,14 +13,14 @@ fp8/fix/FAMILIES-OTHER-B.json):
     FP8B_ENGAGED_NOT_CARRIED       a guns line at tier documented whose value.state is engaged while neither the quote nor an anchor says that the guns fired or fought (cs-cav:0262: the quote was the morning
                                    position of the battery and the fire is printed three sentences lower); either anchor the sentence or set the state present, or lower the tier
 
-FP8B_STOCK_COLUMN_ORDER and FP8B_ORGROW_END_COMMA stand at error with no hit in the 26 groups. FP8B_ENGAGED_NOT_CARRIED stands at warning while us-art-corps:0278, a line of another lane, holds a hit
+FP8B_STOCK_COLUMN_ORDER and FP8B_ORGROW_END_COMMA stand at error with no hit in the 26 groups. FP8B_ENGAGED_NOT_CARRIED stands at error since FP8 residual lane R3 (us-art-corps:0278, the one hit, carries its anchor)
 (fp8/fix/FAMILIES-OTHER-B.json)."""
 import re
 
 CODES = ('FP8B_STOCK_COLUMN_ORDER', 'FP8B_ORGROW_END_COMMA', 'FP8B_ENGAGED_NOT_CARRIED')
 LINE_CODES = CODES
 GROUP_CODES = ()
-FP8B_WARNING_CODES = ('FP8B_ENGAGED_NOT_CARRIED',)
+FP8B_WARNING_CODES = ()          # promoted to error by FP8 residual lane R3 (DEC-FP8R3-PROMOTE): us-art-corps:0278 carries its anchor; the 26 groups hold no hit
 
 COLUMN_RX = re.compile(r"misprints?[^.;]{0,60}\border of (?:its|the|these)(?: two)? columns|reads the columns in the wrong order", re.I)
 ENGAGED_RX = re.compile(r"engag|\bfire[ds]?\b|firing|\bopened\b|\baction\b|skirmish|cannonad|shell|\bfought\b|fight|attack|charge|assault|repuls|\bloss|\blost\b|killed|wound|struck|poured|replied|struggle|combat|contest|drove|driven", re.I)

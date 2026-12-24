@@ -14,15 +14,15 @@ FP8 read a uniform sample of 1,000 lines of the final tree (05c320ce); its secon
     FP8A_ENGAGED_UNSUPPORTED        a documented line (not a table row) whose value.state is 'engaged' while neither the quote nor an anchor holds a word of an engagement (engaged, fired, opened, fought,
                                     engagement, duel, cannonade, shelled, replied, silenced ...): the state is read from another sentence of the report (cs-cav:0262, us-art-corps:0278; lane B's FP8B_ENGAGED_NOT_CARRIED holds the guns lines)
 
-FP8A_FALSE_SENTENCE, FP8A_LAYER_WORD_SILENT and FP8A_ENGAGED_UNSUPPORTED have no hit in the 26 groups after the lane's edits and lane B's (a9115eb0). FP8A_BRACKET_MISPRINT_SILENT has three hits in groups of
-lane B (cs-cav:0235, cs-rodes:0209, 0210; FAMILIES-OTHER-A.json): a warning until those lines are fixed, then to be promoted by the coordinator (FP8A_WARNING_CODES). The stock sentence on the order of
+FP8A_FALSE_SENTENCE, FP8A_LAYER_WORD_SILENT and FP8A_ENGAGED_UNSUPPORTED have no hit in the 26 groups after the lane's edits and lane B's (a9115eb0). FP8A_BRACKET_MISPRINT_SILENT had three hits in groups of
+lane B (cs-cav:0235, cs-rodes:0209, 0210; FAMILIES-OTHER-A.json): lane R3 named the layer's letter on them and promoted the rule to error (FP8A_WARNING_CODES is empty). The stock sentence on the order of
 columns of cs-cav (90 lines) is held by lane B's FP8B_STOCK_COLUMN_ORDER."""
 import re
 
 CODES = ('FP8A_FALSE_SENTENCE', 'FP8A_LAYER_WORD_SILENT', 'FP8A_BRACKET_MISPRINT_SILENT', 'FP8A_ENGAGED_UNSUPPORTED')
 LINE_CODES = CODES
 GROUP_CODES = ()
-FP8A_WARNING_CODES = ('FP8A_BRACKET_MISPRINT_SILENT',)
+FP8A_WARNING_CODES = ()          # promoted to error by FP8 residual lane R3 (DEC-FP8R3-PROMOTE): cs-cav:0235, cs-rodes:0209 and 0210 name the layer's letter; the 26 groups hold no hit
 
 # (pattern, what the source prints): sentences found false by the second readers of FP8 and rewritten
 FALSE_SENTENCES = [

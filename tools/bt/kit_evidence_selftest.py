@@ -870,7 +870,7 @@ def fp1e_tests():
 def fp1b_tests():
     import kit_evidence_fp1b as Q
     import kit_evidence_rules as RU
-    ok('FP1 lane B: the five rules are in the contract and the rule list; four are errors a waiver can excuse, COMBINED_KINDS_UNPRINTED is advisory',
+    ok('FP1 lane B: the seven rules are in the contract and the rule list; four are errors a waiver can excuse, COMBINED_KINDS_UNPRINTED is advisory',
        all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.ADVISORY_CODES else 'error') for c in Q.CODES))
     banes = {'type': 'evidence', 'id': 'us-2c-2d3d:0900', 'unit_id': 'us-2c-2d-webb-72pa', 'note': "the book prints for the organization, 'between the 14th of August and the 31st of September, 1861', p. 15"}
     ok('FP1 NOTE_OTHER_UNIT_SENTENCE: the 106th Pennsylvania\'s sentence on a line of the 72d is a hit, on a line of the 106th it is not',
@@ -1240,6 +1240,41 @@ def fp8a_tests():
        cs({'type': 'evidence', 'id': 'x', 'tier': 'documented', 'basis': 'report_text', 'value': {'state': 'engaged'}, 'quote': "one section of 12-pounder Napoleons (K, Fifth U. S. Artillery)", 'anchor': [{'text': 'On the morning of the 2d, the batteries moved.'}]}) == ['FP8A_ENGAGED_UNSUPPORTED']
        and not cs({'type': 'evidence', 'id': 'x', 'tier': 'documented', 'basis': 'report_text', 'value': {'state': 'engaged'}, 'quote': "one section of 12-pounder Napoleons", 'anchor': [{'text': 'In this engagement, or artillery duel, Lieutenant Geary had 1 killed'}]})
        and not cs({'type': 'evidence', 'id': 'x', 'tier': 'inferred', 'basis': 'report_text', 'value': {'state': 'engaged'}, 'quote': "one section of 12-pounder Napoleons"}))
+
+
+def fp8r3_tests():
+    import kit_evidence_fp8r3 as Q
+    import kit_evidence_rules as RU
+    ok('FP8 residual lane R3: the five rules are in the contract and the rule codes, at the level of FP8R3_WARNING_CODES',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP8R3_WARNING_CODES else 'error') for c in Q.CODES))
+
+    def cs(o):
+        return sorted({c for c, _m in Q.line_findings(o)})
+    ok('FP8R3_LAYER_WORD_SILENT: a quote with the layer word is a hit unless a text of the line names it',
+       cs({'type': 'evidence', 'id': 'x', 'quote': 'the effective strength of the Ninetieth Pennsylvania at the battle of Gettys burg was 21 officers', 'note': 'Adjutant General, 22 June 1888.'}) == ['FP8R3_LAYER_WORD_SILENT']
+       and not cs({'type': 'evidence', 'id': 'x', 'quote': 'the effective strength of the Ninetieth Pennsylvania at the battle of Gettys burg was 21 officers', 'note': "The text layer splits 'Gettys burg' where the page prints 'Gettys-' / 'burg'."}))
+    ok('FP8R3_HYPHEN_SPACE_SILENT: a space before a hyphen inside a word is a hit unless the line names the spacing',
+       cs({'type': 'evidence', 'id': 'x', 'quote': 'the fire of the Sixty -ninth Pennsylvania Volunteers', 'note': 'Webb.'}) == ['FP8R3_HYPHEN_SPACE_SILENT']
+       and not cs({'type': 'evidence', 'id': 'x', 'quote': 'the fire of the Sixty -ninth Pennsylvania Volunteers', 'note': 'The text layer prints "Sixty -ninth" with a space before the hyphen.'}))
+    ok('FP8R3_GLYPH_SILENT: a bullet between words is a hit unless the line speaks of the mark',
+       cs({'type': 'evidence', 'id': 'x', 'quote': 'They went in with \u2022 348 men and 27 officers', 'note': 'Fox.'}) == ['FP8R3_GLYPH_SILENT']
+       and not cs({'type': 'evidence', 'id': 'x', 'quote': 'They went in with \u2022 348 men and 27 officers', 'note': 'The text layer prints a bullet after with (a speck on the page).'}))
+    ok('FP8R3_BRACKET_SPACE_SILENT: a space before a closing bracket is a hit unless the line speaks of the closing bracket',
+       cs({'type': 'evidence', 'id': 'x', 'quote': 'Captain [A. ] Hupp\'s battery (Lieutenant [C. B. ] Griffin commanding)', 'note': 'Dance.'}) == ['FP8R3_BRACKET_SPACE_SILENT']
+       and not cs({'type': 'evidence', 'id': 'x', 'quote': 'Captain [A. ] Hupp\'s battery', 'note': 'The text layer prints a space before the closing bracket of "[A. ]".'}))
+    ok('FP8R3_MARK_SPACING_SILENT: a space before a comma or a doubled full stop is a hit unless the line speaks of the comma or the full stops; an image_row quote is not read',
+       cs({'type': 'evidence', 'id': 'x', 'quote': 'Pee Dee (South Carolina) Artillery , Lieut. William E. Zimmerman.', 'note': 'The table prints the unit.'}) == ['FP8R3_MARK_SPACING_SILENT']
+       and cs({'type': 'evidence', 'id': 'x', 'quote': 'Here Lieut. Col. David M.. Jones was severely wounded', 'note': 'x.'}) == ['FP8R3_MARK_SPACING_SILENT']
+       and not cs({'type': 'evidence', 'id': 'x', 'quote': 'Pee Dee (South Carolina) Artillery , Lieut. William E. Zimmerman.', 'note': 'The layer prints a space before the comma.'})
+       and not cs({'type': 'evidence', 'id': 'x', 'quote_mode': 'image_row', 'quote': '23d Massachusetts ,', 'note': 'x.'}))
+    ok('FP8R3_DASH_FORM_SILENT: a spaced hyphen for a dash is a hit unless the line speaks of the dash or the hyphen',
+       cs({'type': 'evidence', 'id': 'x', 'quote': 'July 16. - Moved to near Berlin, Md.', 'note': 'Report of 15 August.'}) == ['FP8R3_DASH_FORM_SILENT']
+       and not cs({'type': 'evidence', 'id': 'x', 'quote': 'July 16. - Moved to near Berlin, Md.', 'note': 'The quote writes the dash as a spaced hyphen.'})
+       and not cs({'type': 'evidence', 'id': 'x', 'quote_mode': 'image_row', 'quote': 'Total - 4', 'note': 'x.'}))
+    cap = {'type': 'evidence', 'id': 'x', 'tier': 'documented', 'basis': 'report_text', 'quote': "Captain [E. A.] Marye's section of rifled guns was run forward", 'note': 'Brunson.'}
+    ok('FP8R3_UNIT_BY_CAPTAIN_DOCUMENTED: a documented line that names the section by its captain only is a hit; tier inferred, a designation in the quote or an anchor, and a table row are not',
+       cs(cap) == ['FP8R3_UNIT_BY_CAPTAIN_DOCUMENTED'] and not cs(dict(cap, tier='inferred'))
+       and not cs(dict(cap, anchor=[{'text': 'the Fredericksburg (Virginia) Artillery'}])) and not cs(dict(cap, basis='organization_table')))
 
 
 def fp7ba_tests():
@@ -2030,6 +2065,7 @@ def main():
     fp8a_tests()
     fp8b_tests()
     fp8c_tests()
+    fp8r3_tests()
     fp2c3_tests()
     fp2d1_tests()
     fp2aa_tests()
