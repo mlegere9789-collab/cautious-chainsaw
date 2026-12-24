@@ -24,9 +24,9 @@
    "bytes": 201868,
    "archive_item": "storybattlegett00bachgoog",
    "licence_basis": "public domain (pre-1929 US publication)",
-   "page_locator": "NOT RECOVERED: the OCR text carries no usable running heads for this text; the locator is the section \"The First Day of the Battle\" and the raw character offset",
-   "scan_images": "not held",
-   "ocr": "djvu OCR text, unverified (the key letters of the painting's legend are OCR noise: \"road L>\")"
+   "page_locator": "printed p. 9 (counted, not printed): the sentence is on the leaf that opens the section \"The First Day of the Battle\" (PDF leaf 17 of tmp/digits2/pdf/storyofbattleofg00bach.pdf), which prints neither a running head nor a folio; the leaf before it (PDF leaf 16) prints folio 8 and the leaf after the next (PDF leaf 19) prints folio 11, and the section-opening leaf 18 (The Second Day) prints none, so the leaf is p. 9. Read on the 300 dpi render, 2026-12-24 (DEC-CIN16-LEDGERREAD-4). The raw offset and the section stay as a second locator into the OCR text",
+   "scan_images": "held: tmp/digits2/pdf/storyofbattleofg00bach.pdf (100 leaves; sha256 88a5d18c547965e16810ca9dba5ec36bfd8409440bbdcb299364e2259c716ac7; Boston: Historical Art Company, 1904, title page read on PDF leaf 9; registered in library/acquired-scans.json); the passage read on the scan at 300 dpi (leaf 17), not on the text layer. A different copy from the OCR text's archive item (storybattlegett00bachgoog), the sentence being word-for-word the same apart from OCR noise",
+   "ocr": "djvu OCR text of the other copy, unverified; the scan shows its \"road L>\" to be the bold key letter L of the painting's legend (OCR noise on the symbol), and prints \"Emmettsburg\" as the OCR does"
   },
   "HISTORY-ADAMS-1886": {
    "work": "History of Cumberland and Adams Counties, Pennsylvania (Chicago: Warner, Beers & Co., 1886), Adams County part",
@@ -63,7 +63,9 @@
   "BACH-STORY-1904": [
    {
     "id": "BACH-STORY-1904@first-day",
-    "printed_page": null,
+    "printed_page": "9",
+    "printed_page_basis": "counted: no folio is printed on the section-opening leaf (PDF leaf 17); p. 8 is printed on leaf 16 and p. 11 on leaf 19",
+    "scan_leaf_1based": 17,
     "section": "The First Day of the Battle",
     "quote": "Buford's cavalry advanced by the Emmettsburg road",
     "raw_offset": 18939,
