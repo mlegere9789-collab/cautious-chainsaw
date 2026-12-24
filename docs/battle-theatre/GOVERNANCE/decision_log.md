@@ -3973,3 +3973,22 @@ Lines us-1c:0244-0248, 0401, 0765 re-read on the held scans at 300 dpi (Davis le
 ### DEC-SCANAPPLY2-H-SINGLES. us-cav:0275, cs-art-1c:0122-0126, army-hq:0123-0125 and us-5c:0278 are read on their pages; a quote token, three notes and an anchor are repaired
 - Position taken under the delegation: us-cav:0275 (General Orders No. 53 of 12 May 1863, headed on p. 469, paragraph IX on p. 471): printed_page 471, 'Yor' -> 'York' (image_read, kind name), the note names the paragraph. cs-art-1c:0122-0126 (p. 635): figures and captains' names are as quoted; the held text's 'batteryw-Has' and 'recastinto' stay in the quote of 0123 and the note names what the page prints ('battery.—Has', 'recast into'); the anchor of 0122 stops before the layer's 'w'; the dateline and signature are on p. 638. army-hq:0123 and 0124: the stray mark before 'of' in 'supply ‘of marching' is not on p. 550, quote corrected (plain ocr_corrected, 300 dpi). army-hq:0125: the page prints 'about 30 pcunds' (c for o); the E2 sentence that the scan prints 'pounds' is replaced; the quote keeps 'pounds' and the note names the misprint. us-5c:0278: the book is named as the scan's title page names it; the year no longer rests on a sentence of the other digitisation (the held scan does not contain it): the key plate of the scan prints 'JULY 3,' and a year whose last figure is blurred at its resolution (read as 1863; note reading fp7sah-bach1870-key-plate). No tier changes. Reversible: yes.
 - Basis: Law cl. 4, 7; DEC-FP6E2-*, DEC-OCR-NAME.
+
+### DEC-SCANAPPLY2-G-FIX-QUOTESPACE. cs-art-1c:0158: the quote stops before the initials; the initials are carried by an anchor that begins after the layer's space
+- Context: the text layer of the Hinman source has a space after the opening quotation mark of "W. A." (p. 296); the print has none (pdf page 316, 300 dpi). The checker locates an exact quote in the layer, and the fuzzy ocr_corrected match is refused for a spacing difference.
+- Position taken under the delegation (reversible): the quote ends at 'the initials' (wording exact in layer and print) and the first anchor 'W. A." I had never seen the soldier before' begins at the W, so no text of the line carries the layer's space; the note says so. Value, tier (inferred), page and day (none) unchanged.
+- Basis: Law cl. 4; the quote rule (copy exactly, the OCR errors stay).
+
+### DEC-SCANAPPLY2-G-FIX-DROPCAP. us-6c:0281-0284: the as_of_basis context is cut after the ornamental drop cap
+- Context: p. 157 of Camp and Field opens with a drop cap and prints 'DURING the winter of 1863'; the layer reads '. jURING'. The checker finds as_of_basis text in the layer at its offset and keeps OCR errors, so the string cannot be corrected, but it can stop before the misread letters.
+- Position taken under the delegation (reversible): context text 'the winter of 1863 there was organized' (offset 389689), still printing the year 1863 that the day 29 April needs; the note names the layer's '. jURING' and the print's 'DURING'. Quote, days, tier, anchor unchanged.
+- Basis: Law cl. 4.
+
+### DEC-SCANAPPLY2-G-FIX-ANCHORS. us-3c-2d:0189 and 0091: anchors cut before the layer's misprints of the running head and folio
+- Context: the first anchors held 'VOLUiNTEERS' (print: VOLUNTEERS, p. 22) and 'oOG' (print: folio 396, p. 396).
+- Position taken under the delegation (reversible): anchors '22 ELEVENTH MASSACHUSETTS' (offset 36905) and 'THE FIRST MASSACHUSETTS REGIMENT. out of' (offset 750273; the words after the head stay because the head alone occurs on more than 40 pages and the checker's locate stops at 40); notes say what the layer misprints and what the print has; for 0091 a new note reading with a crop of the head and the quoted sentence (fp7sa-g-fix-cudw-p396). Quotes, image_read, days, tiers unchanged.
+- Basis: Law cl. 4.
+
+### DEC-SCANAPPLY2-G-FIX-PRINTEDCASE. us-12c:0198: value.weapons[0].printed follows the print's capital R
+- Position taken under the delegation (reversible): 'Enfield Rifles', as p. 177 prints in the speech; the quote already had it. Nothing else changed.
+- Basis: Law cl. 4.
