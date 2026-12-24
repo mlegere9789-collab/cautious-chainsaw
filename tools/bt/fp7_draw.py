@@ -5,7 +5,7 @@ sys.path.insert(0, 'tools/bt')
 import fp3_risk as R
 SNAP = subprocess.check_output(['git', 'rev-parse', 'HEAD']).decode().strip()
 K = R.KIT; OUT = K + os.environ.get('FP7_DIR', 'fp7') + '/'; os.makedirs(OUT + 'batches', exist_ok=True)
-fp1s = json.load(open(K + 'fp1/seed.json'))['snapshot']; fp3 = json.load(open(K + 'fp6/seed.json')); fp3s = fp3['snapshot']
+fp1s = json.load(open(K + 'fp1/seed.json'))['snapshot']; fp3 = json.load(open(K + 'fp6/seed.json')); fp3s = os.environ.get('FP7_PRIOR') or fp3['snapshot']
 now = R.lines_at(SNAP); l1 = R.lines_at(fp1s); l3 = R.lines_at(fp3s)
 same = lambda a, b: json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True)
 changed = [i for i in now if i not in l3 or not same(l3[i], now[i])]
