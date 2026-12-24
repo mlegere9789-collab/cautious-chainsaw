@@ -23,7 +23,7 @@ index 64985a8f..489137f3 100644
  });
  
 diff --git a/docs/battle-theatre/app/tests/daypos.test.mjs b/docs/battle-theatre/app/tests/daypos.test.mjs
-index b4f99ad1..b31085e4 100644
+index b4f99ad1..098902ac 100644
 --- a/docs/battle-theatre/app/tests/daypos.test.mjs
 +++ b/docs/battle-theatre/app/tests/daypos.test.mjs
 @@ -148,10 +148,10 @@ test('v7, state windows in every scenario: all day and mixed hold to midnight; f
@@ -31,7 +31,7 @@ index b4f99ad1..b31085e4 100644
  });
  
 -test('v7, the whole-day rule is unchanged for labels with no readable state: a digest with every line state stripped gives the v6 picture (405 day entries, 387 applied since ledger E: v8 draws 9 more units), and in the real layer every single label without a state arrives at the same minute as in it', () => {
-+test('v7, the whole-day rule is unchanged for labels with no readable state: a digest with every line state stripped gives the v6 picture (406 day entries, 387 applied since ledger E: v8 draws 9 more units; round 16: +1 day entry, Jones' battalion, not applied: its position lies outside the ground), and in the real layer every single label without a state arrives at the same minute as in it', () => {
++test('v7, the whole-day rule is unchanged for labels with no readable state: a digest with every line state stripped gives the v6 picture (406 day entries, 387 applied since ledger E: v8 draws 9 more units; round 16: +1 day entry, Jones’ battalion, not applied: its position lies outside the ground), and in the real layer every single label without a state arrives at the same minute as in it', () => {
    const stripped = jclone(doc); for (const c of Object.values(stripped.claims)) Object.assign(c, { line_state: null, line_states: null, line_state_basis: null, line_state_crop: null, printed_clock_near_line: null, line_clock: null });
    const L6 = build({ ...raw, dayPositions: stripped }), r6 = L6.report({}), r7 = L.report({});
 -  assert.equal(r6.day_stops.filter(d => d.kind === 'day').length, 405); assert.equal(r6.day_stops.filter(d => d.kind === 'day' && d.applied).length, 387); assert.equal(r6.state_offsets.length, 0); assert.ok(r6.day_stops.every(d => !d.state && d.arr_rule !== 'clock'));
