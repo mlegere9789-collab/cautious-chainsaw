@@ -1,0 +1,228 @@
+[
+ {
+  "id": "us-1c:0245",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0245",
+   "unit_id": "us-1c-2d-paul-13ma",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "a dark-blue loose jacket of flannel",
+      "item_id": null
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-07-30/1861-07-31",
+   "source_id": "us-1c:0218",
+   "part": null,
+   "printed_page": null,
+   "offset": 73041,
+   "quote": "The uniform of the regiment consists of a dark-blue loose jacket of flannel, light-blue cloth pants, and regulation cap.",
+   "note": "Davis, the New York Herald of 31 July 1861 on the regiment's passage through New York (the quoted sentence is in the last paragraph of the Herald's piece); the history names no later change of dress. The Herald piece, headed '[From the \"New York Herald,\" July 31, 1861.]' (page xxxv of the front matter; the folio is a roman numeral, so printed_page, which the contract keeps as an integer, stays null), says the regiment 'arrived in this city yesterday'; the history prints the first sentence of Chapter I, on the first page of the narrative (no folio is printed there), as 'The Thirteenth Regiment left New York, Tuesday, July 30, 1861' (the text layer reads the year as 1S61 there and in the Herald's heading; both strings of as_of_basis are copied from the text layer exactly, as the checker requires, and so carry that misprint: the leaf prints 1861 in both places); as_of is 30 to 31 July 1861: the observation is of 30 July, reported on 31 July.",
+   "anchor": [
+    {
+     "text": "WAR - THE THIRTEENTH MASSACHUSETTS VOLUNTEERS EN ROUTE",
+     "offset": 70697
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1861-07-31",
+     "offset": 70602,
+     "text": "From the \" New York Herald,\" July 31, 1S61.]"
+    },
+    {
+     "day": "1861-07-30",
+     "offset": 73301,
+     "text": "left New York, Tuesday, July 30, 1S61"
+    }
+   ],
+   "waive_rules": {
+    "FP4C3_PAGE_NULL_HELD": "The scan was read: the page prints the roman-numeral folio xxxv (front matter of the 1894 printing), and printed_page is an integer in the contract, so it stays null; the folio is named in the note."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0245",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_false_negative",
+    "what_is_wrong": "Note says 'the history names no later change of dress', but Davis p. 9 (Sandy Hook, Aug 1861 entry, pdf p53) prints 'While at Sandy Hook we received the hats and uniform coats issued to us by the State' (black felt hats with brass eagle and bugle, long-skirted uniform coat): a later dress change is printed.",
+    "proposed_correction": "Replace the sentence with a true one (e.g. 'the history prints on p. 9 that hats and uniform coats issued by the State reached the regiment at Sandy Hook in August 1861'), or delete it; as_of stays 30-31 July 1861.",
+    "source_passage_evidence": "Davis p.9: 'While at Sandy Hook we received the hats and uniform coats issued to us by the State' ; p.17 chapter I; folio xxxv verified on scan"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0246",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0246",
+   "unit_id": "us-1c-2d-paul-13ma",
+   "field": "dress",
+   "kit_field": "trousers",
+   "value": {
+    "items": [
+     {
+      "printed": "light-blue cloth pants",
+      "item_id": null
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-07-30/1861-07-31",
+   "source_id": "us-1c:0218",
+   "part": null,
+   "printed_page": null,
+   "offset": 73041,
+   "quote": "The uniform of the regiment consists of a dark-blue loose jacket of flannel, light-blue cloth pants, and regulation cap.",
+   "note": "Davis, the New York Herald of 31 July 1861 on the regiment's passage through New York (the quoted sentence is in the last paragraph of the Herald's piece); the history names no later change of dress. The Herald piece, headed '[From the \"New York Herald,\" July 31, 1861.]' (page xxxv of the front matter; the folio is a roman numeral, so printed_page, which the contract keeps as an integer, stays null), says the regiment 'arrived in this city yesterday'; the history prints the first sentence of Chapter I, on the first page of the narrative (no folio is printed there), as 'The Thirteenth Regiment left New York, Tuesday, July 30, 1861' (the text layer reads the year as 1S61 there and in the Herald's heading; both strings of as_of_basis are copied from the text layer exactly, as the checker requires, and so carry that misprint: the leaf prints 1861 in both places); as_of is 30 to 31 July 1861: the observation is of 30 July, reported on 31 July.",
+   "anchor": [
+    {
+     "text": "WAR - THE THIRTEENTH MASSACHUSETTS VOLUNTEERS EN ROUTE",
+     "offset": 70697
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1861-07-31",
+     "offset": 70602,
+     "text": "From the \" New York Herald,\" July 31, 1S61.]"
+    },
+    {
+     "day": "1861-07-30",
+     "offset": 73301,
+     "text": "left New York, Tuesday, July 30, 1S61"
+    }
+   ],
+   "waive_rules": {
+    "FP4C3_PAGE_NULL_HELD": "The scan was read: the page prints the roman-numeral folio xxxv (front matter of the 1894 printing), and printed_page is an integer in the contract, so it stays null; the folio is named in the note."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0246",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_false_negative",
+    "what_is_wrong": "Note says 'the history names no later change of dress', but Davis p. 9 (Sandy Hook, Aug 1861 entry, pdf p53) prints 'While at Sandy Hook we received the hats and uniform coats issued to us by the State' (black felt hats with brass eagle and bugle, long-skirted uniform coat): a later dress change is printed.",
+    "proposed_correction": "Replace the sentence with a true one (e.g. 'the history prints on p. 9 that hats and uniform coats issued by the State reached the regiment at Sandy Hook in August 1861'), or delete it; as_of stays 30-31 July 1861.",
+    "source_passage_evidence": "Davis p.9: 'While at Sandy Hook we received the hats and uniform coats issued to us by the State' ; p.17 chapter I; folio xxxv verified on scan"
+   }
+  ]
+ },
+ {
+  "id": "us-1c:0247",
+  "line": {
+   "type": "evidence",
+   "id": "us-1c:0247",
+   "unit_id": "us-1c-2d-paul-13ma",
+   "field": "dress",
+   "kit_field": "headgear",
+   "value": {
+    "items": [
+     {
+      "printed": "regulation cap",
+      "item_id": null
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-07-30/1861-07-31",
+   "source_id": "us-1c:0218",
+   "part": null,
+   "printed_page": null,
+   "offset": 73041,
+   "quote": "The uniform of the regiment consists of a dark-blue loose jacket of flannel, light-blue cloth pants, and regulation cap.",
+   "note": "Davis, the New York Herald of 31 July 1861 on the regiment's passage through New York (the quoted sentence is in the last paragraph of the Herald's piece); the history names no later change of dress. The Herald piece, headed '[From the \"New York Herald,\" July 31, 1861.]' (page xxxv of the front matter; the folio is a roman numeral, so printed_page, which the contract keeps as an integer, stays null), says the regiment 'arrived in this city yesterday'; the history prints the first sentence of Chapter I, on the first page of the narrative (no folio is printed there), as 'The Thirteenth Regiment left New York, Tuesday, July 30, 1861' (the text layer reads the year as 1S61 there and in the Herald's heading; both strings of as_of_basis are copied from the text layer exactly, as the checker requires, and so carry that misprint: the leaf prints 1861 in both places); as_of is 30 to 31 July 1861: the observation is of 30 July, reported on 31 July.",
+   "anchor": [
+    {
+     "text": "WAR - THE THIRTEENTH MASSACHUSETTS VOLUNTEERS EN ROUTE",
+     "offset": 70697
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1861-07-31",
+     "offset": 70602,
+     "text": "From the \" New York Herald,\" July 31, 1S61.]"
+    },
+    {
+     "day": "1861-07-30",
+     "offset": 73301,
+     "text": "left New York, Tuesday, July 30, 1S61"
+    }
+   ],
+   "waive_rules": {
+    "FP4C3_PAGE_NULL_HELD": "The scan was read: the page prints the roman-numeral folio xxxv (front matter of the 1894 printing), and printed_page is an integer in the contract, so it stays null; the folio is named in the note."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-1c:0247",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "note_false_negative",
+    "what_is_wrong": "Note says 'the history names no later change of dress', but Davis p. 9 (Sandy Hook, Aug 1861 entry, pdf p53) prints 'While at Sandy Hook we received the hats and uniform coats issued to us by the State' (black felt hats with brass eagle and bugle, long-skirted uniform coat): a later dress change is printed.",
+    "proposed_correction": "Replace the sentence with a true one (e.g. 'the history prints on p. 9 that hats and uniform coats issued by the State reached the regiment at Sandy Hook in August 1861'), or delete it; as_of stays 30-31 July 1861.",
+    "source_passage_evidence": "Davis p.9: 'While at Sandy Hook we received the hats and uniform coats issued to us by the State' ; p.17 chapter I; folio xxxv verified on scan"
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0316",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0316",
+   "unit_id": "us-2c-1d-brooke-27ct",
+   "field": "strength",
+   "value": {
+    "low": 75,
+    "high": 75,
+    "men": "officers_and_men",
+    "scope": "regiment (the two companies present)",
+    "note": "inscription of the monument as printed in the dedication volume of 1886"
+   },
+   "basis": "taken_into_action",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "us-2c-1d:0267",
+   "printed_page": 12,
+   "offset": 19230,
+   "quote": "Merwin was killed while gallantly leading his command of 75 \noffic.ers and men, 38 of whom were killed or wounded in the \ncharge.",
+   "note": "The inscription on the regiment's monument at the Wheatfield (dedicated 22 October 1885), printed in the report of the dedication: the command Lieut. Col. Merwin led was 75 officers and men. Eight companies were prisoners of war since Chancellorsville. The day: the inscription says the regiment charged over this ground the afternoon of July 2nd, 1863 (the new copy prints the month as J~ly). The text layer prints a stop inside the word 'officers' ('offic.ers') in the quote; the quote keeps the layer's word.",
+   "anchor": [
+    {
+     "text": "the die: \"The 27th Conn. Vols., commanded",
+     "offset": 18809
+    },
+    {
+     "text": "Corps, charged over this \nground the afternoon of J~ly 2nd, 1863. The 4th Brigade forced",
+     "offset": 18948
+    },
+    {
+     "text": "was recruited and organized iu New H!!-ven county, .State of Connecticut.\" Beneath this in large block\u00b7 letters: \"July 2, 1863.\" The exercises took place from a stand erected for the purpose, which was occupied by the Governor and Staff, officers of the A!.<sociation, and a number of ladies.",
+     "offset": 19677
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0316",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "value_fact_not_in_quote",
+    "what_is_wrong": "value.scope says 'regiment (the two companies present)'; neither the quote nor the anchors print that the regiment was two companies (the inscription says only 'Eight companies ... still prisoners of war', and the 75 included a company organized from detached members). The fact is printed in OR27-1 order of battle ('27th Connecticut (two companies)') which the note does not cite.",
+    "proposed_correction": "Cite the OR27-1 order of battle (27th Connecticut (two companies), Brooke's Fourth Brigade) as the source of 'two companies', or reduce scope to 'regiment (command at Gettysburg)'.",
+    "source_passage_evidence": "Dedication volume p.12 scan: 'command of 75 officers and men, 38 ... Eight companies ... still prisoners'; OR27-1 order of battle layer: '27th Connecticut (two companies)'"
+   }
+  ]
+ }
+]
