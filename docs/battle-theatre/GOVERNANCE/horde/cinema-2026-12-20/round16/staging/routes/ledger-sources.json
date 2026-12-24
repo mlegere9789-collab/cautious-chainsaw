@@ -1,0 +1,127 @@
+{
+ "schema": "bt-ledger-sources/1",
+ "_doc": "The two ledger sources that the routes bundle names and that no ledger registered under the id the rows use, with their locators, and the third text that the identification of a road rests on. Every hash is the sha256 of the held text, re-checked by ledger_rows.py --check. The held texts are the text layers of scans; the scan images are NOT held (Howard, HathiTrust: 403, final). The registrations that exist elsewhere: BACH-STORY-1904 in GOVERNANCE/library/acquired_2.json (the same file, the same hash); Howard 1907 as HOWARD-1907-C039 in GOVERNANCE/conflicts/SOURCES.md and as a declared source of kit/evidence/us-11c.jsonl (us-11c:0274). Neither is a source of the position ledgers (positions_E.jsonl cites the state volumes and Battles and Leaders by `section`).",
+ "sources": {
+  "HOWARD-1907": {
+   "work": "Autobiography of Oliver Otis Howard, Major General, United States Army, vol. 1 (New York: The Baker & Taylor Company, 1907)",
+   "author": "Oliver Otis Howard (commanding the Eleventh Corps)",
+   "class": "participant_account",
+   "held_text": "tmp/library/conflicts/C-039/howard-1907_djvu.txt",
+   "sha256": "e5cf170ff486c4179e39a833a2c51f820d8b58ae642455ba33f8b55e33d84602",
+   "bytes": 1218150,
+   "archive_item": "autobiographyofo01howarich",
+   "licence_basis": "public domain (pre-1929 US publication)",
+   "page_locator": "printed folios of the page tops in the OCR text (\"407\" then the running head \"Autobiography of Gen. O. O. Howard\"); the page is the one whose folio precedes the quote and whose successor folio follows it",
+   "scan_images": "not held (HathiTrust 403, final); the page was read from the OCR text only",
+   "ocr": "djvu OCR text, raw; words are as the OCR prints them (double spaces and line breaks collapsed for the test)"
+  },
+  "BACH-STORY-1904": {
+   "work": "J. B. Bachelder, The story of the battle of Gettysburg and description of the painting of the repulse of Longstreet's assault by James Walker (1904)",
+   "author": "John B. Bachelder (battlefield historian, not a participant)",
+   "class": "compiler_account",
+   "held_text": "tmp/library/ws9/BACH-STORY-1904__storybattlegett00bachgoog_djvu.txt",
+   "sha256": "0ef86dd4f39681c62dd0e0fed462ce79c11c7b90afd6028943da1128c9d74fc0",
+   "bytes": 201868,
+   "archive_item": "storybattlegett00bachgoog",
+   "licence_basis": "public domain (pre-1929 US publication)",
+   "page_locator": "NOT RECOVERED: the OCR text carries no usable running heads for this text; the locator is the section \"The First Day of the Battle\" and the raw character offset",
+   "scan_images": "not held",
+   "ocr": "djvu OCR text, unverified (the key letters of the painting's legend are OCR noise: \"road L>\")"
+  },
+  "HISTORY-ADAMS-1886": {
+   "work": "History of Cumberland and Adams Counties, Pennsylvania (Chicago: Warner, Beers & Co., 1886), Adams County part",
+   "author": "H. C. Bradsby and others",
+   "class": "published_local_history",
+   "held_text": "tmp/library/town/HISTORY-ADAMS-1886/cu31924028852619_djvu.txt",
+   "sha256": "76c101c0575eab9d7d4a45ca46787244b97d848deef8449509eb835cd9289ab1",
+   "bytes": 5377658,
+   "licence_basis": "public domain (pre-1929 US publication)",
+   "page_locator": "the folio of the NEXT page (313) follows the sentence after the running head \"MOUNTJOY TOWNSHIP.\"; the sentence is on the page before it",
+   "scan_images": "not held",
+   "ocr": "djvu OCR text, raw"
+  }
+ },
+ "locators": {
+  "HOWARD-1907": [
+   {
+    "id": "HOWARD-1907@407",
+    "printed_page": "407",
+    "quote": "Steinwehr's and Schurz's were to follow a road",
+    "raw_offset": 800127,
+    "raw_end": 800180,
+    "supports": "Howard, on the morning of 1 July 1863, resolved that Steinwehr's and Schurz's divisions were to follow a road a little farther to the eastward"
+   },
+   {
+    "id": "HOWARD-1907@407-road",
+    "printed_page": "407",
+    "quote": "a road, clearer and better, a little farther to the eastward, passing Horner's Mill and entering the route from Taneytown",
+    "raw_offset": 800173,
+    "raw_end": 800313,
+    "supports": "that road passed Horner's Mill and entered the route from Taneytown (a plan: \"the columns did not start till 8.30 A.M.\")"
+   }
+  ],
+  "BACH-STORY-1904": [
+   {
+    "id": "BACH-STORY-1904@first-day",
+    "printed_page": null,
+    "section": "The First Day of the Battle",
+    "quote": "Buford's cavalry advanced by the Emmettsburg road",
+    "raw_offset": 18939,
+    "raw_end": 18989,
+    "supports": "on 30 June, Buford's cavalry advanced by the Emmettsburg road"
+   }
+  ],
+  "HISTORY-ADAMS-1886": [
+   {
+    "id": "HISTORY-ADAMS-1886@312",
+    "printed_page": "312",
+    "quote": "at Horner's mill on the Taneytown road",
+    "raw_offset": 4325672,
+    "raw_end": 4325716,
+    "supports": "Horner's mill stood on the Taneytown road (a covered bridge of 1841 over Rock Creek \"at Horner's mill on the Taneytown road\")"
+   }
+  ]
+ },
+ "not_written": [
+  {
+   "unit": "us-11c-art-1ohi (Dilger's battery)",
+   "draft": "POS-E-US-11C-ART-1OHI-R16-001",
+   "why": "NOT WRITTEN. Howard (p. 407) names Barlow's, Steinwehr's and Schurz's divisions and no battery. The Official Records say that Dilger marched \"in advance with the Third Division\" from Emmitsburg (OR27-1-R264 Osborn, p. 747) and that his battery was \"attached to the Third Division\" (R253 Schurz, p. 728; R028 Hunt p. 229: \"attached to Schurz's division\"): that places the battery with the division, not on a road. No held passage prints a road of march for the battery itself: tools/bt/or27_find.py on 2026-12-24, regex Dilger.{0,250}(road|pike|Taneytown|Emmitsburg|Emmittsburg), OR27 part 1: 2 hits, both read (Dobke R256 p. 734, a battle position of 1 July on “the road to York”; Osborn R264 p. 749, the batteries on Cemetery Hill on 2 July “next the Baltimore road and parallel with the Emmitsburg road”): neither names the road of the march from Emmitsburg. A row that put Howard's words on the battery would claim more than the text says (Law cl. 4).",
+   "outcome": "failed lookup recorded as failed"
+  },
+  {
+   "unit": "us-cav-1d-devin, us-cav-1d-gamble",
+   "draft": "POS-E-US-CAV-1D-DEVIN-R16-001, POS-E-US-CAV-1D-GAMBLE-R16-001",
+   "why": "REPLACED by the division row POS-E-US-CAV-1D-R16-001 above: Bachelder prints \"Buford's cavalry\", not the two brigades. The brigade rows would claim the brigades by name where the text names the division; the brigades take the road through their line of command.",
+   "outcome": "narrowed to what the text prints"
+  },
+  {
+   "unit": "the three Eleventh Corps batteries (13th NY, K 1st Ohio, G 4th US)",
+   "draft": null,
+   "why": "No row: two readings (Taneytown Road or Emmitsburg Road), default PENDING OWNER (eleventh-corps-horner.json scenario_readings_not_placed). Nothing in Howard p. 407 names them.",
+   "outcome": "unchanged"
+  }
+ ],
+ "curation_rows_pending": [
+  {
+   "claim": "POS-E-US-11C-3D-R16-001",
+   "unit": "us-11c-3d",
+   "road": "Taneytown Road",
+   "phrase": "entering the route from Taneytown",
+   "phrase_in": "place.printed",
+   "identification": "printed as the route from Taneytown (Howard, 1907, p. 407); the gazetteer road is Taneytown Road (GZ-042); Horner's mill is on the Taneytown road (History of Cumberland and Adams Counties, 1886, p. 312: \"at Horner's mill on the Taneytown road\"). The 1863 reports print the route by Horner's Mill, not a road name.",
+   "why": "The Third Division reached Gettysburg by the route that enters the Taneytown road after Horner's Mill: a route ending in a road the gazetteer holds. Tier inferred.",
+   "status": "PENDING: a claim is admitted only after a second reader has passed it (fidelity_check) and tools/verify_claim_phrases.py and build-claim-placement.mjs have re-checked the phrase"
+  },
+  {
+   "claim": "POS-E-US-CAV-1D-R16-001",
+   "unit": "us-cav-1d",
+   "road": "Emmitsburg Road",
+   "phrase": "Emmettsburg road",
+   "phrase_in": "quote",
+   "identification": "printed as the Emmettsburg road (Bachelder, 1904); the gazetteer road is Emmitsburg Road (GZ-041). The Itinerary of the Official Records prints 'via Emmitsburg'; Hunt's 'Boonsboro and Fairfield' (POS-E-US-CAV-1D-003) is in tension and is carried, not chosen.",
+   "why": "Bachelder's cavalry of Buford came up from the south by the Emmettsburg road on 30 June. Tier inferred.",
+   "status": "PENDING as above; the units stay undrawn until R16-5 gives them places (no single-label day position)"
+  }
+ ]
+}

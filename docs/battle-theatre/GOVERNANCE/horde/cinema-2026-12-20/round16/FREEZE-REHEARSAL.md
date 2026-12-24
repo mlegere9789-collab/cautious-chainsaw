@@ -81,3 +81,10 @@ The unpatched scratch tree reproduces round 15 exactly (Q03 453 FAIL, Q23 19 FAI
 - The order "tier-statements before schedule-rows" was run and compared with a clean-base run; the reverse order was not run.
 - The classes written for the seven claims and the reading of Johnson's 3 July labels are mine from the ledger rows, not from a scan.
 - `tools/bt/build_structures.py` was run only on the scratch trees.
+
+## 7. Update of 2026-12-24 (data work, DEC-CIN16-DATA-1..4): three rows of section 5 are now staged
+
+* **R16-2 register links**: `staging/register-links/` (README there; step 6.5 of `freeze_apply.py`). On the patched scratch tree Q23 goes from 12 FAIL to 1: the 11 Q23.8 items PASS (467 members linked to open register entries, 47 entries written, none linked to the generic EG-0005). Q02 goes from 194 FAIL to 192 (`Q02.2` `layer.unit.guns` and `ledger.positions` PASS); Q19 has no item change. `units-map-marker` stays FAIL; the proposal is `PROPOSALS-GATE.md` section 1 (the literal test is not touched, no place is invented).
+* **Q19.3 independence**: `tools/bt/gates/lib/source_relations.json` (written by `tools/bt/source_relations_scan.py` from the held texts; part of the same step). The two items stay FAIL (members failing: 7 to 5 and 3 to 1): the remaining pairs share a root in the text, or a source (`HISTORY-ADAMS-1886`) is not a manifest source. `PROPOSALS-GATE.md` section 2.
+* **Eleventh Corps and First Cavalry ledger rows**: `staging/routes/ledger-sources.json`, `ledger-rows-r16.jsonl`, `ledger_rows.py` (step 6.6 re-checks the quotes in the held texts; nothing is applied). Two rows written (Howard 1907 p. 407, Third Division, documented; Bachelder 1904, First Cavalry Division, inferred, in tension with Hunt), three things not written (Dilger's battery, the two brigade rows of the draft, the three other batteries). The 11 Eleventh Corps units stay undrawn until a second reader passes the Howard row and the curation row is added.
+* Not done: the Q05.5 register entries, the two road conflicts and `unitDeps`, R16-5, the 11 roads and lanes without a schedule row.

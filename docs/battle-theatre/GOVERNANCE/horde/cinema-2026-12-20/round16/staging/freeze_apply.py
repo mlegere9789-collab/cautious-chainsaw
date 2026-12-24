@@ -13,7 +13,10 @@ Order and why (conflicts found in the rehearsal are in FREEZE-REHEARSAL.md):
   4 schedule-rows           state_schedule.json, structures.json (CRLF), app_links.diff (build-structures3d.mjs, model.mjs), check_structures.diff.  NOT --d3: the hashes of structures3d.json are written by step 7 after ALL data edits.
   5 routes                  sibling-review.json merge (one row REPLACED), claim-curation.json reason, sibling-rule.mjs and approach-audit.mjs patches.
   6 tests                   the literal counts the 17 newly drawn units change (sibling, history, cinema12-reconstruction tests) and tests/cinema16-roads.test.mjs.
-    (not in this script, not ready: the keyed data the staged bundles do not hold: the Pendleton rows, conflicts and unitDeps, R16-2 links, R16-5 reconstructions: FREEZE-REHEARSAL.md section 5)
+  6.5 register-links        R16-2 (Q23.8) and R16-Q19.3: code.diff (builders, history layer, gate adapter and gate library), the 47 register entries EG-D16-* and EG-VEG-G*, the register links of the open-gap data, the recorded relations of the sources of the new rows
+                            (tools/bt/gates/lib/source_relations.json), conflict-defaults.json and kit_specs.json rebuilt.  Before 7: structures3d.json, claim-dispositions.json and placement-claims.json carry hashes of what it writes.
+  6.6 routes ledger rows    READ-ONLY check of routes/ledger-sources.json and ledger-rows-r16.jsonl against the held texts (not applied: the rows wait for a second reader; see routes/ledger_rows.py).
+    (not in this script, not ready: the keyed data the staged bundles do not hold: the Pendleton rows, conflicts and unitDeps, R16-5 reconstructions: FREEZE-REHEARSAL.md section 5; the R16-2 links are step 6.5 since 2026-12-24)
   7 derived                 the node builders of DERIVED, in that order (see the comment above it), then the checks of section 3 of FREEZE-REHEARSAL.md.
 """
 import argparse, os, subprocess, sys
@@ -50,6 +53,8 @@ def steps(root):
         (4, 'schedule-rows (data, code, checker)', py + [b('schedule-rows', 'apply_patch.py'), '--root', root, '--code', '--checker'], [], HERE),
         (5, 'routes (review rows, curation reason, rule and audit-text patches)', py + [b('routes', 'apply_patch.py'), '--root', root], [], HERE),
         (6, 'tests (literal counts, cinema16-roads)', py + [b('tests', 'apply_tests.py'), '--root', root], [], HERE),
+        (6.5, 'register-links (R16-2 register links, Q19.3 relations; code.diff, entries, data)', py + [b('register-links', 'apply_links.py'), '--root', root], [], HERE),
+        (6.6, 'routes ledger rows: read-only check against the held texts', py + [b('routes', 'ledger_rows.py'), '--root', root, '--check'], 'readonly', HERE),
     ] + [(7, 'derived: ' + t, ['node', os.path.join(root, 'docs', 'battle-theatre', 'app', 'tools', t)], None, root) for t in DERIVED]
 
 
@@ -57,26 +62,30 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--root', default=default_root())
     ap.add_argument('--apply', action='store_true')
-    ap.add_argument('--from', dest='start', type=int, default=1)
+    ap.add_argument('--from', dest='start', type=float, default=1)
     a = ap.parse_args()
     root = os.path.abspath(a.root)
     for n, name, cmd, extra, cwd in steps(root):
         if n < a.start:
             continue
+        if extra == 'readonly':           # a check that writes nothing, run in the dry run and in the apply; a failure is reported and does not stop the run (the held texts may be absent from a scratch tree)
+            r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+            print('== step %s %s: %s' % (n, name, 'ok' if r.returncode == 0 else 'NOT OK (not fatal): ' + (r.stdout + r.stderr).strip()[-200:]), flush=True)
+            continue
         if extra is None:                 # a derived builder: no dry run of its own
             if not a.apply:
-                print('== step %d %s: (derived builder) would run: %s' % (n, name, ' '.join(cmd[-1:])))
+                print('== step %s %s: (derived builder) would run: %s' % (n, name, ' '.join(cmd[-1:])))
                 continue
             full = cmd
         else:
             full = cmd + (['--apply'] + extra if a.apply else [])
-        print('== step %d %s: %s' % (n, name, ' '.join(os.path.relpath(c, root) if c.startswith(root) else c for c in full[2:] if not c.startswith('--root'))), flush=True)
+        print('== step %s %s: %s' % (n, name, ' '.join(os.path.relpath(c, root) if c.startswith(root) else c for c in full[2:] if not c.startswith('--root'))), flush=True)
         r = subprocess.run(full, cwd=cwd, capture_output=True, text=True)
         out = (r.stdout + r.stderr).rstrip().split('\n')
         for line in out[-14:]:
             print('   ' + line[:230])
         if r.returncode:
-            print('STOPPED at step %d (exit %d); steps before it are written when --apply was given; resume with --from %d after the fix' % (n, r.returncode, n))
+            print('STOPPED at step %s (exit %d); steps before it are written when --apply was given; resume with --from %s after the fix' % (n, r.returncode, n))
             return 1
     print('done (%s)' % ('applied' if a.apply else 'dry run'))
     return 0
