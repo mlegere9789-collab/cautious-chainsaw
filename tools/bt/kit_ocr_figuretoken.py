@@ -1093,9 +1093,11 @@ def source_records():
     out = dict(reg)
     for g, f in group_files():
         for ln in open(f, encoding='utf-8'):
-            if ln.startswith('{"type":"source"') or ln.startswith('{"type": "source"'):
+            # a source line starts with its type, or (keys sorted, as in cs-hood.jsonl) carries it at the end: the cheap substring test keeps the parse to source lines
+            if ln.startswith('{"type":"source"') or ln.startswith('{"type": "source"') or ('"type": "source"' in ln and ln.rstrip().endswith('"type": "source"}')) or ('"type":"source"' in ln and ln.rstrip().endswith('"type":"source"}')):
                 o = json.loads(ln)
-                out.setdefault(o['id'], o)
+                if o.get('type') == 'source':
+                    out.setdefault(o['id'], o)
     return out
 
 
