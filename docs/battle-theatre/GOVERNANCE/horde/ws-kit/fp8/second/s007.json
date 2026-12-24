@@ -1,0 +1,342 @@
+[
+ {
+  "id": "us-5c:0164",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0164",
+   "unit_id": "us-5c-1d-vincent-16mi",
+   "field": "commander",
+   "value": {
+    "name": "Robert T. Elliott",
+    "rank": "Captain",
+    "rank_printed": "Captain (now Major)",
+    "order": 2,
+    "change": {
+     "event": "other",
+     "detail": "Captain (now Major) Elliott found in command of the regiment on the night of 17 July, Lieutenant-Colonel Welch having left on sick leave; the report prints no day on which Elliott took the command"
+    },
+    "role": "commanding the regiment after Welch"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-17",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R199",
+   "printed_page": 629,
+   "offset": 2209077,
+   "quote": "July 16. - Moved to near Berlin, Md., where we remained till the afternoon of July 17. We crossed the Potomac into Virginia, and bivouacked for the night near Lovettsville, Va., Captain (now Major) Elliott being in command of the regiment, Lieut. Col. N . E. Welch having left us on sick leave, to go to Michigan.",
+   "note": "The date is that of the bivouac near Lovettsville after the crossing of the Potomac, the day on which the report finds Elliott in command; it prints no day on which Welch left or Elliott took the command. Elliott is a Captain on 17 July: Major is his rank at the date of the report (15 August) and the signature. Welch was in command at Gettysburg (R198). The OCR spaces \"N . E.\"; the quote keeps the OCR spelling. The day comes from the sentence this clause ends: \"Moved to near Berlin, Md., where we remained till the afternoon of July 17. We crossed the Potomac into Virginia, and bivouacked for the night near Lovettsville, Va.,\"; the report is dated Camp near Beverly Ford, Va., August 15, 1863. The line is inferred: the given name Robert is read from another passage, not from the quote or an anchor.",
+   "anchor": [
+    {
+     "text": "EOBT. T. ELLIOTT, Major, Commanding Sixteenth Michigan Volunteers.",
+     "offset": 2211643
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0164",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity_gap_dash",
+    "what_is_wrong": "quote shows spaced hyphen where the print joins an em dash (\"July 16.\u2014Moved\"); the note names the layer's \"N . E.\" spacing but is silent on the dash normalisation (DEC-SCANAPPLY2-CFIX-2, DEC-FP7F2-LAYERNOTES convention)",
+    "proposed_correction": "note: the page joins the em dash to the words; the quote gives it as a spaced hyphen",
+    "source_passage_evidence": "scan p.629 (pdf 653) 300 dpi: \"July 16.\u2014Moved to near Berlin ... Lieut. Col. N. E. Welch\"; layer spaced"
+   }
+  ]
+ },
+ {
+  "id": "us-11c:0197",
+  "line": {
+   "type": "evidence",
+   "id": "us-11c:0197",
+   "unit_id": "us-11c-3d-krzyzanowski-82oh",
+   "field": "casualties",
+   "value": {
+    "period": "1863-07-01/1863-07-04",
+    "killed": {
+     "officers": 4,
+     "enlisted": 13,
+     "total": 17
+    },
+    "wounded": {
+     "officers": 14,
+     "enlisted": 71,
+     "total": 85
+    },
+    "missing": {
+     "officers": 2,
+     "enlisted": 77,
+     "total": 79
+    },
+    "total": 181,
+    "scope": "regiment"
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R261",
+   "printed_page": 744,
+   "offset": 2604319,
+   "quote": "4 officers killed, 2 mortally wounded (since died), 12 wounded, and 2 taken prisoners. Total loss of officers, 20. The loss in enlisted men was 13 killed, 10 mortally wounded, 61 wounded, and 77 missing.",
+   "note": "Lieut. Col. Thomson, report of 21 August (82d Ohio): the mortally wounded are carried with the wounded (officers 2 + 12 = 14, men 10 + 61 = 71); officers 4 + 14 + 2 = 20, men 13 + 71 + 77 = 161, total 181; the same figures as the return (OR27-1-R013 p. 183). The quoted passage and its anchors give no day; The report prints no day for the losses: it says only 'During the battle' (and 'On July 1 last' for the regiment's first position, and that it remained at the cemetery building until the evening of July 5); 1 to 4 July is the span of the return (OR27-1-R013 and its footnote), not a day this report prints.",
+   "waive_numbers": "14 = 2 + 12, 71 = 10 + 61, 17, 85, 79 and 181 are sums of the stated figures",
+   "anchor": [
+    {
+     "text": "Col. David Thomson, Eighty-second Ohio In- . fantry.",
+     "offset": 2602838
+    }
+   ],
+   "waive_rules": {
+    "ASOF_REPORT_DAY": "The quoted figure is the total for the whole part of the unit in the battle, not one day's; the sentence names no day, and the day the probe found (1 July, in the 6,000 characters before the quote) dates other matter, so as_of stays the span 1 to 4 July."
+   }
+  },
+  "first_readings": [
+   {
+    "id": "us-11c:0197",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "as_of_span",
+    "what_is_wrong": "as_of and period 1863-07-01/1863-07-04 are the return's span; the report prints no day 4 loss and \"During the battle\" -- sibling line us-11c:0195 ends its span on 3 July for the same reason (return footnote adds 4 July skirmishes which the report does not carry)",
+    "proposed_correction": "as_of/period 1863-07-01/1863-07-03 as for us-11c:0195, or note why 4 July is kept",
+    "source_passage_evidence": "layer p.744 \"During the battle, the regiment lost 4 officers killed...\" no 4 July loss printed; report dated August 21 (scan); note and digits otherwise verified on 300 dpi crop"
+   }
+  ]
+ },
+ {
+  "id": "us-12c:0277",
+  "line": {
+   "type": "evidence",
+   "id": "us-12c:0277",
+   "unit_id": "us-12c-2d-greene-137ny",
+   "field": "arms",
+   "kit_field": "bayonet",
+   "value": {
+    "weapons": [
+     {
+      "printed": "a small squad charged with the bayonet the enemy that were harassing the regiment",
+      "weapon_id": "socket_bayonet",
+      "share": "few"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R312",
+   "printed_page": 867,
+   "offset": 3053334,
+   "quote": "Captain Gregg, in command of a small squad of men, charged with the bayonet the enemy that were harassing us most",
+   "note": "Report of the One hundred and thirty-seventh New York on 2 July: in the position near Kane's brigade, Captain Gregg with a small squad of men charged with the bayonet the enemy who were harassing the regiment most, and was mortally wounded. A squad, not the regiment; the sentence says 'us' and the report is the regiment's.",
+   "anchor": [
+    {
+     "text": "One hundred and thirty-seventh New York",
+     "offset": 3050093
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-07-02",
+     "offset": 3050831,
+     "text": "Early on the morning of Thursday, July 2, we marched from the position on the left to a position on the right",
+     "context": {
+      "offset": 3050172,
+      "text": "Littlestown, Pa., July 6, 1863. Captain: I have"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-12c:0277",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "value.weapons[0].printed (\"a small squad charged with the bayonet the enemy that were harassing the regiment\") is not a run of the quote (\"a small squad of men, charged with the bayonet the enemy that were harassing us most\"): \"of men,\" dropped and \"us most\" replaced by \"the regiment\"; the note explains only the us/regiment reading",
+    "proposed_correction": "printed to carry the words as printed and the gloss to value.note",
+    "source_passage_evidence": "layer p.867 Captain Gregg ... harassing us most; day 2 July by sequence; share few from \"small squad\""
+   }
+  ]
+ },
+ {
+  "id": "us-art-reserve-horse:0140",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-reserve-horse:0140",
+   "unit_id": "us-art-reserve-fitzhugh-1nyg",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {
+     "enlisted": 7
+    },
+    "missing": {},
+    "total": null,
+    "period": "1863-07-02",
+    "scope": "battery",
+    "note": "1 mortally and 2 seriously, of the 7 wounded"
+   },
+   "basis": "report_statement",
+   "tier": "documented",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R334",
+   "printed_page": 901,
+   "offset": 3179374,
+   "quote": "loss diiring the two and a half hours' fighting was 7 men wounded, 1 mortally and 2 seriously",
+   "note": "Ames's report for 2 July. His total for the two days, 8 men wounded, is one more than the return's 7. The sentences around the quote give the day: \"At 11 o'clock on the morning of the 2d\" before it (relieved at 5.30 p. m.) and \"At daylight on the morning of the 3d\" after it.",
+   "anchor": [
+    {
+     "text": "of Company G, First New York Light Artillery, in",
+     "offset": 3175761
+    },
+    {
+     "text": "At 11 o'clock on the morning of the 2d, I received orders from headquarters Artillery Reserve to report with my battery to",
+     "offset": 3175880
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-art-reserve-horse:0140",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "fidelity_gap",
+    "what_is_wrong": "quote keeps the text layer's misprint \"diiring\" for the printed \"during\" (\"My loss during the two and a half hours' fighting was 7 men wounded\"); the note says nothing about it (DEC-FP3V-SCANREAD: the scan reading is recorded as a note reading)",
+    "proposed_correction": "add to the note: the text layer prints \"diiring\" for \"during\"; the scan (p. 901) prints \"during\" (and a note-reading crop), or correct quote with an image_read",
+    "source_passage_evidence": "scan p.901 (pdf 925) at 300 dpi: \"My loss during the two and a half hours' fighting was 7 men wounded, 1 mortally and 2 seriously\"; note mentions only day and return comparison"
+   }
+  ]
+ },
+ {
+  "id": "us-cav:0129",
+  "line": {
+   "type": "evidence",
+   "id": "us-cav:0129",
+   "unit_id": "us-cav-3d-farnsworth",
+   "field": "officer",
+   "value": {
+    "name": "Nathaniel P. Richmond",
+    "rank": "Colonel",
+    "role": "other",
+    "rank_printed": "Col.",
+    "event": "other",
+    "note": "assigned to command the brigade by Kilpatrick, as senior officer, on the morning of 4 July"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R362",
+   "printed_page": 1005,
+   "offset": 3541174,
+   "quote": "As senior officer of the brigade, I was assigned to command of the same by General Kilpatrick on the morning of July 4",
+   "note": "Richmond's own report dates his assignment to the brigade; the table prints him second after Farnsworth without a date. The quote prints the name without the given name Nathaniel; the full name Nathaniel P. Richmond is printed in another passage of the same source. The line is inferred: the given name Nathaniel is read from another passage, not from the quote or an anchor.",
+   "anchor": [
+    {
+     "text": "Farnsworth this brigade suffered",
+     "offset": 3540837
+    },
+    {
+     "text": "Col. N. P. Richmond; First Vermont, Lieutenant-Colonel",
+     "offset": 3538332
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-cav:0129",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "note_false",
+    "what_is_wrong": "note says \"The quote prints the name without the given name Nathaniel\", but the quote (first person: \"As senior officer of the brigade, I was assigned ...\") prints no name at all; the surname is printed only in the anchor (Col. N. P. Richmond, initials) and the report heading (Col. Nathaniel P. Richmond)",
+    "proposed_correction": "replace by: the quote prints no name (first person); the anchor prints \"Col. N. P. Richmond\", the heading of the report (p. 1005) \"Col. Nathaniel P. Richmond\"",
+    "source_passage_evidence": "scan p.1005 heading: Report of Col. Nathaniel P. Richmond, First West Virginia Cavalry; quote on p.1005 prints \"I\" only; July 4 read on scan"
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0035",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0035",
+   "unit_id": "cs-anv",
+   "field": "roster",
+   "value": {
+    "designation": "Army of Northern Virginia",
+    "kind": "army",
+    "place": "Confederate army at Gettysburg",
+    "engaged": "not_stated"
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 283,
+   "offset": 1086664,
+   "quote": "Organization of the Army of Northern Virginia at the battle of Gettysburg, July 1-3.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 289,
+    "dpi": 150
+   },
+   "note": "The head of the Confederate organization table; the OCR reads (xetti/sburg for Gettysburg. The table's footnote says \"The actual commanders are indicated as far as practicable.\""
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0035",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "ocr_corrected_name_no_300dpi",
+    "what_is_wrong": "quote corrected from the layer's \"(xetti/sburg\" to \"Gettysburg\" (a name the value also states in place) with an image block of 150 dpi only and a note naming the layer reading but not the scan reading explicitly; contract asks a 300 dpi crop (image_read, kind name) for a name the line states",
+    "proposed_correction": "add image_read (300 dpi crop, kind name) or state the scan reading in the note; scan itself prints the quote exactly",
+    "source_passage_evidence": "scan p.283 (pdf 289) prints \"Organization of the Army of Northern Virginia at the battle of Gettysburg, July 1-3.*\"; footnote reads as noted"
+   }
+  ]
+ },
+ {
+  "id": "cs-art-1c:0049",
+  "line": {
+   "type": "evidence",
+   "id": "cs-art-1c:0049",
+   "unit_id": "cs-1c-res-art-alexander-ashland",
+   "field": "commander",
+   "value": {
+    "name": "P. Woolfolk, jr.",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 1
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 285,
+   "offset": 1092905,
+   "quote": "Ashland (Virginia) Artillery \u2022- Capt. P. Woolfolk, jr.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle."
+  },
+  "first_readings": [
+   {
+    "id": "cs-art-1c:0049",
+    "sample": "smp",
+    "verdict": "defect",
+    "class": "fidelity_gap_layer_glyph",
+    "what_is_wrong": "quote \"Ashland (Virginia) Artillery \u2022- Capt. P. Woolfolk, jr.\" keeps the text layer's garbled glyph \"\u2022-\" for the printed colon (\"Ashland (Virginia) Artillery :\" with \"Capt. P. Woolfolk, jr.\" on the next printed line); the note is the generic table sentence and does not name the layer mark or the scan reading (DEC-FP7F2-LAYERNOTES)",
+    "proposed_correction": "note: the text layer prints \"\u2022-\" where the scan prints a colon and breaks the line after it (300 dpi crop), or correct the quote with image_read",
+    "source_passage_evidence": "scan p.285 (pdf 291) 300 dpi: \"Ashland (Virginia) Artillery :\" / \"Capt. P. Woolfolk, jr.\" / \"Lieut. James Woolfolk.\""
+   }
+  ]
+ }
+]
