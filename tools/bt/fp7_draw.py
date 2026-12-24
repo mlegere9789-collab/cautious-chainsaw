@@ -23,7 +23,7 @@ pool = [i for i in now if i not in cs and i not in fam and i not in read and i i
 ctl = sorted(pool)   # FP7 reads EVERY line never re-read since FP1
 order = lambda i: (str(now[i].get('source_id')), now[i].get('offset') or 0, i)
 pgs = []
-items = ([] if os.environ.get('FP7_ONLY') == 'unr' else [('chg', i) for i in sorted((i for i in changed), key=order)]) + [('pgs', i) for i in sorted(pgs, key=order)] + [('unr', i) for i in sorted(ctl, key=order)]
+items = ([] if os.environ.get('FP7_ONLY') == 'unr' else [('chg', i) for i in sorted((i for i in changed), key=order)]) + [('pgs', i) for i in sorted(pgs, key=order)] + ([] if os.environ.get('FP7_ONLY') == 'chg' else [('unr', i) for i in sorted(ctl, key=order)])
 json.dump({'snapshot': SNAP, 'prior': fp3s, 'population': len(now), 'changed': len(changed), 'page_only_changed': len(pageonly), 'page_only_sampled': len(pgs), 'control_pool': len(pool), 'unread': len(ctl),
            'withdrawn_since_prior': sorted(set(l3) - set(now))}, open(OUT + 'seed.json', 'w'), indent=1)
 n = 0
