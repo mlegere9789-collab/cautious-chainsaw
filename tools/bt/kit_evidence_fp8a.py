@@ -12,18 +12,17 @@ FP8 read a uniform sample of 1,000 lines of the final tree (05c320ce); its secon
     FP8A_BRACKET_MISPRINT_SILENT    a quote with an opening bracket that no closing bracket follows within 50 characters (the layer printed the closing bracket as j, J or a dot: '[Frederick M. j Hallock',
                                     '[Clinton H.J Meneely') where no text of the line speaks of a bracket or names the segment
     FP8A_ENGAGED_UNSUPPORTED        a documented line (not a table row) whose value.state is 'engaged' while neither the quote nor an anchor holds a word of an engagement (engaged, fired, opened, fought,
-                                    engagement, duel, cannonade, shelled, replied, silenced ...): the state is read from another sentence of the report (cs-cav:0262, us-art-corps:0278)
-    FP8A_COLUMN_ORDER_CLAIM         a note that says that the OCR of the page misprints 'the order of its two columns' (the stock sentence of 90 lines of cs-cav, false for OR27-2 p. 291, whose layer reads
-                                    the two columns in the printed order; true only of p. 290)
+                                    engagement, duel, cannonade, shelled, replied, silenced ...): the state is read from another sentence of the report (cs-cav:0262, us-art-corps:0278; lane B's FP8B_ENGAGED_NOT_CARRIED holds the guns lines)
 
-FP8A_FALSE_SENTENCE and FP8A_LAYER_WORD_SILENT have no hit in the 26 groups after the lane's edits. The other three have hits in groups of other lanes (FAMILIES-OTHER-A.json): warnings until those
-lanes have fixed them, then to be promoted by the coordinator (FP8A_WARNING_CODES)."""
+FP8A_FALSE_SENTENCE, FP8A_LAYER_WORD_SILENT and FP8A_ENGAGED_UNSUPPORTED have no hit in the 26 groups after the lane's edits and lane B's (a9115eb0). FP8A_BRACKET_MISPRINT_SILENT has three hits in groups of
+lane B (cs-cav:0235, cs-rodes:0209, 0210; FAMILIES-OTHER-A.json): a warning until those lines are fixed, then to be promoted by the coordinator (FP8A_WARNING_CODES). The stock sentence on the order of
+columns of cs-cav (90 lines) is held by lane B's FP8B_STOCK_COLUMN_ORDER."""
 import re
 
-CODES = ('FP8A_FALSE_SENTENCE', 'FP8A_LAYER_WORD_SILENT', 'FP8A_BRACKET_MISPRINT_SILENT', 'FP8A_ENGAGED_UNSUPPORTED', 'FP8A_COLUMN_ORDER_CLAIM')
+CODES = ('FP8A_FALSE_SENTENCE', 'FP8A_LAYER_WORD_SILENT', 'FP8A_BRACKET_MISPRINT_SILENT', 'FP8A_ENGAGED_UNSUPPORTED')
 LINE_CODES = CODES
 GROUP_CODES = ()
-FP8A_WARNING_CODES = ('FP8A_BRACKET_MISPRINT_SILENT', 'FP8A_ENGAGED_UNSUPPORTED', 'FP8A_COLUMN_ORDER_CLAIM')
+FP8A_WARNING_CODES = ('FP8A_BRACKET_MISPRINT_SILENT',)
 
 # (pattern, what the source prints): sentences found false by the second readers of FP8 and rewritten
 FALSE_SENTENCES = [
@@ -82,7 +81,7 @@ def _texts(o):
 
 
 # the words of an engagement (a strong sentence of the report, not a heading that mentions a battle)
-_ENGAGE = re.compile(r"(?i)\b(?:engag\w*|fir(?:ed|ing|e)\b|opened|fought|fight(?:ing)?|duel|cannonad\w*|shell(?:ed|ing)|replied|silenced|returned the fire|poured|played upon|exchange of|assault\w*|charg(?:ed|e)\b|repuls\w*|attack\w*|skirmish\w*|exhausted)")
+_ENGAGE = re.compile(r"(?i)\b(?:engag\w*|fir(?:ed|ing|e)\b|opened|fought|fight(?:ing)?|duel|cannonad\w*|shell(?:ed|ing)|replied|silenced|returned the fire|poured|played upon|exchange of|assault\w*|charg(?:ed|e)\b|repuls\w*|attack\w*|skirmish\w*|exhausted|(?:in|into|the|of the) action\b|wounded|killed|disabled|dismounted)")
 _TABLE_LIKE = ('organization_table', 'casualty_return', 'strength_return')
 
 
@@ -114,6 +113,4 @@ def line_findings(o):
         support = q + ' ' + ' '.join(a.get('text', '') for a in (o.get('anchor') or []) if isinstance(a, dict))
         if not _ENGAGE.search(support):
             out.append(('FP8A_ENGAGED_UNSUPPORTED', "value.state is 'engaged' at tier documented, but neither the quote nor an anchor holds a word of an engagement: anchor the sentence that says the guns fought, or set the state to 'present'"))
-    if re.search(r"misprints some names and the order of its two columns", alltext):
-        out.append(('FP8A_COLUMN_ORDER_CLAIM', "the note says the OCR misprints 'the order of its two columns': the layer of OR27-2 p. 291 reads its two columns (Jones's brigade, W. H. F. Lee's brigade) in the printed order; only p. 290 is out of order"))
     return out

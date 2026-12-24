@@ -1,6 +1,5 @@
 """Tests of the FP8 lane A rules of the kit evidence checker (tools/bt/kit_evidence_fp8a.py, hooked in kit_evidence_check.py): sentences that the FP8 second readers found false and lane A rewrote, quotes that
-keep a damaged word of the text layer with a silent note, an opening bracket whose closing bracket the layer printed as a letter, a documented 'engaged' that no quote or anchor carries, and the stock sentence
-about the order of two columns of OR27-2 p. 291. The defect fixtures are the lines as origin/main-2hmypf (f88b09cd) held them (tests/governance/fixtures/fp8a_defect_lines.json).
+keep a damaged word of the text layer with a silent note, an opening bracket whose closing bracket the layer printed as a letter, and a documented 'engaged' that no quote or anchor carries. The defect fixtures are the lines as origin/main-2hmypf (f88b09cd) held them (tests/governance/fixtures/fp8a_defect_lines.json).
 Run: python3 -I tests/governance/test_kit_evidence_fp8a.py"""
 import glob, json, os, sys, unittest
 
@@ -20,7 +19,7 @@ def codes(found):
 class Rules(unittest.TestCase):
     def test_each_pre_fix_line_is_a_hit(self):
         for key, code in (('false_sentences', 'FP8A_FALSE_SENTENCE'), ('layer_words', 'FP8A_LAYER_WORD_SILENT'), ('brackets', 'FP8A_BRACKET_MISPRINT_SILENT'),
-                          ('engaged', 'FP8A_ENGAGED_UNSUPPORTED'), ('column_order', 'FP8A_COLUMN_ORDER_CLAIM')):
+                          ('engaged', 'FP8A_ENGAGED_UNSUPPORTED')):
             for line in FX[key]:
                 self.assertEqual(codes(Q.line_findings(line)), [code], line['id'])
 
@@ -45,7 +44,7 @@ class Rules(unittest.TestCase):
         self.assertEqual(codes(Q.line_findings(line)), [])
 
     def test_gap_lines_are_not_read(self):
-        self.assertEqual(Q.line_findings({'type': 'gap', 'id': 'x:1', 'note': FX['column_order'][0]['note']}), [])
+        self.assertEqual(Q.line_findings({'type': 'gap', 'id': 'x:1', 'note': FX['false_sentences'][0]['note']}), [])
 
 
 class LiveGroups(unittest.TestCase):

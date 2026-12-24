@@ -93,16 +93,17 @@
    "cs-cav:0219",
    "cs-cav:0220",
    "cs-cav:0221"
-  ]
+  ],
+  "status": "fixed by lane B in a9115eb0 (90 lines of cs-cav rewritten; rule FP8B_STOCK_COLUMN_ORDER at error with 0 hits); after the merge the 26 groups hold no line with the sentence"
  },
  "state_engaged_not_printed": {
-  "what": "value.state 'engaged' at tier documented while neither the quote nor an anchor holds a word of an engagement (rule FP8A_ENGAGED_UNSUPPORTED, warning): cs-cav:0262 (confirmed defect of the FP8 sample), cs-art-3c:0075 (quote 'Marye's section of rifled guns was run forward'; the note's 'opened on the woods' is not in the quote or an anchor), cs-art-1c:0100 and cs-art-2c:0075 (the quote is a table row or a list of names; the page heading 'guns engaged' is not in the quote: read, anchor the heading or set present). us-art-corps:0278 (lane A) had the same fault and is fixed.",
+  "what": "value.state 'engaged' at tier documented while neither the quote nor an anchor holds a word of an engagement (rule FP8A_ENGAGED_UNSUPPORTED, warning): cs-cav:0262 (confirmed defect of the FP8 sample), cs-art-3c:0075 (quote 'Marye's section of rifled guns was run forward'; the note's 'opened on the woods' is not in the quote or an anchor), cs-art-2c:0075 (the quote is a list of names; the page heading 'guns engaged' is not in the quote). us-art-corps:0278 (lane A) had the same fault and is fixed.",
   "ids": [
    "cs-cav:0262",
    "cs-art-3c:0075",
-   "cs-art-1c:0100",
    "cs-art-2c:0075"
-  ]
+  ],
+  "status": "cs-cav:0262, cs-art-2c:0075 and cs-art-3c:0075 fixed by lane B (a9115eb0); cs-art-1c:0100 reads 'the action. Captain Carlton fell, severely wounded' in its first anchor and is no hit; after the merge rule FP8A_ENGAGED_UNSUPPORTED (error) has 0 hits"
  },
  "bracket_closing_letter_silent": {
   "what": "a quote with an opening bracket whose closing bracket the layer printed as a letter (J) and no text of the line names it (rule FP8A_BRACKET_MISPRINT_SILENT, warning); the family of us-1c:0522-0525 ('[Frederick M. j Hallock') fixed by lane A",
@@ -110,7 +111,8 @@
    "cs-cav:0235",
    "cs-rodes:0209",
    "cs-rodes:0210"
-  ]
+  ],
+  "status": "open: rule FP8A_BRACKET_MISPRINT_SILENT stays a warning until lane B has named the layer's letter on these three lines"
  },
  "layer_space_before_hyphen": {
   "what": "quotes that keep the layer's 'word -word' spacing ('Forty -fourth') beside a scan that prints the compound unbroken; the second reader of us-1c:0551 proposes one declared convention across the groups (DEC-FP8A-HYPHENSPACE); the lines of lane A with a note naming the layer's word are us-1c:0551, 0552; unnamed hits elsewhere",
