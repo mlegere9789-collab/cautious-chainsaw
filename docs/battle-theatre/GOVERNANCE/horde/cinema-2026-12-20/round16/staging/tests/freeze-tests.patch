@@ -22,6 +22,19 @@ index 64985a8f..489137f3 100644
    for (const u of nd) assert.match(u.render.reason, /Open gap/, u.id); assert.ok(!nd.some(u => PICKETT.includes(u.id)));
  });
  
+diff --git a/docs/battle-theatre/app/tests/claims.test.mjs b/docs/battle-theatre/app/tests/claims.test.mjs
+index b0971e92..20a8f245 100644
+--- a/docs/battle-theatre/app/tests/claims.test.mjs
++++ b/docs/battle-theatre/app/tests/claims.test.mjs
+@@ -325,7 +325,7 @@ test('v5 in the layer: every approach has a source and an error, the new units e
+     const ap = L.placement.ap.find(a => a.id === u.approach.id); if (ap.claim_kind) assert.match(u.approach.text, /Documented: the position statement/); if (ap.concordance) { assert.match(u.approach.text, new RegExp('concordance ' + ap.concordance.id)); assert.match(u.approach.text, /period-map labels of the road: /); }
+   }
+   // the block: Jones' battalion takes no road from Early's division, says why, and lists both claims
+-  const j = L.units.find(u => u.id === 'cs-2c-early-jones'); assert.equal(j.drawn, false); assert.match(j.render.reason, /reports of this unit print another/); assert.match(j.render.reason, /PD-2c-early-jones-05/); assert.ok(L.placement.blockOf('cs-2c-early-jones') && !L.placement.approachInfo('cs-2c-early-jones'));
++  const j = L.units.find(u => u.id === 'cs-2c-early-jones'); /* round 16 (DEC-CIN16-ENGINE-1): the block row stays in the data and is listed on the card; the road conflict CF-ROAD-2C-JONES supersedes it: both readings are carried, the starting view is drawn */ assert.equal(j.drawn, true); assert.equal(j.approach.kind, 'conflict'); assert.match(j.approach.text, /PD-2c-early-jones-05/); assert.match(j.approach.text, /York Pike/); assert.ok(!L.placement.blockOf('cs-2c-early-jones') && L.placement.blockSuperseded.some(b => b.unit === 'cs-2c-early-jones') && L.placement.approachInfo('cs-2c-early-jones').e.kind === 'conflict');
+   const early = L.units.filter(u => u.id.startsWith('cs-2c-early-') && !u.children.length && u.id !== 'cs-2c-early-jones'); assert.ok(early.length >= 15 && early.every(u => u.drawn), 'the rest of Early’s division is drawn');
+   // the II Corps card lists the conflicting dispatch of the same day (a place, not a road) and says it is a position statement
+   const k = L.units.find(u => u.id === 'us-2c-1d-kelly-28ma'); assert.equal(k.approach.id, 'AP-33'); assert.equal(k.approach.tier, 'plausible-procedural'); assert.ok(JSON.stringify(k.provenance).includes('POS-B-us-2c-19'), 'the circular that puts the corps at Taneytown is listed'); assert.match(provenanceSection(k), /conflicting/);
 diff --git a/docs/battle-theatre/app/tests/daypos.test.mjs b/docs/battle-theatre/app/tests/daypos.test.mjs
 index b4f99ad1..098902ac 100644
 --- a/docs/battle-theatre/app/tests/daypos.test.mjs
