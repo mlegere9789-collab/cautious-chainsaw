@@ -1932,7 +1932,7 @@ Authority: the task of 2026-12-22 (QC-25 confirmed: main 8.0% (24 of 300), chang
 - Position taken under the delegation: Morgan (0205), Mitchell (0206, sent to Meade on 1 July, p. 368), Hall and Taylor of the signal party (0213, 0280) stay 1-3 July (the held text puts them with Hancock on 1 July); Parker and Miller (0207, 0208) are already of the 2d; Batchelder and Smith (0214, 0279) are the campaign's chiefs of departments who were not on the field (their notes say so) and stay. Bingham and Brownson (0209, 0210), Dougherty (0211) and Bull (0212), of whom no held text says that they were on the field before the corps, are 2-3 July, inferred, the note naming p. 369; ASOF_REPORT_DAY is waived for 0211 and 0212 (the sentence is of the action, the only day named before it is the 2d of the wounded aides). Reversible: yes. Basis: Law cl. 4.
 
 ### DEC-QC25C-HEADINGDAY. A line under a printed day heading whose month word the layer misprints is inferred and carries a waiver of the day-token rule
-- Context: us-3c-1d:0340 (Baker detached with Companies C, I and K): the layer prints 'Jtdy 3.' before the quote; the scan of OR27-1 p. 517, read at 300 dpi, prints 'July 3.\u2014Capt. J. H. Baker was detached ...'; the quote cannot carry the heading (a correction of a month word is no change that image_read allows).
+- Context: us-3c-1d:0340 (Baker detached with Companies C, I and K): the layer prints 'Jtdy 3.' before the quote; the scan of OR27-1 p. 517, read at 300 dpi, prints 'July 3.—Capt. J. H. Baker was detached ...'; the quote cannot carry the heading (a correction of a month word is no change that image_read allows).
 - Position taken under the delegation: as_of 3 July, inferred (the day is the heading's, not the quote's), the waiver of ASOF_SRC_DAY names the scan reading. Reversible: yes. Basis: Law cl. 4.
 
 ### DEC-QC25C-RETURNKEY. A report figure and the return figure of one unit are two statements of one loss: a shared key, or a distinct_basis that says why they are not rivals
@@ -4002,4 +4002,39 @@ Lines army-hq:0136, us-2c-2d3d:0354 (reader findings) and army-hq:0135, us-2c-1d
 
 ### DEC-SCANAPPLY2-F-FIX-BRUCEEXCHANGE. us-2c-2d3d:0354 value.exchange states the text order, not a sequence with the orders of 2 September
 - Position taken under the delegation (reversible): Bruce p. 9 prints the exchange of muskets for Enfields 'soon afterwards' after the presentation of 30 August, in the paragraph before 'On September 2 we received orders'; it does not say the exchange came before the orders. value.exchange now says 'text order only' and that no date is printed. Quote, note, tier, page unchanged.
+- Basis: Law cl. 4.
+
+### DEC-SCANAPPLY2-H-FIX-HYPHEN. us-5c:0278: the quote carries the print's line-end hyphen of 'bayo-/neted'
+- Context: the archive.org text has 'bayo neted' (hyphen dropped) and 'WOF- FORD'S' (hyphen kept); the held scan (p. 8) prints 'bayo-'/'neted' and 'Wof-'/'ford's' as unbroken words split at the line ends. The first note said the quote has the breaks without the hyphen, which is false for the second break. image_read takes no such word.
+- Position taken under the delegation (reversible): quote 'bayo- neted ... WOF- FORD'S' (the print's hyphens, the break as a space; the checker matches a quoted hyphen at a line end with the hyphen optional); the note states each break as the print and the held text have it. Value, tier (inferred), day, page unchanged.
+- Basis: Law cl. 4; the quote rule.
+
+### DEC-SCANAPPLY2-H-FIX-TOKENSPLIT. cs-art-1c:0123: 'battery.—Has' corrected, 'recastinto' kept and named
+- Context: the page prints 'battery.—Has' and 'recast into' (p. 635); the held text 'batteryw-Has' and 'recastinto'. The corrected-quote mode matches word for word, so a word split cannot be carried; image_read takes only digits, ordinals, number words and names the line states; cutting the quote before 'recastinto' would drop 'Napoleons' that the value states.
+- Position taken under the delegation (reversible): quote_mode ocr_corrected with the image block for 'battery.—Has'; 'recastinto' stays in the quote, named in the note as a layer token and the print's two words. Recorded as a limit, not a reading of the page. If the owner or a later tool version allows a split word, the token is to be corrected.
+- Basis: Law cl. 4, 7.
+
+### DEC-SCANAPPLY2-H-FIX-DASH. em dashes of the print in the quotes of cs-art-1c:0125 and the 27 lines of us-11c
+- Context: p. 635 prints 'battery.—Has'; p. 152 prints 'crescent—First Division'. The held texts print a hyphen. The checker folds hyphen, en and em dash into one mark, so the page's mark can stand in the exact mode and in the quote of an image_read line; an image_read change of a mark to its folded equal is refused as a change that changes nothing.
+- Position taken under the delegation (reversible): the quotes and the printed_reading of the 27 us-11c image_read lines carry '—'; the 27 entries of digit-scan-record.json carry the new quote hash; the crop is untouched; notes name the dash.
+- Basis: Law cl. 4.
+
+### DEC-SCANAPPLY2-H-FIX-PCUNDS. army-hq:0125: the quote follows the page's misprint 'pcunds'
+- Context: p. 550 prints 'about 30 pcunds' (c for o); the held text reads 'pounds'. image_read refuses a non-name word.
+- Position taken under the delegation (reversible): quote 'pcunds' in the plain ocr_corrected mode with the image block (same word count); the note names the printer's misprint; the figure 30 and the value's paraphrase 'about 30 pounds' are unchanged.
+- Basis: Law cl. 4.
+
+### DEC-SCANAPPLY2-H-FIX-RATIONS. army-hq:0124: the note no longer says the rations were ordered
+- Context: p. 550 names an order from headquarters of the Army of the Potomac only for the 40 rounds in the boxes and 20 about the person; the eight days' marching rations follow as 'In addition to this, they carried ...'.
+- Position taken under the delegation (reversible): the note says what the page says. Quote, value, tier, days unchanged.
+- Basis: Law cl. 4.
+
+### DEC-SCANAPPLY2-H-FIX-ARTDIV. us-art-corps (27 lines with as_of from 21 March 1863): 'no division' limited to 12 May 1863 and later
+- Context: the table of 31 January 1863 (OR-25-1 pp. 18-28) lists each of the 27 batteries within a division list (or, First and Twelfth Corps, in the Artillery list after the first division's brigades, footnote naming the chief of corps artillery); Special Orders No. 129 of 12 May 1863 (p. 471) makes the artillery of each corps a brigade under the corps chief of artillery; the table of 31 May lists the batteries so. The circular of 21 March gives its colours by division. For 5th US D (us-art-corps:0335) the order names Battery D for the Artillery Reserve (footnote: Battery C, 1st Rhode Island, substituted 13 May) while the 31 May table still lists it in the Fifth Corps' artillery brigade; not settled.
+- Position taken under the delegation (reversible): item notes (300 characters) and line notes state the January placement per battery, the origin of the artillery brigades, and that no held text gives the colour for 21 March to 12 May; as_of, tier, quote unchanged (the line carries the corps badge shape from 21 March). No gap opened by hand (gaps only through tools/bt/kit_gap_open.py); the item note already said no passage names the colour of the battery, and now says what the January table shows.
+- Basis: Law cl. 3, 4, 7.
+
+### DEC-SCANAPPLY2-H-FIX-ASOFREASON. us-11c:0231, 0243, 0246, 0252: second-reader finding on the late as_of start not confirmed
+- Context: the notes of the four lines state the reason (as_of runs from 31 May 1863, the first held table that places the regiment in its division; the 31 January table lists it in another division or under the Grand Reserve Division headquarters), and the placements were read again on pp. 26 and 27: 68th New York in the Third Division (p. 27), 55th Ohio and 45th New York in the First Division (p. 26), 82d Ohio under the headquarters of the Grand Reserve Division (p. 26).
+- Position taken under the delegation (reversible): rejected; the lines change only by the em dash (DEC-SCANAPPLY2-H-FIX-DASH).
 - Basis: Law cl. 4.
