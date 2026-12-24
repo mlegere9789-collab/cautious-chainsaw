@@ -4,11 +4,11 @@ import json, subprocess, os, random, sys
 sys.path.insert(0, 'tools/bt')
 import fp3_risk as R
 SNAP = subprocess.check_output(['git', 'rev-parse', 'HEAD']).decode().strip()
-K = R.KIT; OUT = K + 'fp8/'; os.makedirs(OUT + 'batches', exist_ok=True)
+K = R.KIT; OUT = K + os.environ.get('FP8_DIR', 'fp8') + '/'; os.makedirs(OUT + 'batches', exist_ok=True)
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 1000
 now = R.lines_at(SNAP)
 ids = sorted(i for i in now if now[i].get('type') == 'evidence' or True)
-sample = random.Random(20270201).sample(ids, N)
+sample = random.Random(int(os.environ.get('FP8_SEED', '20270201'))).sample(ids, N)
 order = lambda i: (str(now[i].get('source_id')), now[i].get('offset') or 0, i)
 items = [('smp', i) for i in sorted(sample, key=order)]
 json.dump({'snapshot': SNAP, 'population': len(now), 'sample': len(sample)}, open(OUT + 'seed.json', 'w'), indent=1)
