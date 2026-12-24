@@ -1,0 +1,199 @@
+[
+ {
+  "id": "us-2c-2d3d:0210",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0210",
+   "unit_id": "us-2c-3d-carroll-8oh",
+   "field": "commander",
+   "value": {
+    "name": "Franklin Sawyer",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "order": 1,
+    "change": {
+     "event": "wounded",
+     "date": "1863-07-03",
+     "detail": "a ball pierced the corps badge on the front of his hat and cut the scalp; the wound was \"not very serious\""
+    }
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OH-8TH-1889",
+   "report_id": null,
+   "offset": 23948,
+   "quote": "The ball had pierced my corps badge, the tre foil on the front of my hat, cutting the scalp and stunning me by the concussion, but the wound was not very serious.",
+   "supersedes": "us-2c-2d3d:0075",
+   "derived_from": [
+    "us-2c-2d3d:0075"
+   ],
+   "note": "The Eighth Ohio at Gettysburg (1889), Sawyer's own address; the skirmish of the morning of the 3d at the advanced line. He continued in command (OR27-1-R120 is signed by him). Name, rank and order are those of the organization table (OR27-1 p. 158); this line adds what the passage says happened. The anchor (the monument panel, 'The 8th Ohio Infantry, under Lt. Col. Franklin Sawyer') names the regiment and the man; the quoted words ('my corps badge', 'my hat') name neither. The line is inferred because the quote and the anchors print no day for the wound: 3 July is the day of the skirmish of the address (above). The address is Sawyer's own ('my hat'), and the monument panel (anchor) names him as the regiment's commander. The OCR reads \"tre foil\" in the quote, and the quote keeps the layer's words.",
+   "anchor": [
+    {
+     "text": "right-hand panel, 2d disc: ' ' The 8th Ohio Infantry, under Lt. Col. Franklin Sawyer, Took this position at 4 P. M. July 2d. After a brisk skirmish,",
+     "offset": 37817
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0210",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "page_null",
+    "what_is_wrong": "printed_page is absent although the text layer shows the running folio \"6\" immediately before the quoted passage (the passage follows the folio mark); the 1889 Eighth Ohio scan is not held (text only), so the page cannot be checked at scan level. Quote also keeps the layer word \"tre foil\" (named in the note).",
+    "proposed_correction": "Give printed_page 6 as read from the layer folio, flagged as layer-only; otherwise state in the note that the page is withheld because the scan is not held.",
+    "source_passage_evidence": "Layer: \"...opened along the skirmish / 6 / line. The other troops...\" then the wound passage ~2,300 characters later on the same page run. Day (3 July, morning skirmish after the night of 2/3 July) and the organization-table facts (OR27-1 p.158, pdf 182: 8th Ohio, Lieut. Col. Franklin Sawyer) check out."
+   }
+  ]
+ },
+ {
+  "id": "us-2c-1d:0142",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-1d:0142",
+   "unit_id": "us-2c",
+   "field": "strength",
+   "value": {
+    "low": 11436,
+    "high": 11436,
+    "men": "enlisted_only",
+    "officers": 927,
+    "scope": "infantry present for duty equipped, 30 June",
+    "row": [
+     968,
+     12088,
+     14373,
+     927,
+     11436,
+     3,
+     79,
+     14,
+     587,
+     24
+    ],
+    "row_columns": [
+     "present_for_duty_officers",
+     "present_for_duty_men",
+     "aggregate_present",
+     "equipped_infantry_officers",
+     "equipped_infantry_men",
+     "equipped_cavalry_officers",
+     "equipped_cavalry_men",
+     "equipped_artillery_officers",
+     "equipped_artillery_men",
+     "pieces_of_artillery"
+    ],
+    "label_read": "Second Army Corps (Hancock)"
+   },
+   "basis": "effective_total",
+   "tier": "documented",
+   "as_of": "1863-06-30",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R008",
+   "printed_page": 151,
+   "offset": 525930,
+   "quote": "Second Army Corps (Hancock)",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 175,
+    "dpi": 300
+   },
+   "note": "Abstract from returns of the Army of the Potomac, 30 June 1863 (OR27-1-R008 p. 151): columns present for duty (officers, men), aggregate present, present for duty equipped (infantry, cavalry, artillery: officers, men) and pieces of artillery; figures read from the scan. The infantry columns of \"present for duty equipped\": 927 officers and 11,436 men. The artillery-men cell of this row (587) is the cell declared unresolved on the present-for-duty line of the same row (587 or 537 on the scan, the halftone blurs it; the column adds to 6,548 with 587 and to the printed 6,498 with 537); neither is chosen. Hunt's own table of 30 June (OR27-1-R008 p. 154, \"Artillery in the Army of the Potomac\") prints 537 enlisted men for the Second Army Corps and its column adds to the printed total 7,329 only with 537 (598 + 537 + 658 + 547 + 1,006 + 629 + 384 + 831 + 2,139 = 7,329; with 587 the sum would be 7,379); that table is a different return, so it corroborates the 537 reading and does not replace the unresolved cell of this abstract, and both candidates stay open for the owner.",
+   "anchor": [
+    {
+     "text": "JUNE 30, 1863.",
+     "offset": 525516
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-1d:0142",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "value_note_mismatch",
+    "what_is_wrong": "Note says neither candidate (587 or 537) is chosen for the artillery-men cell, but value.row stores 587 as the cell. On the 600 dpi render the cell is a blot (587 or 537); Hunt p.154 prints 537 and the column closes to 6,498 only with 537.",
+    "proposed_correction": "Store null (or both candidates as on us-2c-1d:0447) for equipped_artillery_men, or say in the note that 587 is the eye reading.",
+    "source_passage_evidence": "pdf p.175 June 30 Second Army Corps row, artillery men cell blotted; pdf p.178 Hunt table prints 537."
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0167",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0167",
+   "unit_id": "us-5c-2d",
+   "field": "strength",
+   "value": {
+    "low": 3022,
+    "high": 3022,
+    "men": "officers_and_men",
+    "officers": 188,
+    "enlisted": 2834,
+    "scope": "Second Division, Fifth Army Corps (infantry)",
+    "row": [
+     188,
+     2834,
+     null,
+     null,
+     3022
+    ],
+    "row_columns": [
+     "infantry_officers",
+     "infantry_men",
+     "artillery_officers",
+     "artillery_men",
+     "aggregate"
+    ],
+    "identity": {
+     "sum": [
+      0,
+      1
+     ],
+     "equals": 4
+    },
+    "label_read": "Second Division"
+   },
+   "basis": "present_for_duty",
+   "tier": "documented",
+   "as_of": "1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R008",
+   "printed_page": 153,
+   "offset": 531255,
+   "quote": "Fifth Army Corps: First Division",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 177,
+    "dpi": 300
+   },
+   "note": "Consolidated field return of the Army of the Potomac, 4 July 1863 (OR27-1-R008 p. 153). The footnote of the return says the First, Second, Fifth and Eleventh Corps reported \"present for duty\", the Third \"effective strength\" and the Twelfth \"for duty equipped\": the Fifth Corps figures are present for duty. The columns are infantry officers and men, artillery officers and men, aggregate. The text layer keeps the label First Division of the Fifth Corps and drops the labels of the Second and Third Divisions: it runs the three rows together (237 188 201 / 3,235 2,834 2,414 / 3,472 and the aggregates of the other two rows, misprinted in places); the scan prints the row label Second Division, and the quote is the nearest label the layer keeps.",
+   "anchor": [
+    {
+     "text": "JULY 4, 1863.",
+     "offset": 530466
+    },
+    {
+     "text": "Corps: First Division . 237 188 201 3,235 2,834 2,414 3,472",
+     "offset": 531268
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0167",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "tier",
+    "what_is_wrong": "Value is the Second Division (188 officers, 2,834 men, 3,022) and the scan does verify it (row 2 of the Fifth Corps block, figures 188 / 2,834 / 3,022 read on pdf p.177), but the quote carries the label \"First Division\" (layer). The line is tier documented while the sibling Third Division line (us-6c:0192) with the same lost-label problem is inferred; a quote naming another division cannot support the claim by itself.",
+    "proposed_correction": "Lower to inferred (as for the Sixth Corps rows) or carry the figures-only anchor as the quote with a note naming the scan label; figures themselves are right.",
+    "source_passage_evidence": "pdf p.177 (printed 153): Fifth Army Corps rows 237/3,235/3,472 (First), 188/2,834/3,022 (Second), 201/2,414/2,615 (Third); layer keeps only \"First Division\" label."
+   }
+  ]
+ }
+]
