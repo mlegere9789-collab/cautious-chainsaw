@@ -4,7 +4,7 @@
     python3 -I freeze_apply.py --root DIR            DRY RUN of every step in order (each step's own dry run; nothing is written)
     python3 -I freeze_apply.py --root DIR --apply    applies step by step; stops at the first step that fails (a step that fails writes nothing itself)
     python3 -I freeze_apply.py --root DIR --apply --from N      resume from step N (every step is idempotent: a second run says ALREADY)
-    python3 -I freeze_apply.py --root DIR --apply --from N --to M   only the steps N to M (e.g. --from 7.7 --to 7.9: the visual patches alone on a tree that has the earlier steps, or none of them: they touch files no other step touches)
+    python3 -I freeze_apply.py --root DIR --apply --from N --to M   only the steps N to M (e.g. --from 7.7 --to 7.95: the visual patches alone on a tree that has the earlier steps, or none of them: they touch files no other step touches)
 Never run it on the main checkout without a decision of the integrator: it writes keyed files.  --root defaults to the checkout this file sits in.
 
 Order and why (conflicts found in the rehearsal are in FREEZE-REHEARSAL.md):
@@ -19,7 +19,7 @@ Order and why (conflicts found in the rehearsal are in FREEZE-REHEARSAL.md):
   7 tests                   the literal counts the newly drawn units change (sibling, history, cinema12-reconstruction, scenario-defaults, daypos, ledgerE tests), tests/cinema16-roads.test.mjs and tests/cinema16-road-conflicts-data.test.mjs.
   7.5 register-links        R16-2 (Q23.8) and R16-Q19.3: code.diff (builders, history layer, gate adapter and gate library), the 47 register entries EG-D16-* and EG-VEG-G*, the register links of the open-gap data, the recorded relations of the sources of the new rows
                             (tools/bt/gates/lib/source_relations.json), conflict-defaults.json and kit_specs.json rebuilt.  Before 8: structures3d.json, claim-dispositions.json and placement-claims.json carry hashes of what it writes.
-  7.6 routes ledger rows    READ-ONLY check of routes/ledger-sources.json and ledger-rows-r16.jsonl against the held texts (not applied: both rows have been read on their scans, fidelity_check corrected, DEC-CIN16-LEDGERREAD-4 and -5; the apply lane places them; see routes/ledger_rows.py).
+  7.6 routes ledger rows    READ-ONLY check of routes/ledger-sources.json and ledger-rows-r16.jsonl against the held texts (not applied: the rows wait for a second reader; see routes/ledger_rows.py).
   7.7 visual-d4-d7          the four patches of the software-GL review of 2026-12-24 (docs/accept/SOFTWARE-GL-REVIEW-2026-12-24.md, DEC-CIN16-VISUAL-1..5): D4 the seam between two grounds blends toward the neighbour's colour
                             (vegetation ground layer), D5 map labels wrapped, never cut inside a number, painted over the structure outlines, hospital badges moved off labels, D6 the crowd's far dab has the width of a man in three
                             tones, D7 the ground's detail octaves fade with the pixel footprint and the anisotropy asked for is the driver's maximum.  Code and their own tests only (docs/battle-theatre/app/src, render/prototype/src,
@@ -31,6 +31,9 @@ Order and why (conflicts found in the rehearsal are in FREEZE-REHEARSAL.md):
                             fire plans, anim.advance, the bus 'fire' event, fx3d onFire, the store) was wired but one: the seek's replay of the effects fed only the animators that existed at that frame (the crowd driver builds them a few at a
                             time, the batteries' crews last), so the smoke of a minute depended on the speed of the machine.  `anim3d/index.mjs` advance(t0, t1, only), `fx-host.mjs` catches up an animator the frame it appears.  Code, one
                             doc paragraph and its own test only (app/src, app/docs, app/tests); after 7.8 (two files are shared with it, in other hunks); changes the behaviour-cache key like every src edit of the freeze.
+  7.95 visual-cannonade     the seventh visual patch (DEC-CIN16-VISUAL-14; "7.95" so that it sorts after 7.9 in the numeric order of this script): the Great Cannonade of 3 July played from the words of the reports (26 windows for 13 batteries, the pieces a report names,
+                            the signal one_pm / two_pm and the Union end own / hunt selectable, none the default).  Touches a KEYED data file (app/data/gun-fire-record.json, rebuilt by tools/bt/build_gun_record.py from tools/bt/gun_fire_windows.py) and app/src (history/real.mjs,
+                            fire-windows.mjs, stage.mjs, crowd/anim.mjs, crowd/gun-scene.mjs, ui/gun-cue.mjs (new), ui/card.mjs) and tests; after 7.9, no file shared with 7.7 to 7.9; changes the behaviour-cache key like every src and data edit of the freeze.  Before 8 (the derived builders read the record).
     (not in this script, not ready: R16-5 reconstructions, the Q05.5 register entries: FREEZE-REHEARSAL.md section 5; the R16-2 links are step 7.5 since 2026-12-24, the road conflicts step 6)
   8 derived                 the node builders of DERIVED, in that order (see the comment above it), then the checks of section 3 of FREEZE-REHEARSAL.md.
 """
@@ -75,6 +78,7 @@ def steps(root):
         (7.7, 'visual-d4-d7 (D4 seam blend, D5 labels, D6 far dab, D7 ground detail: code and tests)', py + [b('visual-d4-d7', 'apply_patch.py'), '--root', root], [], HERE),
         (7.8, 'visual-d7-smoke (the documented fires at their own places, not at the world origin: code, one doc line, test)', py + [b('visual-d7-smoke', 'apply_patch.py'), '--root', root], [], HERE),
         (7.9, 'visual-battle-smoke (the effects are fed the fire of every animator, also those built after the seek replay: code, contract text, test)', py + [b('visual-battle-smoke', 'apply_patch.py'), '--root', root], [], HERE),
+        (7.95, 'visual-cannonade (the Great Cannonade of 3 July from the words of the reports: the record\'s windows and conflicts, the pieces a window names, the window builder, tests)', py + [b('visual-cannonade', 'apply_patch.py'), '--root', root], [], HERE),
     ] + [(8, 'derived: ' + t, ([sys.executable, '-I'] if t.endswith('.py') else ['node']) + [os.path.join(root, 'docs', 'battle-theatre', 'app', 'tools', t)], None, root) for t in DERIVED]
 
 

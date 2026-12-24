@@ -1,0 +1,77 @@
+{
+ "base": "c68b65b1f226b702d5796b46b7b1d00c343f020d",
+ "branch": "origin/main-2hmypf",
+ "order": "after step 7.9 (visual-battle-smoke); no file is shared with 7.7 to 7.9, so it also applies to the base alone",
+ "patches": [
+  {
+   "id": "cnn",
+   "title": "the Great Cannonade of 3 July played from the words of the reports: 26 windows for 13 batteries, the pieces a report names (Washington's eight Napoleons, stand-ins marked), the signal (one_pm / two_pm) and the Union end (own / hunt) selectable, none the default (DEC-CIN16-VISUAL-14)",
+   "file": "cannonade.patch",
+   "files": [
+    "tools/bt/gun_fire_windows.py",
+    "tools/bt/build_gun_record.py",
+    "docs/battle-theatre/app/data/gun-fire-record.json",
+    "docs/battle-theatre/app/src/history/real.mjs",
+    "docs/battle-theatre/app/src/history/fire-windows.mjs",
+    "docs/battle-theatre/app/src/stage.mjs",
+    "docs/battle-theatre/app/src/crowd/anim.mjs",
+    "docs/battle-theatre/app/src/crowd/gun-scene.mjs",
+    "docs/battle-theatre/app/src/ui/gun-cue.mjs",
+    "docs/battle-theatre/app/src/ui/card.mjs",
+    "docs/battle-theatre/app/data-contract.md",
+    "docs/battle-theatre/app/tests/cannonade-play.test.mjs",
+    "docs/battle-theatre/app/tests/gun-fire-windows.test.mjs",
+    "docs/battle-theatre/app/tests/gun-detachment.test.mjs",
+    "docs/battle-theatre/app/tests/gun-fire-basis.test.mjs"
+   ],
+   "after": {
+    "tools/bt/gun_fire_windows.py": [
+     "e4013a96f2da79c0a4d06c79cb4d5085b6f09ac114bd9ca28c96efd3aef4ed7f"
+    ],
+    "tools/bt/build_gun_record.py": [
+     "f10b322e283a68fb9cc5536918a4d91864098fe9a139dc1b19929585bd3f8ee9"
+    ],
+    "docs/battle-theatre/app/data/gun-fire-record.json": [
+     "ff9fffc0a7daa0a68e6c22a8457bf27b5f0eee2d06e4307ae819b46c2ac6c3f7"
+    ],
+    "docs/battle-theatre/app/src/history/real.mjs": [
+     "1ed969480247b47d65e9bb8e7c2c59b3578355c531f4685fb5a8dce90566f311"
+    ],
+    "docs/battle-theatre/app/src/history/fire-windows.mjs": [
+     "d6e7dd399b849082cb3065055d1a55fcb473c3327d33996d178ac07c41250b82"
+    ],
+    "docs/battle-theatre/app/src/stage.mjs": [
+     "5c2ed392a8996e5fe8dacdd5bda07055769a4a691b40982937f37b4338713b39"
+    ],
+    "docs/battle-theatre/app/src/crowd/anim.mjs": [
+     "99ed1f7b09262e556667ee704e606c9d4a57d7ae65bb4177c4c8ccf3b219cf2a"
+    ],
+    "docs/battle-theatre/app/src/crowd/gun-scene.mjs": [
+     "16db7ef232e3cbd57b2fd5cb11750354f176bf6d6cee5357a36dc3a87da2d4a0"
+    ],
+    "docs/battle-theatre/app/src/ui/gun-cue.mjs": [
+     "d19fcd4db17ea3e93a8f9ef4e77b69a3b3ac4b7dd4c65bf7ac76b9601dae382d"
+    ],
+    "docs/battle-theatre/app/src/ui/card.mjs": [
+     "52b9b24618b73b3733e996729f59b09b7ab5dfcde98c08d1bd8ecb339d6bcd99"
+    ],
+    "docs/battle-theatre/app/data-contract.md": [
+     "17eb68186c8d96e87b1a4ed7e7cd173c8b8b818975fa7b679b898945b0bfe377"
+    ],
+    "docs/battle-theatre/app/tests/cannonade-play.test.mjs": [
+     "db3f9dacf37e74461f4420664f943f09e832e916f2076ef6462179f8cd1bfb6c"
+    ],
+    "docs/battle-theatre/app/tests/gun-fire-windows.test.mjs": [
+     "1c07a1aa21e5ec5971a0159495e929faa7bd68a60113a14510c9e3be997e638b"
+    ],
+    "docs/battle-theatre/app/tests/gun-detachment.test.mjs": [
+     "e80be5c22586de68a6e366b3527d7afca6935a62c9523f3963320c268dfc09d5"
+    ],
+    "docs/battle-theatre/app/tests/gun-fire-basis.test.mjs": [
+     "3b1cfcbb3c0024003cc3d2e0bcdb0a5358557bb57dd51a0d8036fc7d698c471a"
+    ]
+   },
+   "bytes": 265685
+  }
+ ]
+}

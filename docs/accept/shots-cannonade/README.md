@@ -1,0 +1,22 @@
+# Panels for the staged patch cannonade (software GL, 2026-12-24; DEC-CIN16-VISUAL-14)
+
+Small panels (30 KB each) of the 3D canvas alone, taken with the harness of `tools/accept/lib/gpu_shots.mjs` (same page, camera flight and clock) by `capture.mjs` here (an adaptation of `../shots-battle-smoke/capture.mjs` with the cannonade's scenes; `WT=<worktree> node capture.mjs <outdir> <label> [scenes]`, one browser at a time through `tools/horde/bench.sh`) on two scratch worktrees of the origin tip `763ce88c`: **before** = tip + steps 7.7 to 7.9, **after** = that + `round16/staging/visual-cannonade/cannonade.patch` (step 7.95), nothing else. Each scene is seeked cold; the shot is taken once after the harness's own wait (12 frames: `std`) and once when every animator exists (`full`).
+
+| panel | what to look at |
+|---|---|
+| `cannon-washington-1312-before-above-after-below.jpg` | 3 Jul 13:12, scenario `CF-GUN-WASH-3JUL = one_pm`, `CF-GUN-UNION-CANNON-END = own`, camera 220 m from the Washington Artillery, 30 m up, looking across the field. **Top (before):** clear air, a green wood in the foreground, fields, a wooded hill; no smoke anywhere. **Bottom (after):** the same frame (same trees, same grass), and in the middle distance, in front of the hill, a pale grey-white smoke bank standing at the horizon behind the foreground trees, soft-edged, drifting (mean absolute difference 1.17 of 255; 1.56 percent of pixels over 24, all inside the box (0,0)-(1232,546)). No gun and no gunner is in this field of view: the camera looks past the battery. |
+| `cannon-mcgilvery-1412-before-above-after-below.jpg` | 3 Jul 14:12, **unset view** (the rule of C-028: nothing is chosen), camera 220 m from Phillips' 5th Massachusetts on Cemetery Ridge, 30 m up. **Top (before):** a green field, a gravel road running to the horizon, a long line of small dark figures (the infantry line) 300 m off, clear air. **Bottom (after):** the same field and road; a dense, billowed white-grey smoke bank, a few hundred metres wide, rises at the left of the road where the line stands and drifts to the right across the horizon; it hides part of the line and the treeline behind it (mean absolute difference 4.03 of 255; 5.24 percent of pixels over 24). The men and the road are not moved: only the smoke is new. |
+
+Numbers of the four runs (`runs.json`; the luminance blocks left out):
+
+| scene | store before | store after | sprites asked for before / after | soldiers | triangles before / after | frame p50 before / after | cpu p50 before / after |
+|---|---|---|---|---|---|---|---|
+| 13:12 Washington, one_pm / own, **full** (800 of 800 animators) | 665 (plume 480, fog 185) | 931 (+ gun 240, ring 13, ricochet 10, earth 2, flash 1) | 186 / 625 | 131,097 / 131,097 | 2,387,658 / 2,393,546 | 4,066 / 5,083 ms | 13.4 / 15.0 ms |
+| 13:12 Washington, **std** (546 / 501 of 800 animators) | 665 | 665 (the catch-up had not reached the guns) | 186 / 186 | the same | 2,387,658 / 2,393,546 | 4,066 / 5,083 ms | 73 / 204 ms (animators being built) |
+| 14:12 McGilvery, unset view (800 of 800 from the first shot) | 1,919 (plume 480, dust 1,260, fog 179) | 2,235 (+ gun 288, ring 17, case 10, earth 1) | 1,724 / 2,901 | 131,097 / 131,097 | 2,099,138 / 2,108,866 | 4,066 / 4,066 ms | 18.0 / 19.3 ms |
+
+* **Soldiers drawn identical** (one instance per figure, no cap, no culling). Triangles differ by 0.25 percent and 0.46 percent (the gun and effect geometry of pieces that now fire; no soldier added or removed). No console error, no page error, no failed request in any run.
+* **Frame time:** SwiftShader quantises it in steps of about 1,017 ms; the 14:12 scene is 4,066 ms before and after; the 13:12 scene is one step higher after (5,083 ms, with the machine shared with other lanes), the CPU part 13.4 to 15.0 ms. The frame is the CPU's and 2 to 5 million triangles dominate; the 439 to 1,177 more sprites are not visible in it. Nothing here says anything about a GPU.
+* **What `std` says:** the smoke of the cannonade is in the picture only once the crowd driver has built the animators of the batteries (the crews come last, `crowd.mjs _ensureAnimators(6)`; step 7.9 replays their 300 s when they appear): at the harness's own 12-frame wait on this machine the store is still the old one, a few frames later it is complete. A real machine builds them faster.
+
+What these panels do NOT show: a real GPU; the Confederate line from the Union side; the cards; the other batteries' smoke at other minutes.
