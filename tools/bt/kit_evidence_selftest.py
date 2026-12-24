@@ -1166,6 +1166,25 @@ def fp7bc_tests():
        and not cs({'type': 'evidence', 'id': 'x', 'note': 'Wainwright: no other day until its next heading, July 2.'}))
 
 
+def fp8c_tests():
+    import kit_evidence_fp8c as Q
+    import kit_evidence_rules as RU
+    ok('FP8 lane C: the rules are in the contract and the rule codes, at the level of FP8C_WARNING_CODES',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP8C_WARNING_CODES else 'error') for c in Q.CODES))
+
+    def cs(o):
+        return sorted({c for c, _m in Q.line_findings(o)})
+    ok('FP8C_FALSE_SENTENCE: a rewritten false sentence is a hit, its correction is not',
+       cs({'type': 'evidence', 'id': 'x', 'note': 'Merrill: the sentence follows the sentence that dates Captain Dyer (instantly killed on the 2d).'}) == ['FP8C_FALSE_SENTENCE']
+       and not cs({'type': 'evidence', 'id': 'x', 'note': 'Merrill: the sentence follows the sentence that dates Lieutenant Dyer (instantly killed on the 2d).'}))
+    ok('FP8C_NEGATIVE_UNSOURCED: an absence on 1 July without a source is a hit, with a source in the sentence it is not',
+       cs({'type': 'evidence', 'id': 'x', 'note': 'The regiment was not on the field on 1 July.'}) == ['FP8C_NEGATIVE_UNSOURCED']
+       and not cs({'type': 'evidence', 'id': 'x', 'note': 'The regiment was not on the field on 1 July (Hancock, OR27-1-R076).'}))
+    ok('FP8C_COLUMN_ORDER_STOCK: the column-order sentence is a hit off p. 290 of OR27-2, not on it',
+       cs({'type': 'evidence', 'id': 'x', 'source_id': 'OR27-2', 'printed_page': 291, 'note': 'The OCR of this page misprints some names and the order of its two columns.'}) == ['FP8C_COLUMN_ORDER_STOCK']
+       and not cs({'type': 'evidence', 'id': 'x', 'source_id': 'OR27-2', 'printed_page': 290, 'note': 'The OCR of this page misprints some names and the order of its two columns.'}))
+
+
 def fp7br2_tests():
     import kit_evidence_fp7bR2 as Q
     import kit_evidence_rules as RU
@@ -1985,6 +2004,7 @@ def main():
     fp7bc_tests()
     fp7br2_tests()
     fp8b_tests()
+    fp8c_tests()
     fp2c3_tests()
     fp2d1_tests()
     fp2aa_tests()
