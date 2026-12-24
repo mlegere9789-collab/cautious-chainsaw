@@ -1,0 +1,31 @@
+{
+ "batch": "b007",
+ "snapshot": "05c320ce8c2baca7ced575e1a8b372ede0a5e20d",
+ "lines": 68,
+ "ok": 61,
+ "defect": 3,
+ "borderline": 4,
+ "unreadable": 0,
+ "defect_ids": [
+  "us-art-reserve-horse:0140",
+  "us-cav:0129",
+  "cs-art-1c:0049"
+ ],
+ "borderline_ids": [
+  "us-5c:0164",
+  "us-11c:0197",
+  "us-12c:0277",
+  "army-hq:0035"
+ ],
+ "classes": {
+  "substantive": [
+   "us-cav:0129"
+  ],
+  "fidelity_gap": [
+   "us-art-reserve-horse:0140",
+   "cs-art-1c:0049"
+  ]
+ },
+ "unreadable_reason": "none: OR27-1 and OR27-2 scans (tmp/kit-plan/or27-pdf) held; all 68 lines read against 300 dpi renders of the quote page (digits, dates, names, ordinals read by eye)",
+ "method": "layer context at offset, leaf map, 300 dpi crop of every quote and of datelines where a day decided a claim; note sentences checked against held text (pages, days, report authors, return rows); sums checked (us-11c:0197, us-art-corps:0232 column, us-12c:0147 footnote)"
+}
