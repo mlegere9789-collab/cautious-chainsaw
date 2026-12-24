@@ -1,0 +1,48 @@
+{
+ "lane": "C",
+ "family": "note says the held OR-25-1 text layer has a hyphen where it prints an em dash (U+2014)",
+ "verified": "OR-25-1 layer at offset 409635 region prints \"crescent—First Division\" and at 1683122 \"battery.—Has\" (U+2014 by code point); no line of the eight lane C groups carries the sentence (the us-art-corps corps-badge lines quote only up to the word crescent)",
+ "other_group_hits": {
+  "cs-art-1c": [
+   "cs-art-1c:0125"
+  ],
+  "us-11c": [
+   "us-11c:0227",
+   "us-11c:0229",
+   "us-11c:0230",
+   "us-11c:0231",
+   "us-11c:0232",
+   "us-11c:0233",
+   "us-11c:0234",
+   "us-11c:0235",
+   "us-11c:0236",
+   "us-11c:0237",
+   "us-11c:0238",
+   "us-11c:0239",
+   "us-11c:0240",
+   "us-11c:0241",
+   "us-11c:0242",
+   "us-11c:0243",
+   "us-11c:0244",
+   "us-11c:0245",
+   "us-11c:0246",
+   "us-11c:0247",
+   "us-11c:0248",
+   "us-11c:0249",
+   "us-11c:0250",
+   "us-11c:0251",
+   "us-11c:0252",
+   "us-11c:0253",
+   "us-11c:0254"
+  ]
+ },
+ "probes_zero_hits_in_all_26_groups": {
+  "check_figure_count": "every check \"the N figures add to the printed aggregate\" (digits and words) compared with the figures of value.row: 1 hit, us-2c-1d:0094 (fixed)",
+  "rank_printed_ordinal": "quote prints First/Second Lieut. before value.name with rank_printed Lieut.: 5 hits in us-art-corps (fixed), 0 elsewhere",
+  "regiment_section_label": "notes naming a regiment section in parentheses: no other mismatch",
+  "caption_vs_inscription": "'prints the inscription of the monument' notes: only the five us-art-reserve-horse lines (fixed)",
+  "lines_n_m_of_the_page": "only us-2c-2d3d:0551 (fixed)",
+  "anchor_fragment_Smithburg": "only us-2c-2d3d:0442 (fixed)"
+ },
+ "rule": "tools/bt/kit_evidence_fp7bC.py (FP7BC_CHECK_FIGURE_COUNT, FP7BC_RANK_PRINTED_ORDINAL, FP7BC_FALSE_SENTENCE): 0 hits in the 26 groups, so error level"
+}

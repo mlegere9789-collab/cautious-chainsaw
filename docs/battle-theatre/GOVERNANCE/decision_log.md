@@ -4038,3 +4038,40 @@ Lines army-hq:0136, us-2c-2d3d:0354 (reader findings) and army-hq:0135, us-2c-1d
 - Context: the notes of the four lines state the reason (as_of runs from 31 May 1863, the first held table that places the regiment in its division; the 31 January table lists it in another division or under the Grand Reserve Division headquarters), and the placements were read again on pp. 26 and 27: 68th New York in the Third Division (p. 27), 55th Ohio and 45th New York in the First Division (p. 26), 82d Ohio under the headquarters of the Grand Reserve Division (p. 26).
 - Position taken under the delegation (reversible): rejected; the lines change only by the em dash (DEC-SCANAPPLY2-H-FIX-DASH).
 - Basis: Law cl. 4.
+
+### DEC-FP7BC-SECTION. us-2c-1d:0248, 0249, 0250: the boxwood sentence is in the 69th New York's sketch
+- Context: the second readers found that the notes named the '63d New York section' for a sentence that stands in the historical sketch of the 69th (NY at Gettysburg vol. 2 pp. 507-509); the p. 507 text of that sketch speaks of 'the numerical designation assigned to the Sixty-ninth' and of the regiment joined by the Eighty-eighth and later by the Sixty-third.
+- Position taken under the delegation (reversible): the notes say whose sketch the sentence stands in, and per regiment that the sentence names the brigade and not the regiment (for the 69th, that the sketch is its own and the next sentence names the Sixty-ninth). Value, tier, day and page unchanged. The scan of p. 506 is blank in the held PDF, so nothing is said of where the 63d's sketch ends.
+- Basis: Law cl. 4.
+
+### DEC-FP7BC-TIER0306. us-3c-1d:0306 lowered from documented to inferred
+- Context: the sentence prints no day for the loss; the start of the span rests on Birney's report and the end on the return's window and a declared choice (the note said so), which is the form COMPUTED_BOUND treats as inferred.
+- Position taken under the delegation (reversible): tier inferred, span 2 to 4 July unchanged, the note says why. Figures, page and quote unchanged.
+- Basis: Law cl. 4.
+
+### DEC-FP7BC-DAY0434. us-3c-1d:0434 as_of and period narrowed to 2 July
+- Context: the loss sentence of the History of the 57th (p. 90) stands in the account of 2 July, before the paragraph that opens 'Early in the morning of the 3d'; Nelson's report (OR27-1-R136 p. 497) puts the regiment's loss on 2 July and reports none on 3 July (as the sibling line us-3c-1d:0116 records).
+- Position taken under the delegation (reversible): as_of and value.period 1863-07-02, the note gives the reason. Tier inferred and conflict key unchanged.
+- Basis: Law cl. 4; DEC-QC23C-NOLOSSDAY.
+
+### DEC-FP7BC-KEPT0277. us-art-reserve-horse:0277 stays documented at 2 July
+- Position taken under the delegation (reversible): the second reader found 2 July fair and the note's 'loss of both days' remark unsupported. The remark is dropped; the note now gives the reason (the sentence stands in Scott's account of the fight of 2 July, in the paragraph that runs to 'during the night after the battle'; Scott was carried to the rear in that fight and was not with the battery on 3 July) and says that the sentence itself prints no day. The owner may lower the line to inferred with 2 to 3 July.
+- Basis: Law cl. 4, 6; DEC-QC22-PRINTEDDAY.
+
+### DEC-FP7BC-PAGE290. us-cav:0278, 0279, 0280: printed_page 290 from the layer's running heads
+- Context: no scan of Rodenbough is held; the layer's running heads ('290 Fifth Period [1863] War of "The Rebellion."' before Lee's dispatch, 'Recollections-Beverly Ford. 291' after footnote 6) place footnote 6 on p. 290.
+- Position taken under the delegation (reversible): printed_page 290 and a note sentence that says the page is read from the layer's running heads and not from a page image; 'The page prints the day' became 'The text layer prints the day'. us-cav:0299 (same source) says 'the text layer prints no day (no scan of the book is held)'; the other scan-less lines of the source keep printed_page null as before.
+- Basis: Law cl. 4.
+
+### DEC-FP7BC-RANKPRINTED. rank_printed carries the ordinal the quote prints; us-art-corps:0264 names the source of First Lieutenant
+- Position taken under the delegation (reversible): rank_printed is 'Second Lieut.' (us-art-corps:0265) and 'First Lieut.' (0258, 0259, 0261, 0268) where the quote prints those words before the name; us-art-corps:0264's quote prints 'Lieutenant Seeley', so value.rank First Lieutenant is sourced in the note from Lieut. Robert James's report (OR27-1-R186 p. 590, 'First Lieut. F. W. Seeley'); no anchor can carry it because an anchor must lie in the report of the line.
+- Basis: Law cl. 4.
+
+### DEC-FP7BC-RULES. kit_evidence_fp7bC.py: three rules at error level
+- Position taken under the delegation (reversible): FP7BC_CHECK_FIGURE_COUNT, FP7BC_RANK_PRINTED_ORDINAL and FP7BC_FALSE_SENTENCE (a table of seven rewritten false sentences). Each fires on the pre-fix lines (tests/governance/fixtures/fp7bc_defect_lines.json) and on none of the lines of the 26 groups after the fixes, so no warning level is needed.
+- Basis: Law cl. 4, 8.
+
+### DEC-FP7BC-OR25DASH. The held OR-25-1 layer prints an em dash after 'crescent' and after 'battery.'
+- Context: the notes of us-11c:0227-0254 and cs-art-1c:0125 say that the held text has a hyphen there; the layer holds U+2014 (read by code point at the offsets of us-11c:0227 and cs-art-1c:0125). No line of lane C's groups carries the sentence.
+- Position taken under the delegation (reversible): recorded in fp7b/fix/FAMILIES-OTHER-C.json for the coordinator; the lines belong to other lanes and are not edited here.
+- Basis: Law cl. 4.

@@ -1147,6 +1147,25 @@ def fp7p_tests():
        cs(wv, waive_rules={'TIER_UNIT': "the plan's name 'Engineer Brigade' has no further token"}) == ['FP7P_WAIVER_PLAN_NAME'] and not cs(wv, waive_rules={'TIER_UNIT': "the plan's name of the unit is 'Pioneers and engineers'"}))
 
 
+def fp7bc_tests():
+    import kit_evidence_fp7bC as Q
+    import kit_evidence_rules as RU
+    ok('FP7b lane C: the three rules are in the contract and the rule codes, at the level of FP7BC_WARNING_CODES',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP7BC_WARNING_CODES else 'error') for c in Q.CODES))
+
+    def cs(o, **kw):
+        return sorted({c for c, _m in Q.line_findings(dict(o, **kw))})
+    row = {'type': 'evidence', 'id': 'us-2c-1d:0900', 'value': {'row': [1, 26, 4, 49, None, None, 80]}, 'checks': ['the five figures add to the printed aggregate 80']}
+    ok('FP7BC_CHECK_FIGURE_COUNT: five figures for a row of four figures is a hit, four (in words or digits) is not',
+       cs(row) == ['FP7BC_CHECK_FIGURE_COUNT'] and not cs(row, checks=['the four figures add to the printed aggregate 80']) and not cs(row, checks=['the 4 figures add to the printed aggregate 80']))
+    off = {'type': 'evidence', 'id': 'us-art-corps:0900', 'value': {'name': 'Robert James', 'rank_printed': 'Lieut.'}, 'quote': 'the command devolved upon Second Lieut. Robert James.'}
+    ok('FP7BC_RANK_PRINTED_ORDINAL: rank_printed without the ordinal that the quote prints before the name is a hit, with it is not',
+       cs(off) == ['FP7BC_RANK_PRINTED_ORDINAL'] and not cs(off, value={'name': 'Robert James', 'rank_printed': 'Second Lieut.'}))
+    ok('FP7BC_FALSE_SENTENCE: a rewritten false sentence is a hit, its correction is not',
+       cs({'type': 'evidence', 'id': 'x', 'note': 'Wainwright: no other day until July 3 after the sentence.'}) == ['FP7BC_FALSE_SENTENCE']
+       and not cs({'type': 'evidence', 'id': 'x', 'note': 'Wainwright: no other day until its next heading, July 2.'}))
+
+
 def fp2d1_tests():
     import kit_evidence_fp2d1 as Q
     import kit_evidence_rules as RU
@@ -1886,6 +1905,7 @@ def main():
     fp5p_tests()
     fp6p_tests()
     fp7p_tests()
+    fp7bc_tests()
     fp2c3_tests()
     fp2d1_tests()
     fp2aa_tests()
