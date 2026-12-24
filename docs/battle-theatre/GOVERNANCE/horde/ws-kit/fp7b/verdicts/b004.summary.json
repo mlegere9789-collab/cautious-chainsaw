@@ -1,0 +1,32 @@
+{
+ "batch": "b004",
+ "lines": 68,
+ "ok": 61,
+ "defect": 2,
+ "borderline": 5,
+ "unreadable": 0,
+ "defect_ids": [
+  "us-art-corps:0252",
+  "us-6c:0166"
+ ],
+ "borderline_ids": [
+  "us-art-reserve-horse:0147",
+  "us-art-reserve-horse:0148",
+  "us-1c:0599",
+  "us-art-corps:0264",
+  "us-art-corps:0265"
+ ],
+ "unreadable_note": "none: every scan page was held (tmp/kit-plan/or27-pdf/cu31924077699761.pdf) and read at 300 dpi; every digit, ordinal, name letter and day that decides a claim was read by eye on the page render or on the stored crop",
+ "method": "all 68 lines read against the text layer and the scan (quote, value, value.note, note, waivers, anchors, offsets, page, character-distance claims, cross-source claims in notes checked against the held texts)",
+ "defects": {
+  "us-art-corps:0252": "note says no other day until July 3 after the sentence; the report prints the heading July 2 about 6,000 characters later (next day named is the 2d)",
+  "us-6c:0166": "note says the text layer prints a hyphen and a space after each dash; the layer prints an em dash (U+2014) and a space"
+ },
+ "borderline_notes": {
+  "us-art-reserve-horse:0147": "F and K one count of six on both lines, note lacks not additive (DEC-FP1E-PAIRS)",
+  "us-art-reserve-horse:0148": "same",
+  "us-1c:0599": "value.note says brigade's left; report says our left (the regiment's)",
+  "us-art-corps:0264": "rank First Lieutenant not in quote or anchor or note (from Seeley p.590)",
+  "us-art-corps:0265": "rank_printed Lieut. where the quote prints Second Lieut."
+ }
+}
