@@ -45,6 +45,8 @@ const ENTRY_TEXT = fs.readFileSync(path.join(DIST, 'assets', VERSION.entry), 'ut
 const HAS_B63 = ENTRY_TEXT.includes('const GTB63 = ');
 const HAS_MON = ENTRY_TEXT.includes('gtmon-dots');
 const TILEDIR = fs.existsSync(path.join(DIST, 'tiles1863')) ? fs.readdirSync(path.join(DIST, 'tiles1863'))[0] : null;
+// the legend lists the classes of the pyramid in the tree (15 in the pyramid of the Windows build, 16 in the rebuilt v1-22e20fb7, which draws the Stevens Run channel, class 14): the number comes from its own index.json
+const LEGEND_N = TILEDIR ? JSON.parse(fs.readFileSync(path.join(DIST, 'tiles1863', TILEDIR, 'index.json'), 'utf8')).classes.length : 15;
 const LABEL = 'Reconstruction of July 1863, not a photograph: a USDA NAIP aerial photograph of 4 June 2013 with post-1863 features removed and 1863 features added from period maps';
 const resultsDir = path.dirname(DIST);   // anchors.json, gate.json, manifest.json sit beside the dist
 const outDir = path.relative(path.join(REPO, 'release'), DIST).startsWith('..') ? resultsDir : path.join(REPO, 'tmp', 'b1863', 'group');   // never write into release/
@@ -216,7 +218,7 @@ suite.test('T0-B63-04', '"Show what was changed": real click and keyboard, aria-
   assertEq(await p.getAttribute(sel, 'aria-pressed'), 'true', 'aria-pressed after the click'); assertEq(await p.evaluate(() => window.__t0map.getLayoutProperty('b1863-changed', 'visibility')), 'visible', 'layer visible');
   const ch = S.resp.filter((r) => /\/changed\/\d+\//.test(r.url)); assert(ch.length >= 1 && ch.every((r) => r.status === 200), `provenance tiles after the toggle: ${ch.length}`);
   const leg = await p.evaluate(() => { const ul = document.querySelector('.gtb63-ctl[data-gtb63="desktop"] .gtb63-leg'); return { hidden: ul.hidden, n: ul.querySelectorAll('li').length, text: ul.innerText }; });
-  assert(!leg.hidden && leg.n === 15 && /Modern feature removed/.test(leg.text) && /1863 road drawn/.test(leg.text) && /cannot say/.test(leg.text), `legend ${JSON.stringify(leg).slice(0, 200)}`);
+  assert(!leg.hidden && leg.n === LEGEND_N && /Modern feature removed/.test(leg.text) && /1863 road drawn/.test(leg.text) && /cannot say/.test(leg.text), `legend ${JSON.stringify(leg).slice(0, 200)}`);
   const on = await glGrid(p, 8, 120); const d = gridDiff(off, on); t.note('mean abs diff off/on', Math.round(d * 10) / 10); assert(d > 3, `the picture did not change when the layer came on (${d})`);
   // keyboard: Tab-reach is the browser's; focus + Enter / Space
   await p.focus(sel); await p.keyboard.press('Enter'); await sleep(300); assertEq(await p.getAttribute(sel, 'aria-pressed'), 'false', 'Enter toggles off');

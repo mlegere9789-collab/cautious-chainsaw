@@ -15,8 +15,10 @@ hides the raw flags) and reports what breaks on Windows (Explorer, Expand-Archiv
              with the central directory, an index.html that is not at the root
   text       a byte-order mark, CRLF, mixed line endings and lone CR in every text asset; the digests of files that something reads by hash
              (_ops/asset-manifest.json, the pack's own <zip>.files.tsv, --build-manifest manifest.json) checked against the bytes in the zip
-  immutable  every file under an immutable path (default tiles1863/v1-65d491b8/) compared with earlier packs (--reference <x>.files.tsv or <x>.zip, repeatable):
-             changed, added and removed files; a pyramid whose index.json version or tree hash does not match its directory name or its files
+  immutable  every file under an immutable path (every tiles1863/<version>/ directory of the zip, or the one --immutable-prefix names) compared with earlier packs
+             (--reference <x>.files.tsv or <x>.zip, repeatable): changed, added and removed files (a path an earlier pack carried and this zip does not carry is INFO: the name is
+             unclaimed); and a pyramid whose directory name is not the stager's hash of its own files, whose index.json version or tree hash disagrees with the directory or the files,
+             or that holds a file no pyramid holds (ERROR: `immutable` keeps a name for a year, so a name must be the hash of what it holds)
   copy       the zip comment, every entry comment, every extra field, every entry name and the zip's file name scanned for AI / maker names; --copy-audit also
              runs the repository's own copy audits (tools/accept/copy_audit.mjs on a site zip, tools/bt/copy_audit.py --zip on a theatre zip, and --pack once)
   tree       --tree: the same name rules over `git ls-files` (a clone on Windows must check out)
@@ -33,7 +35,6 @@ MAX_COMPONENT = 255
 MAX_DEPTH = 32
 BIG_FILE = 100 * 1000 * 1000   # bytes, decimal 100 MB
 CHECKOUT_BUDGET = 200          # a tracked path longer than this leaves under 60 characters for the folder the repository is cloned into
-IMMUTABLE_DEFAULT = 'tiles1863/v1-65d491b8/'
 RESERVED = {'CON', 'PRN', 'AUX', 'NUL'} | {'COM%d' % i for i in range(1, 10)} | {'LPT%d' % i for i in range(1, 10)}
 RESERVED_EXTENDED = {'COM0', 'LPT0', 'CONIN$', 'CONOUT$', 'CLOCK$', 'COM\u00b9', 'COM\u00b2', 'COM\u00b3', 'LPT\u00b9', 'LPT\u00b2', 'LPT\u00b3'}
 BAD_CHARS = set('<>:"|?*\\')
@@ -296,6 +297,61 @@ def sha_tree(items):
     return h.hexdigest()
 
 
+PYRAMID_ROOT = 'tiles1863/'
+PYRAMID_FILE = re.compile(r'^(?:\d+/\d+/\d+\.webp|changed/\d+/\d+/\d+\.png|overlays\.json|ABOUT\.txt)$')
+
+
+def pyramid_prefixes(names):
+    """['tiles1863/<dir>/', ...] for every directory directly under tiles1863/ that holds a file (pure function of the names)."""
+    out = set()
+    for n in names:
+        if n.startswith(PYRAMID_ROOT):
+            parts = n.split('/')
+            if len(parts) >= 3 and parts[1]:
+                out.add(PYRAMID_ROOT + parts[1] + '/')
+    return sorted(out)
+
+
+def pyramid_findings(prefix, shas, read):
+    """A tile pyramid under an immutable name must be named after its own content.  stage_assets.py names a pyramid 'v1-' + the first 8 hex of sha_tree over its files
+    (every file except index.json: z/x/y.webp, changed/z/x/y.png, overlays.json, ABOUT.txt).  `shas` = {full name: sha256} of the files under `prefix`; `read(name)` gives the bytes of one.
+    Returns (findings, facts).  All are ERRORs: a directory whose name is not the hash of its files is not content-addressed, and `immutable` makes a browser keep it for a year."""
+    F = []
+    dirname = prefix.rstrip('/').rsplit('/', 1)[-1]
+    idx_name = prefix + 'index.json'
+    items, stray = {}, []
+    for n, h in shas.items():
+        rel = n[len(prefix):]
+        if rel == 'index.json':
+            continue
+        if PYRAMID_FILE.match(rel):
+            items[rel] = h
+        else:
+            stray.append(n)
+    th = sha_tree(items)
+    content = 'v1-' + th[:8]
+    info = {'dir': dirname, 'content_version': content, 'files': len(items), 'name_is_content_hash': dirname == content}
+    for n in sorted(stray)[:5]:
+        F.append(Finding('ERROR', 'I-STRAY', n, 'a file that no stage_assets.py pyramid holds, inside an immutable directory'))
+    if dirname != content:
+        F.append(Finding('ERROR', 'I-NAMECONTENT', prefix, 'the directory is named %r but the stager rule (sha256 of the sorted "path sha256" lines of its %d files) gives %r: the bytes under this immutable name are not the pyramid the name was minted for' % (dirname, len(items), content)))
+    if idx_name not in shas:
+        F.append(Finding('ERROR', 'I-INDEX', idx_name, 'a pyramid directory without index.json'))
+        return F, info
+    try:
+        ij = json.loads(read(idx_name).decode('utf-8'))
+    except (ValueError, UnicodeDecodeError) as ex:
+        F.append(Finding('ERROR', 'I-INDEX', idx_name, 'index.json unreadable: %s' % ex))
+        return F, info
+    info['index_version'] = ij.get('version')
+    info['tree_hash_ok'] = ij.get('tree_hash') == th
+    if ij.get('version') != dirname:
+        F.append(Finding('ERROR', 'I-NAMEVERSION', idx_name, 'index.json says version %r but the directory is %r: the bytes under this immutable name are not the pyramid the name was minted for' % (ij.get('version'), dirname)))
+    if ij.get('tree_hash') != th:
+        F.append(Finding('ERROR', 'I-TREEHASH', idx_name, 'index.json tree_hash %s differs from the tree hash of the files (%s)' % (str(ij.get('tree_hash'))[:12], th[:12])))
+    return F, info
+
+
 def audit_zip(path, opts):
     F = []
 
@@ -476,48 +532,48 @@ def audit_zip(path, opts):
             add('WARN', 'T-LONECR', n, '%d carriage returns that are not part of CRLF' % cr)
     facts['text_files'] = text_stats['text_files']
     facts['bom_files'], facts['crlf_files'], facts['mixed_files'], facts['lonecr_files'] = len(bom_files), len(crlf_files), len(mixed_files), len(lonecr_files)
-    # ---- immutable path
-    prefix = opts.get('immutable_prefix') or IMMUTABLE_DEFAULT
-    mine = {n: sha256(data_of[idx]) for n, idx in by_name.items() if n.startswith(prefix)}
-    facts['immutable_prefix'], facts['immutable_files'] = prefix, len(mine)
-    facts['immutable_vs_reference'] = []
+    # ---- immutable paths: every tiles1863/<version>/ directory of the zip (or the one named by --immutable-prefix), against earlier packs and against its own content
+    refs = []
     for ref in opts.get('reference') or []:
         try:
-            r = {k: v for k, v in load_reference(ref).items() if k.startswith(prefix)}
+            refs.append((ref, load_reference(ref)))
         except (OSError, ValueError) as ex:
             add('ERROR', 'I-REFERENCE', ref, 'cannot read the reference: %s' % ex)
-            continue
-        if not r:
-            facts['immutable_vs_reference'].append({'reference': os.path.basename(ref), 'files_under_path': 0})
-            continue
-        changed = sorted(k for k in r if k in mine and mine[k] != r[k])
-        added = sorted(set(mine) - set(r))
-        removed = sorted(set(r) - set(mine))
-        same = sum(1 for k in r if k in mine and mine[k] == r[k])
-        facts['immutable_vs_reference'].append({'reference': os.path.basename(ref), 'files_under_path': len(r), 'identical': same, 'changed': len(changed), 'added': len(added), 'removed': len(removed)})
-        if changed or added or removed:
-            add(opts.get('immutable_severity', 'ERROR'), 'I-IMMUTABLE', prefix, 'against %s: %d identical, %d CHANGED, %d added, %d removed (a path that was served must keep its bytes; first changed: %s)' % (os.path.basename(ref), same, len(changed), len(added), len(removed), changed[0] if changed else '-'))
-    # a pyramid names itself after its content: index.json version and tree hash against the directory name
-    idx_name = prefix + 'index.json'
-    if idx_name in by_name:
-        try:
-            ij = json.loads(data_of[by_name[idx_name]].decode('utf-8'))
-            dirname = prefix.rstrip('/').rsplit('/', 1)[-1]
-            if ij.get('version') != dirname:
-                add('WARN', 'I-NAMEVERSION', idx_name, 'index.json says version %r but the directory is %r: the bytes under this immutable name are not the pyramid the name was minted for' % (ij.get('version'), dirname))
-            items = {}
-            for n, h in mine.items():
-                rel = n[len(prefix):]
-                if rel in ('index.json',):
-                    continue
-                if re.match(r'^\d+/\d+/\d+\.webp$', rel) or rel.startswith('changed/') or rel in ('overlays.json', 'ABOUT.txt'):
-                    items[rel] = h
-            th = sha_tree(items)
-            if ij.get('tree_hash') and ij['tree_hash'] != th:
-                add('WARN', 'I-TREEHASH', idx_name, 'index.json tree_hash %s differs from the tree hash of the files (%s)' % (ij['tree_hash'][:12], th[:12]))
-            facts['pyramid'] = {'dir': dirname, 'index_version': ij.get('version'), 'tree_hash_ok': ij.get('tree_hash') == th, 'content_version': 'v1-' + th[:8]}
-        except (ValueError, UnicodeDecodeError) as ex:
-            add('ERROR', 'I-INDEX', idx_name, 'index.json unreadable: %s' % ex)
+    shas = {n: sha256(data_of[idx]) for n, idx in by_name.items()}
+    explicit = opts.get('immutable_prefix')
+    if explicit:
+        prefixes = [explicit if explicit.endswith('/') else explicit + '/']
+    else:
+        prefixes = sorted(set(pyramid_prefixes(shas)) | set(p for _, r in refs for p in pyramid_prefixes(r)))
+    facts['immutable_prefixes'] = prefixes
+    facts['immutable_files'] = 0
+    facts['immutable_vs_reference'] = []
+    facts['pyramids'] = []
+    for prefix in prefixes:
+        mine = {n: h for n, h in shas.items() if n.startswith(prefix)}
+        facts['immutable_files'] += len(mine)
+        for ref, allr in refs:
+            r = {k: v for k, v in allr.items() if k.startswith(prefix)}
+            if not r:
+                facts['immutable_vs_reference'].append({'prefix': prefix, 'reference': os.path.basename(ref), 'files_under_path': 0})
+                continue
+            if not mine:
+                # this zip does not serve the path at all: the name stays unclaimed, nothing is served under it with other bytes
+                facts['immutable_vs_reference'].append({'prefix': prefix, 'reference': os.path.basename(ref), 'files_under_path': len(r), 'not_in_this_zip': True})
+                add('INFO', 'I-ABSENT', prefix, 'against %s: the earlier pack carried %d files under this path, this zip carries none: the name is not served from this zip, so it cannot serve other bytes' % (os.path.basename(ref), len(r)))
+                continue
+            changed = sorted(k for k in r if k in mine and mine[k] != r[k])
+            added = sorted(set(mine) - set(r))
+            removed = sorted(set(r) - set(mine))
+            same = sum(1 for k in r if k in mine and mine[k] == r[k])
+            facts['immutable_vs_reference'].append({'prefix': prefix, 'reference': os.path.basename(ref), 'files_under_path': len(r), 'identical': same, 'changed': len(changed), 'added': len(added), 'removed': len(removed)})
+            if changed or added or removed:
+                add(opts.get('immutable_severity', 'ERROR'), 'I-IMMUTABLE', prefix, 'against %s: %d identical, %d CHANGED, %d added, %d removed (a path that was served must keep its bytes; first changed: %s)' % (os.path.basename(ref), same, len(changed), len(added), len(removed), changed[0] if changed else '-'))
+        if mine:
+            fs, info = pyramid_findings(prefix, mine, lambda n: data_of[by_name[n]])
+            F.extend(fs)
+            facts['pyramids'].append(info)
+    facts['pyramid'] = facts['pyramids'][0] if facts['pyramids'] else None
     # ---- the repository's own copy audits
     if opts.get('copy_audit'):
         F.extend(run_copy_audit(path, by_name))
@@ -596,7 +652,7 @@ def main(argv=None):
     ap.add_argument('--zip', action='append', default=[], help='a zip to audit (repeatable)')
     ap.add_argument('--dist', action='append', default=[], help='the directory that was packed (symlinks, special files)')
     ap.add_argument('--reference', action='append', default=[], help='an earlier pack: <x>.files.tsv or <x>.zip, for the immutable path (repeatable)')
-    ap.add_argument('--immutable-prefix', default=IMMUTABLE_DEFAULT)
+    ap.add_argument('--immutable-prefix', default=None, help='check this one directory (tiles1863/<version>/); default: every tiles1863/<version>/ directory of the zip')
     ap.add_argument('--immutable-severity', default='ERROR', choices=['ERROR', 'WARN'], help='severity of a changed immutable file (WARN when the references were never published)')
     ap.add_argument('--build-manifest', help='release/<train>/manifest.json of the build that was packed')
     ap.add_argument('--staging', action='store_true', help='the zip is the staging variant (its _headers differs from the build)')
