@@ -3862,3 +3862,19 @@ Evidence: horde/ws-kit/fp7/fix/APPLIED-SA-E.md, APPLIED-SA-E-VERIFY.jsonl, CHANG
 ### DEC-SCANAPPLY2-E-PROBE. Probe over the group and the sources
 - Position taken under the delegation (reversible): the lines of us-1c that cite us-1c:0218, 0219 or 0749 are exactly the twelve above; 0222-0238 and 0750-0753 cite Curtis (us-1c:0216), a scan acquired in the same lane, and belong to another batch. The Miller note's Fremantle claim (p. 254) was checked in the held text layer of threemonthsinsou00frem.pdf and agrees. No source conflict was resolved, no gap opened, no tier changed.
 - Basis: Law cl. 4, 6.
+
+### DEC-SCANAPPLY2-A-FIX-DAYNOTE. The Curtis day sentence is a paragraph of p. 155, not the opening of the chapter
+- Position taken under the delegation (reversible): the notes of us-1c:0222, 0225, 0228, 0231, 0234 and 0750-0753 said 'the sentence that opens the chapter'. The scan (p. 155) opens the chapter with 'In the closing week of June, 1863' under 'JUST BEFORE THE BATTLE'; 'At an early hour on Wednesday morning, July 1' begins a later paragraph, after the June 29 and June 30 sentences. The notes now say 'the paragraph beginning'; the day 1863-07-01 and the pages are unchanged. Record: fp7/fix/APPLIED-SA-A-FIX.md.
+- Basis: Law cl. 4.
+
+### DEC-SCANAPPLY2-A-FIX-LOWERBOUND. us-1c:0237 keeps the printed day 1863-06-01 as a marked lower bound
+- Position taken under the delegation (reversible): the print (p. 142) says the Iron Brigade 'became, after June 1st, 1863,' the First Brigade, which gave it the division colors; the change is after June 1, on a day the print does not give. as_of stays 1863-06-01 (the day the print names, a lower bound) and the note now says so; 1863-06-02 was tried and the checker refused it (the day is printed nowhere), and it would be a day the print does not state. Tier documented stays (the quote is the printed claim).
+- Basis: Law cl. 4, 7.
+
+### DEC-SCANAPPLY2-A-FIX-PRINTED. The bayonet value text is the print's wording
+- Position taken under the delegation (reversible): value.weapons[0].printed of us-1c:0750-0753 read 'bayonets fixed on the run ..., the guns not yet loaded', a paraphrase that implied a lasting unloaded state. The print (p. 156) says 'without guns being loaded or bayonets fixed, which was done on the run'; the value now carries those words. The order of the two acts remains unstated.
+- Basis: Law cl. 4.
+
+### DEC-SCANAPPLY2-A-FIX-HATTRIM. us-1c:0238 carries the trim caveat of its sibling headgear lines
+- Position taken under the delegation (reversible): the print (p. 142) says only 'Black Hats' peculiar to the Iron Brigade; the value item hardee_hat_iron_brigade now notes that the catalog item adds trim (pinned brim, brass eagle and bugle, feather) that the passage does not state. Quote, page, May 27 day and waiver unchanged.
+- Basis: Law cl. 4.
