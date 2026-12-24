@@ -11,14 +11,14 @@ FP7b re-read the 800 lines edited since the FP6 draw; its second readers confirm
     FP7BA_FALSE_SENTENCE           a note, value note or waiver that holds one of the sentences that the second readers of FP7b found false and that were rewritten (the table FALSE_SENTENCES names each and
                                    what the source prints)
 
-FP7BA_FALSE_SENTENCE stands at error with no hit in the 26 groups. The other two stand at warning (FP7BA_WARNING_CODES) while cs-art-1c:0125, us-6c:0166 and us-2c-1d:0090, lines of groups of other lanes, hold a hit
-(fp7b/fix/FAMILIES-OTHER-A.json); the coordinator promotes them by emptying FP7BA_WARNING_CODES and the ADVISORY entry in kit_evidence_rules.py once those lines are fixed."""
+FP7BA_FALSE_SENTENCE stands at error with no hit in the 26 groups. The other two stood at warning while cs-art-1c:0125, us-6c:0166 and us-2c-1d:0090, lines of groups of other lanes, held a hit
+(fp7b/fix/FAMILIES-OTHER-A.json); lane R2 promoted them to error (FP7BA_WARNING_CODES and the ADVISORY entry of kit_evidence_rules.py are empty): the 26 groups hold no hit."""
 import re
 
 CODES = ('FP7BA_LAYER_DASH_HYPHEN', 'FP7BA_ONLY_HEADING_FIRST_SENTENCE', 'FP7BA_FALSE_SENTENCE')
 LINE_CODES = CODES
 GROUP_CODES = ()
-FP7BA_WARNING_CODES = ('FP7BA_LAYER_DASH_HYPHEN', 'FP7BA_ONLY_HEADING_FIRST_SENTENCE')
+FP7BA_WARNING_CODES = ()          # promoted to error by FP7b residual lane R2 (DEC-FP7BR2-PROMOTE): the 26 groups hold no hit (cs-art-1c:0123, 0125 and us-6c:0166 were fixed by lanes B and C, us-2c-1d:0090 by lane R2)
 
 # (pattern, what the source prints): sentences found false by the second readers of FP7b and rewritten
 FALSE_SENTENCES = [

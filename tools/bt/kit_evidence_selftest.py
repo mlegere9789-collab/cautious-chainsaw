@@ -1166,6 +1166,19 @@ def fp7bc_tests():
        and not cs({'type': 'evidence', 'id': 'x', 'note': 'Wainwright: no other day until its next heading, July 2.'}))
 
 
+def fp7br2_tests():
+    import kit_evidence_fp7bR2 as Q
+    import kit_evidence_rules as RU
+    ok('FP7b lane R2: the rule is in the contract and the rule codes, at the level of FP7BR2_WARNING_CODES',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP7BR2_WARNING_CODES else 'error') for c in Q.CODES))
+
+    def cs(o):
+        return sorted({c for c, _m in Q.line_findings(o)})
+    ok('FP7BR2_FALSE_SENTENCE: a rewritten false sentence is a hit, its correction is not',
+       cs({'type': 'evidence', 'id': 'x', 'note': 'Tier inferred: the quote names the person but not the unit; the Second Corps is named only by the report heading (anchor).'}) == ['FP7BR2_FALSE_SENTENCE']
+       and not cs({'type': 'evidence', 'id': 'x', 'note': 'the Second Corps is named by the report heading (anchor) and by the narrative of the report, not by the quoted sentence.'}))
+
+
 def fp7ba_tests():
     import kit_evidence_fp7ba as Q
     import kit_evidence_rules as RU
@@ -1950,6 +1963,7 @@ def main():
     fp7p_tests()
     fp7ba_tests()
     fp7bc_tests()
+    fp7br2_tests()
     fp2c3_tests()
     fp2d1_tests()
     fp2aa_tests()

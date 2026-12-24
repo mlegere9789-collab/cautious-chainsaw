@@ -89,10 +89,10 @@ class LiveGroups(unittest.TestCase):
     def test_no_hit_in_the_thirteen_groups(self):
         self.assertEqual(self.hits(MINE), [])
 
-    def test_hits_outside_are_only_the_warning_codes(self):
+    def test_no_hit_in_the_other_groups_either(self):
+        # FP7BB_ROW_LETTER_SILENT was a warning until lane R2 named the layer's letter on the 12 lines of us-1c, us-2c-1d, us-3c-2d and us-6c and promoted it: the 26 groups hold no hit
         others = [os.path.basename(f)[:-6] for f in glob.glob(os.path.join(K.EV, '*.jsonl')) if os.path.basename(f)[:-6] not in MINE and not os.path.basename(f).startswith('examples')]
-        for _id, c in self.hits(others):
-            self.assertIn(c, Q.FP7BB_WARNING_CODES, _id)
+        self.assertEqual(self.hits(others), [])
 
 
 if __name__ == '__main__':

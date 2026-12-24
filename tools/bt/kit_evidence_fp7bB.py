@@ -25,7 +25,7 @@ LINE_CODES = CODES
 GROUP_CODES = ()
 # FP7BB_ROW_LETTER_SILENT fires on 12 lines of us-1c, us-2c-1d, us-3c-2d and us-6c (groups of other lanes, FAMILIES-OTHER-B.json): a warning until those lanes have fixed them. FP7BB_LAYER_DASH_CLAIM fired on 27 lines of
 # us-11c until lane A rewrote them (6728a63d): the 26 groups hold no hit, error
-FP7BB_WARNING_CODES = ('FP7BB_ROW_LETTER_SILENT',)
+FP7BB_WARNING_CODES = ()          # promoted to error by FP7b residual lane R2 (DEC-FP7BR2-PROMOTE): the 12 lines of us-1c, us-2c-1d, us-3c-2d and us-6c name the layer's letter; the 26 groups hold no hit
 
 # (pattern, what the source prints): sentences that the FP7b second readers found false and that lane B rewrote
 FALSE_SENTENCES = [

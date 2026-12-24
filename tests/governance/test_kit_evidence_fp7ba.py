@@ -11,8 +11,8 @@ import kit_evidence_rules as RU
 
 FX = json.load(open(os.path.join(ROOT, 'tests', 'governance', 'fixtures', 'fp7ba_defect_lines.json'), encoding='utf-8'))
 MINE = ('us-11c', 'army-hq', 'us-12c', 'us-1c', 'us-5c')
-# the lines of groups of other lanes that hold a hit of a warning rule (fp7b/fix/FAMILIES-OTHER-A.json)
-OTHER_HITS = {('cs-art-1c:0125', 'FP7BA_LAYER_DASH_HYPHEN'), ('us-6c:0166', 'FP7BA_LAYER_DASH_HYPHEN'), ('us-2c-1d:0090', 'FP7BA_ONLY_HEADING_FIRST_SENTENCE')}
+# the lines of groups of other lanes that held a hit of a warning rule (fp7b/fix/FAMILIES-OTHER-A.json) were fixed by lanes B, C and R2; both rules stand at error and no line holds a hit
+OTHER_HITS = set()
 
 
 def codes(found):
