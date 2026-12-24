@@ -3878,3 +3878,18 @@ Evidence: horde/ws-kit/fp7/fix/APPLIED-SA-E.md, APPLIED-SA-E-VERIFY.jsonl, CHANG
 ### DEC-SCANAPPLY2-A-FIX-HATTRIM. us-1c:0238 carries the trim caveat of its sibling headgear lines
 - Position taken under the delegation (reversible): the print (p. 142) says only 'Black Hats' peculiar to the Iron Brigade; the value item hardee_hat_iron_brigade now notes that the catalog item adds trim (pinned brim, brass eagle and bugle, feather) that the passage does not state. Quote, page, May 27 day and waiver unchanged.
 - Basis: Law cl. 4.
+
+## DEC-SCANAPPLY2-CFIX (2026-12-24): fix pass of batch C after a second reader (Polley lines of cs-hood, Longstreet crops of cs-pickett:0077); delegated decisions, reversible; NOT owner decisions
+Record: horde/ws-kit/fp7/fix/APPLIED-SA-C-FIX.md, APPLIED-SA-C-FIX.jsonl, CHANGED-IDS-SA-C-FIX.json; the note readings `scanapply2c-*` of digit-scan-record.json re-cut and one added (`scanapply2c-polley-p138-lastline`). Eight defects reported, eight confirmed on a fresh 300 dpi render of the leaves, none rejected.
+
+### DEC-SCANAPPLY2-CFIX-1. The layer's 'Inventive' of cs-hood:0220-0223 is corrected to the print's 'inventive' by the plain ocr_corrected mode; this replaces the part of DEC-SCANAPPLY2-C-1 that kept the capital
+- Position taken under the delegation (reversible): the page (p. 141, leaf 175) prints 'inventive' with a small i. An image reading may not carry a plain word, but the plain `ocr_corrected` mode (no image_read, image block pdf_page 175, dpi 300) is the checker's route for it: the quote matches the text layer at 0.997 per token, the note names the layer's word and the print's. value.items[0].printed, a paraphrase, is replaced by the print string 'Hats, however, were not to be had until some inventive genius'.
+- Basis: Law cl. 4; DEC-SCANAPPLY2-C-1 (superseded in this point only).
+
+### DEC-SCANAPPLY2-CFIX-2. The print's joined em dashes stay normalised to spaced hyphens in the quotes of cs-hood:0215 and 0220-0223, and the notes say so
+- Position taken under the delegation (reversible): the quote is matched against the text layer, which reads the dashes with spaces; a joined em dash is a different token count and no correction mode carries it. The notes no longer say the page prints the quote 'as it stands'; they say the page joins em dashes to the words ('conscripts—young', 'men—dressed'; 'genius' / '—a member', 'said—hit') and that the spaced hyphens are those dashes in the text layer's form, no word differing.
+- Basis: Law cl. 4, 7.
+
+### DEC-SCANAPPLY2-CFIX-3. Crops of six note readings re-cut so that each holds every word its reading and the notes state; one reading added
+- Position taken under the delegation (reversible): p139-homespun (first line of p. 139 to 'appearance.'; 'Out of range of the' is the last line of p. 138, held by the new reading p138-lastline), p141-inventive (ends below 'passed through the brigade camp.'), p140-fifteenth (whole paragraph to 'four miles south of Richmond.'), longstreet-p314-fresh (to 'fifteen thousand strong.') and -compared (to 'circumstances do not justify the comparison.'). Evidence lines cs-hood:0216-0219 and cs-pickett:0077 are unchanged; their re-read rows are in APPLIED-SA-C-FIX.jsonl.
+- Basis: Law cl. 4, 7.
