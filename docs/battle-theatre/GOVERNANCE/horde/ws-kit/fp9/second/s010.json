@@ -1,0 +1,119 @@
+[
+ {
+  "id": "cs-mclaws:0049",
+  "line": {
+   "type": "evidence",
+   "id": "cs-mclaws:0049",
+   "unit_id": "cs-1c-mclaws-kershaw-3scbn",
+   "field": "commander",
+   "value": {
+    "name": "W. G. Rice",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieutenant-Colonel",
+    "order": 1
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R432",
+   "printed_page": 368,
+   "offset": 1361800,
+   "quote": "James' battalion (Lieutenant-Colonel [W. G.] Rice)",
+   "note": "Kershaw's report names the battalion by its original commander's name (James' battalion) and gives it as the Third Battalion South Carolina Infantry in the casualty paragraph; the table prints it as the 3d South Carolina battalion, Lieut. Col. W. G. Rice. The quote does not state the day; as_of is 2 July 1863: the report has the command ordered to move at 4 o'clock on the morning of the 2d, leaving camp about sunrise, and engaged that day, and this passage belongs to the account of that day's operations (the casualty list follows \"the operations of the day were over\", at nightfall). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred."
+  },
+  "first_readings": [
+   {
+    "id": "cs-mclaws:0049",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "The note says Kershaw's report 'gives it as the Third Battalion South Carolina Infantry in the casualty paragraph'; the scan prints '[Third Battalion South Carolina Infantry]' in square brackets after James' battalion, an editorial interpolation of the OR, not Kershaw's words.",
+    "proposed_correction": "Say that the bracketed identification is the editors' and not in Kershaw's report; value and tier stand.",
+    "source_passage_evidence": "OR27-2 p.368 (Kershaw R432 casualty paragraph): 'Maj. D. B. Miller, James' battalion [Third Battalion South Carolina Infantry]'"
+   }
+  ]
+ },
+ {
+  "id": "cs-johnson:0125",
+  "line": {
+   "type": "evidence",
+   "id": "cs-johnson:0125",
+   "unit_id": "cs-2c-johnson",
+   "field": "casualties",
+   "value": {
+    "killed": {
+     "officers": 12,
+     "enlisted": 207
+    },
+    "wounded": {
+     "officers": 99,
+     "enlisted": 1130
+    },
+    "missing": {
+     "officers": 13,
+     "enlisted": 362
+    },
+    "total": 1823,
+    "period": "1863-07-01/1863-07-03",
+    "scope": "division",
+    "row": [
+     12,
+     207,
+     99,
+     1130,
+     13,
+     362,
+     1823
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "Total at Gettysburg"
+   },
+   "basis": "report_statement",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R481",
+   "printed_page": 506,
+   "offset": 1886707,
+   "quote": "Total 12 207 99",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 512,
+    "dpi": 200
+   },
+   "note": "Inclosure to Johnson's report: 'Statement of Casualties in Johnson's division in the battles of Winchester and Gettysburg', block 'At Gettysburg' (officers and men, aggregate), sent 7 October 1863 by the division's assistant adjutant-general. The OCR scrambles the columns; the figures are read from the scan. Total of the five rows (the four brigades and General Johnson's staff, 1 wounded, 1 missing, 2): 12+207+99+1,130+13+362=1,823. The total excludes Andrews' artillery battalion, which the Addenda return (1,873) includes.",
+   "conflict": {
+    "key": "cs-2c-johnson|casualties|loss-at-gettysburg",
+    "alt": "C"
+   },
+   "anchor": [
+    {
+     "text": "At Gettysburg. General Johnson's staff 1 20",
+     "offset": 1886450
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "cs-johnson:0125",
+    "sample": "smp",
+    "verdict": "borderline",
+    "class": "scope",
+    "what_is_wrong": "as_of and period start on 1 July although Johnson's own report (R481 pp.503-504, same document) says the division did not arrive in time for the action of the 1st and formed late that night; the note is silent, unlike the Addenda rows of the same division, which carry the first-day sentence. The inclosure prints no days (heading 'in June and July'). Default window per DEC-QC18/QC19 arguable.",
+    "proposed_correction": "Either narrow to 1863-07-02/03 at inferred tier or add the sentence that no loss of the division is dated 1 July (as lines cs-johnson:0093-0113).",
+    "source_passage_evidence": "OR27-2 p.506 inclosure heading 'Statement of Casualties in Johnson's division in the battles of Winchester and Gettysburg, in June and July, 1863'; Johnson R481 p.503: 'not arriving in time, however, to participate in the action of the 1st instant'"
+   }
+  ]
+ }
+]
