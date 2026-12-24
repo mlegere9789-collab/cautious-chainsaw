@@ -22057,6 +22057,48 @@
    "crop_sha256": "18838a1f79747ceec895696a921013cf519e891d71cef7dcceddd24d669e9b62",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-1d-0393.png",
    "method": "read by eye on a 300 dpi render of the scanned page (pdf page 145 of historyofonehund00craf.pdf, printed page 127; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints 'two hundred and sixteen men with guns for duty' where the text layer prints 'two hundred and o men with cjms lor duty'; DEC-OCR-NAME (spelled number); DEC-CRAFT-APPLY-READ"
+  },
+  "us-12c:0063": {
+   "sha": "0efaf0aab8c988bb",
+   "page": 165,
+   "source_id": "OR27-1",
+   "pdf_page": 189,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "66"
+   ],
+   "corrections": [
+    {
+     "ocr": "Cpl.",
+     "printed": "Col.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "7a79af790f8f64415776940e0c6746165216ac48b8597a18c8109349bb99d94f",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-12c-0064.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 189 of cu31924077699761.pdf; crop kept in digit-reads): the page prints '66th Ohio, Lieut. Col. Eugene Powell.' where the text layer prints '66th Ohio, Lieut. Cpl. Eugene Powell.'; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD (FP4 clean-up lane K1; the roster line of the same row, FP7 fix lane F2)"
+  },
+  "us-2c-1d:0082": {
+   "sha": "1a3cedf89639a7ee",
+   "page": 388,
+   "source_id": "OR27-1",
+   "pdf_page": 412,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [],
+   "corrections": [
+    {
+     "ocr": "E.",
+     "printed": "R.",
+     "kind": "name"
+    }
+   ],
+   "crop_sha256": "531b7eedee9142aee5abd76fc3b437b146ebdb0857fc83e7598f32599d788508",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f2-us-2c-1d-0082.png",
+   "method": "read by eye on a 300 dpi render of the scanned page (pdf page 412 of cu31924077699761.pdf; crop kept in digit-reads): the page prints 'Among the wounded was Lieut. Col. R. C. Bentley, who was struck in the left leg with a piece of shell.' where the text layer prints 'E. C. Bentley'; the first paragraph of the page prints 'Lieut. Col. R. C. Bentley, of the Sixty-third' where the layer prints 'E. C.' too; DEC-OCR-NAME, DEC-FP1A-NAMELETTER, DEC-FP4C3-IMAGEREAD (FP7 fix lane F2)"
   }
  },
  "note_readings": {
@@ -27499,6 +27541,220 @@
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/scanapply-craft-title-page.png",
    "crop_sha256": "92fd9de044e207e869343007790735161bab70a5737ba41ab33040de5576bb29",
    "about": "SCANAPPLY lane: a scan reading that a note states, read on the crop (300 dpi render, grey)"
+  },
+  "fp7f2-or27p1-p165-lockwood-dagger": {
+   "source": "OR27-1",
+   "page": 165,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 189,
+   "dpi": 300,
+   "box": [
+    930,
+    945,
+    1500,
+    1050
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-12c:0014",
+    "us-12c:0016"
+   ],
+   "what_the_scan_prints": "the heading of the Second Brigade prints 'Second Brigade.' followed by the dagger mark, and the next line prints 'Brig. Gen. HENRY H. LOCKWOOD.' with a full stop (the text layer prints a closing bracket after Brigade. and a comma after Lockwood)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f2-us-12c-0016.png",
+   "crop_sha256": "88b3ca8c1a7260d9a4ea4ca98f86a838d0898d29efdd8cfa0099583452bfa7db",
+   "about": "FP7 fix lane F2: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
+  },
+  "fp7f2-or27p1-p368-hancock-110": {
+   "source": "OR27-1",
+   "page": 368,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 392,
+   "dpi": 300,
+   "box": [
+    200,
+    205,
+    1560,
+    380
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-2c-1d:0064"
+   ],
+   "what_the_scan_prints": "Hancock's report prints 'under instructions from General Meade, at 1.10 o'clock I was on the road to Gettysburg' and, on the next paragraph, 'At 3 p. m. I arrived at Gettysburg and assumed the command' (the text layer reads the same)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f2-us-2c-1d-0064.png",
+   "crop_sha256": "3c84f914127481d2c3dc86df987d93368691f01fb093af6b2c91271090d691a0",
+   "about": "FP7 fix lane F2: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
+  },
+  "fp7f2-or27p1-p578-juncture": {
+   "source": "OR27-1",
+   "page": 578,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 602,
+   "dpi": 300,
+   "box": [
+    200,
+    2375,
+    1560,
+    2495
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-3c-2d:0085"
+   ],
+   "what_the_scan_prints": "Cooper's report prints 'At this juncture, Colonel Francine and Lieutenant-Colonel Price being wounded, I assumed command of the regiment,' with a comma after juncture (the text layer prints a full stop)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f2-us-3c-2d-0085.png",
+   "crop_sha256": "e84e7f21783460f31a17f817e3c930d120bcfba286e7691fbdf70ef163f97348",
+   "about": "FP7 fix lane F2: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
+  },
+  "fp7f2-or27p1-p560-percent": {
+   "source": "OR27-1",
+   "page": 560,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 584,
+   "dpi": 300,
+   "box": [
+    230,
+    215,
+    1560,
+    350
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-3c-2d:0121"
+   ],
+   "what_the_scan_prints": "Brewster's report prints 'The strength of the brigade at the commencement of the action was 1,837 officers and men, out of which we lost 778, being nearly 45 per cent. of the entire number' with a full stop after cent (the text layer prints a comma)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f2-us-3c-2d-0121.png",
+   "crop_sha256": "095a40ac13ae4ab6485a455494f82e3af1072abe56c38f6bd6a094e1150cee81",
+   "about": "FP7 fix lane F2: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
+  },
+  "fp7f2-or27p1-p546-viz": {
+   "source": "OR27-1",
+   "page": 546,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 570,
+   "dpi": 300,
+   "box": [
+    230,
+    2095,
+    1560,
+    2260
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-3c-2d:0155"
+   ],
+   "what_the_scan_prints": "Carr's report prints 'During these operations but one casualty occurred in my command, viz, Private Thomas Richards, Company C, Eighty-fourth Pennsylvania Volunteers, wounded in leg by musket-ball.' with a comma after viz (the text layer prints a full stop)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f2-us-3c-2d-0155.png",
+   "crop_sha256": "8fb049e1ca9f30c6d143669865802abdb8efddacc0e8ffc91eb0b3adbd964a91",
+   "about": "FP7 fix lane F2: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
+  },
+  "fp7f2-or27p1-p646-keep-field": {
+   "source": "OR27-1",
+   "page": 646,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 670,
+   "dpi": 300,
+   "box": [
+    200,
+    2225,
+    1560,
+    2440
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-5c:0161"
+   ],
+   "what_the_scan_prints": "Lee's report prints 'finding myself unable longer to keep the field, from loss of blood, flowing from a wound which I received in the rye-field before we commenced retiring, by advice of a surgeon on the ground I retired, and the command of the regiment devolved upon Captain McKee.' without a quotation mark before the field (the text layer prints one)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f2-us-5c-0161.png",
+   "crop_sha256": "f45a729a361971a968008fb1479d7fa856423443d161f23ffb8760060e5591a8",
+   "about": "FP7 fix lane F2: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
+  },
+  "fp7f2-or27p1-p657-arrival": {
+   "source": "OR27-1",
+   "page": 657,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 681,
+   "dpi": 300,
+   "box": [
+    230,
+    655,
+    1560,
+    760
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-5c:0163"
+   ],
+   "what_the_scan_prints": "McCandless's report prints 'the command arrived on the field about 1 p. m. of the 2d instant, and at 5 p. m. was assigned a position near the left' (the text layer prints 3d)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f2-us-5c-0163.png",
+   "crop_sha256": "4124f3ff5daf7c9a8965c640c2a991c90e2cfdd8d3082182db572a6ea3a24322",
+   "about": "FP7 fix lane F2: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
+  },
+  "fp7f2-or27p1-p181-bartlett": {
+   "source": "OR27-1",
+   "page": 181,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 205,
+   "dpi": 300,
+   "box": [
+    200,
+    690,
+    1560,
+    900
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-6c:0124"
+   ],
+   "what_the_scan_prints": "the Second Brigade (Bartlett) rows print 121st New York wounded enlisted 2, aggregate 2; 95th Pennsylvania killed enlisted 1, wounded enlisted 1, aggregate 2; 96th Pennsylvania wounded enlisted 1, aggregate 1; Total Second Brigade 1, 4, 5",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f2-us-6c-0124.png",
+   "crop_sha256": "b40f6bc2fccda855f7d3116d5eac7696a7681c55741e46addbc0c178295e7f4e",
+   "about": "FP7 fix lane F2: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
+  },
+  "fp7f2-or27p1-p688-moody": {
+   "source": "OR27-1",
+   "page": 688,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 712,
+   "dpi": 300,
+   "box": [
+    200,
+    985,
+    1560,
+    1105
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-6c:0166"
+   ],
+   "what_the_scan_prints": "Moody's report prints 'Three officers wounded, 1—Capt. Jeremiah M. Sample—mortally ; enlisted men, 17 wounded, two of whom have since died.' with dashes and no space after them (the text layer prints a hyphen and a space)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f2-us-6c-0166.png",
+   "crop_sha256": "a28e52c79330f0a6f622f8ae6754d48fa87cd92507485ff8521b1e9c1e203fde",
+   "about": "FP7 fix lane F2: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
+  },
+  "fp7f2-judson-p69-44th": {
+   "source": "us-5c:0214",
+   "page": 69,
+   "pdf": "tmp/digits2/pdf/historyofeightyt00judso.pdf",
+   "pdf_page": 67,
+   "dpi": 300,
+   "box": [
+    12,
+    2422,
+    879,
+    2562
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-5c:0222",
+    "us-5c:0223",
+    "us-5c:0224",
+    "us-5c:0226"
+   ],
+   "what_the_scan_prints": "Judson's footnote prints '20 h Maine, 358 ; 44th N. Y., 321; 83d Penna., 274; 16th Mich., 188; total, 1141.' (the text layer prints '*j8' for 358, '44t.h' for 44th and 'Y„' for 'Y.,'; the crop is that of us-5c:0225)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-5c-0225.png",
+   "crop_sha256": "88ca3f778942331a05b2ffc1d2b0fcd5d9798b94f1e84e5d0feec8b9cae648b3",
+   "about": "FP7 fix lane F2: a scan reading that a note states (the note says what the scan prints where the text layer differs); read on the crop at 300 dpi"
   }
  }
 }

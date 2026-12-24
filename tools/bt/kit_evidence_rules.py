@@ -135,6 +135,7 @@ GROUP_CODES = GROUP_CODES + ('DERIVED_ON_ALTERNATIVE',)          # judged over t
 RULE_CODES = RULE_CODES + ('FP4C3_NOTE_OCR_MISPRINTS_UNNAMED', 'FP4C3_ROW_LABEL_LOST_FALSE', 'FP4C3_HEADING_NAMES_SILENT', 'FP4C3_UNIT_ONLY_HEADING_FALSE', 'FP4C3_NOTE_EDIT_HISTORY', 'FP4C3_PAGE_END_MISSING', 'FP4C3_NAME_QUOTE_NO_IMAGE_READ', 'FP4C3_PAGE_NULL_HELD', 'FP4C3_FALSE_SENTENCE')          # FP4 fix lane C3 (kit_evidence_fp2c3.py)
 RULE_CODES = RULE_CODES + ('FP5D1_CHECK_SUM_FALSE', 'FP5D1_SCAN_NOT_HELD_VOLUME', 'FP5D1_FALSE_SENTENCE', 'FP5D1_ROLE_BATTALION_UNPRINTED', 'FP5D1_OCR_CORRECTION_UNNAMED')          # FP5 fix lane D1 (kit_evidence_fp2d1.py)
 RULE_CODES = RULE_CODES + ('FP6E3_TOTAL_LABEL_IN_BLOCK', 'FP6E3_CORPS_TOTAL_LABEL', 'FP6E3_FALSE_SENTENCE', 'FP6E3_RANK_PRINTED_LT', 'FP6E3_PRINTED_NOT_IN_QUOTE', 'FP6E3_MISPRINT_QUOTE_SILENT', 'FP6E3_OFFSET_IN_WORD')          # FP6 fix lane E3 (kit_evidence_fp2e3.py)
+RULE_CODES = RULE_CODES + ('FP7F2_FALSE_SENTENCE', 'FP7F2_NOTE_EDIT_HISTORY', 'FP7F2_ENGAGED_PRINTED', 'FP7F2_SAME_ROW_LAYER_SILENT')          # FP7 fix lane F2 (kit_evidence_fp2f2.py)
 RULE_LEVEL = {}     # every day-read rule stands at 'error' (day QC 5: the 26 groups hold no unwaived hit); a code listed here as 'warning' would only list its hits
 
 
@@ -143,6 +144,7 @@ ADVISORY = ('GAP_SEARCH_ALL_SOURCES', 'ASOF_NOTE_DAY_ONLY')     # QUOTE_NAMES_UN
 ADVISORY = ADVISORY + ('CONTEXT_DAYTOKEN_MISREAD', 'CONTEXT_FIGURE_MISREAD')     # QC 24 part B: a dateline context cannot be corrected, only quoted for its month and year (DEC-QC24B-CONTEXTQUOTE)
 ADVISORY = ADVISORY + ('FP6P_MISPRINT_TOKEN_SILENT',)          # warning until lane E2 has fixed its ids (fp6/fix/PROBE-HANDOVER.json); the other six FP6P_ rules stand at error
 ADVISORY = ADVISORY + ('FP6E3_PRINTED_NOT_IN_QUOTE',)     # FP6 lane E3: two lines of other groups hold a hit (fp6/fix/FAMILIES-OTHER-E3.json); the coordinator promotes the rule after they are read
+ADVISORY = ADVISORY + ('FP7F2_SAME_ROW_LAYER_SILENT',)     # FP7 lane F2: six lines of other groups hold a hit (fp7/fix/FAMILIES-OTHER-F2.json); the coordinator promotes the rule after they are read
 # FP2 lane R: SCAN_HELD_CLAIMED_UNHELD (FP1 lane A), VALUE_PRINTED_LAYER_MISPRINT (lane G), FP1H_EARLY_WAIVER_ONLY_DAY (lane H), SCAN_HELD_WAIVER_FALSE and TIME_OF_DAY_NOTE_VS_BASIS (lane C) are promoted to error: the 26 groups hold no hit of them (fp2/fix/APPLIED-R.md, DEC-FP2R-PROMOTE)
 
 

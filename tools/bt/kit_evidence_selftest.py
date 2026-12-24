@@ -1333,6 +1333,31 @@ def fp2e3_tests():
        and Q.total_in_block('Mahone\'s Brigade. 6th Virginia 3 12 11 Wright\'s Brigade. Total', 0, "Mahone's Brigade.", 'Total (Mahone)') is None)
 
 
+def fp2f2_tests():
+    import kit_evidence_fp2f2 as Q
+    import kit_evidence_rules as RU
+    ok('FP7 lane F2: the four rules are in the contract and the rule codes; FP7F2_SAME_ROW_LAYER_SILENT is a warning (six lines of other groups hold a hit), the others errors',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP7F2_WARNING_CODES else 'error') for c in Q.CODES))
+    base = {'type': 'evidence', 'id': 'us-x:0900', 'source_id': 'OR27-1', 'quote': 'x', 'note': 'x', 'value': {}}
+    def cs(lines=None, **kw):
+        return sorted({c for c, _m in Q.line_findings(dict(base, **kw), lines=lines)})
+    ok('FP7F2_FALSE_SENTENCE fires on McKeen cited for the halt of 1 July and not on its rewrite',
+       cs(note="its brigades halted 2 to 3 miles south of Gettysburg that evening (Hancock's report, and the reports of Brooke, McKeen and Mulholland)") == ['FP7F2_FALSE_SENTENCE']
+       and not cs(note="the brigades arrived that evening within 2 or 3 miles of Gettysburg (Kelly, OR27-1-R082; Brooke, OR27-1-R092; Mulholland, OR27-1-R087)"))
+    ok('FP7F2_FALSE_SENTENCE reads value notes and waivers too',
+       cs(value={'note': "it is the nine-months' brigade of the First Corps"}) == ['FP7F2_FALSE_SENTENCE'] and cs(waive_rules={'X': 'it guarded the corps trains'}) == ['FP7F2_FALSE_SENTENCE'])
+    ok('FP7F2_NOTE_EDIT_HISTORY fires on a note that narrates its own earlier version',
+       cs(note='so the period is the span 2 to 3 July 1863 (it was 2 July before this review).') == ['FP7F2_NOTE_EDIT_HISTORY'] and not cs(note='so the period is the span 2 to 3 July 1863.'))
+    ok('FP7F2_ENGAGED_PRINTED: engaged not_stated beside a quote that prints going into the ranks',
+       cs(field='roster', quote='Every pioneer and musician who could carry a musket went into the ranks.', value={'engaged': 'not_stated'}) == ['FP7F2_ENGAGED_PRINTED']
+       and not cs(field='roster', quote='Every pioneer and musician who could carry a musket went into the ranks.', value={'engaged': 'partly'}))
+    a = dict(base, id='us-x:0901', offset=100, quote='66th Ohio, Lieut. Cpl. Eugene Powell.', note='The organization table prints the units.')
+    b = dict(base, id='us-x:0902', offset=100, quote='66th Ohio, Lieut. Col. Eugene Powell.', quote_mode='ocr_corrected')
+    ok('FP7F2_SAME_ROW_LAYER_SILENT: the layer\'s Cpl. kept beside a corrected sibling with a silent note; a note that names it is not a hit',
+       sorted({c for c, _m in Q.line_findings(a, lines={a['id']: a, b['id']: b})}) == ['FP7F2_SAME_ROW_LAYER_SILENT']
+       and not Q.line_findings(dict(a, note='The text layer prints "Cpl." for "Col."'), lines={a['id']: a, b['id']: b}))
+
+
 def fp2e1_tests():
     import kit_evidence_fp2e1 as Q
     import kit_evidence_rules as RU
@@ -1787,6 +1812,7 @@ def main():
     fp2d3_tests()
     fp2e1_tests()
     fp2e3_tests()
+    fp2f2_tests()
     fp2c2_tests()
     fp2c4_tests()
     fp2y_tests()

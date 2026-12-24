@@ -1185,4 +1185,9 @@ ERRORS.update([
     ('FP6E3_MISPRINT_QUOTE_SILENT', "a quote that keeps a misprint of the text layer found against the scan (the table MISPRINTS of tools/bt/kit_evidence_fp2e3.py: behwiging, woimded, {Louisiana), ...) where the line carries no image_read and the note does not give the layer's reading (DEC-QC24A-SCANNOTE; FP6 fix lane E3)"),
     ('FP6E3_OFFSET_IN_WORD', "an image_row line whose offset is in the middle of a word of the text layer: the quote found there is the tail of the previous row's label (FP6 fix lane E3)"),
 ])
-
+ERRORS.update([
+    ('FP7F2_FALSE_SENTENCE', "a note, value note, value.detail or waiver that holds a sentence that the second readers of FP7 found false or unsupported and that was rewritten (the table FALSE_SENTENCES of tools/bt/kit_evidence_fp2f2.py names each and what the source prints; FP7 fix lane F2)"),
+    ('FP7F2_NOTE_EDIT_HISTORY', "a note that narrates an earlier version of its own line ('(it was 2 July before this review)'): a note states source reasoning only, no edit history (DEC-QC23-EDITHISTORY; FP7 fix lane F2)"),
+    ('FP7F2_ENGAGED_PRINTED', "a roster line whose value.engaged is 'not_stated' where its quote prints that the men went into the ranks or into the fight: the contract has yes, partly or no for a passage that says it (FP7 fix lane F2)"),
+    ('FP7F2_SAME_ROW_LAYER_SILENT', "a line whose quote keeps a token of the text layer that a line of the same row (same source and offset) corrects in its own ocr_corrected quote, where the note names neither the layer's token nor the scan's (FP7 fix lane F2)"),
+])
