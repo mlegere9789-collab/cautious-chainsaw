@@ -1125,6 +1125,28 @@ def fp6p_tests():
        cs(note='The succession is the evening of the final assault.') == ['FP6P_FALSE_SENTENCE'] and not cs(note='The succession is that of the final assault of 3 July.'))
 
 
+def fp7p_tests():
+    import kit_evidence_fp7p as Q
+    import kit_evidence_rules as RU
+    ok('FP7 probe lane P: the three rules are in the contract and the rule codes, at the level of FP7P_WARNING_CODES',
+       all(c in dict(K.ERRORS) and c in RU.RULE_CODES for c in Q.CODES) and all(RU.level(c) == ('warning' if c in Q.FP7P_WARNING_CODES else 'error') for c in Q.CODES))
+    rep = {'type': 'evidence', 'id': 'us-art-corps:0900', 'unit_id': 'us-3c-art-4usk', 'field': 'guns', 'basis': 'report_text', 'tier': 'documented', 'value': {},
+           'quote': 'not having a sufficient number of men to man my six guns, I sent a section of the battery to the rear', 'anchor': [{'text': 'Seeley was severely wounded,', 'offset': 1}]}
+    def cs(o, **kw):
+        return sorted({c for c, _m in Q.line_findings(dict(o, **kw))})
+    ok('FP7P_REPORT_UNIT_UNDESIGNATED: a report line whose quote and anchors name an officer only is a hit; the heading of the report as an anchor, the tier inferred and a designation in the quote are not',
+       cs(rep) == ['FP7P_REPORT_UNIT_UNDESIGNATED'] and not cs(rep, tier='inferred')
+       and not cs(rep, anchor=rep['anchor'] + [{'text': 'Report of Ldeut. Robert James, Battery K, Fourth U. 8. Artillery.', 'offset': 2}])
+       and not cs(rep, quote="Captain Cooper's battery of four 3-inch guns"))
+    org = {'type': 'evidence', 'id': 'us-cav:0900', 'unit_id': 'us-cav-1d-merritt-6us', 'field': 'commander', 'basis': 'organization_table', 'tier': 'documented', 'value': {},
+           'quote': 'Lieut. Nicholas Nolan. Capt. Ira W. Claflin.'}
+    ok('FP7P_ORGROW_MAN_ONLY: an organization-table commander row that holds the names of men only is a hit; a heading anchor or a designation is not',
+       cs(org) == ['FP7P_ORGROW_MAN_ONLY'] and not cs(org, anchor=[{'text': '6th United States: Maj. Samuel H. Starr.', 'offset': 3}]) and not cs(org, quote='6th United States, Capt. Ira W. Claflin.') and not cs(org, tier='inferred'))
+    wv = {'type': 'evidence', 'id': 'army-hq:0900', 'unit_id': 'US.SUP.ENGINEER', 'field': 'roster', 'basis': 'organization_table', 'tier': 'documented', 'value': {}, 'quote': 'ENGINEER BRIGADE.'}
+    ok("FP7P_WAIVER_PLAN_NAME: a waiver that gives a plan name the plan does not hold is a hit, the plan's own name is not",
+       cs(wv, waive_rules={'TIER_UNIT': "the plan's name 'Engineer Brigade' has no further token"}) == ['FP7P_WAIVER_PLAN_NAME'] and not cs(wv, waive_rules={'TIER_UNIT': "the plan's name of the unit is 'Pioneers and engineers'"}))
+
+
 def fp2d1_tests():
     import kit_evidence_fp2d1 as Q
     import kit_evidence_rules as RU
@@ -1809,6 +1831,7 @@ def main():
     fp2z_tests()
     fp5p_tests()
     fp6p_tests()
+    fp7p_tests()
     fp2c3_tests()
     fp2d1_tests()
     fp2aa_tests()

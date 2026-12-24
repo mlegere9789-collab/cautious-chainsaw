@@ -1,5 +1,8 @@
 # R16-6 research half: staged route proposals (2026-12-23)
 
+> **Freeze rehearsal (2026-12-24, `../FREEZE-REHEARSAL.md`): read before applying.** Apply with `../freeze_apply.py` (or `apply_patch.py` here: dry run by default, `--apply`, `--verify`). Corrections to the steps below: (1) the five rows of `sibling-review-patch.json` are twelve now, and `POS-E-US-CAV-1D-003` REPLACES the row in the file (the apply script knows it); (2) the rule patch is applied as written, but `approach-audit-text.patch` must go with it (the generated audit text said Johnson's division stays open); (3) do NOT renumber the new records: Johnson's are AP-52..54 and `build-reconstructions.mjs` moves Pickett's to AP-55..57 by itself; the derived builders run in the order of `freeze_apply.py`; (4) the Eleventh Corps and First Cavalry ledger rows stay drafts. A road is printed for the two Second Corps reserve battalions in a report the proposals did not cite: `pendleton-reserve-battalions.json`.
+
+
 Item R16-6 of `round16/PLAN.md` (sections 1 and 3): the 39 Q06 units of group `no-road-unplaceable` and the 16 of `stuart-cavalry-no-own-road`. **Nothing keyed was edited** (`app/data/*`, `history/*`, `reconstructions.json`, `placement-claims.json`, `gazetteer.json` are as they were). This folder is input for the one frozen commit (PLAN section 4, phase B); the register files (not keyed) are written next to it.
 
 ## Result: 55 units

@@ -1,0 +1,1693 @@
+{
+ "_doc": "Lines of the 26 groups as origin/main-2hmypf (de641a7e) held them before the FP7 lane P fixes (tools/bt/kit_evidence_fp7p.py); each is a hit of the rule it is filed under. 'controls' holds lines that the rules must not flag (the fixed lines and lines that name the unit).",
+ "lines": {
+  "FP7P_REPORT_UNIT_UNDESIGNATED": [
+   {
+    "type": "evidence",
+    "id": "us-art-corps:0139",
+    "unit_id": "us-3c-art-4usk",
+    "field": "guns",
+    "value": {
+     "pieces": [
+      {
+       "printed": "four guns",
+       "count": 4,
+       "type_id": null,
+       "type_candidates": [
+        "napoleon_12pdr_m1857",
+        "12pdr_howitzer"
+       ],
+       "note": "the battery went into position with four of its six guns"
+      }
+     ],
+     "total": 4,
+     "state": "present",
+     "scope": "battery"
+    },
+    "basis": "report_text",
+    "tier": "documented",
+    "as_of": "1863-07-02",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R186",
+    "printed_page": 591,
+    "offset": 2073385,
+    "quote": "not having a sufficient number of men to man my six guns, I sent a section of the battery to the rear, and went into this position with only four guns",
+    "note": "Lieutenant James, on the night of 2 July. Lieutenant James gives only the night of 2 July (no hour); as_of is the day, 2 July 1863. Two moments of 2 July, not rival figures: this line is the battery on the night of 2 July, after a section was sent to the rear, and the statement on OR27-1 p. 235 is the battery earlier on 2 July, before a section was sent to the rear; neither carries an hour, so the lines carry no conflict key and each declares its moment.",
+    "anchor": [
+     {
+      "text": "Seeley was severely wounded,",
+      "offset": 2071974
+     },
+     {
+      "text": "I had, for the want of time during the action of the 2d, to abandon four sets of harness, viz, one set wheel and three sets lead harness.",
+      "offset": 2074911
+     }
+    ],
+    "moment": "night",
+    "distinct_basis": "This line counts the battery's guns on the night of 2 July, after a section was sent to the rear and the statement on OR27-1 p. 235 counts them earlier on 2 July, before a section was sent to the rear: one battery at two moments of 2 July, the sources print no hour, so the two counts are an order in time and neither replaces the other."
+   },
+   {
+    "type": "evidence",
+    "id": "us-art-corps:0151",
+    "unit_id": "us-11c-art-1ohk",
+    "field": "guns",
+    "value": {
+     "pieces": [
+      {
+       "printed": "one gun in the hands of the enemy",
+       "count": 1,
+       "type_id": null,
+       "type_candidates": [
+        "napoleon_12pdr_m1857",
+        "12pdr_howitzer"
+       ]
+      }
+     ],
+     "total": 1,
+     "state": "lost",
+     "scope": "battery"
+    },
+    "basis": "report_text",
+    "tier": "documented",
+    "as_of": "1863-07-01",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R264",
+    "printed_page": 748,
+    "offset": 2616967,
+    "quote": "He was compelled to leave one gun in the hands of the enemy.",
+    "conflict": {
+     "key": "us-11c-art-1ohk|guns|1863-07-01-lost",
+     "alt": "A"
+    },
+    "note": "Osborn on Heckman's battery. Hunt (4 October) says one light 12-pounder; Heckman's own report says two pieces (alternative C). Osborn's paragraph is the first-day narrative: Heckman was put in as the corps began to fall back on 1 July and the gun was lost then; as_of is 1 July 1863.",
+    "anchor": [
+     {
+      "text": "and persistent. Captain Heckman was not ordered",
+      "offset": 2616512
+     },
+     {
+      "text": "of the 1st and the a.",
+      "offset": 2618047
+     }
+    ]
+   },
+   {
+    "type": "evidence",
+    "id": "us-art-corps:0204",
+    "unit_id": "us-3c-art-1rie",
+    "field": "casualties",
+    "value": {
+     "killed": {
+      "enlisted": 3
+     },
+     "wounded": {
+      "officers": 2,
+      "enlisted": 24
+     },
+     "missing": {},
+     "total": null,
+     "period": "1863-07-02",
+     "scope": "battery"
+    },
+    "basis": "report_statement",
+    "tier": "documented",
+    "as_of": "1863-07-02",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R185",
+    "printed_page": 590,
+    "offset": 2069664,
+    "quote": "The casualties were as follows: 2 officers wounded, 3 enlisted men kiUed, and 24 wounded;",
+    "note": "Lieutenant Freeborn's report; the return gives 30 (3 killed, 2 + 24 wounded, 1 missing). The text layer prints \"kiUed\" for \"killed\" in the quote; the scan (p. 590) prints \"killed\" (note reading fp4c4-or27-p590-killed).",
+    "anchor": [
+     {
+      "text": "the ground. Lieutenant Bucklyn being wounded in",
+      "offset": 2069401
+     },
+     {
+      "text": "Gettysburg by this command: On the morning of July 2, the battery was in position in the second",
+      "offset": 2067462
+     }
+    ],
+    "distinct_basis": "The report counts 3 killed and 2 officers and 24 men wounded (29) and prints no missing; the return's 30 adds 1 missing. The two agree on the killed and on the wounded, so they are not rival values of one quantity: the extra figure is a kind the report does not count."
+   },
+   {
+    "type": "evidence",
+    "id": "us-art-corps:0205",
+    "unit_id": "us-3c-art-4usk",
+    "field": "casualties",
+    "value": {
+     "killed": {
+      "enlisted": 2
+     },
+     "wounded": {
+      "officers": 1,
+      "enlisted": 18
+     },
+     "missing": {
+      "enlisted": 2
+     },
+     "total": null,
+     "period": "1863-07-02/1863-07-03",
+     "scope": "battery"
+    },
+    "basis": "report_statement",
+    "tier": "documented",
+    "as_of": "1863-07-02/1863-07-03",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R186",
+    "printed_page": 591,
+    "offset": 2075121,
+    "quote": "Killed, 2 enlisted men; wounded, 1 officer (Lieutenant Seeley) and 18 enlisted men; missing, 2 enlisted men.",
+    "note": "Lieutenant James's report for 2 and 3 July; the return gives 25 (2 killed, 1 + 18 wounded, 4 missing).",
+    "anchor": [
+     {
+      "text": "At daybreak on the morning of the 3d, the enemy opened upon the battery",
+      "offset": 2073611
+     },
+     {
+      "text": "I had, for the want of time during the action of the 2d, to abandon four sets of harness, viz, one set wheel and three sets lead harness.",
+      "offset": 2074911
+     }
+    ],
+    "conflict": {
+     "key": "us-3c-art-4usk|casualties|total-loss-at-gettysburg",
+     "alt": "B"
+    }
+   },
+   {
+    "type": "evidence",
+    "id": "us-art-corps:0226",
+    "unit_id": "us-3c-art-1rie",
+    "field": "horses",
+    "value": {
+     "present": null,
+     "serviceable": null,
+     "unserviceable": 23,
+     "lost": null,
+     "killed": 17,
+     "note": "the 23 were disabled and abandoned"
+    },
+    "basis": "report_text",
+    "tier": "documented",
+    "as_of": "1863-07-02",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R185",
+    "printed_page": 590,
+    "offset": 2069769,
+    "quote": "17 horses killed and 23 disabled and abandoned.",
+    "note": "Lieutenant Freeborn's report. The OCR text prints 33; the scanned page (p. 590, read at 400 dpi) reads 23.",
+    "anchor": [
+     {
+      "text": "Lieutenant Bucklyn being wounded in",
+      "offset": 2069416
+     },
+     {
+      "text": "Gettysburg by this command: On the morning of July 2, the battery was in position in the second",
+      "offset": 2067462
+     }
+    ],
+    "quote_mode": "ocr_corrected",
+    "image": {
+     "pdf_page": 614,
+     "dpi": 400
+    },
+    "image_read": {
+     "pdf_page": 614,
+     "dpi": 400,
+     "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+     "pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+     "crop": {
+      "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-corps-0226.png",
+      "sha256": "fea8a3370120d33e58711c9d15f95c959999db7213813e18debdd053c5f64f61",
+      "box": [
+       266,
+       1620,
+       2053,
+       1746
+      ]
+     },
+     "ocr_reading": "17 horses killed and 33 disabled and abandoned.",
+     "printed_reading": "17 horses killed and 23 disabled and abandoned.",
+     "changes": [
+      {
+       "ocr": "33",
+       "printed": "23"
+      }
+     ]
+    }
+   },
+   {
+    "type": "evidence",
+    "id": "us-art-corps:0227",
+    "unit_id": "us-3c-art-4usk",
+    "field": "horses",
+    "value": {
+     "present": null,
+     "serviceable": null,
+     "unserviceable": 19,
+     "lost": null,
+     "killed": 9,
+     "note": "sixteen of the nineteen disabled were destroyed because of their wounds"
+    },
+    "basis": "report_text",
+    "tier": "documented",
+    "as_of": "1863-07-02/1863-07-03",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R186",
+    "printed_page": 591,
+    "offset": 2075247,
+    "quote": "I had 9 horses killed and 19 disabled, 16 of which I have been compelled to destroy",
+    "quote_mode": "ocr_corrected",
+    "image": {
+     "pdf_page": 615,
+     "dpi": 300
+    },
+    "image_read": {
+     "pdf_page": 615,
+     "dpi": 300,
+     "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+     "pdf_sha256": "d422c6679399fb99b353662376366aeb2a635d769dad003f446068ae14e79fd4",
+     "crop": {
+      "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-corps-0227.png",
+      "sha256": "e61c36d260774763501b7edb233eb32c83f348c5c31e92984a89ab284898b8e6",
+      "box": [
+       200,
+       2330,
+       1560,
+       2430
+      ]
+     },
+     "ocr_reading": "I had 9 horses killed and 19 disabled, 10 of which I have been compelled to destroy",
+     "printed_reading": "I had 9 horses killed and 19 disabled, 16 of which I have been compelled to destroy",
+     "changes": [
+      {
+       "ocr": "10",
+       "printed": "16"
+      }
+     ]
+    },
+    "note": "Lieutenant James's report. The text layer prints 10 where the scan (p. 591) prints 16 of the 19 disabled horses destroyed.",
+    "anchor": [
+     {
+      "text": "At daybreak on the morning of the 3d, the enemy opened upon the battery",
+      "offset": 2073611
+     },
+     {
+      "text": "I had, for the want of time during the action of the 2d, to abandon four sets of harness, viz, one set wheel and three sets lead harness.",
+      "offset": 2074911
+     },
+     {
+      "text": "1 officer (Lieutenant Seeley) and 18 enlisted",
+      "offset": 2075159
+     }
+    ]
+   },
+   {
+    "type": "evidence",
+    "id": "us-art-corps:0266",
+    "unit_id": "us-3c-art-1rie",
+    "field": "commander",
+    "value": {
+     "name": "John K. Bucklyn",
+     "rank": "First Lieutenant",
+     "rank_printed": "First Lieut.",
+     "order": 1,
+     "role": "commanding the battery",
+     "change": {
+      "event": "wounded",
+      "date": "1863-07-02",
+      "detail": "wounded in coming off the field on 2 July"
+     }
+    },
+    "basis": "report_text",
+    "tier": "documented",
+    "as_of": "1863-07-02",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R185",
+    "printed_page": 590,
+    "offset": 2069416,
+    "quote": "Lieutenant Bucklyn being wounded in coming off the field, the command devolved upon me,",
+    "supersedes": "us-art-corps:0054",
+    "note": "The organization table gives the order of succession; this line dates the change from the report. The rank is that of the sentence of the report before the quote (anchor: 'First Lieut. John K. Bucklyn'); the quote prints 'Lieutenant Bucklyn'.",
+    "anchor": [
+     {
+      "text": "Gettysburg by this command: On the morning of July 2, the battery was in position in the second",
+      "offset": 2067462
+     },
+     {
+      "text": "in position in the second line of battle, under command of First Lieut. John K. Bucklyn, remaining there without firing until 3 p. m. , when it was",
+      "offset": 2067546
+     }
+    ]
+   },
+   {
+    "type": "evidence",
+    "id": "us-art-corps:0286",
+    "unit_id": "us-5c-art-1nyc",
+    "field": "horses",
+    "value": {
+     "present": null,
+     "serviceable": null,
+     "unserviceable": null,
+     "lost": 0,
+     "killed": null
+    },
+    "basis": "report_text",
+    "tier": "documented",
+    "as_of": "1863-07-02/1863-07-03",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R221",
+    "printed_page": 661,
+    "offset": 2320055,
+    "quote": "without firing a shot or losing anything in men, horses, or materiel",
+    "note": "Captain Martin on Battery C, 1st New York: it stayed in position under fire without firing.",
+    "waive_numbers": "the passage says the battery lost nothing in horses; the figure 0 is that statement",
+    "anchor": [
+     {
+      "text": "Artillery, Capt. Almont Barnes, took up position",
+      "offset": 2319702
+     },
+     {
+      "text": "Revised report of casualties in the Artillery Brigade, Fifth Corps, at the battle of Gettysburg, Pa., July 2 and 3: Killed, 9; wounded, 33, and missing, 2.",
+      "offset": 2320777
+     }
+    ]
+   },
+   {
+    "type": "evidence",
+    "id": "us-art-corps:0287",
+    "unit_id": "us-5c-art-1nyc",
+    "field": "casualties",
+    "value": {
+     "killed": {},
+     "wounded": {},
+     "missing": {},
+     "total": 0,
+     "period": "1863-07-02/1863-07-03",
+     "scope": "battery"
+    },
+    "basis": "report_statement",
+    "tier": "documented",
+    "as_of": "1863-07-02/1863-07-03",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R221",
+    "printed_page": 661,
+    "offset": 2320055,
+    "quote": "without firing a shot or losing anything in men, horses, or materiel",
+    "note": "Captain Martin on Battery C, 1st New York; the return of casualties prints no row for the battery.",
+    "waive_numbers": "the passage says the battery lost nothing in men; the figure 0 is that statement",
+    "anchor": [
+     {
+      "text": "Artillery, Capt. Almont Barnes, took up position",
+      "offset": 2319702
+     },
+     {
+      "text": "Revised report of casualties in the Artillery Brigade, Fifth Corps, at the battle of Gettysburg, Pa., July 2 and 3: Killed, 9; wounded, 33, and missing, 2.",
+      "offset": 2320777
+     }
+    ]
+   },
+   {
+    "type": "evidence",
+    "id": "us-art-reserve-horse:0277",
+    "unit_id": "us-art-reserve-mcgilvery-5ma",
+    "field": "horses",
+    "value": {
+     "present": null,
+     "serviceable": null,
+     "unserviceable": null,
+     "lost": 50,
+     "killed": null,
+     "note": "about fifty"
+    },
+    "basis": "report_text",
+    "basis_note": "regimental history of 1902",
+    "tier": "documented",
+    "as_of": "1863-07-02",
+    "source_id": "us-art-reserve-horse:0001",
+    "report_id": null,
+    "offset": 1373039,
+    "quote": "Twelve were wounded, and the loss of horses was about fifty.",
+    "conflict": {
+     "key": "us-art-reserve-mcgilvery-5ma|horses|1863-07-01-1863-07-03",
+     "alt": "C"
+    },
+    "note": "History of the Fifth Massachusetts Battery (1902), Scott's retrospective notes under the heading SCOTT ON THE FIGHT OF JULY 2d (p. 629; the text layer prints 'JULY 20'; the opening entry is dated Camp of the Artillery Reserve, July 2, 1863; the passage also tells of the next day, 3 July): after the battery's retirement from its first position, 'Seven men of the Battery were killed or died from wounds on the field. Twelve were wounded, and the loss of horses was about fifty.' No position is named for the loss. The sentence itself prints no day: the heading of p. 629 dates the passage to 2 July, and the figure may be the battery's loss of both days.",
+    "anchor": [
+     {
+      "text": "SCOTT ON THE FIGHT OF JULY 20.",
+      "offset": 1366466
+     },
+     {
+      "text": "afterwards that Captain Phillips with his guns",
+      "offset": 1372570
+     },
+     {
+      "text": "633 the fight of the 2d, and was but a short distance from me, was shot through the head and instantly killed.",
+      "offset": 1375253
+     }
+    ],
+    "hedge": {
+     "word": "about",
+     "bound": "approx"
+    },
+    "printed_page": 632
+   },
+   {
+    "type": "evidence",
+    "id": "us-art-reserve-horse:0279",
+    "unit_id": "us-art-reserve-mcgilvery-5ma",
+    "field": "casualties",
+    "value": {
+     "killed": {
+      "total": 7
+     },
+     "wounded": {
+      "total": 12
+     },
+     "missing": {},
+     "total": null,
+     "period": "1863-07-02",
+     "scope": "battery"
+    },
+    "basis": "state_volume",
+    "tier": "documented",
+    "as_of": "1863-07-02",
+    "source_id": "us-art-reserve-horse:0001",
+    "report_id": null,
+    "offset": 1372928,
+    "quote": "Seven men of the HISTORY OF THE Battery were killed or died from wounds on the field. Twelve were wounded",
+    "note": "History of the Fifth Massachusetts Battery (1902), Scott's notes under the heading SCOTT ON THE FIGHT OF JULY 2d (a retrospective summary that also mentions 3 July; the sentence runs over the page break between pp. 631 and 632): seven men killed or dead of wounds on the field, twelve wounded. Phillips's report (both days) gives 4 men killed, 1 officer and 16 men wounded; the return gives 4 killed, 1 officer and 16 men wounded for the battery with the 10th New York Battery attached. The sentence names no day: the heading of p. 629 dates the passage to 2 July, and Scott's seven include men who died of wounds.",
+    "anchor": [
+     {
+      "text": "SCOTT ON THE FIGHT OF JULY 20.",
+      "offset": 1366466
+     },
+     {
+      "text": "that Captain Phillips with his guns",
+      "offset": 1372582
+     },
+     {
+      "text": "633 the fight of the 2d, and was but a short distance from me, was shot through the head and instantly killed.",
+      "offset": 1375253
+     }
+    ],
+    "conflict": {
+     "key": "us-art-reserve-mcgilvery-5ma|casualties|total-loss-at-gettysburg",
+     "alt": "C"
+    },
+    "printed_page": 631,
+    "printed_page_end": 632
+   }
+  ],
+  "FP7P_ORGROW_MAN_ONLY": [
+   {
+    "type": "evidence",
+    "id": "us-art-corps:0047",
+    "unit_id": "us-3c-art-1njb",
+    "field": "commander",
+    "value": {
+     "name": "A. Judson Clark",
+     "rank": "Captain",
+     "rank_printed": "Capt.",
+     "order": 1,
+     "role": "commanding the battery"
+    },
+    "basis": "organization_table",
+    "tier": "documented",
+    "as_of": "1863-07-01/1863-07-03",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R009",
+    "printed_page": 161,
+    "offset": 550271,
+    "quote": "Capt. A. Judson Clark.",
+    "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle. The battery heading above the entry prints \"New Jersey Light, 2d Battery\" on the scan (OR27-1 p. 161; the text layer prints \"New .Jersey Light, 3d Battery:\"); the quote is the entry of the commander, who also heads the artillery brigade at the top of the page (\"Capt. A. Judson Clark.\"), and the battery is read from the battery heading (note reading fp6e1-or27p1-p161-nj2d)."
+   },
+   {
+    "type": "evidence",
+    "id": "us-art-corps:0048",
+    "unit_id": "us-3c-art-1njb",
+    "field": "commander",
+    "value": {
+     "name": "Robert Sims",
+     "rank": "Lieutenant",
+     "rank_printed": "Lieut.",
+     "order": 2,
+     "role": "commanding the battery"
+    },
+    "basis": "organization_table",
+    "tier": "documented",
+    "as_of": "1863-07-01/1863-07-03",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R009",
+    "printed_page": 161,
+    "offset": 550299,
+    "quote": "Lieut. Robert Sims.",
+    "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle. The battery heading above the entry prints 'New Jersey Light, 2d Battery' on the scan (OR27-1 p. 161; the text layer prints 3d); the quote and the anchor are the entry of the commander, and the battery is read from that heading.",
+    "anchor": [
+     {
+      "text": "Capt. A. Judson Clark. Lieut. Robert Sims.",
+      "offset": 550271
+     }
+    ]
+   },
+   {
+    "type": "evidence",
+    "id": "us-cav:0057",
+    "unit_id": "us-cav-1d-merritt-6us",
+    "field": "commander",
+    "value": {
+     "name": "Ira W. Claflin",
+     "rank": "Captain",
+     "rank_printed": "Capt.",
+     "order": 4
+    },
+    "basis": "organization_table",
+    "tier": "documented",
+    "as_of": "1863-07-01/1863-07-03",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R009",
+    "printed_page": 166,
+    "offset": 565803,
+    "quote": "Lieut. Nicholas Nolan. Capt. Ira W. Claflin.",
+    "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The table lists the regiment's commanders in this order; the dates of the changes are not printed here."
+   },
+   {
+    "type": "evidence",
+    "id": "us-cav:0115",
+    "unit_id": "us-cav-3d-farnsworth-1wv",
+    "field": "commander",
+    "value": {
+     "name": "Charles E. Capehart",
+     "rank": "Major",
+     "rank_printed": "Maj.",
+     "order": 2
+    },
+    "basis": "organization_table",
+    "tier": "documented",
+    "as_of": "1863-07-01/1863-07-03",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R009",
+    "printed_page": 167,
+    "offset": 567638,
+    "quote": "Col. Nathaniel P. Richmond. Maj. Charles E. Capehart.",
+    "quote_mode": "ocr_corrected",
+    "image": {
+     "pdf_page": 191,
+     "dpi": 150
+    },
+    "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"Riclunond\"; the scan reads Richmond."
+   }
+  ],
+  "FP7P_WAIVER_PLAN_NAME": [
+   {
+    "type": "evidence",
+    "id": "army-hq:0029",
+    "unit_id": "US.SUP.ENGINEER",
+    "field": "roster",
+    "value": {
+     "designation": "Engineer Brigade, Army of the Potomac",
+     "kind": "group",
+     "place": "General headquarters",
+     "engaged": "no",
+     "detail": "the footnote of the heading prints not engaged; the exception of the regular battalion belongs to the order in the second sentence of the footnote, and not to the first sentence"
+    },
+    "basis": "organization_table",
+    "tier": "documented",
+    "as_of": "1863-07-01/1863-07-03",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R009",
+    "printed_page": 155,
+    "offset": 535807,
+    "quote": "ENGINEER BRIGADE.^ Brig. Gen. Henry W. Benham. 15th New York (three companies), Maj. Walter L. Cassin. 50th New York, Col. William H. Pettes.",
+    "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The Engineer Brigade heading carries a double dagger; the footnote (p. 155) reads: 'Not engaged. With exception of the regular battalion, it was, July 1, and while at Beaver Dam Creek, Md., ordered to Washington, D. C., where it arrived July 3.' The anchor carries the footnote of the heading; the footnote says 'Not engaged' and adds that, with the exception of the regular battalion, the brigade was ordered to Washington on 1 July and arrived there on 3 July, so the value says no and does not say that the regular battalion was engaged. The text layer prints the double dagger that follows the heading 'ENGINEER BRIGADE.' as '^' (the scan, p. 155, prints the double dagger there); the quote keeps the text layer's character.",
+    "waive_rules": {
+     "TIER_UNIT": "the quote prints the unit's own heading, ENGINEER BRIGADE, which is the unit; the plan's name 'Engineer Brigade' has no further token to match"
+    },
+    "anchor": [
+     {
+      "text": "Not engaged. With exception of the regular battalion",
+      "offset": 537236
+     }
+    ]
+   },
+   {
+    "type": "evidence",
+    "id": "cs-cav:0095",
+    "unit_id": "CS.CAV.MCNEILL",
+    "field": "roster",
+    "value": {
+     "designation": "Virginia Partisan Rangers (McNeill)",
+     "kind": "company",
+     "place": "Imboden's command",
+     "engaged": "not_stated"
+    },
+    "basis": "organization_table",
+    "tier": "documented",
+    "as_of": "1863-07-01/1863-07-03",
+    "source_id": "OR27-2",
+    "part": 2,
+    "report_id": "OR27-2-R424",
+    "printed_page": 291,
+    "offset": 1108503,
+    "quote": "Virginia Partisan Rangers, Capt. Jolm H. McNeOl.",
+    "note": "The organization table prints the units of the cavalry and their commanders; its heading prints 'at the battle of Gettysburg, July 1-3' (without the year) and its footnotes mark Robertson (commanded his own and W. E. Jones' brigade) and the 1st Maryland Battalion (serving with Ewell's corps). The OCR of this page misprints some names and the order of its two columns; the scan was read for each line. The OCR prints Jolm and McNeOl for John and McNeill.",
+    "waive_rules": {
+     "TIER_UNIT": "the quote prints the company's own designation, Virginia Partisan Rangers, which is the unit; the plan's short name 'McNeill' is the captain's"
+    }
+   },
+   {
+    "type": "evidence",
+    "id": "cs-cav:0096",
+    "unit_id": "CS.CAV.MCNEILL",
+    "field": "commander",
+    "value": {
+     "name": "John H. McNeill",
+     "rank": "Captain",
+     "rank_printed": "Capt.",
+     "order": 1
+    },
+    "basis": "organization_table",
+    "tier": "documented",
+    "as_of": "1863-07-01/1863-07-03",
+    "source_id": "OR27-2",
+    "part": 2,
+    "report_id": "OR27-2-R424",
+    "printed_page": 291,
+    "offset": 1108503,
+    "quote": "Virginia Partisan Rangers, Capt. John H. McNeill.",
+    "note": "The organization table prints the units of the cavalry and their commanders; its heading prints 'at the battle of Gettysburg, July 1-3' (without the year) and its footnotes mark Robertson (commanded his own and W. E. Jones' brigade) and the 1st Maryland Battalion (serving with Ewell's corps). The OCR of this page misprints some names and the order of its two columns; the scan was read for each line. The OCR prints Jolm and McNeOl for John and McNeill. The quote is the entry as the scan prints it; the text layer prints it as 'Virginia Partisan Rangers, Capt. Jolm H. McNeOl'.",
+    "waive_rules": {
+     "TIER_UNIT": "the quote prints the company's own designation, Virginia Partisan Rangers, which is the unit; the plan's short name 'McNeill' is the captain's"
+    },
+    "quote_mode": "ocr_corrected",
+    "image": {
+     "pdf_page": 297,
+     "dpi": 300
+    },
+    "image_read": {
+     "pdf_page": 297,
+     "dpi": 300,
+     "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+     "pdf_sha256": "fc7939064160129461ba31ab152fceb3dc2ea458c6025d441da8edee1db2519c",
+     "crop": {
+      "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-cav-0096.png",
+      "sha256": "fd8c5a7654388c21cd8692821f77eba602c80e10db445ee0ea9eee1183a06e3e",
+      "box": [
+       340,
+       915,
+       1170,
+       960
+      ]
+     },
+     "ocr_reading": "Virginia Partisan Rangers, Capt. Jolm H. McNeOl.",
+     "printed_reading": "Virginia Partisan Rangers, Capt. John H. McNeill.",
+     "changes": [
+      {
+       "ocr": "Jolm",
+       "printed": "John",
+       "kind": "name"
+      },
+      {
+       "ocr": "McNeOl.",
+       "printed": "McNeill.",
+       "kind": "name"
+      }
+     ]
+    }
+   },
+   {
+    "type": "evidence",
+    "id": "cs-cav:0121",
+    "unit_id": "CS.CAV.5NC",
+    "field": "casualties",
+    "value": {
+     "killed": {
+      "total": 7
+     },
+     "wounded": {
+      "total": 52
+     },
+     "missing": {},
+     "total": 59,
+     "period": "1863-06-09/1863-08-01",
+     "scope": "regiment",
+     "row": [
+      7,
+      52,
+      59
+     ],
+     "row_columns": [
+      "killed",
+      "wounded",
+      "aggregate"
+     ],
+     "label_read": "5th North Carolina"
+    },
+    "basis": "casualty_return",
+    "tier": "documented",
+    "as_of": "1863-06-09/1863-08-01",
+    "source_id": "OR27-2",
+    "part": 2,
+    "report_id": "OR27-2-R427",
+    "printed_page": 334,
+    "offset": 1258892,
+    "quote": "5th North Carolina",
+    "quote_mode": "image_row",
+    "image": {
+     "pdf_page": 340,
+     "dpi": 250
+    },
+    "note": "Surgeon Guild's return, Killed and wounded in the Cavalry Division, from June 9 to August 1, 1863, inclusive (columns killed, wounded, total; no figure for the missing); its footnote refers to the inclosure to Stuart's report. The return prints the span June 9 to August 1, 1863, inclusive, and a footnote referring to the inclosure to Stuart's report; the inclosures there (OR27-2-R565, pp. 712-714) print separate returns for June 10-24 (near Middleburg and Upperville), for the march from Rector's Cross-Roads to Gettysburg including the battle at Hanover, and for the battle of Gettysburg on July 3. The unit is the row's printed designation under the brigade heading (Robertson's Brigade) and under the printed title of the return, which is the anchor and names the Cavalry Division; the grouping under a heading is the printed structure of the table.",
+    "anchor": [
+     {
+      "text": "Killed and wounded in the Cavalry Division, from June 9 to August 1, 1863, inclu-",
+      "offset": 1258721
+     }
+    ],
+    "waive_rules": {
+     "TIER_UNIT": "the quote is the row's printed designation of the regiment under the brigade heading (Robertson's Brigade) and the anchor is the printed title of the return, which names the Cavalry Division; the plan names this regiment by the surname of its colonel, which the return does not print, so the name rule cannot match the printed designation; the grouping under a heading is the printed structure of the table, as for the rows of the same return that stand at documented"
+    }
+   },
+   {
+    "type": "evidence",
+    "id": "cs-cav:0144",
+    "unit_id": "CS.CAV.12VA",
+    "field": "casualties",
+    "value": {
+     "killed": {
+      "total": 6
+     },
+     "wounded": {
+      "total": 43
+     },
+     "missing": {},
+     "total": 49,
+     "period": "1863-06-09/1863-08-01",
+     "scope": "regiment",
+     "row": [
+      6,
+      43,
+      49
+     ],
+     "row_columns": [
+      "killed",
+      "wounded",
+      "aggregate"
+     ],
+     "label_read": "12th Virginia"
+    },
+    "basis": "casualty_return",
+    "tier": "documented",
+    "as_of": "1863-06-09/1863-08-01",
+    "source_id": "OR27-2",
+    "part": 2,
+    "report_id": "OR27-2-R427",
+    "printed_page": 335,
+    "offset": 1259834,
+    "quote": "12th Virginia",
+    "quote_mode": "image_row",
+    "image": {
+     "pdf_page": 341,
+     "dpi": 250
+    },
+    "note": "Surgeon Guild's return, Killed and wounded in the Cavalry Division, from June 9 to August 1, 1863, inclusive (columns killed, wounded, total; no figure for the missing); its footnote refers to the inclosure to Stuart's report. The return prints the span June 9 to August 1, 1863, inclusive, and a footnote referring to the inclosure to Stuart's report; the inclosures there (OR27-2-R565, pp. 712-714) print separate returns for June 10-24 (near Middleburg and Upperville), for the march from Rector's Cross-Roads to Gettysburg including the battle at Hanover, and for the battle of Gettysburg on July 3. The unit is the row's printed designation under the brigade heading (Jones' Brigade) and under the printed title of the return, which is the anchor and names the Cavalry Division (the title as continued on p. 335); the grouping under a heading is the printed structure of the table.",
+    "anchor": [
+     {
+      "text": "Killed and wounded in the Cavalry Division — Continued.",
+      "offset": 1259539
+     }
+    ],
+    "waive_rules": {
+     "TIER_UNIT": "the quote is the row's printed designation of the regiment under the brigade heading (Jones' Brigade) and the anchor is the printed title of the return, which names the Cavalry Division; the plan names this regiment by the surname of its colonel, which the return does not print, so the name rule cannot match the printed designation; the grouping under a heading is the printed structure of the table, as for the rows of the same return that stand at documented"
+    }
+   }
+  ]
+ },
+ "controls": {
+  "fixed_with_heading_anchor": [
+   {
+    "type": "evidence",
+    "id": "us-art-corps:0139",
+    "unit_id": "us-3c-art-4usk",
+    "field": "guns",
+    "value": {
+     "pieces": [
+      {
+       "printed": "four guns",
+       "count": 4,
+       "type_id": null,
+       "type_candidates": [
+        "napoleon_12pdr_m1857",
+        "12pdr_howitzer"
+       ],
+       "note": "the battery went into position with four of its six guns"
+      }
+     ],
+     "total": 4,
+     "state": "present",
+     "scope": "battery"
+    },
+    "basis": "report_text",
+    "tier": "documented",
+    "as_of": "1863-07-02",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R186",
+    "printed_page": 591,
+    "offset": 2073385,
+    "quote": "not having a sufficient number of men to man my six guns, I sent a section of the battery to the rear, and went into this position with only four guns",
+    "note": "Lieutenant James, on the night of 2 July. Lieutenant James gives only the night of 2 July (no hour); as_of is the day, 2 July 1863. Two moments of 2 July, not rival figures: this line is the battery on the night of 2 July, after a section was sent to the rear, and the statement on OR27-1 p. 235 is the battery earlier on 2 July, before a section was sent to the rear; neither carries an hour, so the lines carry no conflict key and each declares its moment. The unit is printed in the heading of the report, which is the added anchor (the text layer prints 'Report of Ldeut. Robert James, Battery K, Fourth U. 8. Artillery.'); the quote and the other anchors name 'the battery' and an officer (Lieutenant Seeley, wounded) only, and an officer's name does not name the battery (DEC-FP7P-UNITNAMED).",
+    "anchor": [
+     {
+      "text": "Seeley was severely wounded,",
+      "offset": 2071974
+     },
+     {
+      "text": "I had, for the want of time during the action of the 2d, to abandon four sets of harness, viz, one set wheel and three sets lead harness.",
+      "offset": 2074911
+     },
+     {
+      "text": "Report of Ldeut. Robert James, Battery K, Fourth U. 8. Artillery.",
+      "offset": 2070038
+     }
+    ],
+    "moment": "night",
+    "distinct_basis": "This line counts the battery's guns on the night of 2 July, after a section was sent to the rear and the statement on OR27-1 p. 235 counts them earlier on 2 July, before a section was sent to the rear: one battery at two moments of 2 July, the sources print no hour, so the two counts are an order in time and neither replaces the other."
+   },
+   {
+    "type": "evidence",
+    "id": "us-art-corps:0204",
+    "unit_id": "us-3c-art-1rie",
+    "field": "casualties",
+    "value": {
+     "killed": {
+      "enlisted": 3
+     },
+     "wounded": {
+      "officers": 2,
+      "enlisted": 24
+     },
+     "missing": {},
+     "total": null,
+     "period": "1863-07-02",
+     "scope": "battery"
+    },
+    "basis": "report_statement",
+    "tier": "documented",
+    "as_of": "1863-07-02",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R185",
+    "printed_page": 590,
+    "offset": 2069664,
+    "quote": "The casualties were as follows: 2 officers wounded, 3 enlisted men kiUed, and 24 wounded;",
+    "note": "Lieutenant Freeborn's report; the return gives 30 (3 killed, 2 + 24 wounded, 1 missing). The text layer prints \"kiUed\" for \"killed\" in the quote; the scan (p. 590) prints \"killed\" (note reading fp4c4-or27-p590-killed). The unit is printed in the heading of the report, which is the added anchor (the text layer prints 'Beport of Lieut. Benjam,in Freeborn, Battery E, First Rhode island Light Artillery.'); the quote and the other anchors name 'this command', 'the battery' and an officer (Lieutenant Bucklyn) only, and an officer's name does not name the battery (DEC-FP7P-UNITNAMED).",
+    "anchor": [
+     {
+      "text": "the ground. Lieutenant Bucklyn being wounded in",
+      "offset": 2069401
+     },
+     {
+      "text": "Gettysburg by this command: On the morning of July 2, the battery was in position in the second",
+      "offset": 2067462
+     },
+     {
+      "text": "Beport of Lieut. Benjam,in Freeborn, Battery E, First Rhode island Light Artillery.",
+      "offset": 2067218
+     }
+    ],
+    "distinct_basis": "The report counts 3 killed and 2 officers and 24 men wounded (29) and prints no missing; the return's 30 adds 1 missing. The two agree on the killed and on the wounded, so they are not rival values of one quantity: the extra figure is a kind the report does not count."
+   },
+   {
+    "type": "evidence",
+    "id": "us-art-corps:0266",
+    "unit_id": "us-3c-art-1rie",
+    "field": "commander",
+    "value": {
+     "name": "John K. Bucklyn",
+     "rank": "First Lieutenant",
+     "rank_printed": "First Lieut.",
+     "order": 1,
+     "role": "commanding the battery",
+     "change": {
+      "event": "wounded",
+      "date": "1863-07-02",
+      "detail": "wounded in coming off the field on 2 July"
+     }
+    },
+    "basis": "report_text",
+    "tier": "documented",
+    "as_of": "1863-07-02",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R185",
+    "printed_page": 590,
+    "offset": 2069416,
+    "quote": "Lieutenant Bucklyn being wounded in coming off the field, the command devolved upon me,",
+    "supersedes": "us-art-corps:0054",
+    "note": "The organization table gives the order of succession; this line dates the change from the report. The rank is that of the sentence of the report before the quote (anchor: 'First Lieut. John K. Bucklyn'); the quote prints 'Lieutenant Bucklyn'. The unit is printed in the heading of the report, which is the added anchor (the text layer prints 'Beport of Lieut. Benjam,in Freeborn, Battery E, First Rhode island Light Artillery.'); the quote and the other anchors name 'this command', 'the battery' and an officer (Lieutenant Bucklyn) only, and an officer's name does not name the battery (DEC-FP7P-UNITNAMED).",
+    "anchor": [
+     {
+      "text": "Gettysburg by this command: On the morning of July 2, the battery was in position in the second",
+      "offset": 2067462
+     },
+     {
+      "text": "in position in the second line of battle, under command of First Lieut. John K. Bucklyn, remaining there without firing until 3 p. m. , when it was",
+      "offset": 2067546
+     },
+     {
+      "text": "Beport of Lieut. Benjam,in Freeborn, Battery E, First Rhode island Light Artillery.",
+      "offset": 2067218
+     }
+    ]
+   },
+   {
+    "type": "evidence",
+    "id": "us-art-corps:0209",
+    "unit_id": "us-5c-art-1ohl",
+    "field": "casualties",
+    "value": {
+     "killed": {},
+     "wounded": {
+      "total": 2
+     },
+     "missing": {},
+     "total": null,
+     "period": "1863-07-02/1863-07-03",
+     "scope": "battery"
+    },
+    "basis": "report_statement",
+    "tier": "documented",
+    "as_of": "1863-07-02/1863-07-03",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R221",
+    "printed_page": 661,
+    "offset": 2319580,
+    "quote": "The battery lost 2 men severely wounded;",
+    "note": "Captain Martin's report; the return gives 2, the same. The anchor begins at the designation of the battery ('Battery L, First Ohio Artillery'), which the sentence prints before the captain's name; the quote itself says 'The battery' (DEC-FP7P-UNITNAMED).",
+    "anchor": [
+     {
+      "text": "tered the field between 4 and 5 p. m. on the 2d instant, three batteries in rear of the First Divi",
+      "offset": 2312134
+     },
+     {
+      "text": "Battery L, First Ohio Artillery, Capt. F. C. Gibbs, moved up to",
+      "offset": 2318339
+     },
+     {
+      "text": "This battery did not open upon the enemy on the 3d instant, they being out of range of light 12-pounder guns.",
+      "offset": 2319449
+     }
+    ]
+   },
+   {
+    "type": "evidence",
+    "id": "cs-art-1c:0100",
+    "unit_id": "CS.ART.Troup_GA",
+    "field": "guns",
+    "value": {
+     "pieces": [
+      {
+       "printed": "a section of Parrott guns",
+       "count": null,
+       "type_id": null
+      },
+      {
+       "printed": "a section of 12-pounder howitzers",
+       "count": null,
+       "type_id": null
+      }
+     ],
+     "total": 4,
+     "state": "engaged",
+     "scope": "battery",
+     "note": "four pieces under Lieutenant Motes after Carlton was wounded"
+    },
+    "basis": "report_text",
+    "tier": "documented",
+    "as_of": "1863-07-03",
+    "source_id": "OR27-2",
+    "part": 2,
+    "report_id": "OR27-2-R440",
+    "printed_page": 384,
+    "offset": 1421000,
+    "quote": "with the four pieces of my command",
+    "note": "Motes' report: a section of Parrott guns and a section of 12-pounder howitzers (the anchor 'Here he placed the section of Parrotts in position, ordering the section of howitzers under cover of the hill' prints the two sections of the battery), four pieces in all (the quote). The unit is printed in the heading of the report, which is the added anchor (the text layer prints 'Troup {Georgia) Artillery'); the quote and the other anchors name 'my command' and Captain Carlton only, and an officer's name does not name the battery (DEC-FP7P-UNITNAMED).",
+    "anchor": [
+     {
+      "text": "the action. Captain Carlton fell, severely wounded,",
+      "offset": 1420769
+     },
+     {
+      "text": "replenished our ammunition chests. Early the morning of the 3d, following. Captain ^arlton was ordered to a position",
+      "offset": 1419997
+     },
+     {
+      "text": "Here he placed the section of Parrotts in position, ordering the section of howitzers under cover of the hill",
+      "offset": 1420277
+     },
+     {
+      "text": "Report of Lieut. C. W. Motes, Troup {Georgia) Artillery.",
+      "offset": 1418647
+     }
+    ]
+   },
+   {
+    "type": "evidence",
+    "id": "us-art-reserve-horse:0277",
+    "unit_id": "us-art-reserve-mcgilvery-5ma",
+    "field": "horses",
+    "value": {
+     "present": null,
+     "serviceable": null,
+     "unserviceable": null,
+     "lost": 50,
+     "killed": null,
+     "note": "about fifty"
+    },
+    "basis": "report_text",
+    "basis_note": "regimental history of 1902",
+    "tier": "documented",
+    "as_of": "1863-07-02",
+    "source_id": "us-art-reserve-horse:0001",
+    "report_id": null,
+    "offset": 1373039,
+    "quote": "Twelve were wounded, and the loss of horses was about fifty.",
+    "conflict": {
+     "key": "us-art-reserve-mcgilvery-5ma|horses|1863-07-01-1863-07-03",
+     "alt": "C"
+    },
+    "note": "History of the Fifth Massachusetts Battery (1902), Scott's retrospective notes under the heading SCOTT ON THE FIGHT OF JULY 2d (p. 629; the text layer prints 'JULY 20'; the opening entry is dated Camp of the Artillery Reserve, July 2, 1863; the passage also tells of the next day, 3 July): after the battery's retirement from its first position, 'Seven men of the Battery were killed or died from wounds on the field. Twelve were wounded, and the loss of horses was about fifty.' No position is named for the loss. The sentence itself prints no day: the heading of p. 629 dates the passage to 2 July, and the figure may be the battery's loss of both days. The unit is named by the title page of the book, which is the added anchor ('HISTORY OF THE FIFTH MASSACHUSETTS BATTERY.'): the book is the history of that battery, and the quote and the other anchors name 'the Battery' and Captain Phillips only (DEC-FP7P-UNITNAMED; the title page of a regimental history names the unit of its passages, DEC-SCANAPPLY-CRAFTTITLE).",
+    "anchor": [
+     {
+      "text": "SCOTT ON THE FIGHT OF JULY 20.",
+      "offset": 1366466
+     },
+     {
+      "text": "afterwards that Captain Phillips with his guns",
+      "offset": 1372570
+     },
+     {
+      "text": "633 the fight of the 2d, and was but a short distance from me, was shot through the head and instantly killed.",
+      "offset": 1375253
+     },
+     {
+      "text": "HISTORY OF THE FIFTH MASSACHUSETTS BATTERY.",
+      "offset": 30
+     }
+    ],
+    "hedge": {
+     "word": "about",
+     "bound": "approx"
+    },
+    "printed_page": 632
+   },
+   {
+    "type": "evidence",
+    "id": "us-art-reserve-horse:0279",
+    "unit_id": "us-art-reserve-mcgilvery-5ma",
+    "field": "casualties",
+    "value": {
+     "killed": {
+      "total": 7
+     },
+     "wounded": {
+      "total": 12
+     },
+     "missing": {},
+     "total": null,
+     "period": "1863-07-02",
+     "scope": "battery"
+    },
+    "basis": "state_volume",
+    "tier": "documented",
+    "as_of": "1863-07-02",
+    "source_id": "us-art-reserve-horse:0001",
+    "report_id": null,
+    "offset": 1372928,
+    "quote": "Seven men of the HISTORY OF THE Battery were killed or died from wounds on the field. Twelve were wounded",
+    "note": "History of the Fifth Massachusetts Battery (1902), Scott's notes under the heading SCOTT ON THE FIGHT OF JULY 2d (a retrospective summary that also mentions 3 July; the sentence runs over the page break between pp. 631 and 632): seven men killed or dead of wounds on the field, twelve wounded. Phillips's report (both days) gives 4 men killed, 1 officer and 16 men wounded; the return gives 4 killed, 1 officer and 16 men wounded for the battery with the 10th New York Battery attached. The sentence names no day: the heading of p. 629 dates the passage to 2 July, and Scott's seven include men who died of wounds. The unit is named by the title page of the book, which is the added anchor ('HISTORY OF THE FIFTH MASSACHUSETTS BATTERY.'): the book is the history of that battery, and the quote and the other anchors name 'the Battery' and Captain Phillips only (DEC-FP7P-UNITNAMED; the title page of a regimental history names the unit of its passages, DEC-SCANAPPLY-CRAFTTITLE).",
+    "anchor": [
+     {
+      "text": "SCOTT ON THE FIGHT OF JULY 20.",
+      "offset": 1366466
+     },
+     {
+      "text": "that Captain Phillips with his guns",
+      "offset": 1372582
+     },
+     {
+      "text": "633 the fight of the 2d, and was but a short distance from me, was shot through the head and instantly killed.",
+      "offset": 1375253
+     },
+     {
+      "text": "HISTORY OF THE FIFTH MASSACHUSETTS BATTERY.",
+      "offset": 30
+     }
+    ],
+    "conflict": {
+     "key": "us-art-reserve-mcgilvery-5ma|casualties|total-loss-at-gettysburg",
+     "alt": "C"
+    },
+    "printed_page": 631,
+    "printed_page_end": 632
+   }
+  ],
+  "fixed_inferred_or_anchored_orgrow": [
+   {
+    "type": "evidence",
+    "id": "us-art-corps:0047",
+    "unit_id": "us-3c-art-1njb",
+    "field": "commander",
+    "value": {
+     "name": "A. Judson Clark",
+     "rank": "Captain",
+     "rank_printed": "Capt.",
+     "order": 1,
+     "role": "commanding the battery"
+    },
+    "basis": "organization_table",
+    "tier": "inferred",
+    "as_of": "1863-07-01/1863-07-03",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R009",
+    "printed_page": 161,
+    "offset": 550271,
+    "quote": "Capt. A. Judson Clark.",
+    "note": "The organization table prints the units and their commanders at the battle in the order of succession; it does not date the changes inside the battle. The battery heading above the entry prints \"New Jersey Light, 2d Battery\" on the scan (OR27-1 p. 161; the text layer prints \"New .Jersey Light, 3d Battery:\"); the quote is the entry of the commander, who also heads the artillery brigade at the top of the page (\"Capt. A. Judson Clark.\"), and the battery is read from the battery heading (note reading fp6e1-or27p1-p161-nj2d). Tier inferred (DEC-FP7P-UNITNAMED): the quote names a man only (Captain Clark also heads the artillery brigade at the top of the page, so his name does not name the battery) and no anchor prints the battery's designation; the heading above the entry prints it, and its text layer misprints the ordinal, so it cannot be anchored."
+   },
+   {
+    "type": "evidence",
+    "id": "us-art-corps:0286",
+    "unit_id": "us-5c-art-1nyc",
+    "field": "horses",
+    "value": {
+     "present": null,
+     "serviceable": null,
+     "unserviceable": null,
+     "lost": 0,
+     "killed": null
+    },
+    "basis": "report_text",
+    "tier": "inferred",
+    "as_of": "1863-07-02/1863-07-03",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R221",
+    "printed_page": 661,
+    "offset": 2320055,
+    "quote": "without firing a shot or losing anything in men, horses, or materiel",
+    "note": "Captain Martin on Battery C, 1st New York: it stayed in position under fire without firing. Tier inferred (DEC-FP7P-UNITNAMED): the paragraph names the battery ('Battery C, First New York Artillery, Capt. Almont Barnes') in its first words, but the anchor that starts there is read by the rule ANCHOR_OTHER_BATTERY as the paragraph of Battery L (the paragraph opener is the anchor's own first words), so the line carries the captain's name only, and an officer's name does not name the battery.",
+    "waive_numbers": "the passage says the battery lost nothing in horses; the figure 0 is that statement",
+    "anchor": [
+     {
+      "text": "Artillery, Capt. Almont Barnes, took up position",
+      "offset": 2319702
+     },
+     {
+      "text": "Revised report of casualties in the Artillery Brigade, Fifth Corps, at the battle of Gettysburg, Pa., July 2 and 3: Killed, 9; wounded, 33, and missing, 2.",
+      "offset": 2320777
+     }
+    ]
+   },
+   {
+    "type": "evidence",
+    "id": "us-cav:0057",
+    "unit_id": "us-cav-1d-merritt-6us",
+    "field": "commander",
+    "value": {
+     "name": "Ira W. Claflin",
+     "rank": "Captain",
+     "rank_printed": "Capt.",
+     "order": 4
+    },
+    "basis": "organization_table",
+    "tier": "documented",
+    "as_of": "1863-07-01/1863-07-03",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R009",
+    "printed_page": 166,
+    "offset": 565803,
+    "quote": "Lieut. Nicholas Nolan. Capt. Ira W. Claflin.",
+    "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The table lists the regiment's commanders in this order; the dates of the changes are not printed here. The anchor is the entry of the regiment under its heading ('6th United States:'), as on the lines of the same entry (DEC-FP7P-UNITNAMED).",
+    "anchor": [
+     {
+      "text": "6th United States: Maj. Samuel H. Starr. Lieut. Louis H. Carpenter. Lieut. Nicholas Nolan. Capt. Ira W. Claflin.",
+      "offset": 565721
+     }
+    ]
+   },
+   {
+    "type": "evidence",
+    "id": "us-cav:0115",
+    "unit_id": "us-cav-3d-farnsworth-1wv",
+    "field": "commander",
+    "value": {
+     "name": "Charles E. Capehart",
+     "rank": "Major",
+     "rank_printed": "Maj.",
+     "order": 2
+    },
+    "basis": "organization_table",
+    "tier": "documented",
+    "as_of": "1863-07-01/1863-07-03",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R009",
+    "printed_page": 167,
+    "offset": 567638,
+    "quote": "Col. Nathaniel P. Richmond. Maj. Charles E. Capehart.",
+    "quote_mode": "ocr_corrected",
+    "image": {
+     "pdf_page": 191,
+     "dpi": 150
+    },
+    "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The OCR reads \"Riclunond\"; the scan reads Richmond. The anchor is the designation of the regiment that heads the entry; the text layer prints the colonel's name as 'Riclunond' in the line under the heading (DEC-FP7P-UNITNAMED).",
+    "anchor": [
+     {
+      "text": "1st West Virginia (ten companies):",
+      "offset": 567598
+     }
+    ]
+   }
+  ],
+  "names_the_unit": [
+   {
+    "type": "evidence",
+    "id": "us-art-corps:0210",
+    "unit_id": "us-6c-art-1ny",
+    "field": "casualties",
+    "value": {
+     "killed": {
+      "enlisted": 4
+     },
+     "wounded": {
+      "officers": 2,
+      "enlisted": 4
+     },
+     "missing": {},
+     "total": null,
+     "period": "1863-07-03",
+     "scope": "battery",
+     "note": "one more man died of wounds soon after"
+    },
+    "basis": "report_statement",
+    "tier": "documented",
+    "as_of": "1863-07-03",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R239",
+    "printed_page": 690,
+    "offset": 2417072,
+    "quote": "My loss was 4 privates killed instantly, and 1 soon after died of wounds; 4 enlisted men and 2 officers wounded.",
+    "note": "Captain Cowan's report of 15 August 1863; a note on it says to see the revised statement, which gives 12 (4 killed, 2 + 6 wounded).",
+    "anchor": [
+     {
+      "text": "of Capt. Andrew Cowan, First Netv YorTc",
+      "offset": 2412883
+     },
+     {
+      "text": "the Third Division. Early on the morning of the 3d, I received orders from you to report with",
+      "offset": 2413568
+     }
+    ],
+    "conflict": {
+     "key": "us-6c-art-1ny|casualties|total-loss-at-gettysburg",
+     "alt": "B"
+    },
+    "waive_rules": {
+     "CONFLICT_MEMBER": "Captain Cowan's report states the battery's own loss (4 killed, 2 officers and 4 men wounded) and a note on it refers to the revised statement that gives 12 (4 killed, 2 + 6 wounded): a revision of the same loss, a rival value and not a part of the return"
+    }
+   },
+   {
+    "type": "evidence",
+    "id": "us-art-corps:0231",
+    "unit_id": "us-6c-art-1ny",
+    "field": "horses",
+    "value": {
+     "present": null,
+     "serviceable": null,
+     "unserviceable": null,
+     "lost": 14,
+     "killed": null
+    },
+    "basis": "report_text",
+    "tier": "documented",
+    "as_of": "1863-07-03",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R239",
+    "printed_page": 690,
+    "offset": 2417317,
+    "quote": "I also lost 14 horses,",
+    "note": "Captain Cowan's report: he reached the field at 10 p. m. on 2 July and was in action on 3 July, the day of the loss that this sentence closes (his casualty line, OR27-1 p. 690, is dated 3 July).",
+    "anchor": [
+     {
+      "text": "of Capt. Andrew Cowan, First Netv YorTc",
+      "offset": 2412883
+     },
+     {
+      "text": "Early on the morning of the 3d, I received orders from you to report with my battery to General Newton, commanding the First Corps.",
+      "offset": 2413592
+     }
+    ]
+   },
+   {
+    "type": "evidence",
+    "id": "us-art-corps:0117",
+    "unit_id": "us-1c-art-1pab",
+    "field": "guns",
+    "value": {
+     "pieces": [
+      {
+       "printed": "four 3-inch guns",
+       "count": 4,
+       "type_id": null,
+       "type_candidates": [
+        "3inch_ordnance_rifle",
+        "3inch_navy_rifle"
+       ]
+      }
+     ],
+     "total": 4,
+     "state": "present",
+     "scope": "battery"
+    },
+    "basis": "report_text",
+    "tier": "documented",
+    "as_of": "1863-07-01",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R071",
+    "printed_page": 354,
+    "offset": 1230393,
+    "quote": "Captain Cooper's battery of four 3-inch guns",
+    "note": "Wainwright, on the march of the First Corps on 1 July; Hunt says the same (four 3-inch).",
+    "anchor": [
+     {
+      "text": "About 8 o'clock on the morning of the 1st, we received orders to march to Gettysburg, no intimation, however, being given that we were likely to fall in with the enemy near that place, which had been occupied by our cavalry twenty -four hours before.",
+      "offset": 1229719
+     }
+    ]
+   },
+   {
+    "type": "evidence",
+    "id": "us-art-corps:0141",
+    "unit_id": "us-5c-art-3ma",
+    "field": "guns",
+    "value": {
+     "pieces": [
+      {
+       "printed": "six 12-pounders",
+       "count": 6,
+       "type_id": null,
+       "type_candidates": [
+        "napoleon_12pdr_m1857",
+        "12pdr_howitzer"
+       ]
+      }
+     ],
+     "total": 6,
+     "state": "present",
+     "scope": "battery"
+    },
+    "basis": "report_text",
+    "tier": "documented",
+    "as_of": "1863-07-02",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R028",
+    "printed_page": 236,
+    "offset": 782401,
+    "quote": "Walcott's (C, Massachusetts Artillery, six 12-pounders)",
+    "note": "Hunt, on the arrival of the Fifth Corps batteries on 2 July. The quote prints no day: the day is that of Hunt's account in which it stands, whose anchor, the opening sentence of the account two paragraphs above on the same page (p. 236), dates the posting of the Second Corps batteries to 'the morning of the 2d'; the paragraph between them (the Third Corps falling back 'about 6 p. m.') and the paragraph of the quote carry no heading or dateline of another day; the arrival of the Fifth Corps batteries is told in the same account of 2 July.",
+    "anchor": [
+     {
+      "text": "The batteries of the Second Corps were posted on the morning of the 2d by its chief of artillery.",
+      "offset": 780948
+     }
+    ]
+   },
+   {
+    "type": "evidence",
+    "id": "us-art-reserve-horse:0143",
+    "unit_id": "US.ART.9th_Mich",
+    "field": "casualties",
+    "value": {
+     "killed": {
+      "enlisted": 1
+     },
+     "wounded": {
+      "enlisted": 4
+     },
+     "missing": {},
+     "total": null,
+     "period": "1863-07-03",
+     "scope": "battery"
+    },
+    "basis": "report_statement",
+    "tier": "documented",
+    "as_of": "1863-07-03",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R368",
+    "printed_page": 1021,
+    "offset": 3598953,
+    "quote": "Captain Daniels' loss in this engagement was 1 man killed, 4 wounded, and 23 horses killed.",
+    "note": "Robertson on the 9th Michigan Battery on 3 July (OR27-1 p. 1021): the second anchor names the battery and Captain Daniels, the first dates the paragraph ('On the morning of the 3d'); the return gives the same (p. 186).",
+    "anchor": [
+     {
+      "text": "On the morning of the 3d, I again moved to the front, and occupied the same ground as the day previous, and, by direction of General Pleasonton, I reported to Brigadier-General Tyler, to assist him with the Reserve Artillery, While out with General Tyler examining our lines, with",
+      "offset": 3597599
+     },
+     {
+      "text": "the battery of horse artillery (Ninth Michigan) commanded by Capt. J. J. Daniels",
+      "offset": 3598694
+     }
+    ]
+   },
+   {
+    "type": "evidence",
+    "id": "cs-cav:0071",
+    "unit_id": "cs-cav-chambliss-9va",
+    "field": "commander",
+    "value": {
+     "name": "R. L. T. Beale",
+     "rank": "Colonel",
+     "rank_printed": "Col.",
+     "order": 1
+    },
+    "basis": "organization_table",
+    "tier": "documented",
+    "as_of": "1863-07-01/1863-07-03",
+    "source_id": "OR27-2",
+    "part": 2,
+    "report_id": "OR27-2-R424",
+    "printed_page": 291,
+    "offset": 1107834,
+    "quote": "!)th Virginia, Col. R. L. T. Beale.",
+    "note": "The organization table prints the units of the cavalry and their commanders; its heading prints 'at the battle of Gettysburg, July 1-3' (without the year) and its footnotes mark Robertson (commanded his own and W. E. Jones' brigade) and the 1st Maryland Battalion (serving with Ewell's corps). The OCR of this page misprints some names and the order of its two columns; the scan was read for each line. The OCR prints !)th for 9th."
+   },
+   {
+    "type": "evidence",
+    "id": "us-cav:0053",
+    "unit_id": "us-cav-1d-merritt-6us",
+    "field": "roster",
+    "value": {
+     "designation": "6th United States Cavalry",
+     "kind": "regiment",
+     "place": "Reserve Brigade (Merritt), First Division",
+     "engaged": "not_stated"
+    },
+    "basis": "organization_table",
+    "tier": "documented",
+    "as_of": "1863-07-01/1863-07-03",
+    "source_id": "OR27-1",
+    "part": 1,
+    "report_id": "OR27-1-R009",
+    "printed_page": 166,
+    "offset": 565721,
+    "quote": "6th United States: Maj. Samuel H. Starr.",
+    "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle."
+   }
+  ],
+  "waiver_true": [
+   {
+    "type": "evidence",
+    "id": "cs-cav:0120",
+    "unit_id": "CS.CAV.4NC",
+    "field": "casualties",
+    "value": {
+     "killed": {
+      "total": 10
+     },
+     "wounded": {
+      "total": 61
+     },
+     "missing": {},
+     "total": 71,
+     "period": "1863-06-09/1863-08-01",
+     "scope": "regiment",
+     "row": [
+      10,
+      61,
+      71
+     ],
+     "row_columns": [
+      "killed",
+      "wounded",
+      "aggregate"
+     ],
+     "label_read": "4th North Carolina"
+    },
+    "basis": "casualty_return",
+    "tier": "documented",
+    "as_of": "1863-06-09/1863-08-01",
+    "source_id": "OR27-2",
+    "part": 2,
+    "report_id": "OR27-2-R427",
+    "printed_page": 334,
+    "offset": 1258863,
+    "quote": "4th North Carolina",
+    "quote_mode": "image_row",
+    "image": {
+     "pdf_page": 340,
+     "dpi": 250
+    },
+    "note": "Surgeon Guild's return, Killed and wounded in the Cavalry Division, from June 9 to August 1, 1863, inclusive (columns killed, wounded, total; no figure for the missing); its footnote refers to the inclosure to Stuart's report. The return prints the span June 9 to August 1, 1863, inclusive, and a footnote referring to the inclosure to Stuart's report; the inclosures there (OR27-2-R565, pp. 712-714) print separate returns for June 10-24 (near Middleburg and Upperville), for the march from Rector's Cross-Roads to Gettysburg including the battle at Hanover, and for the battle of Gettysburg on July 3. The unit is the row's printed designation under the brigade heading (Robertson's Brigade) and under the printed title of the return, which is the anchor and names the Cavalry Division; the grouping under a heading is the printed structure of the table.",
+    "anchor": [
+     {
+      "text": "Killed and wounded in the Cavalry Division, from June 9 to August 1, 1863, inclu-",
+      "offset": 1258721
+     }
+    ],
+    "waive_rules": {
+     "TIER_UNIT": "the quote is the row's printed designation of the regiment under the brigade heading (Robertson's Brigade) and the anchor is the printed title of the return, which names the Cavalry Division; the plan names this regiment by the surname of its colonel, which the return does not print, so the name rule cannot match the printed designation; the grouping under a heading is the printed structure of the table, as for the rows of the same return that stand at documented"
+    }
+   },
+   {
+    "type": "evidence",
+    "id": "cs-cav:0141",
+    "unit_id": "CS.CAV.6VA",
+    "field": "casualties",
+    "value": {
+     "killed": {
+      "total": 11
+     },
+     "wounded": {
+      "total": 49
+     },
+     "missing": {},
+     "total": 60,
+     "period": "1863-06-09/1863-08-01",
+     "scope": "regiment, over the whole return period (9 June to 1 August)",
+     "row": [
+      11,
+      49,
+      60
+     ],
+     "row_columns": [
+      "killed",
+      "wounded",
+      "aggregate"
+     ],
+     "label_read": "6th Virginia"
+    },
+    "basis": "casualty_return",
+    "tier": "documented",
+    "as_of": "1863-06-09/1863-08-01",
+    "source_id": "OR27-2",
+    "part": 2,
+    "report_id": "OR27-2-R427",
+    "printed_page": 335,
+    "offset": 1259785,
+    "quote": "6th Virginia",
+    "quote_mode": "image_row",
+    "image": {
+     "pdf_page": 341,
+     "dpi": 250
+    },
+    "note": "Surgeon Guild's return, Killed and wounded in the Cavalry Division, from June 9 to August 1, 1863, inclusive (columns killed, wounded, total; no figure for the missing); its footnote refers to the inclosure to Stuart's report. The return prints the span June 9 to August 1, 1863, inclusive, and a footnote referring to the inclosure to Stuart's report; the inclosures there (OR27-2-R565, pp. 712-714) print separate returns for June 10-24 (near Middleburg and Upperville), for the march from Rector's Cross-Roads to Gettysburg including the battle at Hanover, and for the battle of Gettysburg on July 3. The unit is the row's printed designation under the brigade heading (Jones' Brigade) and under the printed title of the return, which is the anchor and names the Cavalry Division (the title as continued on p. 335); the grouping under a heading is the printed structure of the table.",
+    "distinct_basis": "This line and the statement on OR27-2 p. 346 count different things (period 1863-06-09/1863-08-01 against 1863-07-01/1863-07-03), so their figures are not rival values of one quantity.",
+    "anchor": [
+     {
+      "text": "Killed and wounded in the Cavalry Division — Continued.",
+      "offset": 1259539
+     }
+    ],
+    "waive_rules": {
+     "TIER_UNIT": "the quote is the row's printed designation of the regiment under the brigade heading (Jones' Brigade) and the anchor is the printed title of the return, which names the Cavalry Division; the plan names this regiment by the surname of its colonel, which the return does not print, so the name rule cannot match the printed designation; the grouping under a heading is the printed structure of the table, as for the rows of the same return that stand at documented"
+    }
+   },
+   {
+    "type": "evidence",
+    "id": "cs-art-2c:0034",
+    "unit_id": "CS.ART.1st_Md",
+    "field": "roster",
+    "value": {
+     "designation": "1st Maryland Battery",
+     "kind": "battery",
+     "place": "Artillery of Johnson's division, Second Corps (Maj. J. W. Latimer, Capt. C. I. Raine)",
+     "engaged": "not_stated"
+    },
+    "basis": "organization_table",
+    "tier": "documented",
+    "as_of": "1863-07-01/1863-07-03",
+    "source_id": "OR27-2",
+    "part": 2,
+    "report_id": "OR27-2-R424",
+    "printed_page": 286,
+    "offset": 1096504,
+    "quote": "1st Maryland Battery. Capt. William F. Dement.",
+    "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 286) prints the unit with its commander.",
+    "waive_rules": {
+     "TIER_UNIT": "the quote prints the battery's own designation, 1st Maryland Battery (Dement's), which is the unit; the plan's short name '1st Md battery' does not match the printed words as a phrase"
+    }
+   },
+   {
+    "type": "evidence",
+    "id": "cs-art-2c:0015",
+    "unit_id": "cs-2c-johnson-andrews",
+    "field": "roster",
+    "value": {
+     "designation": "Andrews' battalion",
+     "kind": "artillery_battalion",
+     "place": "Artillery of Johnson's division, Second Corps",
+     "engaged": "not_stated",
+     "detail": "The table prints the names of Major J. W. Latimer and Captain C. I. Raine under the heading Artillery of the division"
+    },
+    "basis": "organization_table",
+    "tier": "inferred",
+    "as_of": "1863-07-01/1863-07-03",
+    "source_id": "OR27-2",
+    "part": 2,
+    "report_id": "OR27-2-R424",
+    "printed_page": 286,
+    "offset": 1096443,
+    "quote": "Artillery. Maj. J. W. Latimer. Capt. C. I. Raine. 1st Maryland Battery. Capt. William F. Dement. Alleghany (Virginia) Artillery, Capt. J. C. Carpenter. Chesapeake (Maiyland) Artillery, Capt. William D. Brown. Lee (Virginia) Battery : Capt. C. I. Kiiine.",
+    "note": "The organization table of the Army of Northern Virginia at Gettysburg (p. 286) prints the unit with its commander. The quote runs through the four batteries and their captains (the table prints the names of Major Latimer and Captain Raine under the heading). The designation Andrews' battalion is the kit's: this table does not print it and prints only the names of Major Latimer and Captain Raine under 'Artillery.' after Johnson's division. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The text layer prints Maryland as Maiyland in the Chesapeake entry and Raine as Kiiine in the Lee Battery line; the scan (p. 286) prints Maryland and Raine.",
+    "waive_rules": {
+     "QUOTE_NAMES_UNIT": "the quote is the table's artillery entry of Johnson's division, 'Artillery. Maj. J. W. Latimer. Capt. C. I. Raine.', which prints no battalion name; the plan's name 'Andrews's battalion' (Lieut. Col. R. Snowden Andrews) is not printed in the table"
+    }
+   }
+  ]
+ }
+}

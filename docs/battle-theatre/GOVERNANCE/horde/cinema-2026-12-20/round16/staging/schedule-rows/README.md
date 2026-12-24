@@ -1,5 +1,8 @@
 # R16-3: schedule rows for the Q03.3 records and objects that have none (Cinema round 16, written 2026-12-23)
 
+> **Freeze rehearsal (2026-12-24, `../FREEZE-REHEARSAL.md`)**: run through `../freeze_apply.py`, NOT with `--d3` (the hashes of `structures3d.json` are written by `build-structures3d.mjs` after every data edit, and five inputs change, not two). The script is idempotent now (a diff already in place is skipped; no `.rej` files). Side effects measured: Q03 453 to 396 FAIL (57 clear, 38 real: DEC-CIN16-SCHED-7), and Q19.3 gets two new FAIL items (`structures.state_schedule`, `structures.structures`: two sources cited, no independence recorded in the Source Manifest). The 11 documented roads and lanes of `existence-roads-fences` still need a record, a link and a row each.
+
+
 Staged patch for the coordinator's one frozen commit. **Nothing keyed was edited**: `structures/state_schedule.json`, `structures/structures.json`, `app/data/structures3d.json`, `app/tools/build-structures3d.mjs` and `app/src/structures/model.mjs` are read here and only *proposed* changes are written. Governing text: CLAUDE.md "The Law" (cl. 3, 4, 6, 7, 8); decision **DEC-CIN16-SCHED-1** (decision_log.md; delegated under DEC-DELEG-K, reversible); request `horde/requests/bt-q03-structures-schedule-and-existence.md`; gate under test: `tools/bt/gates/q03_structures.py` (`judge_drawn_object` l.144-173, `q033_records` l.289-332).
 
 ## Result

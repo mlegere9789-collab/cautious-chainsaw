@@ -1,0 +1,44 @@
+--- a/tools/bt/gates/q05_speed.py
++++ b/tools/bt/gates/q05_speed.py
+@@ -47,6 +47,7 @@
+     """The register entries of the kind (and, for a ledger time against the edge of the ground, the road of approach) of an offset of the layer; none for a kind or road no entry names (never another entry's)."""
+     return list(Q05_4_ENTRIES.get((o.get('kind'), o.get('road') if o.get('kind') == 'ledger_vs_edge' else None), []))
+ Q05_5_ENTRIES = {'cavalry-mount': ['EG-ANIM-07'], 'limber': [], 'caisson': [], 'wagon-forge': [], 'gun-piece': []}      # open register entries that hold a missing range; none of them has a dated search log (L3) today
++TEAM_DRAWN = ('limber', 'caisson', 'wagon-forge', 'gun-piece')      # DEC-CIN16-Q055 (option A): classes drawn by a team of horses; with an open complete entry and a dated search log their bound is the documented team range (FA 1863 p. 47), not the foot range
+ VEHICLE_LISTS = {'limbers': 'limber', 'caissons': 'caisson', 'wagons': 'wagon-forge', 'guns': 'gun-piece'}
+ TEAM_LISTS = ('horses', 'drivers')
+ 
+@@ -241,22 +242,28 @@
+             lo, hi = doc['cavalry']['walk_range']
+             under = [c for c in ls if c['mean_ms'] < lo * (2 - FACTOR)]
+             measured = {'legs': len(ls), 'slowest_ms': min(c['mean_ms'] for c in ls), 'fastest_ms': max(c['mean_ms'] for c in ls), 'documented_walk_ms': [lo, hi], 'below_documented_walk': len(under), 'declared_gaits': sorted({c['gait'] for c in ls if c['gait']})}
+-            over = measured['fastest_ms'] > cons
+             what = 'a cavalry column moves at the foot march rate (%.3f to %.3f m/s, a model parameter: the layer says "Cavalry has no rate in the repository") while the documented walks of the manuals are %.3f to %.3f m/s: no documented range contains the declared gait' % (measured['slowest_ms'], measured['fastest_ms'], lo, hi)
+         else:
+             m = veh_max[klass]
+             if not m['unit']:
+                 continue
+             measured = dict(m)
+-            over = m['max_ms'] > cons
+             what = 'no documented range of movement exists for the %s (the plan gives none for limbers or wagons and the gait tables are for horses); the fastest measured entity moves at %.3f m/s' % (klass, m['max_ms'])
+         ok, reasons, states = cover(env, ids)
+-        ev5 = {'class': klass, 'measured': measured, 'conservative_bound_ms': round(cons, 6), 'register_ids': ids, 'register': [{'id': s['id'], 'open': s['open'], 'link_level': s.get('link_level')} for s in states], 'reasons': reasons}
++        # the bound of the class: the foot range (conservative) until an open complete entry with a dated search log holds the gap; then, for a class a team draws, the documented team range (DEC-CIN16-Q055)
++        bound, bound_basis = cons, 'the conservative bound (the foot range, tier inferred)'
++        if klass in TEAM_DRAWN and ok:
++            bound, bound_basis = doc['team']['upper'] * FACTOR, 'the documented team range (%s; tier inferred: a horse\'s speed applied to the vehicle it draws)' % doc['team']['basis']
++        if klass != 'cavalry-mount':
++            over = m['max_ms'] > bound
++        else:
++            over = measured['fastest_ms'] > bound
++        ev5 = {'class': klass, 'measured': measured, 'conservative_bound_ms': round(cons, 6), 'bound_ms': round(bound, 6), 'bound_basis': bound_basis, 'register_ids': ids, 'register': [{'id': s['id'], 'open': s['open'], 'link_level': s.get('link_level')} for s in states], 'reasons': reasons}
+         iid = 'Q05/Q05.5/%s' % klass
+         if over:
+-            rec.item(iid, 'FAIL', '%s; the conservative bound (the foot range, tier inferred) is %.4f m/s and the class is above it' % (what, cons), ev5, check='Q05.5', sub_requirements=rows, register_ids=ids)
++            rec.item(iid, 'FAIL', '%s; %s is %.4f m/s and the class is above it' % (what, bound_basis, bound), ev5, check='Q05.5', sub_requirements=rows, register_ids=ids)
+         elif ok:
+-            rec.item(iid, 'COVERED', '%s; an open register entry of level L3 holds the gap and the conservative bound is respected (COVERED until a source is read; the verdict stays INCOMPLETE, K3)' % what, ev5, check='Q05.5', sub_requirements=rows, register_ids=ids)
++            rec.item(iid, 'COVERED', '%s; an open register entry of level L3 holds the gap and %s is respected (COVERED until a source is read; the verdict stays INCOMPLETE, K3)' % (what, bound_basis), ev5, check='Q05.5', sub_requirements=rows, register_ids=ids)
+         else:
+             rec.item(iid, 'BLOCKED-INPUT', 'input missing: a documented range of movement for the class %s: %s; %s' % (klass, what, '; '.join(reasons) or 'no register entry names this gap'), ev5, check='Q05.5', sub_requirements=rows, register_ids=ids)
+     rec.owe('Q05.4: an open register entry, with the dated search log of GATE-SPEC 1.4, that records the offsets of the layer (report().offsets, defects and state_offsets: a documented time that the documented rate cannot meet), so that the lateness items can be COVERED instead of BLOCKED-INPUT')

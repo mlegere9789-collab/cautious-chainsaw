@@ -1,5 +1,5 @@
 {
- "_doc": "Claim classes to MERGE into app/data/sibling-review.json \"claims\" (R16-6, 2026-12-23). Five rows; classes in_field, gloss, earlier already exist in that file. Every quotation is at most 15 words and was found again by tools/bt/or27_find.py --verify or tools/bt/statevol_find.py --verify on 2026-12-23. Not applied: sibling-review.json is keyed.",
+ "_doc": "Claim classes to MERGE into app/data/sibling-review.json \"claims\" (R16-6, 2026-12-23). Twelve rows; classes in_field, gloss, earlier, order, no_road already exist in that file; seven rows (PD-2c-01, PD-2c-johnson-02, -03, -06, PD-2c-johnson-stonewall-01, -02, PD-2c-johnson-stonewall-5va-01 are the explicit rows the sibling test asks for on the line of command of the units that are now drawn; their classes equal the ones `by_code` gave); POS-E-US-CAV-1D-003 REPLACES the row it has now (class unplaceable). Every quotation is at most 15 words and was found again by tools/bt/or27_find.py --verify or tools/bt/statevol_find.py --verify on 2026-12-23. Not applied: sibling-review.json is keyed.",
  "claims": {
   "PD-2c-johnson-07": {
    "class": "in_field",
@@ -25,6 +25,41 @@
    "class": "earlier",
    "audit_code": "earlier_march",
    "note": "Read in full (round 16, R16-6): Hunt (Battles and Leaders vol. 3 p. 272) has Gamble's and Devin's brigades \"moved up the Cumberland valley via Boonsboro' and Fairfield\" on the morning of 29 June; the same sentence goes on to their entering Gettysburg on 30 June without a road. The Itinerary (OR27-1-R007 p. 144), Buford (R337 p. 926) and Devin (R339 p. 938) put 30 June as near Fairfield, via Emmitsburg, to Gettysburg: the same march, not a second road. The 29 June route is outside the loaded ground, an earlier march, not the approach to the field."
+  },
+  "PD-2c-01": {
+   "class": "order",
+   "audit_code": "movement_order",
+   "note": "Read in full (round 16 freeze rehearsal, 2026-12-24; the class is the integrator's to confirm): Lee's dispatch to Ewell of 28 June, 7.30 a. m. (OR27-3-D1839, printed p. 943: \"Headquarters Army op Northern Virginia, Chambersburg, June 28, 1863 — 7.30 a. m.\") tells the corps to move in the direction of Gettysburg via Heidlersburg and says that from Heidlersburg it could go directly on Gettysburg or down to Cashtown. It is what a commander told the corps to do three days before the battle (an order printed as a movement), not the road a unit marched on to the field; Johnson's own report prints the march \"via Scotland\" (R481 p. 503, see PD-2c-johnson-jones-42va-01). It sits on the line of command of Johnson's division, whose units the nearest-formation rule now draws, so test 5 of tests/sibling.test.mjs asks for an explicit class."
+  },
+  "PD-2c-johnson-02": {
+   "class": "no_road",
+   "audit_code": "no_road_named",
+   "note": "Read in full (round 16 freeze rehearsal, 2026-12-24; the class is the one the audit code already gave by `by_code`, written as an explicit row because tests/sibling.test.mjs asks for one for every claim on the line of command of a drawn unit; the integrator confirms it): Lee (OR27-2-R426 p. 318): Johnson's division, marching from Carlisle \"by the road west of the mountains\" to guard the trains of his corps, \"did not reach Gettysburg until a late hour\" on 1 July. The passage names a direction (\"the road west of the mountains\", the passage's own words; the intermediate towns were the compiler's), not a gazetteer road."
+  },
+  "PD-2c-johnson-03": {
+   "class": "no_road",
+   "audit_code": "no_road_named",
+   "note": "Read in full (round 16 freeze rehearsal, 2026-12-24; the class is the one the audit code already gave by `by_code`, written as an explicit row because tests/sibling.test.mjs asks for one for every claim on the line of command of a drawn unit; the integrator confirms it): Longstreet (OR27-2-R430 p. 358): Johnson's division \"came into the road from Shippensburg\" and delayed the First Corps on 1 July. \"The road\" is not named; the Chambersburg-Gettysburg road is the compiler's gloss, not printed."
+  },
+  "PD-2c-johnson-06": {
+   "class": "no_road",
+   "audit_code": "no_road_named",
+   "note": "Read in full (round 16 freeze rehearsal, 2026-12-24; the class is the one the audit code already gave by `by_code`, written as an explicit row because tests/sibling.test.mjs asks for one for every claim on the line of command of a drawn unit; the integrator confirms it): Johnson (OR27-2-R481 p. 503): from near Carlisle the division countermarched on 29 June to Greenville, \"thence eastwardly, via Scotland, to Gettysburg\" (the audit row reads the 29th for the OCR \"June 39\"). A direction and a place on the march, 25 miles from the field; no road that crosses the loaded ground is named (RC-05: Scotland is on no period map of the repository)."
+  },
+  "PD-2c-johnson-stonewall-01": {
+   "class": "in_field",
+   "audit_code": "position_not_approach",
+   "note": "Read in full (round 16 freeze rehearsal, 2026-12-24; the class is the one the audit code already gave by `by_code`, written as an explicit row because tests/sibling.test.mjs asks for one for every claim on the line of command of a drawn unit; the integrator confirms it): Walker (OR27-2-R488 p. 518): on the evening of 1 July the brigade \"with the rest of the division, arrived\" and after nightfall took position on the southeast side of the town near the Hanover road, on the extreme left on Culp's farm. The Hanover road is where the brigade stood inside the field, not the road it came onto the field by."
+  },
+  "PD-2c-johnson-stonewall-02": {
+   "class": "in_field",
+   "audit_code": "movement_in_field",
+   "note": "Read in full (round 16 freeze rehearsal, 2026-12-24; the class is the one the audit code already gave by `by_code`, written as an explicit row because tests/sibling.test.mjs asks for one for every claim on the line of command of a drawn unit; the integrator confirms it): Walker (OR27-2-R488 p. 518), 2 July: the brigade advanced \"in a northerly direction, and took position immediately on the north side of the Hanover road\": a move made after the brigade stood on the field, the road named is where it moved."
+  },
+  "PD-2c-johnson-stonewall-5va-01": {
+   "class": "gloss",
+   "audit_code": "road_not_printed",
+   "note": "Read in full (round 16 freeze rehearsal, 2026-12-24; the class is the one the audit code already gave by `by_code`, written as an explicit row because tests/sibling.test.mjs asks for one for every claim on the line of command of a drawn unit; the integrator confirms it): Funk (OR27-2-R492 p. 526): the 5th Virginia left camp near Fayetteville on the morning of 1 July, crossed South Mountain and marched \"in the direction of Gettysburg\", then followed \"the York and Gettysburg Railroad\" inside the field. The Chambersburg-Gettysburg pike stands only in the compiler's bracketed gloss (\"[compiler gloss, not printed]\"), which is never evidence; the report names no road of approach."
   }
  }
 }
