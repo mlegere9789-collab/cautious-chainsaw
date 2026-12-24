@@ -31,6 +31,7 @@ export function buildSibling({ raw = loadRawFromDisk({ reconstructions: false })
       '4. The record is attached at the highest formation below the corps all of whose leaf units are drawn by it or already have a nearer road. Tier plausible-procedural, marked modelled; it lists every sibling it rests on.'],
     codes: Object.fromEntries(Object.keys(review.own_route_formations || {}).length ? [...SIBLING_CODES, OWN_ROUTE_CODE] : SIBLING_CODES), blocking_classes: BLOCKING_CLASSES,
     ...(Object.keys(review.own_route_formations || {}).length ? { own_route_formations: review.own_route_formations } : {}),
+    ...(Object.keys(review.nearest_formation_corroborated || {}).length ? { nearest_formation_corroborated: review.nearest_formation_corroborated } : {}),
     approach: res.approach, leaves, reviewed_claims: res.explicit,
     counts: { open_leaves_v5: Object.keys(leaves).length, drawn: Object.values(leaves).filter(l => l.status === 'drawn').length, records: res.approach.length },
   };

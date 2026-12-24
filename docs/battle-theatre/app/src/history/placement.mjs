@@ -118,7 +118,7 @@ export class Placement {
     if (gf) bad.push(`${me}: ${gf} has its own route (own_route_formations): no sibling road is modelled for a unit under it`);
     if (this.by.has(e.formation) && !['corps', 'army'].includes(this.by.get(e.formation).level)) {
       const kids = new Set(docs.map(a => { const ac = this.chain(a.unit); return ac[ac.indexOf(e.formation) - 1]; }));
-      if (kids.size < 2) bad.push(`${me}: a road taken from ${e.formation}, a formation below the corps, rests on records of at least two of its sub-formations (found: ${[...kids].join(', ') || 'none'})`);
+      if (kids.size < 2 && !((this.sib && this.sib.nearest_formation_corroborated) || {})[e.formation]) bad.push(`${me}: a road taken from ${e.formation}, a formation below the corps, rests on records of at least two of its sub-formations, or on the corroboration named in sibling-review.json nearest_formation_corroborated (found: ${[...kids].join(', ') || 'none'})`);
     }
     const want = docs.map(a => a.id).sort().join(','), have = (e.siblings || []).map(s => s.ap).sort().join(',');
     if (!docs.length) bad.push(`${me}: no documented sibling formation under ${e.formation}`);
@@ -152,6 +152,7 @@ export class Placement {
     for (const r of this.rc) {
       const me = r.id || '(road conflict)'; if (!CODE.test(r.id || '')) bad.push(`${me}: the id of a road conflict is CF-ROAD-...`); if (ids.has(r.id)) bad.push(`${me}: duplicate`); ids.add(r.id);
       if (!r.topic || r.topic.length < 20 || !r.register || !r.decision) bad.push(`${me}: a topic, the register entry and the decision are named`);
+      if (!['weighted', 'irreducible'].includes(r.class) || !r.class_why || r.class_why.length < 30) bad.push(`${me}: the class of the conflict (weighted or irreducible: a road is drawn, so never settled or gap) and the reason for it are required (CF-9)`);
       if (!(r.units || []).length) bad.push(`${me}: no unit`);
       for (const u of r.units || []) { const un = this.by.get(u); if (!un) bad.push(`${me}: unknown unit ${u}`); else if (un.children.length) bad.push(`${me}: ${u} is not a leaf unit`); if (usedUnits.has(u)) bad.push(`${me}: ${u} is also in ${usedUnits.get(u)}`); usedUnits.set(u, me);
         if (un && this.ap.some(a => a.unit === u && a.kind !== 'conflict' && a.kind !== 'sibling')) bad.push(`${me}: ${u} has an approach record of its own: a road conflict is for a unit with none`);

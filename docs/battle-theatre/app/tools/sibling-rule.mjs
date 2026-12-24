@@ -38,7 +38,8 @@ export function siblingRule({ L5, rows, review, leafReason, gateOf, firstId = nu
   const by = new Map(L5.units.map(u => [u.id, u])), gaz = L5.gazetteer, PL = L5.placement, errors = [];
   const box = PL.box, crosses = road => boxCrossings(gaz.resolve(road).line, box).some(c => c.inward) || boxCrossings(gaz.resolve(road).line.slice().reverse(), box).some(c => c.inward);
   const roadId = road => gaz.resolve(road).id;
-  const open = L5.units.filter(u => !u.children.length && u.render.status === 'not_drawn');
+  // a unit whose road is carried as a conflict of sources (placement.mjs road_conflicts, DEC-CIN16-ENGINE-1) has a road of its own, drawn or not (it stays undrawn where the record gives it no place): it is no leaf of this rule
+  const open = L5.units.filter(u => !u.children.length && u.render.status === 'not_drawn' && !PL.roadConflictOf(u.id));
   const reconUnits = new Set(); for (const e of (recon && recon.positions) || []) for (const x of e.units) reconUnits.add(x);
   const hasRecon = u => chainOf(by, u.id).some(x => reconUnits.has(x));      // round 12 (DEC-CIN12-1): a unit with a reconstructed stop stands somewhere, not in a column at the edge
   const hasDay = u => !!(u.day_positions && u.day_positions.days.some(d => d.status === 'single')) || hasRecon(u);

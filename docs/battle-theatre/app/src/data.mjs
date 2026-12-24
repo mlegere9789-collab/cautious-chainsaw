@@ -1,7 +1,7 @@
 // Read-only loaders for the governance and environment files the page shows. Nothing here writes or modifies a source file.
 import { URLS } from './config.mjs';
 import { isoToMin, minOf } from './clock.mjs';
-import { applyDelegatedDefaults, roadConflictsToConflicts, newScenario, withDefault, scenarioText, scenarioIsDefault as isDefaultFor } from './scenario-defaults.mjs';
+import { applyDelegatedDefaults, roadConflictsToConflicts, newScenario, hasDefaults, scenarioText, scenarioIsDefault as isDefaultFor } from './scenario-defaults.mjs';
 
 const getJSON = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`); return r.json(); };
 const getLines = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`); return (await r.text()).split(/\r?\n/).filter(Boolean).map(l => JSON.parse(l)); };
@@ -96,9 +96,9 @@ export async function loadConflicts() {
   return out;
 }
 // the scenario the theatre opens on: every conflict on its delegated default (the plan's values when the defaults file is not there)
-export const DEFAULT_SCENARIO = (conflicts = []) => withDefault(conflicts).length ? newScenario(conflicts) : { id: 'pdf-recommended', label: 'PDF recommended, pending owner', choices: {} };
-export const scenarioIsDefault = (s, conflicts = []) => withDefault(conflicts).length ? isDefaultFor(s, conflicts) : Object.keys(s.choices || {}).length === 0;
-export const scenarioLabel = (s, conflicts = []) => withDefault(conflicts).length ? scenarioText(s, conflicts) : (Object.keys(s.choices || {}).length ? `Custom: ${Object.keys(s.choices).length} choice${Object.keys(s.choices).length > 1 ? 's' : ''} changed` : 'PDF recommended, pending owner');
+export const DEFAULT_SCENARIO = (conflicts = []) => hasDefaults(conflicts) ? newScenario(conflicts) : { id: 'pdf-recommended', label: 'PDF recommended, pending owner', choices: {} };
+export const scenarioIsDefault = (s, conflicts = []) => hasDefaults(conflicts) ? isDefaultFor(s, conflicts) : Object.keys(s.choices || {}).length === 0;
+export const scenarioLabel = (s, conflicts = []) => hasDefaults(conflicts) ? scenarioText(s, conflicts) : (Object.keys(s.choices || {}).length ? `Custom: ${Object.keys(s.choices).length} choice${Object.keys(s.choices).length > 1 ? 's' : ''} changed` : 'PDF recommended, pending owner');
 
 export const loadEnvironmentFiles = () => Promise.all([getJSON(URLS.env + 'ephemeris_1863.json'), getJSON(URLS.env + 'weather_timeline.json')]);
 export const loadBookmarks = () => getJSON(URLS.data + 'site-bookmarks.json');

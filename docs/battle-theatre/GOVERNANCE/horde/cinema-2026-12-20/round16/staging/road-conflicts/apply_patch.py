@@ -6,7 +6,8 @@ build-claim-placement.mjs, sibling-rule.mjs, q456_lib.mjs); this script writes o
     python3 -I apply_patch.py [--root DIR] --apply    1. history/positions/positions_D.jsonl: appends the four ledger rows (Pendleton OR27-2-R428 p. 349 and Brown OR27-2-R468 pp. 456-458, one per reserve battalion;
                                                          read on the held OCR and accepted by the reader of this round: fidelity_check passed_full_read, with the words of the read in fidelity_note)
                                                       2. app/data/claim-curation.json: adds the key `road_conflicts` (CF-ROAD-2C-RESERVE, CF-ROAD-2C-JONES; indent 1, CRLF, final CRLF)
-                                                      3. app/data/sibling-review.json: adds the key `own_route_formations` (us-cav-3d, us-cav-art: the rule never draws them from a sibling road)
+                                                      3. app/data/sibling-review.json: adds the keys `own_route_formations` (us-cav-3d, us-cav-art: the rule never draws them from a sibling road) and
+                                                         `nearest_formation_corroborated` (us-cav-1d: the one division whose single documented sub-formation record is corroborated by the division's own reports)
 Every step is idempotent (a second run says ALREADY) and refuses to write a file that does not serialise back to itself byte for byte (so no other line is rewritten). The derived files (placement-claims.json,
 claim-dispositions.json, sibling-approach.json, reconstructions.json, the audits, the notes) are rebuilt by the derived builders of freeze_apply.py step 7, not here."""
 import json, os, sys
@@ -69,11 +70,32 @@ def keyed(path, key, value, crlf_final):
 def main():
     jobs, rc = [], 0
     for path, (text, r) in [(LEDGER, ledger()),
-                            (CURATION, keyed(CURATION, 'road_conflicts', load('curation.road_conflicts.json'), True)),
-                            (REVIEW, keyed(REVIEW, 'own_route_formations', load('sibling-review.own_route_formations.json'), False))]:
+                            (CURATION, keyed(CURATION, 'road_conflicts', load('curation.road_conflicts.json'), True))]:
         rc = rc or r
         if text is not None:
             jobs.append((path, text))
+    keys = load('sibling-review.keys.json')                  # two keys of one file: the second reads what the first would write
+    raw = open(REVIEW, 'rb').read().decode('utf-8')
+    doc = json.loads(raw)
+    form = json.dumps(doc, indent=1, ensure_ascii=False).replace('\n', '\r\n')
+    if form != raw:
+        print('PROBLEM  sibling-review.json does not serialise back to itself (indent 1, CRLF): the script would rewrite other lines')
+        rc = 1
+    else:
+        changed = False
+        for k, v in keys.items():
+            if k in doc:
+                if doc[k] == v:
+                    print('ALREADY  sibling-review.json key %s' % k)
+                else:
+                    print('PROBLEM  sibling-review.json key %s exists and differs' % k)
+                    rc = 1
+            else:
+                doc[k] = v
+                changed = True
+                print('ADD      sibling-review.json key %s' % k)
+        if changed and not rc:
+            jobs.append((REVIEW, json.dumps(doc, indent=1, ensure_ascii=False).replace('\n', '\r\n')))
     if rc:
         print('NOT written')
         return 1

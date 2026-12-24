@@ -7,7 +7,7 @@
 //   node --test docs/battle-theatre/app/tests/cinema16-road-conflicts.test.mjs      (builds the layer a few times: about 1 minute)
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { buildProduct, unitDeps, unitBehaviours, conflictOptions, interactionGroups } from '../../../../tools/bt/gates/q456_lib.mjs';
-import { roadConflictsToConflicts, pdfChoices, defaultChoices, scenarioKind, currentKey, DELEGATED_KEY, PDF_KEY, DELEGATED_NOTE } from '../src/scenario-defaults.mjs';
+import { roadConflictsToConflicts, pdfChoices, defaultChoices, scenarioKind, currentKey, hasDefaults, DELEGATED_KEY, PDF_KEY, DELEGATED_NOTE } from '../src/scenario-defaults.mjs';
 import { ROAD_CONFLICT_LABEL } from '../src/history/placement.mjs';
 import { buildSibling } from '../tools/build-sibling-approach.mjs';
 import { loadRawFromDisk, terrainMeta } from '../tools/history-report.mjs';
@@ -16,7 +16,7 @@ import { isDocumentedAp } from '../tools/sibling-rule.mjs';
 
 const JONES = 'cs-2c-early-jones', CID = 'CF-ROAD-TEST-JONES';
 const fixture = () => ({
-  id: CID, topic: 'Road of approach of Jones’ battalion of artillery: the road of the division, or the York road as Brown prints it (test fixture)', units: [JONES], start: 'harrisburg-road', supersedes_block: true, register: 'EG-0947', decision: 'DEC-TEST-FIXTURE', note: 'fixture',
+  id: CID, topic: 'Road of approach of Jones’ battalion of artillery: the road of the division, or the York road as Brown prints it (test fixture)', units: [JONES], start: 'harrisburg-road', supersedes_block: true, register: 'EG-0947', decision: 'DEC-TEST-FIXTURE', class: 'weighted', class_why: 'the best-supported reading is the starting view and every other stays selectable (fixture)', note: 'fixture',
   readings: [
     { key: 'harrisburg-road', road: 'Harrisburg Road', label: 'the road of Early’s division (the Heidlersburg road)', basis: 'formations', from: ['cs-2c-early'], tier: 'plausible-procedural', why: 'Early, Hays and Hoke print the Heidlersburg road for the division; the battalion came up with it.',
       evidence: [{ unit: JONES, claim: 'PD-2c-early-jones-05', role: 'attachment', phrase: "with Early's division", phrase_in: 'quote' }] },
@@ -58,10 +58,12 @@ test('the product offers the conflict: the starting view is the delegated option
   assert.equal(c.options[0].delegated, true); assert.match(c.options[0].label, /Harrisburg Road/); assert.equal(c.options[0].tier, 'plausible-procedural'); assert.equal(c.delegated.note, DELEGATED_NOTE); assert.equal(c.status, 'DELEGATED_DEFAULT_REVERSIBLE');
   assert.ok(!c.options.some(o => o.key === PDF_KEY || o.key === 'range'), 'no PDF value and no "show every value" for a road: there is none in the plan, and two roads cannot both be the unit\'s path');
   assert.match(c.printed.values, /Harrisburg Road/); assert.match(c.printed.values, /York Pike/); assert.match(c.printed.values, /456-458/); assert.match(c.printed.values, /starting view/);
+  assert.equal(c.delegated.cls, 'weighted'); assert.match(c.delegated.clsWord, /^Weighted/); assert.match(c.delegated.clsWhy, /starting view/); assert.ok(c.delegated.panel.length > 50);
   assert.ok(c.delegated.positions.every(p => p.label && p.tier) && c.delegated.positions.some(p => p.stance === 'default' && /Harrisburg/.test(p.label)));
   // the "switch to the plan's values" control leaves a road conflict on its starting view (nothing else is its PDF value); a choice of another road is a custom view
   assert.deepEqual(pdfChoices(cs), { [CID]: DELEGATED_KEY }); assert.deepEqual(defaultChoices(cs), { [CID]: DELEGATED_KEY }); assert.equal(scenarioKind({ choices: pdfChoices(cs) }, cs).kind, 'delegated'); assert.equal(currentKey({ choices: {} }, c), DELEGATED_KEY);
   assert.equal(scenarioKind({ choices: { [CID]: 'york-pike' } }, cs).kind, 'custom');
+  assert.equal(hasDefaults(cs), false, 'a road conflict alone is not "the register\'s delegated defaults were read": without the defaults file the view still falls back to the plan\'s values, and says so'); assert.equal(hasDefaults([...cs, { id: 'C-004', delegated: { tier: 'documented' }, options: [] }]), true);
 });
 
 test('unitDeps lists the conflict for its unit and for no other, and the factorisation holds measured: every unit that changes with the conflict lists it (DEC-CIN14-1 pattern)', async () => {
@@ -92,6 +94,8 @@ test('NEGATIVE CONTROLS of the loader: every defect in a road conflict is refuse
   refused(mut(r => { r.readings[1].why_not_default = ''; }), /why this reading is not the starting view is required/);                                                       // a reading that does not say why it is not the starting view
   refused(mut(r => { r.readings[1].tier = 'documented'; }), /tier documented/);                                                                                              // a road reading is never "documented": the claim's tier is on the claim
   refused(mut(r => { r.id = 'C-999'; }), /CF-ROAD-/);
+  refused(mut(r => { r.class = 'settled'; }), /the class of the conflict/);                                                                                                  // a road conflict is weighted or irreducible, never settled
+  refused(mut(r => { delete r.class_why; }), /the class of the conflict/);
   refused(mut(r => { r.readings[1].evidence[0].identification = ''; }), /names its identification/);
   refused([fixture(), { ...fixture(), id: 'CF-ROAD-TEST-2' }], /is also in CF-ROAD-TEST-JONES/);                                                                           // one unit in two conflicts
   refused([fixture()], /may not be used/, raw => { raw.placementClaims.claims['PD-2c-early-jones-05'] = { ...raw.placementClaims.claims['PD-2c-early-jones-05'], verified: false }; });      // a claim the ledger reader did not confirm
@@ -100,7 +104,7 @@ test('NEGATIVE CONTROLS of the loader: every defect in a road conflict is refuse
 
 test('NO PLACE, NO MARKER: a unit with a road conflict but no place on the ground is not drawn (no invented place); with a place it is (the negative control)', () => {
   const NOPLACE = 'cs-2c-res-art-1vaartbn';
-  const rc = { id: 'CF-ROAD-TEST-NOPLACE', topic: 'Road of approach of a battalion that has no place on the loaded ground (test fixture)', units: [NOPLACE], start: 'chambersburg-pike', register: 'EG-0947', decision: 'DEC-TEST-FIXTURE', note: 'fixture',
+  const rc = { id: 'CF-ROAD-TEST-NOPLACE', topic: 'Road of approach of a battalion that has no place on the loaded ground (test fixture)', units: [NOPLACE], start: 'chambersburg-pike', register: 'EG-0947', decision: 'DEC-TEST-FIXTURE', class: 'weighted', class_why: 'the best-supported reading is the starting view and every other stays selectable (fixture)', note: 'fixture',
     readings: [{ key: 'chambersburg-pike', road: 'Chambersburg Pike', label: 'the road of Johnson’s division', basis: 'formations', from: ['cs-2c-johnson'], tier: 'plausible-procedural', why: 'Nicholls’ brigade and Andrews’ battalion are documented on it.' },
       { key: 'harrisburg-road', road: 'Harrisburg Road', label: 'the road of Early’s division', basis: 'formations', from: ['cs-2c-early'], tier: 'plausible-procedural', why: 'Early’s division is documented on it.', why_not_default: 'No report attaches the battalion to Early’s division (fixture).' }] };
   const L2 = layerOf(rawWith([rc])), u = L2.units.find(x => x.id === NOPLACE), p = L2.plans.get(NOPLACE);

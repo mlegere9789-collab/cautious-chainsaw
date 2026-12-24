@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Applies the test changes of the freeze (written in the rehearsal): freeze-tests.patch (the literal counts of tests/sibling.test.mjs, history.test.mjs, cinema12-reconstruction.test.mjs that the
-17 newly drawn units of Johnson's division change, with the reason beside each) and adds app/tests/cinema16-roads.test.mjs (the decisions of DEC-CIN16-ROUTES-1, -3 and DEC-CIN16-ROADS-1 as tests).
+17 newly drawn units of Johnson's division change, with the reason beside each) and adds app/tests/cinema16-roads.test.mjs (the decisions of DEC-CIN16-ROUTES-1, -3 and DEC-CIN16-ROADS-1 as tests) and app/tests/cinema16-road-conflicts-data.test.mjs (the data of the two road conflicts, DEC-CIN16-ENGINE-1).
     python3 -I apply_tests.py [--root DIR] [--apply]      dry run by default; idempotent (the patch is skipped when its reverse applies cleanly; the test file is compared byte for byte)"""
 import os, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -22,15 +22,16 @@ elif subprocess.run(['git', 'apply', '--check', '-R', '-p1', patch], cwd=ROOT, c
 else:
     print('ERROR    freeze-tests.patch applies neither forward nor in reverse: ' + fwd.stderr[:200].replace('\n', ' '))
     rc = 1
-src, dst = os.path.join(HERE, 'cinema16-roads.test.mjs'), os.path.join(ROOT, 'docs', 'battle-theatre', 'app', 'tests', 'cinema16-roads.test.mjs')
-if os.path.exists(dst) and open(dst, 'rb').read() == open(src, 'rb').read():
-    print('ALREADY  cinema16-roads.test.mjs')
-else:
-    print('ADD      cinema16-roads.test.mjs' if not os.path.exists(dst) else 'ERROR    cinema16-roads.test.mjs exists and differs')
-    rc = rc or (1 if os.path.exists(dst) else 0)
-    if APPLY and not os.path.exists(dst):
-        shutil.copyfile(src, dst)
-        print('WROTE    cinema16-roads.test.mjs')
+for name in ('cinema16-roads.test.mjs', 'cinema16-road-conflicts-data.test.mjs'):
+    src, dst = os.path.join(HERE, name), os.path.join(ROOT, 'docs', 'battle-theatre', 'app', 'tests', name)
+    if os.path.exists(dst) and open(dst, 'rb').read() == open(src, 'rb').read():
+        print('ALREADY  ' + name)
+    else:
+        print(('ADD      ' + name) if not os.path.exists(dst) else 'ERROR    ' + name + ' exists and differs')
+        rc = rc or (1 if os.path.exists(dst) else 0)
+        if APPLY and not os.path.exists(dst):
+            shutil.copyfile(src, dst)
+            print('WROTE    ' + name)
 if not APPLY and rc == 0:
     print('DRY RUN (use --apply)')
 sys.exit(rc)

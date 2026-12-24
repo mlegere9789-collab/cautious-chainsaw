@@ -20,7 +20,7 @@ test('the two conflicts are in the data with the decided starting views and read
   const r = RC[RESERVE], j = RC[JONES];
   assert.deepEqual(r.units, R2); assert.equal(r.start, 'chambersburg-pike'); assert.deepEqual(r.readings.map(x => [x.key, x.road]), [['chambersburg-pike', 'Chambersburg Pike'], ['harrisburg-road', 'Harrisburg Road'], ['carlisle-road', 'Carlisle Road']]);
   assert.deepEqual(j.units, [J1]); assert.equal(j.start, 'harrisburg-road'); assert.equal(j.supersedes_block, true); assert.deepEqual(j.readings.map(x => [x.key, x.road]), [['harrisburg-road', 'Harrisburg Road'], ['york-pike', 'York Pike']]);
-  for (const c of [r, j]) { assert.equal(c.register, 'EG-0947'); for (const x of c.readings) { assert.ok(['inferred', 'plausible-procedural'].includes(x.tier)); assert.ok(x.words.length >= 1, x.key); if (x.key !== c.start) assert.ok(x.why_not_default.length > 30, x.key); } }
+  for (const c of [r, j]) { assert.equal(c.class, 'weighted'); assert.ok(c.class_why.length > 30); assert.equal(c.register, 'EG-0947'); for (const x of c.readings) { assert.ok(['inferred', 'plausible-procedural'].includes(x.tier)); assert.ok(x.words.length >= 1, x.key); if (x.key !== c.start) assert.ok(x.why_not_default.length > 30, x.key); } }
   assert.equal(r.readings[0].tier, 'inferred'); assert.equal(j.readings[0].tier, 'plausible-procedural', 'the attachment of the battalion to the division road is modelled');
   assert.deepEqual(CUR.road_conflicts.map(x => x.id), [RESERVE, JONES], 'the data of the product is the curation table, rebuilt');
   assert.equal(CUR.approach_block.some(b => b.unit === J1), true, 'the block row stays in the data (listed on the card); the conflict supersedes it');

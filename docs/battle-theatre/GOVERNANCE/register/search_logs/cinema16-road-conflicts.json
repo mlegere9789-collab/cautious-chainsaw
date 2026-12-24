@@ -1,0 +1,30 @@
+[
+ {
+  "source_id": "OR-27-2",
+  "locator": "local OCR text tmp/library/or27/ (OR Ser. I vol. 27 part 2), searched with tools/bt/or27_find.py (normalised view: whitespace collapsed, line-end hyphens joined, running heads removed; case-insensitive regex /reserve battalions.{0,80}Johnson/ and --verify of the quotation), OR27-2-R428 (Pendleton) p. 349",
+  "date_searched": "2026-12-24",
+  "result": "found",
+  "note": "\"Andrews' battalion and the two reserve battalions, Second Corps, came up with Johnson's division on the Cashtown road, and proceeded to join the other troops of their corps on the left\" (verified: \"two reserve battalions, Second Corps, came up with Johnson's division on the Cashtown road\", part 2 offsets 1294154-1294257). Names a road for the two battalions; no hour, no place on the road."
+ },
+ {
+  "source_id": "OR-27-2",
+  "locator": "local OCR text tmp/library/or27/ (OR Ser. I vol. 27 part 2), tools/bt/or27_find.py regex /After Gettysburg was taken.{0,200}/ and --verify, OR27-2-R468 (Brown) p. ~456 (456-458, page interpolated)",
+  "date_searched": "2026-12-24",
+  "result": "found",
+  "note": "\"After Gettysburg was taken, Johnson's division, with Andrews' and tlie two reserve battalions, came up\" (verified, part 2 offsets 1695399-1695483; the OCR prints \"tlie\" for \"the\"). The attachment; no road. The same report prints \"Lieutenant-Colonel Jones' battalion, coming up on the York road with Early's division\" (PD-2c-early-jones-05, ledger row read earlier)."
+ },
+ {
+  "source_id": "OR-27-2",
+  "locator": "local OCR text tmp/library/or27/ (OR Ser. I vol. 27 part 2), tools/bt/or27_find.py regex /Cashtown turnpike/, OR27-2-R533 (Nelson) p. 605",
+  "date_searched": "2026-12-24",
+  "result": "found (a position, not an approach)",
+  "note": "\"keep my guns in readiness for action immediately in rear of heights overlooking the town, and about one-fourth of a mile to the left of the Cashtown turnpike\": where the battalion stood on 2 July, inside the field."
+ },
+ {
+  "source_id": "OR-27-2",
+  "locator": "the position ledgers history/positions/positions_D.jsonl and the Q06 sibling audit (app/data/sibling-approach.json) for the units cs-2c-res-art-1vaartbn, cs-2c-res-art-nelson, cs-2c-early-jones",
+  "date_searched": "2026-12-24",
+  "result": "negative (for a place the layer can reach)",
+  "note": "cs-2c-res-art-1vaartbn: no single-label day position and no stop; cs-2c-res-art-nelson: one single label (sheet J2, TM2-004) that DayPositions.fits refuses (outside the loaded ground or too close to its edge); the Cashtown turnpike is a road line (stopTest: place_is_a_road). A place for the two is the R16-5 reconstruction (research, not done)."
+ }
+]

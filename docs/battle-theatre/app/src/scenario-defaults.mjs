@@ -35,7 +35,9 @@ export function applyDelegatedDefaults(conflicts, file) {
 export const withDefault = conflicts => conflicts.filter(c => c.delegated);
 // round 16 (DEC-CIN16-ENGINE-1): a ROAD conflict (CF-ROAD-*, kind 'road') has no value in the plan: the PDF prints no road for these units, so nothing is "pending the owner" as the plan's value. Its starting view is a delegated choice
 // like the others; "the plan's recommended value" for it is the same starting view (`noPdfDefault`).
-export const pdfKeyOf = c => (c && c.noPdfDefault ? DELEGATED_KEY : PDF_KEY);
+// whether the delegated defaults of the REGISTER conflicts were read (a road conflict has its own starting view whether or not the defaults file is there: it does not make the plan's values a delegated view)
+export const hasDefaults = conflicts => conflicts.some(c => c.delegated && !c.noPdfDefault);
+export const pdfKeyOf = c = (c && c.noPdfDefault ? DELEGATED_KEY : PDF_KEY);
 export const defaultChoices = conflicts => Object.fromEntries(withDefault(conflicts).map(c => [c.id, DELEGATED_KEY]));
 export const pdfChoices = conflicts => Object.fromEntries(withDefault(conflicts).map(c => [c.id, pdfKeyOf(c)]));
 export const currentKey = (sc, c) => (sc.choices && sc.choices[c.id]) || pdfKeyOf(c);   // an absent choice is the plan's value (the weather conflicts have no delegated default)
@@ -77,6 +79,6 @@ export function roadConflictsToConflicts(rcs) {
   }
   applyDelegatedDefaults(out, { conflicts: D });
   // a road conflict has no class (window, range, gap): the panel reads its readings (road, tier, page and words) and the reason each is not the starting view from these two fields
-  for (const c of out) { c.noPdfDefault = true; c.options = c.options.filter(o => o.key !== PDF_KEY && o.key !== 'range'); c.delegated.positions = D[c.id].positions; c.delegated.panel = c.printed.values; }
+  for (const c of out) { c.noPdfDefault = true; c.options = c.options.filter(o => o.key !== PDF_KEY && o.key !== 'range'); c.delegated.positions = D[c.id].positions; c.delegated.panel = c.printed.values; const rc = rcs.find(r => r.id === c.id); c.delegated.cls = rc.class; c.delegated.clsWord = CLASS_WORD[rc.class] || rc.class; c.delegated.clsWhy = rc.class_why; }
   return out;
 }

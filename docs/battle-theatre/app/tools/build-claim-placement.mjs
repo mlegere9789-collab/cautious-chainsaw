@@ -211,7 +211,7 @@ export function buildClaims({ raw = { ...loadRawFromDisk(), siblingApproach: nul
       if (!phraseOk(e, c, `road_conflict ${r.id}`)) ok = false;
       if (!roadConflictUnits(r).includes(c.unit_id)) err(`claim ${e.claim} is the claim of ${c.unit_id}, not a unit of the conflict`);
     }
-    if (ok) roadConflicts.push({ id: r.id, topic: r.topic, units: r.units, start: r.start, ...(r.supersedes_block ? { supersedes_block: true } : {}), register: r.register, decision: r.decision, note: r.note || '', ...(r.added_in ? { added_in: r.added_in } : {}),
+    if (ok) roadConflicts.push({ id: r.id, topic: r.topic, units: r.units, start: r.start, ...(r.supersedes_block ? { supersedes_block: true } : {}), register: r.register, decision: r.decision, class: r.class, class_why: r.class_why, note: r.note || '', ...(r.added_in ? { added_in: r.added_in } : {}),
       readings: r.readings.map(rd => ({ key: rd.key, road: rd.road, label: rd.label, basis: rd.basis, tier: rd.tier, why: rd.why, ...(rd.why_not_default ? { why_not_default: rd.why_not_default } : {}), ...(rd.evidence ? { evidence: rd.evidence } : {}), ...(rd.from ? { from: rd.from } : {}), words: [] })) });
   }
   function roadConflictUnits(r) { return r.units || []; }
