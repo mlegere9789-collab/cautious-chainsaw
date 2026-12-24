@@ -3991,4 +3991,15 @@ Lines us-1c:0244-0248, 0401, 0765 re-read on the held scans at 300 dpi (Davis le
 
 ### DEC-SCANAPPLY2-G-FIX-PRINTEDCASE. us-12c:0198: value.weapons[0].printed follows the print's capital R
 - Position taken under the delegation (reversible): 'Enfield Rifles', as p. 177 prints in the speech; the quote already had it. Nothing else changed.
+
+## DEC-SCANAPPLY2-F-FIX (2026-12-24): fix pass on the batch-F lines of Haskell and Bruce after the second reader; delegated, reversible; NOT owner decisions
+
+Lines army-hq:0136, us-2c-2d3d:0354 (reader findings) and army-hq:0135, us-2c-1d:0265 (probe) re-read on the held scans at 300 dpi (Haskell Commandery printing pdf pages 100, 101, 86; Bruce pdf page 23). Record: fp7/fix/APPLIED-SA-F-FIX.{md,jsonl}, CHANGED-IDS-SA-F-FIX.json. Two findings reported, two confirmed on the print, none rejected.
+
+### DEC-SCANAPPLY2-F-FIX-HASKELLMARKS. The notes of the Haskell lines name every punctuation mark in which the held reprint's quote differs from the Commandery print
+- Position taken under the delegation (reversible): p. 84 prints 'asylums; and there they gathered in numbers, a great army: a mutilated'; the quote of army-hq:0136 (the reprint's text) has 'asylums, and there they gathered, in numbers a great army, a mutilated'. The note now names the four marks (semicolon/comma, added comma after 'gathered', dropped comma after 'numbers', colon/comma) and that no word differs. The same under-description was found by probe in army-hq:0135 (comma after 'surgeons' only in the reprint) and us-2c-1d:0265 (no comma after 'Corps' in the quote, the print has one); both notes now say so. Quotes, pages, tiers unchanged.
+- Basis: Law cl. 4, 7.
+
+### DEC-SCANAPPLY2-F-FIX-BRUCEEXCHANGE. us-2c-2d3d:0354 value.exchange states the text order, not a sequence with the orders of 2 September
+- Position taken under the delegation (reversible): Bruce p. 9 prints the exchange of muskets for Enfields 'soon afterwards' after the presentation of 30 August, in the paragraph before 'On September 2 we received orders'; it does not say the exchange came before the orders. value.exchange now says 'text order only' and that no date is printed. Quote, note, tier, page unchanged.
 - Basis: Law cl. 4.
