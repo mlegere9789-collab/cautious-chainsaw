@@ -1,7 +1,7 @@
 // Round 16 Phase B engine round (DEC-CIN16-ENGINE-1): the DATA of the two decided road conflicts (DEC-CIN16-ROADS-1, -2, -3) and what they do to the layer, on the tree the freeze writes. The mechanism is tested by
 // tests/cinema16-road-conflicts.test.mjs (fixtures, loader refusals); here the real rows are read against the held text, the starting views and labels, every alternative road, the cards, the nine cavalry units and unitDeps.
 //   CF-ROAD-2C-RESERVE  cs-2c-res-art-1vaartbn, cs-2c-res-art-nelson   starting view Chambersburg Pike (Pendleton OR27-2-R428 p. 349, claim tier documented), Harrisburg Road and Carlisle Road selectable
-//   CF-ROAD-2C-JONES    cs-2c-early-jones                              starting view Harrisburg Road (the division's road), York Pike selectable (Brown OR27-2-R468 pp. 456-458)
+//   CF-ROAD-2C-JONES    cs-2c-early-jones                              starting view Harrisburg Road (the division's road), York Pike selectable (Brown OR27-2-R468, printed p. 456 on the scan)
 //   node --test docs/battle-theatre/app/tests/cinema16-road-conflicts-data.test.mjs      (builds the layer a few times: about 1 minute)
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { buildProduct, unitDeps, unitBehaviours, conflictOptions, interactionGroups, buildScenarioSet } from '../../../../tools/bt/gates/q456_lib.mjs';
@@ -31,9 +31,9 @@ test('the Pendleton and Brown rows are read against the held text: the quotation
   const text = ['cu31924077728255_djvu.txt'].map(f => path.join(ROOT, 'tmp/library/or27', f)).filter(f => fs.existsSync(f)).map(f => norm(fs.readFileSync(f, 'utf8')))[0];
   for (const u of ['1vaartbn', 'nelson']) {
     const p = D[`PD-2c-res-art-${u}-02`], b = D[`PD-2c-res-art-${u}-03`];
-    for (const c of [p, b]) { assert.equal(c.unit_id, 'cs-2c-res-art-' + u); assert.equal(c.claim_support_verified, true); assert.equal(c.fidelity_check, 'passed_full_read'); assert.equal(c.tier, 'documented'); assert.ok(c.fidelity_note.length > 60); assert.ok(c.source.quote.trim().split(/\s+/).length < 15, 'a quote of under 15 words'); }
+    for (const c of [p, b]) { assert.equal(c.unit_id, 'cs-2c-res-art-' + u); assert.equal(c.claim_support_verified, true); assert.equal(c.fidelity_check, c === b ? 'corrected' : 'passed_full_read'); assert.equal(c.tier, 'documented'); assert.ok(c.fidelity_note.length > 60); assert.ok(c.source.quote.trim().split(/\s+/).length < 15, 'a quote of under 15 words'); }
     assert.equal(p.source.report_id, 'OR27-2-R428'); assert.equal(p.source.printed_page, '349'); assert.equal(p.source.interpolated, false); assert.match(p.source.quote, /two reserve battalions, Second Corps, came up with Johnson's division on the Cashtown road/);
-    assert.equal(b.source.report_id, 'OR27-2-R468'); assert.equal(b.source.printed_page, '456-458'); assert.equal(b.source.interpolated, true); assert.equal(b.ocr_uncertain, true); assert.equal(b.place.direction_or_road, null, 'Brown prints no road for the reserve battalions');
+    assert.equal(b.source.report_id, 'OR27-2-R468'); assert.equal(b.source.printed_page, '456'); assert.equal(b.source.interpolated, false); assert.equal(b.ocr_uncertain, true); assert.equal(b.place.direction_or_road, null, 'Brown prints no road for the reserve battalions');
     assert.equal(p.kind, 'arrival_road'); assert.equal(b.kind, 'movement');
     assert.ok(!/\bhour\b|\bat \d/.test(p.activity), 'no hour is claimed'); assert.equal(p.when.t_iso, null); assert.equal(b.when.t_iso, null);
     if (text) for (const c of [p, b]) assert.ok(text.includes(norm(c.source.quote)), `${c.claim_id}: the quotation is in the OR text`); else console.log('# the OR text (tmp/library/or27) is absent: the quotations were not re-found');

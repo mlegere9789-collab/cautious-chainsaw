@@ -3,8 +3,8 @@
 build-claim-placement.mjs, sibling-rule.mjs, q456_lib.mjs); this script writes only data:
 
     python3 -I apply_patch.py [--root DIR]            DRY RUN (default): what would be appended / merged; writes nothing
-    python3 -I apply_patch.py [--root DIR] --apply    1. history/positions/positions_D.jsonl: appends the four ledger rows (Pendleton OR27-2-R428 p. 349 and Brown OR27-2-R468 pp. 456-458, one per reserve battalion;
-                                                         read on the held OCR and accepted by the reader of this round: fidelity_check passed_full_read, with the words of the read in fidelity_note)
+    python3 -I apply_patch.py [--root DIR] --apply    1. history/positions/positions_D.jsonl: appends the four ledger rows (Pendleton OR27-2-R428 p. 349 and Brown OR27-2-R468 p. 456, one per reserve battalion;
+                                                         read on the held OCR and then on the scan (ledger-scan-read.jsonl): Pendleton passed_full_read, Brown corrected (page 456, not 456-458), with the words of the read in fidelity_note)
                                                       2. app/data/claim-curation.json: adds the key `road_conflicts` (CF-ROAD-2C-RESERVE, CF-ROAD-2C-JONES; indent 1, CRLF, final CRLF) and the two Pendleton claims to `approach_exclude`
                                                       3. app/data/approach-review.json: removes the `for_owner` row of PD-2c-early-jones-05 (Jones' battalion is no open gap: its road is CF-ROAD-2C-JONES)
                                                       4. app/data/sibling-review.json: adds the keys `own_route_formations` (us-cav-3d, us-cav-art: the rule never draws them from a sibling road) and
