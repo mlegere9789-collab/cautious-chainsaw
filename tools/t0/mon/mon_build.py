@@ -55,11 +55,20 @@ def main(argv=None):
         raise SystemExit('refusing to build into release/%s (the integrator\'s output); use a directory under tmp/' % a.train)
     cfg = copy.deepcopy(load_json(os.path.join(T0, 'trains.json')))
     registered = 'MON' in cfg.get('group_order', []) or 'MON' in cfg.get('optional_groups', [])
+    with_groups = [] if a.without_mon else ['MON']
     if not registered:
         cfg['optional_groups'] = list(cfg.get('optional_groups', [])) + ['MON']
+    else:
+        # DEC-REGRESS-7 (2026-12-24): MON is a registered group since R1d (trains.json group_order, first R1d), so --with MON is refused as "unknown optional group". For an earlier train the wrapper
+        # (in memory only, nothing is written back) moves the group's first train down to the train being built, which is what the selftest measures (MON on R1a, R1b, R1c).
+        with_groups = []
+        order = cfg.get('train_order', [])
+        g = (cfg.get('groups') or {}).get('MON')
+        if g and not a.without_mon and a.train in order and g.get('first') in order and order.index(g['first']) > order.index(a.train):
+            g['first'] = a.train
     scratch = os.path.join(os.path.dirname(out_abs), '_mon-patches-' + a.train)
     stage_patches(scratch, with_mon=not a.without_mon)
-    ns = argparse.Namespace(train=a.train, all=False, out=a.out, with_groups=([] if a.without_mon else ['MON']), record=False, no_gate=a.no_gate,
+    ns = argparse.Namespace(train=a.train, all=False, out=a.out, with_groups=with_groups, record=False, no_gate=a.no_gate,
                             keep_failed=True, order='fixed', dump_stage=None, legacy=None, base_dir=None, base_lock=None, patches=scratch, overlay=None,
                             ledger=None, config_hook=None)
     try:

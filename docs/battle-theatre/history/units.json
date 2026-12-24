@@ -52,9 +52,9 @@
    "table_sha256": "0ff0fc97db9fbbbd2401d1089280ee04299d91fb03b06cbb2f910c19850fe47a",
    "counts": {
     "commanders": 632,
-    "strength_adopted": 119,
+    "strength_adopted": 118,
     "strength_conflict": 33,
-    "strength_bound_only": 2,
+    "strength_bound_only": 3,
     "strength_no_eligible_figure": 13,
     "strength_no_documented_range": 38
    },
@@ -1676,9 +1676,7 @@
         "why_not": "an engagement figure dated before the battle (1863-06-29): another engagement"
        },
        "1863-07-01": {
-        "eligible": true,
-        "hedge": "approximate",
-        "hedge_word": "about"
+        "eligible": true
        }
       }
      }
@@ -16232,7 +16230,7 @@
     "min": 350,
     "max": 350,
     "tier": "documented",
-    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); officers and men; as of 1863-07-01/1863-07-03; 1 line (ME-S023); range 350 to 350 on 1863-07-01/1863-07-03. Stated with a hedge: \"about\" (approximate, not an exact count). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); officers and men; as of 1863-07-01/1863-07-03; 1 line (ME-S023); range 350 to 350 on 1863-07-01/1863-07-03. Stated with a hedge: \"about three hundred and fifty\" (approximate, not an exact count). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
      "ME-GB-1898"
     ],
@@ -16274,7 +16272,7 @@
     "hedge": {
      "kind": "approximate",
      "word": "about",
-     "text": "about"
+     "text": "about three hundred and fifty"
     }
    }
   },
@@ -16680,7 +16678,7 @@
     "min": 200,
     "max": 200,
     "tier": "documented",
-    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); officers and men; as of 1863-07-02; 1 line (ME-S026); range 200 to 200 on 1863-07-02. Stated with a hedge: \"about\" (approximate, not an exact count). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "basis": "documented: an estimate or round figure given in a report (\"about\", \"less than\"); officers and men; as of 1863-07-02; 1 line (ME-S026); range 200 to 200 on 1863-07-02. Stated with a hedge: \"about two hundred officers and men\" (approximate, not an exact count). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
     "sources": [
      "ME-GB-1898"
     ],
@@ -16722,7 +16720,7 @@
     "hedge": {
      "kind": "approximate",
      "word": "about",
-     "text": "about"
+     "text": "about two hundred officers and men"
     }
    }
   },
@@ -22551,12 +22549,20 @@
     }
    ],
    "strength_verified": {
-    "status": "adopted",
-    "basis_key": "taken_into_action|enlisted_only",
-    "min": 255,
-    "max": 255,
+    "status": "bound_only",
+    "flag": "bound_only",
     "tier": "documented",
-    "basis": "documented: the report says the unit went into action with N; enlisted only; as of 1863-07-01/1863-07-03; 1 line (OR27-1-R308); range 255 to 255 on 1863-07-01/1863-07-03. Muskets / rank and file only: no officers figure is documented, so the total drawn is the muskets figure (the officers are not counted). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "default": null,
+    "bound": {
+     "kind": "upper",
+     "value": 255,
+     "hedge": "less than 50",
+     "basis_key": "taken_into_action|enlisted_only",
+     "as_of": "1863-07-01/1863-07-03",
+     "low": 255,
+     "low_note": "the table line gives a low end (arithmetic of the same passage, not printed)"
+    },
+    "basis": "documented bound, not a count: the report says \"less than 50\" (taken_into_action|enlisted_only on 1863-07-01/1863-07-03). The figure drawn stays the procedural share, clamped to the bound (at most 255, and at least 255, the table line's low end).",
     "sources": [
      "OR27-1"
     ],
@@ -22585,15 +22591,14 @@
       },
       "by_as_of_status": {
        "1863-07-01/1863-07-03": {
-        "eligible": true
+        "eligible": true,
+        "hedge": "upper",
+        "hedge_word": "less than"
        }
       }
      }
     ],
-    "figure_kind": "muskets",
-    "exact": true,
-    "as_of": "1863-07-01/1863-07-03",
-    "officers_documented": false
+    "note": "only bounds are eligible for this unit: no figure is adopted; the share is clamped to the upper bound 255 and the unit is flagged"
    }
   },
   {

@@ -1312,6 +1312,18 @@
    "ref": "docs/battle-theatre/app/data/conflict-defaults.json (C-046)",
    "must_change": false,
    "note": "Integrated 2026-11-24: the file carries 'Dead, by army: Union 3,155 killed to 5,291 with died of wounds; Confederate 2,592 killed to 7,000+ buried' (class irreducible, tier documented, no single instant drawn); the first delegated default stays as previous_default and a selectable scenario; the plan's value and every position stay selectable."
+  },
+  {
+   "kind": "doc",
+   "ref": "docs/battle-theatre/GOVERNANCE/register/EG-0982.md",
+   "must_change": true,
+   "note": "read 2026-12-24 (regression triage, DEC-REGRESS-2): says C-046 and C-047 have fewer than two selectable values; the resolutions now carry 18 positions for C-046 (its default is a range over four of them) and 37 for C-047 (its default is an unresolved set of seven), all selectable. The statement is stale; a dated update line is owed (the register entry is not edited by this triage)."
+  },
+  {
+   "kind": "doc",
+   "ref": "docs/battle-theatre/GOVERNANCE/register/EG-TL-T2-176.md",
+   "must_change": false,
+   "note": "read 2026-12-24 (regression triage, DEC-REGRESS-2): the entry names C-046 only as the library folder of a source text its gap search read (tmp/library/conflicts/C-046/...); it states no value of C-046; nothing in it changes."
   }
  ],
  "failed_searches": [

@@ -157,7 +157,9 @@ export const RULES = [
     fix: 'Write H:MM AM/PM with a space ("4:30 PM"), or "about 4:30 PM" when approximate.',
     find: (t) => [
       ...rx(/\b\d{1,2}:\d{2}\s?(?:[AaPp]\.[Mm]\.?|[AaPp][Mm])\b/g, t, (m) => (/^\d{1,2}:\d{2}[ \u00a0](?:AM|PM)$/.test(m[0]) ? null : { index: m.index, length: m[0].length })),
-      ...rx(/\b\d{1,2}\s?(?:am|pm|a\.m\.|p\.m\.)(?![A-Za-z])/g, t),
+      ...rx(/(?<![:\d])\b\d{1,2}\s?(?:am|pm|a\.m\.|p\.m\.)(?![A-Za-z])/g, t),      // not the minutes of "4:30pm": that clock is one finding, the one above (VER-LINT-02)
+      // a 24-hour clock ("16:30"): STYLEGUIDE section 2 says a clock is never written that way (VER-LINT-01); hours 13 to 23 only, so "10:30" and ratios such as "3:00" are not touched
+      ...rx(/(?<![\d:.])(?:1[3-9]|2[0-3]):[0-5]\d(?![\d:])(?!\s?(?:[AaPp]\.?[Mm]\b))/g, t),
     ],
   },
   {
@@ -193,7 +195,7 @@ export const RULES = [
     title: 'First person plural ("we", "our", "us")',
     why: 'There is no team. UI and legal copy are neutral ("this site"); only About, Corrections and FAQ may have a person speak, in the singular.',
     fix: 'Rewrite in the neutral voice, or use "I" on the three pages where the owner speaks.',
-    find: (t) => rx(/\b(?:we|We|our|Our|ours|us)\b|\b[Ww]e['\u2019](?:re|ve|ll|d)\b/g, withoutQuotations(t)),
+    find: (t) => rx(/\b(?:we|We|our|ours|us)\b|\bOur\b(?! (?:Lady|Savior|Saviour|Father|Mother|Lord|Redeemer)\b)|\b[Ww]e['\u2019](?:re|ve|ll|d)\b/g, withoutQuotations(t)),      // a church name ("Our Lady of Sorrows") is a proper name, not first-person plural (VER-LINT-04)
   },
   {
     id: 'HEDGE', sev: 'W', guide: '6.2', kinds: PROSE,

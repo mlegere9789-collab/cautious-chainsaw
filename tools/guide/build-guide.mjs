@@ -39,8 +39,10 @@ export function buildHtml({ featuresPath = path.join(REPO, 'tools', 'guide', 'fe
   const facts = readJson('data-src/build/facts.json');
   const cfg = readJson('tools/copy/trust-config.json');
   const anchorsFile = readJson('data-src/time/time_anchors.json');
-  const anchors = { total: anchorsFile.anchors.length, proposed: anchorsFile.anchors.filter((a) => a.state === 'proposed').length };
-  if (anchors.proposed !== anchors.total) throw new Error('a time anchor is no longer in state proposed: the guide text about the clock must be rewritten');
+  const states = (st) => anchorsFile.anchors.filter((a) => a.state === st).length;
+  const anchors = { total: anchorsFile.anchors.length, proposed: states('proposed'), reviewed: states('reviewed'), contested: states('contested'), signed: states('signed') };
+  // DEC-REGRESS-3 (2026-12-24; request main-site-copy-suite-anchor-states): stop only when an anchor is signed or a decision on file names a person (the toolchain adjudication ADJ-* is not a sign-off)
+  if (anchors.signed || anchorsFile.anchors.some((a) => a.decision && !/^ADJ-\d{4}-\d{2}-\d{2}$/.test(String(a.decision)))) throw new Error('a time anchor is signed or carries a decision by a named person: the guide text about the clock must be rewritten');
   const nav = extractNav({ root: REPO, train: 'R1c' });
   const guide = buildGuide({ features, facts, cfg, nav, anchors });
   const base = { guide, paper, publish, release: features.release.train, author: 'Mike Legere', description: 'How to use the Gettysburg Interactive Map: keys and gestures, the pages in the menu, share links, the clock, known differences and accessibility, for release R1c.' };

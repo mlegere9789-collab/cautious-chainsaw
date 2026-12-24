@@ -73,16 +73,20 @@ test('tripwire: recorded sounds. Nothing in the shell loads them today; when a m
 // Files of a shipped folder that no page loads are left out (EXCLUDE: audio3d and fx3d hold files that only tools read; app/data/anim3d is not named by any module at all, so nothing ships it).
 // The evidence is twofold: the real run (tools/bt/verify_staging.mjs) never asked for them, and this test: no shipped module names one outside a comment. The day a module does,
 // this fails and says which: take the entry out of EXCLUDE (the file then ships again) and run the real run.
+const code0 = (root, f) => stripComments(fs.readFileSync(path.join(root, f), 'utf8'));
 const stripComments = src => src.replace(/\/\*[\s\S]*?\*\//g, '').split('\n').map(l => l.replace(/(^|[^:'"`\w])\/\/.*$/, '$1')).join('\n');
 test('left out: no page loads the files of EXCLUDE; no shipped module names one outside a comment; MANIFEST.json lists the entries the build left files out of; nothing of anim3d data ships', () => {
   const names = EXCLUDE.map(e => (typeof e === 'string' ? e : e.path)), all = new Set(distFiles(A.out)), m = JSON.parse(fs.readFileSync(path.join(A.out, 'MANIFEST.json'), 'utf8'));
   for (const f of all) assert.ok(!names.some(n => f === n || f.startsWith(n + '/')), 'a left-out file is in the build: ' + f);
-  assert.ok(![...all].some(f => f.startsWith('app/data/anim3d/')), 'no animation catalogue file ships: no module names one');
+  // the animation catalogue ships only where a module names a file: the About panel's "Marks on the scene" (app/src/ui/scene-marks.mjs) reads anim3d/clips.json, so that one file ships; the other six stay out
+  const animShipped = [...all].filter(f => f.startsWith('app/data/anim3d/')).sort();
+  assert.deepEqual(animShipped, ['app/data/anim3d/clips.json'], 'only the animation catalogue file that a shipped module names ships');
+  assert.match(code0(A.out, 'app/src/ui/scene-marks.mjs'), /anim3d\/clips\.json/, 'a shipped module names anim3d/clips.json');
   const codeFiles = [...all].filter(f => /\.(mjs|js|html)$/.test(f)), code = codeFiles.map(f => [f, stripComments(fs.readFileSync(path.join(A.out, f), 'utf8'))]);
   const isDir = n => { const abs = path.join(BT, n); return fs.existsSync(abs) && fs.statSync(abs).isDirectory(); };
   // a FOLDER of EXCLUDE (rosters/data2/qa) is looked for by its path (a string that names data2/qa or something under it), never by the names of its children: 'pages' or 'stats.json' are words that code uses for other things
   for (const n of names.filter(isDir)) { const tail = n.split('/').slice(-2).join('/').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), re = new RegExp('([\'"`])[^\'"`\\n]*' + tail + '(?:/[^\'"`\\n]*)?\\1'), hit = code.filter(([, x]) => re.test(x)).map(([f]) => f); assert.deepEqual(hit, [], `${n} is a work folder that the build never ships, but ${hit.join(', ')} names it as a string outside a comment: the page must not load from it (a summary of its content is a small file made elsewhere, e.g. app/roster/data/)`); }
-  const candidates = [...names.filter(n => !isDir(n)), ...fs.readdirSync(path.join(BT, 'app/data/anim3d')).map(x => 'app/data/anim3d/' + x)];
+  const candidates = [...names.filter(n => !isDir(n)), ...fs.readdirSync(path.join(BT, 'app/data/anim3d')).map(x => 'app/data/anim3d/' + x).filter(n => !all.has(n))];      // the one anim3d file that ships is named on purpose (asserted above)
   // a loader passes the whole name as a string ('params.json', URLS.data + 'fx3d/GAPS.json'); prose that mentions a file of the same name (figures3d/TIERS.json in a tier table) is not a load
   for (const n of candidates) { const b = path.basename(n).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), re = new RegExp('([\'"`])(?:[\\w./-]*/)?' + b + '\\1'), hit = code.filter(([, s]) => re.test(s)).map(([f]) => f); assert.deepEqual(hit, [], `${n} is left out of the build but ${hit.join(', ')} names it as a string outside a comment: take it out of EXCLUDE and run the real run`); }
   // an entry is listed when some route reached it (the audio3d and fx3d files are reached through the folders that ship whole); a work folder that no route reaches has nothing to leave out and is not listed
@@ -542,6 +546,20 @@ test('fixture: the index page transform refuses a page it does not recognise', (
 // =============================================================== part 3: the copy audit opens gzip files; the publication filter for the maker members of data files
 const gz = text => zlib.gzipSync(Buffer.from(text));
 const auditOf = files => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'btaud-')); try { for (const [rel, body] of Object.entries(files)) { const p = path.join(d, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, body); } return audit(d); } finally { fs.rmSync(d, { recursive: true, force: true }); } };
+test('copy audit (DEC-REGRESS-1): the OCR token AI inside the name field of a roster row or one normalised name is data; anywhere else it is still a hit', () => {
+  const R = 'rosters/data2/union/pa/114th-pennsylvania-infantry.jsonl.gz', F = R.replace('.jsonl.gz', '.flags.json.gz'), header = '{"f":"roster2/2","u":"u-pa-114th","army":"union","st":"pa","name":"114th Pennsylvania Infantry","n":3}';
+  const ok = ['[22,"Heury AI. Eddy","","Aug. 17, \'61",3]', '[22,"Piiillips. Johu AI...","...do,","Sept. 22, \'63.",1316]', '[17,"Hays, John AI",".do.","Aug. 2, \'62",1288]', '[98,"AI\'Vev, James","...do","Mar. 12, \'64",25]', '[40,"Walker, Jesse AI.","","e. June 18th, \'61.",22]'];
+  assert.deepEqual(auditOf({ [R]: gz([header, ...ok, ''].join('\n')) }), [], 'the five shapes of the real files');
+  const bad = { 'in the remarks': '[22,"Eddy, Henry","","AI wrote this line",3]', 'a statement in the name field': '[22,"Smith, built with AI","","Co. A",3]', 'in the rank field': '[22,"Smith, John","AI","Co. A",3]', 'the word after a name': '[22,"Smith, John","","Co. A ; AI.",3]' };
+  for (const [what, row] of Object.entries(bad)) { const h = auditOf({ [R]: gz([header, row, ''].join('\n')) }); assert.equal(h.length, 1, what + ': ' + JSON.stringify(h)); assert.equal(h[0].line, 2); }
+  assert.equal(auditOf({ [R]: gz('{"f":"roster2/2","name":"AI unit","n":3}\n' + ok[0] + '\n') }).length, 1, 'the header line of a file is not a name field');
+  assert.equal(auditOf({ 'app/data/other.jsonl.gz': gz(ok[0] + '\n') }).length, 1, 'only rosters/data2 has the allowance');
+  assert.equal(auditOf({ 'rosters/data2/INDEX.json': '{"about": "A unit entry says AI. Eddy"}' }).length, 1, 'an index file is not a roster file');
+  const flags = names => JSON.stringify({ f: 'roster2-flags/1', u: 'u-pa-114th', n: 3, normalised_names: names, head_kinds: {} });
+  assert.deepEqual(auditOf({ [F]: gz(flags(['Heury AI. Eddy', 'Jesse AI. Walker', 'John AI'])) }), []);
+  assert.equal(auditOf({ [F]: gz(flags(['Heury Eddy', 'built with AI'])) }).length, 1, 'a statement in the list is a hit');
+  assert.equal(auditOf({ [F]: gz(JSON.stringify({ f: 'roster2-flags/1', about: 'AI. Eddy', normalised_names: ['A B'] })) }).length, 1, 'the other fields of a flag file stay in scope');
+});
 test('copy audit: a gzip file is opened and its text audited like any other file', () => {
   const h = auditOf({ 'notes/a.txt.gz': gz('plain history\nbuilt by Claude\nmore plain text\n') }); assert.equal(h.length, 1); assert.equal(h[0].line, 2); assert.equal(h[0].gzip, true); assert.match(h[0].match, /claude/i);
   assert.equal(auditOf({ 'notes/a.txt.gz': gz('the 20th Maine held the left of the line\n') }).length, 0);

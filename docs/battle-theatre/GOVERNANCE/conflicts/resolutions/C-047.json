@@ -2274,6 +2274,24 @@
    "ref": "docs/battle-theatre/app/data/conflict-defaults.json (C-047)",
    "must_change": false,
    "note": "Integrated 2026-11-24: the file carries 'Side by side: Union 83,289-100,000+ men, 23,049 lost; Confederate 62,000-75,992 men, 20,451-28,063 lost' (class irreducible, tier inferred, no single instant drawn); the first delegated default stays as previous_default and a selectable scenario; the plan's value and every position stay selectable."
+  },
+  {
+   "kind": "doc",
+   "ref": "docs/battle-theatre/GOVERNANCE/register/EG-0982.md",
+   "must_change": true,
+   "note": "read 2026-12-24 (regression triage, DEC-REGRESS-2): says C-046 and C-047 have fewer than two selectable values; the resolutions now carry 18 positions for C-046 (its default is a range over four of them) and 37 for C-047 (its default is an unresolved set of seven), all selectable. The statement is stale; a dated update line is owed (the register entry is not edited by this triage)."
+  },
+  {
+   "kind": "doc",
+   "ref": "docs/battle-theatre/GOVERNANCE/decision_log.md DEC-Q14",
+   "must_change": false,
+   "note": "read 2026-12-24 (regression triage, DEC-REGRESS-2): the Q14 result line lists the conflict among those whose support claims in the claim ledger got their spans again (a ledger repair); no value, tier or support was changed; nothing changes."
+  },
+  {
+   "kind": "doc",
+   "ref": "docs/battle-theatre/GOVERNANCE/decision_log.md DEC-Q23",
+   "must_change": false,
+   "note": "read 2026-12-24 (regression triage, DEC-REGRESS-2): the context line of the road-scenario decision names C-001..C-047 only as the id range of the PDF's defaults (times and numbers); it states no value of this conflict; nothing changes."
   }
  ],
  "failed_searches": [

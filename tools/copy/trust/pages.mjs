@@ -84,7 +84,7 @@ export function buildPages({ I, cfg, publish }) {
 <p class="bio"${src('docs/content/APPROVED-BIO.md', 'docs/decisions/OWNER-DECISIONS-2026-10-04.md#creator-bio-approved')}>${esc(typo(I.bio)).replace(I.publicContact, `<a href="mailto:${I.publicContact}">${I.publicContact}</a>`)}</p>
 <p>Historian reviewer: ${owner('creator.reviewer', 'the name and credit of the historian who reviews the reconstruction, or the words “none yet”')}</p>
 <h2 id="check">How to check it</h2>
-<p>Nothing on this site asks to be taken on trust. These pages show what the map rests on and how to challenge it.</p>
+<p>These pages show what the map rests on and how to challenge it.</p>
 <ul>
 <li><a href="sources.html">Sources and Methods</a>: what the data holds, which works it names, where the sources disagree.</li>
 <li><a href="standard-of-care.html">Standard of Care</a>: eight commitments the project is working toward, and which of them hold today.</li>
@@ -144,11 +144,11 @@ ${table({ caption: 'What the data files of the map hold (data version ' + esc(I.
 <p data-source="docs/plan/FINAL/11-copy-docs-content.md#9-works">Two of the nine are primary sources: the Official Records and Alexander’s recollections (in a 1989 edition). The others are modern books. The Help dialog does not say which work supports which statement; that link is not yet recorded in the data.</p>
 <h2 id="kinds">Documented, derived, contested, unknown</h2>
 ${table({ caption: 'Examples of each kind of statement in the map today', headers: ['Label', 'Example', 'Why it has that label'], rows: [
-  [`<span class="badge">Documented</span>`, `<span${src('data-src/authorities/authorities.json#casualties.union')}>The Union total of ${num(cas.unionAuthorities[0].total)} in the Official Records return of casualties.</span>`, 'A figure printed in a named source. The page in the scan is still to be confirmed.'],
+  [`<span class="badge">Documented</span>`, `<span${src('data-src/authorities/authorities.json#casualties.union')}>The Union total of ${num(cas.unionAuthorities[0].total)} in the Official Records return of casualties.</span>`, 'A figure printed in a named source, with its page and scan: the recapitulation of the revised Return of Casualties, Official Records vol. 27 part 1, p. 187, read on the page image, with the columns adding up (the ledger of this project records it).'],
   [`<span class="badge">Computed</span>`, `<span${src(F + '#casualties.site_figures_measured')}>The dashboard total of ${num(cas.engagementPeriods.total)}.</span>`, `It is the sum of each corps’ engagement periods: ${num(cas.engagementPeriods.union)} Union and ${num(cas.engagementPeriods.confederate)} Confederate.`],
   [`<span class="badge">Modelled</span>`, 'The strength curves of the Casualty Dashboard.', 'The page says they are modelled from each corps’ recorded engagement periods and show when losses concentrated, not observed strength.'],
   [`<span class="badge">Contested</span>`, `<span${src('data-src/authorities/authorities.json#casualties.confederate')}>The Confederate total: ${cas.confederateAuthorities.map((v) => num(v.total)).join(', ')}.</span>`, 'The sources listed in the data disagree, and none has been chosen.'],
-  [`<span class="badge">Unknown</span>`, `<span${src('data-src/time/time_anchors.json#anchors')}>The exact clock time of most moments.</span>`, `All ${timeInfo.total} proposed time anchors are unreviewed, and ${timeInfo.needDecision} of them are marked as needing a historian’s decision.`],
+  [`<span class="badge">Unknown</span>`, `<span${src('data-src/time/time_anchors.json#anchors')}>The exact clock time of most moments.</span>`, `None of the ${timeInfo.total} time anchors has been signed by a historian: ${timeInfo.reviewed} were re-examined against the sources and are marked reviewed, ${timeInfo.contested} are contested where the sources disagree, ${timeInfo.proposed} are only proposed, and ${timeInfo.needDecision} of them are marked as needing a historian’s decision.`],
 ] })}
 <h2 id="ladder">Casualty figures: who said what</h2>
 <p${src('docs/content/STYLEGUIDE.md#6')}>Casualties are men killed, wounded, and captured or missing, added together. The data holds more than one total, and the site has not yet decided which to headline. The figures below are listed with the source and what is known about each; none is chosen.</p>
@@ -172,7 +172,7 @@ ${table({ caption: 'Combined totals computed from the site’s own data files', 
 <h3>How the clock works</h3>
 <ul>
 <li${src(F + '#ticks.time_model')}>The map has ${n('ticks.total')} moments. The data files declare that each moment is five minutes; an audit measured that declaration as wrong, so this project’s facts file carries no step length.</li>
-<li${src('data-src/time/time_anchors.json#anchors', 'docs/editorial/sign-off-states.md')}>A proposed clock ties the moments to ${timeInfo.total} anchors. All ${timeInfo.total} are in the state “proposed”: not reviewed, confirmed or signed by a historian. ${timeInfo.needDecision} are marked as needing a decision.</li>
+<li${src('data-src/time/time_anchors.json#anchors', 'docs/editorial/sign-off-states.md')}>A proposed clock ties the moments to ${timeInfo.total} anchors. None is confirmed or signed by a historian: ${timeInfo.reviewed} are marked reviewed (re-examined against the sources, not checked by a historian), ${timeInfo.contested} contested and ${timeInfo.proposed} proposed. ${timeInfo.needDecision} are marked as needing a decision.</li>
 <li${src(NOTES)}>The release R1c notes record that clock labels are hours off in places, and that release changes only the date.</li>
 <li>Times are approximate. Sources disagree by half an hour or more, and the map plays as a time-lapse.</li>
 </ul>
@@ -192,7 +192,7 @@ ${table({ caption: 'The Gettysburg Sources v2 register', captionSrc: [REG + '#me
   ['Entries waiting for a human decision', `<span${src(REG + '#entries')}>${num(reg.needsHuman)}</span>`],
 ] })}
 <p${src(REG + '#entries')}>${(((reg.orReports + reg.orPages) / reg.entries) * 100).toFixed(1)}% of the list is the Official Records, which the project’s own text index already holds. Those entries add an independent index and links, not new text.</p>
-<p${src(QC, 'docs/historian/CORPUS.md')}>The project’s text index of Official Records volume 27 holds 588 of the 589 numbered reports and 8,232 citable passages. It is built and tested and is not part of the live site.</p>
+<p${src(QC, 'docs/historian/CORPUS.md')}>The project’s text index of Official Records volume 27 holds 588 of the 589 numbered reports and ${I.corpusPassages} citable passages. It is built and tested and is not part of the live site.</p>
 <p${src(QC)}>The review report found that 1,940 of 2,046 links in the list go to two hosts that refuse automated clients (94.8%). Those links were not opened; they were checked only by shape against the Internet Archive scans.</p>
 <h2 id="limits">Limits of this page</h2>
 <ul>
@@ -211,14 +211,14 @@ ${table({ caption: 'The Gettysburg Sources v2 register', captionSrc: [REG + '#me
     { n: 2, lead: 'Every quotation has a receipt.', rest: 'The page, the scan, the highlight.', status: 'no',
       today: 'Story records carry no citation field: each story file lists the works it drew on once, at file level, with no page. The plan records zero citations in the Historian today. A text index of the Official Records, with page and scan citations on every passage, is built and tested and not live.', src: ['docs/plan/FINAL/00-README.md', 'docs/historian/CORPUS.md', 'baseline/dist/data/vignettes_part1.json'], need: 'The index live, its citations checked against the scans, and every quotation in a story linked to its page.' },
     { n: 3, lead: 'Every model is labelled.', rest: 'Documented, measured, computed, modelled, contested or unknown.', status: 'part',
-      today: 'Several pages carry a plain-language note: the Casualty Dashboard says its curves are modelled, the What-If Sandbox says it is not history, and Aftermath says it is an overview. The six labels themselves are not shown anywhere on the map.', src: ['tools/t0/patches/PG-core.json', PITCH + '#six-evidence-badges'], need: 'The six labels on every card, number and answer.' },
+      today: 'Several pages carry a plain-language note: in release R1c the Casualty Dashboard says its curves are modelled, the What-If Sandbox says it is not history, and Aftermath says it is an overview. The six labels themselves are not shown anywhere on the map.', src: ['tools/t0/patches/PG-core.json', PITCH + '#six-evidence-badges'], need: 'The six labels on every card, number and answer.' },
     { n: 4, lead: 'Every disagreement is shown.', rest: 'Nothing is quietly averaged or hidden.', status: 'no',
       today: `The Terms say discrepancies are noted rather than silently resolved, yet the Casualty Dashboard shows one casualty total although the data holds three. The Sources and Methods page shows the disagreements it can compute: casualty figures and the time anchors.`, src: ['baseline/dist/terms.html', F + '#casualties.site_figures_measured'], need: 'A register of disagreements with every value, its source and the reason one is shown first.' },
     { n: 5, lead: 'Every person named is sourced, and every unknown is honoured.', rest: 'The dead are named, and the page says how many cannot be.', status: 'no',
       today: `The site lists regiments, not individual soldiers. Of ${num(I.quality.provenance.records)} data records, ${num(I.quality.provenance.with_source_string)} carry a source string.`, src: ['data-src/build/data-quality-report.json#provenance'], need: 'A source on every named person and a count of the unknown.' },
     { n: 6, lead: 'Every date is a range when it is one.', rest: 'Photographs, reports and newspapers are never made more precise than their evidence.', status: 'no',
-      today: `Moments print as clock times. All ${timeInfo.total} proposed time anchors are unreviewed, and release R1c notes record that clock labels are hours off in places.`, src: ['data-src/time/time_anchors.json#anchors', NOTES], need: 'Times shown as “about”, ranges where sources disagree, and a historian’s signed decision behind any exact time.' },
-    { n: 7, lead: 'Every correction is logged,', rest: 'publicly, with a date and a reason.', status: 'no',
+      today: `Moments print as clock times. None of the ${timeInfo.total} time anchors has been signed by a historian, and release R1c notes record that clock labels are hours off in places.`, src: ['data-src/time/time_anchors.json#anchors', NOTES], need: 'Times shown as “about”, ranges where sources disagree, and a historian’s signed decision behind any exact time.' },
+    { n: 7, lead: 'Every correction is logged, publicly, with a date and a reason.', rest: '', status: 'no',
       today: 'The Corrections page and its log format are drafted. The log has no entries: an entry is written only after a correction is live.', src: ['tools/copy/trust-config.json'], need: 'The Corrections page published, with a working address and a first logged entry.' },
     { n: 8, lead: 'Nothing the Historian says is generated.', rest: 'Every sentence is a quotation, a template over a sourced row, or a stated limitation.', status: 'part',
       today: 'The first half holds: Ask the Historian runs in the browser and reads only this site’s own data files; it calls no model. The second half does not yet hold: answers are not all quotations with sources, templates over sourced rows, or stated limitations.', src: ['baseline/dist/historian.html'], need: 'Every answer type built from a cited quotation, a sourced template or a stated limit, checked on every build.' },
@@ -236,8 +236,7 @@ ${table({ caption: 'The Gettysburg Sources v2 register', captionSrc: [REG + '#me
 <p data-source="${PITCH}#the-standard-of-care">Today, ${socCounts.ok} of the 8 hold fully, ${socCounts.part} hold in part and ${socCounts.no} do not yet hold.</p>
 <ol class="cards">${soc.map((s) => `<li class="card s-${s.status}"${src(...s.src)}>
 <h2>${s.n}. ${esc(s.lead)} <span class="chip ${chip[s.status][0]}">${chip[s.status][1]}</span></h2>
-<p>${esc(s.rest)}</p>
-<p><strong>Today.</strong> ${esc(s.today)}</p>
+${s.rest ? `<p>${esc(s.rest)}</p>\n` : ''}<p><strong>Today.</strong> ${esc(s.today)}</p>
 <p><strong>What would make it true.</strong> ${esc(s.need)}</p>
 </li>`).join('')}</ol>
 <h2 id="how">How this page is kept honest</h2>
@@ -267,7 +266,7 @@ ${table({ caption: 'The Gettysburg Sources v2 register', captionSrc: [REG + '#me
 <li>${intent(`The target is to fix the mistake, or explain why it stands, within ${fixDays} days.`)}</li>
 <li>A fix that is live is entered in the log below.</li>
 </ol>
-<p>Where historians disagree, the page shows the range and the sources instead of picking a winner. The <a href="sources.html">Sources and Methods</a> page shows the disagreements that are known today.</p>
+<p>The aim is that, where historians disagree, the range and the sources are shown rather than a winner picked. The Standard of Care lists that commitment as not yet in place. The <a href="sources.html">Sources and Methods</a> page shows the disagreements that are known today.</p>
 <h2 id="count">What counts as a correction</h2>
 <ul>
 <li>A wrong fact: a unit, a place, a date, a time, a figure, a quotation or a name.</li>
@@ -292,7 +291,7 @@ ${table({ caption: 'Corrections log', headers: ['Date', 'Where', 'Was', 'Now', '
   const faq = [
     ['What is the Gettysburg Interactive Map?', `<p${src(F + '#units.total', F + '#ticks.total')}>An interactive map of the Battle of Gettysburg, July 1–3, 1863. It places ${n('units.total')} units on the field and moves them through ${n('ticks.total')} moments, with written stories and a chronology. The <a href="about.html">About</a> page has more.</p>`, 'An interactive map of the Battle of Gettysburg, July 1–3, 1863, with units, stories and a chronology.'],
     ['Is it free, and do I need an account?', `<p${src('baseline/dist/privacy.html')}>It is free, there is no account system, and there is no payment of any kind, according to the site’s Privacy page.</p>`, 'It is free, there is no account system, and there is no payment of any kind, according to the site’s Privacy page.'],
-    ['Does Ask the Historian use AI?', `<p${src('baseline/dist/historian.html')}>No. Ask the Historian runs in your browser and looks up text in this site’s own data files. It does not call an AI model, and its page says it is a search of the site’s records, not an AI.</p>`, 'No. Ask the Historian runs in your browser and looks up text in this site’s own data files. It does not call an AI model.'],
+    ['Does Ask the Historian use AI?', `<p${src('baseline/dist/historian.html')}>No. Ask the Historian runs in your browser and looks up text in this site’s own data files. It does not call an AI model, and its page describes it as a search-and-synthesis tool, not a live AI model.</p>`, 'No. Ask the Historian runs in your browser and looks up text in this site’s own data files. It does not call an AI model.'],
     ['How exact are the positions?', `<p${src(F + '#placements.rows', F + '#placements.ticks_with_rows', F + '#units.regiments_with_own_track')}>Positions are reconstructed from published sources. Where a regiment’s exact place at a given time is not recorded, the map shows the best-supported position. The data holds ${n('placements.rows')} position rows on ${n('placements.ticks_with_rows')} of ${n('ticks.total')} moments, and ${n('units.regiments_with_own_track')} of ${n('units.regiments')} regiments have positions of their own.</p>`, `Positions are reconstructed from published sources. The data holds ${n('placements.rows')} position rows on ${n('placements.ticks_with_rows')} of ${n('ticks.total')} moments.`],
     ['How exact are the times?', `<p${src('data-src/time/time_anchors.json#anchors', F + '#ticks.time_model')}>Times are approximate. Sources disagree by half an hour or more, and the map plays as a time-lapse. The moments are not five minutes apart everywhere, and the proposed clock rests on ${timeInfo.total} time anchors, none of which has been checked by a historian yet.</p>`, `Times are approximate. The proposed clock rests on ${timeInfo.total} time anchors, none of which has been checked by a historian yet.`],
     ['Why do casualty totals differ between pages?', `<p${src(F + '#casualties.site_figures_measured')}>The site’s own data holds three bases for the combined total: ${num(cas.summaryFields.total)}, ${num(cas.engagementPeriods.total)} and ${num(cas.armyHeaders.total)}. Casualties are men killed, wounded, and captured or missing, added together. The <a href="sources.html#ladder">Sources and Methods</a> page lists the figures by source.</p>`, `The site’s own data holds three bases for the combined total: ${num(cas.summaryFields.total)}, ${num(cas.engagementPeriods.total)} and ${num(cas.armyHeaders.total)}.`],
@@ -333,13 +332,13 @@ ${faq.map(([q, a], i) => `<details id="q${i + 1}"><summary>${esc(q)}</summary><d
 <p${src(NOTES, 'tools/t0/README.md', 'docs/baseline-drift.md')}>The work so far is a bridge. Release trains R0 to R1c change the existing built site with scripted, checked patches; a full rebuild is planned (<code>docs/plan/FINAL/00-README.md</code>). Release R1c is built and tested and has not been released. The live site is the build of September 30, 2026; it differs from the original build of September 9 only in the map page’s inline script and one data file, and the original build fails the same tests (see below).</p>
 <p>Automated tools find only part of the barriers a person meets. A passing automated test is not a statement that the site is accessible.</p>
 <h2 id="tested">What was tested, and the results</h2>
-${table({ caption: 'Accessibility tests and their results (all automated; all in Chrome)', headers: ['Test', 'Result', 'Where it is recorded'], rowSources: [['git:838b311'], ['git:f348b34', NOTES], ['git:f348b34'], [NOTES], [NOTES], ['git:838b311']], rows: [
-  ['axe-core on 25 sub-pages at widths 1440, 375, 320, 412 and 768 px', '0 serious or critical violations', '<code>git commit 838b311</code>'],
-  ['Lighthouse 13.5 accessibility score on the map page, release R1b and R1c, phone and desktop, with and without map tiles', '100', `<code>${esc(NOTES)}</code> and <code>git commit f348b34</code>`],
-  ['The same Lighthouse test on releases R0 and R1a (without the accessibility changes)', '90', '<code>git commit f348b34</code>'],
+${table({ caption: 'Accessibility tests and their results (all automated; all in Chrome)', headers: ['Test', 'Result', 'Where it is recorded'], rowSources: [[NOTES, 'tests/t0/pages-fixes.spec.mjs'], [NOTES], [NOTES], [NOTES], [NOTES], ['tests/README.md', 'tests/t0/pages-fixes.spec.mjs']], rows: [
+  ['axe-core on 25 sub-pages at widths 1440, 375 and 320 px', '0 serious or critical violations', `<code>${esc(NOTES)}</code> (suite pagesfix.R1c) and <code>tests/t0/pages-fixes.spec.mjs</code>`],
+  ['Lighthouse 13.5 accessibility score on the map page, release R1b and R1c, phone and desktop, with and without map tiles', '100', `<code>${esc(NOTES)}</code>`],
+  ['The same Lighthouse test on releases R0 and R1a (without the accessibility changes)', '90', `<code>${esc(NOTES)}</code>`],
   ['Accessibility suite on release R1c', '15 passed, 1 skipped by design; the real-tile test passed 1 of 1', `<code>${esc(NOTES)}</code>`],
   ['The same suite on the original build', 'Fails: axe finds serious or critical violations and failing contrast', `<code>${esc(NOTES)}</code>`],
-  ['Target size and text size on the sub-pages', '44 px targets for touch, 24 px for a mouse; no text under 12 px', '<code>git commit 838b311</code>'],
+  ['Target size and text size on the sub-pages', '44 px targets for touch, 24 px for a mouse; no text under 12 px', '<code>tests/README.md</code> and <code>tests/t0/pages-fixes.spec.mjs</code>'],
 ] })}
 <p${src(NOTES)}>Conditions: headless Chrome 153 on Windows against a local server. Touch was emulated. No Safari, Firefox, Samsung Internet or real phone has run these tests.</p>
 <h2 id="gaps">Known gaps, and what to do instead</h2>
@@ -382,7 +381,7 @@ ${cl.groups.map((g) => `<h3>${esc(g.title)}</h3><ul>${g.items.map((it) => `<li${
 <h2 id="data">Data</h2>
 <p${src('data-src/version.json#history', 'docs/baseline-drift.md')}>The data is at version ${esc(I.dataVersion.data_version)}: the 71 files of the September 9, 2026 deploy, unchanged by the release trains, which do not edit data files. One file differs on the live site from that baseline: the terrain file, which production corrected after the deploy. Release R1c adds one new file, a list that turns a story id into its moment, used by share links.</p>
 <h2 id="known">Known issues in release R1c</h2>
-<ul>${features.known_differences.map((k) => `<li${src('tools/guide/features.json#known_differences.' + k.id)}${k.allow ? ` data-lint-allow="${esc(k.allow.join(','))}"` : ''}>${esc(typo(k.text))}</li>`).join('')}</ul>
+<ul>${features.known_differences.map((k) => `<li${src('tools/guide/features.json#known_differences.' + k.id)}${k.allow ? ` data-lint-allow="${esc(k.allow.join(','))}"` : ''}>${esc(typo(changelogText(k.text)))}</li>`).join('')}</ul>
 <h2 id="earlier">Earlier</h2>
 <p>No earlier changelog exists. Versions of the site before release R0 are not described here.</p>`,
     changelog: cl,
@@ -394,9 +393,9 @@ ${cl.groups.map((g) => `<h3>${esc(g.title)}</h3><ul>${g.items.map((it) => `<li${
     slug: 'contact', title: 'Contact and Report a Problem', h1: 'Contact',
     description: 'How to contact the Gettysburg Interactive Map, report a mistake, report an accessibility barrier or report a security problem. Email only; no form.',
     jsonld: J({ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Contact and report a problem', inLanguage: 'en-US' }),
-    provenance: prov(['tools/copy/trust-config.json', 'the contact addresses and the response targets'], ['docs/plan/FINAL/11-copy-docs-content.md', 'the contact plan (role addresses, no form, no tracking)']),
+    provenance: prov(['tools/copy/trust-config.json', 'the contact addresses and the response targets'], ['docs/plan/FINAL/11-copy-docs-content.md', 'the contact plan (role addresses, no form)']),
     body: `
-<p class="lede">Contact and report a problem. Contact is by email only, to one address (${typeof ownerValue('contact.general') === 'string' && ownerValue('contact.general') ? `<a href="mailto:${esc(ownerValue('contact.general'))}">${esc(ownerValue('contact.general'))}</a>` : owner('contact.general', 'the project email address')}). This page has no form, and it loads nothing from other sites.</p>
+<p class="lede">Contact and report a problem. Contact is by email only, to one address (${typeof ownerValue('contact.general') === 'string' && ownerValue('contact.general') ? `<a href="mailto:${esc(ownerValue('contact.general'))}">${esc(ownerValue('contact.general'))}</a>` : owner('contact.general', 'the project email address')}). This page has no form.</p>
 <ul class="toc"><li><a href="#general" class="tap">General</a></li><li><a href="#mistake" class="tap">A mistake</a></li><li><a href="#barrier" class="tap">A barrier</a></li><li><a href="#security" class="tap">Security</a></li></ul>
 <h2 id="general">General questions</h2>
 <p>${mail('general', 'Question about the Gettysburg Interactive Map', ['Page address (if it is about a page):', 'My question:'], 'Write a general message')}</p>
@@ -411,15 +410,17 @@ ${cl.groups.map((g) => `<h3>${esc(g.title)}</h3><ul>${g.items.map((it) => `<li${
 <p>${mail('security', 'Security report', ['What I found:', 'How to reproduce it:', 'Page address:'], 'Write a security report')}</p>
 <h2 id="expect">What to expect</h2>
 <p>${intent(`The targets are to acknowledge a message about a mistake or an accessibility barrier within ${ack} days, and to fix the problem, or explain why it stands, within ${fixDays} days. These are targets, not promises.`)}</p>
-<p>Your email address is used only to reply. A correction is credited to you only if you say you agree.</p>
+<p>${confirm('emailUse', 'how email addresses are used: only to reply, and a correction credited only with consent', 'Your email address is used only to reply. A correction is credited to you only if you say you agree.')}</p>
 <h2 id="privacy">Privacy of this page</h2>
-<p>This page has no form, no tracking and no script of its own. The shared site menu is the only script it loads. See the site’s <a href="/privacy.html">Privacy</a> page for the rest of the site.</p>`,
+<p>This page has no form and no script of its own; it loads the shared site menu. Like every page of the site it also carries the host’s visitor-measurement script (Real User Monitoring from Netlify), which the site’s <a href="/privacy.html">Privacy</a> page describes.</p>`,
   };
 
   return { pages, unresolved, template, provenancePaths: [...usedProv].sort() };
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
+// the known differences are written for the user guide; on the Changelog page two of them must not speak about "this guide" or the internal style guide (VER-CLAIM-06)
+const changelogText = (t) => t.replace(/ This guide uses the names the style guide settles on[^.]*\./, '').replace("Everything in this guide was checked against the release's text, key handler and tests. Release R1c has been run only", "The release's text, key handler and tests were checked. Release R1c has been run only");
 function changelogEntries() {
   const N1 = 'ops/release-notes/R1c.md'; const N2 = 'ops/release-notes/R1b.md'; const N3 = 'ops/release-notes/R1a.md'; const N0 = 'ops/release-notes/R0.md';
   const groups = [

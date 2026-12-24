@@ -22057,6 +22057,48 @@
    "crop_sha256": "18838a1f79747ceec895696a921013cf519e891d71cef7dcceddd24d669e9b62",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-3c-1d-0393.png",
    "method": "read by eye on a 300 dpi render of the scanned page (pdf page 145 of historyofonehund00craf.pdf, printed page 127; crop kept in digit-reads) and by a second engine (tesseract 5.3.4): the page prints 'two hundred and sixteen men with guns for duty' where the text layer prints 'two hundred and o men with cjms lor duty'; DEC-OCR-NAME (spelled number); DEC-CRAFT-APPLY-READ"
+  },
+  "us-art-corps:0126": {
+   "sha": "f9b26d452ad867be",
+   "page": 236,
+   "source_id": "OR27-1",
+   "pdf_page": 260,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "3"
+   ],
+   "corrections": [
+    {
+     "ocr": "3-incli)",
+     "printed": "3-inch)"
+    }
+   ],
+   "crop_sha256": "ebdf43167b4fb81552032cbff83eb0a0c813135ba75deb084acffd093bba651c",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-corps-0126.png",
+   "method": "read by eye on the 300 dpi render of the page and compared with the text layer"
+  },
+  "us-art-corps:0109": {
+   "sha": "50e573790db58fb4",
+   "page": 749,
+   "source_id": "OR27-1",
+   "pdf_page": 773,
+   "dpi": 300,
+   "reading": "visual",
+   "verdict": "corrected",
+   "numbers": [
+    "3"
+   ],
+   "corrections": [
+    {
+     "ocr": "3-incli",
+     "printed": "3-inch"
+    }
+   ],
+   "crop_sha256": "ff5c6e824d0c1d0723af73450251da2454fc98c8b12b880b59bea015e14cc0f5",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/us-art-corps-0109.png",
+   "method": "read by eye on the 300 dpi render of the page and compared with the text layer"
   }
  },
  "note_readings": {
@@ -25794,7 +25836,8 @@
    ],
    "reading": "visual",
    "lines": [
-    "us-cav:0077"
+    "us-cav:0077",
+    "us-cav:0078"
    ],
    "what_the_scan_prints": "The scan prints '3d Pennsylvania Heavy Artillery, Sec-' and, on the next line, 'tion Battery H,† Capt. W. D. Rank.' with a dagger after H; the text layer reads 't' for the dagger",
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp6e1-or27p1-p166-3pa-rank.png",
@@ -27499,6 +27542,327 @@
    "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/scanapply-craft-title-page.png",
    "crop_sha256": "92fd9de044e207e869343007790735161bab70a5737ba41ab33040de5576bb29",
    "about": "SCANAPPLY lane: a scan reading that a note states, read on the crop (300 dpi render, grey)"
+  },
+  "fp7f1-or27p1-p158-sylvanus": {
+   "source": "OR27-1",
+   "page": 158,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 182,
+   "dpi": 300,
+   "box": [
+    960,
+    790,
+    1440,
+    855
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-2c-2d3d:0054",
+    "us-2c-2d3d:0055"
+   ],
+   "what_the_scan_prints": "the 7th Michigan entry prints 'Maj. Sylvanus W. Curtis.' (the text layer reads Sylyanus)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f1-or27p1-p158-sylvanus.png",
+   "crop_sha256": "1d92ca1041002fe0ade1be2f5bb7f23d1d82ac17ed4e5a828af578c8a3e7c8c4",
+   "about": "FP7 fix lane F1: a scan reading that a note states; read on the crop at 300 dpi"
+  },
+  "fp7f1-or27p1-p166-huey-dagger": {
+   "source": "OR27-1",
+   "page": 166,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 190,
+   "dpi": 300,
+   "box": [
+    1000,
+    1850,
+    1500,
+    1960
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-cav:0080",
+    "us-cav:0087"
+   ],
+   "what_the_scan_prints": "the heading prints 'Second Brigade.' followed by a double dagger and 'Col. PENNOCK HUEY.' (the text layer reads 'Second Brigade.X')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f1-or27p1-p166-huey-dagger.png",
+   "crop_sha256": "f32545c5086be055891cbf7446d2e45a5b095cb015f89f073409dce8024eb48b",
+   "about": "FP7 fix lane F1: a scan reading that a note states; read on the crop at 300 dpi"
+  },
+  "fp7f1-or27p1-p186-mcintosh": {
+   "source": "OR27-1",
+   "page": 186,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 210,
+   "dpi": 300,
+   "box": [
+    300,
+    680,
+    900,
+    790
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-cav:0155"
+   ],
+   "what_the_scan_prints": "the heading prints 'First Brigade.' and 'Col. JOHN B. McINTOSH.' (the text layer reads 'McIhtosh')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f1-or27p1-p186-mcintosh.png",
+   "crop_sha256": "4706c0e439cb5ce13d2b2714cf1b95e8d40db1a8be2816342c5ddf590a835666",
+   "about": "FP7 fix lane F1: a scan reading that a note states; read on the crop at 300 dpi"
+  },
+  "fp7f1-or27p1-p186-irvin-gregg": {
+   "source": "OR27-1",
+   "page": 186,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 210,
+   "dpi": 300,
+   "box": [
+    300,
+    925,
+    900,
+    1030
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-cav:0160"
+   ],
+   "what_the_scan_prints": "the heading prints 'Third Brigade.' and 'Col. J. IRVIN GREGG.' (the text layer reads 'Col. J. Irvin Gbbgo.')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f1-or27p1-p186-irvin-gregg.png",
+   "crop_sha256": "99dd82740ea57c8257bec307a0e962e4b7d8e75c4e24b8a12153ef7bbd35b733",
+   "about": "FP7 fix lane F1: a scan reading that a note states; read on the crop at 300 dpi"
+  },
+  "fp7f1-or27p1-p588-men-wounded": {
+   "source": "OR27-1",
+   "page": 588,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 612,
+   "dpi": 300,
+   "box": [
+    200,
+    235,
+    1520,
+    335
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-art-corps:0202"
+   ],
+   "what_the_scan_prints": "Winslow's report prints 'The casualties were 10 men wounded and 8 missing.' with no hyphen (the text layer reads 'men -wounded')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f1-or27p1-p588-men-wounded.png",
+   "crop_sha256": "58375a1c80ffd61df8b37f162ea2f2c9e0d7481293343ab3f8ed2a2c1eedc4f9",
+   "about": "FP7 fix lane F1: a scan reading that a note states; read on the crop at 300 dpi"
+  },
+  "fp7f1-or27p1-p747-dilger-in": {
+   "source": "OR27-1",
+   "page": 747,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 771,
+   "dpi": 300,
+   "box": [
+    200,
+    1350,
+    1530,
+    1480
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-art-corps:0146",
+    "us-art-corps:0148"
+   ],
+   "what_the_scan_prints": "Osborn's report prints 'Captain Dilger in ad-' and 'vance with the Third Division' (the text layer reads 'Dilgerin advance')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f1-or27p1-p747-dilger-in.png",
+   "crop_sha256": "cbf9a232d9d92828844fe4a0d17fee6c6e7694135f092d785b64c17443df8e8d",
+   "about": "FP7 fix lane F1: a scan reading that a note states; read on the crop at 300 dpi"
+  },
+  "fp7f1-or27p1-p747-12pdr": {
+   "source": "OR27-1",
+   "page": 747,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 771,
+   "dpi": 300,
+   "box": [
+    200,
+    1570,
+    1530,
+    1680
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-art-corps:0148"
+   ],
+   "what_the_scan_prints": "Osborn's list prints 'Battery I, First Ohio Artillery, commanded by Capt. H. Dilger, six light 12-pounders' (the text layer reads 12-poiinders)",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f1-or27p1-p747-12pdr.png",
+   "crop_sha256": "0bcfcaa3da2e1586b5af94c7733344da3d067fb24bf13b264c481f717ea44ee3",
+   "about": "FP7 fix lane F1: a scan reading that a note states; read on the crop at 300 dpi"
+  },
+  "fp7f1-or27p1-p896-new-york": {
+   "source": "OR27-1",
+   "page": 896,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 920,
+   "dpi": 300,
+   "box": [
+    200,
+    2190,
+    1520,
+    2300
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-art-reserve-horse:0142"
+   ],
+   "what_the_scan_prints": "Fitzhugh's report prints 'Casualties in Battery K, First New York Artillery, and Eleventh New York Independent Battery attached : Wounded, 7.' with no hyphen after New (the text layer reads 'New- York')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f1-or27p1-p896-new-york.png",
+   "crop_sha256": "5d8027223ba8dd9b6fcde066acd8c85cb73bee02bb394ad9cef42b35fecf1472",
+   "about": "FP7 fix lane F1: a scan reading that a note states; read on the crop at 300 dpi"
+  },
+  "fp7f1-or27p1-p155-hofmann": {
+   "source": "OR27-1",
+   "page": 155,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 179,
+   "dpi": 300,
+   "box": [
+    860,
+    2118,
+    1483,
+    2254
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-1c:0289"
+   ],
+   "what_the_scan_prints": "the table prints '56th Pennsylvania (nine companies), Col. J. William Hofmann.' (the text layer reads 'Hof mann.')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f1-or27p1-p155-hofmann.png",
+   "crop_sha256": "f726c439e58180b2d3904ae37c7a02804272a9057bf456abe4bb1643285850b1",
+   "about": "FP7 fix lane F1: a scan reading that a note states; read on the crop at 300 dpi"
+  },
+  "fp7f1-md-p36-rigby": {
+   "source": "us-art-reserve-horse:0287",
+   "page": 36,
+   "pdf": "tmp/digits2/pdf/reportofstateofm00mary.pdf",
+   "pdf_page": 48,
+   "dpi": 300,
+   "box": [
+    300,
+    520,
+    2900,
+    1580
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-art-reserve-horse:0288"
+   ],
+   "what_the_scan_prints": "page 36 of the Maryland commission's report prints, under 'On the left side,' the inscription 'Losses in Action. Killed 5. Wounded 18. Missing 3. Total 26. Strength at Gettysburg. Officers 4. Enlisted men 102.' (the text layer ends it with a comma, 'Enlisted men 102,')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f1-md-p36-rigby.png",
+   "crop_sha256": "ca40f45890c875f4234ffcff8f803b12252e8ad96511882480ddb14cca287aeb",
+   "about": "FP7 fix lane F1: a scan reading that a note states; read on the crop at 300 dpi"
+  },
+  "fp7f1-or27p1-p190-mclearn": {
+   "source": "OR27-1",
+   "page": 190,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 214,
+   "dpi": 300,
+   "box": [
+    200,
+    830,
+    900,
+    990
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-3c-1d:0153",
+    "us-3c-1d:0154"
+   ],
+   "what_the_scan_prints": "the list of officers killed prints 'Capt. George W. McLearn, 68th Infantry.' (the text layer reads 'McLeam')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f1-or27p1-p190-mclearn.png",
+   "crop_sha256": "7a4837145fe8dc4695ecda7b6794946d0c09afee3ffd77677aa47b002bb7a559",
+   "about": "FP7 fix lane F1: a scan reading that a note states; read on the crop at 300 dpi"
+  },
+  "fp7f1-or27p1-p188-robbins": {
+   "source": "OR27-1",
+   "page": 188,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 212,
+   "dpi": 300,
+   "box": [
+    877,
+    660,
+    1528,
+    751
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-3c-1d:0161"
+   ],
+   "what_the_scan_prints": "the list of officers killed prints 'Col. John Wheeler, 20th Infantry. Lieut. Ezra B. Robbins, 20th Infantry.' (the text layer reads 'Ldeut. Ezra B. Bobbins')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f1-or27p1-p188-robbins.png",
+   "crop_sha256": "fb15e44674a635b42782e46e698e5db9dc76890c35a5d88903af5c4c99ad04b2",
+   "about": "FP7 fix lane F1: a scan reading that a note states; read on the crop at 300 dpi"
+  },
+  "fp7f1-or27p1-p158-third-division": {
+   "source": "OR27-1",
+   "page": 158,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 182,
+   "dpi": 300,
+   "box": [
+    614,
+    1603,
+    1111,
+    1741
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-2c-2d3d:0066"
+   ],
+   "what_the_scan_prints": "the heading prints 'THIRD DIVISION.' in capitals and 'Brig. Gen. Alexander Hays.' (the text layer reads 'THIRD division.' and 'Hats')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f1-or27p1-p158-third-division.png",
+   "crop_sha256": "a96bcb77cd46db1f9c1dd42bf8f9d50db1c49fcf54ab04bd99478a0bfacaeb7a",
+   "about": "FP7 fix lane F1: a scan reading that a note states; read on the crop at 300 dpi"
+  },
+  "fp7f1-or27p1-p424-abou": {
+   "source": "OR27-1",
+   "page": 424,
+   "pdf": "tmp/kit-plan/or27-pdf/cu31924077699761.pdf",
+   "pdf_page": 448,
+   "dpi": 300,
+   "box": [
+    690,
+    2330,
+    1530,
+    2420
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-2c-2d3d:0328",
+    "us-2c-2d3d:0331"
+   ],
+   "what_the_scan_prints": "Coates's report prints 'Company F was abou this time detached' with a gap after abou, the t missing in the print (the text layer reads 'abou')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f1-or27p1-p424-abou.png",
+   "crop_sha256": "070494dbdd5e75321aafe3c8e928ee21bdb140cdee57fe67728bf91ce1fe5cc0",
+   "about": "FP7 fix lane F1: a scan reading that a note states; read on the crop at 300 dpi"
+  },
+  "fp7f1-wey-p79-farewell": {
+   "source": "us-3c-1d:0374",
+   "page": 79,
+   "pdf": "tmp/digits2/pdf/historyofonehund00weyg.pdf",
+   "pdf_page": 173,
+   "dpi": 300,
+   "box": [
+    158,
+    2952,
+    2043,
+    3122
+   ],
+   "reading": "visual",
+   "lines": [
+    "us-3c-1d:0384",
+    "us-3c-1d:0385"
+   ],
+   "what_the_scan_prints": "the diary entry prints 'Our new rifles are here. Farewell, old Belgians, welcome Enfields, say all.' (the text layer reads 'Pare well')",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/fp7f1-wey-p79-farewell.png",
+   "crop_sha256": "0262cdc59a3c80e0a851d16e4f777a13b9fce25952b6d0fbe8e43644beeeeeac",
+   "about": "FP7 fix lane F1: a scan reading that a note states; read on the crop at 300 dpi"
   }
  }
 }

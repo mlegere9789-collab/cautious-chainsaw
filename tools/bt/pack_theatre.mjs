@@ -57,8 +57,6 @@ export const EXCLUDE = [
   { path: 'app/data/audio3d/gaps.json', why: 'not requested by any page of this build' },
   { path: 'app/data/audio3d/measurements.json', why: 'not requested by any page of this build' },
   { path: 'app/data/audio3d/weapons-sound-map.json', why: 'not requested by any page of this build' },
-  { path: 'app/data/fx3d/GAPS.json', why: 'not requested by any page of this build' },
-  { path: 'app/data/fx3d/TIERS.json', why: 'not requested by any page of this build' },
   { path: 'rosters/data2/qa', why: 'a working folder beside the roster data, not roster data: no unit file, index entry or roster page names it' },
 ];
 // not loaded by the shell today; listed in the manifest so the owner can see they were considered, never shipped
@@ -506,6 +504,12 @@ export const AUDIT_ALLOW = [
     why: 'a given name printed in the name field of a roster row (the second element of the row array); the row is never altered' },
   { file: /^rosters\/data2\/.+\.flags\.json\.gz$/, match: /^Claude$/, before: new RegExp(String.raw`"normalised_names":\[(?:"(?:[^"\\]|\\.)*",)*"(?:${NAME_WORD}\s+){0,3}$`), after: new RegExp(String.raw`^(?:\s+${NAME_WORD}){0,3}"`),
     why: 'the same printed given name, normalised ("Given Surname"), in the name list of a flag file' },
+  // DEC-REGRESS-1 (2026-12-24, delegated, reversible): the two capital letters AI inside the NAME field of a roster row, or inside one entry of normalised_names, are the text layer of the printed register
+  // (OCR; a second initial or a given name cut short: "Heury AI. Eddy", "Johu AI", "AI'Vev, James", "Jesse AI. Walker"), not the word. The same token in the remarks, the header line of a file, an index or any page stays a hit.
+  { file: /^rosters\/data2\/.+\.jsonl\.gz$/, match: /^AI$/, before: new RegExp(String.raw`^\[\d+,"(?:${NAME_WORD},?\s+){0,4}$`), after: new RegExp(String.raw`^[.,'’]*(?:\s*${NAME_WORD},?){0,4}"`),
+    why: 'OCR of a printed initial or given name in the name field of a roster row (DEC-REGRESS-1); the row is never altered' },
+  { file: /^rosters\/data2\/.+\.flags\.json\.gz$/, match: /^AI$/, before: new RegExp(String.raw`"normalised_names":\[(?:"(?:[^"\\]|\\.)*",)*"(?:${NAME_WORD}\s+){0,3}$`), after: new RegExp(String.raw`^[.,'’]*(?:\s*${NAME_WORD}){0,3}"`),
+    why: 'the same OCR token, normalised, in the name list of a flag file (DEC-REGRESS-1)' },
 ];
 // Every word of the working process that the packer knows, as one list. Since 2026-11-16 most of them FAIL (AUDIT_PROCESS above); this list stays exported for the tools that read it (tests/photomatch-q16.test.mjs
 // keeps a text clear of all of them) and is never shortened. What auditReview() only COUNTS, because the product also uses the word in another sense or because it is the label of an identifier, is AUDIT_REVIEW_ONLY.
