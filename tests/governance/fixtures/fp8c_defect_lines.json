@@ -1,0 +1,386 @@
+{
+ "false_sentences": [
+  {
+   "type": "evidence",
+   "id": "us-3c-1d:0214",
+   "unit_id": "us-3c-1d-trobriand-17me",
+   "field": "officer",
+   "value": {
+    "name": "C. W. Roberts",
+    "rank": "Adjutant",
+    "role": "staff",
+    "rank_printed": "Adjt.",
+    "event": "wounded"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R153",
+   "printed_page": 523,
+   "offset": 1824023,
+   "quote": "Adjt. C. W. Roberts, a gallant soldier, was seriously wounded in the leg, requiring amputation.",
+   "note": "Merrill's report (OR27-1-R153 p. 523): the adjutant of the regiment. The unit is named by an anchor ('sustained by the Seventeenth Regiment Maine Volunteers under my', 4314 characters before the quote), the man by the quote: two passages, so the line is inferred. The report prints \"Adjt.\" and no other rank. as_of is 2 to 3 July: Merrill's sentence prints no day; it follows the sentence that dates Captain Dyer ('instantly killed in the engagement on the 2d') and Captain Fogg's removal, but the report also prints a heavy loss of officers and men under artillery fire on the 3d ('Throughout the terrible attack of the enemy, we were exposed to a severe artillery fire, and suffered heavy loss of officers and men'), and no held text dates the adjutant's wound.",
+   "anchor": [
+    {
+     "text": "sustained by the Seventeenth Regiment Maine Volunteers under my",
+     "offset": 1819709
+    },
+    {
+     "text": "G, was instantly killed in the engagement on the 2d, while Captain Fogg, Company H, was carried from",
+     "offset": 1823872
+    }
+   ],
+   "waive_rules": {
+    "ASOF_WIDE": "The sentence prints no day: it follows the sentence that dates Captain Dyer's death to the 2d and Captain Fogg's removal, but the same report prints a heavy loss of officers and men under artillery fire in the attack of the 3d (p. 522, about 940 characters before the sentence), and no held text dates the adjutant's wound, so the span is the two days on which the report prints a loss of officers."
+   }
+  },
+  {
+   "type": "evidence",
+   "id": "us-3c-1d:0295",
+   "unit_id": "us-3c-1d-ward-4me",
+   "field": "strength",
+   "value": {
+    "low": 318,
+    "high": 318,
+    "men": "officers_and_men",
+    "officers": 18,
+    "enlisted": 300,
+    "scope": "regiment, on the evening of 1 July",
+    "text_figure": "about 300 men and 18 officers"
+   },
+   "basis": "estimate_in_report",
+   "tier": "inferred",
+   "as_of": "1863-07-01",
+   "source_id": "ME-GB-1898",
+   "report_id": "ME-S007",
+   "printed_page": 179,
+   "offset": 486165,
+   "quote": "With my regiment of about 300 men and 18 officers",
+   "note": "Walker, dedication address of the 4th Maine (ME-GB-1898 p. 179): spoken at the regimental dedication of the monument on 10 October 1888 (heading, p. 176), \"with my regiment of about 300 men and 18 officers I made a bed\" near Gettysburg on the night of 1 July. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "hedge": {
+    "word": "about",
+    "bound": "approx"
+   },
+   "waive_rules": {
+    "ASOF_CORPS_DAY1": "The address itself puts the regiment near Gettysburg 'on the night of 1 July' ('with my regiment of about 300 men and 18 officers I made a bed'); the line carries the day the address names, the late night of 1 July, spoken at the regimental dedication of the monument on 10 October 1888 (heading, p. 176) and not reconciled with the arrival ledger, which brings the Third Corps up on 2 July (a recollection, tier inferred)."
+   },
+   "as_of_basis": [
+    {
+     "day": "1863-07-01",
+     "offset": 484916,
+     "text": "Md. ; on the 27th to Middletown ; on the 29th to Taneytown, and on the 30th to near Emmitsburg, occupying the village the next morning, July 1st, at 11 o'clock.",
+     "context": {
+      "offset": 470969,
+      "text": "died in Richmond, Nov. 12, 1863. CORPORALS. John"
+     }
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-3c-1d:0321",
+   "unit_id": "us-3c-1d-ward-124ny",
+   "field": "commander",
+   "value": {
+    "name": "Francis M. Cummins",
+    "rank": "Lieutenant Colonel",
+    "rank_printed": "Lieut. Col.",
+    "order": 2,
+    "role": "lieutenant colonel",
+    "change": {
+     "event": "wounded",
+     "date": "1863-07-02",
+     "detail": "wounded; the command passed to Captain Weygant"
+    }
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "NY-GB-1900",
+   "report_id": "NY1-S001",
+   "printed_page": 46,
+   "offset": 146928,
+   "quote": "Lieutenant Colonel Cummins having been wounded, the command devolved on Capt. Charles H. Weygant",
+   "supersedes": "us-3c-1d:0043",
+   "note": "New York at Gettysburg vol. 1 (1900), p. 46; Ward: \"the lieutenant-colonel being severely wounded\" (OR27-1-R135 p. 494); Weygant's account says a shell injured him while he tried to save the guns (NY-GB-1900-v2 p. 869). The quote does not print the full name Francis M. Cummins (it is read from the order of battle or the report heading). The unit is named by the second anchor (\"The One hundred and twenty-fourth New York, an Orange County\" regiment, the opening of the regiment's account in the volume); the third anchor prints the name and rank 'Lieut. Col. Francis M. Cummins' in the order of battle, where the OCR garbles the regiment's heading, and the quote prints neither the full name nor the unit, so the line is inferred. The paragraph before the quote, in the account of Ward's brigade at the Devil's Den, names this action as the first infantry attack in the battle of the second day: 2 July.",
+   "anchor": [
+    {
+     "text": "here the first infantry attack in the battle of the second day was made.",
+     "offset": 145153
+    },
+    {
+     "text": "1879.] The One hundred and twenty-fourth New York, an Orange County",
+     "offset": 146400
+    },
+    {
+     "text": "2 wie ecosit s wiate ore Col. A. Van Horne Ellis. . Lieut. Col. Francis M. Cummins. Goth Pentisvivaniaesue eects este ee coe. --- Maj. John W.",
+     "offset": 420092
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-3c-1d:0386",
+   "unit_id": "us-3c-1d-graham-141pa",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Austrian muskets",
+      "weapon_id": null,
+      "note": "the pattern is not named; the sentence goes on that there was not a load of ammunition to fit them nor a hundred bayonets that could be used"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-08-30/1862-08-31",
+   "source_id": "us-3c-1d:0375",
+   "report_id": null,
+   "offset": 61797,
+   "quote": "They were unaccustomed to their guns, Austrian muskets",
+   "note": "Craft (1885) p. 9 (pdf page 27 of the held scan: the chapter-opening leaf of Chapter II, 'The Regiment in the Defences of Washington', which prints no folio; the leaf before prints 8 and the leaf after prints 10, so the leaf counts as p. 9, DEC-QC27C-CHAPTERPAGE; the scan prints the quoted words as the text layer does): the night march to Chain Bridge when the news of Pope's defeat reached Washington (Saturday 30 August 1862: arrival at Washington 'about three o'clock in the afternoon of Saturday', when 'The second Battle of Bull Run was being fought', Camp Wells 'nearly eleven o'clock', then the night march, on which p. 10 on the next leaf says the men 'trudged on until sunrise, when they halted at Camp Sumpter', the morning after the Saturday, 31 August). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "waive_rules": {
+    "ASOF_ENDPOINT": "The days are computed from 'the afternoon of Saturday' with the Second Battle of Bull Run being fought (28 to 30 August 1862): Saturday is 30 August; the march to Chain Bridge followed in the night into the 31st. The text prints weekday names, not day numbers, near the quote."
+   },
+   "printed_page": 9
+  },
+  {
+   "type": "evidence",
+   "id": "us-3c-1d:0411",
+   "unit_id": "us-3c-1d-trobriand-40ny",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "the Austrian rifle",
+      "weapon_id": null,
+      "note": "the pattern is not named; the book compares it with the Springfield rifled musket"
+     }
+    ],
+    "exchange": "the smooth-bore muskets of 1861 had been exchanged for the Austrian rifle by early March 1862 (the exchange itself is undated)"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-03-01/1862-03-13",
+   "source_id": "us-3c-1d:0377",
+   "report_id": null,
+   "offset": 504189,
+   "quote": "We had exchanged our smooth-bore muskets for the Austrian rifle, which was an arm that compared with the Springfield rifled musket",
+   "note": "Floyd (1909) p. 126 (the chapter \"Hunting for Rebels\", Camp Sackett, before the embarkation of 13-14 March 1862). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The passage is in the pluperfect ('We had exchanged'), after 'With the beginning of March' and before 'Preparations continued until March 13th': the exchange itself is undated, and as_of 1 to 13 March 1862 is the stretch of the chapter in which the regiment is shown with the rifle, not a date of exchange.",
+   "printed_page": 126
+  },
+  {
+   "type": "evidence",
+   "id": "us-cav:0129",
+   "unit_id": "us-cav-3d-farnsworth",
+   "field": "officer",
+   "value": {
+    "name": "Nathaniel P. Richmond",
+    "rank": "Colonel",
+    "role": "other",
+    "rank_printed": "Col.",
+    "event": "other",
+    "note": "assigned to command the brigade by Kilpatrick, as senior officer, on the morning of 4 July"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R362",
+   "printed_page": 1005,
+   "offset": 3541174,
+   "quote": "As senior officer of the brigade, I was assigned to command of the same by General Kilpatrick on the morning of July 4",
+   "note": "Richmond's own report dates his assignment to the brigade; the table prints him second after Farnsworth without a date. The quote prints the name without the given name Nathaniel; the full name Nathaniel P. Richmond is printed in another passage of the same source. The line is inferred: the given name Nathaniel is read from another passage, not from the quote or an anchor.",
+   "anchor": [
+    {
+     "text": "Farnsworth this brigade suffered",
+     "offset": 3540837
+    },
+    {
+     "text": "Col. N. P. Richmond; First Vermont, Lieutenant-Colonel",
+     "offset": 3538332
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-2c-1d:0333",
+   "unit_id": "us-2c-1d-zook-140pa",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "antiquated \"Vincennes\" muskets, heavy and cumbrous to handle",
+      "weapon_id": null,
+      "caliber_in": null,
+      "share": "all",
+      "note": "the catalog has no id for the Vincennes pattern"
+     }
+    ],
+    "note": "the men \"were assured that some day\" these would be exchanged for \"brand new Springfield rifles\" (the anchors)"
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1862-09-09",
+   "source_id": "us-2c-1d:0272",
+   "printed_page": 12,
+   "offset": 31783,
+   "quote": "we were furnished with antiquated \"Vincennes\" muskets, heavy and cumbrous to handle, with sabre bayonets, which hung in broad scabbards by our sides.",
+   "note": "Stewart, the regiment's historian: the arms issued after the muster of 8 September 1862 (the issue of knapsacks, haversacks, muskets and cartridge boxes is dated 9 September in the sentences before). The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "bayonets, which hung in broad scabbards by our sides. We were assured that some day these awkward weapons would be exchanged",
+     "offset": 31893
+    },
+    {
+     "text": "that some day these awkward weapons would be exchanged for brand new Springfield rifles, but this assurance was not made good until",
+     "offset": 31975
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-2c-1d:0219",
+   "unit_id": "us-2c-1d-cross",
+   "field": "officer",
+   "value": {
+    "name": "George H. Caldwell",
+    "rank": "Captain",
+    "role": "staff",
+    "rank_printed": "Capt.",
+    "event": "wounded"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-07-02/1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R078",
+   "printed_page": 382,
+   "offset": 1340246,
+   "quote": "Captain [George H.] Caldwell, assistant adjutant-general, and Lieutenant [John H.] Root, assistant inspectorgeneral, were wounded severely in the discharge of their duties.",
+   "note": "McKeen's report (p. 382): assistant adjutant-general of the First Brigade, severely wounded. The quote does not state the day; as_of is 2 to 3 July 1863: the brigade was not on the field on 1 July (McKeen has it in action from 4 o'clock on 2 July). The unit is named by an anchor in the same paragraph as the quote ('Col. E. E. Cross, Fifth New Hampshire', 257 characters before the quote), the man by the quote: two passages, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "Col. E. E. Cross, Fifth New Hampshire",
+     "offset": 1339989
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0557",
+   "unit_id": "us-2c-3d-willard-126ny",
+   "field": "commander",
+   "value": {
+    "name": "William A. Coleman",
+    "rank": "Captain",
+    "rank_printed": "Captain",
+    "order": 3,
+    "role": "captain commanding the regiment after Bull took the brigade",
+    "change": {
+     "event": "assumed_command",
+     "date": "1863-07-03",
+     "detail": "in the afternoon, when Lieutenant Colonel Bull took the brigade"
+    }
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-03/1863-07-26",
+   "source_id": "us-2c-2d3d:0014",
+   "report_id": null,
+   "offset": 709272,
+   "quote": "He took command of the Regiment in the afternoon of July 3d, 1863, at Gettysburg, upon Lieutenant-Colonel Bull taking command of the Brigade, and remained in command of the Regiment till the return of Colonel Bull to the command, July 26th, 1863",
+   "note": "Willson, the history of the 126th New York (1870), the roster of officers: Captain William A. Coleman of Company B 'took command of the Regiment in the afternoon of July 3d, 1863, at Gettysburg, upon Lieutenant-Colonel Bull taking command of the Brigade' and kept it until Bull's return on 26 July. The quote prints the name in the heading of the entry a few lines above (anchor), so the line is inferred.",
+   "anchor": [
+    {
+     "text": "Captain William A. Coleman Was born in 1830.",
+     "offset": 709037
+    }
+   ]
+  },
+  {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0464",
+   "unit_id": "us-2c-3d-smyth-14ct",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Sharp's breech-loading rifles",
+      "weapon_id": "sharps_unspecified_pattern",
+      "share": "all",
+      "note": "the pattern (rifle or carbine) is not named"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "us-2c-2d3d:0004",
+   "report_id": null,
+   "offset": 307595,
+   "printed_page": 154,
+   "quote": "During the grand assault, the Fourteenth Connecticut Regiment was in position opposite the left of the enemy's advancing lines; this regiment was armed with Sharp's breech-loading rifles and their lire was very severe.",
+   "conflict": {
+    "key": "us-2c-3d-smyth-14ct|arms|weapon_1863-07-03",
+    "alt": "B"
+   },
+   "note": "Page (1906) quotes Rodenbough (\"Sabre and Bayonet\") on the repulse of the assault of 3 July. Page's own account says Sharp's rifles were intended for Companies A and B only and the other companies were to have Springfield rifles (August 1862, Page, History of the Fourteenth Regiment, Connecticut Vol. I); Hincks fired two Sharp's rifles of wounded men (Page, History of the Fourteenth Regiment, Connecticut Vol. I): the statement \"armed with\" for the whole regiment is Rodenbough's and is not confirmed by Page."
+  },
+  {
+   "type": "evidence",
+   "id": "us-3c-1d:0350",
+   "unit_id": "us-3c-1d-ward-2ussharpshooters",
+   "field": "officer",
+   "value": {
+    "name": "Dyer Pettijohn",
+    "rank": "Second Lieutenant",
+    "role": "company",
+    "rank_printed": "Lieut.",
+    "company": "A",
+    "event": "captured",
+    "note": "commissioned second lieutenant but not mustered; first sergeant when captured (Stevens p. 345)"
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "as_of": "1863-07-02",
+   "source_id": "us-3c-1d:0333",
+   "report_id": null,
+   "offset": 810683,
+   "quote": "It appears that just previous to the Gettysburg battle he had received a second lieutenant's commission, but had been unable to muster, therefore when captured was still a first sergeant.",
+   "note": "Stevens (1892) p. 345. Stoughton's report (OR27-1-R151 p. 519) prints \"Lieut. D. B. Pettijohn, Company A\" among the missing; Stevens says he was taken on the afternoon of 2 July, held to the end of the war, and that the rank of second lieutenant was allowed and paid afterward. The heading before the passage (the anchor) and Stoughton's report print 'Lieut.'. The quoted sentence ends at 'was still a first sergeant'; the next sentence (not quoted) prints 'When he came home, the claim for second lieutenant was allowed and paid in full'. The quoted sentence says that he had received a second lieutenant's commission 'but had been unable to muster, therefore when captured was still a first sergeant': value.rank enters the commission the quote prints (second lieutenant, not mustered), because the report and the heading call him 'Lieut.'; the rank at capture, first sergeant, is the other reading of the same sentence and stands in value.note. The one rank field cannot hold both, and this line does not choose between them as his rank on 2 July. The quoted sentence does not print the name; the person is identified by the report's heading or the surrounding passage. The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred.",
+   "anchor": [
+    {
+     "text": "345 Lieut. Dyer Pettijohn, of Company A,",
+     "offset": 810396
+    }
+   ],
+   "printed_page": 345
+  }
+ ],
+ "column_stock": [
+  {
+   "type": "evidence",
+   "id": "cs-cav:0062",
+   "source_id": "OR27-2",
+   "printed_page": 291,
+   "note": "The OCR of this page misprints some names and the order of its two columns; the scan was read for each line."
+  }
+ ],
+ "negative": [
+  {
+   "type": "evidence",
+   "id": "x:1",
+   "note": "as_of is 2 to 3 July 1863: the regiment was not on the field on 1 July."
+  }
+ ]
+}
