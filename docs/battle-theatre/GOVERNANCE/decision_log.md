@@ -3776,3 +3776,14 @@ Evidence: round16/staging/ledger-scan-read.jsonl (one line per row: scan file an
 - Verdict (under the delegation, reversible; not an owner decision): **fix**; `fidelity_check` `corrected`; `ocr_uncertain` false; tier stays inferred, single source, conflict with Hunt (POS-E-US-CAV-1D-003) carried, not chosen. Recorded in round16/staging/ledger-scan-read.jsonl; the generator routes/ledger_rows.py was changed and the two routes files regenerated (`--check` passes). Howard 1907's row stays `not_rechecked` (no scan).
 - Still blocked: authorship of the quoted words (no held text of the poem); the folio is counted; 'the Emmettsburg road' on 30 June rests on Bachelder 1904 alone (the OR Itinerary prints 'via Emmitsburg', text layer only); the row is not applied to the layer, and the Hunt-versus-Bachelder default stays PENDING OWNER; the offset locator points into the OCR text of the other copy (storybattlegett00bachgoog).
 - Basis: Law cl. 3, 4, 7. Reversible: yes.
+### DEC-SCANAPPLY2-A-PAGES. The sixteen Curtis lines of us-1c carry the printed pages read on the newly held scan
+- Position taken under the delegation (reversible): us-1c:0222, 0225, 0228, 0231, 0234 p. 160; 0223, 0226, 0229, 0232, 0235 p. 117; 0237 and 0238 p. 142; 0750-0753 p. 156. Each page was rendered at 300 dpi from tmp/digits2/pdf/historyoftwentyf00curti.pdf (pdf leaf = printed page + 10), the folio read, the quote compared with the print word by word (all sixteen equal the print; 0237's em dashes are the layer's ' - '). 16 crops are kept as note readings fp7sa-a-curtis-* (digit-scan-record.json). Record: fp7/fix/APPLIED-SA-A.md, APPLIED-SA-A.jsonl.
+- Basis: Law cl. 4, 7; DEC-FP3Z-PAGES, DEC-SCANAPPLY-READ.
+
+### DEC-SCANAPPLY2-A-NOTES. Notes that the print contradicts or does not support are rewritten
+- Position taken under the delegation (reversible): the four bayonet lines said the chapter opens 'Wednesday morning, July I': the chapter opens on p. 155 with 'In the closing week of June, 1863' and the day sentence follows on the same page; the badge notes spoke of a 'circular' (the print says badges 'were ordered to be sewed'); us-1c:0238 spoke of 'the camp of the Westmoreland expedition' (not printed) and its ASOF_SRC_DAY waiver rested on the layer's 'May 2/th' (the scan prints 'May 27th', p. 141); the headgear notes pointed at another line by id and said 'issued ... on 27 May'. All are replaced by what the pages print.
+- Basis: Law cl. 4; DEC-FP2R-POINTER.
+
+### DEC-SCANAPPLY2-A-TIERS. No tier of the Curtis lines changes
+- Position taken under the delegation (reversible): the print supports each claim as the lines had it; the thirteen inferred lines stay inferred (brigade-wide statements, days read from a neighbouring sentence, catalogue items that add trim the print does not state); us-1c:0237 stays documented (its anchors name the brigade and the day). Source conflicts: none arise.
+- Basis: Law cl. 4, 6.
