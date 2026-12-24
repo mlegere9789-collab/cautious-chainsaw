@@ -4463,3 +4463,20 @@ Lines army-hq:0136, us-2c-2d3d:0354 (reader findings) and army-hq:0135, us-2c-1d
 ### DEC-CIN16-VISUAL-13. Seen and not changed: five neighbours of the same road, for the owner and the lanes that own them. DELEGATED DECISION (observations).
 - (a) March dust is left out of the catch-up: `crowd.mjs placement` puts every event of a replay at the unit's place NOW (not at the tick), so the replay of 300 s of a marching column piles its dust at its head (the first version of this patch made 8,023 dust events at 3 Jul 12:50 at the heads of ten columns; hence the exclusion). The same limit affects the seek replay of animators that exist: a placement at the event's time (a stage state per tick) is the fix and is a crowd item, not taken here. (b) The first frame of the host replays with no camera known (`fx.update` sets it at the end of the update), so every shot of that first replay is a near puff, not battle fog; only a start deep in a battle shows it, mass is kept. (c) The audio host's own seek replay (`AudioHost.init({ replay: anim.advance })`) has the same lazy-animator race for the sound of the 300 s before a seek. (d) `fx.fogMap`, `sightlineOD` and `visibility` (the volume as numbers for ground, soldier and billboard shaders) have no consumer; the smoke obscures only through its sprites; a shader item for a real GPU. (e) The Sherfy barn and the Bliss buildings (DEC-CIN16-VISUAL-9) are unchanged.
 - Basis: Law cl. 7 (visible, not concealed), 8.
+
+## FP10 scan-apply lane, batch E (cs-art-1c, cs-pender)
+
+### DEC-SCANAPPLYB-E-OWEN. Owen 1885 p. 262 read on the scan: cs-art-1c:0140 to 0156 get printed_page 262 and a scan-based note
+- Context: the 17 lines of the First Corps inspection report of 25 July 1863 were page-null and 12 of them said no scan was held; the scan (`cu31924030922680`, pdf page 306) is held.
+- Position taken under the delegation (reversible): printed_page 262; the notes name the scan reading (note readings fp10sbe-cs-art-1c-0140-p262-title, -washington, -0148-p262-henry, -0152-p262-alexander, 300 dpi) and the layer differences; quotes, values, tiers and as_of are unchanged (the quotes are word for word on the print; the title gives 25 July; the dateline of 19 July above it and the order of 30 July are not the report's day). The anchors keep the layer's text.
+- Basis: Law cl. 4, 7.
+
+### DEC-SCANAPPLYB-E-PENDER. Clark vol. I p. 372 and Tompkins p. 20 read on the scan
+- Context: cs-pender:0144 and 0193 were page-null; the scans are held.
+- Position taken under the delegation (reversible): printed_page 372 and 20; cs-pender:0144 now says the year 1862 is read from the narrative (the page prints no year), names the joined line-end hyphen and the chapter's 1861 statement of arms; cs-pender:0193 says the passage sits inside a quotation. Tiers unchanged (inferred).
+- Basis: Law cl. 3, 4.
+
+### DEC-SCANAPPLYB-E-UNREADABLE. Four lines of cs-pender stay without a scan
+- Context: cs-pender:0194 (Freeman vol. 3) and 0197 to 0199 (Daily National Intelligencer, 10 July 1863) have no held scan (DEC-ACQUIRE-B-1 table D).
+- Position taken under the delegation (reversible): nothing is guessed; the pages stay null and the failure is recorded in `fp10/fix/APPLIED-SB-E.jsonl`. An owner decision is needed whether a licensed copy of Freeman is to be had.
+- Basis: Law cl. 4, 7.
