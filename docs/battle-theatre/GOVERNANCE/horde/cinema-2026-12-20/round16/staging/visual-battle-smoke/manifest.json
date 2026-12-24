@@ -1,0 +1,35 @@
+{
+ "base": "372b896299ac48300dd0e96014b661e745a5bf9a",
+ "branch": "origin/main-2hmypf",
+ "order": "after step 7.8 (visual-d7-smoke): the two files shared with it are patched in other hunks, so the patch also applies to the base alone",
+ "patches": [
+  {
+   "id": "bsr",
+   "title": "battle smoke reach: the effects are fed the shots of every animator, also those the crowd driver builds after the seek's replay (the guns come last); the smoke of a minute no longer depends on the speed of the machine (DEC-CIN16-VISUAL-10)",
+   "file": "battle-smoke-reach.patch",
+   "files": [
+    "docs/battle-theatre/app/src/anim3d/index.mjs",
+    "docs/battle-theatre/app/src/fx-host.mjs",
+    "docs/battle-theatre/app/docs/FX-HOST-CONTRACT.md",
+    "docs/battle-theatre/app/tests/battle-smoke-reach.test.mjs"
+   ],
+   "after": {
+    "docs/battle-theatre/app/src/anim3d/index.mjs": [
+     "a7cffa2d9f54d5956d1b3e73e1fde5c17411cc57dd3c5d56b50c5c9ddac035a4"
+    ],
+    "docs/battle-theatre/app/src/fx-host.mjs": [
+     "f53740996149f0ae37b2adf86aae2e0cb2174c33054245da1a8a9d1075aff939",
+     "13b9dd14c1bc142cd2b5d0961a52d926d837ce01af63a81d0d76936c81fd644d"
+    ],
+    "docs/battle-theatre/app/docs/FX-HOST-CONTRACT.md": [
+     "59af1145ebf4e2beee8c3a151eff8a6ffe9126b682647455a8a91bdbe40f7c01",
+     "3fc5fb57127b04dac5da083ec603349b51abc46a52276105c5e5f8e0533d1b40"
+    ],
+    "docs/battle-theatre/app/tests/battle-smoke-reach.test.mjs": [
+     "3b9a00b646630304c9863eafa715c52ccca5dc7c0e4cf9b936ea55560034bf40"
+    ]
+   },
+   "bytes": 26970
+  }
+ ]
+}

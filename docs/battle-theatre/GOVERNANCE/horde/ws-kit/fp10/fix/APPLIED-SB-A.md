@@ -1,6 +1,6 @@
 # FP10 scan-apply lane B, batch A (army-hq): applied
 
-Base: origin/main-2hmypf at f63dd546 (acquisition lane B: 47 scans from the archive.org /cors/ route, DEC-ACQUIRE-CORS-1, DEC-ACQUIRE-B-1 to 3). Input: `horde/ws-kit/qc25/ACQUIRE-2026-12-24-B.md` (sections B, E, F) and `qc25/HELD-INVENTORY.json`. Method: `fp9/fix/APPLIED.md` and `fp8/fix/APPLIED-R3.md`. Group: army-hq. Record: this file, `APPLIED-SB-A.jsonl` (one re-read row per changed line, 34 rows), 14 note readings `sbA-army-hq-*` in `digit-scan-record.json` note_readings (300 dpi crops in `digit-reads/`). Decisions DEC-SCANAPPLYB-A-FAMILIES, -NOTEREAD, -MINNIGH, -UNPRINTED, -PAGES, -OPEN.
+Base: origin/main-2hmypf at f63dd546 (acquisition lane B: 47 scans from the archive.org /cors/ route, DEC-ACQUIRE-CORS-1, DEC-ACQUIRE-B-1 to 3). Input: `horde/ws-kit/qc25/ACQUIRE-2026-12-24-B.md` (sections B, E, F) and `qc25/HELD-INVENTORY.json`. Method: `fp9/fix/APPLIED.md` and `fp8/fix/APPLIED-R3.md`. Group: army-hq. Record: this file, `APPLIED-SB-A.jsonl` (one re-read row per changed line, 34 rows), 13 note readings `sbA-army-hq-*` in `digit-scan-record.json` note_readings (300 dpi crops in `digit-reads/`). Decisions DEC-SCANAPPLYB-A-FAMILIES, -NOTEREAD, -MINNIGH, -UNPRINTED, -PAGES, -OPEN.
 
 ## Ids
 The ACQUIRE-B lists name 53 army-hq ids: 34 evidence lines (section B), the source records that carry them and the newspaper items (section D, below). A probe over all 161 evidence lines of the group (page null, or a note sentence 'not held' / 'no scan' / 'layer only', with a source in `HELD-INVENTORY.json`) found the same 34 lines and no other: army-hq:0084, 0094-0098, 0099, 0100, 0101-0107, 0114-0116, 0118, 0138-0141, 0148, 0169, 0201, 0203, 0208, 0212, 0213, 0218-0220, 0230.
@@ -25,7 +25,7 @@ Every one was found on the scan, the cited page rendered at 300 dpi and looked a
 | Bates p. 32 | 0094-0098 | the Gall passage begins at the foot of p. 31; 'poor;' set close (0096) |
 | Brainard pp. 95, 76 | 0099, 0100, 0169 | pages; pp. 92, 93, 97 carry the dating sentences; the Durkee sash passage is note 2 at the foot of p. 76 and opens 'An interesting story is told' |
 
-No quote was corrected (no digit, ordinal, number word or stated name differed), so no image_read, no CROPTOKENS entry; the 14 crops are note readings. No tier, as_of or value changed.
+No quote was corrected (no digit, ordinal, number word or stated name differed), so no image_read, no CROPTOKENS entry; the 13 crops are note readings. No tier, as_of or value changed.
 
 ## Unreadable (recorded as failed, not in the 34)
 army-hq:0143, army-hq:0144, army-hq:0191 (Evening Star, Chronicling America pages of 26 and 29 June 1863; sources army-hq:0081, 0083, 0170): ACQUIRE-B section D, no copy in the archive.org catalogue and chroniclingamerica.loc.gov under the 429 of the first acquisition lane. army-hq:0143 keeps its note 'no scan of this page is held'; 0144 and 0191 keep their notes (they name the layer's misprints only).
