@@ -1189,5 +1189,6 @@ ERRORS.update([
     ('FP7F2_FALSE_SENTENCE', "a note, value note, value.detail or waiver that holds a sentence that the second readers of FP7 found false or unsupported and that was rewritten (the table FALSE_SENTENCES of tools/bt/kit_evidence_fp2f2.py names each and what the source prints; FP7 fix lane F2)"),
     ('FP7F2_NOTE_EDIT_HISTORY', "a note that narrates an earlier version of its own line ('(it was 2 July before this review)'): a note states source reasoning only, no edit history (DEC-QC23-EDITHISTORY; FP7 fix lane F2)"),
     ('FP7F2_ENGAGED_PRINTED', "a roster line whose value.engaged is 'not_stated' where its quote prints that the men went into the ranks or into the fight: the contract has yes, partly or no for a passage that says it (FP7 fix lane F2)"),
+    ('FP7F2_QUOTE_MARK_SILENT', "an exact-mode quote that keeps a glyph that the text layer reads for a printed mark or letter ('t!ie', 'wa!l', two asterisks for an opening quotation mark) where no note names the token (FP7 fix lane F2; warning while a line of another group holds a hit)"),
     ('FP7F2_SAME_ROW_LAYER_SILENT', "a line whose quote keeps a token of the text layer that a line of the same row (same source and offset) corrects in its own ocr_corrected quote, where the note names neither the layer's token nor the scan's (FP7 fix lane F2)"),
 ])

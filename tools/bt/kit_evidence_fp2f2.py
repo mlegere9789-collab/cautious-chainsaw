@@ -13,14 +13,16 @@ docs/battle-theatre/GOVERNANCE/horde/ws-kit/fp7/fix/FAMILIES-OTHER-F2.json):
                                  that says it; 'not_stated' is for a passage that says nothing of engagement)
     FP7F2_SAME_ROW_LAYER_SILENT  a line whose quote keeps a token of the text layer that a line of the same row (same source, same offset) corrects in its own ocr_corrected quote, where the note of the line names
                                  neither the layer's token nor the scan's (the pair us-12c:0063 and 0064: 'Cpl.' kept in one, corrected in the other, one note silent)
+    FP7F2_QUOTE_MARK_SILENT      an exact-mode quote (no ocr_corrected, image_row or image_read) that keeps a glyph that the text layer reads for a printed mark inside or against a word ('t!ie' for the, 'wa!l' for was,
+                                 two asterisks for an opening quotation mark, an asterisk and an apostrophe for a closing one) where no note, value note or waiver names the token (us-2c-1d:0248-0250, 0320, 0332, us-11c:0178)
 """
 import difflib
 import re
 
-CODES = ('FP7F2_FALSE_SENTENCE', 'FP7F2_NOTE_EDIT_HISTORY', 'FP7F2_ENGAGED_PRINTED', 'FP7F2_SAME_ROW_LAYER_SILENT')
+CODES = ('FP7F2_FALSE_SENTENCE', 'FP7F2_NOTE_EDIT_HISTORY', 'FP7F2_ENGAGED_PRINTED', 'FP7F2_SAME_ROW_LAYER_SILENT', 'FP7F2_QUOTE_MARK_SILENT')
 LINE_CODES = CODES
 GROUP_CODES = ()
-FP7F2_WARNING_CODES = ('FP7F2_SAME_ROW_LAYER_SILENT',)          # six lines of other groups hold a hit (fp7/fix/FAMILIES-OTHER-F2.json); the coordinator promotes the rule by emptying this tuple and the ADVISORY entry of kit_evidence_rules.py
+FP7F2_WARNING_CODES = ('FP7F2_SAME_ROW_LAYER_SILENT', 'FP7F2_QUOTE_MARK_SILENT')          # six lines (SAME_ROW) and one line (QUOTE_MARK: cs-pender:0141) of other groups hold a hit (fp7/fix/FAMILIES-OTHER-F2.json); the coordinator promotes the rule by emptying this tuple and the ADVISORY entry of kit_evidence_rules.py
 
 # (pattern, what the source prints): sentences found false or unsupported by the second readers of FP7 and rewritten
 FALSE_SENTENCES = [
@@ -53,6 +55,7 @@ FALSE_SENTENCES = [
      "Moody prints '17 wounded, two of whom have since died' and no killed; the return's 1 killed and 16 wounded enlisted men are also 17, so the difference of 20 against 19 is not explained by the two who died (OR27-1 pp. 182, 688)"),
 ]
 EDIT_HISTORY = re.compile(r"\((?:it )?was [^)]{0,80}before this review[^)]*\)|\bbefore this review\b", re.I)
+MARK = re.compile(r"[A-Za-z][!*~|^_][A-Za-z]|\*\*|[A-Za-z]\*['\"]|[A-Za-z]!\b")
 WENT_IN = re.compile(r"\bwent into (?:the )?(?:ranks|fight|battle|action)\b", re.I)
 
 
@@ -135,5 +138,11 @@ def line_findings(o, src=None, start=None, end=None, lines=None):
     v = o.get('value') if isinstance(o.get('value'), dict) else {}
     if o.get('field') == 'roster' and v.get('engaged') == 'not_stated' and isinstance(o.get('quote'), str) and WENT_IN.search(o['quote']):
         out.append(('FP7F2_ENGAGED_PRINTED', "the quote prints that the men %r but value.engaged is 'not_stated': the contract has yes, partly or no for a passage that says it" % WENT_IN.search(o['quote']).group(0)))
+    q = o.get('quote')
+    if isinstance(q, str) and o.get('quote_mode') not in ('image_row', 'ocr_corrected') and 'image_read' not in o:
+        toks = sorted({m.group(0) for m in MARK.finditer(q)})
+        silent = [t for t in toks if t not in all_text and t.strip("'\"") not in all_text]
+        if silent:
+            out.append(('FP7F2_QUOTE_MARK_SILENT', "the quote keeps %s, a glyph that the text layer reads for a printed mark or letter, and no note names it: say what the layer prints and what the scan prints (page, pdf page, 300 dpi; DEC-QC24A-SCANREADING)" % ', '.join(repr(t) for t in silent[:4])))
     out += same_row_findings(o, lines)
     return out

@@ -1351,6 +1351,9 @@ def fp2f2_tests():
     ok('FP7F2_ENGAGED_PRINTED: engaged not_stated beside a quote that prints going into the ranks',
        cs(field='roster', quote='Every pioneer and musician who could carry a musket went into the ranks.', value={'engaged': 'not_stated'}) == ['FP7F2_ENGAGED_PRINTED']
        and not cs(field='roster', quote='Every pioneer and musician who could carry a musket went into the ranks.', value={'engaged': 'partly'}))
+    ok('FP7F2_QUOTE_MARK_SILENT: a glyph of the layer in an exact quote needs the note to name it; a corrected or image_row quote is not read',
+       cs(quote='The men of t!ie Irish Brigade wore sprigs') == ['FP7F2_QUOTE_MARK_SILENT'] and not cs(quote='The men of t!ie Irish Brigade wore sprigs', note="The text layer prints 't!ie' for 'the'")
+       and not cs(quote='The men of t!ie Irish Brigade', quote_mode='image_row'))
     a = dict(base, id='us-x:0901', offset=100, quote='66th Ohio, Lieut. Cpl. Eugene Powell.', note='The organization table prints the units.')
     b = dict(base, id='us-x:0902', offset=100, quote='66th Ohio, Lieut. Col. Eugene Powell.', quote_mode='ocr_corrected')
     ok('FP7F2_SAME_ROW_LAYER_SILENT: the layer\'s Cpl. kept beside a corrected sibling with a silent note; a note that names it is not a hit',

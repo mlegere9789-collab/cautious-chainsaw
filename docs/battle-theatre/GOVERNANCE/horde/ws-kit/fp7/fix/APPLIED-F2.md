@@ -1,7 +1,7 @@
 # FP7 fix lane F2: applied
 
 Groups: us-2c-1d, us-3c-2d, us-5c, us-6c, us-12c, army-hq, us-11c. Input: fp7/fix/IDS-F2.json (18 confirmed defects, 5 confirmed borderline, 0 unreadable).
-Base: origin/main-2hmypf at de641a7e. Result: 57 lines changed (CHANGED-IDS-F2.json), one verify row per changed id (APPLIED-F2-VERIFY.jsonl, re-read after every edit), kept decisions in APPLIED-F2-KEPT.jsonl, ids of other groups in FAMILIES-OTHER-F2.json.
+Base: origin/main-2hmypf at de641a7e. Result: 63 lines changed (CHANGED-IDS-F2.json), one verify row per changed id (APPLIED-F2-VERIFY.jsonl, re-read after every edit), kept decisions in APPLIED-F2-KEPT.jsonl, ids of other groups in FAMILIES-OTHER-F2.json.
 
 ## The 23 ids
 | id | ruling | what was done |
@@ -31,7 +31,7 @@ Base: origin/main-2hmypf at de641a7e. Result: 57 lines changed (CHANGED-IDS-F2.j
 | family | found / fixed / kept | rule |
 |---|---|---|
 | McKeen (R078) cited with Brooke and Mulholland for a halt of 1 July that his report does not print; 'south' | 31 / 31 / 0 (us-2c-1d: 26 + 5 of the variant 'Brooke, McKeen, Mulholland reports') | FP7F2_FALSE_SENTENCE: 31 hits before, 0 after |
-| layer's mark, comma, letter or spacing kept in a quote, note silent | 13 / 13 / 0 (us-12c:0014, 0016, 0063; us-3c-2d:0085, 0121, 0155; us-5c:0161, 0222-0224, 0226; us-6c:0166; us-2c-1d:0082) | FP7F2_SAME_ROW_LAYER_SILENT (warning: 6 lines of other groups; 4 hits in us-5c before, 0 after) |
+| layer's mark, comma, letter or spacing kept in a quote, note silent | 19 / 19 / 0 (us-12c:0014, 0016, 0063; us-3c-2d:0085, 0121, 0155; us-5c:0161, 0222-0224, 0226; us-6c:0166; us-2c-1d:0082, 0248-0250, 0320, 0332; us-11c:0178) | FP7F2_SAME_ROW_LAYER_SILENT (warning: 6 lines of other groups; 4 hits in us-5c before, 0 after) and FP7F2_QUOTE_MARK_SILENT (warning: cs-pender:0141; 6 hits in my groups before, 0 after) |
 | false or unsupported sentences of other kinds (nine-months' brigade; 'runs the aggregates together'; 'evening' and the casualty return; 'corps trains'; Carr's table 'states no loss'; 'sixth entry is the second spell'; Wallace and Baltimore; 'which came from Baltimore'; Bartlett's Reserves 'under his orders'; 'the sentence before the quote'; 'about 1.10 p.m.'; 'Moody counts ...') | 12 / 12 / 0 | FP7F2_FALSE_SENTENCE |
 | edit history in a note | 1 / 1 / 0 | FP7F2_NOTE_EDIT_HISTORY (0 hits in the 26 groups after) |
 | documented tier with a unit or a day read from other sentences | 2 / 2 / 0 (us-3c-2d:0121, 0131); us-2c-1d:0175 kept (anchor prints the day) | none (an anchor decides; not a mechanical check) |

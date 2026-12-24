@@ -57,6 +57,8 @@ class FixtureHits(unittest.TestCase):
         self.assertEqual(cs(field='roster', quote='Every pioneer and musician who could carry a musket went into the ranks.', value={'engaged': 'not_stated'}), ['FP7F2_ENGAGED_PRINTED'])
         self.assertEqual(cs(field='roster', quote='Every pioneer and musician who could carry a musket went into the ranks.', value={'engaged': 'partly'}), [])
         self.assertEqual(cs(field='casualties', quote='went into the ranks', value={'engaged': 'not_stated'}), [])
+        self.assertEqual(cs(quote='The men of t!ie Irish Brigade'), ['FP7F2_QUOTE_MARK_SILENT'])
+        self.assertEqual(cs(quote='The men of t!ie Irish Brigade', note="the layer prints 't!ie'"), [])
 
 
 class LiveGroups(unittest.TestCase):
