@@ -42,7 +42,7 @@ export function buildModel({ data, T, engine, hospitals = data.hospitals || [], 
   for (const f of data.fences) {
     const style = f.recStyle || f.style, gen = style === 'stone' ? FENCE_GEN.stone : FENCE_GEN.rail, styleId = style === 'stone' ? 1 : style === 'worm' ? 2 : 0;
     const pts = f.coords.map(XZ), runs = clipRuns(pts, half[0], half[1]);
-    const o = add({ cls: 'fences', id: f.id, name: f.rec ? `${f.rec.id.replace('FEN-', 'Fence line along ')} (${f.id})` : `Fence line ${f.id}`, meta: f, tier: f.tier, state_id: f.rec ? f.rec.id : null, rec: f.rec ? f.rec.id : null, geometry: { kind: 'line (modern OSM line confirmed on the 1868-69 sheet)', err: f.err, conf: f.conf, check: f.check }, sources: src(f.src), runs, style, length_m: f.len_m,
+    const o = add({ cls: 'fences', id: f.id, name: f.rec && !f.rec.unnamed ? `${f.rec.id.replace('FEN-', 'Fence line along ')} (${f.id})` : `Fence line ${f.id}`, meta: f, tier: f.tier, state_id: f.rec ? f.rec.id : null, rec: f.rec ? f.rec.id : null, geometry: { kind: 'line (modern OSM line confirmed on the 1868-69 sheet)', err: f.err, conf: f.conf, check: f.check }, sources: src(f.src), runs, style, length_m: f.len_m,
       form: { height: gen.h, panel: gen.len, basis: gen.basis, style_basis: f.recStyle ? `style of the record ${f.rec.id}` : '1863 style not read from the sheet; drawn as ' + (style === 'stone' ? 'a stone wall (the OSM mapping says stone)' : 'a generic rail fence'), tier: 'plausible-procedural' } });
     let n = 0, bbox = [1e9, 1e9, -1e9, -1e9];
     const first = fi.length / 8; let start = first, cx = 0, cz = 0, cnt = 0, lo = [1e9, 1e9], hi = [-1e9, -1e9];

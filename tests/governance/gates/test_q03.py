@@ -336,9 +336,25 @@ class Drawn(Q03Base):
 # ================================================================================================ Q03.2
 class Validity(Q03Base):
     def test_k9_census_fails_for_items_without_a_validity(self):
-        rec = self.go(self.world())
+        # the shipped kit now carries a window on every item (DEC-RECON-EXISTENCE-1, rule RX-KIT): the gate's FAIL is proved on a copy with the windows taken away
+        w = self.world()
+        for pool in (w.kit['kit_specs.json']['items'], w.kit['weapons.json']['weapons'], w.kit['weapons.json']['artillery']['pieces']):
+            for it in pool.values():
+                for k in ('valid_from', 'valid_to', 'valid_on'):
+                    it.pop(k, None)
+        rec = self.go(w)
         it = self.fails(rec, 'Q03/Q03.2/validity-census', 'K.9')
         self.assertGreater(it['evidence']['without_validity'], 100)
+
+    def test_k9_census_passes_on_the_shipped_kit_and_the_windows_are_marked(self):
+        w = self.world()
+        rec = self.go(w)
+        self.passes(rec, 'Q03/Q03.2/validity-census')
+        for pool in (w.kit['kit_specs.json']['items'], w.kit['weapons.json']['weapons'], w.kit['weapons.json']['artillery']['pieces']):
+            for k, it in pool.items():
+                if it.get('validity_rule'):
+                    self.assertEqual(it['validity_rule'], 'RX-KIT', k)
+                    self.assertIn(it['validity_tier'], ('inferred', 'plausible-procedural'), k)
 
     def test_k9_census_passes_when_every_item_has_one(self):
         w = self.world()

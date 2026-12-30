@@ -190,13 +190,31 @@
    "per_battery": 1,
    "tier": "inferred",
    "weak_source": true,
-   "basis": "PDF B.6.14.4: each battery had one battery wagon and one forge (Regular Cavalry blog, CivilWarTalk: weak)"
+   "valid_from": "1862-05-27",
+   "valid_from_tier": "documented",
+   "valid_from_basis": "Union: EV-ORSER3-BATTERY-WAGON (Official Records Ser. III vol. 2, telegram of 27 May 1862: a battery with caissons, battery wagon, forges); Confederate: EV-SHSP12-BATTERY-WAGON-1861 (Daves 1884: the Fayetteville arsenal battery had forge and battery wagon complete at the beginning of the war). The date is the later of the two (Union, documented); no first date of use is stated by either, so it is the passage's date, not an invention date",
+   "valid_to": "open",
+   "valid_to_tier": "plausible-procedural",
+   "valid_to_basis": "no source read ends the type; it is named in use after the scene (Union 4 May 1864, EV-PIERCE-1864, a 1914 secondary table; Confederate 9 October 1864, EV-SHSP12-FORGES-1864); the end is left open and marked plausible-procedural (DEC-DELEG-K K6, DEC-RECON-EXISTENCE-1)",
+   "army": ["union", "confederate"],
+   "army_basis": {"union": {"tier": "documented", "evidence": ["EV-ORSER3-BATTERY-WAGON", "EV-PIERCE-1864"], "basis": "a Union battery with battery wagon and forges on 27 May 1862; battery wagons and forges of the Army of the Potomac on 4 May 1864"},
+    "confederate": {"tier": "inferred", "evidence": ["EV-SHSP12-BATTERY-WAGON-1861", "EV-SHSP12-FORGES-1864"], "basis": "a retrospective statement of 1884 for the beginning of the war and a Confederate cavalry battery with forges until 9 October 1864; no return of July 1863 was read for the type"}},
+   "basis": "PDF B.6.14.4: each battery had one battery wagon and one forge (Regular Cavalry blog, CivilWarTalk: weak); the validity window comes from the passages above, not from the weak PDF sources"
   },
   "forge": {
    "per_battery": 1,
    "tier": "inferred",
    "weak_source": true,
-   "basis": "as the battery wagon"
+   "valid_from": "1862-05-27",
+   "valid_from_tier": "documented",
+   "valid_from_basis": "Union: EV-ORSER3-BATTERY-WAGON (Official Records Ser. III vol. 2, telegram of 27 May 1862: a battery with caissons, battery wagon, forges); Confederate: EV-SHSP12-BATTERY-WAGON-1861 (Daves 1884: the Fayetteville arsenal battery had forge and battery wagon complete at the beginning of the war). The date is the later of the two (Union, documented); no first date of use is stated by either, so it is the passage's date, not an invention date",
+   "valid_to": "open",
+   "valid_to_tier": "plausible-procedural",
+   "valid_to_basis": "no source read ends the type; it is named in use after the scene (Union 4 May 1864, EV-PIERCE-1864, a 1914 secondary table; Confederate 9 October 1864, EV-SHSP12-FORGES-1864); the end is left open and marked plausible-procedural (DEC-DELEG-K K6, DEC-RECON-EXISTENCE-1)",
+   "army": ["union", "confederate"],
+   "army_basis": {"union": {"tier": "documented", "evidence": ["EV-ORSER3-BATTERY-WAGON", "EV-PIERCE-1864"], "basis": "a Union battery with battery wagon and forges on 27 May 1862; battery wagons and forges of the Army of the Potomac on 4 May 1864"},
+    "confederate": {"tier": "inferred", "evidence": ["EV-SHSP12-BATTERY-WAGON-1861", "EV-SHSP12-FORGES-1864"], "basis": "a retrospective statement of 1884 for the beginning of the war and a Confederate cavalry battery with forges until 9 October 1864; no return of July 1863 was read for the type"}},
+   "basis": "as the battery wagon (the passages name forges beside the battery wagon in the same descriptions)"
   },
   "wagon_team_horses": 6,
   "wagon_team_basis": "PDF B.6.14.4 table of organisation (forum quote, weak): 6 horses for the battery wagon, 6 for the forge",
