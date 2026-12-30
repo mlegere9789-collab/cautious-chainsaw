@@ -53,7 +53,9 @@ test('the data: the batteries whose count changes by date carry the schedule and
   const v = new Map([...bgFile.verified, ...bgFile.inferred].map(x => [x.history, x])), d13 = v.get('us-11c-art-13ny'), nyl = v.get('us-1c-art-1nyl');
   assert.deepEqual(d13.schedule.steps.map(s => [s.from_min / 1440, s.count]), [[30, 4], [31, 3]]); assert.equal(d13.total, 4); assert.ok(d13.schedule.steps.every(s => s.evidence_ids.length && s.tier === 'inferred')); assert.equal(d13.tier, 'inferred'); assert.ok(bgFile.inferred.some(x => x.history === 'us-11c-art-13ny'), '13th NY: Osborn and Hunt lines of tier inferred (the day is read from the sequence of the report), so the steps are inferred (they were documented before the post-FP10 demotions)');
   assert.deepEqual(nyl.schedule.steps.map(s => [s.from_min / 1440, s.count]), [[30, 6], [32, 4]]); const lost = nyl.schedule.transitions.find(t => t.state === 'lost'); assert.ok(lost && lost.guns === 1 && lost.evidence_ids.length, 'the lost gun of 1 July with its evidence line');
-  for (const id of ['us-11c-art-1ohk', 'us-11c-art-4usg', 'us-1c-art-2me', 'us-2c-art-1nyb', 'us-art-reserve-mcgilvery-9ma']) assert.ok(!v.has(id), id + ' has conflicting counts: not adopted, no default');
+  for (const id of ['us-11c-art-4usg', 'us-1c-art-2me', 'us-2c-art-1nyb', 'us-art-reserve-mcgilvery-9ma']) assert.ok(!v.has(id), id + ' has conflicting counts: not adopted, no default');
+  // DEC-RECON-Q14-2: the conflict of the 1st Ohio K is of GUNS LOST (one, one light 12-pounder, two pieces); no alternative states a count of the guns present, the common figure (four light 12-pounders) does: four is drawn, marked inferred, and the three alternatives of the loss stay listed, selectable, with no default
+  assert.equal(v.get('us-11c-art-1ohk').total, 4); assert.equal(v.get('us-11c-art-1ohk').tier, 'inferred'); assert.equal(v.get('us-11c-art-1ohk').conflict_alternatives.default, null); assert.deepEqual(v.get('us-11c-art-1ohk').conflict_alternatives.alternatives.map(z => z.total), [1, 1, 2]);
   assert.ok(v.has('us-11c-art-1ohi') && v.get('us-11c-art-1ohi').conflict_alternatives.default === null, 'both alternatives of 1st Ohio I state six: six is drawn and the alternatives stay listed');
 });
 
@@ -156,11 +158,10 @@ test('verifiedGuns: a battalion whose undated present figure (11) disagrees with
   assert.equal(out.length, 0, 'no count is drawn'); assert.equal(rep.alternatives.length, 1); const a = rep.alternatives[0];
   assert.equal(a.default, null); assert.equal(a.selectable, true); assert.equal(a.agree_on_count, false); assert.deepEqual(a.firing_totals, [11, 15]); assert.match(rep.unscheduled[0].reason, /disagree|conflict/);
 });
-test('the data: Garnett\'s battalion is carried as a conflict (11 after Gettysburg, 15 on the field by its own report), Carter\'s 16 and Nelson\'s 13 are drawn', () => {
-  assert.ok(!bgFile.verified.find(x => x.history === 'cs-3c-heth-garnett'), 'no silent choice between 11 and 15');
-  const a = bgFile.guns_by_date.alternatives.find(x => x.id === 'cs-3c-heth-garnett'); assert.ok(a); assert.equal(a.default, null);
-  // the post-FP10 table holds a third present line (cs-art-3c:0064, 'four Napoleons + two howitzers', 6, scope `other`, inferred: the guns Garnett's report says remained on the field) that earlier tables carried as a section: one more alternative, none chosen (EG-0974)
-  assert.deepEqual(a.firing_totals, [6, 11, 15]);
+test('the data: Garnett\'s battalion draws 15 on 2-3 July and 11 after (the table "after Gettysburg" is dated after the battle by the held text, DEC-RECON-Q14-2); Carter\'s 16 and Nelson\'s 13 are drawn', () => {
+  assert.ok(!bgFile.verified.find(x => x.history === 'cs-3c-heth-garnett'), 'inferred, never documented');
+  const g = bgFile.inferred.find(x => x.history === 'cs-3c-heth-garnett'); assert.ok(g); assert.deepEqual(g.schedule.steps.map(s => [s.from_day, s.count]), [[31, 15], [33, 11]]); assert.match(g.basis, /^RECONSTRUCTED, not documented/);
+  assert.ok(!bgFile.guns_by_date.alternatives.find(x => x.id === 'cs-3c-heth-garnett'), 'no conflict is left: 15 = nine rifled pieces + the remaining six; 11 = after two guns captured near Falling Waters and two turned over');
   // both are inferred counts since FP7P/FP10 (Carter's row is read by its label; Nelson's 13 has no day printed): drawn, marked inferred (DEC-GUNS-INFERRED-1)
   assert.equal(bgFile.inferred.find(x => x.history === 'cs-2c-rodes-carter').total, 16); assert.equal(bgFile.inferred.find(x => x.history === 'cs-2c-res-art-nelson').total, 13);
   assert.ok(!bgFile.verified.some(x => ['cs-2c-rodes-carter', 'cs-2c-res-art-nelson'].includes(x.history)), 'inferred counts are never listed as verified (documented)');

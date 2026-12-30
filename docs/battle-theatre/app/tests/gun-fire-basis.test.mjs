@@ -101,8 +101,9 @@ test('real scenario: a documented opening of fire is not lost to the march that 
 });
 
 // pieces drawn in the real scenario: 351 before the post-FP10 chain; 415 with the inferred counts drawn again and the four never-drawn ones (Hood's Henry 18, Dearing 18, the 1st Va battalion 20, Brooks 4, Knap's E 6) adopted, marked inferred (DEC-GUNS-INFERRED-1); the cannonade patch draws no piece (it only plays the pieces that are drawn)
-const PIECES_DRAWN = 415;
-test('real scenario: the pieces that serve are those of the batteries with a window in the record (unset conflicts take the rule of C-028), 186 of 415 (the batteries of the Great Cannonade are windowed since DEC-CIN16-VISUAL-14, 53 pieces in six batteries; the battalion of Carter draws its present guns, 16; the battalion of Garnett, 11 against 15, is a carried conflict and draws none); no battery without a window has a documented opening in the layer', async () => {
+// DEC-RECON-Q14-2: 452 = 415 + Jones's battalion 16 (the pre-scene figure of 5 June set outside the dates compared), Garnett's 15 (the table 'after Gettysburg' dated after the battle by the held text: 15 on 2-3 July, 11 after) and 1st RI C's 6 (four with the battery, two in a detached section until 10 July); inferred, marked RECONSTRUCTED
+const PIECES_DRAWN = 452;
+test('real scenario: the pieces that serve are those of the batteries with a window in the record (unset conflicts take the rule of C-028), 186 of 452 (the batteries of the Great Cannonade are windowed since DEC-CIN16-VISUAL-14, 53 pieces in six batteries; the battalion of Carter draws its present guns, 16; the battalion of Garnett draws 15 and, from 4 July, 11: DEC-RECON-Q14-2); no battery without a window has a documented opening in the layer', async () => {
   const { L, world, stage } = await realWorld(); stage.loadScenario({ id: 'pdf-recommended', choices: {}, optionText: {} }); const D = new CrowdAnim({ skeleton, world, layer: L, stage }), nL = L.units.length; const by = {};
   for (let ui = nL; ui < world.units.length; ui++) if (shotsOfSegs(D._segsOf(ui)).length) { const b = L.units[world.units[ui].parent].id; by[b] = (by[b] || 0) + 1; }
   const windowed = new Set([...L.fireWindows({}).filter(w => !w.partial || w.play_pieces).flatMap(w => w.units), 'cs-1c-mclaws-cabell']);

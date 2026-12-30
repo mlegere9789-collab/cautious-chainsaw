@@ -2348,10 +2348,13 @@
       "report_id": "NY3-S025",
       "printed_page": 1284,
       "offset": 1215888
-     }
+     },
+     "outside_scene": true
     }
    ],
-   "range_by_date": {
+   "range_by_date": {},
+   "unverified": true,
+   "range_outside_scene": {
     "1863-05-03": {
      "present": {
       "low": 6,
@@ -2360,7 +2363,17 @@
      }
     }
    },
-   "unverified": false
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PRESCENE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "dates_outside": [
+      "1863-05-03"
+     ]
+    }
+   ]
   },
   "us-6c-art-1ric": {
    "name": "1st RI C",
@@ -2385,6 +2398,33 @@
    ],
    "status": "inferred",
    "guns": [
+    {
+     "as_of": "1863-06-30/1863-07-09",
+     "state": "present",
+     "scope": "battery",
+     "pieces": [
+      {
+       "printed": "Four pieces",
+       "count": 4,
+       "type_id": null,
+       "type_candidates": []
+      }
+     ],
+     "total": 4,
+     "tier": "inferred",
+     "evidence_ids": [
+      "us-art-corps:0317"
+     ],
+     "cite": {
+      "id": "us-art-corps:0317",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R241",
+      "printed_page": 694,
+      "offset": 2427189
+     },
+     "reconstruction_rule": "RQ-GUN-SECTION"
+    },
     {
      "as_of": "1863-07-10",
      "state": "present",
@@ -2419,6 +2459,13 @@
     }
    ],
    "range_by_date": {
+    "1863-06-30/1863-07-09": {
+     "present": {
+      "low": 4,
+      "high": 4,
+      "lines": 1
+     }
+    },
     "1863-07-10": {
      "present": {
       "low": 6,
@@ -2427,7 +2474,18 @@
      }
     }
    },
-   "unverified": false
+   "unverified": false,
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-SECTION",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: the battery proper is counted apart from its detached section: Waterman (OR27-1-R241, p. 694) prints \"Section under command of Lieutenant Rich attached to General Torbert's brigade\" on 30 June and \"Two pieces, under command of Lieutenant Rich, joined the battery\" on 10 July; on 9 July \"Four pieces moved at 3 a. m.\": the battery proper had four pieces from 30 June to 9 July, six after the section rejoined. The report does not print the battery's establishment (rule RQ-GUN-SECTION, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "evidence_ids": [
+      "us-art-corps:0317"
+     ]
+    }
+   ]
   },
   "us-6c-art-1rig": {
    "name": "1st RI G",
@@ -5728,7 +5786,8 @@
       "printed_page": 1026,
       "offset": 3615554
      },
-     "alt": "A"
+     "alt": "A",
+     "outside_scene": true
     },
     {
      "as_of": "1863-06-09",
@@ -5755,10 +5814,13 @@
       "printed_page": 1045,
       "offset": 3683959
      },
-     "alt": "B"
+     "alt": "B",
+     "outside_scene": true
     }
    ],
-   "range_by_date": {
+   "range_by_date": {},
+   "unverified": true,
+   "range_outside_scene": {
     "1863-06-09": {
      "lost": {
       "low": 2,
@@ -5767,7 +5829,17 @@
      }
     }
    },
-   "unverified": false
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PRESCENE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "dates_outside": [
+      "1863-06-09"
+     ]
+    }
+   ]
   },
   "US.ART.2nd_US_B_L": {
    "name": "2nd US B & L",
@@ -5842,10 +5914,13 @@
       "report_id": "OR27-1-R345",
       "printed_page": 962,
       "offset": 3389128
-     }
+     },
+     "outside_scene": true
     }
    ],
-   "range_by_date": {
+   "range_by_date": {},
+   "unverified": true,
+   "range_outside_scene": {
     "1863-06-09": {
      "engaged": {
       "low": 6,
@@ -5854,7 +5929,17 @@
      }
     }
    },
-   "unverified": false
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PRESCENE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "dates_outside": [
+      "1863-06-09"
+     ]
+    }
+   ]
   },
   "US.ART.4th_US_E": {
    "name": "4th US E",
@@ -5956,10 +6041,13 @@
       "report_id": "OR27-1-R373",
       "printed_page": 1029,
       "offset": 3627252
-     }
+     },
+     "outside_scene": true
     }
    ],
-   "range_by_date": {
+   "range_by_date": {},
+   "unverified": true,
+   "range_outside_scene": {
     "1863-06-21": {
      "engaged": {
       "low": 4,
@@ -5968,7 +6056,17 @@
      }
     }
    },
-   "unverified": false
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PRESCENE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "dates_outside": [
+      "1863-06-21"
+     ]
+    }
+   ]
   },
   "US.ART.2nd_US_A": {
    "name": "2nd US A",
@@ -6931,10 +7029,13 @@
       "source_id": "OR-25-1",
       "printed_page": 635,
       "offset": 1681535
-     }
+     },
+     "outside_scene": true
     }
    ],
-   "range_by_date": {
+   "range_by_date": {},
+   "unverified": true,
+   "range_outside_scene": {
     "1863-02-20": {
      "present": {
       "low": 1,
@@ -6943,7 +7044,17 @@
      }
     }
    },
-   "unverified": false
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PRESCENE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "dates_outside": [
+      "1863-02-20"
+     ]
+    }
+   ]
   },
   "CS.ART.Richmond_Fayette": {
    "name": "Richmond Fayette battery",
@@ -7044,10 +7155,13 @@
       "source_id": "OR-25-1",
       "printed_page": 635,
       "offset": 1683122
-     }
+     },
+     "outside_scene": true
     }
    ],
-   "range_by_date": {
+   "range_by_date": {},
+   "unverified": true,
+   "range_outside_scene": {
     "1863-02-20": {
      "present": {
       "low": 2,
@@ -7056,7 +7170,17 @@
      }
     }
    },
-   "unverified": false
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PRESCENE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "dates_outside": [
+      "1863-02-20"
+     ]
+    }
+   ]
   },
   "CS.ART.Charleston_German_SC": {
    "name": "Charleston German SC battery",
@@ -7485,7 +7609,8 @@
       "report_id": "OR27-2-R504",
       "printed_page": 540,
       "offset": 2007670
-     }
+     },
+     "outside_scene": true
     },
     {
      "as_of": "1863-07-01/1863-07-03",
@@ -7518,13 +7643,6 @@
     }
    ],
    "range_by_date": {
-    "1863-06-14": {
-     "present": {
-      "low": 4,
-      "high": 4,
-      "lines": 1
-     }
-    },
     "1863-07-01/1863-07-03": {
      "engaged": {
       "low": 4,
@@ -7533,7 +7651,27 @@
      }
     }
    },
-   "unverified": false
+   "unverified": false,
+   "range_outside_scene": {
+    "1863-06-14": {
+     "present": {
+      "low": 4,
+      "high": 4,
+      "lines": 1
+     }
+    }
+   },
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PRESCENE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "dates_outside": [
+      "1863-06-14"
+     ]
+    }
+   ]
   },
   "CS.ART.Alleghany": {
    "name": "Alleghany battery",
@@ -9210,11 +9348,24 @@
       "report_id": "OR27-2-R574",
       "printed_page": 738,
       "offset": 2737192
-     }
+     },
+     "outside_scene": true
     }
    ],
    "range_by_date": {},
-   "unverified": false
+   "unverified": true,
+   "range_outside_scene": {},
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PRESCENE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "dates_outside": [
+      "1863-06-09"
+     ]
+    }
+   ]
   },
   "CS.ART.Chew": {
    "name": "Chew battery",
@@ -9870,7 +10021,51 @@
      }
     }
    },
-   "unverified": false
+   "unverified": false,
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-FORMATION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 44 guns is drawn at the formation; its division among 8 batteries is stated beside it, not drawn: the table prints one total for the Horse Artillery (\"44 3-inch guns\") and the roster holds no battery under it; the eight batteries are those the kit names for it (the batteries of the formation's strength reconstruction, EG-RECON-STR-1) (rule RQ-GUN-FORMATION, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "total": 44,
+     "split_by_battery": [
+      {
+       "kit_id": "US.ART.1st_US_E_G",
+       "guns": 6
+      },
+      {
+       "kit_id": "US.ART.1st_US_K",
+       "guns": 6
+      },
+      {
+       "kit_id": "US.ART.2nd_US_A",
+       "guns": 6
+      },
+      {
+       "kit_id": "US.ART.2nd_US_B_L",
+       "guns": 6
+      },
+      {
+       "kit_id": "US.ART.2nd_US_M",
+       "guns": 5
+      },
+      {
+       "kit_id": "US.ART.4th_US_E",
+       "guns": 5
+      },
+      {
+       "kit_id": "US.ART.6th_NY",
+       "guns": 5
+      },
+      {
+       "kit_id": "US.ART.9th_Mich",
+       "guns": 5
+      }
+     ],
+     "split_rule": "even, the remainder to the first (order of the kit ids)"
+    }
+   ]
   },
   "us-art-reserve-ransom": {
    "name": "1st Regular Brigade",
@@ -10722,7 +10917,8 @@
       "report_id": "OR27-2-R478",
       "printed_page": 493,
       "offset": 1837239
-     }
+     },
+     "outside_scene": true
     },
     {
      "as_of": "1863-07-01/1863-07-03",
@@ -10771,13 +10967,6 @@
       "lines": 1
      }
     },
-    "1863-06-05": {
-     "present": {
-      "low": 13,
-      "high": 13,
-      "lines": 1
-     }
-    },
     "1863-07-01/1863-07-03": {
      "engaged": {
       "low": 12,
@@ -10786,7 +10975,27 @@
      }
     }
    },
-   "unverified": false
+   "unverified": false,
+   "range_outside_scene": {
+    "1863-06-05": {
+     "present": {
+      "low": 13,
+      "high": 13,
+      "lines": 1
+     }
+    }
+   },
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PRESCENE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "dates_outside": [
+      "1863-06-05"
+     ]
+    }
+   ]
   },
   "cs-2c-johnson-andrews": {
    "name": "Andrews's battalion",
@@ -11470,50 +11679,6 @@
    "status": "verified",
    "guns": [
     {
-     "as_of": null,
-     "state": "present",
-     "scope": "battalion",
-     "pieces": [
-      {
-       "printed": "10-pounder Parrotts",
-       "count": 2,
-       "type_id": "10pdr_parrott"
-      },
-      {
-       "printed": "3-inch rifles",
-       "count": 4,
-       "type_id": null,
-       "type_candidates": [
-        "3inch_ordnance_rifle",
-        "3inch_navy_rifle"
-       ]
-      },
-      {
-       "printed": "Napoleons",
-       "count": 3,
-       "type_id": "napoleon_12pdr_m1857"
-      },
-      {
-       "printed": "12-pounder howitzers",
-       "count": 2,
-       "type_id": "12pdr_howitzer"
-      }
-     ],
-     "total": 11,
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-art-3c:0057"
-     ],
-     "cite": {
-      "id": "cs-art-3c:0057",
-      "source_id": "OR27-2",
-      "part": 2,
-      "report_id": "OR27-2-R428",
-      "printed_page": 356,
-      "offset": 1318961
-     }
-    },
-    {
      "as_of": "1863-07-02",
      "state": "engaged",
      "scope": "other",
@@ -11569,7 +11734,8 @@
       "report_id": "OR27-2-R554",
       "printed_page": 653,
       "offset": 2429641
-     }
+     },
+     "part_of_total": true
     },
     {
      "as_of": "1863-07-02/1863-07-03",
@@ -11595,16 +11761,55 @@
      "cite": {
       "id": "cs-art-3c:0065"
      }
+    },
+    {
+     "as_of": "1863-07-04/1864-01-19",
+     "state": "present",
+     "scope": "battalion",
+     "pieces": [
+      {
+       "printed": "10-pounder Parrotts",
+       "count": 2,
+       "type_id": "10pdr_parrott"
+      },
+      {
+       "printed": "3-inch rifles",
+       "count": 4,
+       "type_id": null,
+       "type_candidates": [
+        "3inch_ordnance_rifle",
+        "3inch_navy_rifle"
+       ]
+      },
+      {
+       "printed": "Napoleons",
+       "count": 3,
+       "type_id": "napoleon_12pdr_m1857"
+      },
+      {
+       "printed": "12-pounder howitzers",
+       "count": 2,
+       "type_id": "12pdr_howitzer"
+      }
+     ],
+     "total": 11,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-3c:0057"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0057",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R428",
+      "printed_page": 356,
+      "offset": 1318961
+     },
+     "as_of_origin": "undated",
+     "as_of_basis": "OR27-2 p. 355-356, \"Artillery in the Army of Northern Virginia, after Gettysburg\": \"From a statement in General William N. Pendleton's handwriting, but undated\"; the table is \"after Gettysburg\" and stands after the indorsement of 19 January 1864 in the held volume; the row's own losses (guns captured near Falling Waters, guns turned over) are of 4 July and after"
     }
    ],
    "range_by_date": {
-    "undated": {
-     "present": {
-      "low": 11,
-      "high": 11,
-      "lines": 1
-     }
-    },
     "1863-07-02": {
      "engaged": {
       "low": 9,
@@ -11614,13 +11819,40 @@
     },
     "1863-07-02/1863-07-03": {
      "present": {
-      "low": 6,
+      "low": 15,
       "high": 15,
-      "lines": 2
+      "lines": 1
+     }
+    },
+    "1863-07-04/1864-01-19": {
+     "present": {
+      "low": 11,
+      "high": 11,
+      "lines": 1
      }
     }
    },
-   "unverified": false
+   "unverified": false,
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-AFTER",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: the undated figure of the table \"after Gettysburg\" is placed after the battle (4 July 1863 to 19 January 1864), where the held text puts it (rule RQ-GUN-AFTER, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "evidence_ids": [
+      "cs-art-3c:0057"
+     ]
+    },
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PART",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: the six guns that \"bore no part in these actions\" are a part of the battalion's fifteen of 2 and 3 July (nine rifled pieces and the remaining six), not a second count of the guns present (rule RQ-GUN-PART, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "evidence_ids": [
+      "cs-art-3c:0064"
+     ]
+    }
+   ]
   },
   "cs-3c-pender-poague": {
    "name": "Poague's battalion",
@@ -11993,10 +12225,13 @@
       "report_id": "OR27-2-R565",
       "printed_page": 692,
       "offset": 2577832
-     }
+     },
+     "outside_scene": true
     }
    ],
-   "range_by_date": {
+   "range_by_date": {},
+   "unverified": true,
+   "range_outside_scene": {
     "1863-06-24": {
      "present": {
       "low": 6,
@@ -12005,7 +12240,17 @@
      }
     }
    },
-   "unverified": false
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PRESCENE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "dates_outside": [
+      "1863-06-24"
+     ]
+    }
+   ]
   }
  }
 }
