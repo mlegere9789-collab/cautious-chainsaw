@@ -104,10 +104,10 @@ test('arrival is a march: no cavalry unit stands on the field before its earlies
   for (let i = 0; i < L.units.length; i++) if (L.units[i].arm === 'cavalry' && world.units[i].count) { const sg = D.get(i).segs; assert.ok(sg.length && sg[0].dm === 0 && sg[0].kind !== 'dismount', L.units[i].id); }
 });
 
-test('the data file equals its generator, carries every number with a tier, and lists 21 drawn and 34 undrawn cavalry units (the undrawn ones are the layer\'s open gap, not narrowed here)', async () => {
+test('the data file equals its generator, carries every number with a tier, and lists 52 drawn and 3 undrawn cavalry units (round 17, DEC-RECON-ARRIVALS-2: 21 and 34 before the Stuart, Third Division, Merritt-place and cavalry-artillery roads; the undrawn ones are the layer\'s open gap, not narrowed here)', async () => {
   const d = await build(), f = JSON.parse(fs.readFileSync(path.join(BT, 'app/data/cavalry-horses.json'), 'utf8')); assert.deepEqual(JSON.parse(JSON.stringify(d)), f);
-  assert.equal(Object.keys(f.units).length, 21); assert.equal(f.undrawn_cavalry_units.length, 34); for (const u of Object.values(f.units)) { assert.equal(u.tier, 'plausible-procedural'); assert.equal(u.horses.point, u.riders); }
-  assert.equal(f.units[ID].dismount.counts.holders, 95);
+  assert.equal(Object.keys(f.units).length, 52); assert.equal(f.undrawn_cavalry_units.length, 3); for (const u of Object.values(f.units)) { assert.equal(u.tier, 'plausible-procedural'); assert.equal(u.horses.point, u.riders); }
+  assert.equal(f.units[ID].dismount.counts.holders, 98);      // round 17: 95 on the file as committed at 6217ec12, which the strengths lane's figures (394 riders for the 3rd Pennsylvania, not 380) had made stale; the file is regenerated (node app/tools/build-cavalry-horses.mjs)
 });
 test('every gap is registered under horde/ws10-cavalry/proposed-register and no shipped file names the tool or the builder', () => {
   for (const g of C.GAPS) { const p = path.join(BT, 'GOVERNANCE/horde/ws10-cavalry/proposed-register', `ws10-${g.id}.md`); assert.ok(fs.existsSync(p), p); assert.match(fs.readFileSync(p, 'utf8'), new RegExp(g.tier.replace('-', '.'))); }

@@ -1452,7 +1452,7 @@ The ledger says the head of I Corps is on the Emmitsburg Road at 10:00 and the v
 
 ## History layer v9: reconstructed places and hours (round 12, DEC-CIN12-1, evidence gap EG-0071)
 
-The layer without them (the stages above) draws 487 of 726 units and leaves 60 leaf units as open gaps. With the 6 reconstructed stops of `data/reconstructions.json` (9 places, each a label of Bachelder's third sheet: coordinates and sigma are the claim's own) it draws 502 and leaves 45: **15 regiments** of the brigades garnett, kemper, armistead of Pickett's division. Tier plausible-procedural; the card of each regiment lists the stops with their basis, window and conflict.
+The layer without them (the stages above) draws 487 of 726 units and leaves 60 leaf units as open gaps. With the 16 reconstructed stops of `data/reconstructions.json` (18 places, each a label of Bachelder's third sheet: coordinates and sigma are the claim's own) it draws 543 and leaves 4: **56 regiments** of the brigades garnett, kemper, armistead, cs-1c-mclaws-semmes, cs-1c-mclaws-wofford, cs-2c-res-art-nelson, cs-2c-res-art-1vaartbn, us-cav-3d-farnsworth, us-cav-1d-merritt of Pickett's division. Tier plausible-procedural; the card of each regiment lists the stops with their basis, window and conflict.
 
 | Stop | Unit | Place (sheet label, sigma) | Time (window) | Leaves at | Bound by |
 |---|---|---|---|---|---|
@@ -1462,6 +1462,16 @@ The layer without them (the stages above) draws 487 of 726 units and leaves 60 l
 | RC-KEMPER-2 | cs-1c-pickett-kemper | Kemper: the line at the Union position (Bachelder 1876, sheet 3) (TM3-087, ±62.4 m) | 1863-07-03 15:15 (14:00 to 17:00) | 15:00 (the step-off clock of the scenario) | conflict C-030 |
 | RC-ARMISTEAD-1 | cs-1c-pickett-armistead | Armistead: first line on Seminary Ridge (Bachelder 1876, sheet 3) (TM3-125, ±118.4 m) | 1863-07-03 13:00 (09:00 to 14:30) | - | the report(s) of the basis |
 | RC-ARMISTEAD-2 | cs-1c-pickett-armistead | Armistead: the line at the Union position (Bachelder 1876, sheet 3) (TM3-086, ±73.5 m) | 1863-07-03 15:15 (14:00 to 17:00) | 15:00 (the step-off clock of the scenario) | conflict C-030 |
+| RC-SEMMES-1 | cs-1c-mclaws-semmes | Semmes: the line at evening, 2 July (Bachelder 1876, sheet 2) (TM2-104, ±176.1 m) | 1863-07-02 19:32 (19:32 to 23:59) | - | the report(s) of the basis |
+| RC-WOFFORD-1 | cs-1c-mclaws-wofford | Wofford: an intermediate line, 2 July, west of the Wheatfield (Bachelder 1876, sheet 2) (TM2-078, ±147.1 m) | 1863-07-02 17:00 (15:00 to 19:00) | - | the report(s) of the basis |
+| RC-WOFFORD-2 | cs-1c-mclaws-wofford | Wofford: the intermediate line printed 7 P.M., 2 July (Bachelder 1876, sheet 2) (TM2-103, ±130 m) | 1863-07-02 19:00 (19:00 to 19:00) | - | the report(s) of the basis |
+| RC-WOFFORD-3 | cs-1c-mclaws-wofford | Wofford: the line at evening, 2 July (Bachelder 1876, sheet 2) (TM2-118, ±95.8 m) | 1863-07-02 19:32 (19:32 to 23:59) | - | the report(s) of the basis |
+| RC-NELSON-1 | cs-2c-res-art-nelson | Nelson’s battalion: in rear of the heights overlooking the town, a quarter of a mile left of the Cashtown turnpike (named in words) (undefined, ±496 m) | 1863-07-02 07:30 (04:03 to 11:00) | - | the report(s) of the basis |
+| RC-NELSON-2 | cs-2c-res-art-nelson | Nelson’s battalion: immediately in rear of the Gettysburg College (named in words) (undefined, ±200 m) | 1863-07-02 11:00 (10:00 to 12:00) | - | the report(s) of the basis |
+| RC-NELSON-3 | cs-2c-res-art-nelson | Nelson’s battalion: in rear of the heights overlooking the town, a quarter of a mile left of the Cashtown turnpike (named in words) (undefined, ±496 m) | 1863-07-02 20:04 (12:00 to 23:59) | - | the report(s) of the basis |
+| RC-1VAART-1 | cs-2c-res-art-1vaartbn | First Virginia Artillery: on the right of the line, beyond the brick seminary (named in words) (undefined, ±200 m) | 1863-07-02 16:00 (15:00 to 17:00) | - | the report(s) of the basis |
+| RC-FARNSWORTH-1 | us-cav-3d-farnsworth | Farnsworth: the line at evening, 3 July (Bachelder 1876, sheet 3) (TM3-158, ±57 m) | 1863-07-03 19:32 (19:32 to 23:59) | - | the report(s) of the basis |
+| RC-MERRITT-1 | us-cav-1d-merritt | Merritt: the Reserve Brigade, 3 July (Bachelder 1876, sheet 3) (TM3-160, ±62.4 m) | 1863-07-03 15:00 (12:00 to 23:59) | - | the report(s) of the basis |
 
 The rule: a unit is reconstructed only where its own line of command holds documented, verified sheet labels for the day that the day-position rule cannot put in order; an arrow label is a waypoint, never a place; a time lies inside a window that reports bound, and where the reports disagree the stop names the register conflict and the chosen clock sets it. The loader refuses a stop that breaks any of these (`placement.mjs` `validateRecon`); `tests/cinema12-reconstruction.test.mjs` finds every quoted phrase again in the position ledgers.
 

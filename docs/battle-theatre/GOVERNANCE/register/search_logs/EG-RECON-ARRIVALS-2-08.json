@@ -1,0 +1,23 @@
+[
+ {
+  "source_id": "UNITS-ROSTER",
+  "locator": "history/units.json (us-5c-1d-sweitzer-32ma, -co-c; us-art-reserve-taft-1ctheavy, -b, -m)",
+  "date_searched": "2026-12-30",
+  "result": "found",
+  "note": "The units' notes and statuses as quoted in the description."
+ },
+ {
+  "source_id": "KIT-VERIFIED-OOB",
+  "locator": "kit/verified_oob.json rows of the two units and their sub-units",
+  "date_searched": "2026-12-30",
+  "result": "negative",
+  "note": "No strength figure is verified for the two units or their absent sub-units that the allocator could use; no figure is invented."
+ },
+ {
+  "source_id": "STRENGTH-ALLOCATOR",
+  "locator": "app/src/history/strength.mjs allocateStrengths: leavesUnder counts only units with no children",
+  "date_searched": "2026-12-30",
+  "result": "found",
+  "note": "Cause of the open gap: a unit with children that are all absent is neither a leaf nor drawn."
+ }
+]

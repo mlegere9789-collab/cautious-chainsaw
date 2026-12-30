@@ -101,7 +101,7 @@ test('real scenario: a documented opening of fire is not lost to the march that 
 });
 
 // pieces drawn in the real scenario: 351 before the post-FP10 chain; 415 with the inferred counts drawn again and the four never-drawn ones (Hood's Henry 18, Dearing 18, the 1st Va battalion 20, Brooks 4, Knap's E 6) adopted, marked inferred (DEC-GUNS-INFERRED-1); the cannonade patch draws no piece (it only plays the pieces that are drawn)
-const PIECES_DRAWN = 415;
+const PIECES_DRAWN = 458;      // round 17 (DEC-RECON-ARRIVALS-2): 415 before the four Eleventh Corps batteries, the horse artillery, the cavalry artillery and the two reserve battalions of the Second Corps took roads and places (43 more pieces drawn; no gun file was touched)
 test('real scenario: the pieces that serve are those of the batteries with a window in the record (unset conflicts take the rule of C-028), 186 of 415 (the batteries of the Great Cannonade are windowed since DEC-CIN16-VISUAL-14, 53 pieces in six batteries; the battalion of Carter draws its present guns, 16; the battalion of Garnett, 11 against 15, is a carried conflict and draws none); no battery without a window has a documented opening in the layer', async () => {
   const { L, world, stage } = await realWorld(); stage.loadScenario({ id: 'pdf-recommended', choices: {}, optionText: {} }); const D = new CrowdAnim({ skeleton, world, layer: L, stage }), nL = L.units.length; const by = {};
   for (let ui = nL; ui < world.units.length; ui++) if (shotsOfSegs(D._segsOf(ui)).length) { const b = L.units[world.units[ui].parent].id; by[b] = (by[b] || 0) + 1; }

@@ -3,24 +3,24 @@
  "counts": {
   "BLOCKED-INPUT": 439,
   "COVERED": 0,
-  "FAIL": 252,
+  "FAIL": 201,
   "N/A": 170,
   "NOT-RUN": 0,
-  "PASS": 3042
+  "PASS": 3093
  },
- "finished_utc": "2026-12-30T18:56:39Z",
+ "finished_utc": "2026-12-30T19:44:39Z",
  "gate": "Q01",
  "incomplete_reasons": [
   "439 item(s) NOT-RUN or BLOCKED-INPUT",
   "scenario set: sample (default and the six sample scenarios of history.test.mjs: a sample, never S*)",
-  "time grid: 3273 of 27360 integer minutes evaluated directly (breakpoints+hourly)"
+  "time grid: 3279 of 27360 integer minutes evaluated directly (breakpoints+hourly)"
  ],
  "input_hashes": {
   "docs/battle-theatre/GOVERNANCE/conflicts_structured.json": "8dda5d91e0021309e1261e62a7a020b2f5b5d6645745dec8663f1710620f70da",
   "docs/battle-theatre/GOVERNANCE/gate_results/thresholds.json": "7d7264ba373465255031d29c266d9b8fad5a506e654ffe856545aa3513fe1faf",
-  "docs/battle-theatre/app/data/placement-claims.json": "a39cb79f6e93ef957801a1001e532a7c1769ca4cf940e3324a05fa9bc86aff82",
+  "docs/battle-theatre/app/data/placement-claims.json": "ac2c21f41220436b5b16b8609b54dc34bc2577e2cd60e63c4ef8a1ac638317f9",
   "docs/battle-theatre/app/src/history/arrivals.mjs": "37ffddc87f6065b2ab2bc3985c7e416022eb22867badb1126dbed6d2e54baf3f",
-  "docs/battle-theatre/app/src/history/real.mjs": "4cf066708ffecc3c5ca6a01f30eae60fb184cee58f332077a3b8e5324fc1a562",
+  "docs/battle-theatre/app/src/history/real.mjs": "aa09fea5f953546d133bbe590bad4899c17012bfa1c931b43e2cf3b34fc4373a",
   "docs/battle-theatre/app/src/history/strength.mjs": "6bb619a8236fc8ce90e8cc12a0f650891319457da9d8148d8f1cb5f703cb3a2e",
   "docs/battle-theatre/app/src/stage.mjs": "5c2ed392a8996e5fe8dacdd5bda07055769a4a691b40982937f37b4338713b39",
   "docs/battle-theatre/app/src/world-from-units.mjs": "67b53c48562825a79abdfad5c0f89cf0deb044ed91e736125d5adf2182a1c233",
@@ -74,10 +74,10 @@
    "sha256": "7d7264ba373465255031d29c266d9b8fad5a506e654ffe856545aa3513fe1faf"
   },
   {
-   "bytes": 402950,
+   "bytes": 403106,
    "path": "docs/battle-theatre/app/data/placement-claims.json",
    "role": "data",
-   "sha256": "a39cb79f6e93ef957801a1001e532a7c1769ca4cf940e3324a05fa9bc86aff82"
+   "sha256": "ac2c21f41220436b5b16b8609b54dc34bc2577e2cd60e63c4ef8a1ac638317f9"
   },
   {
    "bytes": 9405,
@@ -86,10 +86,10 @@
    "sha256": "37ffddc87f6065b2ab2bc3985c7e416022eb22867badb1126dbed6d2e54baf3f"
   },
   {
-   "bytes": 114050,
+   "bytes": 117003,
    "path": "docs/battle-theatre/app/src/history/real.mjs",
    "role": "code",
-   "sha256": "4cf066708ffecc3c5ca6a01f30eae60fb184cee58f332077a3b8e5324fc1a562"
+   "sha256": "aa09fea5f953546d133bbe590bad4899c17012bfa1c931b43e2cf3b34fc4373a"
   },
   {
    "bytes": 8147,
@@ -42704,12 +42704,12 @@
       ]
      }
     ],
-    "layer_figure": 348,
+    "layer_figure": 445,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/cs-1c-mclaws-semmes-10ga/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 5 gap line(s) recorded): the layer figure 348 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 5 gap line(s) recorded): the layer figure 445 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -42917,12 +42917,12 @@
       ]
      }
     ],
-    "layer_figure": 348,
+    "layer_figure": 445,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/cs-1c-mclaws-semmes-50ga/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 5 gap line(s) recorded): the layer figure 348 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 5 gap line(s) recorded): the layer figure 445 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -43130,12 +43130,12 @@
       ]
      }
     ],
-    "layer_figure": 348,
+    "layer_figure": 445,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/cs-1c-mclaws-semmes-51ga/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 5 gap line(s) recorded): the layer figure 348 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 5 gap line(s) recorded): the layer figure 445 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -43343,12 +43343,12 @@
       ]
      }
     ],
-    "layer_figure": 348,
+    "layer_figure": 445,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/cs-1c-mclaws-semmes-53ga/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 5 gap line(s) recorded): the layer figure 348 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 5 gap line(s) recorded): the layer figure 445 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -43575,12 +43575,12 @@
       ]
      }
     ],
-    "layer_figure": 348,
+    "layer_figure": 445,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/cs-1c-mclaws-wofford-16ga/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 5 gap line(s) recorded): the layer figure 348 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 5 gap line(s) recorded): the layer figure 445 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -43788,12 +43788,12 @@
       ]
      }
     ],
-    "layer_figure": 348,
+    "layer_figure": 445,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/cs-1c-mclaws-wofford-18ga/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 5 gap line(s) recorded): the layer figure 348 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 5 gap line(s) recorded): the layer figure 445 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -44001,12 +44001,12 @@
       ]
      }
     ],
-    "layer_figure": 348,
+    "layer_figure": 445,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/cs-1c-mclaws-wofford-24ga/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 5 gap line(s) recorded): the layer figure 348 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 5 gap line(s) recorded): the layer figure 445 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -44214,12 +44214,12 @@
       ]
      }
     ],
-    "layer_figure": 348,
+    "layer_figure": 445,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/cs-1c-mclaws-wofford-3gasharpshooters/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 6 gap line(s) recorded): the layer figure 348 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 6 gap line(s) recorded): the layer figure 445 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -44427,12 +44427,12 @@
       ]
      }
     ],
-    "layer_figure": 348,
+    "layer_figure": 445,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/cs-1c-mclaws-wofford-cobbslegion/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 5 gap line(s) recorded): the layer figure 348 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 5 gap line(s) recorded): the layer figure 445 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -44640,12 +44640,12 @@
       ]
      }
     ],
-    "layer_figure": 348,
+    "layer_figure": 445,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/cs-1c-mclaws-wofford-phillipslegion/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 5 gap line(s) recorded): the layer figure 348 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 5 gap line(s) recorded): the layer figure 445 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -53777,12 +53777,12 @@
    "check": "Q01.3",
    "evidence": {
     "gaps": [],
-    "layer_figure": 412,
+    "layer_figure": 456,
     "table_status": "verified"
    },
    "id": "Q01/Q01.3/cs-2c-res-art-1vaartbn/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status None): the layer figure 412 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status None): the layer figure 456 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -53816,12 +53816,12 @@
       ]
      }
     ],
-    "layer_figure": 309,
+    "layer_figure": 342,
     "table_status": "verified"
    },
    "id": "Q01/Q01.3/cs-2c-res-art-nelson/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status None; 1 gap line(s) recorded): the layer figure 309 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status None; 1 gap line(s) recorded): the layer figure 342 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -71418,12 +71418,12 @@
       ]
      }
     ],
-    "layer_figure": 365,
+    "layer_figure": 367,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/cs-cav-chambliss-10va/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure 365 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure 367 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -71791,12 +71791,12 @@
       ]
      }
     ],
-    "layer_figure": 365,
+    "layer_figure": 367,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/cs-cav-chambliss-13va/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure 365 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure 367 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -71823,6 +71823,10 @@
      },
      {
       "name": "the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span",
+      "ok": true
+     },
+     {
+      "name": "the figures drawn lie inside the range the layer carries",
       "ok": true
      }
     ],
@@ -71875,6 +71879,10 @@
       "detail": "[365, 367] not in {'estimate_in_report|officers_and_men': [616, 616], 'present_for_duty|not_stated': [750, 750]}",
       "name": "the layer figure lies in a verified range",
       "ok": false
+     },
+     {
+      "name": "the figures drawn lie inside the range the layer carries",
+      "ok": true
      }
     ],
     "layer": {
@@ -71884,7 +71892,7 @@
      "kind": "reconstructed",
      "max": 367,
      "min": 365,
-     "point": 365,
+     "point": 367,
      "sources": [
       "KIT-OOB-RECON"
      ],
@@ -72374,12 +72382,12 @@
       ]
      }
     ],
-    "layer_figure": null,
+    "layer_figure": 290,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/cs-cav-flee-1mdbn/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 5 gap line(s) recorded): the layer figure None is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 5 gap line(s) recorded): the layer figure 290 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -72747,12 +72755,12 @@
       ]
      }
     ],
-    "layer_figure": 365,
+    "layer_figure": 367,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/cs-cav-flee-1va/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 3 gap line(s) recorded): the layer figure 365 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 3 gap line(s) recorded): the layer figure 367 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -73120,12 +73128,12 @@
       ]
      }
     ],
-    "layer_figure": 365,
+    "layer_figure": 367,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/cs-cav-flee-2va/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 3 gap line(s) recorded): the layer figure 365 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 3 gap line(s) recorded): the layer figure 367 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -73493,12 +73501,12 @@
       ]
      }
     ],
-    "layer_figure": 365,
+    "layer_figure": 367,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/cs-cav-flee-3va/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 3 gap line(s) recorded): the layer figure 365 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 3 gap line(s) recorded): the layer figure 367 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -73866,12 +73874,12 @@
       ]
      }
     ],
-    "layer_figure": 365,
+    "layer_figure": 367,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/cs-cav-flee-4va/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure 365 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure 367 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -74239,12 +74247,12 @@
       ]
      }
     ],
-    "layer_figure": 365,
+    "layer_figure": 367,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/cs-cav-flee-5va/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure 365 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure 367 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -75883,12 +75891,12 @@
       ]
      }
     ],
-    "layer_figure": 365,
+    "layer_figure": 367,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/cs-cav-jenkins-14va/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure 365 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure 367 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -76256,12 +76264,12 @@
       ]
      }
     ],
-    "layer_figure": 365,
+    "layer_figure": 367,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/cs-cav-jenkins-16va/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure 365 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure 367 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -76629,12 +76637,12 @@
       ]
      }
     ],
-    "layer_figure": 365,
+    "layer_figure": 367,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/cs-cav-jenkins-17va/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure 365 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure 367 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -77002,12 +77010,12 @@
       ]
      }
     ],
-    "layer_figure": null,
+    "layer_figure": 290,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/cs-cav-jenkins-34vabn/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure None is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure 290 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -77375,12 +77383,12 @@
       ]
      }
     ],
-    "layer_figure": null,
+    "layer_figure": 290,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/cs-cav-jenkins-36vabn/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure None is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure 290 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -79519,12 +79527,12 @@
       ]
      }
     ],
-    "layer_figure": 103,
+    "layer_figure": 114,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/us-11c-art-13ny/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 10 gap line(s) recorded): the layer figure 103 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 10 gap line(s) recorded): the layer figure 114 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -80025,12 +80033,12 @@
       ]
      }
     ],
-    "layer_figure": 103,
+    "layer_figure": 114,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/us-11c-art-1ohi/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 10 gap line(s) recorded): the layer figure 103 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 10 gap line(s) recorded): the layer figure 114 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -80278,12 +80286,12 @@
       ]
      }
     ],
-    "layer_figure": 103,
+    "layer_figure": 114,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/us-11c-art-1ohk/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 10 gap line(s) recorded): the layer figure 103 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 10 gap line(s) recorded): the layer figure 114 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -80531,12 +80539,12 @@
       ]
      }
     ],
-    "layer_figure": 103,
+    "layer_figure": 114,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/us-11c-art-4usg/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 10 gap line(s) recorded): the layer figure 103 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 10 gap line(s) recorded): the layer figure 114 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -115562,6 +115570,10 @@
      {
       "name": "the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span",
       "ok": true
+     },
+     {
+      "name": "the figures drawn lie inside the range the layer carries",
+      "ok": true
      }
     ],
     "layer": {
@@ -115729,12 +115741,12 @@
       ]
      }
     ],
-    "layer_figure": 300,
+    "layer_figure": 310,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/us-cav-3d-custer-5mi/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure 300 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure 310 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -115761,6 +115773,10 @@
       "ok": false
      },
      {
+      "name": "the figures drawn lie inside the range the layer carries",
+      "ok": true
+     },
+     {
       "detail": "the table has a range {'estimate_in_report|not_stated': [500, 600]} and the layer carries [300, 310]: collapsed",
       "name": "no range is collapsed: the layer carries the table range",
       "ok": false
@@ -115773,7 +115789,7 @@
      "kind": "reconstructed",
      "max": 310,
      "min": 300,
-     "point": 300,
+     "point": 310,
      "sources": [
       "KIT-OOB-RECON"
      ],
@@ -115928,12 +115944,12 @@
       ]
      }
     ],
-    "layer_figure": 300,
+    "layer_figure": 310,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/us-cav-3d-custer-7mi/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure 300 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure 310 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -115979,6 +115995,10 @@
      },
      {
       "name": "the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span",
+      "ok": true
+     },
+     {
+      "name": "the figures drawn lie inside the range the layer carries",
       "ok": true
      }
     ],
@@ -116040,6 +116060,10 @@
      },
      {
       "name": "the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span",
+      "ok": true
+     },
+     {
+      "name": "the figures drawn lie inside the range the layer carries",
       "ok": true
      }
     ],
@@ -116213,12 +116237,12 @@
       ]
      }
     ],
-    "layer_figure": 300,
+    "layer_figure": 310,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/us-cav-3d-farnsworth-1wv/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure 300 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure 310 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -116354,12 +116378,12 @@
       ]
      }
     ],
-    "layer_figure": 300,
+    "layer_figure": 310,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/us-cav-3d-farnsworth-5ny/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure 300 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure 310 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -116413,12 +116437,12 @@
    "check": "Q01.3",
    "evidence": {
     "gaps": [],
-    "layer_figure": 824,
+    "layer_figure": 912,
     "table_status": "verified"
    },
    "id": "Q01/Q01.3/us-cav-art/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status None): the layer figure 824 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status None): the layer figure 912 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -116767,8 +116791,8 @@
    "check": "Q01.4",
    "evidence": {
     "layer_leaves": 4,
-    "layer_leaves_drawn": 0,
-    "layer_sum": 0,
+    "layer_leaves_drawn": 4,
+    "layer_sum": 1780,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -116788,7 +116812,7 @@
    },
    "id": "Q01/Q01.4/cs-1c-mclaws-semmes/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 4 of the 4 units under it, so it has no roll-up to compare with (layer sum 0)",
+   "reason": "input missing: the table has no verified range for 4 of the 4 units under it, so it has no roll-up to compare with (layer sum 1780)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -116804,8 +116828,8 @@
    "check": "Q01.4",
    "evidence": {
     "layer_leaves": 6,
-    "layer_leaves_drawn": 0,
-    "layer_sum": 0,
+    "layer_leaves_drawn": 6,
+    "layer_sum": 2670,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -116822,7 +116846,7 @@
    },
    "id": "Q01/Q01.4/cs-1c-mclaws-wofford/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 6 of the 6 units under it, so it has no roll-up to compare with (layer sum 0)",
+   "reason": "input missing: the table has no verified range for 6 of the 6 units under it, so it has no roll-up to compare with (layer sum 2670)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -116838,8 +116862,8 @@
    "check": "Q01.4",
    "evidence": {
     "layer_leaves": 21,
-    "layer_leaves_drawn": 11,
-    "layer_sum": 4621,
+    "layer_leaves_drawn": 21,
+    "layer_sum": 9071,
     "own_ranges_not_usable_for_want_of_a_date": {
      "aggregate_present_and_absent|aggregate": "the range spans the dates ['1863-07-20', '1863-07-31'] and the layer names no date for this unit",
      "aggregate_present|aggregate": "the range spans the dates ['1863-07-20', '1863-07-31'] and the layer names no date for this unit",
@@ -116874,7 +116898,7 @@
    },
    "id": "Q01/Q01.4/cs-1c-mclaws/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 24 of the 24 units under it, so it has no roll-up to compare with (layer sum 4621)",
+   "reason": "input missing: the table has no verified range for 24 of the 24 units under it, so it has no roll-up to compare with (layer sum 9071)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -117117,8 +117141,8 @@
    "check": "Q01.4",
    "evidence": {
     "layer_leaves": 64,
-    "layer_leaves_drawn": 53,
-    "layer_sum": 19331,
+    "layer_leaves_drawn": 63,
+    "layer_sum": 23781,
     "own_ranges_not_usable_for_want_of_a_date": {
      "aggregate_present_and_absent|aggregate": "the range spans the dates ['1863-07-20', '1863-07-31'] and the layer names no date for this unit",
      "aggregate_present|aggregate": "the range spans the dates ['1863-07-20', '1863-07-31'] and the layer names no date for this unit",
@@ -117153,7 +117177,7 @@
    },
    "id": "Q01/Q01.4/cs-1c/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 53 of the 76 units under it, so it has no roll-up to compare with (layer sum 19331)",
+   "reason": "input missing: the table has no verified range for 53 of the 76 units under it, so it has no roll-up to compare with (layer sum 23781)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -117569,8 +117593,8 @@
    "check": "Q01.4",
    "evidence": {
     "layer_leaves": 2,
-    "layer_leaves_drawn": 0,
-    "layer_sum": 0,
+    "layer_leaves_drawn": 2,
+    "layer_sum": 798,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -117588,7 +117612,7 @@
    },
    "id": "Q01/Q01.4/cs-2c-res-art/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 7 of the 7 units under it, so it has no roll-up to compare with (layer sum 0)",
+   "reason": "input missing: the table has no verified range for 7 of the 7 units under it, so it has no roll-up to compare with (layer sum 798)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -117948,8 +117972,8 @@
    "check": "Q01.4",
    "evidence": {
     "layer_leaves": 67,
-    "layer_leaves_drawn": 65,
-    "layer_sum": 20334,
+    "layer_leaves_drawn": 67,
+    "layer_sum": 21132,
     "own_ranges_not_usable_for_want_of_a_date": {
      "aggregate_present_and_absent|aggregate": "the range spans the dates ['1863-07-20', '1863-07-31'] and the layer names no date for this unit",
      "aggregate_present|aggregate": "the range spans the dates ['1863-07-20', '1863-07-31'] and the layer names no date for this unit",
@@ -117984,7 +118008,7 @@
    },
    "id": "Q01/Q01.4/cs-2c/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 65 of the 82 units under it, so it has no roll-up to compare with (layer sum 20334)",
+   "reason": "input missing: the table has no verified range for 65 of the 82 units under it, so it has no roll-up to compare with (layer sum 21132)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -118716,8 +118740,8 @@
    "check": "Q01.4",
    "evidence": {
     "layer_leaves": 223,
-    "layer_leaves_drawn": 186,
-    "layer_sum": 64373,
+    "layer_leaves_drawn": 214,
+    "layer_sum": 74935,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -118738,7 +118762,7 @@
    },
    "id": "Q01/Q01.4/cs-anv/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 220 of the 272 units under it, so it has no roll-up to compare with (layer sum 64373)",
+   "reason": "input missing: the table has no verified range for 220 of the 272 units under it, so it has no roll-up to compare with (layer sum 74935)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -118754,8 +118778,8 @@
    "check": "Q01.4",
    "evidence": {
     "layer_leaves": 4,
-    "layer_leaves_drawn": 0,
-    "layer_sum": 0,
+    "layer_leaves_drawn": 4,
+    "layer_sum": 1141,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -118773,7 +118797,7 @@
    },
    "id": "Q01/Q01.4/cs-cav-chambliss/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 2 of the 4 units under it, so it has no roll-up to compare with (layer sum 0)",
+   "reason": "input missing: the table has no verified range for 2 of the 4 units under it, so it has no roll-up to compare with (layer sum 1141)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -118789,8 +118813,8 @@
    "check": "Q01.4",
    "evidence": {
     "layer_leaves": 25,
-    "layer_leaves_drawn": 6,
-    "layer_sum": 1935,
+    "layer_leaves_drawn": 22,
+    "layer_sum": 7249,
     "own_ranges_not_usable_for_want_of_a_date": {
      "estimate_in_report|not_stated": "the range spans the dates ['1863-05-22', '1863-06-08', '1863-06-09', '1863-07-20'] and the layer names no date for this unit"
     },
@@ -118830,7 +118854,7 @@
    },
    "id": "Q01/Q01.4/cs-cav-div/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 27 of the 36 units under it, so it has no roll-up to compare with (layer sum 1935)",
+   "reason": "input missing: the table has no verified range for 27 of the 36 units under it, so it has no roll-up to compare with (layer sum 7249)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -118846,8 +118870,8 @@
    "check": "Q01.4",
    "evidence": {
     "layer_leaves": 10,
-    "layer_leaves_drawn": 0,
-    "layer_sum": 0,
+    "layer_leaves_drawn": 10,
+    "layer_sum": 3266,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -118871,7 +118895,7 @@
    },
    "id": "Q01/Q01.4/cs-cav-flee-chambliss/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 8 of the 10 units under it, so it has no roll-up to compare with (layer sum 0)",
+   "reason": "input missing: the table has no verified range for 8 of the 10 units under it, so it has no roll-up to compare with (layer sum 3266)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -118887,8 +118911,8 @@
    "check": "Q01.4",
    "evidence": {
     "layer_leaves": 6,
-    "layer_leaves_drawn": 0,
-    "layer_sum": 0,
+    "layer_leaves_drawn": 6,
+    "layer_sum": 2125,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -118910,7 +118934,7 @@
    },
    "id": "Q01/Q01.4/cs-cav-flee/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 6 of the 6 units under it, so it has no roll-up to compare with (layer sum 0)",
+   "reason": "input missing: the table has no verified range for 6 of the 6 units under it, so it has no roll-up to compare with (layer sum 2125)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -118957,8 +118981,8 @@
    "check": "Q01.4",
    "evidence": {
     "layer_leaves": 5,
-    "layer_leaves_drawn": 0,
-    "layer_sum": 0,
+    "layer_leaves_drawn": 5,
+    "layer_sum": 1681,
     "own_ranges_not_usable_for_want_of_a_date": {
      "estimate_in_report|not_stated": "the range spans the dates ['1863-06-15/1863-07-03', '1863-06-23/1863-06-24'] and the layer names no date for this unit"
     },
@@ -118976,7 +119000,7 @@
    },
    "id": "Q01/Q01.4/cs-cav-jenkins/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 5 of the 5 units under it, so it has no roll-up to compare with (layer sum 0)",
+   "reason": "input missing: the table has no verified range for 5 of the 5 units under it, so it has no roll-up to compare with (layer sum 1681)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -119313,8 +119337,8 @@
    "check": "Q01.4",
    "evidence": {
     "layer_leaves": 5,
-    "layer_leaves_drawn": 1,
-    "layer_sum": 114,
+    "layer_leaves_drawn": 5,
+    "layer_sum": 570,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -119335,7 +119359,7 @@
    },
    "id": "Q01/Q01.4/us-11c-art/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 5 of the 5 units under it, so it has no roll-up to compare with (layer sum 114)",
+   "reason": "input missing: the table has no verified range for 5 of the 5 units under it, so it has no roll-up to compare with (layer sum 570)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -119351,8 +119375,8 @@
    "check": "Q01.4",
    "evidence": {
     "layer_leaves": 31,
-    "layer_leaves_drawn": 27,
-    "layer_sum": 8136,
+    "layer_leaves_drawn": 31,
+    "layer_sum": 8592,
     "own_ranges_not_usable_for_want_of_a_date": {
      "aggregate_present|aggregate": "the range spans the dates ['1863-06-10', '1863-06-20', '1863-06-30', '1863-07-10', '1863-07-20', '1863-07-31'] and the layer names no date for this unit",
      "present_for_duty|enlisted_only": "the range spans the dates ['1863-06-10', '1863-06-20', '1863-06-30', '1863-07-10', '1863-07-20', '1863-07-31'] and the layer names no date for this unit"
@@ -119384,7 +119408,7 @@
    },
    "id": "Q01/Q01.4/us-11c/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 9 of the 31 units under it, so it has no roll-up to compare with (layer sum 8136)",
+   "reason": "input missing: the table has no verified range for 9 of the 31 units under it, so it has no roll-up to compare with (layer sum 8592)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -122081,8 +122105,8 @@
    "check": "Q01.4",
    "evidence": {
     "layer_leaves": 338,
-    "layer_leaves_drawn": 316,
-    "layer_sum": 88619,
+    "layer_leaves_drawn": 329,
+    "layer_sum": 93276,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -122103,7 +122127,7 @@
    },
    "id": "Q01/Q01.4/us-aop/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 138 of the 354 units under it, so it has no roll-up to compare with (layer sum 88619)",
+   "reason": "input missing: the table has no verified range for 138 of the 354 units under it, so it has no roll-up to compare with (layer sum 93276)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -122580,8 +122604,8 @@
    "check": "Q01.4",
    "evidence": {
     "layer_leaves": 4,
-    "layer_leaves_drawn": 0,
-    "layer_sum": 0,
+    "layer_leaves_drawn": 4,
+    "layer_sum": 1230,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -122594,7 +122618,7 @@
    },
    "id": "Q01/Q01.4/us-cav-3d-custer/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 2 of the 4 units under it, so it has no roll-up to compare with (layer sum 0)",
+   "reason": "input missing: the table has no verified range for 2 of the 4 units under it, so it has no roll-up to compare with (layer sum 1230)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -122610,8 +122634,8 @@
    "check": "Q01.4",
    "evidence": {
     "layer_leaves": 4,
-    "layer_leaves_drawn": 0,
-    "layer_sum": 0,
+    "layer_leaves_drawn": 4,
+    "layer_sum": 2059,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -122624,7 +122648,7 @@
    },
    "id": "Q01/Q01.4/us-cav-3d-farnsworth/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 2 of the 4 units under it, so it has no roll-up to compare with (layer sum 0)",
+   "reason": "input missing: the table has no verified range for 2 of the 4 units under it, so it has no roll-up to compare with (layer sum 2059)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -122640,8 +122664,8 @@
    "check": "Q01.4",
    "evidence": {
     "layer_leaves": 8,
-    "layer_leaves_drawn": 0,
-    "layer_sum": 0,
+    "layer_leaves_drawn": 8,
+    "layer_sum": 3289,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -122669,7 +122693,7 @@
    },
    "id": "Q01/Q01.4/us-cav-3d/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 4 of the 8 units under it, so it has no roll-up to compare with (layer sum 0)",
+   "reason": "input missing: the table has no verified range for 4 of the 8 units under it, so it has no roll-up to compare with (layer sum 3289)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -122685,8 +122709,8 @@
    "check": "Q01.4",
    "evidence": {
     "layer_leaves": 32,
-    "layer_leaves_drawn": 22,
-    "layer_sum": 9116,
+    "layer_leaves_drawn": 31,
+    "layer_sum": 13317,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -122720,7 +122744,7 @@
    },
    "id": "Q01/Q01.4/us-cav/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 21 of the 40 units under it, so it has no roll-up to compare with (layer sum 9116)",
+   "reason": "input missing: the table has no verified range for 21 of the 40 units under it, so it has no roll-up to compare with (layer sum 13317)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -124362,53 +124386,38 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45120, default 45120, latest 45150",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "AP-62",
+     "inherited": true,
+     "modelled": true,
+     "owner": "cs-1c-mclaws-semmes",
+     "road": "Chambersburg Pike",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 45120,
      "earliest": 45120,
-     "entry": null,
+     "entry": {
+      "lat": 39.87021,
+      "lng": -77.32269,
+      "sigma_m": 2000
+     },
      "latest": 45150,
      "sources": [
       "PDF-B24",
       "EPP",
       "FREE",
-      "HESS"
+      "HESS",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/cs-1c-mclaws-semmes-10ga/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -124421,53 +124430,38 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45120, default 45120, latest 45150",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "AP-62",
+     "inherited": true,
+     "modelled": true,
+     "owner": "cs-1c-mclaws-semmes",
+     "road": "Chambersburg Pike",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 45120,
      "earliest": 45120,
-     "entry": null,
+     "entry": {
+      "lat": 39.87021,
+      "lng": -77.32269,
+      "sigma_m": 2000
+     },
      "latest": 45150,
      "sources": [
       "PDF-B24",
       "EPP",
       "FREE",
-      "HESS"
+      "HESS",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/cs-1c-mclaws-semmes-50ga/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -124480,53 +124474,38 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45120, default 45120, latest 45150",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "AP-62",
+     "inherited": true,
+     "modelled": true,
+     "owner": "cs-1c-mclaws-semmes",
+     "road": "Chambersburg Pike",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 45120,
      "earliest": 45120,
-     "entry": null,
+     "entry": {
+      "lat": 39.87021,
+      "lng": -77.32269,
+      "sigma_m": 2000
+     },
      "latest": 45150,
      "sources": [
       "PDF-B24",
       "EPP",
       "FREE",
-      "HESS"
+      "HESS",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/cs-1c-mclaws-semmes-51ga/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -124539,53 +124518,38 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45120, default 45120, latest 45150",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "AP-62",
+     "inherited": true,
+     "modelled": true,
+     "owner": "cs-1c-mclaws-semmes",
+     "road": "Chambersburg Pike",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 45120,
      "earliest": 45120,
-     "entry": null,
+     "entry": {
+      "lat": 39.87021,
+      "lng": -77.32269,
+      "sigma_m": 2000
+     },
      "latest": 45150,
      "sources": [
       "PDF-B24",
       "EPP",
       "FREE",
-      "HESS"
+      "HESS",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/cs-1c-mclaws-semmes-53ga/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -124599,29 +124563,6 @@
    "check": "Q01.5",
    "evidence": {
     "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45120, default 45120, latest 45150",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no leaf unit under it has a place and a road",
-      "leaves_drawn": 0,
-      "name": "place and route: a unit under it is drawn with an entry place and a road of approach",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
     "record": {
      "default": 45120,
      "earliest": 45120,
@@ -124637,10 +124578,10 @@
     }
    },
    "id": "Q01/Q01.5/cs-1c-mclaws-semmes/default",
-   "pass": false,
-   "reason": "presence window: place and route: a unit under it is drawn with an entry place and a road of approach: no leaf unit under it has a place and a road",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -124653,53 +124594,38 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45120, default 45120, latest 45150",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "AP-63",
+     "inherited": true,
+     "modelled": true,
+     "owner": "cs-1c-mclaws-wofford",
+     "road": "Chambersburg Pike",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 45120,
      "earliest": 45120,
-     "entry": null,
+     "entry": {
+      "lat": 39.87021,
+      "lng": -77.32269,
+      "sigma_m": 2000
+     },
      "latest": 45150,
      "sources": [
       "PDF-B24",
       "EPP",
       "FREE",
-      "HESS"
+      "HESS",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/cs-1c-mclaws-wofford-16ga/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -124712,53 +124638,38 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45120, default 45120, latest 45150",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "AP-63",
+     "inherited": true,
+     "modelled": true,
+     "owner": "cs-1c-mclaws-wofford",
+     "road": "Chambersburg Pike",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 45120,
      "earliest": 45120,
-     "entry": null,
+     "entry": {
+      "lat": 39.87021,
+      "lng": -77.32269,
+      "sigma_m": 2000
+     },
      "latest": 45150,
      "sources": [
       "PDF-B24",
       "EPP",
       "FREE",
-      "HESS"
+      "HESS",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/cs-1c-mclaws-wofford-18ga/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -124771,53 +124682,38 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45120, default 45120, latest 45150",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "AP-63",
+     "inherited": true,
+     "modelled": true,
+     "owner": "cs-1c-mclaws-wofford",
+     "road": "Chambersburg Pike",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 45120,
      "earliest": 45120,
-     "entry": null,
+     "entry": {
+      "lat": 39.87021,
+      "lng": -77.32269,
+      "sigma_m": 2000
+     },
      "latest": 45150,
      "sources": [
       "PDF-B24",
       "EPP",
       "FREE",
-      "HESS"
+      "HESS",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/cs-1c-mclaws-wofford-24ga/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -124830,53 +124726,38 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45120, default 45120, latest 45150",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "AP-63",
+     "inherited": true,
+     "modelled": true,
+     "owner": "cs-1c-mclaws-wofford",
+     "road": "Chambersburg Pike",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 45120,
      "earliest": 45120,
-     "entry": null,
+     "entry": {
+      "lat": 39.87021,
+      "lng": -77.32269,
+      "sigma_m": 2000
+     },
      "latest": 45150,
      "sources": [
       "PDF-B24",
       "EPP",
       "FREE",
-      "HESS"
+      "HESS",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/cs-1c-mclaws-wofford-3gasharpshooters/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -124889,53 +124770,38 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45120, default 45120, latest 45150",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "AP-63",
+     "inherited": true,
+     "modelled": true,
+     "owner": "cs-1c-mclaws-wofford",
+     "road": "Chambersburg Pike",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 45120,
      "earliest": 45120,
-     "entry": null,
+     "entry": {
+      "lat": 39.87021,
+      "lng": -77.32269,
+      "sigma_m": 2000
+     },
      "latest": 45150,
      "sources": [
       "PDF-B24",
       "EPP",
       "FREE",
-      "HESS"
+      "HESS",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/cs-1c-mclaws-wofford-cobbslegion/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -124948,53 +124814,38 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45120, default 45120, latest 45150",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "AP-63",
+     "inherited": true,
+     "modelled": true,
+     "owner": "cs-1c-mclaws-wofford",
+     "road": "Chambersburg Pike",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 45120,
      "earliest": 45120,
-     "entry": null,
+     "entry": {
+      "lat": 39.87021,
+      "lng": -77.32269,
+      "sigma_m": 2000
+     },
      "latest": 45150,
      "sources": [
       "PDF-B24",
       "EPP",
       "FREE",
-      "HESS"
+      "HESS",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/cs-1c-mclaws-wofford-phillipslegion/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -125008,29 +124859,6 @@
    "check": "Q01.5",
    "evidence": {
     "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45120, default 45120, latest 45150",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no leaf unit under it has a place and a road",
-      "leaves_drawn": 0,
-      "name": "place and route: a unit under it is drawn with an entry place and a road of approach",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
     "record": {
      "default": 45120,
      "earliest": 45120,
@@ -125046,10 +124874,10 @@
     }
    },
    "id": "Q01/Q01.5/cs-1c-mclaws-wofford/default",
-   "pass": false,
-   "reason": "presence window: place and route: a unit under it is drawn with an entry place and a road of approach: no leaf unit under it has a place and a road",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -128644,54 +128472,39 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 44070, default 44070, latest 44070",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "a road of approach is carried as a conflict of sources (CF-ROAD-2C-RESERVE), but the record gives this unit no place on the loaded ground that it can reach: nothing is drawn where no place exists",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "ARC-01",
+     "inherited": false,
+     "modelled": false,
+     "owner": "cs-2c-res-art-1vaartbn",
+     "road": "Chambersburg Pike",
+     "tier": "inferred"
+    },
     "record": {
      "default": 44070,
      "earliest": 44070,
-     "entry": null,
+     "entry": {
+      "lat": 39.87021,
+      "lng": -77.32269,
+      "sigma_m": 2000
+     },
      "latest": 44070,
      "sources": [
       "PDF-B24",
       "OR-RODES",
       "OR-HILL",
       "EPP",
-      "W-RET"
+      "W-RET",
+      "PLACEMENT"
      ],
      "tier": "inferred"
     }
    },
    "id": "Q01/Q01.5/cs-2c-res-art-1vaartbn/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: a road of approach is carried as a conflict of sources (CF-ROAD-2C-RESERVE), but the record gives this unit no place on the loaded ground that it can reach: nothing is drawn where no place exists; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -128704,54 +128517,39 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 44070, default 44070, latest 44070",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "a road of approach is carried as a conflict of sources (CF-ROAD-2C-RESERVE), but the record gives this unit no place on the loaded ground that it can reach: nothing is drawn where no place exists",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "ARC-02",
+     "inherited": false,
+     "modelled": false,
+     "owner": "cs-2c-res-art-nelson",
+     "road": "Chambersburg Pike",
+     "tier": "inferred"
+    },
     "record": {
      "default": 44070,
      "earliest": 44070,
-     "entry": null,
+     "entry": {
+      "lat": 39.87021,
+      "lng": -77.32269,
+      "sigma_m": 2000
+     },
      "latest": 44070,
      "sources": [
       "PDF-B24",
       "OR-RODES",
       "OR-HILL",
       "EPP",
-      "W-RET"
+      "W-RET",
+      "PLACEMENT"
      ],
      "tier": "inferred"
     }
    },
    "id": "Q01/Q01.5/cs-2c-res-art-nelson/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: a road of approach is carried as a conflict of sources (CF-ROAD-2C-RESERVE), but the record gives this unit no place on the loaded ground that it can reach: nothing is drawn where no place exists; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -128765,29 +128563,6 @@
    "check": "Q01.5",
    "evidence": {
     "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 44070, default 44070, latest 44070",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no leaf unit under it has a place and a road",
-      "leaves_drawn": 0,
-      "name": "place and route: a unit under it is drawn with an entry place and a road of approach",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
     "record": {
      "default": 44070,
      "earliest": 44070,
@@ -128804,10 +128579,10 @@
     }
    },
    "id": "Q01/Q01.5/cs-2c-res-art/default",
-   "pass": false,
-   "reason": "presence window: place and route: a unit under it is drawn with an entry place and a road of approach: no leaf unit under it has a place and a road",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -133470,52 +133245,37 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45812, default 45812, latest 45812",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "ARC-04",
+     "inherited": false,
+     "modelled": true,
+     "owner": "cs-cav-chambliss-10va",
+     "road": "York Pike",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 45812,
      "earliest": 45812,
-     "entry": null,
+     "entry": {
+      "lat": 39.84356735617118,
+      "lng": -77.20209607692715,
+      "sigma_m": 2000
+     },
      "latest": 45812,
      "sources": [
       "PDF-B24",
       "W-ECF",
-      "CWN-STU"
+      "CWN-STU",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/cs-cav-chambliss-10va/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -133528,52 +133288,37 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45812, default 45812, latest 45812",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "ARC-05",
+     "inherited": false,
+     "modelled": true,
+     "owner": "cs-cav-chambliss-13va",
+     "road": "York Pike",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 45812,
      "earliest": 45812,
-     "entry": null,
+     "entry": {
+      "lat": 39.84424530740295,
+      "lng": -77.20072345952451,
+      "sigma_m": 2000
+     },
      "latest": 45812,
      "sources": [
       "PDF-B24",
       "W-ECF",
-      "CWN-STU"
+      "CWN-STU",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/cs-cav-chambliss-13va/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -133586,52 +133331,37 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45812, default 45812, latest 45812",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "ARC-06",
+     "inherited": false,
+     "modelled": true,
+     "owner": "cs-cav-chambliss-2nc",
+     "road": "York Pike",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 45812,
      "earliest": 45812,
-     "entry": null,
+     "entry": {
+      "lat": 39.844659570069055,
+      "lng": -77.19987208691258,
+      "sigma_m": 2000
+     },
      "latest": 45812,
      "sources": [
       "PDF-B24",
       "W-ECF",
-      "CWN-STU"
+      "CWN-STU",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/cs-cav-chambliss-2nc/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -133644,52 +133374,37 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45812, default 45812, latest 45812",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "ARC-07",
+     "inherited": false,
+     "modelled": true,
+     "owner": "cs-cav-chambliss-9va",
+     "road": "York Pike",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 45812,
      "earliest": 45812,
-     "entry": null,
+     "entry": {
+      "lat": 39.84506707206852,
+      "lng": -77.19901388114666,
+      "sigma_m": 2000
+     },
      "latest": 45812,
      "sources": [
       "PDF-B24",
       "W-ECF",
-      "CWN-STU"
+      "CWN-STU",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/cs-cav-chambliss-9va/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -133703,29 +133418,6 @@
    "check": "Q01.5",
    "evidence": {
     "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45812, default 45812, latest 45812",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no leaf unit under it has a place and a road",
-      "leaves_drawn": 0,
-      "name": "place and route: a unit under it is drawn with an entry place and a road of approach",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
     "record": {
      "default": 45812,
      "earliest": 45812,
@@ -133740,10 +133432,10 @@
     }
    },
    "id": "Q01/Q01.5/cs-cav-chambliss/default",
-   "pass": false,
-   "reason": "presence window: place and route: a unit under it is drawn with an entry place and a road of approach: no leaf unit under it has a place and a road",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -133789,52 +133481,37 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45812, default 45812, latest 45812",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "ARC-13",
+     "inherited": false,
+     "modelled": true,
+     "owner": "cs-cav-flee-1mdbn",
+     "road": "York Pike",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 45812,
      "earliest": 45812,
-     "entry": null,
+     "entry": {
+      "lat": 39.839417487900654,
+      "lng": -77.21009929753006,
+      "sigma_m": 2000
+     },
      "latest": 45812,
      "sources": [
       "PDF-B24",
       "W-ECF",
-      "CWN-STU"
+      "CWN-STU",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/cs-cav-flee-1mdbn/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -133847,52 +133524,37 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45812, default 45812, latest 45812",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "ARC-14",
+     "inherited": false,
+     "modelled": true,
+     "owner": "cs-cav-flee-1va",
+     "road": "York Pike",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 45812,
      "earliest": 45812,
-     "entry": null,
+     "entry": {
+      "lat": 39.840077119942684,
+      "lng": -77.20887493724112,
+      "sigma_m": 2000
+     },
      "latest": 45812,
      "sources": [
       "PDF-B24",
       "W-ECF",
-      "CWN-STU"
+      "CWN-STU",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/cs-cav-flee-1va/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -133905,52 +133567,37 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45812, default 45812, latest 45812",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "ARC-15",
+     "inherited": false,
+     "modelled": true,
+     "owner": "cs-cav-flee-2va",
+     "road": "York Pike",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 45812,
      "earliest": 45812,
-     "entry": null,
+     "entry": {
+      "lat": 39.84076350401406,
+      "lng": -77.20750928656176,
+      "sigma_m": 2000
+     },
      "latest": 45812,
      "sources": [
       "PDF-B24",
       "W-ECF",
-      "CWN-STU"
+      "CWN-STU",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/cs-cav-flee-2va/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -133963,52 +133610,37 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45812, default 45812, latest 45812",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "ARC-16",
+     "inherited": false,
+     "modelled": true,
+     "owner": "cs-cav-flee-3va",
+     "road": "York Pike",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 45812,
      "earliest": 45812,
-     "entry": null,
+     "entry": {
+      "lat": 39.84145501088386,
+      "lng": -77.2061478358934,
+      "sigma_m": 2000
+     },
      "latest": 45812,
      "sources": [
       "PDF-B24",
       "W-ECF",
-      "CWN-STU"
+      "CWN-STU",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/cs-cav-flee-3va/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -134021,52 +133653,37 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45812, default 45812, latest 45812",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "ARC-17",
+     "inherited": false,
+     "modelled": true,
+     "owner": "cs-cav-flee-4va",
+     "road": "York Pike",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 45812,
      "earliest": 45812,
-     "entry": null,
+     "entry": {
+      "lat": 39.84215059926762,
+      "lng": -77.20478978238228,
+      "sigma_m": 2000
+     },
      "latest": 45812,
      "sources": [
       "PDF-B24",
       "W-ECF",
-      "CWN-STU"
+      "CWN-STU",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/cs-cav-flee-4va/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -134079,52 +133696,37 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45812, default 45812, latest 45812",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "ARC-18",
+     "inherited": false,
+     "modelled": true,
+     "owner": "cs-cav-flee-5va",
+     "road": "York Pike",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 45812,
      "earliest": 45812,
-     "entry": null,
+     "entry": {
+      "lat": 39.842857638143336,
+      "lng": -77.20344175164438,
+      "sigma_m": 2000
+     },
      "latest": 45812,
      "sources": [
       "PDF-B24",
       "W-ECF",
-      "CWN-STU"
+      "CWN-STU",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/cs-cav-flee-5va/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -134138,29 +133740,6 @@
    "check": "Q01.5",
    "evidence": {
     "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45812, default 45812, latest 45812",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no leaf unit under it has a place and a road",
-      "leaves_drawn": 0,
-      "name": "place and route: a unit under it is drawn with an entry place and a road of approach",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
     "record": {
      "default": 45812,
      "earliest": 45812,
@@ -134175,10 +133754,10 @@
     }
    },
    "id": "Q01/Q01.5/cs-cav-flee-chambliss/default",
-   "pass": false,
-   "reason": "presence window: place and route: a unit under it is drawn with an entry place and a road of approach: no leaf unit under it has a place and a road",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -134192,29 +133771,6 @@
    "check": "Q01.5",
    "evidence": {
     "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45812, default 45812, latest 45812",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no leaf unit under it has a place and a road",
-      "leaves_drawn": 0,
-      "name": "place and route: a unit under it is drawn with an entry place and a road of approach",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
     "record": {
      "default": 45812,
      "earliest": 45812,
@@ -134229,10 +133785,10 @@
     }
    },
    "id": "Q01/Q01.5/cs-cav-flee/default",
-   "pass": false,
-   "reason": "presence window: place and route: a unit under it is drawn with an entry place and a road of approach: no leaf unit under it has a place and a road",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -134548,54 +134104,39 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 44640, default 44640, latest 44640",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "ARC-19",
+     "inherited": false,
+     "modelled": true,
+     "owner": "cs-cav-horse-art",
+     "road": "York Pike",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 44640,
      "earliest": 44640,
-     "entry": null,
+     "entry": {
+      "lat": 39.83883358666406,
+      "lng": -77.2111957838217,
+      "sigma_m": 2000
+     },
      "latest": 44640,
      "sources": [
       "PDF-B24",
       "W-STU",
       "ABT-CAV",
       "STUART",
-      "W-GC"
+      "W-GC",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/cs-cav-horse-art/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -134631,52 +134172,37 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45812, default 45812, latest 45812",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "ARC-08",
+     "inherited": false,
+     "modelled": true,
+     "owner": "cs-cav-jenkins-14va",
+     "road": "York Pike",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 45812,
      "earliest": 45812,
-     "entry": null,
+     "entry": {
+      "lat": 39.845577239087476,
+      "lng": -77.19752955882883,
+      "sigma_m": 2000
+     },
      "latest": 45812,
      "sources": [
       "PDF-B24",
       "OOB-C",
-      "W-ECF"
+      "W-ECF",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/cs-cav-jenkins-14va/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -134689,52 +134215,37 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45812, default 45812, latest 45812",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "ARC-09",
+     "inherited": false,
+     "modelled": true,
+     "owner": "cs-cav-jenkins-16va",
+     "road": "York Pike",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 45812,
      "earliest": 45812,
-     "entry": null,
+     "entry": {
+      "lat": 39.84602407678931,
+      "lng": -77.19600622631131,
+      "sigma_m": 2000
+     },
      "latest": 45812,
      "sources": [
       "PDF-B24",
       "OOB-C",
-      "W-ECF"
+      "W-ECF",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/cs-cav-jenkins-16va/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -134747,52 +134258,37 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45812, default 45812, latest 45812",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "ARC-10",
+     "inherited": false,
+     "modelled": true,
+     "owner": "cs-cav-jenkins-17va",
+     "road": "York Pike",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 45812,
      "earliest": 45812,
-     "entry": null,
+     "entry": {
+      "lat": 39.84638308903493,
+      "lng": -77.19444564557824,
+      "sigma_m": 2000
+     },
      "latest": 45812,
      "sources": [
       "PDF-B24",
       "OOB-C",
-      "W-ECF"
+      "W-ECF",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/cs-cav-jenkins-17va/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -134805,52 +134301,37 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45812, default 45812, latest 45812",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "ARC-11",
+     "inherited": false,
+     "modelled": true,
+     "owner": "cs-cav-jenkins-34vabn",
+     "road": "York Pike",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 45812,
      "earliest": 45812,
-     "entry": null,
+     "entry": {
+      "lat": 39.84664613997935,
+      "lng": -77.19299226846587,
+      "sigma_m": 2000
+     },
      "latest": 45812,
      "sources": [
       "PDF-B24",
       "OOB-C",
-      "W-ECF"
+      "W-ECF",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/cs-cav-jenkins-34vabn/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -134863,52 +134344,37 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45812, default 45812, latest 45812",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "ARC-12",
+     "inherited": false,
+     "modelled": true,
+     "owner": "cs-cav-jenkins-36vabn",
+     "road": "York Pike",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 45812,
      "earliest": 45812,
-     "entry": null,
+     "entry": {
+      "lat": 39.84687577608792,
+      "lng": -77.19166956738458,
+      "sigma_m": 2000
+     },
      "latest": 45812,
      "sources": [
       "PDF-B24",
       "OOB-C",
-      "W-ECF"
+      "W-ECF",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/cs-cav-jenkins-36vabn/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -134922,29 +134388,6 @@
    "check": "Q01.5",
    "evidence": {
     "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45812, default 45812, latest 45812",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no leaf unit under it has a place and a road",
-      "leaves_drawn": 0,
-      "name": "place and route: a unit under it is drawn with an entry place and a road of approach",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
     "record": {
      "default": 45812,
      "earliest": 45812,
@@ -134959,10 +134402,10 @@
     }
    },
    "id": "Q01/Q01.5/cs-cav-jenkins/default",
-   "pass": false,
-   "reason": "presence window: place and route: a unit under it is drawn with an entry place and a road of approach: no leaf unit under it has a place and a road",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -136569,38 +136012,22 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 43920, default 43950, latest 43980",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "ARC-25",
+     "inherited": false,
+     "modelled": true,
+     "owner": "us-11c-art-13ny",
+     "road": "Taneytown Road",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 43950,
      "earliest": 43920,
-     "entry": null,
+     "entry": {
+      "lat": 39.75919,
+      "lng": -77.2322,
+      "sigma_m": 2000
+     },
      "latest": 43980,
      "sources": [
       "PDF-B24",
@@ -136608,16 +136035,17 @@
       "SS1",
       "BEALE",
       "W-D1",
-      "HN-SPG"
+      "HN-SPG",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/us-11c-art-13ny/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -136676,38 +136104,22 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 43920, default 43950, latest 43980",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "RR-04",
+     "inherited": false,
+     "modelled": true,
+     "owner": "us-11c-art-1ohi",
+     "road": "Taneytown Road",
+     "tier": "inferred"
+    },
     "record": {
      "default": 43950,
      "earliest": 43920,
-     "entry": null,
+     "entry": {
+      "lat": 39.77614297651976,
+      "lng": -77.22905718016243,
+      "sigma_m": 2000
+     },
      "latest": 43980,
      "sources": [
       "PDF-B24",
@@ -136715,16 +136127,17 @@
       "SS1",
       "BEALE",
       "W-D1",
-      "HN-SPG"
+      "HN-SPG",
+      "PLACEMENT"
      ],
      "tier": "inferred"
     }
    },
    "id": "Q01/Q01.5/us-11c-art-1ohi/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -136737,38 +136150,22 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 43920, default 43950, latest 43980",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "ARC-26",
+     "inherited": false,
+     "modelled": true,
+     "owner": "us-11c-art-1ohk",
+     "road": "Taneytown Road",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 43950,
      "earliest": 43920,
-     "entry": null,
+     "entry": {
+      "lat": 39.75919,
+      "lng": -77.2322,
+      "sigma_m": 2000
+     },
      "latest": 43980,
      "sources": [
       "PDF-B24",
@@ -136776,16 +136173,17 @@
       "SS1",
       "BEALE",
       "W-D1",
-      "HN-SPG"
+      "HN-SPG",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/us-11c-art-1ohk/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -136798,38 +136196,22 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 43920, default 43950, latest 43980",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "ARC-27",
+     "inherited": false,
+     "modelled": true,
+     "owner": "us-11c-art-4usg",
+     "road": "Taneytown Road",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 43950,
      "earliest": 43920,
-     "entry": null,
+     "entry": {
+      "lat": 39.75919,
+      "lng": -77.2322,
+      "sigma_m": 2000
+     },
      "latest": 43980,
      "sources": [
       "PDF-B24",
@@ -136837,16 +136219,17 @@
       "SS1",
       "BEALE",
       "W-D1",
-      "HN-SPG"
+      "HN-SPG",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/us-11c-art-4usg/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -140898,8 +140281,8 @@
      "default": 45000,
      "earliest": 44640,
      "entry": {
-      "lat": 39.76812431903552,
-      "lng": -77.231305962557,
+      "lat": 39.76771200992944,
+      "lng": -77.23150990625672,
       "sigma_m": 2000
      },
      "latest": 45060,
@@ -140943,8 +140326,8 @@
      "default": 45000,
      "earliest": 44640,
      "entry": {
-      "lat": 39.76989846273621,
-      "lng": -77.23027200559504,
+      "lat": 39.76949803415146,
+      "lng": -77.23051256157319,
       "sigma_m": 2000
      },
      "latest": 45060,
@@ -140988,8 +140371,8 @@
      "default": 45000,
      "earliest": 44640,
      "entry": {
-      "lat": 39.76947351811566,
-      "lng": -77.23052728949021,
+      "lat": 39.769073089530906,
+      "lng": -77.23076784546836,
       "sigma_m": 2000
      },
      "latest": 45060,
@@ -141033,8 +140416,8 @@
      "default": 45000,
      "earliest": 44640,
      "entry": {
-      "lat": 39.768564689996076,
-      "lng": -77.23106711729027,
+      "lat": 39.768157554579716,
+      "lng": -77.23128793649914,
       "sigma_m": 2000
      },
      "latest": 45060,
@@ -141078,8 +140461,8 @@
      "default": 45000,
      "earliest": 44640,
      "entry": {
-      "lat": 39.768999541423504,
-      "lng": -77.23081202921946,
+      "lat": 39.76859792554026,
+      "lng": -77.23104909123239,
       "sigma_m": 2000
      },
      "latest": 45060,
@@ -141156,8 +140539,8 @@
      "default": 45000,
      "earliest": 44640,
      "entry": {
-      "lat": 39.77446359308453,
-      "lng": -77.22886794446988,
+      "lat": 39.774022396873676,
+      "lng": -77.22886,
       "sigma_m": 2000
      },
      "latest": 45060,
@@ -141201,8 +140584,8 @@
      "default": 45000,
      "earliest": 44640,
      "entry": {
-      "lat": 39.77602381812282,
-      "lng": -77.2290259545307,
+      "lat": 39.77558705018216,
+      "lng": -77.22894757190916,
       "sigma_m": 2000
      },
      "latest": 45060,
@@ -141246,8 +140629,8 @@
      "default": 45000,
      "earliest": 44640,
      "entry": {
-      "lat": 39.77545334343446,
-      "lng": -77.22892250189396,
+      "lat": 39.77501254190715,
+      "lng": -77.22889668410403,
       "sigma_m": 2000
      },
      "latest": 45060,
@@ -141291,8 +140674,8 @@
      "default": 45000,
      "earliest": 44640,
      "entry": {
-      "lat": 39.774958550674285,
-      "lng": -77.2288937391277,
+      "lat": 39.774517589123676,
+      "lng": -77.22887073736847,
       "sigma_m": 2000
      },
      "latest": 45060,
@@ -141369,8 +140752,8 @@
      "default": 45000,
      "earliest": 44640,
      "entry": {
-      "lat": 39.77203810415352,
-      "lng": -77.22907610085676,
+      "lat": 39.77162106070545,
+      "lng": -77.22926059735148,
       "sigma_m": 2000
      },
      "latest": 45060,
@@ -141414,8 +140797,8 @@
      "default": 45000,
      "earliest": 44640,
      "entry": {
-      "lat": 39.77388729941402,
-      "lng": -77.22886,
+      "lat": 39.77344600404941,
+      "lng": -77.22886425447183,
       "sigma_m": 2000
      },
      "latest": 45060,
@@ -141459,8 +140842,8 @@
      "default": 45000,
      "earliest": 44640,
      "entry": {
-      "lat": 39.773310919869566,
-      "lng": -77.22886671054782,
+      "lat": 39.772870043138845,
+      "lng": -77.2288892560638,
       "sigma_m": 2000
      },
      "latest": 45060,
@@ -141504,8 +140887,8 @@
      "default": 45000,
      "earliest": 44640,
      "entry": {
-      "lat": 39.772901514566236,
-      "lng": -77.22888692484695,
+      "lat": 39.77246309036464,
+      "lng": -77.22894697914663,
       "sigma_m": 2000
      },
      "latest": 45060,
@@ -141549,8 +140932,8 @@
      "default": 45000,
      "earliest": 44640,
      "entry": {
-      "lat": 39.77254732836052,
-      "lng": -77.22892753960912,
+      "lat": 39.77211649836464,
+      "lng": -77.22904937555751,
       "sigma_m": 2000
      },
      "latest": 45060,
@@ -141627,8 +141010,8 @@
      "default": 45000,
      "earliest": 44640,
      "entry": {
-      "lat": 39.770372439428364,
-      "lng": -77.2299872658658,
+      "lat": 39.76997201084361,
+      "lng": -77.23022782184395,
       "sigma_m": 2000
      },
      "latest": 45060,
@@ -141672,8 +141055,8 @@
      "default": 45000,
      "earliest": 44640,
      "entry": {
-      "lat": 39.77162524671238,
-      "lng": -77.22925844454791,
+      "lat": 39.771218242663494,
+      "lng": -77.22947915272827,
       "sigma_m": 2000
      },
      "latest": 45060,
@@ -141717,8 +141100,8 @@
      "default": 45000,
      "earliest": 44640,
      "entry": {
-      "lat": 39.77127136074107,
-      "lng": -77.22944724224138,
+      "lat": 39.77087093215631,
+      "lng": -77.22968779821953,
       "sigma_m": 2000
      },
      "latest": 45060,
@@ -141762,8 +141145,8 @@
      "default": 45000,
      "earliest": 44640,
      "entry": {
-      "lat": 39.77084641612051,
-      "lng": -77.22970252613655,
+      "lat": 39.770445987535766,
+      "lng": -77.2299430821147,
       "sigma_m": 2000
      },
      "latest": 45060,
@@ -141873,8 +141256,8 @@
      "default": 45000,
      "earliest": 45000,
      "entry": {
-      "lat": 39.75945238612756,
-      "lng": -77.23223222285777,
+      "lat": 39.75919,
+      "lng": -77.2322,
       "sigma_m": 2000
      },
      "latest": 45000,
@@ -141918,8 +141301,8 @@
      "default": 45000,
      "earliest": 45000,
      "entry": {
-      "lat": 39.76179571918098,
-      "lng": -77.23230928510237,
+      "lat": 39.76135511087054,
+      "lng": -77.23234162830032,
       "sigma_m": 2000
      },
      "latest": 45000,
@@ -141963,8 +141346,8 @@
      "default": 45000,
      "earliest": 45000,
      "entry": {
-      "lat": 39.761287668144796,
-      "lng": -77.23234653322584,
+      "lat": 39.760846677668,
+      "lng": -77.23236829406196,
       "sigma_m": 2000
      },
      "latest": 45000,
@@ -142008,8 +141391,8 @@
      "default": 45000,
      "earliest": 45000,
      "entry": {
-      "lat": 39.76030368011114,
-      "lng": -77.23234177794829,
+      "lat": 39.75986502545762,
+      "lng": -77.23228000242453,
       "sigma_m": 2000
      },
      "latest": 45000,
@@ -142053,8 +141436,8 @@
      "default": 45000,
      "earliest": 45000,
      "entry": {
-      "lat": 39.75990993696002,
-      "lng": -77.23228427971048,
+      "lat": 39.75947031887007,
+      "lng": -77.2322344251244,
       "sigma_m": 2000
      },
      "latest": 45000,
@@ -142098,8 +141481,8 @@
      "default": 45000,
      "earliest": 45000,
      "entry": {
-      "lat": 39.76075215847661,
-      "lng": -77.23237222467398,
+      "lat": 39.76031262279908,
+      "lng": -77.23234316560676,
       "sigma_m": 2000
      },
      "latest": 45000,
@@ -142176,8 +141559,8 @@
      "default": 45000,
      "earliest": 45000,
      "entry": {
-      "lat": 39.76700932785138,
-      "lng": -77.23175269399285,
+      "lat": 39.76657241073858,
+      "lng": -77.23183191309168,
       "sigma_m": 2000
      },
      "latest": 45000,
@@ -142221,8 +141604,8 @@
      "default": 45000,
      "earliest": 45000,
      "entry": {
-      "lat": 39.76758490079045,
-      "lng": -77.23156913299799,
+      "lat": 39.767160362992904,
+      "lng": -77.23172011778584,
       "sigma_m": 2000
      },
      "latest": 45000,
@@ -142266,8 +141649,8 @@
      "default": 45000,
      "earliest": 45000,
      "entry": {
-      "lat": 39.766420270478164,
-      "lng": -77.23185422699653,
+      "lat": 39.76598151779196,
+      "lng": -77.23191526339872,
       "sigma_m": 2000
      },
      "latest": 45000,
@@ -142311,8 +141694,8 @@
      "default": 45000,
      "earliest": 45000,
      "entry": {
-      "lat": 39.76584674459759,
-      "lng": -77.23192739298622,
+      "lat": 39.76540648549599,
+      "lng": -77.23196701630536,
       "sigma_m": 2000
      },
      "latest": 45000,
@@ -142389,8 +141772,8 @@
      "default": 45000,
      "earliest": 45000,
      "entry": {
-      "lat": 39.76240560821211,
-      "lng": -77.23223728673011,
+      "lat": 39.761966052953206,
+      "lng": -77.23228799338085,
       "sigma_m": 2000
      },
      "latest": 45000,
@@ -142434,8 +141817,8 @@
      "default": 45000,
      "earliest": 45000,
      "entry": {
-      "lat": 39.765150416426685,
-      "lng": -77.2319900625216,
+      "lat": 39.76471033449825,
+      "lng": -77.23203282528587,
       "sigma_m": 2000
      },
      "latest": 45000,
@@ -142479,8 +141862,8 @@
      "default": 45000,
      "earliest": 45000,
      "entry": {
-      "lat": 39.76433307787808,
-      "lng": -77.2320687544878,
+      "lat": 39.76389294515455,
+      "lng": -77.23211067189004,
       "sigma_m": 2000
      },
      "latest": 45000,
@@ -142524,8 +141907,8 @@
      "default": 45000,
      "earliest": 45000,
      "entry": {
-      "lat": 39.763371621543556,
-      "lng": -77.23215329598462,
+      "lat": 39.762931130359064,
+      "lng": -77.23218828672765,
       "sigma_m": 2000
      },
      "latest": 45000,
@@ -153175,54 +152558,39 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45630, default 45630, latest 45630",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "ARC-20",
+     "inherited": false,
+     "modelled": true,
+     "owner": "us-cav-3d-custer-1mi",
+     "road": "Baltimore Pike",
+     "tier": "inferred"
+    },
     "record": {
      "default": 45630,
      "earliest": 45630,
-     "entry": null,
+     "entry": {
+      "lat": 39.77863,
+      "lng": -77.16597,
+      "sigma_m": 2000
+     },
      "latest": 45630,
      "sources": [
       "PDF-B24",
       "W-HUN",
       "HN-UCA",
       "W-MP",
-      "W-GC"
+      "W-GC",
+      "PLACEMENT"
      ],
      "tier": "inferred"
     }
    },
    "id": "Q01/Q01.5/us-cav-3d-custer-1mi/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -153235,54 +152603,39 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45630, default 45630, latest 45630",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "ARC-21",
+     "inherited": false,
+     "modelled": true,
+     "owner": "us-cav-3d-custer-5mi",
+     "road": "Baltimore Pike",
+     "tier": "inferred"
+    },
     "record": {
      "default": 45630,
      "earliest": 45630,
-     "entry": null,
+     "entry": {
+      "lat": 39.77863,
+      "lng": -77.16597,
+      "sigma_m": 2000
+     },
      "latest": 45630,
      "sources": [
       "PDF-B24",
       "W-HUN",
       "HN-UCA",
       "W-MP",
-      "W-GC"
+      "W-GC",
+      "PLACEMENT"
      ],
      "tier": "inferred"
     }
    },
    "id": "Q01/Q01.5/us-cav-3d-custer-5mi/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -153295,54 +152648,39 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45630, default 45630, latest 45630",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "ARC-22",
+     "inherited": false,
+     "modelled": true,
+     "owner": "us-cav-3d-custer-6mi",
+     "road": "Baltimore Pike",
+     "tier": "inferred"
+    },
     "record": {
      "default": 45630,
      "earliest": 45630,
-     "entry": null,
+     "entry": {
+      "lat": 39.77863,
+      "lng": -77.16597,
+      "sigma_m": 2000
+     },
      "latest": 45630,
      "sources": [
       "PDF-B24",
       "W-HUN",
       "HN-UCA",
       "W-MP",
-      "W-GC"
+      "W-GC",
+      "PLACEMENT"
      ],
      "tier": "inferred"
     }
    },
    "id": "Q01/Q01.5/us-cav-3d-custer-6mi/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -153355,54 +152693,39 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45630, default 45630, latest 45630",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "ARC-23",
+     "inherited": false,
+     "modelled": true,
+     "owner": "us-cav-3d-custer-7mi",
+     "road": "Baltimore Pike",
+     "tier": "inferred"
+    },
     "record": {
      "default": 45630,
      "earliest": 45630,
-     "entry": null,
+     "entry": {
+      "lat": 39.77863,
+      "lng": -77.16597,
+      "sigma_m": 2000
+     },
      "latest": 45630,
      "sources": [
       "PDF-B24",
       "W-HUN",
       "HN-UCA",
       "W-MP",
-      "W-GC"
+      "W-GC",
+      "PLACEMENT"
      ],
      "tier": "inferred"
     }
    },
    "id": "Q01/Q01.5/us-cav-3d-custer-7mi/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -153416,29 +152739,6 @@
    "check": "Q01.5",
    "evidence": {
     "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45630, default 45630, latest 45630",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no leaf unit under it has a place and a road",
-      "leaves_drawn": 0,
-      "name": "place and route: a unit under it is drawn with an entry place and a road of approach",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
     "record": {
      "default": 45630,
      "earliest": 45630,
@@ -153455,10 +152755,10 @@
     }
    },
    "id": "Q01/Q01.5/us-cav-3d-custer/default",
-   "pass": false,
-   "reason": "presence window: place and route: a unit under it is drawn with an entry place and a road of approach: no leaf unit under it has a place and a road",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -153471,54 +152771,39 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45630, default 45630, latest 45630",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "RR-01",
+     "inherited": true,
+     "modelled": true,
+     "owner": "us-cav-3d-farnsworth",
+     "road": "Baltimore Pike",
+     "tier": "inferred"
+    },
     "record": {
      "default": 45630,
      "earliest": 45630,
-     "entry": null,
+     "entry": {
+      "lat": 39.77863,
+      "lng": -77.16597,
+      "sigma_m": 2000
+     },
      "latest": 45630,
      "sources": [
       "PDF-B24",
       "W-HUN",
       "HN-UCA",
       "W-MP",
-      "W-GC"
+      "W-GC",
+      "PLACEMENT"
      ],
      "tier": "inferred"
     }
    },
    "id": "Q01/Q01.5/us-cav-3d-farnsworth-18pa/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -153531,54 +152816,39 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45630, default 45630, latest 45630",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "RR-01",
+     "inherited": true,
+     "modelled": true,
+     "owner": "us-cav-3d-farnsworth",
+     "road": "Baltimore Pike",
+     "tier": "inferred"
+    },
     "record": {
      "default": 45630,
      "earliest": 45630,
-     "entry": null,
+     "entry": {
+      "lat": 39.77863,
+      "lng": -77.16597,
+      "sigma_m": 2000
+     },
      "latest": 45630,
      "sources": [
       "PDF-B24",
       "W-HUN",
       "HN-UCA",
       "W-MP",
-      "W-GC"
+      "W-GC",
+      "PLACEMENT"
      ],
      "tier": "inferred"
     }
    },
    "id": "Q01/Q01.5/us-cav-3d-farnsworth-1vt/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -153591,54 +152861,39 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45630, default 45630, latest 45630",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "RR-01",
+     "inherited": true,
+     "modelled": true,
+     "owner": "us-cav-3d-farnsworth",
+     "road": "Baltimore Pike",
+     "tier": "inferred"
+    },
     "record": {
      "default": 45630,
      "earliest": 45630,
-     "entry": null,
+     "entry": {
+      "lat": 39.77863,
+      "lng": -77.16597,
+      "sigma_m": 2000
+     },
      "latest": 45630,
      "sources": [
       "PDF-B24",
       "W-HUN",
       "HN-UCA",
       "W-MP",
-      "W-GC"
+      "W-GC",
+      "PLACEMENT"
      ],
      "tier": "inferred"
     }
    },
    "id": "Q01/Q01.5/us-cav-3d-farnsworth-1wv/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -153651,54 +152906,39 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45630, default 45630, latest 45630",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "RR-01",
+     "inherited": true,
+     "modelled": true,
+     "owner": "us-cav-3d-farnsworth",
+     "road": "Baltimore Pike",
+     "tier": "inferred"
+    },
     "record": {
      "default": 45630,
      "earliest": 45630,
-     "entry": null,
+     "entry": {
+      "lat": 39.77863,
+      "lng": -77.16597,
+      "sigma_m": 2000
+     },
      "latest": 45630,
      "sources": [
       "PDF-B24",
       "W-HUN",
       "HN-UCA",
       "W-MP",
-      "W-GC"
+      "W-GC",
+      "PLACEMENT"
      ],
      "tier": "inferred"
     }
    },
    "id": "Q01/Q01.5/us-cav-3d-farnsworth-5ny/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -153712,29 +152952,6 @@
    "check": "Q01.5",
    "evidence": {
     "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45630, default 45630, latest 45630",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no leaf unit under it has a place and a road",
-      "leaves_drawn": 0,
-      "name": "place and route: a unit under it is drawn with an entry place and a road of approach",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
     "record": {
      "default": 45630,
      "earliest": 45630,
@@ -153751,10 +152968,10 @@
     }
    },
    "id": "Q01/Q01.5/us-cav-3d-farnsworth/default",
-   "pass": false,
-   "reason": "presence window: place and route: a unit under it is drawn with an entry place and a road of approach: no leaf unit under it has a place and a road",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -153768,29 +152985,6 @@
    "check": "Q01.5",
    "evidence": {
     "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 45630, default 45630, latest 45630",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no leaf unit under it has a place and a road",
-      "leaves_drawn": 0,
-      "name": "place and route: a unit under it is drawn with an entry place and a road of approach",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
     "record": {
      "default": 45630,
      "earliest": 45630,
@@ -153807,10 +153001,10 @@
     }
    },
    "id": "Q01/Q01.5/us-cav-3d/default",
-   "pass": false,
-   "reason": "presence window: place and route: a unit under it is drawn with an entry place and a road of approach: no leaf unit under it has a place and a road",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -153823,50 +153017,35 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 42420, default 42420, latest 42420",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no road or direction of approach is printed in the ledger for this unit or any unit above it",
-      "name": "place: the arrivals record gives the entry place",
-      "ok": false
-     },
-     {
-      "detail": "no road of approach (open gap)",
-      "name": "route: the road of approach is named",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "ARC-24",
+     "inherited": false,
+     "modelled": true,
+     "owner": "us-cav-art",
+     "road": "Taneytown Road",
+     "tier": "inferred"
+    },
     "record": {
      "default": 42420,
      "earliest": 42420,
-     "entry": null,
+     "entry": {
+      "lat": 39.75919,
+      "lng": -77.2322,
+      "sigma_m": 2000
+     },
      "latest": 42420,
      "sources": [
-      "PDF-B24"
+      "PDF-B24",
+      "PLACEMENT"
      ],
      "tier": "inferred"
     }
    },
    "id": "Q01/Q01.5/us-cav-art/default",
-   "pass": false,
-   "reason": "presence window: place: the arrivals record gives the entry place: no road or direction of approach is printed in the ledger for this unit or any unit above it; route: the road of approach is named: no road of approach (open gap)",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -154900,14 +154079,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 445,
+    "rendered_when_present": 445,
     "violations": [],
-    "world_count": 0
+    "world_count": 445
    },
    "id": "Q01/Q01.6/cs-1c-mclaws-semmes-10ga/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (445) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -154923,14 +154102,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 445,
+    "rendered_when_present": 445,
     "violations": [],
-    "world_count": 0
+    "world_count": 445
    },
    "id": "Q01/Q01.6/cs-1c-mclaws-semmes-50ga/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (445) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -154946,14 +154125,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 445,
+    "rendered_when_present": 445,
     "violations": [],
-    "world_count": 0
+    "world_count": 445
    },
    "id": "Q01/Q01.6/cs-1c-mclaws-semmes-51ga/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (445) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -154969,14 +154148,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 445,
+    "rendered_when_present": 445,
     "violations": [],
-    "world_count": 0
+    "world_count": 445
    },
    "id": "Q01/Q01.6/cs-1c-mclaws-semmes-53ga/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (445) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -155015,14 +154194,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 445,
+    "rendered_when_present": 445,
     "violations": [],
-    "world_count": 0
+    "world_count": 445
    },
    "id": "Q01/Q01.6/cs-1c-mclaws-wofford-16ga/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (445) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -155038,14 +154217,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 445,
+    "rendered_when_present": 445,
     "violations": [],
-    "world_count": 0
+    "world_count": 445
    },
    "id": "Q01/Q01.6/cs-1c-mclaws-wofford-18ga/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (445) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -155061,14 +154240,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 445,
+    "rendered_when_present": 445,
     "violations": [],
-    "world_count": 0
+    "world_count": 445
    },
    "id": "Q01/Q01.6/cs-1c-mclaws-wofford-24ga/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (445) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -155084,14 +154263,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 445,
+    "rendered_when_present": 445,
     "violations": [],
-    "world_count": 0
+    "world_count": 445
    },
    "id": "Q01/Q01.6/cs-1c-mclaws-wofford-3gasharpshooters/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (445) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -155107,14 +154286,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 445,
+    "rendered_when_present": 445,
     "violations": [],
-    "world_count": 0
+    "world_count": 445
    },
    "id": "Q01/Q01.6/cs-1c-mclaws-wofford-cobbslegion/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (445) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -155130,14 +154309,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 445,
+    "rendered_when_present": 445,
     "violations": [],
-    "world_count": 0
+    "world_count": 445
    },
    "id": "Q01/Q01.6/cs-1c-mclaws-wofford-phillipslegion/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (445) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -157084,15 +156263,15 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "crew_groups": 20,
+    "expected": 456,
+    "rendered_when_present": 456,
     "violations": [],
-    "world_count": 0
+    "world_count": 276
    },
    "id": "Q01/Q01.6/cs-2c-res-art-1vaartbn/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (456) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -157107,15 +156286,15 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "crew_groups": 13,
+    "expected": 342,
+    "rendered_when_present": 342,
     "violations": [],
-    "world_count": 0
+    "world_count": 225
    },
    "id": "Q01/Q01.6/cs-2c-res-art-nelson/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (342) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -159776,14 +158955,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 367,
+    "rendered_when_present": 367,
     "violations": [],
-    "world_count": 0
+    "world_count": 367
    },
    "id": "Q01/Q01.6/cs-cav-chambliss-10va/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (367) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -159799,14 +158978,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 367,
+    "rendered_when_present": 367,
     "violations": [],
-    "world_count": 0
+    "world_count": 367
    },
    "id": "Q01/Q01.6/cs-cav-chambliss-13va/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (367) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -159822,14 +159001,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 40,
+    "rendered_when_present": 40,
     "violations": [],
-    "world_count": 0
+    "world_count": 40
    },
    "id": "Q01/Q01.6/cs-cav-chambliss-2nc/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (40) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -159845,14 +159024,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 367,
+    "rendered_when_present": 367,
     "violations": [],
-    "world_count": 0
+    "world_count": 367
    },
    "id": "Q01/Q01.6/cs-cav-chambliss-9va/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (367) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -159914,14 +159093,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 290,
+    "rendered_when_present": 290,
     "violations": [],
-    "world_count": 0
+    "world_count": 290
    },
    "id": "Q01/Q01.6/cs-cav-flee-1mdbn/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (290) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -159937,14 +159116,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 367,
+    "rendered_when_present": 367,
     "violations": [],
-    "world_count": 0
+    "world_count": 367
    },
    "id": "Q01/Q01.6/cs-cav-flee-1va/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (367) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -159960,14 +159139,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 367,
+    "rendered_when_present": 367,
     "violations": [],
-    "world_count": 0
+    "world_count": 367
    },
    "id": "Q01/Q01.6/cs-cav-flee-2va/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (367) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -159983,14 +159162,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 367,
+    "rendered_when_present": 367,
     "violations": [],
-    "world_count": 0
+    "world_count": 367
    },
    "id": "Q01/Q01.6/cs-cav-flee-3va/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (367) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -160006,14 +159185,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 367,
+    "rendered_when_present": 367,
     "violations": [],
-    "world_count": 0
+    "world_count": 367
    },
    "id": "Q01/Q01.6/cs-cav-flee-4va/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (367) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -160029,14 +159208,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 367,
+    "rendered_when_present": 367,
     "violations": [],
-    "world_count": 0
+    "world_count": 367
    },
    "id": "Q01/Q01.6/cs-cav-flee-5va/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (367) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -160259,14 +159438,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 367,
+    "rendered_when_present": 367,
     "violations": [],
-    "world_count": 0
+    "world_count": 367
    },
    "id": "Q01/Q01.6/cs-cav-horse-art/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (367) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -160305,14 +159484,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 367,
+    "rendered_when_present": 367,
     "violations": [],
-    "world_count": 0
+    "world_count": 367
    },
    "id": "Q01/Q01.6/cs-cav-jenkins-14va/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (367) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -160328,14 +159507,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 367,
+    "rendered_when_present": 367,
     "violations": [],
-    "world_count": 0
+    "world_count": 367
    },
    "id": "Q01/Q01.6/cs-cav-jenkins-16va/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (367) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -160351,14 +159530,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 367,
+    "rendered_when_present": 367,
     "violations": [],
-    "world_count": 0
+    "world_count": 367
    },
    "id": "Q01/Q01.6/cs-cav-jenkins-17va/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (367) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -160374,14 +159553,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 290,
+    "rendered_when_present": 290,
     "violations": [],
-    "world_count": 0
+    "world_count": 290
    },
    "id": "Q01/Q01.6/cs-cav-jenkins-34vabn/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (290) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -160397,14 +159576,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 290,
+    "rendered_when_present": 290,
     "violations": [],
-    "world_count": 0
+    "world_count": 290
    },
    "id": "Q01/Q01.6/cs-cav-jenkins-36vabn/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (290) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -161465,15 +160644,15 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "crew_groups": 4,
+    "expected": 114,
+    "rendered_when_present": 114,
     "violations": [],
-    "world_count": 0
+    "world_count": 78
    },
    "id": "Q01/Q01.6/us-11c-art-13ny/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (114) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -161511,15 +160690,15 @@
   {
    "check": "Q01.6",
    "evidence": {
-    "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "crew_groups": 6,
+    "expected": 114,
+    "rendered_when_present": 114,
     "violations": [],
-    "world_count": 0
+    "world_count": 60
    },
    "id": "Q01/Q01.6/us-11c-art-1ohi/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (114) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -161535,14 +160714,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 114,
+    "rendered_when_present": 114,
     "violations": [],
-    "world_count": 0
+    "world_count": 114
    },
    "id": "Q01/Q01.6/us-11c-art-1ohk/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (114) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -161558,14 +160737,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 114,
+    "rendered_when_present": 114,
     "violations": [],
-    "world_count": 0
+    "world_count": 114
    },
    "id": "Q01/Q01.6/us-11c-art-4usg/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (114) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -170505,14 +169684,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 300,
+    "rendered_when_present": 300,
     "violations": [],
-    "world_count": 0
+    "world_count": 300
    },
    "id": "Q01/Q01.6/us-cav-3d-custer-1mi/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (300) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -170528,14 +169707,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 310,
+    "rendered_when_present": 310,
     "violations": [],
-    "world_count": 0
+    "world_count": 310
    },
    "id": "Q01/Q01.6/us-cav-3d-custer-5mi/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (310) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -170551,14 +169730,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 310,
+    "rendered_when_present": 310,
     "violations": [],
-    "world_count": 0
+    "world_count": 310
    },
    "id": "Q01/Q01.6/us-cav-3d-custer-6mi/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (310) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -170574,14 +169753,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 310,
+    "rendered_when_present": 310,
     "violations": [],
-    "world_count": 0
+    "world_count": 310
    },
    "id": "Q01/Q01.6/us-cav-3d-custer-7mi/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (310) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -170620,14 +169799,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 599,
+    "rendered_when_present": 599,
     "violations": [],
-    "world_count": 0
+    "world_count": 599
    },
    "id": "Q01/Q01.6/us-cav-3d-farnsworth-18pa/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (599) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -170643,14 +169822,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 840,
+    "rendered_when_present": 840,
     "violations": [],
-    "world_count": 0
+    "world_count": 840
    },
    "id": "Q01/Q01.6/us-cav-3d-farnsworth-1vt/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (840) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -170666,14 +169845,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 310,
+    "rendered_when_present": 310,
     "violations": [],
-    "world_count": 0
+    "world_count": 310
    },
    "id": "Q01/Q01.6/us-cav-3d-farnsworth-1wv/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (310) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -170689,14 +169868,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 310,
+    "rendered_when_present": 310,
     "violations": [],
-    "world_count": 0
+    "world_count": 310
    },
    "id": "Q01/Q01.6/us-cav-3d-farnsworth-5ny/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (310) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -170758,14 +169937,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 912,
+    "rendered_when_present": 912,
     "violations": [],
-    "world_count": 0
+    "world_count": 912
    },
    "id": "Q01/Q01.6/us-cav-art/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (912) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -170829,9 +170008,9 @@
     "layer_only_result": "PASS",
     "world": {
      "layer_units": 726,
-     "sum_strength_drawn": 152992,
-     "total_soldiers": 152992,
-     "world_units": 1141
+     "sum_strength_drawn": 168211,
+     "total_soldiers": 168211,
+     "world_units": 1184
     },
     "world_static": true
    },
@@ -204862,7 +204041,7 @@
   "Q01.6: the scenario set S* (every combination of source-conflict values inside each interaction group) was not enumerated; this run covered 7 scenario(s): default and the six sample scenarios of history.test.mjs: a sample, never S*"
  ],
  "renderer_class": "mixed",
- "run_id": "20261230T185546Z-Q01",
+ "run_id": "20261230T194343Z-Q01",
  "runnable_here": true,
  "runner_files": [
   "oob_layer_lib.mjs",
@@ -204879,7 +204058,7 @@
   "note": "default and the six sample scenarios of history.test.mjs: a sample, never S*"
  },
  "schema": "bt-gate-result/1",
- "started_utc": "2026-12-30T18:55:46Z",
+ "started_utc": "2026-12-30T19:43:43Z",
  "table": {
   "diagnostic_copy": false,
   "path": "docs/battle-theatre/kit/verified_oob.json",
@@ -204897,9 +204076,9 @@
  ],
  "time_grid": {
   "boundaries": true,
-  "evaluated_points": 3273,
+  "evaluated_points": 3279,
   "exact_by_breakpoints": false,
-  "fraction_done": 0.119627,
+  "fraction_done": 0.119846,
   "grid_minutes": 27360,
   "mode": "breakpoints+hourly",
   "step_s": 60
@@ -204946,10 +204125,10 @@
    "Q01.5": {
     "BLOCKED-INPUT": 0,
     "COVERED": 0,
-    "FAIL": 57,
+    "FAIL": 6,
     "N/A": 0,
     "NOT-RUN": 0,
-    "PASS": 669
+    "PASS": 720
    },
    "Q01.6": {
     "BLOCKED-INPUT": 0,
@@ -204969,12 +204148,12 @@
    }
   },
   "covered": 0,
-  "fail": 252,
+  "fail": 201,
   "items": 3903,
   "n_a": 170,
-  "not_passing": 861,
+  "not_passing": 810,
   "not_run": 0,
-  "pass": 3042
+  "pass": 3093
  },
  "verdict": "FAIL"
 }

@@ -66,7 +66,7 @@ export function selectedLabel(c, key) { const o = c.options.find(x => x.key === 
 // ---- ROAD conflicts (round 16, DEC-CIN16-ENGINE-1): the conflicts of data/placement-claims.json `road_conflicts` as conflicts of the product. The starting view is the delegated option (labelled as a delegated choice, with its tier);
 // every other reading is an option under its own key (the reading's key); the card of each reading lists the page and the words (`words`, written from the claims and the approach records and re-checked by tests).
 export const NO_ROAD_PDF = 'The plan prints no road of approach for these units: there is no PDF recommended value, so nothing here is pending the owner as the plan\u2019s value; the starting view is a delegated choice';
-const wordsText = r => (r.words || []).map(w => `${w.source}, p. ${w.page}${w.ref ? ' (' + w.ref + ')' : ''}: \u201c${w.phrase}\u201d`).join('; ');
+const wordsText = r => (r.words || []).map(w => `${w.source || w.report}, p. ${w.page}${w.ref ? ' (' + w.ref + ')' : ''}: \u201c${w.phrase}\u201d`).join('; ');
 export function roadConflictsToConflicts(rcs) {
   const D = {}, out = [];
   for (const rc of rcs || []) {

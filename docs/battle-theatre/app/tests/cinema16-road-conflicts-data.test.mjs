@@ -48,9 +48,10 @@ test('the layer: the starting view is drawn with its label and tier; every alter
   const base = L.both({}), alt = L.both({ choices: { [JONES]: 'york-pike' }, optionText: {} }), enter = (r, id) => r.events.find(e => e.unit === id && e.type === 'enter').at;
   assert.notDeepEqual(enter(base, J1), enter(alt, J1)); assert.equal(L.plansFor({ choices: { [JONES]: 'york-pike' } }).get(J1).road, 'York Pike');
   // the reserve battalions: the road is carried (three readings), the record gives them no place on the ground (Nelson's only label is outside the ground, the First Virginia battalion has none): nothing is drawn, whichever road
-  for (const id of R2) { const x = u(id); assert.equal(x.drawn, false, id); assert.equal(x.render.status, 'not_drawn'); assert.match(x.render.reason, /nothing is drawn where no place exists/); for (const k of ['chambersburg-pike', 'harrisburg-road', 'carlisle-road']) assert.equal(L.plansFor({ choices: { [RESERVE]: k } }).get(id).status, 'unresolved', id + k); assert.ok(!base.arrivals.some(a => a.unit === id && a.entry)); }
-  const key = (r, id) => JSON.stringify([r.arrivals.filter(a => a.unit === id), r.events.filter(e => e.unit === id)]);
-  for (const [c, ks, own] of [[JONES, ['york-pike'], [J1]], [RESERVE, ['harrisburg-road', 'carlisle-road'], R2]]) for (const k of ks) { const o = L.both({ choices: { [c]: k }, optionText: {} }); for (const x of L.units) if (!own.includes(x.id)) assert.equal(key(o, x.id), key(base, x.id), `${x.id} must not change with ${c}=${k}`); }
+  // round 17 (DEC-RECON-ARRIVALS-2, DEC-ARRIVALS-RULE2-1): the battalions now have places named in their reports' words (stops RC-NELSON-1..3, RC-1VAART-1): drawn on every reading, each on its road; before: not drawn, 'nothing is drawn where no place exists'
+  for (const id of R2) { const x = u(id); assert.equal(x.drawn, true, id); assert.equal(x.render.status, 'moving'); assert.equal(x.approach.kind, 'conflict'); for (const k of ['chambersburg-pike', 'harrisburg-road', 'carlisle-road']) { const p = L.plansFor({ choices: { [RESERVE]: k } }).get(id); assert.equal(p.status, 'moving', id + k); assert.equal(p.road, { 'chambersburg-pike': 'Chambersburg Pike', 'harrisburg-road': 'Harrisburg Road', 'carlisle-road': 'Carlisle Road' }[k]); } assert.ok(base.arrivals.some(a => a.unit === id && a.entry)); }
+  const key = (r, id) => JSON.stringify([r.arrivals.filter(a => a.unit === id), r.events.filter(e => e.unit === id)]), RCU = new Set(L.placement.rc.flatMap(r => r.units || []));
+  for (const [c, ks, own] of [[JONES, ['york-pike'], [J1]], [RESERVE, ['harrisburg-road', 'carlisle-road'], R2]]) for (const k of ks) { const o = L.both({ choices: { [c]: k }, optionText: {} }); for (const x of L.units) if (!own.includes(x.id) && !RCU.has(x.id)) assert.equal(key(o, x.id), key(base, x.id), `${x.id} must not change with ${c}=${k}`); }      // round 17: the units of the other road conflicts queue behind the conflicts ahead of them on a shared road (unitDeps lists those: the Stuart conflicts sort after CF-ROAD-2C-*)
   assert.ok(P.layer.meta.linkedConflicts.includes(RESERVE) && P.layer.meta.linkedConflicts.includes(JONES));
 });
 
@@ -62,7 +63,7 @@ test('the product offers both conflicts: starting view delegated and labelled, e
     for (const o of c.options.slice(1)) assert.ok(o.reason && o.reason.length > 30, o.key);
   }
   assert.match(byId.get(RESERVE).printed.values, /349/); assert.match(byId.get(RESERVE).printed.values, /Cashtown road/); assert.match(byId.get(JONES).printed.values, /York road/);
-  const cs = [...byId.values()].filter(c => c.kind === 'road'); assert.deepEqual(pdfChoices(cs), { [JONES]: DELEGATED_KEY, [RESERVE]: DELEGATED_KEY });
+  const cs = [...byId.values()].filter(c => c.kind === 'road'); assert.deepEqual(pdfChoices(cs), { [JONES]: DELEGATED_KEY, [RESERVE]: DELEGATED_KEY, 'CF-ROAD-11C-ARTY': DELEGATED_KEY, 'CF-ROAD-CAV-ART': DELEGATED_KEY, 'CF-ROAD-CUSTER': DELEGATED_KEY, 'CF-ROAD-STUART-FLEE': DELEGATED_KEY, 'CF-ROAD-STUART-WLEE': DELEGATED_KEY });      // round 17: five conflicts of reconstructed readings (tests/recon-arrivals2.test.mjs) join the two
 });
 
 test('unitDeps lists the road conflicts for their units (and for the units queued after them), the groups follow, and the factorisation holds measured for every option', async () => {
@@ -73,13 +74,13 @@ test('unitDeps lists the road conflicts for their units (and for the units queue
   for (const c of [RESERVE, JONES]) for (const o of opts[c]) { const sc = { id: 'one:' + c + '=' + o.key, choices: { ...first.choices, [c]: o.key }, optionText: { ...first.optionText, [c]: o.text } }, h = unitBehaviours(P.layer, sc).hashes; for (const x of U) if (h.get(x.id) !== base.get(x.id)) { changed++; assert.ok(deps.get(x.id).includes(c), `${x.id} changes with ${c}=${o.key} and does not list it`); } }
   assert.ok(changed >= 1, 'a unit changes with a road conflict: ' + changed);
   const g = interactionGroups(P, deps).filter(x => x.some(c => c.startsWith('CF-ROAD-'))); assert.ok(g.length >= 1);
-  const total = g.reduce((a, gr) => a + gr.reduce((p, c) => p * opts[c].length, 1), 0); assert.ok(total >= 3 && total <= 6, 'the road groups hold ' + total + ' scenarios (3 and 2 values: 3 + 2, or 6 when one group)');
+  const total = g.reduce((a, gr) => a + gr.reduce((p, c) => p * opts[c].length, 1), 0); assert.ok(total >= 3, 'the road groups hold ' + total + ' scenarios');      // round 17: the five reconstructed conflicts add readings and groups (before: 3 and 2 values, 3 + 2 scenarios or 6 when one group)
 });
 
 test('the nine cavalry units are NOT drawn from corps sibling roads (DEC-CIN16-ROADS-1): siblings_disagree stays, the formations are listed as own-route formations, and a single record under the 3rd Division cannot draw the rest', async () => {
   for (const id of NINE) { assert.equal(SA.leaves[id].status, 'open', id); assert.equal(SA.leaves[id].code, 'siblings_disagree', id); }
   assert.deepEqual(Object.keys(REV.own_route_formations).sort(), ['us-cav-3d', 'us-cav-art']); assert.deepEqual(Object.keys(SA.own_route_formations).sort(), ['us-cav-3d', 'us-cav-art']); assert.ok(SA.codes.own_route_formation);
-  const P = await buildProduct({ stage: false }); for (const id of NINE) assert.equal(P.layer.units.find(x => x.id === id).drawn, false, id);
+  const P = await buildProduct({ stage: false }); for (const id of NINE) { const x = P.layer.units.find(y => y.id === id); assert.equal(x.drawn, true, id); assert.ok(['conflict', 'reconstructed'].includes(x.approach.kind), id + ': a road of its own (a reconstructed road or a road conflict of reconstructed readings, DEC-RECON-ARRIVALS-2), never a sibling road'); }      // round 17: drawn by the division's own words, not by a sibling road
 });
 
 test('the sibling records do not rest on a road conflict, and the units of the conflicts are not leaves of the sibling rule', () => {

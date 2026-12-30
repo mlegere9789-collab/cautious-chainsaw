@@ -1,5 +1,7 @@
 # Proposed register entries: arrivals classes still open after DEC-RECON-ARRIVALS-1 (2026-12-30)
 
+> Status 2026-12-30 (DEC-RECON-ARRIVALS-2): EG-01 (Semmes, Wofford) and EG-02 to EG-06 are built as marked reconstructions and registered as `register/EG-RECON-ARRIVALS-2-01..08.md` (EG-03 as EG-RECON-R16-5-1, the two Second Corps reserve battalions: built; the First Virginia Artillery and Nelson), EG-07 (the 78 roster-missing units) is still not merged. What remains open in each class is in the registered entries.
+
 Proposed, not merged (ids are the integrator's). Each entry: category evidence missing or engine missing; tier open gap until built; no default is chosen; every competing value stays selectable; the owner decides nothing here. Status: open. Search logs: the whole-library scan of `staging/routes` (DEC-CIN16-ROUTES-1..5) and the searches named in DEC-RECON-ARRIVALS-1.
 
 | Proposed id | Units | Why literal 100% is blocked | Evidence searched | Strongest reconstruction (specified, not built) | Competing values | Product marking |

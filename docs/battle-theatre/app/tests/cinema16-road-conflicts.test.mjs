@@ -22,7 +22,7 @@ const fixture = () => ({
       evidence: [{ unit: JONES, claim: 'PD-2c-early-jones-05', role: 'attachment', phrase: "with Early's division", phrase_in: 'quote' }] },
     { key: 'york-pike', road: 'York Pike', label: 'the York road as Brown prints it', basis: 'claims', tier: 'inferred', why: 'Brown prints that the battalion came up on the York road with Early’s division.', why_not_default: 'One passage of a summary against three reports from inside the division; Brown subordinates the route to the division’s.',
       evidence: [{ unit: JONES, claim: 'PD-2c-early-jones-05', role: 'road', phrase: 'the York road', phrase_in: 'quote', identification: 'printed as the York road: the gazetteer’s York Pike (alias York Road, GZ-044), a road other than the Harrisburg Road' }] }] });
-const rawWith = (rcs, edit = null) => { const raw = loadRawFromDisk(); raw.placementClaims = { ...raw.placementClaims, road_conflicts: rcs }; if (edit) edit(raw); return raw; };
+const rawWith = (rcs, edit = null) => { const raw = loadRawFromDisk(); raw.placementClaims = { ...raw.placementClaims, road_conflicts: rcs }; raw.reconstructions = { ...raw.reconstructions, road_conflicts: [] }; /* round 17 (DEC-RECON-ARRIVALS-2): the mechanism tests run on their fixtures alone: the five reconstructed conflicts of reconstructions.json are tested in tests/recon-arrivals2.test.mjs */ if (edit) edit(raw); return raw; };
 const layerOf = raw => createRealHistory({ raw, T: terrainMeta(), helpers: { civilDawn: m => m + 4 * 60 + 3 } });
 const refused = (rcs, re, edit) => assert.throws(() => layerOf(rawWith(rcs, edit)), re);
 
@@ -67,7 +67,7 @@ test('the product offers the conflict: the starting view is the delegated option
 });
 
 test('unitDeps lists the conflict for its unit and for no other, and the factorisation holds measured: every unit that changes with the conflict lists it (DEC-CIN14-1 pattern)', async () => {
-  const P = await buildProduct({ stage: false, mutate: { mutateRaw: raw => { raw.placementClaims = { ...raw.placementClaims, road_conflicts: [fixture()] }; } } });
+  const P = await buildProduct({ stage: false, mutate: { mutateRaw: raw => { raw.placementClaims = { ...raw.placementClaims, road_conflicts: [fixture()] }; raw.reconstructions = { ...raw.reconstructions, road_conflicts: [] }; } } });      // round 17: the fixture alone (the reconstructed conflicts are tested in recon-arrivals2.test.mjs)
   P.conflicts = [...P.conflicts, ...roadConflictsToConflicts(P.layer.roadConflicts.map(r => ({ ...r, readings: r.readings.map(x => ({ ...x, words: [] })) })))];
   const deps = unitDeps(P), opts = conflictOptions(P);
   assert.ok(P.layer.meta.linkedConflicts.includes(CID), 'the conflict is linked: the panel marks it used and the gates vary it (S*)'); assert.deepEqual(opts[CID].map(o => o.key), [DELEGATED_KEY, 'york-pike']);
@@ -103,7 +103,7 @@ test('NEGATIVE CONTROLS of the loader: every defect in a road conflict is refuse
 });
 
 test('NO PLACE, NO MARKER: a unit with a road conflict but no place on the ground is not drawn (no invented place); with a place it is (the negative control)', () => {
-  const NOPLACE = 'cs-2c-res-art-1vaartbn';
+  const NOPLACE = 'us-cav-3d-custer-1mi';      // round 17: the reserve battalions have places now (named in their reports' words); Custer's regiment has none inside the ground
   const rc = { id: 'CF-ROAD-TEST-NOPLACE', topic: 'Road of approach of a battalion that has no place on the loaded ground (test fixture)', units: [NOPLACE], start: 'chambersburg-pike', register: 'EG-0947', decision: 'DEC-TEST-FIXTURE', class: 'weighted', class_why: 'the best-supported reading is the starting view and every other stays selectable (fixture)', note: 'fixture',
     readings: [{ key: 'chambersburg-pike', road: 'Chambersburg Pike', label: 'the road of Johnson’s division', basis: 'formations', from: ['cs-2c-johnson'], tier: 'plausible-procedural', why: 'Nicholls’ brigade and Andrews’ battalion are documented on it.' },
       { key: 'harrisburg-road', road: 'Harrisburg Road', label: 'the road of Early’s division', basis: 'formations', from: ['cs-2c-early'], tier: 'plausible-procedural', why: 'Early’s division is documented on it.', why_not_default: 'No report attaches the battalion to Early’s division (fixture).' }] };
