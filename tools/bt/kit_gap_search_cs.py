@@ -203,6 +203,23 @@ for _u, _names in CAV_COLONEL.items():
 EXTRA_CS = {u: v for u, v in BATTERY_FORMS.items() if v}
 EXTRA_CS.update(OTHER_FORMS)
 
+
+def _roster_aliases():
+    """{kit id: roster id} of the kit records that are units of the roster since DEC-RECON-ROSTER-1 (history/undrawn/kit-links.json): the tables below are keyed by the kit id, the evidence lines by the roster id."""
+    p = os.path.join(K.BT, 'history', 'undrawn', 'kit-links.json')
+    out = {}
+    if os.path.exists(p):
+        for lk in json.load(open(p, encoding='utf-8'))['links']:
+            out.setdefault(lk['kit'], lk['roster'])
+    return out
+
+
+_ROSTER_ALIAS = _roster_aliases()
+for _tab in (BATTERY_FORMS, OTHER_FORMS, EXTRA_CS, CAV_COLONEL):
+    for _k, _r in _ROSTER_ALIAS.items():
+        if _k in _tab and _r not in _tab:
+            _tab[_r] = _tab[_k]
+
 # the surnames of the commanders by which a body is named: not the search terms that are not names ('printed', "mortally's", "Md's")
 BAD_NAMES = {'printed', 'mortally', 'md', 'sc', 'smith', 'white', 'black', 'brown', 'davis', 'jones', 'lee', 'morgan', 'owen', 'young', 'green', 'page', 'price', 'fry', 'moore', 'taylor', 'parker', 'miller', 'johnson',
              'thomas', 'wright', 'hill', 'anderson', 'law', 'early', 'hood', 'jenkins', 'hampton', 'stonewall', 'robertson', 'lewis', 'moody', 'henry', 'nelson', 'carter', 'jordan', 'rice', 'garden', 'reese', 'massie', 'graham', 'ferguson', 'french', 'beale', 'conner', 'gordon', 'phillips'}
@@ -748,6 +765,7 @@ def cmd_phrases_cs(out_path, procs=4, seed=20261221):
 # the unit's own sections in Clark's Histories of the several regiments and battalions from North Carolina (volumes 1 to 4 held): a regiment's section is headed 'TWENTY-SIXTH REGIMENT.' and never names the state
 CLARK_VOLUMES = ['tmp/kit-cs-rodes/lib/cu31924092908536_djvu.txt', 'tmp/kit-cs-rodes/lib/cu31924092908544_djvu.txt', 'tmp/kit-cs-rodes/lib/cu31924092908551_djvu.txt', 'tmp/kit-cs-rodes/lib/cu31924092908569_djvu.txt']
 NC_CAV_TROOPS = {'cs-cav-hampton-1nc': 9, 'cs-cav-chambliss-2nc': 19, 'CS.CAV.4NC': 59, 'CS.CAV.5NC': 63}          # the cavalry regiments of North Carolina are printed in Clark under their number among the troops of the state (the 9th is the 1st Cavalry)
+NC_CAV_TROOPS.update({_ROSTER_ALIAS[_k]: _v for _k, _v in list(NC_CAV_TROOPS.items()) if _k in _ROSTER_ALIAS})      # the roster ids of the same regiments (DEC-RECON-ROSTER-1)
 _ORDS = ['', 'FIRST', 'SECOND', 'THIRD', 'FOURTH', 'FIFTH', 'SIXTH', 'SEVENTH', 'EIGHTH', 'NINTH', 'TENTH', 'ELEVENTH', 'TWELFTH', 'THIRTEENTH', 'FOURTEENTH', 'FIFTEENTH', 'SIXTEENTH', 'SEVENTEENTH', 'EIGHTEENTH', 'NINETEENTH']
 _TENSO = {20: 'TWENTIETH', 30: 'THIRTIETH', 40: 'FORTIETH', 50: 'FIFTIETH', 60: 'SIXTIETH', 70: 'SEVENTIETH'}
 _TENSC = {2: 'TWENTY', 3: 'THIRTY', 4: 'FORTY', 5: 'FIFTY', 6: 'SIXTY', 7: 'SEVENTY'}

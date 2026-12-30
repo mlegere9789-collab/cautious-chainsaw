@@ -124,7 +124,8 @@ LATE_UNITS = {
     'cs-cav': r'^(?:cs-cav-hampton|cs-cav-flee|cs-cav-chambliss|CS\.CAV\.[67]VA|cs-cav-jones|cs-cav-div)',
 }
 # the batteries of the First Virginia Artillery in Gregory's table of guns engaged (a table of OR27-2 p. 458): the regiment reached the field on the evening of 1 July
-GREGORY_LATE = ('CS.ART.Powhatan', 'CS.ART.Salem', 'CS.ART.Rockbridge', 'CS.ART.2nd_and_3rd_Richmond_Howitzers')
+GREGORY_LATE = ('CS.ART.Powhatan', 'CS.ART.Salem', 'CS.ART.Rockbridge', 'CS.ART.2nd_and_3rd_Richmond_Howitzers',
+                'cs-2c-res-art-1vaartbn-powhatan', 'cs-2c-res-art-1vaartbn-salem', 'cs-2c-res-art-1vaartbn-rockbridge', 'cs-2c-res-art-1vaartbn-2and3rh')      # the same batteries under their roster ids (DEC-RECON-ROSTER-1)
 _SUM_SPAN = re.compile(r"Sum of the guns")
 
 

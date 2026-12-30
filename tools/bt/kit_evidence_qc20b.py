@@ -39,7 +39,7 @@ UNION_SPAN = '1863-07-01/1863-07-04'
 CS_LATE_GROUPS = ('cs-mclaws', 'cs-hood', 'cs-pickett')                                    # Longstreet's three divisions: none was on the field on 1 July
 CS_SPAN = '1863-07-01/1863-07-03'
 # rows of units that were on the field on 1 July inside a group the rule reads: Calef's Battery A, Second U. S. Artillery (fired the first gun of 1 July) and the total of the brigade that holds it
-ON_FIELD_1_JULY_UNITS = ('US.ART.2nd_US_A',)
+ON_FIELD_1_JULY_UNITS = ('US.ART.2nd_US_A', 'us-cav-art-2usa')      # the same battery under its roster id (DEC-RECON-ROSTER-1)
 ON_FIELD_1_JULY_LABELS = ('Total Second Brigade',)
 _FIRST_DAY = re.compile(r'not (?:on the field|engaged) on 1 July|reached (?:Gettysburg|the field|the ground)|arrived (?:on the field|at Gettysburg)|no loss of (?:it|this unit) is dated 1 July|first day on the field', re.I)
 

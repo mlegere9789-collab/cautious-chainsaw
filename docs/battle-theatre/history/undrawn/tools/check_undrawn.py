@@ -89,7 +89,7 @@ class Repo:
         self.status = {u['id']: u for u in J(os.path.join(UND, 'status.json'))['units']}
         self.unit_missing = {u['id']: u['missing'] for g in self.groups['groups'] for u in g['units']}
         units = J(os.path.join(BT, 'history/units.json'))['units']
-        self.units = {u['id']: u for u in units}
+        self.units = {u['id']: u for u in units if u.get('source') != 'UNDRAWN-ROSTER'}      # a unit that the roster merge (tools/bt/roster_merge.py) added from a group file is still an addition of that file
         self.gaps = {e['id']: e for e in J(os.path.join(UND, 'roster-gaps.json'))['entries']}
         self.sources = J(os.path.join(UND, 'sources.json'))['sources']
         gz = J(os.path.join(BT, 'app/data/gazetteer.json'))['places']

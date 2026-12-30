@@ -172,6 +172,10 @@ PLAN_ALIAS = {
     'CS.ART.Ashland': (['cs-1c-res-art-alexander-ashland'], 'same printed battery list'), 'CS.ART.Bedford': (['cs-1c-res-art-alexander-bedford'], 'same printed battery list'), 'CS.ART.Brooks': (['cs-1c-res-art-alexander-brookssc'], 'same printed battery list'),
     'CS.ART.Madison_La': (['cs-1c-res-art-alexander-madisonla'], 'same printed battery list'), 'CS.ART.Richmond': (['cs-1c-res-art-alexander-richmond'], 'same printed battery list'), 'CS.ART.Bath': (['cs-1c-res-art-alexander-bath'], 'same printed battery list'),
 }
+# kit records that the crosswalk names as an alias of a roster unit and that the plan nevertheless keeps as records of their own (DEC-RECON-ROSTER-1): the evidence and gap lines of US.CAV.3WV are keyed by the kit id and its
+# gap searches (us-cav:0214, 0216 to 0220) were run under the kit's name; linking it would change the unit terms that the searches state, which only a new search may do. The table still says it is the same unit
+# (kit_verified.py `same_as`, from the crosswalk alias), so gate Q01.2 judges it against the roster unit.
+KEEP_STRAY = {'US.CAV.3WV'}
 # kit records no roster unit resolves to: the group that takes them, and why
 KIT_STRAY = {
     'US.MN_CO_L': ('us-2c-2d3d', 'us-2c-2d-harrow', 'the record prints it as attached to the 1st Minnesota'), 'US.5NY_INF': ('us-5c', 'us-5c', 'recorded as absent from the battle: confirm from the organization table'),
@@ -486,7 +490,7 @@ def build():
     # kit links of roster units: the crosswalk, then the aliases of this plan
     links = collections.defaultdict(list)
     for hid, rec in cw.items():
-        if rec.get('kit'):
+        if rec.get('kit') and rec['kit'] not in KEEP_STRAY:
             links[hid].append((rec['kit'], rec['how'], rec.get('note')))
     for kid, (hids, why) in PLAN_ALIAS.items():
         for hid in hids:

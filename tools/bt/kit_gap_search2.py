@@ -443,6 +443,9 @@ EXTRA_PATTERNS = {
     'us-2c-2d-1comass': [r"(?:1st|First)\s+(?:Co\.|Company)\s+(?:of\s+)?Massachusetts\s+(?:Sharp-?\s?shooters|Volunteers)", r"Andrew\s+Sharp-?\s?shooters", r"Massachusetts\s+Sharp-?\s?shooters"],
     'US.MN_CO_L': [r"Company\s+L,?\s+(?:of\s+the\s+)?(?:1st|First)\s+(?:Regiment\s+)?Minnesota", r"(?:1st|First)\s+Minnesota[^.]{0,40}Company\s+L\b", r"Minnesota\s+(?:Company\s+L|Sharp-?\s?shooters)"],
     'US.CAV.PURNELL_A': [r"Purnell\s+Legion", r"Company\s+A,?\s+Purnell"],
+    'us-cav-2d-mcintosh-purnell-a': [r"Purnell\s+Legion", r"Company\s+A,?\s+Purnell"],      # the roster ids of the same units (DEC-RECON-ROSTER-1)
+    'us-cav-art-9mi': [r"(?:9th|Ninth)\s+(?:Michigan|Mich\.)\s+(?:Light\s+|Independent\s+)*Batter(?:y|ies)", r"9th\s+Michigan\s+Artillery"],
+    'us-2c-2d-harrow-mnss-co': [r"Company\s+L,?\s+(?:of\s+the\s+)?(?:1st|First)\s+(?:Regiment\s+)?Minnesota", r"(?:1st|First)\s+Minnesota[^.]{0,40}Company\s+L\b", r"Minnesota\s+(?:Company\s+L|Sharp-?\s?shooters)"],
     'US.CAV.3WV': [r"(?:3d|3rd|Third)\s+West\s+Virginia\s+Cavalry", r"Conger'?s?\s+(?:company|squadron|command)"],
 }
 _EXTRA_RX = {u: re.compile('|'.join('(?:%s)' % x for x in v), re.I) for u, v in EXTRA_PATTERNS.items()}

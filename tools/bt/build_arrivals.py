@@ -516,6 +516,16 @@ def main():
         u['table_status_printed'] = trow['status_printed']
         u['table_source_keys'] = trow['source_keys']
         u['table_pdf_page'] = trow['pdf_page']
+    # ----- units of the Official Records organization tables that the roster lacked (DEC-RECON-ROSTER-1): tools/bt/roster_merge.py writes the file from the group files of history/undrawn
+    roster_nof = []
+    ra = os.path.join(OUT, 'undrawn', 'roster-additions.json')
+    if os.path.exists(ra):
+        for ru in json.load(open(ra, encoding='utf-8'))['units']:
+            need(ru['parent'] in tree.units, 'roster addition %s: parent %s is not in the tree' % (ru['id'], ru['parent']))
+            tree.add(id=ru['id'], army=ru['army'], level=ru['level'], arm=ru['arm'], parent=ru['parent'], name_printed=ru['name_printed'], name=ru['name'], commanders_printed=list(ru['commanders_printed']),
+                     status=ru['status'], source=ru['source'], flags=list(ru['flags']), notes=list(ru['notes']))
+            if ru['status'] == 'never_on_field':            # a unit that the roster merge adds as never on the field is a not-on-the-field record as well (gate Q01.5 reads it): no row of the PDF's table
+                roster_nof.append({'id': ru['id'], 'status': ru['status'], 'table_row': None, 'army': ru['army'], 'source': 'history/undrawn/roster-additions.json'})
     ct = tree.units['us-art-reserve-taft-1ctheavy']
     ct['status'] = 'partly_on_field'
     ct['notes'].append('table: batteries B and M were not at Gettysburg (Westminster); which batteries were present is not stated')
@@ -837,7 +847,7 @@ def main():
     dump('not_on_field.json', {
         '_doc': 'PDF B.2.4 closing tables "Union units never or only partly on the field" and "Confederate units never or only partly on the field", plus the animation gating rules (PDF page 63, lines 16709-16716). unit ids are in units.json.',
         'union': nof['US'], 'confederate': nof['CS'],
-        'units': [{'id': uid, 'status': kw['status'], 'table_row': ix, 'army': kw['army']} for uid, kw, ix in nof_units],
+        'units': [{'id': uid, 'status': kw['status'], 'table_row': ix, 'army': kw['army']} for uid, kw, ix in nof_units] + roster_nof,
         'partly_on_field_parents': {'us-art-reserve-taft-1ctheavy': ['us-art-reserve-taft-1ctheavy-b', 'us-art-reserve-taft-1ctheavy-m'], 'us-5c-1d-sweitzer-32ma': ['us-5c-1d-sweitzer-32ma-co-c']},
         'listed_in_ledger_as_not_on_field': [
             {'id': 'cs-cav-robertson-jones-imboden', 'status': 'never_main_field', 'detached_role': 'Jones: Fairfield Jul 3 (date only)'},

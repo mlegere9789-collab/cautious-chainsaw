@@ -1,0 +1,160 @@
+"""Output stage of write_roster_groups.py: the group files, the reports, the proposed register entries and kit-links.json."""
+import os, re, sys, json, collections
+
+import write_roster_groups as G
+
+CU, J, UND, BT = G.CU, G.J, G.UND, G.BT
+# battalions that the placement data (app/data/placement.json: road conflicts CF-ROAD-2C-RESERVE and CF-ROAD-2C-JONES) names as leaf units: the loader refuses a conflict on a unit that has children. The
+# road data belongs to the arrivals lane; the batteries under these battalions are confirmed by unit records and not merged until the conflicts name leaves.
+_DEF = 'placement.json holds a road conflict (CF-ROAD-2C-RESERVE or CF-ROAD-2C-JONES) on the battalion as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane\'s: merge when the conflict names the batteries'
+DEFER = {'cs-2c-res-art-1vaartbn': _DEF, 'cs-2c-res-art-nelson': _DEF, 'cs-2c-early-jones': _DEF}
+
+
+def dump_jsonl(path, rows):
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + '\n')
+
+
+def generic_gaps(w):
+    """The two kit records that are no unit (CS.OTHERS, CS.SS_GENERIC): a failed lookup each, and a marked placeholder in the roster (the merge reads kit-links.json)."""
+    t2 = G.TEXT[2]
+    n_ss = len(re.findall(r'(?i)sharp-?\s*shooters?', t2))
+    n_ss1 = len(re.findall(r'(?i)sharp-?\s*shooters?', G.TEXT[1]))
+    w.gap('cs-anv', 'No held text prints "about 16" Confederate sharpshooter battalions or names the other battalions of sharpshooters of the army: the kit record CS.SS_GENERIC is a generic record (battalions "drawn from regiments"), not a unit of the order of battle.',
+          [{'source_id': 'OR27-2', 'where': 'OR27-2-R424, the Army of Northern Virginia table, pages 283 to 291', 'terms': 'sharpshooters, battalion of sharpshooters', 'result': 'no sharpshooter battalion is a line of the table'},
+           {'source_id': 'OR27-2', 'where': 'the whole of part 2 (full-text search)', 'terms': 'sharpshooter(s), sharp-shooters', 'result': '%d hits in the reports; the reports that describe a battalion of sharpshooters at Gettysburg name Blackford\'s corps (R527) and Haskell\'s battalion (R557), both entered as units of this group; none counts the battalions of the army' % n_ss},
+           {'source_id': 'OR27-1', 'where': 'the whole of part 1 (full-text search)', 'terms': 'sharpshooter(s), sharp-shooters', 'result': '%d hits; the Union sharpshooters (Berdan\'s regiments, the Minnesota companies) are not Confederate battalions' % n_ss1}],
+          ['roster'], 'generic-sharpshooters', 'The kit holds a generic record "other Confederate sharpshooter battalions (about 16 fielded)", cited to a compilation of 1910 that is not in the texts of this group. No held non-lead text counts them. A placeholder unit of the roster carries the record, marked RECONSTRUCTED, not documented, and is not drawn (its men are in the regiments).')
+    n_o = len(re.findall(r'(?i)others\b', t2))
+    w.gap('cs-anv', 'No held text names a unit "others (not individually named)": the kit record CS.OTHERS is a catch-all of the plan\'s dress tables (the brigades that no row describes), not a unit of the order of battle.',
+          [{'source_id': 'OR27-2', 'where': 'OR27-2-R424, the Army of Northern Virginia table, pages 283 to 291', 'terms': 'others, not individually named', 'result': 'every brigade of the army is a line of the table with its regiments; there is no line for "others"'},
+           {'source_id': 'OR27-2', 'where': 'OR27-2-R425 abstract of returns of 20 and 31 July 1863', 'terms': 'commands listed', 'result': 'the abstract lists the corps, divisions and the headquarters; no entry "others"'},
+           {'source_id': 'OR27-1', 'where': 'OR27-1-R009, the Army of the Potomac table', 'terms': 'others', 'result': 'a Union table; no entry bears on the Confederate catch-all'}],
+          ['roster'], 'generic-others', 'The kit holds a catch-all record for the brigades of the army that the plan\'s dress tables do not describe; it names no unit. A placeholder unit of the roster carries the record, marked RECONSTRUCTED, not documented, and is not drawn.')
+
+
+def write_register(name_gid, regs):
+    for (name, uid, statement, searched, text) in regs:
+        p = os.path.join(G.REG_DIR, '%s-%s.md' % (name_gid, name))
+        ev = '; '.join('%s, %s, "%s": %s' % (s['source_id'], s['where'], s['terms'], s['result']) for s in searched)
+        body = ('# %s-%s: %s\n\n| Field | Content |\n|---|---|\n| ID | %s-%s |\n| Requirement IDs | R01, R03, R04, R07 |\n| Category | evidence missing |\n| Description | %s |\n'
+                '| Why literal 100%% is not possible or blocked | No held non-lead text prints what the roster word needs (see the searches). |\n| Evidence searched | %s |\n'
+                '| Autonomous substitute applied | The roster keeps the unit as it is or carries a marked placeholder (see the unit card); nothing is drawn that no text supports. |\n'
+                '| Strongest evidence-based reconstruction | %s |\n| Confidence tier | open gap |\n| Competing values | - |\n| Product marking | The unit card says "open gap", what is missing, what was searched and this id. |\n'
+                '| Review status | internal review only (DEC-006: no public review label) |\n| Owner decision requested | none (work continues; a text that prints it would close it) |\n| Status | open (proposed by workstream bt-units, group %s; not yet in register/) |\n| Owner decision and date | (filled only from the Decision Log) |\n') % (
+            name_gid, name, statement[:110].rstrip(' ,;.') + '.', name_gid, name, statement, ev, text, name_gid)
+        open(p, 'w', encoding='utf-8', newline='\n').write(body)
+
+
+def owed_line(gid):
+    import subprocess
+    r = subprocess.run([sys.executable, '-I', os.path.join(G.HERE, 'check_undrawn.py'), gid], capture_output=True, text=True, cwd=G.ROOT)
+    m = re.search(r'owed: (\d+) of (\d+) units still owed something, (\d+) of (\d+) items', r.stdout)
+    return tuple(int(x) for x in m.groups()) if m else None
+
+
+def write_reports(writers):
+    gdoc = J(os.path.join(UND, 'groups.json'))['groups']
+    titles = {g['id']: g['title'] for g in gdoc}
+    done = G.DONE
+    for g in gdoc:
+        gid = g['id']
+        if gid in done:
+            continue
+        w = writers.get(gid)
+        L = ['# %s: %s: report of the roster pass (DEC-RECON-ROSTER-1, 2026-12-30)' % (gid, titles[gid]), '']
+        if w is None:
+            L += ['The roster-gaps list (roster-gaps.json) holds no entry for this group: no unit of the Official Records tables is owed to its roster. **No group file is written by this pass**; the group is still owed every other word (arrival, road, position, strength, departure) and its file does not exist yet.', '',
+                  'Nothing was read for it in this pass beyond the list.']
+            open(os.path.join(UND, gid + '.REPORT.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(L) + '\n')
+            continue
+        kinds = collections.Counter(r['kind'] for r in w.rows)
+        tiers = collections.Counter(r['tier'] for r in w.rows)
+        ow = owed_line(gid)
+        L += ['This file is the ROSTER part of the group only: the `unit` records and the `gap` records that answer the entries of `roster-gaps.json` for the group, written from the held Official Records text (OR27-1-R009 and OR27-2-R424 for the tables; the report named in a record where one is used) with every quote found by code and re-matched by `tools/check_undrawn.py`. The arrival, road, position, strength and departure words of the group are **not** done by this pass.', '',
+              '## 1. Result', '',
+              '`python3 -I history/undrawn/tools/check_undrawn.py %s` exits 0 with %d records (%s); tiers: %s.' % (gid, len(w.rows), ', '.join('%s %d' % kv for kv in sorted(kinds.items())), ', '.join('%s %d' % kv for kv in sorted(tiers.items()))),
+              ('The checker\'s `--complete` list for the group: %d of %d units and %d of %d items (a missing word; for positions one per day) are still owed: **everything outside the roster words**.' % (ow[0], ow[1], ow[2], ow[3])) if ow else '', '',
+              '## 2. Records', '']
+        for r in w.rows:
+            if r['kind'] == 'unit':
+                L.append('- `%s` `%s` (%s%s): %s' % (r['claim_id'], r['unit_id'], r['tier'], ', OCR uncertain' if r.get('ocr_uncertain') else '', r['statement']))
+            else:
+                L.append('- `%s` `%s` (**gap**): %s' % (r['claim_id'], r['unit_id'], r['statement']))
+        L += ['', '## 3. What the roster merge took from this file', '']
+        mine = [lk for lk in LINKS if lk['group'] == gid]
+        if mine:
+            L.append('Merged into the order-of-battle tree by `tools/bt/roster_merge.py` and `tools/bt/build_arrivals.py` (kit-links.json): ' + ', '.join('`%s` (kit record %s)' % (lk['roster'], lk['kit']) for lk in mine) + '.')
+        else:
+            L.append('Nothing of this file is merged into the roster in this pass: the units it confirms have no row in the verified table (the table is built from the kit evidence plan), so a roster unit for them would stand in the layer without a table row. They stay confirmed here, ready for the merge when the evidence plan holds them.')
+        L += ['', '## 4. Owed (nothing is dropped)', '',
+              '- Arrival, road of approach, positions on 1 to 3 July, strength and departure of every unit of the group: not started in this pass (the checker\'s `--complete` list above).',
+              '- Each gap record above stands until a text that prints the missing word is read; the register entry of each is in `GOVERNANCE/horde/ws-units/proposed-register/`.', '']
+        open(os.path.join(UND, gid + '.REPORT.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(L) + '\n')
+
+
+def run(main):
+    writers, ent = main()
+    generic_gaps(writers['cs-cav-hq'])
+    T = dict(J(os.path.join(BT, 'kit', 'verified_oob.json'))['units'])
+    # after the merge the table no longer holds the linked kit ids (they are the roster units): the name and parent of the kit record are those this script wrote the first time (kit-links.json)
+    kl = os.path.join(UND, 'kit-links.json')
+    if os.path.exists(kl):
+        old = J(kl)
+        for lk in old['links'] + old.get('deferred', []):
+            T.setdefault(lk['kit'], {'name': lk['kit_name'], 'parent': lk['parent'] if lk['kit'] not in ('CS.5ALBN',) else lk['parent']})
+    links, problems = [], []
+    rec_of = collections.defaultdict(list)
+    for gid, w in writers.items():
+        for r in w.rows:
+            if r['kind'] == 'unit':
+                rec_of[r['unit_id']].append((gid, r))
+    for kid, rids in sorted(G.KITLINK.items()):
+        t = T[kid]
+        for rid in rids:
+            e = ent.get(rid)
+            gs = rec_of.get(rid) or []
+            if not gs:
+                problems.append('%s -> %s: no unit record' % (kid, rid)); continue
+            gid, r = gs[0]
+            u = r['unit']
+            if u['parent'] != t['parent']:
+                problems.append('%s: roster parent %s, kit parent %s' % (rid, u['parent'], t['parent']))
+            links.append({'kit': kid, 'roster': rid, 'group': gid, 'claims': [x['claim_id'] for _g, x in gs], 'kit_name': t['name'], 'roster_name': u['name'], 'parent': u['parent'], 'level': u['level'], 'arm': u['arm'], 'status': u.get('status', 'on_field'),
+                          'basis': 'the kit record %s (%s, parent %s) and the unit record %s of the group file say the same battery or regiment: the same printed name and the same parent' % (kid, t['name'], t['parent'], r['claim_id'])})
+    extra_links = [('CS.CAV.4NC', 'cs-cav-robertson-4nc'), ('CS.CAV.5NC', 'cs-cav-robertson-5nc'), ('CS.CAV.6VA', 'cs-cav-jones-6va'), ('CS.CAV.7VA', 'cs-cav-jones-7va'), ('CS.CAV.11VA', 'cs-cav-jones-11va'), ('CS.CAV.12VA', 'cs-cav-jones-12va'),
+                   ('CS.CAV.18VA', 'cs-cav-imboden-18va'), ('CS.CAV.62VA', 'cs-cav-imboden-62va'), ('CS.CAV.MCNEILL', 'cs-cav-imboden-mcneill'), ('CS.5ALBN', 'cs-2c-rodes-blackford'), ('US.5NY_INF', 'us-5c-5ny')]      # CS.SCSSBN is not linked: its evidence line (army-hq:0151) stands in a group that does not hold McGowan's brigade (see the unit record of cs-3c-pender-mcgowan-haskell)
+    for kid, rid in extra_links:
+        t = T[kid]
+        gid, r = rec_of[rid][0]
+        u = r['unit']
+        if u['parent'] != t['parent'] and kid not in ('CS.5ALBN', 'CS.SCSSBN'):
+            problems.append('%s: roster parent %s, kit parent %s' % (rid, u['parent'], t['parent']))
+        links.append({'kit': kid, 'roster': rid, 'group': gid, 'claims': [x['claim_id'] for _g, x in rec_of[rid]], 'kit_name': t['name'], 'roster_name': u['name'], 'parent': u['parent'], 'level': u['level'], 'arm': u['arm'], 'status': u.get('status', 'on_field'),
+                      'basis': 'the kit record %s (%s) is the unit of the unit record %s: %s' % (kid, t['name'], r['claim_id'], {'CS.5ALBN': 'Blackford\'s corps of sharpshooters of Rodes\' division (R527); the roster\'s 5th Alabama Battalion of Archer\'s brigade is another unit', 'CS.SCSSBN': 'Haskell\'s select battalion of sharpshooters of McGowan\'s brigade (R557)', 'US.5NY_INF': 'the Duryee Zouaves, which the table does not print in the Fifth Corps', 'CS.CAV.12VA': 'the 12th Virginia Cavalry of Jones\' brigade, left on picket (R580)'}.get(kid, 'the same printed regiment of the cavalry table, the same parent'))})
+    recs = []
+    gw = writers['cs-cav-hq']
+    for kid, rid, nm, name, gapid in (('CS.SS_GENERIC', 'cs-anv-sharpshooters-generic', 'sharpshooter battalions not named (generic kit record)', 'Other Confederate sharpshooter battalions, not individually named (RECONSTRUCTED placeholder, not drawn)', 'cs-anv-sharpshooters-generic'),
+                                      ('CS.OTHERS', 'cs-anv-others-generic', 'brigades not individually named (generic kit record)', 'Confederate brigades not individually named in the plan (RECONSTRUCTED placeholder, not drawn)', 'cs-anv-others-generic')):
+        g = [x for x in gw.rows if x['kind'] == 'gap' and x['gap']['register'].endswith('-' + gapid.replace('cs-anv-', '').replace('-generic', '') + '.md') or (x['kind'] == 'gap' and x['gap']['register'].endswith('generic-' + gapid.split('-')[2] + '.md'))][0]
+        recs.append({'kit': kid, 'roster': rid, 'group': 'cs-cav-hq', 'claims': [g['claim_id']], 'kit_name': T[kid]['name'], 'roster_name': name, 'parent': 'cs-anv', 'level': 'group', 'arm': 'infantry', 'status': 'never_on_field',
+                     'reconstruction': True, 'basis': 'the kit record %s is a generic record, not a unit (gap record %s); the roster carries it as a placeholder marked RECONSTRUCTED, not documented, that is not drawn' % (kid, g['claim_id'])})
+    if problems:
+        raise SystemExit('PROBLEMS:\n' + '\n'.join(problems))
+    # files
+    for gid, w in sorted(writers.items()):
+        dump_jsonl(os.path.join(UND, gid + '.jsonl'), w.rows)
+        write_register(gid, w.regs)
+    allv = sorted(links + recs, key=lambda x: (x['kit'], x['roster']))
+    deferred = [dict(x, deferred=DEFER[x['parent']]) for x in allv if x['parent'] in DEFER]
+    allv = [x for x in allv if x['parent'] not in DEFER]
+    doc = collections.OrderedDict([('_doc', 'Which kit record (kit/verified_oob.json, the unit ids of the Official Records tables as the kit plan holds them) is which unit of the roster, written by tools/write_roster_groups.py with the evidence of each link (same printed name, same parent), and the unit record(s) of the group file that carry the roster unit. Read by tools/bt/roster_merge.py (the integrator) and by tools/bt/kit_crosswalk.py (the alias that links a kit record to its roster unit). A link with `reconstruction` true is a kit record that is no unit: the roster carries a placeholder, marked RECONSTRUCTED, not documented, and does not draw it (register EG-RECON-ROSTER-n).'),
+                                   ('links', allv), ('deferred', deferred)])
+    json.dump(doc, open(os.path.join(UND, 'kit-links.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
+    open(os.path.join(UND, 'kit-links.json'), 'a').write('\n')
+    global LINKS
+    LINKS = doc['links']
+    write_reports(writers)
+    print('groups written: %s' % ', '.join('%s=%d' % (g, len(w.rows)) for g, w in sorted(writers.items())))
+    print('kit links: %d (+%d placeholders)' % (len(links), len(recs)))

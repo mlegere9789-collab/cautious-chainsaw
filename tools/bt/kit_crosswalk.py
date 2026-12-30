@@ -46,6 +46,11 @@ def main():
         hid = KP.history_id(kid)
         if hid:
             inv.setdefault(hid, []).append(kid)
+    LINKS = os.path.join(ROOT, 'docs', 'battle-theatre', 'history', 'undrawn', 'kit-links.json')     # kit records that are units the roster merge added (DEC-RECON-ROSTER-1): an alias with its evidence
+    links = {}
+    if os.path.exists(LINKS):
+        for lk in json.load(open(LINKS, encoding='utf-8'))['links']:
+            links.setdefault(lk['roster'], []).append(lk)
     out, counts = {}, {}
     def put(hid, kit, how, note=None):
         out[hid] = {'kit': kit, 'how': how, 'note': note}
@@ -54,6 +59,8 @@ def main():
         if u['children'] or u.get('arm') is None:
             continue
         hid, arm = u['id'], u['arm']
+        if hid in links:
+            put(hid, links[hid][0]['kit'], 'alias', links[hid][0]['basis']); continue
         if arm == 'cavalry':
             if hid in CAV_ALIAS:
                 k, why = CAV_ALIAS[hid]

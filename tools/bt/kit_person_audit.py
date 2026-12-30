@@ -55,7 +55,7 @@ def D(n, st):
 
 LIT = 'lit'
 SPECS = {
-    'cs-art-3c:0108': {'group': 'cs-art-3c', 'units': ['CS.ART.Crenshaw'], 'lit': [r'Cren\s?-?\s?shaw'], 'des': [], 'field': 'commander'},
+    'cs-art-3c:0108': {'group': 'cs-art-3c', 'units': ['CS.ART.Crenshaw', 'cs-3c-res-art-pegram-crenshaw'], 'lit': [r'Cren\s?-?\s?shaw'], 'des': [], 'field': 'commander'},
     'cs-mclaws:0151': {'group': 'cs-mclaws', 'units': ['cs-1c-mclaws-barksdale-13ms', 'cs-1c-mclaws-barksdale-17ms', 'cs-1c-mclaws-barksdale-18ms', 'cs-1c-mclaws-barksdale-21ms',
                                                        'cs-1c-mclaws-wofford-16ga', 'cs-1c-mclaws-wofford-18ga', 'cs-1c-mclaws-semmes-51ga'], 'field': 'commander', 'lit': [],
                        'des': [D(13, 'ms'), D(17, 'ms'), D(18, 'ms'), D(21, 'ms'), D(16, 'ga'), D(18, 'ga'), D(51, 'ga')]},
