@@ -21,7 +21,7 @@
   "NOT-RUN": 2,
   "PASS": 97
  },
- "finished_utc": "2026-12-30T10:46:17Z",
+ "finished_utc": "2026-12-30T14:31:10Z",
  "gate": "Q23",
  "incomplete_reasons": [
   "2 item(s) NOT-RUN or BLOCKED-INPUT"
@@ -1309,7 +1309,7 @@
   "docs/battle-theatre/app/src/overlay.mjs": "526e3a403140f57b39897083f74a7562a8526f97721157f7f7a04dd6c532dd4b",
   "docs/battle-theatre/app/src/structures/overlay.mjs": "c265d10a2be8d29f24ee4a4d7d998db0a218cf0bddc1f98fc7b9d69c14d4b5cb",
   "docs/battle-theatre/app/src/ui/card-sections.mjs": "aade64c4d168c3f568272b64f61f11f2bb8ceb3e820f6ef24756b2b80bdac080",
-  "docs/battle-theatre/app/src/ui/card.mjs": "52b9b24618b73b3733e996729f59b09b7ab5dfcde98c08d1bd8ecb339d6bcd99",
+  "docs/battle-theatre/app/src/ui/card.mjs": "13a35eeb8bbdfbc0d5a87507817008191e7658b17e7622aea82fbb15b445e990",
   "docs/battle-theatre/app/src/ui/dock.mjs": "f236e3ea50e7706f3d885825ff41e441bac1d2730e467ab51025baf61c73b147",
   "docs/battle-theatre/app/src/ui/epilogue-ui.mjs": "ec3a7799bad40867578f46343d366b108518ed31cb1d0dbb968301fac4de20fb",
   "docs/battle-theatre/app/src/ui/object-card.mjs": "d9bc50e34ef771feae6aa9169263c9dd1f2db13f425b710e2f399c4c7527c79e",
@@ -9035,10 +9035,10 @@
    "sha256": "aade64c4d168c3f568272b64f61f11f2bb8ceb3e820f6ef24756b2b80bdac080"
   },
   {
-   "bytes": 8305,
+   "bytes": 8368,
    "path": "docs/battle-theatre/app/src/ui/card.mjs",
    "role": "code searched for marks",
-   "sha256": "52b9b24618b73b3733e996729f59b09b7ab5dfcde98c08d1bd8ecb339d6bcd99"
+   "sha256": "13a35eeb8bbdfbc0d5a87507817008191e7658b17e7622aea82fbb15b445e990"
   },
   {
    "bytes": 8849,
@@ -10080,19 +10080,19 @@
     "class": "layer.events",
     "failing": 0,
     "first": [],
-    "non_documented": 25926,
+    "non_documented": 25946,
     "reasons": {},
-    "scanned": 25959,
+    "scanned": 25979,
     "tier_counts": {
      "documented": 33,
      "inferred": 522,
-     "plausible-procedural": 25404
+     "plausible-procedural": 25424
     },
     "with_explicit_render_flag": 0
    },
    "id": "Q23/Q23.2/layer.events",
    "pass": true,
-   "reason": "all 25959 members carry a tier that the product reads (25926 not documented)",
+   "reason": "all 25979 members carry a tier that the product reads (25946 not documented)",
    "renderer_class": "python",
    "result": "PASS"
   },
@@ -10236,9 +10236,9 @@
     "scanned": 726,
     "tier_counts": {
      "documented": 96,
-     "inferred": 173,
+     "inferred": 257,
      "open gap": 10,
-     "plausible-procedural": 447
+     "plausible-procedural": 363
     },
     "with_explicit_render_flag": 0
    },
@@ -11668,9 +11668,9 @@
  ],
  "layer": {
   "arrivals": 711,
-  "events": 25959,
+  "events": 25979,
   "scenarioAware": true,
-  "sources": 124,
+  "sources": 127,
   "stub": false,
   "units": 726
  },
@@ -11681,10 +11681,10 @@
   "Q23.3 frames: the marks drawn at the default overlay state in frames (tools/horde/bench.sh node docs/battle-theatre/app/tests/ui.spec.mjs, software GL) and a person looking at the saved images (U-10); real-GPU confirmation is owed"
  ],
  "renderer_class": "python",
- "run_id": "20261230T104559Z-Q23",
+ "run_id": "20261230T143052Z-Q23",
  "runnable_here": true,
  "schema": "bt-gate-result/1",
- "started_utc": "2026-12-30T10:45:59Z",
+ "started_utc": "2026-12-30T14:30:52Z",
  "thresholds": [],
  "tool_versions": {
   "node": "v22.24.0",

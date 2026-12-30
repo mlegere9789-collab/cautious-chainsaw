@@ -32,7 +32,7 @@ export function mountCard(th) {
           <div class="row"><dt>On the field</dt><dd id="cd-on"></dd></div>
           ${u.stub ? '' : formationRows(th, u)}${u.stub ? '' : gunsRows(u)}${u.stub ? '' : sharedEntryRows(u, id => (th.layer.units.find(x => x.id === id) || {}).name || id)}
         </dl>
-        <p class="mini">Strength basis: ${esc(u.strength.basis)}</p>${a && a.note ? `<p class="mini">Arrival: ${esc(a.note)}</p>` : ''}
+        <p class="mini">Strength basis: ${u.strength.tier === 'inferred' ? pill('inferred') + ' ' : ''}${esc(u.strength.basis)}</p>${a && a.note ? `<p class="mini">Arrival: ${esc(a.note)}</p>` : ''}
         ${u.stub ? '' : lossSection(th, u)}
         ${u.stub ? '' : horseSection(th, u)}
         <h3>Evidence</h3>

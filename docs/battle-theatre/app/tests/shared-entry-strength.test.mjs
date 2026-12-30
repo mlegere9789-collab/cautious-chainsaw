@@ -24,11 +24,13 @@ test('the product: the members of each printed entry together draw ONE pool shar
     const ua = by(a), ub = by(b), sa = ua.strength.shared_entry, sb = ub.strength.shared_entry;
     assert.ok(sa && sb, `${a} and ${b} name their entry`);
     assert.deepEqual(sa.members, [a, b]); assert.deepEqual(sb.members, [a, b]);
-    assert.equal(ua.strength.drawn + ub.strength.drawn, sa.entry_share, `${a} + ${b} draw the entry's one share (${sa.entry_share}), not twice it`);
-    assert.equal(ua.strength.drawn, 54); assert.equal(ub.strength.drawn, 53);
+    // DEC-OOB-INFERRED-1: Thompson's C and F (McGilvery) now adopt the entry's INFERRED figure (105, 2-3 July) instead of the pool share (107): the members together draw the entry's figure, marked inferred; the other entries keep the pool share
+    const total = sa.entry_max != null ? sa.entry_max : sa.entry_share; if (sa.entry_max != null) assert.equal(sa.entry_tier, 'inferred', `${a}: the entry's own figure is inferred in the table, never documented`);
+    assert.equal(ua.strength.drawn + ub.strength.drawn, total, `${a} + ${b} draw the entry's one figure (${total}), not twice it`);
+    assert.equal(ua.strength.drawn, entryShare(total, 2, 0)); assert.equal(ub.strength.drawn, entryShare(total, 2, 1));
     assert.equal(ua.strength.tier, 'plausible-procedural'); assert.equal(sa.split_tier, 'plausible-procedural');
-    assert.match(ua.strength.basis, /One figure for 2 roster units/); assert.match(ua.strength.basis, /printed once, as one battery/);
-    if (a !== 'us-art-reserve-ransom-3usf') assert.ok(Array.isArray(sa.entry_alternatives) && sa.entry_alternatives.length, 'the entry\'s own figures of the verified table stay on the record');
+    if (sa.entry_max != null) { assert.match(ua.strength.basis, /^INFERRED, not documented/); assert.match(ua.strength.basis, /One figure for the printed entry of 2 roster units/); assert.match(ua.strength.basis, /This unit draws 53 of the entry's 105/); } else { assert.match(ua.strength.basis, /One figure for 2 roster units/); assert.match(ua.strength.basis, /printed once, as one battery/); }   /* DEC-OOB-INFERRED-1: an adopted entry's basis is the table record's, which names the entry */
+    if (a !== 'us-art-reserve-ransom-3usf') assert.ok((Array.isArray(sa.entry_alternatives) && sa.entry_alternatives.length) || (sa.entry_max != null && ua.strength.alternatives.length), 'the entry\'s own figures of the verified table stay on the record (an adopted entry carries them as the unit\'s alternatives)');
     else assert.equal(sa.entry_alternatives, undefined, 'the table holds no strength for Turnbull\'s F and K (a recorded gap): nothing to carry');
   }
   const loner = by('us-art-reserve-huntington-1nh'); assert.equal(loner.strength.shared_entry, undefined); assert.equal(loner.strength.drawn, 107, 'a battery that is a unit of its own keeps its share');

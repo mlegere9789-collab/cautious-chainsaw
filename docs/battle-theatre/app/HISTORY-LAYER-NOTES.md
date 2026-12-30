@@ -17,11 +17,11 @@ Written by `node docs/battle-theatre/app/tools/history-notes.mjs` from the layer
 | formations above the regiments (armies, corps, divisions, brigades, groups): not drawn, they carry the printed figures | 165 |
 | listed as never or only partly on the field (PDF gating rule 2): not drawn | 14 |
 
-Units with a resolved entry: 457 (436 placed, 21 edge only). Unresolved: 90 leaf units (4 of them headquarters, staff or grouping entries with no figure). Figures drawn: 135,883, one soldier per figure, no cap. Kit manifests: 81 regiments have their own record in `kit/kit_specs.json`, all other units show the default for their army and arm (tier plausible-procedural).
+Units with a resolved entry: 457 (436 placed, 21 edge only). Unresolved: 90 leaf units (4 of them headquarters, staff or grouping entries with no figure). Figures drawn: 136,481, one soldier per figure, no cap. Kit manifests: 81 regiments have their own record in `kit/kit_specs.json`, all other units show the default for their army and arm (tier plausible-procedural).
 
 ## The verified table (Official Records, state volumes): what the layer adopts
 
-`tools/bt/build_arrivals.py` calls `tools/bt/oob_adopt.py` when it writes `history/units.json`; `python3 -I tools/bt/oob_adopt.py --check` fails when the file is stale. From `kit/verified_oob.json`: **608** units carry their commanders in order of succession (`commanders_verified`; the PDF's printed commanders stay in `commanders_printed`); **96** leaf units carry a documented strength range with its basis key and date and are drawn at the top of the range (`strength_verified`, tier documented, replacing a procedural share); **36** leaf units have a conflict set in the table: every alternative is carried and none is the default, the figure drawn stays the procedural share; **2** have only a documented bound (`less than`, `not more than`, `over`): no count is adopted, the share stays, clamped to the bound, and the unit is flagged; **13** have no figure that is the fighting strength at the battle (another engagement, an aggregate, another date): the share stays and the figures are carried as alternatives; **112** have inferred ranges only (not adopted). Selection rule: eligible: the fighting strength (taken_into_action, present_for_duty, effective_total, estimate_in_report; never an aggregate, roll or derived figure, never officers_only alone) whose date overlaps 1-3 July 1863, or, with no count inside the battle, a return (present_for_duty, effective_total) dated 1 to 7 days before it; ranked bounds last, then kind in that order, then date (inside the battle: the earliest; else the nearest before), then men kind, never by key order; a bound (less than / not more than / over / at least) is carried as a bound and never adopted as a count (status bound_only: the share stays, clamped to the bound); an approximate figure (about / nearly) is adopted as not exact; muskets (enlisted_only, rank_and_file) are not the total, officers are added only from a documented officers_only figure of the same basis, date and report; a conflict set is never resolved here.
+`tools/bt/build_arrivals.py` calls `tools/bt/oob_adopt.py` when it writes `history/units.json`; `python3 -I tools/bt/oob_adopt.py --check` fails when the file is stale. From `kit/verified_oob.json`: **721** units carry their commanders in order of succession (`commanders_verified`; the PDF's printed commanders stay in `commanders_printed`); **182** leaf units carry a documented strength range with its basis key and date and are drawn at the top of the range (`strength_verified`, tier documented, replacing a procedural share); **36** leaf units have a conflict set in the table: every alternative is carried and none is the default, the figure drawn stays the procedural share; **6** have only a documented bound (`less than`, `not more than`, `over`): no count is adopted, the share stays, clamped to the bound, and the unit is flagged; **11** have no figure that is the fighting strength at the battle (another engagement, an aggregate, another date): the share stays and the figures are carried as alternatives; **24** have inferred ranges only (not adopted). Selection rule: eligible: the fighting strength (taken_into_action, present_for_duty, effective_total, estimate_in_report; never an aggregate, roll or derived figure, never officers_only alone) whose date overlaps 1-3 July 1863, or, with no count inside the battle, a return (present_for_duty, effective_total) dated 1 to 7 days before it; ranked bounds last, then kind in that order, then date (inside the battle: the earliest; else the nearest before), then men kind, never by key order; a bound (less than / not more than / over / at least) is carried as a bound and never adopted as a count (status bound_only: the share stays, clamped to the bound); an approximate figure (about / nearly) is adopted as not exact; muskets (enlisted_only, rank_and_file) are not the total, officers are added only from a documented officers_only figure of the same basis, date and report; a conflict set is never resolved here.
 
 ## Approaches: how a unit comes to have a road
 
@@ -62,7 +62,7 @@ The five ledgers `history/positions/positions_{A,B,C,D,E}.jsonl` hold one claim 
 | units at the arrival edge only | 11 | 21 | +10 |
 | open gap (no road of approach) | 476 | 163 | -313 |
 | units drawn | 72 | 384 | +312 |
-| figures drawn (one soldier per figure, no cap) | 22,037 | 112,446 | +90,409 |
+| figures drawn (one soldier per figure, no cap) | 22,626 | 112,430 | +89,804 |
 | approach records | 7 | 46 | +39 |
 | stops (positions) | 61 | 83 | +22 |
 | departures | 0 | 1 | +1 |
@@ -300,7 +300,7 @@ Day stops applied in the default scenario, by the line state of their label (the
 | label | state | should be there by | late by (min) | units |
 |---|---|---|---|---|
 | `TMJ1-048` | first | 1 Jul 10:15 (the complete clock printed beside the line) | 65 to 85 | 5 |
-| `TMJ1-047` | evening | 1 Jul 19:32 (the evening convention) | 71 to 72 | 5 |
+| `TMJ1-047` | evening | 1 Jul 19:32 (the evening convention) | 70 to 71 | 5 |
 
 **Browser specs to run once the Release 1 acceptance run has finished** (not run here: node tests only): `real.spec.mjs`, `arrival.spec.mjs`, `scrub.spec.mjs`, `leak.spec.mjs`, `casualties.spec.mjs` (real layer), `ui.spec.mjs` (the card and the panels, including the troop-map section), `perf.spec.mjs`; `structures3d.spec.mjs` is unaffected but belongs to the full suite.
 
@@ -329,7 +329,7 @@ Units with several labels that the line states do not order (the number of label
 | **at the arrival edge only** | 81 | 21 |
 | **open gap**: no road of approach (not drawn) | 163 | 163 |
 | units with a resolved entry (drawn) | 384 | 384 |
-| figures drawn | 112,446 | 112,446 |
+| figures drawn | 112,430 | 112,430 |
 
 No unit gains a road of approach from a day position: the set of drawn units is the same (384), and what changes is where they stand. Of the 384 drawn leaf units, **285** stand at a troop-map day position on at least one day in the default scenario (60 of them have no timed ledger place at all: they were at the arrival edge only before), 78 keep only their ledger places and 21 stay at the arrival edge (no position of any sheet reaches them). **98** leaf units have a single-label day position but no road of approach, so they stay open gaps (the position is recorded on their cards and nowhere in the picture): cs-1c 32, cs-2c 18, us-11c 14, us-3c 6, us-5c 24, us-cav 4. A further 59 open-gap leaf units are named by labels that place nothing (several labels).
 
@@ -344,7 +344,7 @@ Units placed by each source (a unit can have several):
 | Bachelder sheet 3 (day position) | 199 |
 | LOC 99447494 (hour stop) | 0 |
 
-Day stops: 474 day entries over the drawn leaf units (one per unit and day), **441** applied in the default scenario (0 of them reached through a ledger place inside the position), tiers of the claims behind them: 422 documented, 19 inferred. Not applied: 34 (the position lies outside the loaded ground, or too close to its edge for the column). 73 ledger places of 72 units take their slot inside a position that overlaps them. The hour sheet: 10 brigade-level units may use it, 0 stops applied (0 units). Marches to a day position: median 1,200 m, longest 9,105 m. Defects (lateness of a timed place) in the default scenario: 0; offsets of the ledger time against the edge (unchanged): 303.
+Day stops: 474 day entries over the drawn leaf units (one per unit and day), **441** applied in the default scenario (0 of them reached through a ledger place inside the position), tiers of the claims behind them: 422 documented, 19 inferred. Not applied: 34 (the position lies outside the loaded ground, or too close to its edge for the column). 73 ledger places of 72 units take their slot inside a position that overlaps them. The hour sheet: 10 brigade-level units may use it, 0 stops applied (0 units). Marches to a day position: median 1,200 m, longest 9,096 m. Defects (lateness of a timed place) in the default scenario: 0; offsets of the ledger time against the edge (unchanged): 303.
 
 Arrival time of the day stops, by hour of the day (modelled: the unit leaves as soon as the record allows, so a stop of a new day is reached just after local midnight when the previous position is near; this is a property of the rule, not a historical claim, and the card gives the whole window):
 
@@ -448,7 +448,7 @@ At v5, 163 leaf units had no road of approach anywhere on their line of command 
 | placed (a road and a place) | 363 | 436 | +73 |
 | at the arrival edge only | 21 | 21 | +0 |
 | open gap (leaf units, not drawn) | 163 | 90 | -73 |
-| figures drawn (one soldier per figure) | 112,446 | 135,883 | +23,437 |
+| figures drawn (one soldier per figure) | 112,430 | 136,481 | +24,051 |
 | approach records | 46 | 57 | +11 |
 | drawn units, approach tier inferred | 213 | 213 | +0 |
 | drawn units, approach tier plausible-procedural | 171 | 244 | +73 |
@@ -463,10 +463,10 @@ At v5, 163 leaf units had no road of approach anywhere on their line of command 
 | basis of the approach | tier | units | share of the 726 | share of the units drawn | figures | share of the figures drawn |
 |---|---|---|---|---|---|---|
 | documented | documented | 0 | 0.0% | 0.0% | 0 | 0.0% |
-| a road printed for the unit itself or for a formation below the corps (a PDF ledger row or a re-read claim of the Official Records) | inferred | 213 | 29.3% | 46.6% | 66,257 | 48.8% |
-| a road printed only for the corps, inherited down the line of command | plausible-procedural | 170 | 23.4% | 37.2% | 45,883 | 33.8% |
-| a MODELLED road taken from the sibling formations of the corps (DEC-015) | plausible-procedural | 74 | 10.2% | 16.2% | 23,743 | 17.5% |
-| **all drawn units** | | 457 | 62.9% | 100.0% | 135,883 | 100.0% |
+| a road printed for the unit itself or for a formation below the corps (a PDF ledger row or a re-read claim of the Official Records) | inferred | 213 | 29.3% | 46.6% | 67,323 | 49.3% |
+| a road printed only for the corps, inherited down the line of command | plausible-procedural | 170 | 23.4% | 37.2% | 44,801 | 32.8% |
+| a MODELLED road taken from the sibling formations of the corps (DEC-015) | plausible-procedural | 74 | 10.2% | 16.2% | 24,357 | 17.8% |
+| **all drawn units** | | 457 | 62.9% | 100.0% | 136,481 | 100.0% |
 
 By tier of the approach: documented 0 (0.0% of the 726), inferred 213 (29.3%), plausible-procedural 244 (33.6%; 170 of them inherit a corps-level road and 74 rest on a modelled road). At v5: inferred 213 (29.3%), plausible-procedural 171 (23.6%). Every drawn unit is plausible-procedural as a unit (its slot, formation and strength share are modelled); the tiers here are those of its road of approach. The position on each day is the troop-map position, documented for the day (DEC-010), for modelled units as for the others.
 
@@ -475,16 +475,16 @@ The records (each unit card lists the siblings with report, page and printed wor
 | record | attached to | corps | road | documented siblings it rests on | leaf units drawn | figures | placed | day stops applied | claims read |
 |---|---|---|---|---|---|---|---|---|---|
 | AP-44 | `us-5c-1d` | `us-5c` | Hanover Road | AP-04 (`us-5c-1d-vincent-20me`, PDF row `us-5c`: “Jul 1 night: night march from Hanover (20th Maine)”); AP-11 (`us-5c-2d`, OR27-1-R203 p. 634, `POS-C-0105`: “Gettysburg and Hanover road”) | 10 | 3,048 | 10 | 13 | 4 |
-| AP-45 | `us-5c-3d` | `us-5c` | Hanover Road | AP-04 (`us-5c-1d-vincent-20me`, PDF row `us-5c`: “Jul 1 night: night march from Hanover (20th Maine)”); AP-11 (`us-5c-2d`, OR27-1-R203 p. 634, `POS-C-0105`: “Gettysburg and Hanover road”) | 9 | 3,192 | 9 | 9 | 5 |
+| AP-45 | `us-5c-3d` | `us-5c` | Hanover Road | AP-04 (`us-5c-1d-vincent-20me`, PDF row `us-5c`: “Jul 1 night: night march from Hanover (20th Maine)”); AP-11 (`us-5c-2d`, OR27-1-R203 p. 634, `POS-C-0105`: “Gettysburg and Hanover road”) | 9 | 3,289 | 9 | 9 | 5 |
 | AP-46 | `us-5c-art` | `us-5c` | Hanover Road | AP-04 (`us-5c-1d-vincent-20me`, PDF row `us-5c`: “Jul 1 night: night march from Hanover (20th Maine)”); AP-11 (`us-5c-2d`, OR27-1-R203 p. 634, `POS-C-0105`: “Gettysburg and Hanover road”) | 5 | 1,400 | 5 | 10 | 5 |
 | AP-47 | `cs-1c-mclaws-barksdale` | `cs-1c` | Chambersburg Pike | AP-41 (`cs-1c-mclaws-kershaw`, OR27-2-R432 p. 366, `PD-1c-mclaws-kershaw-02`: “a point on the Gettysburg road, some 2 miles from that place”) | 4 | 1,620 | 4 | 4 | 8 |
 | AP-48 | `cs-1c-mclaws-cabell` | `cs-1c` | Chambersburg Pike | AP-41 (`cs-1c-mclaws-kershaw`, OR27-2-R432 p. 366, `PD-1c-mclaws-kershaw-02`: “a point on the Gettysburg road, some 2 miles from that place”) | 1 | 320 | 1 | 1 | 11 |
 | AP-49 | `cs-1c-pickett-dearing` | `cs-1c` | Chambersburg Pike | AP-41 (`cs-1c-mclaws-kershaw`, OR27-2-R432 p. 366, `PD-1c-mclaws-kershaw-02`: “a point on the Gettysburg road, some 2 miles from that place”) | 1 | 320 | 1 | 1 | 7 |
-| AP-50 | `cs-1c-hood` | `cs-1c` | Chambersburg Pike | AP-41 (`cs-1c-mclaws-kershaw`, OR27-2-R432 p. 366, `PD-1c-mclaws-kershaw-02`: “a point on the Gettysburg road, some 2 miles from that place”) | 19 | 6,095 | 19 | 33 | 14 |
+| AP-50 | `cs-1c-hood` | `cs-1c` | Chambersburg Pike | AP-41 (`cs-1c-mclaws-kershaw`, OR27-2-R432 p. 366, `PD-1c-mclaws-kershaw-02`: “a point on the Gettysburg road, some 2 miles from that place”) | 19 | 6,756 | 19 | 33 | 14 |
 | AP-51 | `cs-1c-res-art` | `cs-1c` | Chambersburg Pike | AP-41 (`cs-1c-mclaws-kershaw`, OR27-2-R432 p. 366, `PD-1c-mclaws-kershaw-02`: “a point on the Gettysburg road, some 2 miles from that place”) | 7 | 2,240 | 7 | 7 | 6 |
-| AP-52 | `cs-2c-johnson-steuart` | `cs-2c-johnson` | Chambersburg Pike | AP-19 (`cs-2c-johnson-nicholls`, OR27-2-R483 p. 513, `PD-2c-johnson-nicholls-01`: “marching on the Cashtown road”); AP-20 (`cs-2c-johnson-andrews`, OR27-2-R505 p. 543, `PD-2c-johnson-andrews-01`: “moving along the Chambersburg road”) | 6 | 1,836 | 6 | 6 | 7 |
-| AP-53 | `cs-2c-johnson-stonewall` | `cs-2c-johnson` | Chambersburg Pike | AP-19 (`cs-2c-johnson-nicholls`, OR27-2-R483 p. 513, `PD-2c-johnson-nicholls-01`: “marching on the Cashtown road”); AP-20 (`cs-2c-johnson-andrews`, OR27-2-R505 p. 543, `PD-2c-johnson-andrews-01`: “moving along the Chambersburg road”) | 5 | 1,530 | 5 | 5 | 9 |
-| AP-54 | `cs-2c-johnson-jones` | `cs-2c-johnson` | Chambersburg Pike | AP-19 (`cs-2c-johnson-nicholls`, OR27-2-R483 p. 513, `PD-2c-johnson-nicholls-01`: “marching on the Cashtown road”); AP-20 (`cs-2c-johnson-andrews`, OR27-2-R505 p. 543, `PD-2c-johnson-andrews-01`: “moving along the Chambersburg road”) | 6 | 1,836 | 6 | 12 | 8 |
+| AP-52 | `cs-2c-johnson-steuart` | `cs-2c-johnson` | Chambersburg Pike | AP-19 (`cs-2c-johnson-nicholls`, OR27-2-R483 p. 513, `PD-2c-johnson-nicholls-01`: “marching on the Cashtown road”); AP-20 (`cs-2c-johnson-andrews`, OR27-2-R505 p. 543, `PD-2c-johnson-andrews-01`: “moving along the Chambersburg road”) | 6 | 1,936 | 6 | 6 | 7 |
+| AP-53 | `cs-2c-johnson-stonewall` | `cs-2c-johnson` | Chambersburg Pike | AP-19 (`cs-2c-johnson-nicholls`, OR27-2-R483 p. 513, `PD-2c-johnson-nicholls-01`: “marching on the Cashtown road”); AP-20 (`cs-2c-johnson-andrews`, OR27-2-R505 p. 543, `PD-2c-johnson-andrews-01`: “moving along the Chambersburg road”) | 5 | 1,338 | 5 | 5 | 9 |
+| AP-54 | `cs-2c-johnson-jones` | `cs-2c-johnson` | Chambersburg Pike | AP-19 (`cs-2c-johnson-nicholls`, OR27-2-R483 p. 513, `PD-2c-johnson-nicholls-01`: “marching on the Cashtown road”); AP-20 (`cs-2c-johnson-andrews`, OR27-2-R505 p. 543, `PD-2c-johnson-andrews-01`: “moving along the Chambersburg road”) | 6 | 1,784 | 6 | 12 | 8 |
 
 What became of the leaf units that were open gaps at v5:
 
@@ -511,7 +511,7 @@ An approach needs a road, not a clock: its time is the unit's arrival gate (neve
 | placed (a road and a place) | 242 | 363 | +121 |
 | at the arrival edge only | 21 | 21 | +0 |
 | open gap (leaf units, not drawn) | 285 | 163 | -122 |
-| figures drawn (one soldier per figure) | 81,699 | 112,446 | +30,747 |
+| figures drawn (one soldier per figure) | 82,252 | 112,430 | +30,178 |
 | approach records | 32 | 46 | +14 |
 | drawn units, approach tier inferred | 152 | 213 | +61 |
 | drawn units, approach tier plausible-procedural | 111 | 171 | +60 |
@@ -556,14 +556,14 @@ Ledger E (`history/positions/positions_E.jsonl`, 200 claims: 61 documented, 139 
 | open gap (leaf units, not drawn) | 100 | 90 | -10 |
 | not on the field (13 listed by the PDF ledger + documented absences) | 13 | 14 | +1 |
 | of them documented absent from the field (overlay) | 0 | 1 | +1 |
-| figures drawn (one soldier per figure, no cap) | 132,791 | 135,883 | +3,092 |
+| figures drawn (one soldier per figure, no cap) | 133,194 | 136,481 | +3,287 |
 | approach records | 55 | 57 | +2 |
 | stop entries (PO) | 82 | 83 | +1 |
 | ledger-vs-edge offsets (card note, gate not moved) | 364 | 373 | +9 |
 | defects (a timed place reached late) | 0 | 0 | +0 |
 | troop-map day stops applied | 521 | 542 | +21 |
 
-**Previously undrawn units now drawn: 9** (`us-11c-2d-coster-134ny` (AP-42, moving, 296 figures), `us-11c-2d-coster-154ny` (AP-42, moving, 300 figures), `us-11c-2d-coster-27pa` (AP-42, moving, 296 figures), `us-11c-2d-coster-73pa` (AP-42, moving, 332 figures), `us-11c-2d-smith-33ma` (AP-42, moving, 296 figures), `us-11c-2d-smith-136ny` (AP-42, moving, 552 figures), `us-11c-2d-smith-55oh` (AP-42, moving, 296 figures), `us-11c-2d-smith-73oh` (AP-42, moving, 296 figures), `us-11c-art-1nyi` (AP-43, moving, 296 figures)). Gates moved: 0 (Q04: a gate is never moved by a claim). Offsets reported for the new units (the ledger time of the first place refers to a place farther along the road than the edge of the loaded ground; the card says so): 9 of 9: `us-11c-2d-coster-134ny` (PO-34, Cemetery Hill: 8.5 km farther along Emmitsburg Road than the edge; reached on time); `us-11c-2d-coster-154ny` (PO-34, Cemetery Hill: 8.5 km farther along Emmitsburg Road than the edge; reached on time); `us-11c-2d-coster-27pa` (PO-34, Cemetery Hill: 8.5 km farther along Emmitsburg Road than the edge; reached on time); `us-11c-2d-coster-73pa` (PO-34, Cemetery Hill: 8.5 km farther along Emmitsburg Road than the edge; reached on time); `us-11c-2d-smith-33ma` (PO-34, Cemetery Hill: 8.5 km farther along Emmitsburg Road than the edge; reached on time); `us-11c-2d-smith-136ny` (PO-34, Cemetery Hill: 8.5 km farther along Emmitsburg Road than the edge; reached on time); `us-11c-2d-smith-55oh` (PO-34, Cemetery Hill: 8.5 km farther along Emmitsburg Road than the edge; reached on time); `us-11c-2d-smith-73oh` (PO-34, Cemetery Hill: 8.5 km farther along Emmitsburg Road than the edge; reached on time); `us-11c-art-1nyi` (PO-81, Cemetery Hill: 8.4 km farther along Emmitsburg Road than the edge; reached on time).
+**Previously undrawn units now drawn: 9** (`us-11c-2d-coster-134ny` (AP-42, moving, 430 figures), `us-11c-2d-coster-154ny` (AP-42, moving, 300 figures), `us-11c-2d-coster-27pa` (AP-42, moving, 296 figures), `us-11c-2d-coster-73pa` (AP-42, moving, 332 figures), `us-11c-2d-smith-33ma` (AP-42, moving, 296 figures), `us-11c-2d-smith-136ny` (AP-42, moving, 552 figures), `us-11c-2d-smith-55oh` (AP-42, moving, 375 figures), `us-11c-2d-smith-73oh` (AP-42, moving, 338 figures), `us-11c-art-1nyi` (AP-43, moving, 296 figures)). Gates moved: 0 (Q04: a gate is never moved by a claim). Offsets reported for the new units (the ledger time of the first place refers to a place farther along the road than the edge of the loaded ground; the card says so): 9 of 9: `us-11c-2d-coster-134ny` (PO-34, Cemetery Hill: 8.5 km farther along Emmitsburg Road than the edge; reached on time); `us-11c-2d-coster-154ny` (PO-34, Cemetery Hill: 8.5 km farther along Emmitsburg Road than the edge; reached on time); `us-11c-2d-coster-27pa` (PO-34, Cemetery Hill: 8.5 km farther along Emmitsburg Road than the edge; reached on time); `us-11c-2d-coster-73pa` (PO-34, Cemetery Hill: 8.5 km farther along Emmitsburg Road than the edge; reached on time); `us-11c-2d-smith-33ma` (PO-34, Cemetery Hill: 8.5 km farther along Emmitsburg Road than the edge; reached on time); `us-11c-2d-smith-136ny` (PO-34, Cemetery Hill: 8.5 km farther along Emmitsburg Road than the edge; reached on time); `us-11c-2d-smith-55oh` (PO-34, Cemetery Hill: 8.5 km farther along Emmitsburg Road than the edge; reached on time); `us-11c-2d-smith-73oh` (PO-34, Cemetery Hill: 8.5 km farther along Emmitsburg Road than the edge; reached on time); `us-11c-art-1nyi` (PO-81, Cemetery Hill: 8.5 km farther along Emmitsburg Road than the edge; reached on time).
 
 Approach records added (tier inferred; the claim tier is shown on the card, with the volume, section, printed page, quoted words and the claims that conflict):
 
@@ -578,7 +578,7 @@ Roads of ledger E that are **not** admitted, and why (the full reason of each cl
 
 ### The 84th Pennsylvania: documented absence (an overlay, not an edit of the PDF-derived files)
 
-`us-3c-2d-carr-84pa` (roster status on_field, an open gap before v8 with a procedural share of 249 figures counted in its corps pool) is **documented absent from the field**: 9 claims (POS-E-US-3C-2D-CARR-84PA-001:documented, POS-E-US-3C-2D-CARR-84PA-002:documented, POS-E-US-3C-2D-CARR-84PA-003:inferred, POS-B-us-3c-2d-carr-84pa-01:documented, POS-B-us-3c-2d-carr-84pa-02:documented, POS-B-us-3c-2d-carr-84pa-03:documented, POS-B-us-3c-2d-carr-84pa-04:documented, POS-B-us-3c-2d-carr-84pa-05:documented, POS-B-us-3c-2d-carr-84pa-06:documented), decision DEC-023E, evidence-gap entry `EG-E-84PA` (tier documented). Its card reads "With the supply train at Taneytown (documented, regimental account), not engaged" followed by the summary and every claim with its source, page, tier and quoted words; render status `not_on_field`, drawn false, figures 0; its strength is not counted in the field totals, so the procedural shares of the other leaf units of its corps pool rise (33 leaf units, from 249 to 255 each: the printed corps figure is shared by the leaf units on the field, as for the 13 units the PDF lists as never on the field). The source files `history/units.json` and `not_on_field.json` are not edited (the layer reads the status over the unit; `tools/bt/check_arrivals.py` still reads the PDF-derived file).
+`us-3c-2d-carr-84pa` (roster status on_field, an open gap before v8 with a procedural share of 249 figures counted in its corps pool) is **documented absent from the field**: 9 claims (POS-E-US-3C-2D-CARR-84PA-001:documented, POS-E-US-3C-2D-CARR-84PA-002:documented, POS-E-US-3C-2D-CARR-84PA-003:inferred, POS-B-us-3c-2d-carr-84pa-01:documented, POS-B-us-3c-2d-carr-84pa-02:documented, POS-B-us-3c-2d-carr-84pa-03:documented, POS-B-us-3c-2d-carr-84pa-04:documented, POS-B-us-3c-2d-carr-84pa-05:documented, POS-B-us-3c-2d-carr-84pa-06:documented), decision DEC-023E, evidence-gap entry `EG-E-84PA` (tier documented). Its card reads "With the supply train at Taneytown (documented, regimental account), not engaged" followed by the summary and every claim with its source, page, tier and quoted words; render status `not_on_field`, drawn false, figures 0; its strength is not counted in the field totals, so the procedural shares of the other leaf units of its corps pool rise (18 leaf units, from 249 to 255 each: the printed corps figure is shared by the leaf units on the field, as for the 13 units the PDF lists as never on the field). The source files `history/units.json` and `not_on_field.json` are not edited (the layer reads the status over the unit; `tools/bt/check_arrivals.py` still reads the PDF-derived file).
 
 Candidates for "detached from the field" in the five ledgers (a regular-expression read of the printed quote, summary, place and time of every usable claim; it **lists, it does not exclude**; only a unit with a documented basis for the whole battle is excluded):
 
@@ -629,7 +629,7 @@ Candidates for "detached from the field" in the five ledgers (a regular-expressi
 | `us-cav-1d` | on field | no | `POS-A-CV1-015` (A, documented, “guard the trains”); `POS-E-US-CAV-1D-003` (E, inferred, “guard the trains”) | no | a formation: its claims concern part of it or a time; not excluded |
 | `us-cav-3d-farnsworth` | on field | no | `POS-A-CV2-024` (A, documented, “not engaged”) | no | a formation: its claims concern part of it or a time; not excluded |
 
-Playwright specs to run once the Release 1 acceptance run has finished (not run here: no browser, no build, no long process while the machine is being measured): `tests/real.spec.mjs` (cards: the E source words, the absent card), `tests/arrival.spec.mjs` (counts, arrivals), `tests/scrub.spec.mjs` (no pop, units enter at their gates), `tests/leak.spec.mjs`, `tests/casualties.spec.mjs`, `tests/ui.spec.mjs` (about panel, card sections), `tests/perf.spec.mjs` (figures drawn rose from 132,791 to 135,883). `python tools/bt/check_figures.py --write` was run (short Python) and `data/figures-validation.json` rewritten for the new drawn set.
+Playwright specs to run once the Release 1 acceptance run has finished (not run here: no browser, no build, no long process while the machine is being measured): `tests/real.spec.mjs` (cards: the E source words, the absent card), `tests/arrival.spec.mjs` (counts, arrivals), `tests/scrub.spec.mjs` (no pop, units enter at their gates), `tests/leak.spec.mjs`, `tests/casualties.spec.mjs`, `tests/ui.spec.mjs` (about panel, card sections), `tests/perf.spec.mjs` (figures drawn rose from 133,194 to 136,481). `python tools/bt/check_figures.py --write` was run (short Python) and `data/figures-validation.json` rewritten for the new drawn set.
 
 ## Strengths
 
@@ -702,7 +702,7 @@ The split that drives the picture is the middle of each fraction range (DEC-008,
 
 **Time.** 31 engagement clauses (`data/engagements.json`, built from `tools/engagement-clauses.mjs`) read the printed windows of the PDF master timeline for 58 units and formations; the OR27 audit verdicts of those rows: 25 supported by or, 4 ambiguous in or, 1 contradicted by or, 1 not found in or. 213 leaf units on the field take a window from themselves or a formation above them; the other 330 procedural shares have no printed window and stay a total (an open gap, not spread over the day).
 
-**On screen.** 188 of the 457 drawn units have a window: 19,232 men are placed in time by the sim's loss solver; 15,879 fall where their unit stands on the map (killed 2,573, wounded 9,705, missing 3,601; the killed and wounded lie down, the missing are counted but not animated) and 3,353 fall while the unit is marching in, away or not yet arrived and are NOT drawn (they stay in the unit's total). Per drawn unit:
+**On screen.** 188 of the 457 drawn units have a window: 19,260 men are placed in time by the sim's loss solver; 15,904 fall where their unit stands on the map (killed 2,573, wounded 9,711, missing 3,620; the killed and wounded lie down, the missing are counted but not animated) and 3,356 fall while the unit is marching in, away or not yet arrived and are NOT drawn (they stay in the unit's total). Per drawn unit:
 
 | unit | total | placed in time | shown | not shown |
 |---|---|---|---|---|
@@ -784,24 +784,24 @@ The split that drives the picture is the middle of each fraction range (DEC-008,
 | `us-1c-1d-meredith-19in` | 230 | 230 | 95 | 135 |
 | `us-1c-1d-meredith-24mi` | 230 | 230 | 90 | 140 |
 | `us-1c-1d-meredith-6wi` | 230 | 230 | 75 | 155 |
-| `us-1c-1d-cutler-84ny` | 167 | 167 | 71 | 96 |
-| `us-1c-1d-cutler-95ny` | 167 | 167 | 75 | 92 |
+| `us-1c-1d-cutler-84ny` | 167 | 167 | 70 | 97 |
+| `us-1c-1d-cutler-95ny` | 167 | 167 | 73 | 94 |
 | `us-1c-1d-cutler-147ny` | 166 | 166 | 0 | 166 |
 | `us-1c-2d-paul-16me` | 206 | 206 | 99 | 107 |
-| `us-1c-2d-baxter-12ma` | 130 | 130 | 130 | 0 |
-| `us-1c-2d-baxter-83ny` | 130 | 130 | 130 | 0 |
-| `us-1c-2d-baxter-97ny` | 130 | 130 | 130 | 0 |
-| `us-1c-2d-baxter-11pa` | 130 | 130 | 130 | 0 |
-| `us-1c-2d-baxter-88pa` | 130 | 130 | 130 | 0 |
-| `us-1c-2d-baxter-90pa` | 130 | 130 | 130 | 0 |
-| `us-1c-3d-biddle-80ny` | 130 | 130 | 130 | 0 |
-| `us-1c-3d-biddle-121pa` | 130 | 130 | 130 | 0 |
+| `us-1c-2d-baxter-12ma` | 131 | 131 | 131 | 0 |
+| `us-1c-2d-baxter-83ny` | 131 | 131 | 131 | 0 |
+| `us-1c-2d-baxter-97ny` | 131 | 131 | 131 | 0 |
+| `us-1c-2d-baxter-11pa` | 131 | 131 | 131 | 0 |
+| `us-1c-2d-baxter-88pa` | 131 | 131 | 131 | 0 |
+| `us-1c-2d-baxter-90pa` | 131 | 131 | 131 | 0 |
+| `us-1c-3d-biddle-80ny` | 131 | 131 | 131 | 0 |
+| `us-1c-3d-biddle-121pa` | 131 | 131 | 131 | 0 |
 | `us-1c-3d-biddle-142pa` | 130 | 130 | 130 | 0 |
-| `us-1c-3d-biddle-151pa` | 130 | 130 | 130 | 0 |
-| `us-1c-3d-stone-143pa` | 130 | 130 | 130 | 0 |
+| `us-1c-3d-biddle-151pa` | 131 | 131 | 131 | 0 |
+| `us-1c-3d-stone-143pa` | 131 | 131 | 131 | 0 |
 | `us-1c-3d-stone-149pa` | 131 | 131 | 131 | 0 |
-| `us-1c-3d-stone-150pa` | 130 | 130 | 130 | 0 |
-| `us-1c-3d-stannard-13vt` | 130 | 130 | 65 | 65 |
+| `us-1c-3d-stone-150pa` | 131 | 131 | 131 | 0 |
+| `us-1c-3d-stannard-13vt` | 131 | 131 | 65 | 66 |
 | `us-1c-1d-meredith-2wi` | 230 | 230 | 92 | 138 |
 | `us-1c-1d-meredith-7wi` | 230 | 230 | 98 | 132 |
 | `us-11c-1d-gilsa-41ny` | 126 | 126 | 0 | 126 |
@@ -812,27 +812,27 @@ The split that drives the picture is the middle of each fraction range (DEC-008,
 | `us-11c-1d-ames-25oh` | 125 | 125 | 0 | 125 |
 | `us-11c-1d-ames-75oh` | 125 | 125 | 125 | 0 |
 | `us-11c-1d-ames-107oh` | 125 | 125 | 125 | 0 |
-| `us-3c-1d-ward-20in` | 100 | 100 | 78 | 22 |
-| `us-3c-1d-ward-4me` | 101 | 101 | 77 | 24 |
-| `us-3c-1d-ward-124ny` | 100 | 100 | 100 | 0 |
-| `us-3c-1d-trobriand-17me` | 101 | 101 | 72 | 29 |
-| `us-3c-1d-trobriand-3mi` | 100 | 100 | 68 | 32 |
-| `us-3c-1d-trobriand-5mi` | 100 | 100 | 75 | 25 |
-| `us-3c-1d-trobriand-110pa` | 101 | 101 | 69 | 32 |
-| `us-3c-1d-ward-99pa` | 101 | 101 | 72 | 29 |
-| `us-3c-1d-trobriand-40ny` | 101 | 101 | 72 | 29 |
+| `us-3c-1d-ward-20in` | 102 | 102 | 79 | 23 |
+| `us-3c-1d-ward-4me` | 102 | 102 | 78 | 24 |
+| `us-3c-1d-ward-124ny` | 102 | 102 | 102 | 0 |
+| `us-3c-1d-trobriand-17me` | 102 | 102 | 73 | 29 |
+| `us-3c-1d-trobriand-3mi` | 101 | 101 | 69 | 32 |
+| `us-3c-1d-trobriand-5mi` | 102 | 102 | 76 | 26 |
+| `us-3c-1d-trobriand-110pa` | 102 | 102 | 70 | 32 |
+| `us-3c-1d-ward-99pa` | 102 | 102 | 72 | 30 |
+| `us-3c-1d-trobriand-40ny` | 102 | 102 | 73 | 29 |
 | `us-cav-1d-merritt-6pa` | 20 | 20 | 0 | 20 |
 | `us-cav-1d-merritt-1us` | 20 | 20 | 0 | 20 |
 | `us-cav-1d-merritt-2us` | 20 | 20 | 0 | 20 |
 | `us-cav-1d-merritt-5us` | 19 | 19 | 0 | 19 |
 | `us-cav-1d-merritt-6us` | 19 | 19 | 0 | 19 |
-| `us-2c-2d-harrow-15ma` | 87 | 87 | 87 | 0 |
+| `us-2c-2d-harrow-15ma` | 88 | 88 | 88 | 0 |
 | `us-2c-2d-harrow-1mn` | 87 | 87 | 87 | 0 |
 | `us-2c-2d-harrow-82ny` | 88 | 88 | 88 | 0 |
-| `us-2c-2d-webb-69pa` | 87 | 87 | 87 | 0 |
-| `us-2c-2d-webb-71pa` | 87 | 87 | 87 | 0 |
+| `us-2c-2d-webb-69pa` | 88 | 88 | 88 | 0 |
+| `us-2c-2d-webb-71pa` | 88 | 88 | 88 | 0 |
 | `us-2c-2d-webb-72pa` | 87 | 87 | 87 | 0 |
-| `us-2c-2d-webb-106pa` | 87 | 87 | 87 | 0 |
+| `us-2c-2d-webb-106pa` | 88 | 88 | 88 | 0 |
 | `us-cav-2d-gregg-1me` | 20 | 20 | 18 | 2 |
 | `us-cav-2d-gregg-10ny` | 20 | 20 | 18 | 2 |
 | `us-cav-2d-gregg-4pa` | 19 | 19 | 16 | 3 |
@@ -855,16 +855,16 @@ The split that drives the picture is the middle of each fraction range (DEC-008,
 | `cs-2c-early-gordon-38ga` | 91 | 91 | 73 | 18 |
 | `cs-2c-early-gordon-60ga` | 91 | 91 | 74 | 17 |
 | `cs-2c-early-gordon-61ga` | 91 | 91 | 74 | 17 |
-| `cs-2c-early-35vacavalrybn` | 91 | 91 | 74 | 17 |
+| `cs-2c-early-35vacavalrybn` | 91 | 91 | 75 | 16 |
 | `cs-2c-early-hays-5la` | 92 | 92 | 78 | 14 |
 | `cs-2c-early-hays-6la` | 91 | 91 | 70 | 21 |
 | `cs-2c-early-hays-7la` | 91 | 91 | 73 | 18 |
 | `cs-2c-early-hays-8la` | 92 | 92 | 68 | 24 |
-| `cs-2c-early-hays-9la` | 91 | 91 | 72 | 19 |
+| `cs-2c-early-hays-9la` | 91 | 91 | 73 | 18 |
 | `cs-2c-early-hoke-6nc` | 91 | 91 | 66 | 25 |
-| `cs-2c-early-hoke-21nc` | 91 | 91 | 60 | 31 |
+| `cs-2c-early-hoke-21nc` | 91 | 91 | 61 | 30 |
 | `cs-2c-early-hoke-57nc` | 91 | 91 | 67 | 24 |
-| `cs-2c-early-jones` | 92 | 92 | 60 | 32 |
+| `cs-2c-early-jones` | 92 | 92 | 61 | 31 |
 | `cs-2c-rodes-daniel-32nc` | 91 | 91 | 91 | 0 |
 | `cs-2c-rodes-daniel-43nc` | 91 | 91 | 91 | 0 |
 | `cs-2c-rodes-daniel-45nc` | 91 | 91 | 91 | 0 |
@@ -901,7 +901,7 @@ The kit data states gun types for 29 of 125 batteries. 23 of them match one batt
 
 ### Per-figure kit manifests
 
-Every drawn figure (135,883 in 457 units) has a manifest made by `src/history/manifest.mjs`, a line-for-line port of `manifest_for` in `tools/bt/check_kit.py` (golden test: 2,616 reference digests equal). The kit record comes from `data/kit-crosswalk.json` (`tools/bt/kit_crosswalk.py`): by how it was found, 79 units kit presence, 220 units default, 43 units name, 17 units rule, 94 units brigade, 4 units alias; a unit with none uses the default of its army and arm. The B.6.12 validator (Python, `tools/bt/check_figures.py`) ran over all 133,277 figures: 0 fail, 2310 flagged (DISPUTED_FLAGGED 1070, FLAG_BADGE_UNRESOLVED 1019, FLAG_KEPI_PRIVATE_PURCHASE 221), and Python makes the same manifests as the shell. The renderer shows one thing of a manifest: the coat's brightness class follows the wear level (the renderer's per-figure variation scalar); headgear, coat, shirt, trousers, shoes, accoutrements, weapon, bayonet, sword, sash, pack, badge, colours and horse coat colour have no support in the renderer and are listed on the card.
+Every drawn figure (136,481 in 457 units) has a manifest made by `src/history/manifest.mjs`, a line-for-line port of `manifest_for` in `tools/bt/check_kit.py` (golden test: 2,616 reference digests equal). The kit record comes from `data/kit-crosswalk.json` (`tools/bt/kit_crosswalk.py`): by how it was found, 79 units kit presence, 220 units default, 43 units name, 17 units rule, 94 units brigade, 4 units alias; a unit with none uses the default of its army and arm. The B.6.12 validator (Python, `tools/bt/check_figures.py`) ran over all 133,277 figures: 0 fail, 2310 flagged (DISPUTED_FLAGGED 1070, FLAG_BADGE_UNRESOLVED 1019, FLAG_KEPI_PRIVATE_PURCHASE 221), and Python makes the same manifests as the shell. The renderer shows one thing of a manifest: the coat's brightness class follows the wear level (the renderer's per-figure variation scalar); headgear, coat, shirt, trousers, shoes, accoutrements, weapon, bayonet, sword, sash, pack, badge, colours and horse coat colour have no support in the renderer and are listed on the card.
 
 ### Changes of formation
 
@@ -1384,23 +1384,23 @@ Places that resolve but lie outside the loaded ground (6.2 x 6.1 km): Barlow's K
 
 | stop | units | late by (min) | distance from the edge (m) |
 |---|---|---|---|
-| ledger_vs_edge PO-41 Cemetery Ridge | 14 | 32 to 39 | 4,662 to 5,727 |
-| ledger_vs_edge PO-60 Seminary Ridge | 22 | 21 to 58 | 3,113 to 8,491 |
-| ledger_vs_edge PO-46 Herr Ridge | 5 | 56 to 57 | 8,201 to 8,388 |
-| ledger_vs_edge PO-47 Seminary Ridge | 10 | 52 to 60 | 7,647 to 8,711 |
-| ledger_vs_edge PO-01 McPherson Ridge | 11 | 52 to 72 | 7,574 to 10,545 |
-| ledger_vs_edge PO-06 McPherson Ridge | 13 | 44 to 52 | 9,330 to 10,535 |
-| ledger_vs_edge PO-13 Cemetery Ridge | 3 | 46 to 47 | 6,660 to 6,830 |
+| ledger_vs_edge PO-41 Cemetery Ridge | 14 | 32 to 39 | 4,662 to 5,700 |
+| ledger_vs_edge PO-60 Seminary Ridge | 22 | 21 to 58 | 3,104 to 8,491 |
+| ledger_vs_edge PO-46 Herr Ridge | 5 | 56 to 57 | 8,260 to 8,410 |
+| ledger_vs_edge PO-47 Seminary Ridge | 10 | 52 to 60 | 7,672 to 8,708 |
+| ledger_vs_edge PO-01 McPherson Ridge | 11 | 52 to 72 | 7,564 to 10,545 |
+| ledger_vs_edge PO-06 McPherson Ridge | 13 | 44 to 52 | 9,310 to 10,535 |
+| ledger_vs_edge PO-13 Cemetery Ridge | 3 | 46 to 47 | 6,676 to 6,846 |
 | ledger_vs_edge PO-70 Gettysburg (the borough) | 1 | 31 to 31 | 8,967 to 8,967 |
 | ledger_vs_edge PO-69 Gettysburg (the borough) | 1 | 31 to 31 | 8,967 to 8,967 |
 | ledger_vs_edge PO-71 Gettysburg (the borough) | 1 | 31 to 31 | 8,967 to 8,967 |
-| ledger_vs_edge PO-04 Cemetery Ridge | 19 | 49 to 49 | 7,126 to 7,216 |
+| ledger_vs_edge PO-04 Cemetery Ridge | 19 | 49 to 49 | 7,129 to 7,218 |
 | ledger_vs_edge PO-28 Devil’s Den | 1 | 38 to 38 | 5,517 to 5,517 |
-| ledger_vs_edge PO-33 Little Round Top | 9 | 3 to 4 | 9,820 to 9,941 |
-| ledger_vs_edge PO-51 Barlow’s Knoll | 19 | 7 to 18 | 999 to 2,621 |
+| ledger_vs_edge PO-33 Little Round Top | 9 | 3 to 4 | 9,819 to 9,924 |
+| ledger_vs_edge PO-51 Barlow’s Knoll | 19 | 7 to 18 | 993 to 2,580 |
 | ledger_vs_edge PO-57 Oak Hill | 23 | 12 to 25 | 1,810 to 3,609 |
 
-The ledger says the head of I Corps is on the Emmitsburg Road at 10:00 and the vanguard at McPherson Ridge at 10:20. It does not say where along the road the head was. From the point where the mapped road leaves the loaded ground, 7,574 to 10,545 m of marching separate the 1st Division's leaf units from McPherson Ridge, which no drill speed covers in 20 minutes. The layer keeps the gate (nothing before 10:20 for the division) and reports the difference.
+The ledger says the head of I Corps is on the Emmitsburg Road at 10:00 and the vanguard at McPherson Ridge at 10:20. It does not say where along the road the head was. From the point where the mapped road leaves the loaded ground, 7,564 to 10,545 m of marching separate the 1st Division's leaf units from McPherson Ridge, which no drill speed covers in 20 minutes. The layer keeps the gate (nothing before 10:20 for the division) and reports the difference.
 
 **Site data defects found while building the gazetteer** (set aside, listed in `data/gazetteer.json` as `rejected_members`): Culp's Hill: monument 221 24th Michigan Infantry Marker ("Iron Brigade") 3,536 m away; Cemetery Ridge: monument 35 11th Mississippi Infantry Regiment Marker 3,414 m away; The Angle: monument 35 11th Mississippi Infantry Regiment Marker 3,483 m away; The Wheatfield: monument 290 2nd Fire Zouaves, 73rd New York Infantry Monument (4th Excelsior Regiment) 685 m away, monument 454 147th Pennsylvania Volunteer Infantry Monument (Pardee Field Monument) 2,967 m away; East Cavalry Field: monument 369 6th Pennsylvania Cavalry Regiment Monument ("Rush's Lancers") 9,521 m away. A monument record whose location tag names a place several kilometres from it is carried as a data defect, not used.
 

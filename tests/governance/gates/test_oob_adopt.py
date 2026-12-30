@@ -86,9 +86,12 @@ class Strength(unittest.TestCase):
         self.assertEqual({a['key'] for a in same['alternatives']}, {'taken_into_action|officers_and_men'})
         self.assertEqual(set(same['alternatives'][0]['by_as_of']), {'1863-07-01/1863-07-03', '1863-07-02/1863-07-03'}, 'every date stays in the alternatives')
 
-    def test_an_inferred_range_is_never_adopted(self):
+    # DEC-OOB-INFERRED-1 (2026-12-30) replaces the earlier rule "an inferred range is never adopted": an inferred range now enters, tier inferred, never documented (tests of the class InferredEntry below).
+    def test_an_inferred_range_enters_marked_inferred_and_is_never_documented(self):
         r = A.strength_record(row([fig('estimate_in_report', 'not_stated', 500, 500, tier='inferred')], status='inferred'))
-        self.assertEqual(r['status'], 'no_documented_range')
+        self.assertEqual((r['status'], r['tier'], r['min'], r['max']), ('adopted', 'inferred', 500, 500))
+        self.assertTrue(r['basis'].startswith('INFERRED, not documented'))
+        self.assertEqual(r['inferred_lines'], ['g:0001'])
         self.assertEqual(len(r['alternatives']), 1)
 
 
@@ -220,8 +223,10 @@ class Commanders(unittest.TestCase):
         r = A.commanders_record({'commanders': self.CM})
         self.assertEqual([(c['order'], c['name'], c['rank']) for c in r], [(1, 'Paul', 'Brig. Gen.'), (2, 'Leonard', 'Col.')])
 
-    def test_inferred_lines_alone_are_not_adopted(self):
-        self.assertIsNone(A.commanders_record({'commanders': [dict(self.CM[0], tier='inferred')]}))
+    def test_inferred_lines_alone_enter_with_their_own_tier_never_documented(self):
+        # DEC-OOB-INFERRED-1: replaces "inferred lines alone are not adopted"
+        r = A.commanders_record({'commanders': [dict(self.CM[0], tier='inferred')], 'fields': {'commander': 'inferred'}})
+        self.assertEqual([(c['name'], c['tier']) for c in r], [('Leonard', 'inferred')])
         self.assertIsNone(A.commanders_record({'commanders': []}))
 
 
@@ -314,7 +319,7 @@ class GeneratedLayerData(unittest.TestCase):
             json.dump(doc, open(p, 'w', encoding='utf-8'))
             self.assertTrue(any(victim['id'] in x for x in A.check(p)))
 
-    def test_every_adopted_strength_is_a_documented_range_of_the_table(self):
+    def test_every_adopted_strength_is_a_range_of_the_table_of_its_own_tier(self):
         table = json.load(open(A.TABLE, encoding='utf-8'))['units']
         doc = json.load(open(A.UNITS, encoding='utf-8'))
         n = 0
@@ -323,12 +328,15 @@ class GeneratedLayerData(unittest.TestCase):
             if not s or s['status'] != 'adopted':
                 continue
             n += 1
-            self.assertEqual(s['tier'], 'documented')
+            # DEC-OOB-INFERRED-1: an adopted record is documented, or inferred when its range is tier inferred in the table (never the other way)
+            self.assertIn(s['tier'], ('documented', 'inferred'))
             parts = s.get('composition') or [{'key': s['basis_key']}]
             lo = hi = 0
             for c in parts:
                 r = table[u['id']]['strength']['ranges'][c['key']]
-                self.assertEqual(r['tier'], 'documented')
+                self.assertEqual(r['tier'], 'documented' if s['tier'] == 'documented' else r['tier'])
+                if s['tier'] == 'documented':
+                    self.assertEqual(r['tier'], 'documented')
                 b = r['by_as_of'].get(s['as_of'])
                 a, z = (b['low'], b['high']) if s.get('as_of') and b else (r['low'], r['high'])
                 lo, hi = lo + a, hi + z
@@ -343,3 +351,89 @@ class GeneratedLayerData(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class InferredEntry(unittest.TestCase):
+    """DEC-OOB-INFERRED-1: an inferred strength or commander figure of the verified table enters the layer data marked inferred end to end; a documented figure wins; a conflict set is untouched."""
+
+    def test_documented_wins_over_an_inferred_figure_of_the_same_unit(self):
+        r = A.strength_record(row([fig('taken_into_action', 'officers_and_men', 380, 380, ev='d:1'), fig('present_for_duty', 'officers_and_men', 500, 500, tier='inferred', ev='i:1', as_of='1863-07-02')], status='verified'))
+        self.assertEqual((r['status'], r['tier'], r['max'], r['basis_key']), ('adopted', 'documented', 380, 'taken_into_action|officers_and_men'))
+        self.assertNotIn('inferred_lines', r)
+        self.assertTrue(r['basis'].startswith('documented:'))
+
+    def test_a_documented_record_is_identical_with_and_without_an_inferred_line_in_another_range(self):
+        d = row([fig('taken_into_action', 'officers_and_men', 380, 380, ev='d:1')])
+        r0 = A.strength_record(d)
+        self.assertEqual(r0['tier'], 'documented')
+        self.assertEqual(A.strength_record(copy.deepcopy(d)), r0)
+
+    def test_an_inferred_figure_is_never_marked_documented_anywhere_in_the_record(self):
+        r = A.strength_record(row([fig('taken_into_action', 'officers_and_men', 300, 340, tier='inferred', ev='i:1')], status='inferred'))
+        self.assertEqual(r['tier'], 'inferred')
+        self.assertEqual((r['min'], r['max']), (300, 340), 'the range is kept, no number is added')
+        self.assertFalse(r['basis'].startswith('documented'))
+        self.assertIn('INFERRED, not documented', r['basis'])
+        self.assertNotIn('documented', {a.get('tier') for a in r['alternatives']})
+
+    def test_an_inferred_bound_is_carried_as_a_bound_marked_inferred_not_as_a_count(self):
+        ev = {'i:1': {'text_figure': 'not more than 300', 'quote': None}}
+        r = A.strength_record(row([fig('estimate_in_report', 'not_stated', 0, 300, tier='inferred', ev='i:1')], status='inferred'), evidence=ev)
+        self.assertEqual((r['status'], r['tier'], r['bound']['tier']), ('bound_only', 'inferred', 'inferred'))
+        self.assertNotIn('min', r)
+
+    def test_a_conflict_set_with_inferred_lines_is_untouched_no_default(self):
+        r = A.strength_record(row([fig('present_for_duty', 'officers_and_men', 267, 267, tier='inferred', alt='A', ev='i:1'), fig('present_for_duty', 'not_stated', 277, 277, tier='inferred', alt='B', ev='i:2')], status='conflict'))
+        self.assertEqual((r['status'], r['default']), ('conflict', None))
+        self.assertNotIn('min', r)
+        self.assertEqual(len(r['alternatives']), 2)
+
+    def test_an_inferred_figure_dated_outside_the_battle_is_not_adopted(self):
+        r = A.strength_record(row([fig('taken_into_action', 'not_stated', 288, 288, tier='inferred', as_of='1863-05-03')], status='inferred'))
+        self.assertEqual(r['status'], 'no_documented_range')      # nothing adopted: the inferred range stays an alternative
+        self.assertNotIn('min', r)
+
+    def test_an_inferred_roll_or_aggregate_is_not_the_fighting_strength(self):
+        r = A.strength_record(row([fig('muster_or_roll', 'not_stated', 900, 900, tier='inferred')], status='inferred'))
+        self.assertEqual(r['status'], 'no_documented_range')
+        self.assertNotIn('min', r)
+
+    def test_inferred_commanders_enter_each_with_tier_inferred(self):
+        cm = [{'order': 1, 'name': 'A. B.', 'tier': 'inferred', 'evidence_ids': ['x:1'], 'rank_printed': 'Col.'}]
+        r = A.commanders_record({'commanders': cm, 'fields': {'commander': 'inferred'}})
+        self.assertEqual([c['tier'] for c in r], ['inferred'])
+
+    def test_a_commander_conflict_set_is_not_adopted(self):
+        cm = [{'order': 1, 'name': 'A', 'tier': 'inferred', 'alt': 'A', 'evidence_ids': ['x:1']}, {'order': 1, 'name': 'B', 'tier': 'inferred', 'alt': 'B', 'evidence_ids': ['x:2']}]
+        self.assertIsNone(A.commanders_record({'commanders': cm, 'fields': {'commander': 'conflict'}}))
+
+    def test_a_documented_commander_line_keeps_the_record_as_before(self):
+        cm = Commanders.CM + [{'order': 3, 'name': 'Third', 'tier': 'inferred', 'evidence_ids': ['x:3']}]
+        r = A.commanders_record({'commanders': cm, 'fields': {'commander': 'verified'}})
+        self.assertEqual([c['tier'] for c in r], ['documented', 'documented', 'inferred'])
+
+    def test_the_layer_data_marks_every_inferred_record_inferred_and_keeps_conflicts_without_a_figure(self):
+        with open(A.UNITS, encoding='utf-8') as f:
+            doc = json.load(f)
+        n = 0
+        for u in doc['units']:
+            sv = u.get('strength_verified')
+            if not sv:
+                continue
+            if sv['status'] == 'conflict':
+                self.assertNotIn('min', sv)
+                self.assertIsNone(sv['default'])
+            if sv['status'] == 'adopted' and sv['tier'] == 'inferred':
+                n += 1
+                self.assertIn('INFERRED, not documented', sv['basis'], u['id'])
+                self.assertTrue(sv['inferred_lines'], u['id'])
+            if sv['status'] == 'adopted' and sv['tier'] == 'documented':
+                self.assertNotIn('INFERRED', sv['basis'], u['id'])
+        self.assertGreater(n, 50)
+
+    def test_a_span_that_begins_long_before_the_battle_is_no_date_of_it(self):
+        # DEC-OOB-INFERRED-1 guard: an inferred line dated '1863-01-01/1864-12-31' overlaps the battle only by its width
+        r = A.strength_record(row([fig('estimate_in_report', 'not_stated', 300, 300, tier='inferred', as_of='1863-01-01/1864-12-31')], status='inferred'))
+        self.assertNotEqual(r['status'], 'adopted')
+        r2 = A.strength_record(row([fig('taken_into_action', 'not_stated', 300, 300, tier='inferred', as_of='1863-06-30/1863-07-03')], status='inferred'))
+        self.assertEqual((r2['status'], r2['tier']), ('adopted', 'inferred'))

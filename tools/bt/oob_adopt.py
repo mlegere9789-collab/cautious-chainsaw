@@ -153,6 +153,9 @@ def date_class(basis, as_of):
     if sp is None:
         return None, 'no date'
     if sp[0] <= BATTLE[1] and sp[1] >= BATTLE[0]:
+        n0 = _days_before_battle((sp[0], sp[0]))
+        if n0 is not None and n0 > PRE_BATTLE_DAYS:     # DEC-OOB-INFERRED-1: a span that begins more than 7 days before the battle (an inferred line dated '1863-01-01/1864-12-31') is not a date of the battle
+            return None, 'a span %s that begins more than %d days before the battle is no date of it' % (as_of, PRE_BATTLE_DAYS)
         return 0, None
     if sp[1] > BATTLE[1]:
         return None, 'dated after the battle'
@@ -164,12 +167,12 @@ def date_class(basis, as_of):
     return n, None
 
 
-def candidates(tu, evidence=None):
+def candidates(tu, evidence=None, tiers=('documented',)):
     """Documented figures of a table row grouped by (basis, men, as_of): [{key, basis, men, as_of, low, high, figs, hedge, dist, why}], eligible ones have why None."""
     evidence = evidence or {}
     groups = {}
     for f in (tu.get('strength') or {}).get('figures') or []:
-        if f.get('tier') != 'documented':
+        if f.get('tier') not in tiers:
             continue
         groups.setdefault((f.get('basis'), f.get('men'), f.get('as_of') or 'undated'), []).append(f)
     out = []
@@ -226,18 +229,35 @@ def _cites(figs, sources):
 def _officers_of(c, cands):
     """The documented officers_only group of the same basis, date and report as a musket figure, or None."""
     rids = {(f.get('cite') or {}).get('report_id') for f in c['figs']}
+    if any(f.get('tier') != 'documented' for f in c['figs']):      # DEC-OOB-INFERRED-1: officers are added only to a documented musket figure (the gate admits only a composition of two documented lines); an inferred one stays the muskets figure
+        return None
     for o in cands:
-        if o['key'] == c['basis'] + '|officers_only' and o['as_of'] == c['as_of'] and not o['hedge'] and {(f.get('cite') or {}).get('report_id') for f in o['figs']} == rids:
+        if o['key'] == c['basis'] + '|officers_only' and o['as_of'] == c['as_of'] and not o['hedge'] and all(f.get('tier') == 'documented' for f in o['figs']) and {(f.get('cite') or {}).get('report_id') for f in o['figs']} == rids:
             return o
     return None
 
 
 def strength_record(tu, sources=None, evidence=None):
-    """-> strength_verified record of a leaf unit's table row, or None when the table holds no range for it."""
+    """-> strength_verified record of a leaf unit's table row, or None when the table holds no range for it.
+    A documented figure always wins. Only where no documented figure is eligible does an INFERRED figure of the same eligibility rules enter (DEC-OOB-INFERRED-1, following DEC-GUNS-INFERRED-1):
+    the record then carries tier 'inferred' and says so in its basis; a conflict set is decided before either (no default, every alternative carried)."""
+    rec = _strength_record(tu, sources, evidence, ('documented',))
+    if rec is not None and rec['status'] in ('adopted', 'bound_only', 'conflict'):
+        return rec
+    inf = _strength_record(tu, sources, evidence, ('documented', 'inferred'))
+    if inf is not None and inf['status'] in ('adopted', 'bound_only') and inf.get('tier') == 'inferred':
+        return inf
+    return rec
+
+
+INFERRED_PREFIX = 'INFERRED, not documented (every table line of this figure that is not documented is tier inferred: the report prints the figure, but the unit, the day or the claim is read from the page and is not stated in the quoted words): '
+
+
+def _strength_record(tu, sources, evidence, tiers):
     ranges = ((tu or {}).get('strength') or {}).get('ranges') or {}
     if not ranges:
         return None
-    cands = candidates(tu, evidence)
+    cands = candidates(tu, evidence, tiers)
     alts = _alternatives(tu, cands)
     if (tu.get('fields') or {}).get('strength') == 'conflict' or any(f.get('alt') for f in (tu.get('strength') or {}).get('figures') or []):
         return {'status': 'conflict', 'alternatives': alts, 'default': None,
@@ -254,9 +274,10 @@ def strength_record(tu, sources=None, evidence=None):
         val = c['high'] if h['kind'] == 'upper' else c['low']
         srcs, cites, ev = _cites(c['figs'], sources)
         sw_b = sorted(ranges[c['key']].get('shared_with') or [])
-        return {'status': 'bound_only', 'flag': 'bound_only', 'tier': 'documented', 'default': None, **({'shared_with': sw_b} if sw_b else {}),
-                'bound': {'kind': h['kind'], 'value': val, 'hedge': h['text'] or h['word'], 'basis_key': c['key'], 'as_of': c['as_of'], **({'low': c['low'], 'low_note': 'the table line gives a low end (arithmetic of the same passage, not printed)'} if h['kind'] == 'upper' and c['low'] > 0 else {})},
-                'basis': 'documented bound, not a count: the report says "%s" (%s on %s). The figure drawn stays the procedural share, clamped to the bound (%s %s%s).' % (h['text'] or h['word'], c['key'], c['as_of'], 'at most' if h['kind'] == 'upper' else 'at least', val, ', and at least %s, the table line\'s low end' % c['low'] if h['kind'] == 'upper' and c['low'] > 0 else ''),
+        inf_b = [e for f in c['figs'] if f.get('tier') != 'documented' for e in f.get('evidence_ids') or []]
+        return {'status': 'bound_only', 'flag': 'bound_only', 'tier': 'inferred' if inf_b else 'documented', **({'inferred_lines': sorted(set(inf_b))} if inf_b else {}), 'default': None, **({'shared_with': sw_b} if sw_b else {}),
+                'bound': {'kind': h['kind'], 'tier': 'inferred' if inf_b else 'documented', 'value': val, 'hedge': h['text'] or h['word'], 'basis_key': c['key'], 'as_of': c['as_of'], **({'low': c['low'], 'low_note': 'the table line gives a low end (arithmetic of the same passage, not printed)'} if h['kind'] == 'upper' and c['low'] > 0 else {})},
+                'basis': ('INFERRED bound, not documented and not a count: ' if inf_b else 'documented bound, not a count: ') + 'the report says "%s" (%s on %s). The figure drawn stays the procedural share, clamped to the bound (%s %s%s).' % (h['text'] or h['word'], c['key'], c['as_of'], 'at most' if h['kind'] == 'upper' else 'at least', val, ', and at least %s, the table line\'s low end' % c['low'] if h['kind'] == 'upper' and c['low'] > 0 else ''),
                 'sources': srcs, 'cites': cites, 'evidence_ids': ev, 'alternatives': alts,
                 'note': 'only bounds are eligible for this unit: no figure is adopted; the share is clamped to the %s bound %s and the unit is flagged' % (h['kind'], val)}
     lo, hi = c['low'], c['high']
@@ -291,8 +312,13 @@ def strength_record(tu, sources=None, evidence=None):
     basis = 'documented: %s; range %s to %s on %s%s%s.%s%s Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).%s' % (
         text, lo, hi, c['as_of'], ' (%s; the other dates are in the alternatives)' % how if how else '', '', hedge_txt, comp_txt,
         ' Other documented bases of this unit are carried as alternatives; the record does not rank them.' if len(alts) > 1 else '')
-    rec = {'status': 'adopted', 'basis_key': c['key'], 'min': lo, 'max': hi, 'tier': 'documented', 'basis': basis, 'sources': srcs, 'cites': cites, 'evidence_ids': ev, 'alternatives': alts,
+    inf_lines = sorted({e for f in figs if f.get('tier') != 'documented' for e in f.get('evidence_ids') or []})
+    if inf_lines:
+        basis = INFERRED_PREFIX + basis[len('documented: '):]
+    rec = {'status': 'adopted', 'basis_key': c['key'], 'min': lo, 'max': hi, 'tier': 'inferred' if inf_lines else 'documented', 'basis': basis, 'sources': srcs, 'cites': cites, 'evidence_ids': ev, 'alternatives': alts,
            'figure_kind': kind, 'exact': h is None, 'as_of': c['as_of']}
+    if inf_lines:
+        rec['inferred_lines'] = inf_lines
     if sw:                                               # the range is the ENTRY's (every member of a printed entry holds it): min and max are the entry's, the layer divides them between the members
         rec['shared_with'] = sw
         rec['basis'] = rec['basis'].rstrip() + ' One figure for the printed entry of %d roster units (shared with %s): the members together draw it, never a copy each.' % (len(sw) + 1, ', '.join(sw))
@@ -313,8 +339,12 @@ def strength_record(tu, sources=None, evidence=None):
 
 def commanders_record(tu):
     cm = (tu or {}).get('commanders') or []
-    if not cm or not any(c.get('tier') == 'documented' for c in cm):
+    if not cm:
         return None
+    if not any(c.get('tier') == 'documented' for c in cm):
+        # DEC-OOB-INFERRED-1: no documented line. The INFERRED lines enter, every one with its own tier (never documented), unless the commander field is a conflict set (alternatives with no default: untouched).
+        if (tu.get('fields') or {}).get('commander') == 'conflict' or any(c.get('alt') for c in cm) or not all(c.get('tier') == 'inferred' for c in cm):
+            return None
     out = []
     for c in sorted(cm, key=lambda c: (c.get('order') or 0, c.get('name') or '')):
         r = {'order': c.get('order'), 'name': c.get('name'), 'rank': c.get('rank_printed') or c.get('rank'), 'tier': c.get('tier'), 'evidence_ids': list(c.get('evidence_ids') or [])}
@@ -356,7 +386,7 @@ def apply(units, table=None, table_path=TABLE, sources_path=SOURCES, evidence=No
     srcs = (sdoc or {}).get('sources')
     tu = table['units']
     evidence = evidence if evidence is not None else load_evidence()
-    cnt = {'commanders': 0, 'strength_adopted': 0, 'strength_conflict': 0, 'strength_bound_only': 0, 'strength_no_eligible_figure': 0, 'strength_no_documented_range': 0}
+    cnt = {'commanders': 0, 'strength_adopted': 0, 'strength_conflict': 0, 'strength_bound_only': 0, 'strength_no_eligible_figure': 0, 'strength_no_documented_range': 0, 'strength_adopted_inferred': 0, 'strength_bound_only_inferred': 0, 'commanders_inferred_only': 0}
     for u in units:
         t = tu.get(u['id'])
         if not t:
@@ -367,11 +397,15 @@ def apply(units, table=None, table_path=TABLE, sources_path=SOURCES, evidence=No
         if c:
             u['commanders_verified'] = c
             cnt['commanders'] += 1
+            if not any(x.get('tier') == 'documented' for x in c):
+                cnt['commanders_inferred_only'] += 1
         if not u.get('children'):
             s = strength_record(t, srcs, evidence)
             if s:
                 u['strength_verified'] = s
                 cnt['strength_' + s['status']] += 1
+                if s.get('tier') == 'inferred':
+                    cnt['strength_%s_inferred' % s['status']] += 1
     return {'applied': True, 'table_sha256': file_sha(table_path) if table is not None and os.path.exists(table_path) else None, 'counts': cnt, 'selection': SELECTION, 'sources': source_registry(units, sdoc)}
 
 
