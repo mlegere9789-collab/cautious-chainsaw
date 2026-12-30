@@ -87,31 +87,86 @@
     "n": 1,
     "text": "The stage shares of a segment's work window (layout, felling and gathering, stacking, head logs) are drawn from a seeded distribution with the sum fixed to the documented 3-4 hour window; the split itself is an assumption.",
     "tier": "plausible-procedural",
-    "implemented_in_state_at": true
+    "implemented_in_state_at": true,
+    "procedural": {
+     "generator": "docs/battle-theatre/structures/works_stages.json: assumption 1 of the preamble of works_stages.json",
+     "seed": "the stage-share procedure of this file, seed_default 0 (sha256 of \"{seed}:{work_id}\")",
+     "distribution": "seeded offset or share (see stage_share_procedure.method)",
+     "documented_context": "The notes give no thickness, no head-log dimension, no tool inventory beyond the dozen spades, no per-regiment work times for the 78th, 102nd, 137th, 149th NY, and no Kane or Lockwood detail. Where the engine needs these it uses the following, each tagged plausible-procedural and shown in the viewer's tier overlay:",
+     "substitute": "The stage shares of a segment's work window (layout, felling and gathering, stacking, head logs) are drawn from a seeded distribution with the sum fixed to the documented 3-4 hour window; the split itself is an assumption.",
+     "recorded_by": "DEC-RECON-Q02Q19-1"
+    },
+    "register": [
+     "EG-RECON-Q02Q19-2"
+    ]
    },
    {
     "n": 2,
     "text": "Each regiment's segment starts within a seeded offset of the brigade start, so the line does not rise in lockstep; no source gives the offsets.",
     "tier": "plausible-procedural",
-    "implemented_in_state_at": false
+    "implemented_in_state_at": false,
+    "procedural": {
+     "generator": "docs/battle-theatre/structures/works_stages.json: assumption 2 of the preamble of works_stages.json",
+     "seed": "the stage-share procedure of this file, seed_default 0 (sha256 of \"{seed}:{work_id}\")",
+     "distribution": "seeded offset or share (see stage_share_procedure.method)",
+     "documented_context": "The notes give no thickness, no head-log dimension, no tool inventory beyond the dozen spades, no per-regiment work times for the 78th, 102nd, 137th, 149th NY, and no Kane or Lockwood detail. Where the engine needs these it uses the following, each tagged plausible-procedural and shown in the viewer's tier overlay:",
+     "substitute": "Each regiment's segment starts within a seeded offset of the brigade start, so the line does not rise in lockstep; no source gives the offsets.",
+     "recorded_by": "DEC-RECON-Q02Q19-1"
+    },
+    "register": [
+     "EG-RECON-Q02Q19-2"
+    ]
    },
    {
     "n": 3,
     "text": "Thickness and profile follow the sources' qualitative description (log fence with stone and earth, about 5 ft high). Any numeric thickness is an assumption and is marked as such.",
     "tier": "plausible-procedural",
-    "implemented_in_state_at": false
+    "implemented_in_state_at": false,
+    "procedural": {
+     "generator": "docs/battle-theatre/structures/works_stages.json: assumption 3 of the preamble of works_stages.json",
+     "seed": "no random draw: a fixed value written in this file (nothing is drawn per run)",
+     "distribution": "none applies: one assumed value or layout",
+     "documented_context": "The notes give no thickness, no head-log dimension, no tool inventory beyond the dozen spades, no per-regiment work times for the 78th, 102nd, 137th, 149th NY, and no Kane or Lockwood detail. Where the engine needs these it uses the following, each tagged plausible-procedural and shown in the viewer's tier overlay:",
+     "substitute": "Thickness and profile follow the sources' qualitative description (log fence with stone and earth, about 5 ft high). Any numeric thickness is an assumption and is marked as such.",
+     "recorded_by": "DEC-RECON-Q02Q19-1"
+    },
+    "register": [
+     "EG-RECON-Q02Q19-2"
+    ]
    },
    {
     "n": 4,
     "text": "Seminary rail barricade: height and rail layout are assumptions; length about 600 yd is the only sourced dimension.",
     "tier": "plausible-procedural",
-    "implemented_in_state_at": false
+    "implemented_in_state_at": false,
+    "procedural": {
+     "generator": "docs/battle-theatre/structures/works_stages.json: assumption 4 of the preamble of works_stages.json",
+     "seed": "no random draw: a fixed value written in this file (nothing is drawn per run)",
+     "distribution": "none applies: one assumed value or layout",
+     "documented_context": "The notes give no thickness, no head-log dimension, no tool inventory beyond the dozen spades, no per-regiment work times for the 78th, 102nd, 137th, 149th NY, and no Kane or Lockwood detail. Where the engine needs these it uses the following, each tagged plausible-procedural and shown in the viewer's tier overlay:",
+     "substitute": "Seminary rail barricade: height and rail layout are assumptions; length about 600 yd is the only sourced dimension.",
+     "recorded_by": "DEC-RECON-Q02Q19-1"
+    },
+    "register": [
+     "EG-RECON-Q02Q19-2"
+    ]
    },
    {
     "n": 5,
     "text": "Tool mix beyond the 6th Wisconsin spades is an assumption.",
     "tier": "plausible-procedural",
-    "implemented_in_state_at": false
+    "implemented_in_state_at": false,
+    "procedural": {
+     "generator": "docs/battle-theatre/structures/works_stages.json: assumption 5 of the preamble of works_stages.json",
+     "seed": "no random draw: a fixed value written in this file (nothing is drawn per run)",
+     "distribution": "none applies: one assumed value or layout",
+     "documented_context": "The notes give no thickness, no head-log dimension, no tool inventory beyond the dozen spades, no per-regiment work times for the 78th, 102nd, 137th, 149th NY, and no Kane or Lockwood detail. Where the engine needs these it uses the following, each tagged plausible-procedural and shown in the viewer's tier overlay:",
+     "substitute": "Tool mix beyond the 6th Wisconsin spades is an assumption.",
+     "recorded_by": "DEC-RECON-Q02Q19-1"
+    },
+    "register": [
+     "EG-RECON-Q02Q19-2"
+    ]
    }
   ]
  },
@@ -119,7 +174,18 @@
   "tier": "plausible-procedural",
   "seed_default": 0,
   "method": "share_i = w_i / sum(w), w_i = 1 + b_i/255 where b_0..b_3 are the first four bytes of sha256(\"{seed}:{work_id}\"); shares apply to stages 1-4 across [begin, finish]; stage 0 before begin, stage 5 from finish. The split is an assumption (assumption 1); the sum is fixed to the documented window.",
-  "finish_rule": "state_at uses finish.latest as the completion instant (never earlier than the earliest printed \"finished\" time); this is a modelling convention, not a source claim."
+  "finish_rule": "state_at uses finish.latest as the completion instant (never earlier than the earliest printed \"finished\" time); this is a modelling convention, not a source claim.",
+  "procedural": {
+   "generator": "docs/battle-theatre/structures/works_stages.json: works_stages.json stage_share_procedure (state_at)",
+   "seed": "seed_default 0",
+   "distribution": "share_i = w_i / sum(w), w_i = 1 + b_i/255 where b_0..b_3 are the first four bytes of sha256(\"{seed}:{work_id}\"); shares apply to stages 1-4 across [begin, finish]; stage 0 before begin, stage 5 from finish. The split is an assumption (assumption 1); the sum is fixed to the documented window.",
+   "documented_context": "the documented 3-4 hour window of the work (the sum of the shares is fixed to it); the split itself is the assumption 1",
+   "substitute": "state_at uses finish.latest as the completion instant (never earlier than the earliest printed \"finished\" time); this is a modelling convention, not a source claim.",
+   "recorded_by": "DEC-RECON-Q02Q19-1"
+  },
+  "register": [
+   "EG-RECON-Q02Q19-2"
+  ]
  },
  "works": {
   "E-01": {
@@ -175,7 +241,8 @@
     "date": "1863-07-01T00:00",
     "pod": "evening",
     "tier": "inferred",
-    "time_parse": "clock"
+    "time_parse": "clock",
+    "reasoning": "The printed words are \"Jul 1 evening (inferred about 18:00-21:00)\". The window of the member (earliest 1863-07-01T18:00, latest 1863-07-01T21:00) is the range those words allow; no clock time is added and no ledger claim is cited, so the premise is not a ledger claim."
    },
    "finish": {
     "printed": "Rudimentary line by nightfall",
@@ -490,7 +557,8 @@
     "date": "1863-07-01T00:00",
     "pod": "Jul 1 evening (earliest, no clock)",
     "tier": "inferred",
-    "time_parse": "clock"
+    "time_parse": "clock",
+    "reasoning": "The printed words are \"Between Jul 1 evening and noon Jul 2 (inferred)\". The window of the member (earliest None, latest 1863-07-02T12:00) is the range those words allow; no clock time is added and no ledger claim is cited, so the premise is not a ledger claim."
    },
    "finish": {
     "printed": "Existing by about 16:00 Jul 2",
@@ -536,7 +604,8 @@
     "date": "1863-07-02T00:00",
     "pod": "evening",
     "tier": "inferred",
-    "time_parse": "clock"
+    "time_parse": "clock",
+    "reasoning": "The printed words are \"Evening Jul 2 (about 20:00 inferred) or after\". The window of the member (earliest 1863-07-02T20:00, latest None) is the range those words allow; no clock time is added and no ledger claim is cited, so the premise is not a ledger claim."
    },
    "finish": {
     "printed": "Into Jul 3",

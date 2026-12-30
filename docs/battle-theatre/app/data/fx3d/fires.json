@@ -271,12 +271,34 @@
     null
    ],
    "granularity": "date",
-   "basis": "T3-150 \"Jul 4 morning ... horses (3,000-5,000 animals) are burned with kerosene where possible\"; W-GNC, W-BG; no positions or end date recorded (open gap FX-G13)"
+   "basis": "T3-150 \"Jul 4 morning ... horses (3,000-5,000 animals) are burned with kerosene where possible\"; W-GNC, W-BG; no positions or end date recorded (open gap FX-G13)",
+   "procedural": {
+    "generator": "docs/battle-theatre/app/data/fx3d/fires.json: host-placed by the scene host (fires.json host_placed.horse_carcass)",
+    "seed": "no random draw: a fixed value written in this file (nothing is drawn per run)",
+    "distribution": "none applies: positions and end are not recorded; the start is the date 1863-07-04 (granularity date)",
+    "documented_context": "T3-150 \"Jul 4 morning ... horses (3,000-5,000 animals) are burned with kerosene where possible\"; W-GNC, W-BG; no positions or end date recorded (open gap FX-G13)",
+    "substitute": "window starts 1863-07-04T00:00 (date only), marked (FX-G13)",
+    "recorded_by": "DEC-RECON-Q02Q19-1"
+   },
+   "register": [
+    "EG-FX-G13"
+   ]
   },
   "campfire": {
    "kind": "camp",
    "tier": "plausible-procedural",
-   "basis": "PDF T1 night rows and B.8 camp life: campfires and cooking in rear camps; no fires on contact lines; no sourced positions (open gap FX-G15)"
+   "basis": "PDF T1 night rows and B.8 camp life: campfires and cooking in rear camps; no fires on contact lines; no sourced positions (open gap FX-G15)",
+   "procedural": {
+    "generator": "docs/battle-theatre/app/data/fx3d/fires.json: host-placed by the scene host (fires.json host_placed.campfire)",
+    "seed": "no random draw: a fixed value written in this file (nothing is drawn per run)",
+    "distribution": "none applies: positions are chosen by the host, none are recorded",
+    "documented_context": "PDF T1 night rows and B.8 camp life: campfires and cooking in rear camps; no fires on contact lines; no sourced positions (open gap FX-G15)",
+    "substitute": "host-placed fire refused within params.fire.campfire.contact_clearance_m of an enemy or a firing line (FX-G15)",
+    "recorded_by": "DEC-RECON-Q02Q19-1"
+   },
+   "register": [
+    "EG-FX-G15"
+   ]
   }
  },
  "never_burn": [

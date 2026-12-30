@@ -77,7 +77,15 @@
     "R17"
    ],
    "status": "open",
-   "register": "EG-FX-G06"
+   "register": "EG-FX-G06",
+   "procedural": {
+    "generator": "docs/battle-theatre/app/data/fx3d/GAPS.json: the look parameters of params.json, every one tier-marked in TIERS.json",
+    "seed": "no random draw: fixed look parameters",
+    "distribution": "none applies: one value per parameter; the benchmark is the plan's G12 band (flash 80-150 ms, plume 15-25 s, dirt column 10-25 m)",
+    "documented_context": "The PDF supplies no measured smoke yield, extinction, plume rise, flame length or dust yield; T2-122 is itself plausible-procedural (\"sector-by-sector smoke accounts were not found\").",
+    "substitute": "Physically coherent look parameters, every one tier-marked in TIERS.json; the benchmark is the plan's G12 band (flash 80-150 ms, plume 15-25 s, dirt column 10-25 m).",
+    "recorded_by": "DEC-RECON-Q02Q19-1"
+   }
   },
   {
    "id": "FX-G07",
@@ -102,7 +110,15 @@
     "R13"
    ],
    "status": "open",
-   "register": "EG-FX-G08"
+   "register": "EG-FX-G08",
+   "procedural": {
+    "generator": "docs/battle-theatre/app/data/fx3d/GAPS.json: growth, peak and decline times of a fire inside its date-only window (the fire is drawn at half intensity and marked \"time uncertain\")",
+    "seed": "no random draw: fixed growth, peak and decline times of the effects parameters",
+    "distribution": "none applies: one profile per fire inside the printed window; the owner picks a scenario or a clock (PENDING OWNER)",
+    "documented_context": "Sherfy barn (Jul 2 evening to Jul 3 afternoon), Bliss (Jul 3 morning), trestle (Jun 26 or 27): the part of the day is not recorded; no burn duration is recorded for any building.",
+    "substitute": "Fire drawn at half intensity and marked \"time uncertain\" inside the window; growth, peak and decline times are plausible-procedural. The owner picks a scenario or a clock (PENDING OWNER).",
+    "recorded_by": "DEC-RECON-Q02Q19-1"
+   }
   },
   {
    "id": "FX-G09",
@@ -126,7 +142,15 @@
     "R13"
    ],
    "status": "partly_closed",
-   "register": "EG-FX-G10"
+   "register": "EG-FX-G10",
+   "procedural": {
+    "generator": "docs/battle-theatre/app/data/fx3d/GAPS.json: powder charges of the weapons the printed manuals do not cover",
+    "seed": "no random draw: fixed charge per weapon",
+    "distribution": "none applies: one charge per weapon; the record names which are printed (60 grains for the rifled musket; smoothbore service charges) and which are not",
+    "documented_context": "Only the 60-grain rifled-musket charge and the smoothbore field-gun and howitzer service charges are in printed manuals in the repository. Lookups of this round that found nothing: Ordnance Manual 3rd ed. 1862 OCR (archive.org ordnancemanualfo00unitrich): no Parrott, no 3-inch rifle service charge, no small-arms cartridge powder weight reached by the patterns tried; Roberts 1861 has no rifled field gun. Gibbon 1860 prints 60 grains of powder for the rifled musket at 200 and 600 yd (already used). PARTLY CLOSED (vis-fx round 2): Instruction for Field Artillery (adopted 1863-03-03, New York 1864, printed p. 7 note) prints one pound for the 10-pounder Parrott and the 3-inch gun and two pounds for the 20-pounder Parrott, now documented. STILL OPEN: the 14-pdr James, 12-pdr Whitworth, Blakely, 3-inch navy rifle and Ames rifled bronze piece (no printed charge reached) and every small arm other than the .58 rifle-musket.",
+    "substitute": "Other arms scaled by bore area from the documented 60 grains (plausible-procedural); the 14-pdr James and Whitworth use the kit table (inferred, weak source); Blakely, navy rifle and Ames use a 1.0 lb stand-in (plausible-procedural).",
+    "recorded_by": "DEC-RECON-Q02Q19-1"
+   }
   },
   {
    "id": "FX-G11",
@@ -138,7 +162,15 @@
     "R13"
    ],
    "status": "open",
-   "register": "EG-FX-G11"
+   "register": "EG-FX-G11",
+   "procedural": {
+    "generator": "docs/battle-theatre/app/data/fx3d/GAPS.json: jet length L = k * cbrt(charge) with k fitted to the words of the project's own estimates (FIRE_EVENT.md section 3; render G12)",
+    "seed": "no random draw: k is fixed",
+    "distribution": "the duration is carried as the union range of the estimates (50-100 ms and 80-150 ms)",
+    "documented_context": "Only the project's own estimates exist (audio/contract/FIRE_EVENT.md section 3; render G12): \"tens of ms\", \"several metres\", \"50-100 ms\" and \"80-150 ms\".",
+    "substitute": "Jet length L = k * cbrt(charge) with k fitted to those words; duration carried as the union range.",
+    "recorded_by": "DEC-RECON-Q02Q19-1"
+   }
   },
   {
    "id": "FX-G12",
@@ -150,7 +182,15 @@
     "R13"
    ],
    "status": "open",
-   "register": "EG-FX-G12"
+   "register": "EG-FX-G12",
+   "procedural": {
+    "generator": "docs/battle-theatre/app/data/fx3d/GAPS.json: rule: fuse trails drawn for timed-fuze projectiles only (shell, spherical case), never for solid shot, canister or percussion rifled shell",
+    "seed": "no random draw: a rule on the projectile kind",
+    "distribution": "none applies: a yes or no by projectile kind",
+    "documented_context": "The plan lists fuse trails as a night light source (T2-203) and marks it plausible-procedural (\"no night-light accounts were found\").",
+    "substitute": "Drawn for timed-fuze projectiles only (shell, spherical case), never for solid shot, canister or percussion rifled shell; marked.",
+    "recorded_by": "DEC-RECON-Q02Q19-1"
+   }
   },
   {
    "id": "FX-G13",
@@ -163,7 +203,15 @@
     "R13"
    ],
    "status": "open",
-   "register": "EG-FX-G13"
+   "register": "EG-FX-G13",
+   "procedural": {
+    "generator": "docs/battle-theatre/app/data/fx3d/GAPS.json: host-placed fires of horse carcasses, window from 1863-07-04T00:00",
+    "seed": "no random draw: a fixed value written in this file (nothing is drawn per run)",
+    "distribution": "none applies: positions are the host's, none recorded",
+    "documented_context": "3,000-5,000 horses burned with kerosene \"where possible\" from Jul 4 (T3-150); no positions, no end.",
+    "substitute": "Host places them; window starts Jul 4 00:00 (date only); marked.",
+    "recorded_by": "DEC-RECON-Q02Q19-1"
+   }
   },
   {
    "id": "FX-G14",
@@ -187,7 +235,15 @@
     "R13"
    ],
    "status": "open",
-   "register": "EG-FX-G15"
+   "register": "EG-FX-G15",
+   "procedural": {
+    "generator": "docs/battle-theatre/app/data/fx3d/GAPS.json: host-placed camp fires, refused within params.fire.campfire.contact_clearance_m of an enemy or a firing line",
+    "seed": "no random draw: a fixed value written in this file (nothing is drawn per run)",
+    "distribution": "none applies: positions are the host's, none recorded",
+    "documented_context": "Rear camp fires are plausible-procedural in the PDF; no positions recorded.",
+    "substitute": "Host-placed; refused within params.fire.campfire.contact_clearance_m of an enemy or a firing line.",
+    "recorded_by": "DEC-RECON-Q02Q19-1"
+   }
   },
   {
    "id": "FX-G16",

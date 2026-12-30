@@ -16,7 +16,18 @@
    "confederate_basis": "PDF B.6.14.4 and B.6.14.6 notes: Confederate batteries often four; 'use the 4-gun-per-battery default and the inventory in B.6.14.1 as a total check (inferred, plausible-procedural where applied)'. The kit meta says the default is usable only as a total check; here it is applied as a marked fill, so the owner can switch to stated_only.",
    "tier": "plausible-procedural",
    "combined_entry_rule": "a kit entry that joins batteries (3rd US F&K, Pa. Independent C & F, 1st Pennsylvania F&G) keeps its printed total and is divided evenly between the roster batteries it joins (remainder to the first): the printed total is preserved, the division is plausible-procedural",
-   "battalion_rule": "a roster leaf that is an artillery battalion gets the number of batteries the kit lists for that battalion (formation table below) times the Confederate fill; a battalion with no kit battery list (Cutts's, Poague's, Andrews's, the 1st Va. Artillery Bn) is left without extra guns: open gap, never a guessed number"
+   "battalion_rule": "a roster leaf that is an artillery battalion gets the number of batteries the kit lists for that battalion (formation table below) times the Confederate fill; a battalion with no kit battery list (Cutts's, Poague's, Andrews's, the 1st Va. Artillery Bn) is left without extra guns: open gap, never a guessed number",
+   "procedural": {
+    "generator": "docs/battle-theatre/app/data/artillery-train.json: the kit policy plausible_fill of artillery-train.json (guns per battery where the kit states none)",
+    "seed": "no random draw: a fixed default per army (Union 6, Confederate 4)",
+    "distribution": "none applies: one default per army",
+    "documented_context": "PDF B.6.14.4 'Typical size': Union batteries usually six guns (some four); the PDF flags this line as unverified background knowledge in its notes. 29 of 125 kit batteries state a count and 22 of them are six, three four (data/battery-guns.json). PDF B.6.14.4 and B.6.14.6 notes: Confederate batteries often four; 'use the 4-gun-per-battery default and the inventory in B.6.14.1 as a total check (inferred, plausible-procedural where applied)'. The kit meta says the default is usable only as a total check; here it is applied as a marked fill, so the owner can switch to stated_only.",
+    "substitute": "the default fill, marked plausible-procedural, never documented; the owner may switch to stated_only",
+    "recorded_by": "DEC-RECON-Q02Q19-1"
+   },
+   "register": [
+    "EG-RECON-Q02Q19-1"
+   ]
   },
   "stated_only": {
    "label": "Only the guns whose count the kit data states (124 pieces of 22 batteries at history layer v8)",
@@ -164,10 +175,25 @@
    "valid_to": "open",
    "valid_to_tier": "plausible-procedural",
    "valid_to_basis": "no source read gives an end of the type; the end is left open and marked plausible-procedural (DEC-DELEG-K K6, EG-0966)",
-   "army": ["union", "confederate"],
+   "army": [
+    "union",
+    "confederate"
+   ],
    "army_basis": {
-    "union": {"tier": "documented", "manual_item_ids": ["ART-FA-09", "ART-FA-71", "ART-FA-72"], "basis": "printed in the Union manual named above"},
-    "confederate": {"tier": "inferred", "manual_item_ids": [], "basis": "no Confederate source has been read for this type: it is drawn for the Confederate army marked inferred, never documented, until one is (DEC-DELEG-K K6, EG-0966)"}
+    "union": {
+     "tier": "documented",
+     "manual_item_ids": [
+      "ART-FA-09",
+      "ART-FA-71",
+      "ART-FA-72"
+     ],
+     "basis": "printed in the Union manual named above"
+    },
+    "confederate": {
+     "tier": "inferred",
+     "manual_item_ids": [],
+     "basis": "no Confederate source has been read for this type: it is drawn for the Confederate army marked inferred, never documented, until one is (DEC-DELEG-K K6, EG-0966)"
+    }
    },
    "basis": "PDF B.6.14.4: carries one ammunition chest; the piece is limbered to it; FIELDART-1863 para 96 / ART-FA-09 and ART-FA-72 (documented, printed manual): the limber stands behind the unlimbered piece with the end of its pole 6 yards from the end of the trail handspike"
   },
@@ -179,10 +205,26 @@
    "valid_to": "open",
    "valid_to_tier": "plausible-procedural",
    "valid_to_basis": "no source read gives an end of the type; the end is left open and marked plausible-procedural (DEC-DELEG-K K6, EG-0966)",
-   "army": ["union", "confederate"],
+   "army": [
+    "union",
+    "confederate"
+   ],
    "army_basis": {
-    "union": {"tier": "documented", "manual_item_ids": ["ART-FA-07", "ART-FA-55", "ART-FA-80", "ART-FA-81"], "basis": "printed in the Union manual named above"},
-    "confederate": {"tier": "inferred", "manual_item_ids": [], "basis": "no Confederate source has been read for this type: it is drawn for the Confederate army marked inferred, never documented, until one is (DEC-DELEG-K K6, EG-0966)"}
+    "union": {
+     "tier": "documented",
+     "manual_item_ids": [
+      "ART-FA-07",
+      "ART-FA-55",
+      "ART-FA-80",
+      "ART-FA-81"
+     ],
+     "basis": "printed in the Union manual named above"
+    },
+    "confederate": {
+     "tier": "inferred",
+     "manual_item_ids": [],
+     "basis": "no Confederate source has been read for this type: it is drawn for the Confederate army marked inferred, never documented, until one is (DEC-DELEG-K K6, EG-0966)"
+    }
    },
    "basis": "PDF B.6.14.4: two-wheeled, two chests and a spare wheel, with its own limber (drawn as one vehicle with its team); FIELDART-1863 ART-FA-80: no positive rule for caissons in action"
   },
@@ -196,9 +238,28 @@
    "valid_to": "open",
    "valid_to_tier": "plausible-procedural",
    "valid_to_basis": "no source read ends the type; it is named in use after the scene (Union 4 May 1864, EV-PIERCE-1864, a 1914 secondary table; Confederate 9 October 1864, EV-SHSP12-FORGES-1864); the end is left open and marked plausible-procedural (DEC-DELEG-K K6, DEC-RECON-EXISTENCE-1)",
-   "army": ["union", "confederate"],
-   "army_basis": {"union": {"tier": "documented", "evidence": ["EV-ORSER3-BATTERY-WAGON", "EV-PIERCE-1864"], "basis": "a Union battery with battery wagon and forges on 27 May 1862; battery wagons and forges of the Army of the Potomac on 4 May 1864"},
-    "confederate": {"tier": "inferred", "evidence": ["EV-SHSP12-BATTERY-WAGON-1861", "EV-SHSP12-FORGES-1864"], "basis": "a retrospective statement of 1884 for the beginning of the war and a Confederate cavalry battery with forges until 9 October 1864; no return of July 1863 was read for the type"}},
+   "army": [
+    "union",
+    "confederate"
+   ],
+   "army_basis": {
+    "union": {
+     "tier": "documented",
+     "evidence": [
+      "EV-ORSER3-BATTERY-WAGON",
+      "EV-PIERCE-1864"
+     ],
+     "basis": "a Union battery with battery wagon and forges on 27 May 1862; battery wagons and forges of the Army of the Potomac on 4 May 1864"
+    },
+    "confederate": {
+     "tier": "inferred",
+     "evidence": [
+      "EV-SHSP12-BATTERY-WAGON-1861",
+      "EV-SHSP12-FORGES-1864"
+     ],
+     "basis": "a retrospective statement of 1884 for the beginning of the war and a Confederate cavalry battery with forges until 9 October 1864; no return of July 1863 was read for the type"
+    }
+   },
    "basis": "PDF B.6.14.4: each battery had one battery wagon and one forge (Regular Cavalry blog, CivilWarTalk: weak); the validity window comes from the passages above, not from the weak PDF sources"
   },
   "forge": {
@@ -211,9 +272,28 @@
    "valid_to": "open",
    "valid_to_tier": "plausible-procedural",
    "valid_to_basis": "no source read ends the type; it is named in use after the scene (Union 4 May 1864, EV-PIERCE-1864, a 1914 secondary table; Confederate 9 October 1864, EV-SHSP12-FORGES-1864); the end is left open and marked plausible-procedural (DEC-DELEG-K K6, DEC-RECON-EXISTENCE-1)",
-   "army": ["union", "confederate"],
-   "army_basis": {"union": {"tier": "documented", "evidence": ["EV-ORSER3-BATTERY-WAGON", "EV-PIERCE-1864"], "basis": "a Union battery with battery wagon and forges on 27 May 1862; battery wagons and forges of the Army of the Potomac on 4 May 1864"},
-    "confederate": {"tier": "inferred", "evidence": ["EV-SHSP12-BATTERY-WAGON-1861", "EV-SHSP12-FORGES-1864"], "basis": "a retrospective statement of 1884 for the beginning of the war and a Confederate cavalry battery with forges until 9 October 1864; no return of July 1863 was read for the type"}},
+   "army": [
+    "union",
+    "confederate"
+   ],
+   "army_basis": {
+    "union": {
+     "tier": "documented",
+     "evidence": [
+      "EV-ORSER3-BATTERY-WAGON",
+      "EV-PIERCE-1864"
+     ],
+     "basis": "a Union battery with battery wagon and forges on 27 May 1862; battery wagons and forges of the Army of the Potomac on 4 May 1864"
+    },
+    "confederate": {
+     "tier": "inferred",
+     "evidence": [
+      "EV-SHSP12-BATTERY-WAGON-1861",
+      "EV-SHSP12-FORGES-1864"
+     ],
+     "basis": "a retrospective statement of 1884 for the beginning of the war and a Confederate cavalry battery with forges until 9 October 1864; no return of July 1863 was read for the type"
+    }
+   },
    "basis": "as the battery wagon (the passages name forges beside the battery wagon in the same descriptions)"
   },
   "wagon_team_horses": 6,

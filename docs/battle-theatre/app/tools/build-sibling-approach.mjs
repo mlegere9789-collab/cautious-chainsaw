@@ -32,11 +32,21 @@ export function buildSibling({ raw = loadRawFromDisk({ reconstructions: false })
     codes: Object.fromEntries([...SIBLING_CODES, ...(Object.keys(review.own_route_formations || {}).length ? [OWN_ROUTE_CODE] : []), ...(Object.values(leaves).some(l => l.code === ROAD_CONFLICT_CODE[0]) ? [ROAD_CONFLICT_CODE] : [])]), blocking_classes: BLOCKING_CLASSES,
     ...(Object.keys(review.own_route_formations || {}).length ? { own_route_formations: review.own_route_formations } : {}),
     ...(Object.keys(review.nearest_formation_corroborated || {}).length ? { nearest_formation_corroborated: review.nearest_formation_corroborated } : {}),
-    approach: res.approach, leaves, reviewed_claims: res.explicit,
+    approach: res.approach.map(a => a.tier === 'plausible-procedural' ? { ...a, procedural: proceduralBlock(a, RULE_ID) } : a), leaves, reviewed_claims: res.explicit,
     counts: { open_leaves_v5: Object.keys(leaves).length, drawn: Object.values(leaves).filter(l => l.status === 'drawn').length, records: res.approach.length },
   };
   return { doc, errors: res.errors, L5, res };
 }
+// The statement of how a modelled road was made (gate Q02.5: generator, seed, distribution, documented context, substitute). Written from the record's own fields; tools/bt/recon_q02q19.py (DEC-RECON-Q02Q19-1) leaves a record that has it alone.
+// The generator statement begins with the path of this data file: the pack removes a maker member whose value is a path from the shipped copy.
+const proceduralBlock = (a, decision) => ({
+  generator: `docs/battle-theatre/app/data/sibling-approach.json: the sibling rule (${decision}, ${a.decision}: sibling-rule.mjs), written by the builder the file names (built_by)`,
+  seed: 'no random draw: the rule is deterministic (the road every documented sibling formation names)',
+  distribution: `a single named road (${a.road}) taken from ${(a.siblings || []).length} documented sibling record(s); no distribution`,
+  documented_context: 'the sibling records of this approach (each names its own report, page and claim in its own entry): ' + (a.siblings || []).slice(0, 4).map(x => `${x.unit_name || x.unit}: ${x.road}`).join('; '),
+  substitute: `the road is MODELLED, not documented for the unit (register ${a.register})`,
+  recorded_by: 'DEC-RECON-Q02Q19-1',
+});
 const text = d => JSON.stringify(d, null, 1) + '\n';
 if (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1]))) {
   const r = buildSibling(); if (r.errors.length) { console.error(r.errors.join('\n')); process.exit(1); }
