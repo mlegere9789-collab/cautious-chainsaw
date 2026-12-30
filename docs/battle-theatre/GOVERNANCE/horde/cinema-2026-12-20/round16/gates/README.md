@@ -1,0 +1,2 @@
+# Round 16 cheap-gate results on the frozen tree (2026-12-30, commit ebea9b92)
+Q03 FAIL 396 of 1,448; Q23 FAIL 1 of 108 (units-map-marker, step 7.96 withheld, DEC-CIN16-FREEZE-8); Q06 default FAIL 97 of 9,783. Q05 and dense Q04 were started and STOPPED on purpose: layer data will change again (inferred strengths, DEC-INFERRED-ADOPT-*), which changes the behaviour-cache key; they run once on the final data. Nothing is claimed for them.
