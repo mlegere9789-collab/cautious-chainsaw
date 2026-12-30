@@ -14,7 +14,7 @@ Nothing is invented: what is not found is recorded as not found in `not_written`
 import argparse, hashlib, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-HOWARD = ('conflicts/C-039/howard-1907_djvu.txt', 'e5cf170ff486c4179e39a833a2c51f820d8b58ae642455ba33f8b55e33d84602')
+HOWARD = ('conflicts/C-039/howard-1907_djvu.txt', '3ec276873c801f154a2e97c8af98a35f93be6af5c39db4478d41117dd54a8ec5')
 BACH = ('ws9/BACH-STORY-1904__storybattlegett00bachgoog_djvu.txt', '0ef86dd4f39681c62dd0e0fed462ce79c11c7b90afd6028943da1128c9d74fc0')
 ADAMS = ('town/HISTORY-ADAMS-1886/cu31924028852619_djvu.txt', '76c101c0575eab9d7d4a45ca46787244b97d848deef8449509eb835cd9289ab1')
 
