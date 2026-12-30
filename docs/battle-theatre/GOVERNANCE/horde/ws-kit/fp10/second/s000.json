@@ -1,0 +1,111 @@
+[
+ {
+  "id": "us-art-corps:0195",
+  "line": {
+   "type": "evidence",
+   "id": "us-art-corps:0195",
+   "unit_id": "us-12c-art-5usk",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {
+     "enlisted": 5
+    },
+    "missing": {},
+    "total": 5,
+    "period": "1863-07-01/1863-07-04",
+    "scope": "battery",
+    "row": [
+     null,
+     null,
+     null,
+     5,
+     null,
+     null,
+     5
+    ],
+    "row_columns": [
+     "killed_officers",
+     "killed_enlisted",
+     "wounded_officers",
+     "wounded_enlisted",
+     "missing_officers",
+     "missing_enlisted",
+     "aggregate"
+    ],
+    "label_read": "5th United States, Battery K"
+   },
+   "basis": "casualty_return",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-04",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R013",
+   "printed_page": 185,
+   "offset": 603190,
+   "quote": "5th United States, Battery K",
+   "quote_mode": "image_row",
+   "image": {
+    "pdf_page": 209,
+    "dpi": 300
+   },
+   "checks": [
+    "the figures of the row add to the printed aggregate 5"
+   ],
+   "note": "Return of Casualties in the Union forces at Gettysburg, 1-3 July 1863 (OR27-1-R013, p. 185); a footnote of the return says it also includes losses in skirmishes of 4 July. The OCR detaches the figures from their rows, so the figures were read from the scan at 300 dpi and added up. The unit was not engaged on 1 July: Muhlenberg's report has the brigade at Two Taverns on 1 July; of its four batteries the two with the Second Division, K, Fifth United States, and Knap's, moved along the Baltimore pike and encamped about the same distance from the town (the report gives the First Division's batteries about 1 1/2 miles from Gettysburg), with no hour printed for them; the artillery was 'held in reserve' on the 2d, and one section of Battery K joined Knap's three guns on the 2d, after they were placed in position at 3.30 and 5 p. m. (no hour is printed for Battery K; OR27-1-R314 pp. 869-870), so no loss of it is dated 1 July; as_of and period are the span the return prints, as on every row of the return, which dates no loss of any unit."
+  },
+  "first_readings": [
+   {
+    "id": "us-art-corps:0195",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "substantive",
+    "what_is_wrong": "as_of and period 1863-07-01/1863-07-04 are the whole return span, but the held report of the same unit's artillery brigade dates this battery's loss: Muhlenberg (OR27-1 pp.869-870) says Battery K's section under Lieut. Van Reed joined Knap's guns on 2 July (placed 3.30 and 5 p.m.), the enemy opened with eight guns for about thirty minutes, and 'In this engagement, or artillery duel ... Lieutenant Van Reed, 2 mortally and 3 severely wounded' = the 5 wounded enlisted of the row. The note argues only that no loss is dated 1 July and never states that the report prints the loss in the 2 July action (true fact dropped; day too wide).",
+    "proposed_correction": "Set as_of/period (or the day basis) to 1863-07-02 with the Muhlenberg passage as the dating source, or state in the note that Muhlenberg prints Van Reed's 5 wounded in the afternoon artillery duel of 2 July.",
+    "source_passage_evidence": "OR27-1 p.185 (pdf 209) row read at 220 dpi: 5th United States, Battery K, wounded enlisted 5, aggregate 5; Muhlenberg report text OR27-1 pp.869-870 read in the text layer (Knap's Pa. battery 1 killed 2 wounded = 3 in the same row block)"
+   }
+  ]
+ },
+ {
+  "id": "us-12c:0146",
+  "line": {
+   "type": "evidence",
+   "id": "us-12c:0146",
+   "unit_id": "us-12c-1d-colgrove-13nj",
+   "field": "strength",
+   "value": {
+    "low": 347,
+    "high": 347,
+    "men": "officers_and_men",
+    "scope": "regiment"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-07-03",
+   "source_id": "OR27-1",
+   "part": 1,
+   "report_id": "OR27-1-R287",
+   "printed_page": 815,
+   "offset": 2864944,
+   "quote": "Thirteenth New Jersey, 347, making a total of 1,571",
+   "note": "Figure for the 13th New Jersey in Colgrove's footnote. Footnote at the foot of p. 815, to Colgrove's report of the Third Brigade: \"The number of officers and men carried into action by this brigade was as follows\". The scan reads the figures as quoted. The footnote prints no day; the day is read from the regiment's own report (Lieut. Col. Grimes, OR27-1-R289 pp. 818-819): on 1 July the regiment was 'held as a reserve' and supported a battery during the night, on 2 July it rested in double column and moved with the brigade to the left and back, and 'At 4 a. m. July 3, firing commenced by the enemy, and our regiment ... was soon engaged'. The brigade report (Colgrove, R286 pp. 812-814) has the brigade ordered to the left on the evening of 2 July, where 'the firing had entirely ceased', and its charge on the 3d, and Col. Cogswell of the Second Massachusetts reports 294 enlisted men 'taken into action by this regiment July 3' (R288 p. 818). The figure is that of the regiment as it went into action on 3 July. report_id is OR27-1-R287 because the footnote is printed at the foot of p. 815 under the text of Fesler's report (the Twenty-seventh Indiana), which the position of the quote gives; the footnote itself belongs to Colgrove's report of the Third Brigade (OR27-1-R286).",
+   "anchor": [
+    {
+     "text": "The number of officers and men carried into action by this brigade was as follows :",
+     "offset": 2864703
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-12c:0146",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "substantive",
+    "what_is_wrong": "as_of is 1863-07-03 alone, but the same brigade footnote's other regiment lines (0143 2d Mass, 0144 27th Ind, 0145 107th NY, 0147 3d Wis) and the brigade total 0142 carry 1863-07-02/1863-07-03 although the 107th NY and the 13th NJ both report the same non-engaged 2 July (marched, rested, moved left and back, built works). Grimes's report puts the 13th NJ 'soon engaged' only at 4 a.m. 3 July, but the footnote does not say the 347 were counted on 3 July (Cogswell's separate 294 'July 3' is the only dated figure).",
+    "proposed_correction": "Either carry 1863-07-02/1863-07-03 like the sibling lines, or state why the 13th NJ alone is narrowed to 3 July.",
+    "source_passage_evidence": "OR27-1 p.815 footnote (no day) and p.818 Grimes report read in the text layer; siblings 0142-0145,0147 in this batch carry 07-02/07-03"
+   }
+  ]
+ }
+]

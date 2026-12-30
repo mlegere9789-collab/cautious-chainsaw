@@ -1,0 +1,112 @@
+[
+ {
+  "id": "cs-rodes:0044",
+  "line": {
+   "type": "evidence",
+   "id": "cs-rodes:0044",
+   "unit_id": "cs-2c-rodes-iverson-23nc",
+   "field": "commander",
+   "value": {
+    "name": "William H. Johnston",
+    "rank": "Captain",
+    "rank_printed": "Capt.",
+    "order": 2
+   },
+   "basis": "organization_table",
+   "tier": "documented",
+   "as_of": "1863-07-01/1863-07-03",
+   "source_id": "OR27-2",
+   "part": 2,
+   "report_id": "OR27-2-R424",
+   "printed_page": 287,
+   "offset": 1097972,
+   "quote": "23d North Carolina : :j: Col. D. H. Cliristie. Capt. William H. Johnston.",
+   "note": "The organization table prints the units and their commanders at the battle, in the order of succession; it does not date the changes inside the battle. The 23d North Carolina is marked with a double dagger; the footnote (p. 287) says Colonel Christie, Lieut. Col. R. D. Johnston, Maj. C. C. Blacknall and the senior captain (Abner D. Peace) were reported as wounded early in the fight, July 1. The text layer of the row prints the name as Williaui H. Jolmston; the scan page (printed page 287) reads Capt. William H. Johnston under the 23d North Carolina, so the name is read from the scan. The quote names the regiment and the man in one printed entry, so the line is documented. The text layer prints \"Williaui\" for \"William\" and \"Jolmston\" for \"Johnston\"; the corrected quote is the reading of the scan, except that it keeps the layer's \"Cliristie\" for \"Christie\" (a name that the line does not state) and the layer's \": :j:\" where the scan prints a colon and a double dagger.",
+   "quote_mode": "ocr_corrected",
+   "image": {
+    "pdf_page": 293,
+    "dpi": 300
+   },
+   "image_read": {
+    "pdf_page": 293,
+    "dpi": 300,
+    "pdf": "tmp/kit-plan/or27-pdf/cu31924077728255.pdf",
+    "pdf_sha256": "fc7939064160129461ba31ab152fceb3dc2ea458c6025d441da8edee1db2519c",
+    "crop": {
+     "file": "docs/battle-theatre/GOVERNANCE/horde/ws-kit/digit-reads/cs-rodes-0044.png",
+     "sha256": "8897162c6b15a74048fb9003c310e9297835acbb0ab517c63cccfe64ae25b173",
+     "box": [
+      770,
+      690,
+      1360,
+      790
+     ]
+    },
+    "ocr_reading": "23d North Carolina : :j: Col. D. H. Cliristie. Capt. Williaui H. Jolmston.",
+    "printed_reading": "23d North Carolina : :j: Col. D. H. Cliristie. Capt. William H. Johnston.",
+    "changes": [
+     {
+      "ocr": "Williaui",
+      "printed": "William",
+      "kind": "name"
+     },
+     {
+      "ocr": "Jolmston.",
+      "printed": "Johnston.",
+      "kind": "name"
+     }
+    ]
+   }
+  },
+  "first_readings": [
+   {
+    "id": "cs-rodes:0044",
+    "sample": "chg",
+    "verdict": "defect",
+    "class": "fidelity",
+    "what_is_wrong": "image_read.printed_reading and the quote keep the text-layer misreads 'Cliristie' and ': :j:' although the scan prints 'Col. D. H. Christie.' and 'North Carolina : ‡'; the line is quote_mode ocr_corrected and corrected Williaui/Jolmston from the same crop, so the printed_reading field states a reading the scan does not print (the note admits the exception for the quote but image_read.printed_reading does not).",
+    "proposed_correction": "Set quote and image_read.printed_reading to '23d North Carolina : ‡ Col. D. H. Christie. Capt. William H. Johnston.' (add Christie/Cliristie and :j: -> double dagger to image_read.changes) and drop the exception sentence from the note.",
+    "source_passage_evidence": "OR27-2 p.287 (pdf 293) scan and the kept crop digit-reads/cs-rodes-0044.png print 'Col. D. H. Christie.' and a double dagger after the colon; footnote prints 'Colonel Christie'."
+   }
+  ]
+ },
+ {
+  "id": "army-hq:0131",
+  "line": {
+   "type": "evidence",
+   "id": "army-hq:0131",
+   "unit_id": "default.union.cavalry",
+   "field": "arms",
+   "kit_field": "sidearm_sword",
+   "value": {
+    "weapons": [
+     {
+      "printed": "sabers and pistols, when the Army of the Potomac was organized",
+      "weapon_id": null,
+      "share": "all"
+     }
+    ]
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1862-11-13",
+   "source_id": "ORSER3-v2",
+   "report_id": null,
+   "offset": 2221818,
+   "quote": "When the Army of the Potomac was organized the cavalry were armed with sabers and pistols, and carbines were rejected by the chief of cavalry as useless, and it is only very lately that carbines have been introduced into that army",
+   "note": "War Department telegram to the Governor of Indiana, 13 November 1862 (Official Records, Series III, vol. 2, p. 779, read on the scan, pdf page 793, 300 dpi, note readings fp9fix-army-hq-0131-p779-dateline and fp9fix-army-hq-0131-p779-head; the text layer prints the day of the dateline as 18 and the running head as 179, the page prints 13 and 779): when the Army of the Potomac was organized its cavalry were armed with sabers and pistols; carbines were rejected by the chief of cavalry as useless and only 'very lately' introduced. The telegram speaks of the formation of the army and of November 1862, not of July 1863; inferred. as_of is the day of the telegram, 13 November 1862, as the dateline prints it, not the day of the state: the sentence dates the arms 'when the Army of the Potomac was organized', before the telegram.",
+   "printed_page": 779
+  },
+  "first_readings": [
+   {
+    "id": "army-hq:0131",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "substantive",
+    "what_is_wrong": "as_of 1862-11-13 is the telegram day, but the stated fact (cavalry 'armed with sabers and pistols when the Army of the Potomac was organized') belongs to the organization of the army (1861-62), as the note itself says ('not the day of the state'); a dated as_of that the note disowns misdates the state.",
+    "proposed_correction": "Make as_of null (or an organization-period window) for the sabers-and-pistols line and keep 13 Nov 1862 only as the telegram day in the note; the carbine line (0132, 'very lately') may keep 1862-11-13.",
+    "source_passage_evidence": "ORSER3 v2 p.779 scan: 'When the Army of the Potomac was organized the cavalry were armed with sabers and pistols, and ... only very lately that carbines have been introduced', dateline November 13, 1862."
+   }
+  ]
+ }
+]
