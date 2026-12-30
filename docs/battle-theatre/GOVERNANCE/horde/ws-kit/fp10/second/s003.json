@@ -1,0 +1,409 @@
+[
+ {
+  "id": "us-2c-2d3d:0577",
+  "line": {
+   "type": "evidence",
+   "id": "us-2c-2d3d:0577",
+   "unit_id": "us-2c-3d-willard-39ny",
+   "field": "commander",
+   "value": {
+    "name": "Woodall",
+    "rank": "Major",
+    "rank_printed": "Major",
+    "order": 2,
+    "role": "major assigned to command the regiment",
+    "change": {
+     "event": "assumed_command",
+     "detail": "assigned to command the 39th New York (attached to the Third Brigade) on the 30th of July; returned to his own regiment a few weeks afterwards",
+     "date": "1863-07-30"
+    }
+   },
+   "basis": "state_volume",
+   "tier": "inferred",
+   "source_id": "us-2c-2d3d:0002",
+   "report_id": null,
+   "offset": 187008,
+   "quote": "Major Woodall was assigned to command the Thirty-ninth New York Volunteers (which was attached to the Third Brigade) on the 30th of July, but returned to the regiment a few weeks afterwards.",
+   "note": "History of the First Delaware (Delaware Volunteers): Major Woodall of the First Delaware 'was assigned to command the Thirty-ninth New York Volunteers (which was attached to the Third Brigade) on the 30th of July, but returned to the regiment a few weeks afterwards'. The paragraph is of the camps after the battle and the march to Morrisville, Elktown and Bristersburg of the first days of August. The given name is not printed in the passage. The line is the next commander of the regiment known after Major Hildebrandt, who was severely wounded (Hays's report prints no day; New York at Gettysburg puts the wound in the counter-attack of the brigade at the end of 2 July); who commanded it between 3 and 30 July is not stated. Inferred. as_of is 30 July 1863, the day the passage prints for the assignment ('on the 30th of July', the year from the running head '1863] The Pursuit to the Rappahannock'); how long he commanded is not stated ('a few weeks afterwards'). Read on the scan (p. 93, 300 dpi, note reading sb-us-2c-2d3d-0577-p93-woodall): the page breaks 'com-' and 'mand' at the end of a line, which the quote joins; the running head prints '1863] THE PURSUIT TO THE RAPPAHANNOCK.' and the folio 93.",
+   "as_of": "1863-07-30",
+   "as_of_basis": [
+    {
+     "day": "1863-07-30",
+     "offset": 187145,
+     "text": "on the 30th of July",
+     "context": {
+      "offset": 186324,
+      "text": "1863] THE PURSUIT TO THE RAPPAHANNOCK"
+     }
+    }
+   ],
+   "printed_page": 93
+  },
+  "first_readings": [
+   {
+    "id": "us-2c-2d3d:0577",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "The note names its source only as 'History of the First Delaware (Delaware Volunteers)' with no author or year, and basis is state_volume although the source (us-2c-2d3d:0002) is Seville's 1884 regimental history, which the 7 siblings from the same source carry as regimental_history. The quote, page 93, day 30 July and year (running head 1863]) are right on the scan.",
+    "proposed_correction": "Name the source in the note as 'Seville, History of the First Regiment, Delaware Volunteers (1884)' and, if the checker allows, basis regimental_history.",
+    "source_passage_evidence": "Seville p.93 (pdf 99, 300 dpi): 'Major Woodall was assigned to com-/mand the Thirty-ninth New York Volunteers (which was attached to the Third Brigade) on the 30th of July, but returned to the regiment a few weeks afterwards.'; running head '1863] THE PURSUIT TO THE RAPPAHANNOCK. 93'."
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0229",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0229",
+   "unit_id": "us-5c-1d-tilton-22ma",
+   "field": "arms",
+   "kit_field": "weapon",
+   "value": {
+    "weapons": [
+     {
+      "printed": "Enfield rifles",
+      "weapon_id": "p1853_enfield",
+      "share": "all",
+      "note": "the OCR reads \"rides\"; the arm with which the regiment was armed until Springfield rifles appeared in camp"
+     },
+     {
+      "printed": "Springfield rifles",
+      "weapon_id": "springfield_model_unspecified",
+      "share": null,
+      "note": "issued in place of the Enfields, which were boxed up on orders; the print says that every enlisted man soon had \"the rifle of his choice\", so the share of Springfield rifles is not stated; the model is not stated"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "source_id": "us-5c:0219",
+   "report_id": null,
+   "offset": 200540,
+   "quote": "The Enfield rides with which the regiment was armed never GO TWENTY-SECOND MASSACHUSETTS INFANTRY, gave full satisfaction, and it was good news to the rank and file when Springfield rifles appeared in camp, and orders were given to box up the Enfields. The order was obeyed with alacrity, and every enlisted man soon had the rifle of his choice",
+   "note": "Parker's history of the 22d Massachusetts (1887), pp. 59-60: the regiment first had Enfield rifles, then Springfield rifles in camp near Washington; the narrative around the passage is of the winter camp at Hall's Hill (1861-62), after the account of the bakehouse in 'the latter part of December' and before the account of the skirmish drill. The passage prints no date for the exchange of the Enfield rifles for Springfield rifles, and the line carries none. The quote begins on p. 59 (the last line of that page, 'The Enfield rides with which the regiment was armed never') and the running head of p. 60 stands inside it (the text layer prints 'GO TWENTY-SECOND MASSACHUSETTS INFANTRY', the folio 60 damaged to 'GO'); the head of p. 59 is printed in the layer before the passage ('SECOND SHARPSHOOTERS AND THIRD BATTERY. 59', some letters damaged, the folio intact). The pages are read on the scan (pdf pages 171 and 173, 300 dpi, note readings fp9fix-us-5c-0229-p59-enfield and fp9fix-us-5c-0229-p60-gave): the last line of p. 59 prints 'The Enfield rifles with which the regiment was armed never' (the text layer prints 'rides' for 'rifles') and p. 60, under its running head, goes on 'gave full satisfaction'.",
+   "printed_page": 59,
+   "printed_page_end": 60
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0229",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "The quote is the text layer's string, including the misread word 'rides' (print: 'rifles') and the layer's running-head fragment 'GO TWENTY-SECOND MASSACHUSETTS INFANTRY,' (the page prints the folio 60 and the head 'TWENTY-SECOND MASSACHUSETTS INFANTRY,' between 'never' and 'gave'). The note names both, but DEC-SCANAPPLYB-B-FIX-QUOTE held that naming a layer misprint in a note does not make the quote the print's text (laree/carrjdng/Infantiy were corrected with ocr_corrected + image block). Facts, page and value are right.",
+    "proposed_correction": "Optional: quote_mode ocr_corrected with image block for 'rifles' (and drop or mark the running-head words), as for us-2c-2d3d:0569.",
+    "source_passage_evidence": "Parker pp.59-60 (pdf 171, 173) viewed: last line of p.59 'The Enfield rifles with which the regiment was armed never'; p.60 'gave full satisfaction ... every enlisted man soon had the rifle of his choice'; layer prints 'rides' and the folio/running head inside the quote."
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0269",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0269",
+   "unit_id": "us-5c-1d-sweitzer-62pa",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "new Chasseur uniforms",
+      "item_id": null,
+      "share": "all",
+      "note": "the passage names the uniform as a whole, not a garment"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-12-21",
+   "source_id": "us-5c:0219",
+   "report_id": null,
+   "offset": 205820,
+   "quote": "Volunteers appeared for the first time in their new Chasseur uniforms, and were each presented with a stand oi colors.",
+   "note": "Parker (1887), of a review of the division in the winter of 1861-62 near Washington: \"The Sixty-second and Eighty-third Pennsylvania Volunteers appeared for the first time in their new Chasseur uniforms\" (a page heading of the book falls between \"Pennsylvania\" and \"Volunteers\" and is left out of the quote). The text prints \"Dec. 21, Porter's division ... were reviewed\" directly before the sentence; the year is not printed with the day and is read from the narrative (winter camp of 1861-62, Christmas 1861 described earlier, Secretary Cameron present), so the day is an inference and the line is inferred (the entries of Jan. 2 and Feb. 10 printed before it are out of order). Judson names the 83d's uniform \"that of the Chasseur de Vincennes\". The quoted passage does not name the unit by itself; the unit is read from the surrounding list or report heading, so the line is inferred. The text layer prints 'oi' for 'of' in 'a stand oi colors'; the page prints 'a stand of colors' (p. 62, read on the scan, pdf page 177, 300 dpi, note reading fp9fix-us-5c-0269-p62-stand); the quote keeps the layer's word.",
+   "printed_page": 62
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0269",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "The quote keeps the layer's 'oi' for the print's 'of' in 'a stand oi colors'; the note names it (page prints 'of'), but the lane-B precedent (DEC-SCANAPPLYB-B-FIX-QUOTE) is that a quote carrying a layer misprint of a plain word is corrected with ocr_corrected and an image block, not left with a note. Facts, day, page (62) and tier are right.",
+    "proposed_correction": "Quote 'a stand of colors' with quote_mode ocr_corrected and image block (pdf page 177), or accept the named layer word.",
+    "source_passage_evidence": "Parker p.62 (pdf 177) viewed at 300 dpi: 'Volunteers appeared for the first time in their new Chasseur uniforms, and were each presented with a stand of colors.' under head '62 TWENTY-SECOND MASSACHUSETTS INFANTRY,'; p.61 (pdf 176) is a faded ghost capture: 'Dec. 21, Porter's division ... The Sixty-second and Eighty-third Pennsylvania' (the layer reads Dec. 21, the digits are faint on the scan and not separately confirmed by eye)."
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0270",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0270",
+   "unit_id": "us-5c-1d-vincent-83pa",
+   "field": "dress",
+   "kit_field": "coat",
+   "value": {
+    "items": [
+     {
+      "printed": "new Chasseur uniforms",
+      "item_id": null,
+      "share": "all",
+      "note": "the passage names the uniform as a whole, not a garment"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1861-12-21",
+   "source_id": "us-5c:0219",
+   "report_id": null,
+   "offset": 205820,
+   "quote": "Volunteers appeared for the first time in their new Chasseur uniforms, and were each presented with a stand oi colors.",
+   "note": "Parker (1887), of a review of the division in the winter of 1861-62 near Washington: \"The Sixty-second and Eighty-third Pennsylvania Volunteers appeared for the first time in their new Chasseur uniforms\" (a page heading of the book falls between \"Pennsylvania\" and \"Volunteers\" and is left out of the quote). The text prints \"Dec. 21, Porter's division ... were reviewed\" directly before the sentence; the year is not printed with the day and is read from the narrative (winter camp of 1861-62, Christmas 1861 described earlier, Secretary Cameron present), so the day is an inference and the line is inferred (the entries of Jan. 2 and Feb. 10 printed before it are out of order). Judson names the 83d's uniform \"that of the Chasseur de Vincennes\". The text layer prints 'oi' for 'of' in 'a stand oi colors'; the page prints 'a stand of colors' (p. 62, read on the scan, pdf page 177, 300 dpi, note reading fp9fix-us-5c-0269-p62-stand); the quote keeps the layer's word.",
+   "anchor": [
+    {
+     "text": "The Sixty-second and Eighty-third Pennsylvania 1 0 2",
+     "offset": 205702
+    }
+   ],
+   "printed_page": 62
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0270",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "The quote keeps the layer's 'oi' for the print's 'of' in 'a stand oi colors'; the note names it (page prints 'of'), but the lane-B precedent (DEC-SCANAPPLYB-B-FIX-QUOTE) is that a quote carrying a layer misprint of a plain word is corrected with ocr_corrected and an image block, not left with a note. Facts, day, page (62) and tier are right.",
+    "proposed_correction": "Quote 'a stand of colors' with quote_mode ocr_corrected and image block (pdf page 177), or accept the named layer word.",
+    "source_passage_evidence": "Parker p.62 (pdf 177) viewed at 300 dpi: 'Volunteers appeared for the first time in their new Chasseur uniforms, and were each presented with a stand of colors.' under head '62 TWENTY-SECOND MASSACHUSETTS INFANTRY,'; p.61 (pdf 176) is a faded ghost capture: 'Dec. 21, Porter's division ... The Sixty-second and Eighty-third Pennsylvania' (the layer reads Dec. 21, the digits are faint on the scan and not separately confirmed by eye)."
+   }
+  ]
+ },
+ {
+  "id": "us-5c:0287",
+  "line": {
+   "type": "evidence",
+   "id": "us-5c:0287",
+   "unit_id": "us-5c-1d-tilton-22ma",
+   "field": "dress",
+   "kit_field": "pack_state",
+   "value": {
+    "items": [
+     {
+      "printed": "knapsacks with their precious load of sustaining food, thrown off by many men in the wet march of the morning of 30 April",
+      "item_id": null,
+      "share": "some"
+     }
+    ]
+   },
+   "basis": "regimental_history",
+   "tier": "inferred",
+   "as_of": "1863-04-30",
+   "source_id": "us-5c:0219",
+   "report_id": null,
+   "printed_page": 286,
+   "offset": 776541,
+   "quote": "Many who had clung to knapsacks with their precious load of sustaining food, now began to chafe and nurse in their distress and exhaustion incident to wet clothes and soaked blankets, threw them off",
+   "note": "History of the Twenty-second Massachusetts: in the rain-soaked march of 30 April (the start of the Chancellorsville campaign, 1863) many men who had clung to their knapsacks 'with their precious load of sustaining food' threw them off, 'and the hurrying column stumbling over them soon sunk them deep in the liquid wallow-holes.' The sentences go on from the account of the night's rain (ponchos not pitched, blankets soaked); the history is of the regiment, and the column in which it was mixed up with others is not named, so the share is 'some' and the line is inferred. The date is two months before the campaign of Gettysburg. The text layer prints 'nurse' where the page prints 'curse' ('began to chafe and curse in their distress'); the page is p. 286 of Parker, read on the scan (pdf page 645, 300 dpi, note reading fp9fix-us-5c-0287-p286-curse); the quote keeps the layer's word.",
+   "anchor": [
+    {
+     "text": "Early in the morning of the 30th of April we were astir",
+     "offset": 776331
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-5c:0287",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "The quote keeps the layer's 'nurse' where the print (p.286, pdf 645) reads 'chafe and curse'; the note names it, but a changed content word inside a quotation is the family DEC-SCANAPPLYB-B-FIX-QUOTE treated as a quote defect (correct with ocr_corrected + image block). Day (30th of April), page 286, tier and value are right on the scan.",
+    "proposed_correction": "Quote 'now began to chafe and curse in their distress' with quote_mode ocr_corrected and image block (pdf page 645), or keep the named layer word by owner/second-reader decision.",
+    "source_passage_evidence": "Parker p.286 (pdf 645): 'Early in the morning of the 30th of April we were astir ... Many who had clung to knapsacks with their precious load of sustaining food, now began to chafe and curse in their distress and exhaustion incident to wet clothes and soaked blankets, threw them off'."
+   }
+  ]
+ },
+ {
+  "id": "us-cav:0278",
+  "line": {
+   "type": "evidence",
+   "id": "us-cav:0278",
+   "unit_id": "us-cav-1d-merritt-2us",
+   "field": "strength",
+   "value": {
+    "low": 225,
+    "high": 225,
+    "men": "not_stated",
+    "scope": "regiment, the men engaged at Beverly Ford",
+    "text_figure": "Out of 225 men who were engaged"
+   },
+   "basis": "taken_into_action",
+   "tier": "inferred",
+   "as_of": "1863-06-09",
+   "source_id": "us-cav:0009",
+   "report_id": null,
+   "printed_page": 290,
+   "offset": 919949,
+   "quote": "Out of 225 men who were engaged, 68 were killed and wounded ; 73 horses killed and y/ounded.",
+   "note": "Rodenbough, From Everglade to Canon with the Second Dragoons (1875), p. 290 (the held scan read at 300 dpi, note readings fp10sbh-us-cav-0278-p290-head, fp10sbh-us-cav-0278-p290-text, fp10sbh-us-cav-0278-p290-dateline and fp10sbh-us-cav-0278-p290-footnote6), the chapter of Merritt's recollections of Beverly Ford: the text says that of the men of the regiment about one-third of the total were killed or wounded during the battle and that in some squadrons nearly half the horses were killed or wounded; its footnote 6 gives the figures: 'Out of 225 men who were engaged, 68 were killed and wounded; 73 horses killed and wounded.' The dispatch of General Lee that the author quotes stands in footnote 5 of the same page, dated 'CULPEPER, June 9, 1863.' (the text layer prints 1S63; the page prints 1863). The printed page 290 is the folio of the running head of the page image ('290 FIFTH PERIOD [1863] WAR OF \"THE REBELLION.\"', in capitals and small capitals; the layer prints it in capitals and lower case); footnotes 5 and 6 stand at the foot of that page. Inferred (a regimental history, ten years after the war and twelve after the battle). The figures 225, 68 and 73 and the day are read on the page image (the print sets a space before the semicolon, as the layer does). The text layer prints \"y/ounded\" for the last word of the footnote, which the page prints as 'wounded' with a speck below the first letter; the quote keeps the layer's word (the difference is in a plain word, not a digit, ordinal or name).",
+   "anchor": [
+    {
+     "text": "Of the men of the regiment, about one-third of the total were killed",
+     "offset": 918255
+    },
+    {
+     "text": "Recollections\u2014 Beverly Ford.",
+     "offset": 920072
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-06-09",
+     "offset": 918652,
+     "text": "CULPEPER, June 9, 1S63.",
+     "context": {
+      "offset": 916667,
+      "text": "Fifth Period [1863] War of"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-cav:0278",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "The quote ends in the text layer's non-word 'y/ounded' (the page, p.290 footnote 6, prints 'wounded'); the note names it and says the quote keeps the layer's word. Same family as DEC-SCANAPPLYB-B-FIX-QUOTE (laree/carrjdng/Infantiy were corrected to the print with ocr_corrected + image block). Figures 225, 68, 73, day 9 June 1863, page 290 and value are right.",
+    "proposed_correction": "Quote 'wounded.' with quote_mode ocr_corrected and an image block (pdf page 314), or accept the named layer word by decision.",
+    "source_passage_evidence": "Rodenbough p.290 (pdf 314) 300 dpi: footnote 6 'Out of 225 men who were engaged, 68 were killed and wounded ; 73 horses killed and wounded.'; dispatch 'CULPEPER, June 9, 1863.' in footnote 5; running head 290 FIFTH PERIOD [1863] WAR OF THE REBELLION. The layer's 'y/ounded' is the page's 'wounded'."
+   }
+  ]
+ },
+ {
+  "id": "us-cav:0279",
+  "line": {
+   "type": "evidence",
+   "id": "us-cav:0279",
+   "unit_id": "us-cav-1d-merritt-2us",
+   "field": "casualties",
+   "value": {
+    "killed": {},
+    "wounded": {},
+    "missing": {},
+    "total": 68,
+    "period": "1863-06-09",
+    "scope": "regiment at Beverly Ford",
+    "combined": [
+     {
+      "kinds": [
+       "killed",
+       "wounded"
+      ],
+      "total": 68
+     }
+    ]
+   },
+   "basis": "report_statement",
+   "tier": "inferred",
+   "as_of": "1863-06-09",
+   "source_id": "us-cav:0009",
+   "report_id": null,
+   "printed_page": 290,
+   "offset": 919949,
+   "quote": "Out of 225 men who were engaged, 68 were killed and wounded ; 73 horses killed and y/ounded.",
+   "note": "Rodenbough, From Everglade to Canon with the Second Dragoons (1875), p. 290 (the held scan read at 300 dpi, note readings fp10sbh-us-cav-0278-p290-head, fp10sbh-us-cav-0278-p290-text, fp10sbh-us-cav-0278-p290-dateline and fp10sbh-us-cav-0278-p290-footnote6), the chapter of Merritt's recollections of Beverly Ford: the text says that of the men of the regiment about one-third of the total were killed or wounded during the battle and that in some squadrons nearly half the horses were killed or wounded; its footnote 6 gives the figures: 'Out of 225 men who were engaged, 68 were killed and wounded; 73 horses killed and wounded.' The dispatch of General Lee that the author quotes stands in footnote 5 of the same page, dated 'CULPEPER, June 9, 1863.' (the text layer prints 1S63; the page prints 1863). The printed page 290 is the folio of the running head of the page image ('290 FIFTH PERIOD [1863] WAR OF \"THE REBELLION.\"', in capitals and small capitals; the layer prints it in capitals and lower case); footnotes 5 and 6 stand at the foot of that page. Inferred (a regimental history, ten years after the war and twelve after the battle). The figures 225 and 68 and the day are read on the page image. The footnote gives killed and wounded together. The text layer prints \"y/ounded\" for the last word of the footnote, which the page prints as 'wounded' with a speck below the first letter; the quote keeps the layer's word (a plain word, not a digit, ordinal or name).",
+   "anchor": [
+    {
+     "text": "Of the men of the regiment, about one-third of the total were killed",
+     "offset": 918255
+    },
+    {
+     "text": "Recollections\u2014 Beverly Ford.",
+     "offset": 920072
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-06-09",
+     "offset": 918652,
+     "text": "CULPEPER, June 9, 1S63.",
+     "context": {
+      "offset": 916667,
+      "text": "Fifth Period [1863] War of"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-cav:0279",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "The quote ends in the text layer's non-word 'y/ounded' (the page, p.290 footnote 6, prints 'wounded'); the note names it and says the quote keeps the layer's word. Same family as DEC-SCANAPPLYB-B-FIX-QUOTE (laree/carrjdng/Infantiy were corrected to the print with ocr_corrected + image block). Figures 225, 68, 73, day 9 June 1863, page 290 and value are right.",
+    "proposed_correction": "Quote 'wounded.' with quote_mode ocr_corrected and an image block (pdf page 314), or accept the named layer word by decision.",
+    "source_passage_evidence": "Rodenbough p.290 (pdf 314) 300 dpi: footnote 6 'Out of 225 men who were engaged, 68 were killed and wounded ; 73 horses killed and wounded.'; dispatch 'CULPEPER, June 9, 1863.' in footnote 5; running head 290 FIFTH PERIOD [1863] WAR OF THE REBELLION. The layer's 'y/ounded' is the page's 'wounded'."
+   }
+  ]
+ },
+ {
+  "id": "us-cav:0280",
+  "line": {
+   "type": "evidence",
+   "id": "us-cav:0280",
+   "unit_id": "us-cav-1d-merritt-2us",
+   "field": "horses",
+   "value": {
+    "lost": 73,
+    "note": "horses killed and wounded together, at Beverly Ford"
+   },
+   "basis": "report_text",
+   "tier": "inferred",
+   "as_of": "1863-06-09",
+   "source_id": "us-cav:0009",
+   "report_id": null,
+   "printed_page": 290,
+   "offset": 919949,
+   "quote": "Out of 225 men who were engaged, 68 were killed and wounded ; 73 horses killed and y/ounded.",
+   "note": "Rodenbough, From Everglade to Canon with the Second Dragoons (1875), p. 290 (the held scan read at 300 dpi, note readings fp10sbh-us-cav-0278-p290-head, fp10sbh-us-cav-0278-p290-text, fp10sbh-us-cav-0278-p290-dateline and fp10sbh-us-cav-0278-p290-footnote6), the chapter of Merritt's recollections of Beverly Ford: the text says that of the men of the regiment about one-third of the total were killed or wounded during the battle and that in some squadrons nearly half the horses were killed or wounded; its footnote 6 gives the figures: 'Out of 225 men who were engaged, 68 were killed and wounded; 73 horses killed and wounded.' The dispatch of General Lee that the author quotes stands in footnote 5 of the same page, dated 'CULPEPER, June 9, 1863.' (the text layer prints 1S63; the page prints 1863). The printed page 290 is the folio of the running head of the page image ('290 FIFTH PERIOD [1863] WAR OF \"THE REBELLION.\"', in capitals and small capitals; the layer prints it in capitals and lower case); footnotes 5 and 6 stand at the foot of that page. Inferred (a regimental history, ten years after the war and twelve after the battle). The figure 73 is read on the page image. The text layer prints \"y/ounded\" for the last word of the footnote, which the page prints as 'wounded' with a speck below the first letter; the quote keeps the layer's word (a plain word, not a digit, ordinal or name). The footnote gives horses killed and wounded together; the line carries the 73 as lost.",
+   "anchor": [
+    {
+     "text": "Of the men of the regiment, about one-third of the total were killed",
+     "offset": 918255
+    },
+    {
+     "text": "Recollections\u2014 Beverly Ford.",
+     "offset": 920072
+    }
+   ],
+   "as_of_basis": [
+    {
+     "day": "1863-06-09",
+     "offset": 918652,
+     "text": "CULPEPER, June 9, 1S63.",
+     "context": {
+      "offset": 916667,
+      "text": "Fifth Period [1863] War of"
+     }
+    }
+   ]
+  },
+  "first_readings": [
+   {
+    "id": "us-cav:0280",
+    "sample": "chg",
+    "verdict": "borderline",
+    "class": "fidelity",
+    "what_is_wrong": "The quote ends in the text layer's non-word 'y/ounded' (the page, p.290 footnote 6, prints 'wounded'); the note names it and says the quote keeps the layer's word. Same family as DEC-SCANAPPLYB-B-FIX-QUOTE (laree/carrjdng/Infantiy were corrected to the print with ocr_corrected + image block). Figures 225, 68, 73, day 9 June 1863, page 290 and value are right.",
+    "proposed_correction": "Quote 'wounded.' with quote_mode ocr_corrected and an image block (pdf page 314), or accept the named layer word by decision.",
+    "source_passage_evidence": "Rodenbough p.290 (pdf 314) 300 dpi: footnote 6 'Out of 225 men who were engaged, 68 were killed and wounded ; 73 horses killed and wounded.'; dispatch 'CULPEPER, June 9, 1863.' in footnote 5; running head 290 FIFTH PERIOD [1863] WAR OF THE REBELLION. The layer's 'y/ounded' is the page's 'wounded'."
+   }
+  ]
+ }
+]
