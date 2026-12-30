@@ -3,7 +3,7 @@
 The gate's own fixtures (test_q03.py) prove the rule; this file proves what the shipped data says. A vehicle type passes only with a valid_from, a valid_to and the army it
 served; K6 allows (a) a type documented for the Union only to be drawn for the Confederate army MARKED INFERRED and never documented, and (b) an open end that no source gives
 MARKED plausible-procedural. The limber and the caisson are in the printed Union manual (FIELDART-1863, approved 6 March 1860, printed 1863: ART-FA-07, 09, 55, 71, 72, 80); the
-battery wagon and the forge rest only on forum quotes, so no window is written for them (Law cl.4) and they stay FAIL.
+battery wagon and the forge had only forum quotes: their window now comes from dated passages of the held Official Records (Ser. III vol. 2, 27 May 1862) and the Southern Historical Society Papers (vol. 12), DEC-RECON-EXISTENCE-1.
 
     python3 -m unittest discover -s tests/governance/gates -p 'test_q03_vehicle_records.py' -v"""
 import json
@@ -62,14 +62,24 @@ class VehicleRecords(unittest.TestCase):
             for army in ('union', 'confederate'):
                 self.assertEqual(out['Q03/Q03.7/%s/%s' % (kind, army)][0], 'PASS', (kind, army, out['Q03/Q03.7/%s/%s' % (kind, army)][1]))
 
-    def test_the_battery_wagon_and_the_forge_stay_open_no_window_without_a_non_lead_source(self):
+    def test_the_battery_wagon_and_the_forge_have_a_window_from_dated_passages_marked_by_tier(self):
+        """DEC-RECON-EXISTENCE-1: the window of the two types comes from the passages of GOVERNANCE/recon_existence/evidence.json (each re-found in the held text), not from the weak PDF sources."""
         out = run()
-        for kind in ('wagon', 'forge'):
+        ev = json.load(open(os.path.join(BT, 'GOVERNANCE', 'recon_existence', 'evidence.json'), encoding='utf-8'))['evidence']
+        for kind, k in (('wagon', 'battery_wagon'), ('forge', 'forge')):
             for army in ('union', 'confederate'):
-                self.assertEqual(out['Q03/Q03.7/%s/%s' % (kind, army)][0], 'FAIL', (kind, army))
-        for k in ('battery_wagon', 'forge'):
+                self.assertEqual(out['Q03/Q03.7/%s/%s' % (kind, army)][0], 'PASS', (kind, army, out['Q03/Q03.7/%s/%s' % (kind, army)][1]))
             v = TRAIN['vehicles'][k]
-            self.assertFalse(v.get('valid_from') or v.get('valid_to'), k)
+            self.assertEqual(v['valid_from'], '1862-05-27', k)
+            self.assertEqual(v['valid_from_tier'], 'documented', k)
+            self.assertEqual(v['valid_to'], 'open', k)
+            self.assertEqual(v['valid_to_tier'], 'plausible-procedural', k)
+            self.assertEqual(v['army_basis']['union']['tier'], 'documented', k)
+            self.assertEqual(v['army_basis']['confederate']['tier'], 'inferred', k)           # the Confederate use rests on a retrospective passage of 1884
+            self.assertEqual(v['tier'], 'inferred', k)                                         # the record tier is never promoted
+            for army in ('union', 'confederate'):
+                for e in v['army_basis'][army]['evidence']:
+                    self.assertTrue(ev[e]['verified'], e)
 
     def test_the_window_is_the_manual_date_the_open_end_is_marked_and_the_confederate_use_is_inferred(self):
         for k in ('limber', 'caisson'):
