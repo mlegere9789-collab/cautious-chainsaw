@@ -11,7 +11,18 @@
   "skin_palette": "world(bone) * inverseBind(bone); inverseBind = translate(-head)",
   "euler": "intrinsic XYZ degrees; positive X swings a downward-pointing limb backward (knee flexion x in [0,150], elbow flexion x in [-145,0], hip flexion negative); positive Z swings a downward limb toward +x (left abduction +z)",
   "limits": "per-bone ranges relative to rest for the G6 joint-limit gate; null = fixed or not limited; the _R bone has the y/z ranges mirrored",
-  "tier": "plausible-procedural (rig layout and limit ranges are authored for this project; the limit magnitudes are common anatomical ranges quoted from memory, not from a source read in this task: TIERS.json F-RIG-LIMITS)"
+  "tier": "plausible-procedural (rig layout and limit ranges are authored for this project; the limit magnitudes are common anatomical ranges quoted from memory, not from a source read in this task: TIERS.json F-RIG-LIMITS)",
+  "procedural": {
+   "generator": "docs/battle-theatre/app/data/figures3d/skeleton.json: authored for this project (the rig layout and the per-bone limit ranges of figures3d/skeleton.json, source module src/figures3d/skeleton.mjs)",
+   "seed": "no random draw: a fixed value written in this file (nothing is drawn per run)",
+   "distribution": "none applies: one fixed range per bone (limits) and one fixed layout",
+   "documented_context": "the record's own tier note: the limit magnitudes are \"common anatomical ranges quoted from memory, not from a source read in this task\" (TIERS.json F-RIG-LIMITS); no source is claimed",
+   "substitute": "the ranges are a plausibility gate of the joints (G6), not a measurement of any soldier",
+   "recorded_by": "DEC-RECON-Q02Q19-1"
+  },
+  "register": [
+   "EG-RECON-Q02Q19-1"
+  ]
  },
  "human": {
   "bones": [

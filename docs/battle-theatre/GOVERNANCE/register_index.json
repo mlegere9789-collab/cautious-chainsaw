@@ -29139,6 +29139,50 @@
   "source_file": "tools/bt/register_recon_strengths.py"
  },
  {
+  "id": "EG-RECON-Q02Q19-1",
+  "title": "Values authored or rule-built for this project that no held source prints: the way each was made is stated on the record (procedural block)",
+  "rids": [
+   "R13",
+   "R17"
+  ],
+  "cat": "evidence missing (reconstructed)",
+  "desc": "Members tier plausible-procedural of the figure skeleton (rig conventions), the effects register (smoke, fire timing, muzzle flash, fuse trails, carcass and camp fires), the artillery train (guns per battery where no count is stated), the sibling roads of approach and the ground of the terrain model carry no source id; Q02.5 asks for the procedural block (generator, seed, distribution, documented context, substitute) and an open register entry.",
+  "why": "No source held prints these values: the skeleton limits are \"common anatomical ranges quoted from memory\" (its own tier note), the smoke, flame and flash parameters are the project's own estimates (FX-G06, FX-G11), the guns per battery where no count is stated are the PDF default, the roads are the sibling rule's reading, the ground is the modern landscape.",
+  "searched": "2026-12-30 No new source search. The statements are copied from the records' own basis, note, rule and tier fields (each block names the field); the earlier searches are those of the entries named in each block (EG-FX-G06, -G08, -G10 to -G15, EG-0070, EG-0956, EG-0027).",
+  "subst": "Each value stays as it was, marked plausible-procedural; the block says how it was made and what documented context it rests on.",
+  "recon": "The records' own rules, stated: no number is added, no source is claimed. Where a value rests on an ordinary technical range or a PDF default, the block says that and nothing more.",
+  "tier": "plausible-procedural",
+  "competing": "-",
+  "marking": "The tier pill of the member; the register entry named in the block; the gap markers of the effects register (scene-marks).",
+  "impact": "none: the values drawn are unchanged; only the statement of how each was made is added to the record.",
+  "owner_q": "none (work continues); the owner may supply a printed source for any value, which lifts it from this entry.",
+  "rec": "Keep the marked reconstruction until a printed source for the value is read; never read it as history.",
+  "status": "open",
+  "source_file": "tools/bt/recon_q02q19.py"
+ },
+ {
+  "id": "EG-RECON-Q02Q19-2",
+  "title": "Windows and stage shares of the works and hospitals, and the begin times of three works, that rest on a stated rule, not on a printed time: procedural block and reasoning written from the record",
+  "rids": [
+   "R06",
+   "R10"
+  ],
+  "cat": "evidence missing (reconstructed)",
+  "desc": "The closing and setup windows of hospital sites H-12, H-16, H-18, H-19, H-21 (rule RX-HOSPITAL, DEC-RECON-EXISTENCE-1), the five assumptions and the stage-share procedure of the works (works_stages.json) and the begin times of E-02, E-12, E-14 are inferred or plausible-procedural; Q02.2/Q02.5 want a stated method.",
+  "why": "The held medical sources print no site-level closing (EG-RX-07) and no source gives the stage split of a work, the offsets of the regiments, the thickness or the tool mix.",
+  "searched": "2026-12-30 No new search; the entries EG-RX-07 (hospital windows) and the preamble of works_stages.json (the notes give no thickness, no head-log dimension, no per-regiment work times) are the earlier searches.",
+  "subst": "The window or share stays as written, marked plausible-procedural; the shares are the seeded deterministic split of the file (sha256 of seed and work id), the windows are the bounds of the printed windows.",
+  "recon": "Each begin time of E-02, E-12, E-14 is the printed phrase's own range (the member's earliest and latest); the reasoning says so and adds no premise claim: the premises are not ledger claims, so Q02.4 stays open for these three.",
+  "tier": "plausible-procedural",
+  "competing": "-",
+  "marking": "Tier pill and the object card line of the work or hospital; the reconstruction block of the hospital window.",
+  "impact": "none: the values drawn are unchanged; only the statement of how each was made is added to the record.",
+  "owner_q": "none (work continues).",
+  "rec": "Keep the marked reconstruction until a printed source for the value is read; never read it as history.",
+  "status": "open",
+  "source_file": "tools/bt/recon_q02q19.py"
+ },
+ {
   "id": "EG-RECON-Q14-1",
   "title": "Specifications of 24 weapons the product fires that no held source prints: drawn as a named class with the parameters of a modelled stand-in row",
   "rids": [
