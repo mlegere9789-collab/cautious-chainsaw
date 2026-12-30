@@ -70,7 +70,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
       const b = sv.bound, own = k > 1 ? mem.reduce((t, id) => t + (priorDrawn.get(id) || 0), 0) : prior.drawn, whole = b.kind === 'upper' ? Math.max(b.low ?? 0, Math.min(own, b.value)) : Math.max(own, b.value), clamped = sh(whole);
       strengths.set(u.id, { ...prior, drawn: clamped, ...(entryRec ? { shared_entry: { ...(prior.shared_entry || {}), ...entryRec, share: clamped } } : {}), basis: `${prior.basis} ${sv.basis}`, shares_replaced: prior.drawn, selection_status: 'bound_only', selection_note: sv.note, bound: b, alternatives: sv.alternatives, flag: 'bound_only' });
     } else if (sv.status === 'reconstructed') {
-      // DEC-RECON-STRENGTHS-1: no report prints this unit's strength; the range is computed from the strengths of its peers and capped by the total of its formation (tools/bt/oob_reconstruct.py). Tier plausible-procedural,
+      // DEC-RECON-STRENGTHS-1: no report prints this unit's strength; the range is computed from the strengths of its peers and capped by the total of its formation (see the register entry EG-RECON-STR-1). Tier plausible-procedural,
       // never documented, drawn at the top of the range like every range (contract strengthDrawn); the procedural share it replaces is kept on the record (shares_replaced) so the pools still add up as before.
       adoptedIds.add(u.id);
       strengths.set(u.id, { min: sv.min, max: sv.max, drawn: sv.max, kind: 'reconstructed', basis: sv.basis, tier: 'plausible-procedural', sources: sv.sources.slice(), weak_source: true, pool_owner: prior.pool_owner, shares_replaced: prior.drawn,

@@ -37,7 +37,7 @@ CLASS = {
     'other_revolvers_gap': ('percussion revolver', 'colt_army_1860', 'a gap row for revolvers other than those held; drawn as the class, no pattern claimed'),
     'revolving_and_other_breechloaders_gap': ('breech-loading carbine', 'sharps_carbine', 'a gap row for other breech-loaders; drawn as the class, no pattern claimed'),
     'sharps_unspecified_pattern': ('breech-loading long arm (Sharps)', 'sharps_rifle_m1859', 'the plan says "Sharps" without rifle or carbine; the rifle is drawn, the carbine is the alternative (G1)'),
-    'springfield_model_unspecified': ('muzzle-loading rifle-musket (Springfield)', 'm1861_springfield', 'a source says "Springfield" without a model; the 1861 model is the stand-in, no model claimed (G1)'),
+    'springfield_model_unspecified': ('muzzle-loading rifle-musket (Springfield)', 'm1861_springfield', 'a source says "Springfield" without a pattern year; the 1861 pattern is the stand-in, no pattern year claimed (G1)'),
     'smoothbore_69_musket_unspecified': ('smoothbore musket (.69)', 'm1842_smoothbore', 'a source says a .69 smoothbore musket without a pattern (G1, G2)'),
     'scoped_target_rifle': ('muzzle-loading rifle-musket', 'p1853_enfield', 'a placeholder for a scoped target rifle; drawn as the rifle class, no maker claimed (G13)'),
     'field_finds_any_arm': ('any arm picked up on the field', 'm1861_springfield', 'a placeholder for an arm taken from the field; drawn as the common rifle-musket class, no pattern claimed'),

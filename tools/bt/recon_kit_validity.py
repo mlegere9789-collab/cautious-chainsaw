@@ -3,7 +3,7 @@
     python3 -I tools/bt/recon_kit_validity.py [--apply] [--check] [--root DIR]
 
 Rule RX-KIT (deterministic; the window is a BOUND, never a measurement, and no item is called documented by it):
-  valid_from  the earliest model or pattern year that the item's own label names (M1858, P1853, "1858 McDowell pattern", "Colt Army 1860"; with several years the earliest), as YYYY-01-01 ("not before the year it is designated");
+  valid_from  the earliest pattern or designation year that the item's own label names (M1858, P1853, "1858 McDowell pattern", "Colt Army 1860"; with several years the earliest), as YYYY-01-01 ("not before the year it is designated");
               an item whose own printed text says it was not in issue until a later date takes that date (m1863_rifle_musket: "received it only in spring 1864" -> 1864-01-01);
               an item whose label names no year: 1861-04-12, the first day of the war (the kit holds the equipment of the armies of 1861-65; nothing earlier is claimed and nothing later is excluded).
   valid_to    "open": no held source ends the use of any item inside the scene (26 June to 20 November 1863), as for the limber and the caisson (DEC-DELEG-K K6).
@@ -27,7 +27,7 @@ def window(key, rec):
     yrs = [int(x) for t in RX.findall(rec.get('label') or '') for x in t if x]
     if yrs:
         y = min(yrs)
-        return '%d-01-01' % y, 'inferred', 'the earliest model or pattern year that the item\'s label names (%s): not before the year it is designated' % ', '.join(str(v) for v in sorted(set(yrs)))
+        return '%d-01-01' % y, 'inferred', 'the earliest pattern or designation year that the item\'s label names (%s): not before the year it is designated' % ', '.join(str(v) for v in sorted(set(yrs)))
     return WAR_START, 'plausible-procedural', 'no year in the item\'s label: bounded only by the first day of the war (12 April 1861); no source dates the item itself'
 
 
