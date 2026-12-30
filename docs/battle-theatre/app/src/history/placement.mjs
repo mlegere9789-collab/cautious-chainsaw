@@ -267,6 +267,7 @@ export class Placement {
       if (!e.window || isoToMin(e.window.from) == null || isoToMin(e.window.to) == null || !(isoToMin(e.window.from) <= tm && tm <= isoToMin(e.window.to))) bad.push(`${me}: the time ${e.t} is not inside its window ${JSON.stringify(e.window)}`);
       if (e.depart && !(isoToMin(e.depart) < tm)) bad.push(`${me}: departure ${e.depart} is not before ${e.t}`);
       if (e.step_off && (!e.depart || !e.conflict)) bad.push(`${me}: a step-off stop names its clock (depart) and the conflict that bounds it`);
+      if (e.heading_deg != null && (!(e.heading_deg >= 0 && e.heading_deg < 360) || !e.heading_basis || String(e.heading_basis).length < 40)) bad.push(`${me}: heading_deg is a bearing from 0 to under 360 and names its basis (heading_basis, at least a sentence)`);   // DEC-GROUND-EXTEND-1: a fixed heading, so that the unit's slot does not depend on the road it came by (a road conflict would otherwise move the slots of the other units that stand at the same field)
       if (e.echelon_back_m != null) {
         const pe = this.gaz.resolve(e.place), cap = pe ? 0.9 * pe.sigma_m : 0;
         if (!(e.echelon_back_m > 0) || !(e.echelon_back_m <= cap + 1e-9)) bad.push(`${me}: echelon_back_m ${e.echelon_back_m} is not inside 90 percent of the place's uncertainty (${cap.toFixed(1)} m)`);
@@ -525,7 +526,7 @@ export function planTracks({ leaves, placement, gaz, box, unitById, dayPos = nul
     if (prev > 0) from = slotOf.get(`${stopsOf.get(L0.id)[prev - 1].id}|${L0.id}`)?.slot || from; else if (p0.line) from = pointAt(p0.line, Math.min(lineLength(p0.line), nearestOnLine(p0.line, place.center).s));
     let target = place.center;
     if (place.line) { target = nearestOnLine(place.line, from).point; }
-    const prevHd = prev > 0 ? slotOf.get(`${stopsOf.get(L0.id)[prev - 1].id}|${L0.id}`)?.headingDeg : 0, hd0 = distM(from, target) > 30 ? bearingDegLL(from, target) : (prevHd || tangentDeg(p0.line, target)), fto = e.face_to ? gaz.resolve(e.face_to) : null, hd = fto ? bearingDegLL(place.center, fto.center) : hd0, pack = packGroup({ target: echelonTarget(e, target, hd), sigma: place.sigma_m, hd, ls, abreast: !!e.abreast });      // round 12: a reconstructed first line faces the line it will advance to, its regiments abreast
+    const prevHd = prev > 0 ? slotOf.get(`${stopsOf.get(L0.id)[prev - 1].id}|${L0.id}`)?.headingDeg : 0, hd0 = distM(from, target) > 30 ? bearingDegLL(from, target) : (prevHd || tangentDeg(p0.line, target)), fto = e.face_to ? gaz.resolve(e.face_to) : null, hd = fto ? bearingDegLL(place.center, fto.center) : (e.recon && Number.isFinite(e.heading_deg) ? e.heading_deg : hd0), pack = packGroup({ target: echelonTarget(e, target, hd), sigma: place.sigma_m, hd, ls, abreast: !!e.abreast });      // round 12: a reconstructed first line faces the line it will advance to, its regiments abreast
     for (const l of ls) { const v = pack.get(l.id); slotOf.set(`${poId}|${l.id}`, { slot: v.slot, headingDeg: hd, center: place.center, sigma: place.sigma_m, row: v.row, col: v.col }); }
     // the window in which the group can stand here: from the ledger time to the next printed stop of any of its units (open at the end)
     let w0 = Infinity, w1 = -Infinity;

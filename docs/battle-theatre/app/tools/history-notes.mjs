@@ -1,7 +1,7 @@
 // Writes app/HISTORY-LAYER-NOTES.md from the layer and the data, so every count and list in it is computed, not typed.   node docs/battle-theatre/app/tools/history-notes.mjs
 // tests/history.test.mjs checks that the file on disk equals what this script writes now (run the script after any change to the layer or its data).
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import { report, loadRawFromDisk } from './history-report.mjs';
+import { report, loadRawFromDisk, terrainMeta } from './history-report.mjs';
 import { fmtShort } from '../src/clock.mjs';
 import { claimsNotes } from './claims-report.mjs';
 import { daposNotes } from './daypos-report.mjs';
@@ -164,7 +164,7 @@ export function notesText(rawIn = loadRawFromDisk()) {
   P('');
   P('**Candidate not adopted, for the owner (Benner\'s Hill):** the D. Benner owner-label building symbols of the Warren sheet (`STR-MAPSYM-0100` to `0106` in `docs/basemap1863/features/structures/structures.geojson`, marked unreviewed) lie where the hill is, but they name the farm, not the hill; no repository feature carries the name “Benner\'s Hill”. Two clauses (cs-2c key positions, cs-2c-johnson key positions) wait on this.');
   P('');
-  P(`Places that resolve but lie outside the loaded ground (6.2 x 6.1 km): ${r.places_outside_loaded_ground.join(', ')}. A unit sent there is moved to its place and is simply not on screen.`);
+  P(`Places that resolve but lie outside the loaded ground (${(terrainMeta().meta.widthM / 1000).toFixed(1)} x ${(terrainMeta().meta.heightM / 1000).toFixed(1)} km; 6.2 x 6.1 km before DEC-GROUND-EXTEND-1): ${r.places_outside_loaded_ground.join(', ')}. A unit sent there is moved to its place and is simply not on screen.`);
   P('');
   P('## Defects and findings');
   P('');

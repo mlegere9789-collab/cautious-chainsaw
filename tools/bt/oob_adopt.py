@@ -399,6 +399,16 @@ def source_registry(units, sources_doc):
     return out
 
 
+PRESENT_LEAF_LEVELS = ('regiment', 'battalion', 'battery', 'company', 'artillery_battalion')
+ON_FIELD = ('on_field', 'partly_on_field')
+
+
+def present_part(u, by):
+    """DEC-GROUND-EXTEND-1 (EG-RECON-ARRIVALS-2-08), the same rule as app/src/history/strength.mjs `presentPart`: a regiment or battery that is on the field or partly on it and whose sub-units are all off the field is itself the leaf that carries the strength."""
+    kids = u.get('children') or []
+    return bool(kids) and u.get('level') in PRESENT_LEAF_LEVELS and u.get('status') in ON_FIELD and all(c in by and by[c].get('status') not in ON_FIELD for c in kids)
+
+
 def apply(units, table=None, table_path=TABLE, sources_path=SOURCES, evidence=None):
     """Adds `commanders_verified` and `strength_verified` to the unit records in place; returns a summary dict (also stored by the builder in units.json meta)."""
     for u in units:
@@ -419,6 +429,7 @@ def apply(units, table=None, table_path=TABLE, sources_path=SOURCES, evidence=No
     tu = table['units']
     evidence = evidence if evidence is not None else load_evidence()
     cnt = {'commanders': 0, 'strength_adopted': 0, 'strength_conflict': 0, 'strength_bound_only': 0, 'strength_no_eligible_figure': 0, 'strength_no_documented_range': 0, 'strength_adopted_inferred': 0, 'strength_bound_only_inferred': 0, 'commanders_inferred_only': 0}
+    by_unit = {x['id']: x for x in units}
     for u in units:
         t = tu.get(u['id'])
         if not t:
@@ -436,7 +447,7 @@ def apply(units, table=None, table_path=TABLE, sources_path=SOURCES, evidence=No
             u['strength_conflict'] = {'status': 'conflict', 'alternatives': _alternatives(t, candidates(t, evidence, ('documented', 'inferred'))), 'selectable': conflict_choices(t, evidence), 'default': None,
                                       'note': 'the table holds a conflict set for this formation: every alternative is carried as a selectable scenario and none is the default; the figure carried stays the one the PDF prints (or none) until the owner decides'}
             cnt['strength_conflict_formation'] = cnt.get('strength_conflict_formation', 0) + 1
-        if not u.get('children'):
+        if not u.get('children') or present_part(u, by_unit):
             s = strength_record(t, srcs, evidence)
             if s:
                 u['strength_verified'] = s

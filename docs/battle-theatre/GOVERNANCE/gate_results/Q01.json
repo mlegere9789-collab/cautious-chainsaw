@@ -1,32 +1,32 @@
 {
  "command": "python3 tools/bt/gates/q01_oob.py",
  "counts": {
-  "BLOCKED-INPUT": 439,
+  "BLOCKED-INPUT": 440,
   "COVERED": 0,
-  "FAIL": 201,
-  "N/A": 170,
+  "FAIL": 199,
+  "N/A": 166,
   "NOT-RUN": 0,
-  "PASS": 3093
+  "PASS": 3096
  },
- "finished_utc": "2026-12-30T20:44:25Z",
+ "finished_utc": "2026-12-30T22:19:19Z",
  "gate": "Q01",
  "incomplete_reasons": [
-  "439 item(s) NOT-RUN or BLOCKED-INPUT",
+  "440 item(s) NOT-RUN or BLOCKED-INPUT",
   "scenario set: sample (default and the six sample scenarios of history.test.mjs: a sample, never S*)",
   "time grid: 3279 of 27360 integer minutes evaluated directly (breakpoints+hourly)"
  ],
  "input_hashes": {
   "docs/battle-theatre/GOVERNANCE/conflicts_structured.json": "8dda5d91e0021309e1261e62a7a020b2f5b5d6645745dec8663f1710620f70da",
   "docs/battle-theatre/GOVERNANCE/gate_results/thresholds.json": "7d7264ba373465255031d29c266d9b8fad5a506e654ffe856545aa3513fe1faf",
-  "docs/battle-theatre/app/data/placement-claims.json": "ac2c21f41220436b5b16b8609b54dc34bc2577e2cd60e63c4ef8a1ac638317f9",
+  "docs/battle-theatre/app/data/placement-claims.json": "0a592a7ea6cb3cecf14bdab1657ae0241a487c95180046071019ac9074fc407b",
   "docs/battle-theatre/app/src/history/arrivals.mjs": "37ffddc87f6065b2ab2bc3985c7e416022eb22867badb1126dbed6d2e54baf3f",
-  "docs/battle-theatre/app/src/history/real.mjs": "21935197bc9168a0b42eb33957cc22f5b0db17bc45e6c0a5ac72f8eda9bc6616",
-  "docs/battle-theatre/app/src/history/strength.mjs": "6bb619a8236fc8ce90e8cc12a0f650891319457da9d8148d8f1cb5f703cb3a2e",
+  "docs/battle-theatre/app/src/history/real.mjs": "e860dc2a1a5a38189ecc9d56223679475ced967332e8a5ad64f66c1fadac32a4",
+  "docs/battle-theatre/app/src/history/strength.mjs": "bb75654eb4765367e8c2a477e1fbe9e662cac2c68ba786a57efa95ab6ad2a4a7",
   "docs/battle-theatre/app/src/stage.mjs": "5c2ed392a8996e5fe8dacdd5bda07055769a4a691b40982937f37b4338713b39",
   "docs/battle-theatre/app/src/world-from-units.mjs": "67b53c48562825a79abdfad5c0f89cf0deb044ed91e736125d5adf2182a1c233",
   "docs/battle-theatre/history/arrivals.json": "03c13a35620c416e29972ef7d311b775f3f0674562af6b6545dc98f34958bbce",
   "docs/battle-theatre/history/not_on_field.json": "1ff7c3f4a07130a4dd53f0c40eb503f799d2db0a79b2e51a7cfc01f1c93cbc1f",
-  "docs/battle-theatre/history/units.json": "d16877fec69ee0870106caf2c1d548b4c5b2922c2401d14ddfcb3495de92da52",
+  "docs/battle-theatre/history/units.json": "f5057c316c3e3e501a657e072f3e9b5ec7b2b31a2fcb4e346a3e38e51598a63c",
   "docs/battle-theatre/kit/evidence/army-hq.jsonl": "7beb2c9bea04afe21e87a476fdac35431957d03e4f6638b5f2887bb2100a282a",
   "docs/battle-theatre/kit/evidence/cs-anderson.jsonl": "4f7318ed68d21ad2c26a0edb40f4233c3e8263fb578d0993f8b39a77fc4985bf",
   "docs/battle-theatre/kit/evidence/cs-art-1c.jsonl": "afc098231a5653774ea61d0cbecc4f6da68c0a0cff06b51122062925b6e62f99",
@@ -74,10 +74,10 @@
    "sha256": "7d7264ba373465255031d29c266d9b8fad5a506e654ffe856545aa3513fe1faf"
   },
   {
-   "bytes": 403106,
+   "bytes": 403091,
    "path": "docs/battle-theatre/app/data/placement-claims.json",
    "role": "data",
-   "sha256": "ac2c21f41220436b5b16b8609b54dc34bc2577e2cd60e63c4ef8a1ac638317f9"
+   "sha256": "0a592a7ea6cb3cecf14bdab1657ae0241a487c95180046071019ac9074fc407b"
   },
   {
    "bytes": 9405,
@@ -86,16 +86,16 @@
    "sha256": "37ffddc87f6065b2ab2bc3985c7e416022eb22867badb1126dbed6d2e54baf3f"
   },
   {
-   "bytes": 117772,
+   "bytes": 118472,
    "path": "docs/battle-theatre/app/src/history/real.mjs",
    "role": "code",
-   "sha256": "21935197bc9168a0b42eb33957cc22f5b0db17bc45e6c0a5ac72f8eda9bc6616"
+   "sha256": "e860dc2a1a5a38189ecc9d56223679475ced967332e8a5ad64f66c1fadac32a4"
   },
   {
-   "bytes": 8147,
+   "bytes": 9797,
    "path": "docs/battle-theatre/app/src/history/strength.mjs",
    "role": "code",
-   "sha256": "6bb619a8236fc8ce90e8cc12a0f650891319457da9d8148d8f1cb5f703cb3a2e"
+   "sha256": "bb75654eb4765367e8c2a477e1fbe9e662cac2c68ba786a57efa95ab6ad2a4a7"
   },
   {
    "bytes": 38386,
@@ -122,10 +122,10 @@
    "sha256": "1ff7c3f4a07130a4dd53f0c40eb503f799d2db0a79b2e51a7cfc01f1c93cbc1f"
   },
   {
-   "bytes": 1576963,
+   "bytes": 1578227,
    "path": "docs/battle-theatre/history/units.json",
    "role": "data",
-   "sha256": "d16877fec69ee0870106caf2c1d548b4c5b2922c2401d14ddfcb3495de92da52"
+   "sha256": "f5057c316c3e3e501a657e072f3e9b5ec7b2b31a2fcb4e346a3e38e51598a63c"
   },
   {
    "bytes": 408385,
@@ -35468,7 +35468,7 @@
       "ok": true
      },
      {
-      "detail": "drawn False, status partly_on_field",
+      "detail": "drawn True, status partly_on_field",
       "name": "the record puts the unit off the field: never drawn",
       "ok": false
      }
@@ -35484,7 +35484,7 @@
    },
    "id": "Q01/Q01.2/us-art-reserve-taft-1ctheavy/default",
    "pass": false,
-   "reason": "unit set: the record puts the unit off the field: never drawn: drawn False, status partly_on_field",
+   "reason": "unit set: the record puts the unit off the field: never drawn: drawn True, status partly_on_field",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -99038,13 +99038,54 @@
   {
    "check": "Q01.3",
    "evidence": {
-    "children": 1
+    "conditions": [
+     {
+      "name": "same basis: the layer names the basis key or cites a source of the table row",
+      "ok": true
+     },
+     {
+      "detail": "[242, 242] not in {'present_for_duty|officers_and_men': [242, 242]}",
+      "name": "the layer figure lies in a verified range",
+      "ok": true
+     },
+     {
+      "name": "the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span",
+      "ok": true
+     },
+     {
+      "name": "the figures drawn lie inside the range the layer carries",
+      "ok": true
+     }
+    ],
+    "layer": {
+     "as_of": "1863-07-02",
+     "basis": "documented: present for duty on the date of a return; officers and men; as of 1863-07-02 to 1863-07-04; 2 lines (OR27-1-R193); range 242 to 242 on 1863-07-02. D",
+     "basis_key": "present_for_duty|officers_and_men",
+     "kind": "documented",
+     "max": 242,
+     "min": 242,
+     "point": 242,
+     "sources": [
+      "OR27-1"
+     ],
+     "tier": "documented"
+    },
+    "table": {
+     "ranges": {
+      "present_for_duty|officers_and_men": [
+       174,
+       242,
+       "documented"
+      ]
+     },
+     "status": "verified"
+    }
    },
    "id": "Q01/Q01.3/us-5c-1d-sweitzer-32ma/default",
-   "pass": false,
-   "reason": "a formation: its leaf units carry the figures; its sum is judged in Q01.4",
+   "pass": true,
+   "reason": "the layer figure lies in the verified range of the same basis and carries it",
    "renderer_class": "mixed",
-   "result": "N/A",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -99064,7 +99105,7 @@
       "ok": false
      },
      {
-      "detail": "280 not in {'present_for_duty|officers_and_men': [139, 403]}",
+      "detail": "273 not in {'present_for_duty|officers_and_men': [139, 403]}",
       "name": "the layer figure lies in a verified range",
       "ok": false
      },
@@ -99076,12 +99117,12 @@
     ],
     "layer": {
      "as_of": null,
-     "basis": "plausible-procedural: corps figure shared by regiment count, Busey and Martin not available. Share 280 = 10,904 (V Corps figure) / 39 leaf units on the field.",
+     "basis": "plausible-procedural: corps figure shared by regiment count, Busey and Martin not available. Share 273 = 10,904 (V Corps figure) / 40 leaf units on the field.",
      "basis_key": null,
      "kind": "procedural",
      "max": null,
      "min": null,
-     "point": 280,
+     "point": 273,
      "sources": [
       "SS-B3",
       "PDF-B3"
@@ -99101,7 +99142,7 @@
    },
    "id": "Q01/Q01.3/us-5c-1d-sweitzer-4mi/default",
    "pass": false,
-   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (present_for_duty|officers_and_men); the layer figure lies in a verified range: 280 not in {'present_for_duty|officers_and_men': [139, 403]}; the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span: present_for_duty|officers_and_men spans the dates ['1863-07-02', '1863-07-04'] and the layer figure names no date",
+   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (present_for_duty|officers_and_men); the layer figure lies in a verified range: 273 not in {'present_for_duty|officers_and_men': [139, 403]}; the date of the figure: a layer figure is compared only with the table figures of its own date, and a range that spans dates is never used on its wide span: present_for_duty|officers_and_men spans the dates ['1863-07-02', '1863-07-04'] and the layer figure names no date",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -99604,12 +99645,12 @@
       ]
      }
     ],
-    "layer_figure": 280,
+    "layer_figure": 273,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/us-5c-1d-tilton-18ma/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 3 gap line(s) recorded): the layer figure 280 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 3 gap line(s) recorded): the layer figure 273 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -99747,12 +99788,12 @@
       ]
      }
     ],
-    "layer_figure": 280,
+    "layer_figure": 273,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/us-5c-1d-tilton-22ma/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 1 gap line(s) recorded): the layer figure 280 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 1 gap line(s) recorded): the layer figure 273 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -99793,7 +99834,7 @@
       "ok": false
      },
      {
-      "detail": "280 not in {'estimate_in_report|not_stated': [150, 150], 'present_for_duty|officers_and_men': [365, 366], 'taken_into_action|not_stated': [188, 188]}",
+      "detail": "273 not in {'estimate_in_report|not_stated': [150, 150], 'present_for_duty|officers_and_men': [365, 366], 'taken_into_action|not_stated': [188, 188]}",
       "name": "the layer figure lies in a verified range",
       "ok": false
      },
@@ -99805,12 +99846,12 @@
     ],
     "layer": {
      "as_of": null,
-     "basis": "plausible-procedural: corps figure shared by regiment count, Busey and Martin not available. Share 280 = 10,904 (V Corps figure) / 39 leaf units on the field.",
+     "basis": "plausible-procedural: corps figure shared by regiment count, Busey and Martin not available. Share 273 = 10,904 (V Corps figure) / 40 leaf units on the field.",
      "basis_key": null,
      "kind": "procedural",
      "max": null,
      "min": null,
-     "point": 280,
+     "point": 273,
      "sources": [
       "SS-B3",
       "PDF-B3"
@@ -99840,7 +99881,7 @@
    },
    "id": "Q01/Q01.3/us-5c-1d-vincent-16mi/default",
    "pass": false,
-   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (estimate_in_report|not_stated, present_for_duty|officers_and_men, taken_into_action|not_stated); the layer figure lies in a verified range: 280 not in {'estimate_in_report|not_stated': [150, 150], 'present_for_duty|officers_and_men': [365, 366], 'taken_into_action|not_stated': [188, 188]}; no range is collapsed: the layer carries the table range: the table has a range {'present_for_duty|officers_and_men': [365, 366]} and the layer carries no range: collapsed",
+   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (estimate_in_report|not_stated, present_for_duty|officers_and_men, taken_into_action|not_stated); the layer figure lies in a verified range: 273 not in {'estimate_in_report|not_stated': [150, 150], 'present_for_duty|officers_and_men': [365, 366], 'taken_into_action|not_stated': [188, 188]}; no range is collapsed: the layer carries the table range: the table has a range {'present_for_duty|officers_and_men': [365, 366]} and the layer carries no range: collapsed",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -99862,19 +99903,19 @@
       "ok": false
      },
      {
-      "detail": "280 not in {'estimate_in_report|officers_and_men': [380, 380], 'taken_into_action|not_stated': [358, 358], 'taken_into_action|officers_and_men': [386, 386]}",
+      "detail": "273 not in {'estimate_in_report|officers_and_men': [380, 380], 'taken_into_action|not_stated': [358, 358], 'taken_into_action|officers_and_men': [386, 386]}",
       "name": "the layer figure lies in a verified range",
       "ok": false
      }
     ],
     "layer": {
      "as_of": null,
-     "basis": "plausible-procedural: corps figure shared by regiment count, Busey and Martin not available. Share 280 = 10,904 (V Corps figure) / 39 leaf units on the field.",
+     "basis": "plausible-procedural: corps figure shared by regiment count, Busey and Martin not available. Share 273 = 10,904 (V Corps figure) / 40 leaf units on the field.",
      "basis_key": null,
      "kind": "procedural",
      "max": null,
      "min": null,
-     "point": 280,
+     "point": 273,
      "sources": [
       "SS-B3",
       "PDF-B3"
@@ -99904,7 +99945,7 @@
    },
    "id": "Q01/Q01.3/us-5c-1d-vincent-20me/default",
    "pass": false,
-   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (estimate_in_report|officers_and_men, taken_into_action|not_stated, taken_into_action|officers_and_men); the layer figure lies in a verified range: 280 not in {'estimate_in_report|officers_and_men': [380, 380], 'taken_into_action|not_stated': [358, 358], 'taken_into_action|officers_and_men': [386, 386]}",
+   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (estimate_in_report|officers_and_men, taken_into_action|not_stated, taken_into_action|officers_and_men); the layer figure lies in a verified range: 273 not in {'estimate_in_report|officers_and_men': [380, 380], 'taken_into_action|not_stated': [358, 358], 'taken_into_action|officers_and_men': [386, 386]}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -111001,7 +111042,7 @@
       "ok": false
      },
      {
-      "detail": "sum over the members of the entry {'aggregate_present|officers_and_men': 107} not in {'aggregate_present|officers_and_men': [144, 144]}",
+      "detail": "sum over the members of the entry {'aggregate_present|officers_and_men': 103} not in {'aggregate_present|officers_and_men': [144, 144]}",
       "name": "the layer figure lies in a verified range",
       "ok": false
      }
@@ -111011,7 +111052,7 @@
       "layer_sum": [
        null,
        null,
-       107
+       103
       ],
       "members": [
        "us-art-reserve-huntington-1paf",
@@ -111022,12 +111063,12 @@
     },
     "layer": {
      "as_of": null,
-     "basis": "plausible-procedural: corps figure shared by regiment count, Busey and Martin not available. Share 107 = 2,364 (Artillery Reserve figure) / 22 leaf units on the",
+     "basis": "plausible-procedural: corps figure shared by regiment count, Busey and Martin not available. Share 103 = 2,364 (Artillery Reserve figure) / 23 leaf units on the",
      "basis_key": null,
      "kind": "procedural",
      "max": null,
      "min": null,
-     "point": 54,
+     "point": 52,
      "sources": [
       "SS-B3",
       "PDF-B3"
@@ -111047,7 +111088,7 @@
    },
    "id": "Q01/Q01.3/us-art-reserve-huntington-1paf/default",
    "pass": false,
-   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (aggregate_present|officers_and_men); the layer figure lies in a verified range: sum over the members of the entry {'aggregate_present|officers_and_men': 107} not in {'aggregate_present|officers_and_men': [144, 144]}",
+   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (aggregate_present|officers_and_men); the layer figure lies in a verified range: sum over the members of the entry {'aggregate_present|officers_and_men': 103} not in {'aggregate_present|officers_and_men': [144, 144]}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -111069,7 +111110,7 @@
       "ok": false
      },
      {
-      "detail": "sum over the members of the entry {'aggregate_present|officers_and_men': 107} not in {'aggregate_present|officers_and_men': [144, 144]}",
+      "detail": "sum over the members of the entry {'aggregate_present|officers_and_men': 103} not in {'aggregate_present|officers_and_men': [144, 144]}",
       "name": "the layer figure lies in a verified range",
       "ok": false
      }
@@ -111079,7 +111120,7 @@
       "layer_sum": [
        null,
        null,
-       107
+       103
       ],
       "members": [
        "us-art-reserve-huntington-1paf",
@@ -111090,12 +111131,12 @@
     },
     "layer": {
      "as_of": null,
-     "basis": "plausible-procedural: corps figure shared by regiment count, Busey and Martin not available. Share 107 = 2,364 (Artillery Reserve figure) / 22 leaf units on the",
+     "basis": "plausible-procedural: corps figure shared by regiment count, Busey and Martin not available. Share 103 = 2,364 (Artillery Reserve figure) / 23 leaf units on the",
      "basis_key": null,
      "kind": "procedural",
      "max": null,
      "min": null,
-     "point": 53,
+     "point": 51,
      "sources": [
       "SS-B3",
       "PDF-B3"
@@ -111115,7 +111156,7 @@
    },
    "id": "Q01/Q01.3/us-art-reserve-huntington-1pag/default",
    "pass": false,
-   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (aggregate_present|officers_and_men); the layer figure lies in a verified range: sum over the members of the entry {'aggregate_present|officers_and_men': 107} not in {'aggregate_present|officers_and_men': [144, 144]}",
+   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (aggregate_present|officers_and_men); the layer figure lies in a verified range: sum over the members of the entry {'aggregate_present|officers_and_men': 103} not in {'aggregate_present|officers_and_men': [144, 144]}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -111960,12 +112001,12 @@
       ]
      }
     ],
-    "layer_figure": 54,
+    "layer_figure": 52,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/us-art-reserve-ransom-3usf/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 2 gap line(s) recorded): the layer figure 54 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 2 gap line(s) recorded): the layer figure 52 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -112096,12 +112137,12 @@
       ]
      }
     ],
-    "layer_figure": 53,
+    "layer_figure": 51,
     "table_status": "partly"
    },
    "id": "Q01/Q01.3/us-art-reserve-ransom-3usk/default",
    "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status gap; 2 gap line(s) recorded): the layer figure 53 is not compared",
+   "reason": "input missing: the table row has no verified strength (field status gap; 2 gap line(s) recorded): the layer figure 51 is not compared",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -112575,13 +112616,195 @@
   {
    "check": "Q01.3",
    "evidence": {
-    "children": 2
+    "gaps": [
+     {
+      "field": "casualties",
+      "id": "us-art-reserve-horse:0283",
+      "note": "No row of the return and no statement of loss: the return and the reports are silent. Not engaged (1st Connecticut Heavy) or not named (the two horse batteries of Heaton and Randol). Held texts searched in full (2386 files): each mention of the unit by its full designation (number and state as printed, with the arm it names; a battery by its letters or its commander's name; a brigade by its commander's name with its corps or regiments near), the unit's own sections and reports, and the lines that a heading or a table row of the unit governs. 13 passages state something in the words of the field within that scope; all 13 were read and none states the field for the unit in July 1863 (11 give no statement of the field of the unit; 2 state another field). Further mentions were set aside by classes whose miss rate was measured by reading a random sample of at least 398 of each class (none hid a statement of the field for its unit; under 0.92% at 95% confidence): 349 another arm or battery of the number; 179 a bare number, surname or partial designation; 47 a mention whose scope holds no statement of the field; 21 a surname without the corps, division or regiments of the unit. Recall of the search (test recall-616161): casualties 88.2% (95% interval 72.5% to 96.7%; 30 of 34 statements known to exist in the held texts were reached). The gap says: not found by a search of this recall, not absent from the held texts. Declared limits of the search for the field: (1) a statement that exists only as a table row or a list whose row labels the text layer prints apart from the figures, or without them, is not reached by the name of a unit. (2) a body named only by a bare ordinal or surname in a list, or by a nickname that no held text ties to it with the required number of passages (the Irish Brigade, the Excelsior Brigade), is reached only inside the report or book of its brigade or division. (3) a passage that names neither the unit nor a body above it, and stands in no report or book the search can declare to be the unit's or its commander's (an observer's remark, a pronoun a page after the name), is not reached.",
+      "register_proposal": "us-art-reserve-horse-02-horses-casualties.md",
+      "result": "not_found",
+      "searched": [
+       {
+        "source_id": "OR27-1",
+        "terms": "return of casualties OR27-1-R013 pp. 186-187 read from the scan: no row for these batteries (the 1st Connecticut Heavy B and M, ordered to Westminster, are marked not engaged in the table); reports R316, R324, R368, R372 name no loss for them"
+       },
+       {
+        "source_id": "OR27-3",
+        "terms": "the designations of the units within 250 to 350 characters of the words of the field: no statement"
+       },
+       {
+        "source_id": "NY-GB-1900",
+        "terms": "the designations of the units within 200 to 450 characters of the words of the field (regex scan of the whole text; every hit read): no figure of these units"
+       },
+       {
+        "source_id": "NY-GB-1900-v2",
+        "terms": "the designations of the units within 200 to 450 characters of the words of the field (regex scan of the whole text; every hit read): no figure of these units"
+       },
+       {
+        "source_id": "NY-GB-1902-v3",
+        "terms": "the designations of the units within 200 to 450 characters of the words of the field (regex scan of the whole text; every hit read): no figure of these units"
+       },
+       {
+        "source_id": "PA-GB-1904",
+        "terms": "the designations of the units within 200 to 450 characters of the words of the field (regex scan of the whole text; every hit read): no figure of these units"
+       },
+       {
+        "source_id": "PA-GB-1914a",
+        "terms": "the designations of the units within 200 to 450 characters of the words of the field (regex scan of the whole text; every hit read): no figure of these units"
+       },
+       {
+        "source_id": "PA-GB-1914-v2",
+        "terms": "the designations of the units within 200 to 450 characters of the words of the field (regex scan of the whole text; every hit read): no figure of these units"
+       },
+       {
+        "source_id": "ME-GB-1898",
+        "terms": "whole text, the section of the Sixth Maine Battery read; nothing for the other units"
+       },
+       {
+        "source_id": "FOX-1889",
+        "terms": "the designations of the units within 200 to 450 characters of the words of the field (regex scan of the whole text; every hit read): no figure of these units"
+       },
+       {
+        "source_id": "NJ-TOOMBS-1888",
+        "terms": "the designations of the units within 200 to 450 characters of the words of the field (regex scan of the whole text; every hit read): no figure of these units"
+       },
+       {
+        "source_id": "NJ-FINAL-1891",
+        "terms": "the designations of the units within 200 to 450 characters of the words of the field (regex scan of the whole text; every hit read): no figure of these units"
+       },
+       {
+        "source_id": "OH-DED-1887",
+        "terms": "the designations of the units within 200 to 450 characters of the words of the field (regex scan of the whole text; every hit read): no figure of these units"
+       },
+       {
+        "source_id": "OH-8TH-1889",
+        "terms": "the designations of the units within 200 to 450 characters of the words of the field (regex scan of the whole text; every hit read): no figure of these units"
+       }
+      ]
+     },
+     {
+      "field": "dress",
+      "id": "us-art-reserve-horse:0285",
+      "note": "No statement of the uniform or equipment of any of the 31 batteries, in any text held (the Official Records, the state volumes, Fox, the declared history of the Fifth Massachusetts Battery). The reports speak of harness, caissons and rounds, never of dress. The 5th Massachusetts Battery has lines for its flags and guidon (29 December 1861 and 2 July 1863) and the pack state of 12 June 1863 and leaves this gap; its other items of dress are not stated in any of the texts searched. Held texts searched in full (2397 files): each mention of the unit by its full designation (number and state as printed, with the arm it names; a battery by its letters or its commander's name; a brigade by its commander's name with its corps or regiments near), the unit's own sections and reports, and the lines that a heading or a table row of the unit governs. 96 passages state something in the words of the field within that scope; all 96 were read and none states the field for the unit in July 1863 (96 give no statement of the field of the unit). Further mentions were set aside by classes whose miss rate was measured by reading a random sample of at least 398 of each class (none hid a statement of the field for its unit; under 0.92% at 95% confidence): 2409 another arm or battery of the number; 689 a bare number, surname or partial designation; 545 a mention whose passage holds no statement of the item; 239 a surname without the corps, division or regiments of the unit. Recall of the search (test recall-616161): dress 84.9% (95% interval 68.1% to 94.9%; 28 of 33 statements known to exist in the held texts were reached). The gap says: not found by a search of this recall, not absent from the held texts. Declared limits of the search for the field: (1) a passage that names neither the unit nor a body above it, and stands in no report or book the search can declare to be the unit's or its commander's (an observer's remark, a pronoun a page after the name), is not reached.",
+      "register_proposal": "us-art-reserve-horse-04-dress.md",
+      "result": "not_found",
+      "searched": [
+       {
+        "source_id": "OR27-1",
+        "terms": "reports R028, R315 to R335 and R368 to R374 read through; regex over OR27-1 and OR27-3 near the designations of the units: uniform, jacket, blouse, kepi, forage cap, slouch hat, hat, cap, overcoat, sash, plume, fatigue dress, trousers, knapsack, haversack: no statement of dress of any battery of the group"
+       },
+       {
+        "source_id": "OR27-3",
+        "terms": "same regex, same result"
+       },
+       {
+        "source_id": "NY-GB-1900",
+        "terms": "same regex near the designations of the units: no statement of the dress of these batteries at Gettysburg"
+       },
+       {
+        "source_id": "NY-GB-1900-v2",
+        "terms": "same regex near the designations of the units: no statement of the dress of these batteries at Gettysburg"
+       },
+       {
+        "source_id": "NY-GB-1902-v3",
+        "terms": "same regex near the designations of the units: no statement of the dress of these batteries at Gettysburg"
+       },
+       {
+        "source_id": "PA-GB-1904",
+        "terms": "same regex near the designations of the units: no statement of the dress of these batteries at Gettysburg"
+       },
+       {
+        "source_id": "PA-GB-1914a",
+        "terms": "same regex near the designations of the units: no statement of the dress of these batteries at Gettysburg"
+       },
+       {
+        "source_id": "PA-GB-1914-v2",
+        "terms": "same regex near the designations of the units: no statement of the dress of these batteries at Gettysburg"
+       },
+       {
+        "source_id": "ME-GB-1898",
+        "terms": "same regex near the designations of the units: no statement of the dress of these batteries at Gettysburg"
+       },
+       {
+        "source_id": "us-art-reserve-horse:0001",
+        "terms": "whole text, regex uniform, blouse, kepi, forage cap, jacket, overcoat: the hits concern the militia order of 1861 and a clothing account of 1864, nothing for July 1863"
+       }
+      ]
+     },
+     {
+      "field": "horses",
+      "id": "us-art-reserve-horse:0281",
+      "note": "No count of horses for these batteries on 1-3 July. The Sixth New York Battery has two conflicting figures for 9 June only (separate lines, off the battle dates). Held texts searched in full (2386 files): each mention of the unit by its full designation (number and state as printed, with the arm it names; a battery by its letters or its commander's name; a brigade by its commander's name with its corps or regiments near), the unit's own sections and reports, and the lines that a heading or a table row of the unit governs. 19 passages state something in the words of the field within that scope; all 19 were read and none states the field for the unit in July 1863 (16 give no statement of the field of the unit; 2 come from a source that is only a lead; 1 belong to another campaign or year). Further mentions were set aside by classes whose miss rate was measured by reading a random sample of at least 398 of each class (none hid a statement of the field for its unit; under 0.92% at 95% confidence): 552 another arm or battery of the number; 159 a mention whose scope holds no statement of the field; 89 a surname without the corps, division or regiments of the unit; 75 a bare number, surname or partial designation. Recall of the search (test recall-616161): horses 85.3% (95% interval 68.9% to 95.0%; 29 of 34 statements known to exist in the held texts were reached). The gap says: not found by a search of this recall, not absent from the held texts. Declared limits of the search for the field: (1) a statement that exists only as a table row or a list whose row labels the text layer prints apart from the figures, or without them, is not reached by the name of a unit. (2) a body named only by a bare ordinal or surname in a list, or by a nickname that no held text ties to it with the required number of passages (the Irish Brigade, the Excelsior Brigade), is reached only inside the report or book of its brigade or division.",
+      "register_proposal": "us-art-reserve-horse-02-horses-casualties.md",
+      "result": "not_found",
+      "searched": [
+       {
+        "source_id": "OR27-1",
+        "terms": "reports R028, R315 to R335 and R368 to R374 read through; the other reports of OR27-1 and OR27-3 searched with the designations of the unit (the search_terms of groups.json) within 250 to 350 characters of N horses, horses killed, lost, disabled, wounded; Hunt R028 states no horses by battery of these units"
+       },
+       {
+        "source_id": "OR27-3",
+        "terms": "the designations of the units within 250 to 350 characters of the words of the field: no statement"
+       },
+       {
+        "source_id": "NY-GB-1900",
+        "terms": "the designations of the units within 200 to 450 characters of the words of the field (regex scan of the whole text; every hit read): no figure of these units"
+       },
+       {
+        "source_id": "NY-GB-1900-v2",
+        "terms": "the designations of the units within 200 to 450 characters of the words of the field (regex scan of the whole text; every hit read): no figure of these units"
+       },
+       {
+        "source_id": "NY-GB-1902-v3",
+        "terms": "the designations of the units within 200 to 450 characters of the words of the field (regex scan of the whole text; every hit read): no figure of these units"
+       },
+       {
+        "source_id": "PA-GB-1904",
+        "terms": "the designations of the units within 200 to 450 characters of the words of the field (regex scan of the whole text; every hit read): no figure of these units"
+       },
+       {
+        "source_id": "PA-GB-1914a",
+        "terms": "the designations of the units within 200 to 450 characters of the words of the field (regex scan of the whole text; every hit read): no figure of these units"
+       },
+       {
+        "source_id": "PA-GB-1914-v2",
+        "terms": "the designations of the units within 200 to 450 characters of the words of the field (regex scan of the whole text; every hit read): no figure of these units"
+       },
+       {
+        "source_id": "ME-GB-1898",
+        "terms": "whole text, the section of the Sixth Maine Battery read; nothing for the other units"
+       },
+       {
+        "source_id": "FOX-1889",
+        "terms": "the designations of the units within 200 to 450 characters of the words of the field (regex scan of the whole text; every hit read): no figure of these units"
+       },
+       {
+        "source_id": "NJ-TOOMBS-1888",
+        "terms": "the designations of the units within 200 to 450 characters of the words of the field (regex scan of the whole text; every hit read): no figure of these units"
+       },
+       {
+        "source_id": "NJ-FINAL-1891",
+        "terms": "the designations of the units within 200 to 450 characters of the words of the field (regex scan of the whole text; every hit read): no figure of these units"
+       },
+       {
+        "source_id": "OH-DED-1887",
+        "terms": "the designations of the units within 200 to 450 characters of the words of the field (regex scan of the whole text; every hit read): no figure of these units"
+       },
+       {
+        "source_id": "OH-8TH-1889",
+        "terms": "the designations of the units within 200 to 450 characters of the words of the field (regex scan of the whole text; every hit read): no figure of these units"
+       }
+      ]
+     }
+    ],
+    "layer_figure": 103,
+    "table_status": "partly"
    },
    "id": "Q01/Q01.3/us-art-reserve-taft-1ctheavy/default",
    "pass": false,
-   "reason": "a formation: its leaf units carry the figures; its sum is judged in Q01.4",
+   "reason": "input missing: the table row has no verified strength (field status gap; 4 gap line(s) recorded): the layer figure 103 is not compared",
    "renderer_class": "mixed",
-   "result": "N/A",
+   "result": "BLOCKED-INPUT",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -121151,28 +121374,9 @@
   {
    "check": "Q01.4",
    "evidence": {
-    "leaves": 1
-   },
-   "id": "Q01/Q01.4/us-5c-1d-sweitzer-32ma/default",
-   "pass": false,
-   "reason": "every unit under it is off the field",
-   "renderer_class": "mixed",
-   "result": "N/A",
-   "scenario": "default",
-   "sub_requirements": [
-    "R04.0000",
-    "R10.0000"
-   ],
-   "subjects": [
-    "us-5c-1d-sweitzer-32ma"
-   ]
-  },
-  {
-   "check": "Q01.4",
-   "evidence": {
     "layer_leaves": 4,
-    "layer_leaves_drawn": 3,
-    "layer_sum": 1038,
+    "layer_leaves_drawn": 4,
+    "layer_sum": 1273,
     "own_ranges_not_usable_for_want_of_a_date": {
      "present_for_duty|officers_and_men": "the range spans the dates ['1863-07-02', '1863-07-04'] and the layer names no date for this unit"
     },
@@ -121192,7 +121396,7 @@
    },
    "id": "Q01/Q01.4/us-5c-1d-sweitzer/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 2 of the 4 units under it, so it has no roll-up to compare with (layer sum 1038)",
+   "reason": "input missing: the table has no verified range for 2 of the 4 units under it, so it has no roll-up to compare with (layer sum 1273)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -121209,7 +121413,7 @@
    "evidence": {
     "layer_leaves": 4,
     "layer_leaves_drawn": 4,
-    "layer_sum": 1153,
+    "layer_sum": 1139,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -121231,7 +121435,7 @@
    },
    "id": "Q01/Q01.4/us-5c-1d-tilton/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 2 of the 4 units under it, so it has no roll-up to compare with (layer sum 1153)",
+   "reason": "input missing: the table has no verified range for 2 of the 4 units under it, so it has no roll-up to compare with (layer sum 1139)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -121248,7 +121452,7 @@
    "evidence": {
     "layer_leaves": 4,
     "layer_leaves_drawn": 4,
-    "layer_sum": 1189,
+    "layer_sum": 1175,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {
      "taken_into_action|not_stated": [
@@ -121271,7 +121475,7 @@
    },
    "id": "Q01/Q01.4/us-5c-1d-vincent/default",
    "pass": false,
-   "reason": "roll-up: the layer sum lies inside the sum of the table ranges of one kind (a range that spans dates only on the figure of the date the layer names, never on its wide span): layer 1189, table sums {}; not usable for want of a date: {'taken_into_action|not_stated': [\"us-5c-1d-vincent-83pa: no table figure is dated 1863-06-30 (it has ['1863-07-02'])\"]}",
+   "reason": "roll-up: the layer sum lies inside the sum of the table ranges of one kind (a range that spans dates only on the figure of the date the layer names, never on its wide span): layer 1175, table sums {}; not usable for want of a date: {'taken_into_action|not_stated': [\"us-5c-1d-vincent-83pa: no table figure is dated 1863-06-30 (it has ['1863-07-02'])\"]}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -121287,8 +121491,8 @@
    "check": "Q01.4",
    "evidence": {
     "layer_leaves": 12,
-    "layer_leaves_drawn": 11,
-    "layer_sum": 3380,
+    "layer_leaves_drawn": 12,
+    "layer_sum": 3587,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -121312,7 +121516,7 @@
    },
    "id": "Q01/Q01.4/us-5c-1d/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 4 of the 12 units under it, so it has no roll-up to compare with (layer sum 3380)",
+   "reason": "input missing: the table has no verified range for 4 of the 12 units under it, so it has no roll-up to compare with (layer sum 3587)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -121602,8 +121806,8 @@
    "check": "Q01.4",
    "evidence": {
     "layer_leaves": 40,
-    "layer_leaves_drawn": 39,
-    "layer_sum": 12053,
+    "layer_leaves_drawn": 40,
+    "layer_sum": 12260,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -121629,7 +121833,7 @@
    },
    "id": "Q01/Q01.4/us-5c/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 17 of the 41 units under it, so it has no roll-up to compare with (layer sum 12053)",
+   "reason": "input missing: the table has no verified range for 17 of the 41 units under it, so it has no roll-up to compare with (layer sum 12260)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -122104,9 +122308,9 @@
   {
    "check": "Q01.4",
    "evidence": {
-    "layer_leaves": 338,
-    "layer_leaves_drawn": 329,
-    "layer_sum": 93276,
+    "layer_leaves": 337,
+    "layer_leaves_drawn": 331,
+    "layer_sum": 93578,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -122127,7 +122331,7 @@
    },
    "id": "Q01/Q01.4/us-aop/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 138 of the 354 units under it, so it has no roll-up to compare with (layer sum 93276)",
+   "reason": "input missing: the table has no verified range for 138 of the 354 units under it, so it has no roll-up to compare with (layer sum 93578)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -122175,7 +122379,7 @@
    "evidence": {
     "layer_leaves": 5,
     "layer_leaves_drawn": 5,
-    "layer_sum": 419,
+    "layer_sum": 415,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -122189,7 +122393,7 @@
    },
    "id": "Q01/Q01.4/us-art-reserve-huntington/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 3 of the 5 units under it, so it has no roll-up to compare with (layer sum 419)",
+   "reason": "input missing: the table has no verified range for 3 of the 5 units under it, so it has no roll-up to compare with (layer sum 415)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -122238,7 +122442,7 @@
    "evidence": {
     "layer_leaves": 5,
     "layer_leaves_drawn": 5,
-    "layer_sum": 419,
+    "layer_sum": 415,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -122254,7 +122458,7 @@
    },
    "id": "Q01/Q01.4/us-art-reserve-ransom/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 5 of the 5 units under it, so it has no roll-up to compare with (layer sum 419)",
+   "reason": "input missing: the table has no verified range for 5 of the 5 units under it, so it has no roll-up to compare with (layer sum 415)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -122269,28 +122473,9 @@
   {
    "check": "Q01.4",
    "evidence": {
-    "leaves": 2
-   },
-   "id": "Q01/Q01.4/us-art-reserve-taft-1ctheavy/default",
-   "pass": false,
-   "reason": "every unit under it is off the field",
-   "renderer_class": "mixed",
-   "result": "N/A",
-   "scenario": "default",
-   "sub_requirements": [
-    "R04.0000",
-    "R10.0000"
-   ],
-   "subjects": [
-    "us-art-reserve-taft-1ctheavy"
-   ]
-  },
-  {
-   "check": "Q01.4",
-   "evidence": {
-    "layer_leaves": 4,
-    "layer_leaves_drawn": 2,
-    "layer_sum": 208,
+    "layer_leaves": 3,
+    "layer_leaves_drawn": 3,
+    "layer_sum": 311,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
@@ -122303,7 +122488,7 @@
    },
    "id": "Q01/Q01.4/us-art-reserve-taft/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 2 of the 2 units under it, so it has no roll-up to compare with (layer sum 208)",
+   "reason": "input missing: the table has no verified range for 2 of the 2 units under it, so it has no roll-up to compare with (layer sum 311)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -122318,9 +122503,9 @@
   {
    "check": "Q01.4",
    "evidence": {
-    "layer_leaves": 24,
-    "layer_leaves_drawn": 22,
-    "layer_sum": 1950,
+    "layer_leaves": 23,
+    "layer_leaves_drawn": 23,
+    "layer_sum": 2045,
     "own_ranges_not_usable_for_want_of_a_date": {
      "aggregate_present|aggregate": "the range spans the dates ['1863-06-30', '1863-07-10'] and the layer names no date for this unit",
      "present_for_duty|enlisted_only": "the range spans the dates ['1863-06-30', '1863-07-10'] and the layer names no date for this unit",
@@ -122345,7 +122530,7 @@
    },
    "id": "Q01/Q01.4/us-art-reserve/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 13 of the 22 units under it, so it has no roll-up to compare with (layer sum 1950)",
+   "reason": "input missing: the table has no verified range for 13 of the 22 units under it, so it has no roll-up to compare with (layer sum 2045)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -126240,8 +126425,8 @@
      "default": 44100,
      "earliest": 44100,
      "entry": {
-      "lat": 39.8441912569642,
-      "lng": -77.22325382502888,
+      "lat": 39.86993676592551,
+      "lng": -77.20448394044469,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -126286,8 +126471,8 @@
      "default": 44100,
      "earliest": 44100,
      "entry": {
-      "lat": 39.841402951331155,
-      "lng": -77.22529356905154,
+      "lat": 39.86703097809794,
+      "lng": -77.20622741314124,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -126332,8 +126517,8 @@
      "default": 44100,
      "earliest": 44100,
      "entry": {
-      "lat": 39.84185684164881,
-      "lng": -77.22495829118624,
+      "lat": 39.86750505881242,
+      "lng": -77.20594296471255,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -126378,8 +126563,8 @@
      "default": 44100,
      "earliest": 44100,
      "entry": {
-      "lat": 39.842310731966464,
-      "lng": -77.22462301332094,
+      "lat": 39.86797913952691,
+      "lng": -77.20565851628385,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -126424,8 +126609,8 @@
      "default": 44100,
      "earliest": 44100,
      "entry": {
-      "lat": 39.84276462228412,
-      "lng": -77.22428773545563,
+      "lat": 39.86845322024139,
+      "lng": -77.20537406785516,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -126470,8 +126655,8 @@
      "default": 44100,
      "earliest": 44100,
      "entry": {
-      "lat": 39.84321989387538,
-      "lng": -77.2239556790327,
+      "lat": 39.868927300955875,
+      "lng": -77.20508961942647,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -126516,8 +126701,8 @@
      "default": 44100,
      "earliest": 44100,
      "entry": {
-      "lat": 39.843679074320036,
-      "lng": -77.22363273893976,
+      "lat": 39.86940138167036,
+      "lng": -77.20480517099779,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -126596,8 +126781,8 @@
      "default": 44100,
      "earliest": 44100,
      "entry": {
-      "lat": 39.84492006895415,
-      "lng": -77.22263993580131,
+      "lat": 39.87021,
+      "lng": -77.20432,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -126642,8 +126827,8 @@
      "default": 44100,
      "earliest": 44100,
      "entry": {
-      "lat": 39.84560766270916,
-      "lng": -77.22196075488183,
+      "lat": 39.87021,
+      "lng": -77.20432,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -126688,8 +126873,8 @@
      "default": 44100,
      "earliest": 44100,
      "entry": {
-      "lat": 39.84628915800332,
-      "lng": -77.22127176599741,
+      "lat": 39.87021,
+      "lng": -77.20432,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -126734,8 +126919,8 @@
      "default": 44100,
      "earliest": 44100,
      "entry": {
-      "lat": 39.84703362796086,
-      "lng": -77.2207018242505,
+      "lat": 39.87021,
+      "lng": -77.20432,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -126780,8 +126965,8 @@
      "default": 44100,
      "earliest": 44100,
      "entry": {
-      "lat": 39.84778794022129,
-      "lng": -77.22015404483403,
+      "lat": 39.87021,
+      "lng": -77.20432,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -126860,8 +127045,8 @@
      "default": 44100,
      "earliest": 44100,
      "entry": {
-      "lat": 39.84938920208712,
-      "lng": -77.21898655853902,
+      "lat": 39.87021,
+      "lng": -77.20432,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -126906,8 +127091,8 @@
      "default": 44100,
      "earliest": 44100,
      "entry": {
-      "lat": 39.85015276652965,
-      "lng": -77.21846059801086,
+      "lat": 39.87021,
+      "lng": -77.20432,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -126952,8 +127137,8 @@
      "default": 44100,
      "earliest": 44100,
      "entry": {
-      "lat": 39.84863957684141,
-      "lng": -77.21954479392124,
+      "lat": 39.87021,
+      "lng": -77.20432,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -127032,8 +127217,8 @@
      "default": 44100,
      "earliest": 44100,
      "entry": {
-      "lat": 39.8511133629801,
-      "lng": -77.21779331287289,
+      "lat": 39.87021,
+      "lng": -77.20432,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -127078,8 +127263,8 @@
      "default": 44100,
      "earliest": 44100,
      "entry": {
-      "lat": 39.83925875073254,
-      "lng": -77.22674689947257,
+      "lat": 39.86482266546014,
+      "lng": -77.207517317956,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -127124,8 +127309,8 @@
      "default": 44100,
      "earliest": 44100,
      "entry": {
-      "lat": 39.84003845977654,
-      "lng": -77.2262657759443,
+      "lat": 39.865609296869906,
+      "lng": -77.20705351374522,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -127170,8 +127355,8 @@
      "default": 44100,
      "earliest": 44100,
      "entry": {
-      "lat": 39.840800372805994,
-      "lng": -77.225738679321,
+      "lat": 39.86640122665422,
+      "lng": -77.20660400880469,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -127284,8 +127469,8 @@
      "default": 44340,
      "earliest": 44340,
      "entry": {
-      "lat": 39.8651384062714,
-      "lng": -77.31411268173747,
+      "lat": 39.87021,
+      "lng": -77.32269,
       "sigma_m": 2000
      },
      "latest": 44340,
@@ -127632,8 +127817,8 @@
      "default": 44340,
      "earliest": 44340,
      "entry": {
-      "lat": 39.863899942116404,
-      "lng": -77.31115755427759,
+      "lat": 39.87021,
+      "lng": -77.32269,
       "sigma_m": 2000
      },
      "latest": 44340,
@@ -127677,8 +127862,8 @@
      "default": 44340,
      "earliest": 44340,
      "entry": {
-      "lat": 39.86427289770665,
-      "lng": -77.31203776311013,
+      "lat": 39.87021,
+      "lng": -77.32269,
       "sigma_m": 2000
      },
      "latest": 44340,
@@ -127722,8 +127907,8 @@
      "default": 44340,
      "earliest": 44340,
      "entry": {
-      "lat": 39.86464230041939,
-      "lng": -77.31292048937992,
+      "lat": 39.87021,
+      "lng": -77.32269,
       "sigma_m": 2000
      },
      "latest": 44340,
@@ -127767,8 +127952,8 @@
      "default": 44340,
      "earliest": 44340,
      "entry": {
-      "lat": 39.86315993190503,
-      "lng": -77.30939291454277,
+      "lat": 39.87021,
+      "lng": -77.32269,
       "sigma_m": 2000
      },
      "latest": 44340,
@@ -127812,8 +127997,8 @@
      "default": 44340,
      "earliest": 44340,
      "entry": {
-      "lat": 39.86352993701072,
-      "lng": -77.31027523441018,
+      "lat": 39.87021,
+      "lng": -77.32269,
       "sigma_m": 2000
      },
      "latest": 44340,
@@ -127890,8 +128075,8 @@
      "default": 44340,
      "earliest": 44340,
      "entry": {
-      "lat": 39.86691661011532,
-      "lng": -77.31811972075784,
+      "lat": 39.87021,
+      "lng": -77.32269,
       "sigma_m": 2000
      },
      "latest": 44340,
@@ -127935,8 +128120,8 @@
      "default": 44340,
      "earliest": 44340,
      "entry": {
-      "lat": 39.86568372716862,
-      "lng": -77.31541637334043,
+      "lat": 39.87021,
+      "lng": -77.32269,
       "sigma_m": 2000
      },
      "latest": 44340,
@@ -127980,8 +128165,8 @@
      "default": 44340,
      "earliest": 44340,
      "entry": {
-      "lat": 39.86611320206615,
-      "lng": -77.3164028234957,
+      "lat": 39.87021,
+      "lng": -77.32269,
       "sigma_m": 2000
      },
      "latest": 44340,
@@ -128025,8 +128210,8 @@
      "default": 44340,
      "earliest": 44340,
      "entry": {
-      "lat": 39.86741849129231,
-      "lng": -77.31888427787949,
+      "lat": 39.87021,
+      "lng": -77.32269,
       "sigma_m": 2000
      },
      "latest": 44340,
@@ -128070,8 +128255,8 @@
      "default": 44340,
      "earliest": 44340,
      "entry": {
-      "lat": 39.86792724053298,
-      "lng": -77.31964043983825,
+      "lat": 39.87021,
+      "lng": -77.32269,
       "sigma_m": 2000
      },
      "latest": 44340,
@@ -128115,8 +128300,8 @@
      "default": 44340,
      "earliest": 44340,
      "entry": {
-      "lat": 39.8665093849512,
-      "lng": -77.3172656267433,
+      "lat": 39.87021,
+      "lng": -77.32269,
       "sigma_m": 2000
      },
      "latest": 44340,
@@ -128193,8 +128378,8 @@
      "default": 44340,
      "earliest": 44340,
      "entry": {
-      "lat": 39.870004273529354,
-      "lng": -77.32242042738329,
+      "lat": 39.87021,
+      "lng": -77.32269,
       "sigma_m": 2000
      },
      "latest": 44340,
@@ -128238,8 +128423,8 @@
      "default": 44340,
      "earliest": 44340,
      "entry": {
-      "lat": 39.86852609170776,
-      "lng": -77.32048082291422,
+      "lat": 39.87021,
+      "lng": -77.32269,
       "sigma_m": 2000
      },
      "latest": 44340,
@@ -128328,8 +128513,8 @@
      "default": 44340,
      "earliest": 44340,
      "entry": {
-      "lat": 39.869070801923975,
-      "lng": -77.32119483495441,
+      "lat": 39.87021,
+      "lng": -77.32269,
       "sigma_m": 2000
      },
      "latest": 44340,
@@ -128373,8 +128558,8 @@
      "default": 44340,
      "earliest": 44340,
      "entry": {
-      "lat": 39.8696155121402,
-      "lng": -77.32190884699459,
+      "lat": 39.87021,
+      "lng": -77.32269,
       "sigma_m": 2000
      },
      "latest": 44340,
@@ -128607,8 +128792,8 @@
      "default": 43950,
      "earliest": 43950,
      "entry": {
-      "lat": 39.85664915744586,
-      "lng": -77.23555996019176,
+      "lat": 39.87021,
+      "lng": -77.24098,
       "sigma_m": 2000
      },
      "latest": 43950,
@@ -128652,8 +128837,8 @@
      "default": 43950,
      "earliest": 43950,
      "entry": {
-      "lat": 39.84309720571625,
-      "lng": -77.23116,
+      "lat": 39.86842493849179,
+      "lng": -77.24029963396269,
       "sigma_m": 2000
      },
      "latest": 43950,
@@ -128697,8 +128882,8 @@
      "default": 43950,
      "earliest": 43950,
      "entry": {
-      "lat": 39.83951309154812,
-      "lng": -77.23113,
+      "lat": 39.86498909660017,
+      "lng": -77.23897603512734,
       "sigma_m": 2000
      },
      "latest": 43950,
@@ -128742,8 +128927,8 @@
      "default": 43950,
      "earliest": 43950,
      "entry": {
-      "lat": 39.84044943743359,
-      "lng": -77.23114,
+      "lat": 39.86588662573978,
+      "lng": -77.23932276328283,
       "sigma_m": 2000
      },
      "latest": 43950,
@@ -128787,8 +128972,8 @@
      "default": 43950,
      "earliest": 43950,
      "entry": {
-      "lat": 39.84138609157768,
-      "lng": -77.23114290228943,
+      "lat": 39.86678533703182,
+      "lng": -77.23966490050768,
       "sigma_m": 2000
      },
      "latest": 43950,
@@ -128832,8 +129017,8 @@
      "default": 43950,
      "earliest": 43950,
      "entry": {
-      "lat": 39.842322714532216,
-      "lng": -77.23115,
+      "lat": 39.86768144417124,
+      "lng": -77.24001824775817,
       "sigma_m": 2000
      },
      "latest": 43950,
@@ -128910,8 +129095,8 @@
      "default": 43950,
      "earliest": 43950,
      "entry": {
-      "lat": 39.84452420160098,
-      "lng": -77.2312042633722,
+      "lat": 39.86979543790413,
+      "lng": -77.2408166876592,
       "sigma_m": 2000
      },
      "latest": 43950,
@@ -128955,8 +129140,8 @@
      "default": 43950,
      "earliest": 43950,
      "entry": {
-      "lat": 39.84527116905948,
-      "lng": -77.2312421667926,
+      "lat": 39.87021,
+      "lng": -77.24098,
       "sigma_m": 2000
      },
      "latest": 43950,
@@ -129000,8 +129185,8 @@
      "default": 43950,
      "earliest": 43950,
      "entry": {
-      "lat": 39.84611258367782,
-      "lng": -77.23128645177252,
+      "lat": 39.87021,
+      "lng": -77.24098,
       "sigma_m": 2000
      },
      "latest": 43950,
@@ -129045,8 +129230,8 @@
      "default": 43950,
      "earliest": 43950,
      "entry": {
-      "lat": 39.84377715344726,
-      "lng": -77.23116950232496,
+      "lat": 39.869080180842275,
+      "lng": -77.24053491972575,
       "sigma_m": 2000
      },
      "latest": 43950,
@@ -129123,8 +129308,8 @@
      "default": 43950,
      "earliest": 43950,
      "entry": {
-      "lat": 39.84780070286771,
-      "lng": -77.23163336850139,
+      "lat": 39.87021,
+      "lng": -77.24098,
       "sigma_m": 2000
      },
      "latest": 43950,
@@ -129168,8 +129353,8 @@
      "default": 43950,
      "earliest": 43950,
      "entry": {
-      "lat": 39.84858790050124,
-      "lng": -77.23200376362247,
+      "lat": 39.87021,
+      "lng": -77.24098,
       "sigma_m": 2000
      },
      "latest": 43950,
@@ -129213,8 +129398,8 @@
      "default": 43950,
      "earliest": 43950,
      "entry": {
-      "lat": 39.84938521529204,
-      "lng": -77.23233652083944,
+      "lat": 39.87021,
+      "lng": -77.24098,
       "sigma_m": 2000
      },
      "latest": 43950,
@@ -129258,8 +129443,8 @@
      "default": 43950,
      "earliest": 43950,
      "entry": {
-      "lat": 39.84699904230989,
-      "lng": -77.23133,
+      "lat": 39.87021,
+      "lng": -77.24098,
       "sigma_m": 2000
      },
      "latest": 43950,
@@ -129336,8 +129521,8 @@
      "default": 43950,
      "earliest": 43950,
      "entry": {
-      "lat": 39.85489600174402,
-      "lng": -77.23477295885662,
+      "lat": 39.87021,
+      "lng": -77.24098,
       "sigma_m": 2000
      },
      "latest": 43950,
@@ -129381,8 +129566,8 @@
      "default": 43950,
      "earliest": 43950,
      "entry": {
-      "lat": 39.85562468176277,
-      "lng": -77.23509584700865,
+      "lat": 39.87021,
+      "lng": -77.24098,
       "sigma_m": 2000
      },
      "latest": 43950,
@@ -129426,8 +129611,8 @@
      "default": 43950,
      "earliest": 43950,
      "entry": {
-      "lat": 39.85253903016342,
-      "lng": -77.23373137734701,
+      "lat": 39.87021,
+      "lng": -77.24098,
       "sigma_m": 2000
      },
      "latest": 43950,
@@ -129471,8 +129656,8 @@
      "default": 43950,
      "earliest": 43950,
      "entry": {
-      "lat": 39.85334897771923,
-      "lng": -77.2340882016835,
+      "lat": 39.87021,
+      "lng": -77.24098,
       "sigma_m": 2000
      },
      "latest": 43950,
@@ -129516,8 +129701,8 @@
      "default": 43950,
      "earliest": 43950,
      "entry": {
-      "lat": 39.854163038206664,
-      "lng": -77.2344482668991,
+      "lat": 39.87021,
+      "lng": -77.24098,
       "sigma_m": 2000
      },
      "latest": 43950,
@@ -129594,8 +129779,8 @@
      "default": 43950,
      "earliest": 43950,
      "entry": {
-      "lat": 39.85125275504355,
-      "lng": -77.23315917995916,
+      "lat": 39.87021,
+      "lng": -77.24098,
       "sigma_m": 2000
      },
      "latest": 43950,
@@ -129639,8 +129824,8 @@
      "default": 43950,
      "earliest": 43950,
      "entry": {
-      "lat": 39.85007788590632,
-      "lng": -77.23263337967414,
+      "lat": 39.87021,
+      "lng": -77.24098,
       "sigma_m": 2000
      },
      "latest": 43950,
@@ -129684,8 +129869,8 @@
      "default": 43950,
      "earliest": 43950,
      "entry": {
-      "lat": 39.851840441383096,
-      "lng": -77.23342116061656,
+      "lat": 39.87021,
+      "lng": -77.24098,
       "sigma_m": 2000
      },
      "latest": 43950,
@@ -129729,8 +129914,8 @@
      "default": 43950,
      "earliest": 43950,
      "entry": {
-      "lat": 39.85066558473264,
-      "lng": -77.23289526345097,
+      "lat": 39.87021,
+      "lng": -77.24098,
       "sigma_m": 2000
      },
      "latest": 43950,
@@ -129873,8 +130058,8 @@
      "default": 45360,
      "earliest": 45360,
      "entry": {
-      "lat": 39.85077545905475,
-      "lng": -77.28051926685669,
+      "lat": 39.85948743925215,
+      "lng": -77.30069158590898,
       "sigma_m": 2000
      },
      "latest": 45360,
@@ -129916,8 +130101,8 @@
      "default": 45360,
      "earliest": 45360,
      "entry": {
-      "lat": 39.84583766124524,
-      "lng": -77.26929018975542,
+      "lat": 39.85469370958374,
+      "lng": -77.28935830455389,
       "sigma_m": 2000
      },
      "latest": 45360,
@@ -129959,8 +130144,8 @@
      "default": 45360,
      "earliest": 45360,
      "entry": {
-      "lat": 39.84637031797647,
-      "lng": -77.27044196667235,
+      "lat": 39.85519853454326,
+      "lng": -77.29053097086612,
       "sigma_m": 2000
      },
      "latest": 45360,
@@ -130002,8 +130187,8 @@
      "default": 45360,
      "earliest": 45360,
      "entry": {
-      "lat": 39.846884413697396,
-      "lng": -77.27160770510292,
+      "lat": 39.85570335950279,
+      "lng": -77.29170363717834,
       "sigma_m": 2000
      },
      "latest": 45360,
@@ -130045,8 +130230,8 @@
      "default": 45360,
      "earliest": 45360,
      "entry": {
-      "lat": 39.847386493272,
-      "lng": -77.2727820773505,
+      "lat": 39.85620818446231,
+      "lng": -77.29287630349057,
       "sigma_m": 2000
      },
      "latest": 45360,
@@ -130088,8 +130273,8 @@
      "default": 45360,
      "earliest": 45360,
      "entry": {
-      "lat": 39.8453061541223,
-      "lng": -77.26813753906904,
+      "lat": 39.85419807251723,
+      "lng": -77.28817907283275,
       "sigma_m": 2000
      },
      "latest": 45360,
@@ -130162,8 +130347,8 @@
      "default": 45360,
      "earliest": 45360,
      "entry": {
-      "lat": 39.84778023793192,
-      "lng": -77.2737140892516,
+      "lat": 39.85660833008395,
+      "lng": -77.29380374268888,
       "sigma_m": 2000
      },
      "latest": 45360,
@@ -130205,8 +130390,8 @@
      "default": 45360,
      "earliest": 45360,
      "entry": {
-      "lat": 39.8480773656975,
-      "lng": -77.27439496195345,
+      "lat": 39.85689546903474,
+      "lng": -77.29449185337009,
       "sigma_m": 2000
      },
      "latest": 45360,
@@ -130248,8 +130433,8 @@
      "default": 45360,
      "earliest": 45360,
      "entry": {
-      "lat": 39.84837790461811,
-      "lng": -77.27507345133483,
+      "lat": 39.857173103003774,
+      "lng": -77.29518620600754,
       "sigma_m": 2000
      },
      "latest": 45360,
@@ -130322,8 +130507,8 @@
      "default": 45360,
      "earliest": 45360,
      "entry": {
-      "lat": 39.84878951746536,
-      "lng": -77.27599223422666,
+      "lat": 39.857579444309216,
+      "lng": -77.29610861077303,
       "sigma_m": 2000
      },
      "latest": 45360,
@@ -130365,8 +130550,8 @@
      "default": 45360,
      "earliest": 45360,
      "entry": {
-      "lat": 39.84930839815133,
-      "lng": -77.27715442072494,
+      "lat": 39.85806988894138,
+      "lng": -77.29729134734502,
       "sigma_m": 2000
      },
      "latest": 45360,
@@ -130408,8 +130593,8 @@
      "default": 45360,
      "earliest": 45360,
      "entry": {
-      "lat": 39.849814954105824,
-      "lng": -77.27832583136971,
+      "lat": 39.858558220093975,
+      "lng": -77.29847546123965,
       "sigma_m": 2000
      },
      "latest": 45360,
@@ -130451,8 +130636,8 @@
      "default": 45360,
      "earliest": 45360,
      "entry": {
-      "lat": 39.85032151006032,
-      "lng": -77.27949724201449,
+      "lat": 39.85905289837221,
+      "lng": -77.29965537304143,
       "sigma_m": 2000
      },
      "latest": 45360,
@@ -131005,8 +131190,8 @@
      "default": 43650,
      "earliest": 43650,
      "entry": {
-      "lat": 39.8386807470233,
-      "lng": -77.25356868469777,
+      "lat": 39.84769579893951,
+      "lng": -77.27351601130646,
       "sigma_m": 2000
      },
      "latest": 43650,
@@ -131049,8 +131234,8 @@
      "default": 43650,
      "earliest": 43650,
      "entry": {
-      "lat": 39.84005852777192,
-      "lng": -77.25655522810152,
+      "lat": 39.849030084819205,
+      "lng": -77.2765351908432,
       "sigma_m": 2000
      },
      "latest": 43650,
@@ -131093,8 +131278,8 @@
      "default": 43650,
      "earliest": 43650,
      "entry": {
-      "lat": 39.839377903136324,
-      "lng": -77.25508276353801,
+      "lat": 39.84836722846691,
+      "lng": -77.27504934911471,
       "sigma_m": 2000
      },
      "latest": 43650,
@@ -131137,8 +131322,8 @@
      "default": 43650,
      "earliest": 43650,
      "entry": {
-      "lat": 39.839028772659276,
-      "lng": -77.25432615225843,
+      "lat": 39.84802856147429,
+      "lng": -77.27428478272225,
       "sigma_m": 2000
      },
      "latest": 43650,
@@ -131181,8 +131366,8 @@
      "default": 43650,
      "earliest": 43650,
      "entry": {
-      "lat": 39.8396743554022,
-      "lng": -77.25572374141016,
+      "lat": 39.84865747585351,
+      "lng": -77.27569495170702,
       "sigma_m": 2000
      },
      "latest": 43650,
@@ -131257,8 +131442,8 @@
      "default": 43650,
      "earliest": 43650,
      "entry": {
-      "lat": 39.85252661574727,
-      "lng": -77.28442679291575,
+      "lat": 39.86115481769887,
+      "lng": -77.30466035770785,
       "sigma_m": 2000
      },
      "latest": 43650,
@@ -131301,8 +131486,8 @@
      "default": 43650,
      "earliest": 43650,
      "entry": {
-      "lat": 39.85119365455126,
-      "lng": -77.28146693549076,
+      "lat": 39.859889712244964,
+      "lng": -77.30165085227645,
       "sigma_m": 2000
      },
      "latest": 43650,
@@ -131345,8 +131530,8 @@
      "default": 43650,
      "earliest": 43650,
      "entry": {
-      "lat": 39.85164781509505,
-      "lng": -77.2824754048008,
+      "lat": 39.86031941857614,
+      "lng": -77.30267718016434,
       "sigma_m": 2000
      },
      "latest": 43650,
@@ -131389,8 +131574,8 @@
      "default": 43650,
      "earliest": 43650,
      "entry": {
-      "lat": 39.85210197563884,
-      "lng": -77.28348387411086,
+      "lat": 39.86075077346275,
+      "lng": -77.30370234380992,
       "sigma_m": 2000
      },
      "latest": 43650,
@@ -131465,8 +131650,8 @@
      "default": 43650,
      "earliest": 43650,
      "entry": {
-      "lat": 39.84113431207424,
-      "lng": -77.25892518652326,
+      "lat": 39.85007536762899,
+      "lng": -77.27892803764203,
       "sigma_m": 2000
      },
      "latest": 43650,
@@ -131509,8 +131694,8 @@
      "default": 43650,
      "earliest": 43650,
      "entry": {
-      "lat": 39.840613895474256,
-      "lng": -77.25776419032427,
+      "lat": 39.849568811674494,
+      "lng": -77.27775662699726,
       "sigma_m": 2000
      },
      "latest": 43650,
@@ -131553,8 +131738,8 @@
      "default": 43650,
      "earliest": 43650,
      "entry": {
-      "lat": 39.841664140473846,
-      "lng": -77.26007886411303,
+      "lat": 39.85059013996359,
+      "lng": -77.28009333991946,
       "sigma_m": 2000
      },
      "latest": 43650,
@@ -131597,8 +131782,8 @@
      "default": 43650,
      "earliest": 43650,
      "entry": {
-      "lat": 39.8422007139029,
-      "lng": -77.26122758469353,
+      "lat": 39.85110126430361,
+      "lng": -77.28126128190804,
       "sigma_m": 2000
      },
      "latest": 43650,
@@ -131673,8 +131858,8 @@
      "default": 43650,
      "earliest": 43650,
      "entry": {
-      "lat": 39.85300121351553,
-      "lng": -77.28548064334475,
+      "lat": 39.861606784043516,
+      "lng": -77.30573080431358,
       "sigma_m": 2000
      },
      "latest": 43650,
@@ -131717,8 +131902,8 @@
      "default": 43650,
      "earliest": 43650,
      "entry": {
-      "lat": 39.84286401301496,
-      "lng": -77.2626516466397,
+      "lat": 39.85174827511267,
+      "lng": -77.28269847755789,
       "sigma_m": 2000
      },
      "latest": 43650,
@@ -131761,8 +131946,8 @@
      "default": 43650,
      "earliest": 43650,
      "entry": {
-      "lat": 39.84358639609857,
-      "lng": -77.26424137000222,
+      "lat": 39.85246584877185,
+      "lng": -77.28429185906776,
       "sigma_m": 2000
      },
      "latest": 43650,
@@ -131805,8 +131990,8 @@
      "default": 43650,
      "earliest": 43650,
      "entry": {
-      "lat": 39.844231088578134,
-      "lng": -77.26568025731686,
+      "lat": 39.85311292722925,
+      "lng": -77.28572900339897,
       "sigma_m": 2000
      },
      "latest": 43650,
@@ -131849,8 +132034,8 @@
      "default": 43650,
      "earliest": 43650,
      "entry": {
-      "lat": 39.84474311636457,
-      "lng": -77.26684759251529,
+      "lat": 39.85363119004697,
+      "lng": -77.2868917725413,
       "sigma_m": 2000
      },
      "latest": 43650,
@@ -131957,8 +132142,8 @@
      "default": 44160,
      "earliest": 44160,
      "entry": {
-      "lat": 39.857547846718944,
-      "lng": -77.29602961679736,
+      "lat": 39.866082740054196,
+      "lng": -77.31633285606198,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -132000,8 +132185,8 @@
      "default": 44160,
      "earliest": 44160,
      "entry": {
-      "lat": 39.85786633214409,
-      "lng": -77.29681516983707,
+      "lat": 39.86642972436431,
+      "lng": -77.31709772673707,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -132043,8 +132228,8 @@
      "default": 44160,
      "earliest": 44160,
      "entry": {
-      "lat": 39.858198171228686,
-      "lng": -77.29759143626713,
+      "lat": 39.86678838439594,
+      "lng": -77.31785367172682,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -132086,8 +132271,8 @@
      "default": 44160,
      "earliest": 44160,
      "entry": {
-      "lat": 39.85851894931759,
-      "lng": -77.29837532075986,
+      "lat": 39.86720919102507,
+      "lng": -77.31854998680157,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -132129,8 +132314,8 @@
      "default": 44160,
      "earliest": 44160,
      "entry": {
-      "lat": 39.85720926160203,
-      "lng": -77.29525852320405,
+      "lat": 39.86574624425819,
+      "lng": -77.31555996728054,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -132203,8 +132388,8 @@
      "default": 44160,
      "earliest": 44160,
      "entry": {
-      "lat": 39.855799408223376,
-      "lng": -77.29192675035222,
+      "lat": 39.864349854295696,
+      "lng": -77.31221771187336,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -132246,8 +132431,8 @@
      "default": 44160,
      "earliest": 44160,
      "entry": {
-      "lat": 39.856304233182904,
-      "lng": -77.29309941666445,
+      "lat": 39.86484168337312,
+      "lng": -77.31339962671059,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -132289,8 +132474,8 @@
      "default": 44160,
      "earliest": 44160,
      "entry": {
-      "lat": 39.85680588015121,
-      "lng": -77.29427428036722,
+      "lat": 39.86533351245055,
+      "lng": -77.31458154154782,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -132332,8 +132517,8 @@
      "default": 44160,
      "earliest": 44160,
      "entry": {
-      "lat": 39.85478975830433,
-      "lng": -77.28958141772776,
+      "lat": 39.8633562064273,
+      "lng": -77.30986095378819,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -132375,8 +132560,8 @@
      "default": 44160,
      "earliest": 44160,
      "entry": {
-      "lat": 39.855294583263856,
-      "lng": -77.29075408403999,
+      "lat": 39.86385098069653,
+      "lng": -77.31104080012251,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -132449,8 +132634,8 @@
      "default": 44160,
      "earliest": 44160,
      "entry": {
-      "lat": 39.862729296316154,
-      "lng": -77.30838727302228,
+      "lat": 39.87021,
+      "lng": -77.32269,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -132492,8 +132677,8 @@
      "default": 44160,
      "earliest": 44160,
      "entry": {
-      "lat": 39.86084742798825,
-      "lng": -77.30393169353142,
+      "lat": 39.87021,
+      "lng": -77.32269,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -132535,8 +132720,8 @@
      "default": 44160,
      "earliest": 44160,
      "entry": {
-      "lat": 39.86122349956372,
-      "lng": -77.3048230252825,
+      "lat": 39.87021,
+      "lng": -77.32269,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -132578,8 +132763,8 @@
      "default": 44160,
      "earliest": 44160,
      "entry": {
-      "lat": 39.861599777764525,
-      "lng": -77.30571421049493,
+      "lat": 39.87021,
+      "lng": -77.32269,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -132621,8 +132806,8 @@
      "default": 44160,
      "earliest": 44160,
      "entry": {
-      "lat": 39.86197605596533,
-      "lng": -77.30660539570736,
+      "lat": 39.87021,
+      "lng": -77.32269,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -132664,8 +132849,8 @@
      "default": 44160,
      "earliest": 44160,
      "entry": {
-      "lat": 39.86235233416614,
-      "lng": -77.3074965809198,
+      "lat": 39.87021,
+      "lng": -77.32269,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -132738,8 +132923,8 @@
      "default": 44160,
      "earliest": 44160,
      "entry": {
-      "lat": 39.858927613201615,
-      "lng": -77.29935661609616,
+      "lat": 39.8677623478399,
+      "lng": -77.31940268758312,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -132781,8 +132966,8 @@
      "default": 44160,
      "earliest": 44160,
      "entry": {
-      "lat": 39.85942238747085,
-      "lng": -77.3005364624305,
+      "lat": 39.86846034604048,
+      "lng": -77.32039464278279,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -132824,8 +133009,8 @@
      "default": 44160,
      "earliest": 44160,
      "entry": {
-      "lat": 39.859917161740086,
-      "lng": -77.30171630876482,
+      "lat": 39.86918873760868,
+      "lng": -77.3213494263249,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -132867,8 +133052,8 @@
      "default": 44160,
      "earliest": 44160,
      "entry": {
-      "lat": 39.86041123143891,
-      "lng": -77.30289665087199,
+      "lat": 39.86991637588828,
+      "lng": -77.32230516785104,
       "sigma_m": 2000
      },
      "latest": 44160,
@@ -132972,8 +133157,8 @@
      "default": 43650,
      "earliest": 43650,
      "entry": {
-      "lat": 39.85355178346242,
-      "lng": -77.28671361674263,
+      "lat": 39.862134438531996,
+      "lng": -77.30698051231263,
       "sigma_m": 2000
      },
      "latest": 43650,
@@ -133015,8 +133200,8 @@
      "default": 43650,
      "earliest": 43650,
      "entry": {
-      "lat": 39.85416312292918,
-      "lng": -77.28809577631456,
+      "lat": 39.862725399017165,
+      "lng": -77.30837832366905,
       "sigma_m": 2000
      },
      "latest": 43650,
@@ -133257,8 +133442,8 @@
      "default": 45812,
      "earliest": 45812,
      "entry": {
-      "lat": 39.84356735617118,
-      "lng": -77.20209607692715,
+      "lat": 39.85163,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45812,
@@ -133300,8 +133485,8 @@
      "default": 45812,
      "earliest": 45812,
      "entry": {
-      "lat": 39.84424530740295,
-      "lng": -77.20072345952451,
+      "lat": 39.85163,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45812,
@@ -133343,8 +133528,8 @@
      "default": 45812,
      "earliest": 45812,
      "entry": {
-      "lat": 39.844659570069055,
-      "lng": -77.19987208691258,
+      "lat": 39.85163,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45812,
@@ -133386,8 +133571,8 @@
      "default": 45812,
      "earliest": 45812,
      "entry": {
-      "lat": 39.84506707206852,
-      "lng": -77.19901388114666,
+      "lat": 39.85163,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45812,
@@ -133493,8 +133678,8 @@
      "default": 45812,
      "earliest": 45812,
      "entry": {
-      "lat": 39.839417487900654,
-      "lng": -77.21009929753006,
+      "lat": 39.85163,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45812,
@@ -133536,8 +133721,8 @@
      "default": 45812,
      "earliest": 45812,
      "entry": {
-      "lat": 39.840077119942684,
-      "lng": -77.20887493724112,
+      "lat": 39.85163,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45812,
@@ -133579,8 +133764,8 @@
      "default": 45812,
      "earliest": 45812,
      "entry": {
-      "lat": 39.84076350401406,
-      "lng": -77.20750928656176,
+      "lat": 39.85163,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45812,
@@ -133622,8 +133807,8 @@
      "default": 45812,
      "earliest": 45812,
      "entry": {
-      "lat": 39.84145501088386,
-      "lng": -77.2061478358934,
+      "lat": 39.85163,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45812,
@@ -133665,8 +133850,8 @@
      "default": 45812,
      "earliest": 45812,
      "entry": {
-      "lat": 39.84215059926762,
-      "lng": -77.20478978238228,
+      "lat": 39.85163,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45812,
@@ -133708,8 +133893,8 @@
      "default": 45812,
      "earliest": 45812,
      "entry": {
-      "lat": 39.842857638143336,
-      "lng": -77.20344175164438,
+      "lat": 39.85163,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45812,
@@ -133813,8 +133998,8 @@
      "default": 45812,
      "earliest": 45812,
      "entry": {
-      "lat": 39.83940398855803,
-      "lng": -77.2137363033352,
+      "lat": 39.86475002516263,
+      "lng": -77.18821624795318,
       "sigma_m": 2000
      },
      "latest": 45844,
@@ -133858,8 +134043,8 @@
      "default": 45812,
      "earliest": 45812,
      "entry": {
-      "lat": 39.84006964930818,
-      "lng": -77.21325317237945,
+      "lat": 39.86532192770185,
+      "lng": -77.18756165116038,
       "sigma_m": 2000
      },
      "latest": 45844,
@@ -133903,8 +134088,8 @@
      "default": 45812,
      "earliest": 45812,
      "entry": {
-      "lat": 39.84074912746626,
-      "lng": -77.21280391502249,
+      "lat": 39.86589295919111,
+      "lng": -77.18690577505143,
       "sigma_m": 2000
      },
      "latest": 45844,
@@ -133948,8 +134133,8 @@
      "default": 45812,
      "earliest": 45812,
      "entry": {
-      "lat": 39.84178357061239,
-      "lng": -77.21215502230245,
+      "lat": 39.86675129640764,
+      "lng": -77.18591490047058,
       "sigma_m": 2000
      },
      "latest": 45844,
@@ -133993,8 +134178,8 @@
      "default": 45812,
      "earliest": 45812,
      "entry": {
-      "lat": 39.84282555090201,
-      "lng": -77.21152645359038,
+      "lat": 39.867610247236044,
+      "lng": -77.18492492098866,
       "sigma_m": 2000
      },
      "latest": 45844,
@@ -134038,8 +134223,8 @@
      "default": 45812,
      "earliest": 45812,
      "entry": {
-      "lat": 39.843883865280134,
-      "lng": -77.21094914255583,
+      "lat": 39.8683750108943,
+      "lng": -77.18382232987089,
       "sigma_m": 2000
      },
      "latest": 45844,
@@ -134116,8 +134301,8 @@
      "default": 44640,
      "earliest": 44640,
      "entry": {
-      "lat": 39.83883358666406,
-      "lng": -77.2111957838217,
+      "lat": 39.85163,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 44640,
@@ -134184,8 +134369,8 @@
      "default": 45812,
      "earliest": 45812,
      "entry": {
-      "lat": 39.845577239087476,
-      "lng": -77.19752955882883,
+      "lat": 39.85163,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45812,
@@ -134227,8 +134412,8 @@
      "default": 45812,
      "earliest": 45812,
      "entry": {
-      "lat": 39.84602407678931,
-      "lng": -77.19600622631131,
+      "lat": 39.85163,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45812,
@@ -134270,8 +134455,8 @@
      "default": 45812,
      "earliest": 45812,
      "entry": {
-      "lat": 39.84638308903493,
-      "lng": -77.19444564557824,
+      "lat": 39.85163,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45812,
@@ -134313,8 +134498,8 @@
      "default": 45812,
      "earliest": 45812,
      "entry": {
-      "lat": 39.84664613997935,
-      "lng": -77.19299226846587,
+      "lat": 39.85163,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45812,
@@ -134356,8 +134541,8 @@
      "default": 45812,
      "earliest": 45812,
      "entry": {
-      "lat": 39.84687577608792,
-      "lng": -77.19166956738458,
+      "lat": 39.85163,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45812,
@@ -136322,8 +136507,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.8237990871946,
-      "lng": -77.19528042234714,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -136369,8 +136554,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.824096720787985,
-      "lng": -77.19627684785542,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -136416,8 +136601,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.82465549081148,
-      "lng": -77.19823647243444,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -136463,8 +136648,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.82438660573736,
-      "lng": -77.19725836252809,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -136510,8 +136695,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.82352652361179,
-      "lng": -77.1943341058886,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -136592,8 +136777,8 @@
      "default": 45120,
      "earliest": 45120,
      "entry": {
-      "lat": 39.78528268063982,
-      "lng": -77.17882231079845,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -136639,8 +136824,8 @@
      "default": 45120,
      "earliest": 45120,
      "entry": {
-      "lat": 39.786148244409624,
-      "lng": -77.18053005262578,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -136686,8 +136871,8 @@
      "default": 45120,
      "earliest": 45120,
      "entry": {
-      "lat": 39.78702253241296,
-      "lng": -77.18220588758457,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -136768,8 +136953,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.795824882018664,
-      "lng": -77.19699698712802,
+      "lat": 39.78091610429675,
+      "lng": -77.17035495207496,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -136815,8 +137000,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.79507921382953,
-      "lng": -77.19632142449514,
+      "lat": 39.78040688098513,
+      "lng": -77.16937761513941,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -136862,8 +137047,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.797218271269564,
-      "lng": -77.1983126804646,
+      "lat": 39.78187536376246,
+      "lng": -77.17221351728976,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -136909,8 +137094,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.79661113421504,
-      "lng": -77.19770907750429,
+      "lat": 39.781449582798565,
+      "lng": -77.17138856667222,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -136956,8 +137141,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.79455929325759,
-      "lng": -77.1958192746591,
+      "lat": 39.78004110873227,
+      "lng": -77.16868332880067,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -137003,8 +137188,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.7977718687939,
-      "lng": -77.19884450871882,
+      "lat": 39.78225856662996,
+      "lng": -77.17295597284556,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -137120,8 +137305,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.79170347940298,
-      "lng": -77.19133695880596,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -137167,8 +137352,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.792118396853226,
-      "lng": -77.19215021610349,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -137214,8 +137399,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.792968768023776,
-      "lng": -77.19376963422397,
+      "lat": 39.778778313951605,
+      "lng": -77.16626662790321,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -137261,8 +137446,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.79392085124291,
-      "lng": -77.19515297891485,
+      "lat": 39.77957922450746,
+      "lng": -77.16780545253114,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -137308,8 +137493,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.792526339703464,
-      "lng": -77.19297620044777,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -137355,8 +137540,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.79342278809236,
-      "lng": -77.19448650788276,
+      "lat": 39.77917006002595,
+      "lng": -77.16704356004833,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -137437,8 +137622,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.79066997200646,
-      "lng": -77.18933212036019,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -137484,8 +137669,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.79027922600388,
-      "lng": -77.18858935809656,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -137531,8 +137716,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.789864371049894,
-      "lng": -77.1877690307639,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -137578,8 +137763,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.79131937655972,
-      "lng": -77.19058129896064,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -137625,8 +137810,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.7909924952874,
-      "lng": -77.18995157180366,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -137707,8 +137892,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.78882647205873,
-      "lng": -77.1857617892972,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -137754,8 +137939,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.78852520142802,
-      "lng": -77.18518714346455,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -137801,8 +137986,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.7892812748317,
-      "lng": -77.1866032543404,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -137918,8 +138103,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.78820107658629,
-      "lng": -77.18452720885807,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -137965,8 +138150,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.787841002265154,
-      "lng": -77.18380012191089,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -138012,8 +138197,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.78765280466202,
-      "lng": -77.18344353617294,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -138059,8 +138244,8 @@
      "default": 44250,
      "earliest": 44250,
      "entry": {
-      "lat": 39.78802304906222,
-      "lng": -77.18416194548973,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 44250,
@@ -145252,50 +145437,39 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 44940, default 45060, latest 45120",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no leaf unit under it has a place and a road",
-      "leaves_drawn": 0,
-      "name": "place and route: a unit under it is drawn with an entry place and a road of approach",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "AP-48",
+     "inherited": true,
+     "modelled": true,
+     "owner": "us-5c-1d",
+     "road": "Hanover Road",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 45060,
      "earliest": 44940,
-     "entry": null,
+     "entry": {
+      "lat": 39.81701,
+      "lng": -77.16597,
+      "sigma_m": 2000
+     },
      "latest": 45120,
      "sources": [
       "PDF-B24",
       "EPP",
       "FREE",
       "CHAM",
-      "HMDB17934"
+      "HMDB17934",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/us-5c-1d-sweitzer-32ma/default",
-   "pass": false,
-   "reason": "presence window: place and route: a unit under it is drawn with an entry place and a road of approach: no leaf unit under it has a place and a road",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -145320,8 +145494,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.818703970750576,
-      "lng": -77.17278985375289,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -145365,8 +145539,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.818439188977365,
-      "lng": -77.17171655729166,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -145410,8 +145584,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.818872496778575,
-      "lng": -77.17375182074214,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -145488,8 +145662,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.8190303647107,
-      "lng": -77.17479462701964,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -145533,8 +145707,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.81944744398629,
-      "lng": -77.177502992678,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -145578,8 +145752,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.81918164349706,
-      "lng": -77.17573789474638,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -145623,8 +145797,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.81931307395098,
-      "lng": -77.17660891513538,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -145701,8 +145875,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.818185288547625,
-      "lng": -77.1706387758756,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -145746,8 +145920,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.82323200552191,
-      "lng": -77.19331120609492,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -145791,8 +145965,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.817965592320846,
-      "lng": -77.16970618781093,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -145836,8 +146010,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.81772114158435,
-      "lng": -77.16874091336707,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -145947,8 +146121,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.82096802475507,
-      "lng": -77.18509676097169,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -145992,8 +146166,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.82080551164611,
-      "lng": -77.18447766341376,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -146037,8 +146211,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.82058380493175,
-      "lng": -77.18363180064853,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -146082,8 +146256,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.821231515377335,
-      "lng": -77.18608450716971,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -146127,8 +146301,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.82106814443827,
-      "lng": -77.18547816928863,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -146205,8 +146379,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.821861273240366,
-      "lng": -77.1883659849362,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -146250,8 +146424,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.821514802788194,
-      "lng": -77.18711277031632,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -146295,8 +146469,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.82289906156691,
-      "lng": -77.19212615133983,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -146340,8 +146514,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.82255992520471,
-      "lng": -77.19086973821649,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -146385,8 +146559,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.82220880382805,
-      "lng": -77.1896187114732,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -146463,8 +146637,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.82027620012609,
-      "lng": -77.18245376714998,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -146508,8 +146682,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.8200047496081,
-      "lng": -77.1809422973351,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -146553,8 +146727,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.819640880855175,
-      "lng": -77.1787387936414,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -146598,8 +146772,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.81982904702826,
-      "lng": -77.17980287599255,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -147213,8 +147387,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.81740414671385,
-      "lng": -77.16752412564114,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -147258,8 +147432,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.817300831435915,
-      "lng": -77.16711332574367,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -147303,8 +147477,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.81750797256842,
-      "lng": -77.16793470970238,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -147348,8 +147522,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.81719807265004,
-      "lng": -77.16670229060016,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -147393,8 +147567,8 @@
      "default": 45060,
      "earliest": 44940,
      "entry": {
-      "lat": 39.817096656459476,
-      "lng": -77.16629069877786,
+      "lat": 39.81701,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45120,
@@ -147504,8 +147678,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.78231978466673,
-      "lng": -77.1730745827918,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -147549,8 +147723,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.78273805184891,
-      "lng": -77.17388497545727,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -147594,8 +147768,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.781851425606455,
-      "lng": -77.17216713711251,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -147639,8 +147813,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.78136553438884,
-      "lng": -77.17122572287838,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -147717,8 +147891,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.77986741750074,
-      "lng": -77.16835237658925,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -147762,8 +147936,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.78041323174091,
-      "lng": -77.16938925819167,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -147807,8 +147981,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.779317879831524,
-      "lng": -77.16731881072077,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -147852,8 +148026,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.780882147765126,
-      "lng": -77.17028916129493,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -147930,8 +148104,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.78315648855103,
-      "lng": -77.17469522095658,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -147975,8 +148149,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.78450784262116,
-      "lng": -77.17731662042532,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -148020,8 +148194,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.7840581728534,
-      "lng": -77.1764421469995,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -148065,8 +148239,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.78360759203337,
-      "lng": -77.17556845797286,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -148199,8 +148373,8 @@
      "default": 45540,
      "earliest": 45480,
      "entry": {
-      "lat": 39.77886675341046,
-      "lng": -77.16644587154636,
+      "lat": 39.77863,
+      "lng": -77.16597,
       "sigma_m": 2000
      },
      "latest": 45660,
@@ -151120,34 +151294,22 @@
   {
    "check": "Q01.5",
    "evidence": {
-    "approach": null,
-    "conditions": [
-     {
-      "name": "an arrivals record exists",
-      "ok": true
-     },
-     {
-      "detail": "earliest 44640, default 44640, latest 44640",
-      "name": "window: earliest <= default <= latest, all given",
-      "ok": true
-     },
-     {
-      "detail": "unknown keys []",
-      "name": "sources: at least one, and every key resolves in the layer's source list",
-      "ok": true
-     },
-     {
-      "detail": "no leaf unit under it has a place and a road",
-      "leaves_drawn": 0,
-      "name": "place and route: a unit under it is drawn with an entry place and a road of approach",
-      "ok": false
-     }
-    ],
-    "layer_only_result": "FAIL",
+    "approach": {
+     "id": "AP-34",
+     "inherited": true,
+     "modelled": false,
+     "owner": "us-art-reserve",
+     "road": "Taneytown Road",
+     "tier": "plausible-procedural"
+    },
     "record": {
      "default": 44640,
      "earliest": 44640,
-     "entry": null,
+     "entry": {
+      "lat": 39.75919,
+      "lng": -77.2322,
+      "sigma_m": 2000
+     },
      "latest": 44640,
      "sources": [
       "PDF-B24",
@@ -151155,16 +151317,17 @@
       "SS2",
       "STONE-RES",
       "W-15NY",
-      "NPS-H1"
+      "NPS-H1",
+      "PLACEMENT"
      ],
-     "tier": "inferred"
+     "tier": "plausible-procedural"
     }
    },
    "id": "Q01/Q01.5/us-art-reserve-taft-1ctheavy/default",
-   "pass": false,
-   "reason": "presence window: place and route: a unit under it is drawn with an entry place and a road of approach: no leaf unit under it has a place and a road",
+   "pass": true,
+   "reason": "arrivals record with window, place, route and sources",
    "renderer_class": "mixed",
-   "result": "FAIL",
+   "result": "PASS",
    "scenario": "default",
    "sub_requirements": [
     "R04.0000",
@@ -165682,14 +165845,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 242,
+    "rendered_when_present": 242,
     "violations": [],
-    "world_count": 0
+    "world_count": 242
    },
    "id": "Q01/Q01.6/us-5c-1d-sweitzer-32ma/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (242) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -165705,14 +165868,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 280,
-    "rendered_when_present": 280,
+    "expected": 273,
+    "rendered_when_present": 273,
     "violations": [],
-    "world_count": 280
+    "world_count": 273
    },
    "id": "Q01/Q01.6/us-5c-1d-sweitzer-4mi/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (280) at every time evaluated",
+   "reason": "rendered instances equal the present strength (273) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -165820,14 +165983,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 280,
-    "rendered_when_present": 280,
+    "expected": 273,
+    "rendered_when_present": 273,
     "violations": [],
-    "world_count": 280
+    "world_count": 273
    },
    "id": "Q01/Q01.6/us-5c-1d-tilton-18ma/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (280) at every time evaluated",
+   "reason": "rendered instances equal the present strength (273) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -165866,14 +166029,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 280,
-    "rendered_when_present": 280,
+    "expected": 273,
+    "rendered_when_present": 273,
     "violations": [],
-    "world_count": 280
+    "world_count": 273
    },
    "id": "Q01/Q01.6/us-5c-1d-tilton-22ma/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (280) at every time evaluated",
+   "reason": "rendered instances equal the present strength (273) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -165912,14 +166075,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 280,
-    "rendered_when_present": 280,
+    "expected": 273,
+    "rendered_when_present": 273,
     "violations": [],
-    "world_count": 280
+    "world_count": 273
    },
    "id": "Q01/Q01.6/us-5c-1d-vincent-16mi/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (280) at every time evaluated",
+   "reason": "rendered instances equal the present strength (273) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -165935,14 +166098,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 280,
-    "rendered_when_present": 280,
+    "expected": 273,
+    "rendered_when_present": 273,
     "violations": [],
-    "world_count": 280
+    "world_count": 273
    },
    "id": "Q01/Q01.6/us-5c-1d-vincent-20me/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (280) at every time evaluated",
+   "reason": "rendered instances equal the present strength (273) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -168465,14 +168628,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 3,
-    "expected": 54,
-    "rendered_when_present": 54,
+    "expected": 52,
+    "rendered_when_present": 52,
     "violations": [],
-    "world_count": 27
+    "world_count": 25
    },
    "id": "Q01/Q01.6/us-art-reserve-huntington-1paf/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (54) at every time evaluated",
+   "reason": "rendered instances equal the present strength (52) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -168488,14 +168651,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 3,
-    "expected": 53,
-    "rendered_when_present": 53,
+    "expected": 51,
+    "rendered_when_present": 51,
     "violations": [],
-    "world_count": 26
+    "world_count": 24
    },
    "id": "Q01/Q01.6/us-art-reserve-huntington-1pag/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (53) at every time evaluated",
+   "reason": "rendered instances equal the present strength (51) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -168718,14 +168881,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 3,
-    "expected": 54,
-    "rendered_when_present": 54,
+    "expected": 52,
+    "rendered_when_present": 52,
     "violations": [],
-    "world_count": 27
+    "world_count": 25
    },
    "id": "Q01/Q01.6/us-art-reserve-ransom-3usf/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (54) at every time evaluated",
+   "reason": "rendered instances equal the present strength (52) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -168741,14 +168904,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 3,
-    "expected": 53,
-    "rendered_when_present": 53,
+    "expected": 51,
+    "rendered_when_present": 51,
     "violations": [],
-    "world_count": 26
+    "world_count": 24
    },
    "id": "Q01/Q01.6/us-art-reserve-ransom-3usk/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (53) at every time evaluated",
+   "reason": "rendered instances equal the present strength (51) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -168879,14 +169042,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 0,
-    "rendered_when_present": 0,
+    "expected": 103,
+    "rendered_when_present": 103,
     "violations": [],
-    "world_count": 0
+    "world_count": 103
    },
    "id": "Q01/Q01.6/us-art-reserve-taft-1ctheavy/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (0) at every time evaluated",
+   "reason": "rendered instances equal the present strength (103) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -170008,8 +170171,8 @@
     "layer_only_result": "PASS",
     "world": {
      "layer_units": 726,
-     "sum_strength_drawn": 168211,
-     "total_soldiers": 168211,
+     "sum_strength_drawn": 168513,
+     "total_soldiers": 168513,
      "world_units": 1269
     },
     "world_static": true
@@ -204041,7 +204204,7 @@
   "Q01.6: the scenario set S* (every combination of source-conflict values inside each interaction group) was not enumerated; this run covered 7 scenario(s): default and the six sample scenarios of history.test.mjs: a sample, never S*"
  ],
  "renderer_class": "mixed",
- "run_id": "20261230T204323Z-Q01",
+ "run_id": "20261230T221737Z-Q01",
  "runnable_here": true,
  "runner_files": [
   "oob_layer_lib.mjs",
@@ -204058,7 +204221,7 @@
   "note": "default and the six sample scenarios of history.test.mjs: a sample, never S*"
  },
  "schema": "bt-gate-result/1",
- "started_utc": "2026-12-30T20:43:23Z",
+ "started_utc": "2026-12-30T22:17:37Z",
  "table": {
   "diagnostic_copy": false,
   "path": "docs/battle-theatre/kit/verified_oob.json",
@@ -204088,7 +204251,7 @@
   "python": "3.13.18"
  },
  "totals": {
-  "blocked_input": 439,
+  "blocked_input": 440,
   "by_check": {
    "Q01.1": {
     "BLOCKED-INPUT": 0,
@@ -204107,28 +204270,28 @@
     "PASS": 726
    },
    "Q01.3": {
-    "BLOCKED-INPUT": 289,
+    "BLOCKED-INPUT": 290,
     "COVERED": 0,
     "FAIL": 94,
-    "N/A": 158,
+    "N/A": 156,
     "NOT-RUN": 0,
-    "PASS": 185
+    "PASS": 186
    },
    "Q01.4": {
     "BLOCKED-INPUT": 149,
     "COVERED": 0,
     "FAIL": 7,
-    "N/A": 3,
+    "N/A": 1,
     "NOT-RUN": 0,
     "PASS": 6
    },
    "Q01.5": {
     "BLOCKED-INPUT": 0,
     "COVERED": 0,
-    "FAIL": 6,
+    "FAIL": 4,
     "N/A": 0,
     "NOT-RUN": 0,
-    "PASS": 720
+    "PASS": 722
    },
    "Q01.6": {
     "BLOCKED-INPUT": 0,
@@ -204148,12 +204311,12 @@
    }
   },
   "covered": 0,
-  "fail": 201,
-  "items": 3903,
-  "n_a": 170,
-  "not_passing": 810,
+  "fail": 199,
+  "items": 3901,
+  "n_a": 166,
+  "not_passing": 805,
   "not_run": 0,
-  "pass": 3093
+  "pass": 3096
  },
  "verdict": "FAIL"
 }

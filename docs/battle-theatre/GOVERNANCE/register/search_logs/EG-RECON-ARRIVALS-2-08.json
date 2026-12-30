@@ -10,14 +10,14 @@
   "source_id": "KIT-VERIFIED-OOB",
   "locator": "kit/verified_oob.json rows of the two units and their sub-units",
   "date_searched": "2026-12-30",
-  "result": "negative",
-  "note": "No strength figure is verified for the two units or their absent sub-units that the allocator could use; no figure is invented."
+  "result": "found",
+  "note": "32d Massachusetts: present for duty 242 (1863-07-02, 'regiment, before 2 July') and 174 (1863-07-04), OR27-1-R193 p. 613, documented. 1st Connecticut Heavy: strength field gap. No figure exists for Company C or batteries B and M; none is invented. (An earlier version of this log said that the table held no figure for the two units: that was wrong for the 32d Massachusetts.)"
  },
  {
   "source_id": "STRENGTH-ALLOCATOR",
-  "locator": "app/src/history/strength.mjs allocateStrengths: leavesUnder counts only units with no children",
+  "locator": "app/src/history/strength.mjs allocateStrengths: leavesUnder counted only units with no children",
   "date_searched": "2026-12-30",
   "result": "found",
-  "note": "Cause of the open gap: a unit with children that are all absent is neither a leaf nor drawn."
+  "note": "Cause of the open gap: a unit with children that are all absent was neither a leaf nor drawn. Fixed by presentPart."
  }
 ]

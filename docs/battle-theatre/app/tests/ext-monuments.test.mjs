@@ -44,7 +44,7 @@ test('data that is not fit is refused with the reason: a count that disagrees, a
 // ---------------------------------------------------------------- the gate hook (docs/GATE-HOOKS.md)
 test('gate hook checkLaterMemorials: ok on the real data and terrain, with the facts a gate report prints', () => {
   const r = P.checkLaterMemorials(mem, T); assert.deepEqual(r.problems, []); assert.equal(r.ok, true);
-  assert.deepEqual(r.facts, { memorials: 512, defaultOn: false, sceneObjects: 0, marksWhenOff: 0, marksWhenOn: 512, tier: 'inferred', withoutLabel: 0, yearClaimed: 0, yearDocumented: 0, yearInferred: 0, yearOpenGap: 512, onLoadedGround: 435, beyondLoadedGround: 77, positionsWithNoStatedSource: 503, twoPositions: 9 }, 'without the years file no memorial has a year');
+  assert.deepEqual(r.facts, { memorials: 512, defaultOn: false, sceneObjects: 0, marksWhenOff: 0, marksWhenOn: 512, tier: 'inferred', withoutLabel: 0, yearClaimed: 0, yearDocumented: 0, yearInferred: 0, yearOpenGap: 512, onLoadedGround: 500, beyondLoadedGround: 12, positionsWithNoStatedSource: 503, twoPositions: 9 }, 'without the years file no memorial has a year');
   const withYears = P.checkLaterMemorials(mem, T, years); assert.deepEqual(withYears.problems, []); assert.equal(withYears.ok, true); assert.equal(withYears.facts.yearDocumented, 74); assert.equal(withYears.facts.yearInferred, 1); assert.equal(withYears.facts.yearOpenGap, 437); assert.equal(withYears.facts.yearClaimed, 0, 'the list itself claims no year');
   const flat = P.checkLaterMemorials(mem); assert.equal(flat.ok, true); assert.equal(flat.facts.onLoadedGround, null, 'without a terrain the places are not claimed');
 });
@@ -57,13 +57,13 @@ test('gate hook checkLaterMemorials: negative controls (a missing memorial, a na
 });
 
 // ---------------------------------------------------------------- the index: where every memorial stands against the loaded ground
-test('435 memorials stand on the loaded ground and 77 beyond it; the sides and the sources add up', () => {
+test('500 memorials stand on the loaded ground and 12 beyond it; the sides and the sources add up', () => {
   const idx = P.buildIndex(mem, T), c = idx.counts; assert.equal(idx.n, 512);
-  assert.equal(c.inside, 435); assert.equal(c.beyond, 77); assert.equal(c.inside + c.beyond, 512); assert.deepEqual(c.side, { Union: 457, Confederate: 40, Other: 15 });
+  assert.equal(c.inside, 500); assert.equal(c.beyond, 12);   // DEC-GROUND-EXTEND-1: 435 and 77 before the ground was extended east and north; assert.equal(c.inside + c.beyond, 512); assert.deepEqual(c.side, { Union: 457, Confederate: 40, Other: 15 });
   assert.equal(c.withSource, 9); assert.equal(c.withoutSource, 503); assert.equal(c.twoPositions, 9); assert.equal(c.groups.reduce((a, g) => a + g.n, 0), 512);
   for (const it of idx.items) { assert.equal(it.inside, Math.abs(it.x) < T.W / 2 && Math.abs(it.z) < T.H / 2, `${it.no} inside`); if (it.inside) { assert.equal(it.beyondM, 0); assert.equal(it.dir, null); } else { assert.ok(it.beyondM > 0 && it.dir, `${it.no} beyond`); } assert.ok(Number.isFinite(it.y) && it.y > -50 && it.y < 400, `${it.no} height ${it.y}`); }
   // the shell's own list disables exactly these: its rule is geo.inside(x, z, 0), the rule used here
-  const shellOut = mem.monuments.filter(m => { const [x, z] = T.xz(m.lng, m.lat); return !(Math.abs(x) < T.W / 2 - 0 && Math.abs(z) < T.H / 2 - 0); }).length; assert.equal(shellOut, 77, 'the 77 are the monuments the shell\'s Views list shows as "outside the loaded ground"');
+  const shellOut = mem.monuments.filter(m => { const [x, z] = T.xz(m.lng, m.lat); return !(Math.abs(x) < T.W / 2 - 0 && Math.abs(z) < T.H / 2 - 0); }).length; assert.equal(shellOut, 12, 'the 12 are the monuments the shell\'s Views list shows as "outside the loaded ground"');
 });
 test('the nine state memorials hold two positions; the choice moves exactly those nine, by the distance the two lists differ; nothing else moves', () => {
   const a = P.buildIndex(mem, T, { positions: 'list' }), b = P.buildIndex(mem, T, { positions: 'state-list' }); let moved = 0;
@@ -76,7 +76,7 @@ test('the list: text, side, group and ground filters; the order is the site\'s',
   assert.equal(f({}).length, 512); assert.deepEqual(f({}).map(i => i.no), mem.monuments.map(m => m.no));
   assert.ok(f({ q: 'pennsylvania state' }).some(i => i.no === 46)); assert.equal(f({ q: '  PENNSYLVANIA State ' }).length, f({ q: 'pennsylvania state' }).length);
   assert.equal(f({ side: 'Confederate' }).length, 40); assert.equal(f({ side: 'Other' }).length, 15); assert.equal(f({ side: 'all' }).length, 512);
-  assert.equal(f({ where: 'beyond' }).length, 77); assert.equal(f({ where: 'on' }).length, 435); assert.equal(f({ where: 'everywhere' }).length, 512);
+  assert.equal(f({ where: 'beyond' }).length, 12); assert.equal(f({ where: 'on' }).length, 500); assert.equal(f({ where: 'everywhere' }).length, 512);
   const g = idx.counts.groups[0].name; assert.equal(f({ group: g }).length, idx.counts.groups[0].n); assert.equal(f({ q: 'zzzz-no-such-memorial' }).length, 0);
   assert.ok(f({ side: 'Confederate', where: 'beyond' }).every(i => i.side === 'Confederate' && !i.inside));
   assert.ok(f({ q: byNo(46).loc.slice(0, 12) }).some(i => i.no === 46), 'the text search reaches the place line');
@@ -88,7 +88,7 @@ test('with the layer off nothing is marked; on, all 512; with one picked while o
   assert.equal(P.marksFor(idx, { on: false, selected: -1 }).length, 0); assert.equal(P.marksFor(idx, null).length, 0); assert.equal(P.marksFor(idx, {}).length, 0);
   const all = P.marksFor(idx, { on: true, selected: -1 }); assert.equal(all.length, 512);
   for (const m of all) { assert.match(m.label, /later memorial/); assert.equal(m.tier, 'inferred'); assert.equal(m.postBattle, true); assert.equal(m.scene, false); }
-  assert.equal(all.filter(m => !m.onGround).length, 77); assert.ok(all.filter(m => !m.onGround).every(m => /beyond the loaded ground/.test(m.label)));
+  assert.equal(all.filter(m => !m.onGround).length, 12); assert.ok(all.filter(m => !m.onGround).every(m => /beyond the loaded ground/.test(m.label)));
   const one = P.marksFor(idx, { on: false, selected: 46 }); assert.equal(one.length, 1); assert.equal(one[0].no, 46);
   assert.equal(P.marksFor(idx, { on: 'yes', selected: -1 }).length, 0, 'only true switches the layer on');
 });
@@ -106,7 +106,7 @@ test('every memorial has a camera position over the loaded ground, above the gro
 });
 test('the words that say a memorial is beyond the ground name the distance and the edge; one on the ground does not', () => {
   const idx = P.buildIndex(mem, T), far = idx.byNo.get(367), near = idx.byNo.get(46);
-  assert.match(P.memorialSay(far), /3rd Pennsylvania Cavalry Monument is a later memorial 3,2\d\d m beyond the east edge of the loaded ground/); assert.match(P.groundLine(far), /not loaded, so the mark stands at the height of the nearest loaded ground/);
+  assert.match(P.memorialSay(far), /3rd Pennsylvania Cavalry Monument is a later memorial \d{3} m beyond the east edge of the loaded ground/); assert.match(P.groundLine(far), /not loaded, so the mark stands at the height of the nearest loaded ground/);
   assert.equal(P.memorialSay(near), 'Flying to Pennsylvania State Memorial, a later memorial.'); assert.equal(P.groundLine(near), 'On the loaded ground');
 });
 test('the projection is the renderer\'s own: the same matrix as the camera of the prototype, the same pixel as the shell\'s overlay, for any pose and any aspect', () => {
@@ -157,7 +157,7 @@ test('what the ground hides: a mark behind a ridge is left out of the layout and
   const pickedNo = gone[0], L1 = lay(low, { on: false, selected: pickedNo, T }), L2 = lay(low, { on: true, selected: pickedNo, T });
   assert.equal(L1.n, 1); assert.equal(idx.items[L1.idx[0]].no, pickedNo); assert.equal(L1.hidden, 0); assert.ok([...Array(L2.n).keys()].some(k => idx.items[L2.idx[k]].no === pickedNo), 'the picked memorial is among the marks with the layer on');
   // from a height above the whole field (the shell's overview) the ground hides almost nothing, and the layer says nothing is hidden when it is off
-  const top = lay({ x: 700, y: 1900, z: 1600, yaw: Math.atan2(-1100, -1900), pitch: Math.atan2(-1900, Math.hypot(-1100, -1900)), fov: 55 }, { on: true, selected: -1, T });
+  const SH = [-(T.W - 6159.71124233597) / 2, (T.H - 6123.013528649131) / 2], top = lay({ x: 700 + SH[0], y: 1900, z: 1600 + SH[1], yaw: Math.atan2(-1100, -1900), pitch: Math.atan2(-1900, Math.hypot(-1100, -1900)), fov: 55 }, { on: true, selected: -1, T });
   assert.ok(top.n > 300 && top.hidden <= 5, `overview: ${top.n} marks, ${top.hidden} behind the ground`);
   const off = lay(low, { on: false, selected: -1, T }); assert.equal(off.n, 0); assert.equal(off.hidden, 0);
 });
@@ -296,11 +296,11 @@ test('everything from the list is escaped: markup in a name, a place line or a s
 test('the panel and the notice: the words, well-formed, with the layer\'s state and the choice of the nine positions', () => {
   const idx = P.buildIndex(mem, T), o = { on: false, positions: 'list', integrity: { checked: true, ok: true }, list: { q: '', side: 'all', group: 'all', where: 'all' } };
   const h = P.memorialPanelHTML(idx, o, tierMark); assert.deepEqual(markupProblems(h), []);
-  for (const re of [/off until you switch them on/, /never objects on the ground/, /512 memorials/, /435 on the loaded ground/, /77 beyond it/, /ws-world-EG-MON-01/, /ws-world-EG-MON-02/, /Post-battle/, /data-tier="inferred"/, /data-tier="open gap"/, /Bachelder/, /id="xm-pos"/, /Search 512 later memorials/, /id="xm-list"/, /id="xm-count"/, /id="xm-key"/, /hollow: beyond the loaded ground/, /The dashed outline is the tier, inferred/]) assert.match(h, re);
+  for (const re of [/off until you switch them on/, /never objects on the ground/, /512 memorials/, /500 on the loaded ground/, /12 beyond it/, /ws-world-EG-MON-01/, /ws-world-EG-MON-02/, /Post-battle/, /data-tier="inferred"/, /data-tier="open gap"/, /Bachelder/, /id="xm-pos"/, /Search 512 later memorials/, /id="xm-list"/, /id="xm-count"/, /id="xm-key"/, /hollow: beyond the loaded ground/, /The dashed outline is the tier, inferred/]) assert.match(h, re);
   assert.doesNotMatch(h, /id="xm-on" checked/); assert.match(P.memorialPanelHTML(idx, { ...o, on: true }, tierMark), /id="xm-on" checked/);
   assert.match(P.memorialPanelHTML(idx, { ...o, positions: 'state-list' }, tierMark), /<option value="state-list" selected>/); assert.doesNotMatch(h, /no way to check the list against the hash/); assert.match(P.memorialPanelHTML(idx, { ...o, integrity: { checked: false } }, tierMark), /no way to check the list against the hash/);
   assert.match(P.memorialPanelHTML(idx, { ...o, list: { ...o.list, side: 'Union' } }, tierMark), /data-side="Union" aria-pressed="true"/);
-  const n = P.noticeHTML(idx.counts, tierMark); assert.deepEqual(markupProblems(n), []); assert.match(n, /Later memorials shown/); assert.match(n, /Put up after the battle: not part of the 1863 scene/); assert.match(n, /512 marks, 77 of them beyond the loaded ground/); assert.match(n, /data-act="hide"/); assert.match(n, /data-act="about"/); assert.match(n, /data-tier="inferred"/);
+  const n = P.noticeHTML(idx.counts, tierMark); assert.deepEqual(markupProblems(n), []); assert.match(n, /Later memorials shown/); assert.match(n, /Put up after the battle: not part of the 1863 scene/); assert.match(n, /512 marks, 12 of them beyond the loaded ground/); assert.match(n, /data-act="hide"/); assert.match(n, /data-act="about"/); assert.match(n, /data-tier="inferred"/);
   assert.match(P.COPY.layer, /none is part of the 1863 scene/); assert.match(P.COPY.what, /put up after the battle/i); assert.match(P.COPY.what, /not part of the 1863 scene/i);
 });
 test('the card and the notice stay short where the left column is crowded: the year (or its gap) and the ground come before the group and the park number, the pills are one row, the notice has two rows with its button in the first', () => {
@@ -460,7 +460,7 @@ test('module: a memorial card makes room as the shell\'s own cards do (the root 
 test('module: a memorial beyond the loaded ground is flown to from the edge and says so; the camera never leaves the loaded ground', () => visit(async ({ th, ctx, log }) => {
   await M.init(ctx); const it = th.sitePlaces.memorials, idx = P.buildIndex(mem, T), beyond = idx.items.filter(i => !i.inside);
   for (const b of beyond) { it.select(b.no); assert.equal(it.flyTo(b.no), true); const f = log.flights.at(-1).pose; assert.ok(Math.abs(f.x) < T.W / 2 && Math.abs(f.z) < T.H / 2, `${b.no} ${b.name}`); assert.match(log.said.at(-1), /beyond the (north|south|east|west)[a-z-]* edge of the loaded ground/); }
-  assert.equal(log.flights.length, 77); M.dispose();
+  assert.equal(log.flights.length, 12); M.dispose();
 }));
 test('module: the choice of the nine state memorials\' position is announced, rebuilds the marks and survives a picked card', () => visit(async ({ th, ctx, log, left }) => {
   await M.init(ctx); const it = th.sitePlaces.memorials; it.select(46); const card = left.querySelector('#xm-card'), before = card.innerHTML;
@@ -478,7 +478,7 @@ test('module: the panel draws all 512 rows, searches, filters by side, group and
     q.value = 'zzzz no such memorial'; q.fire('input'); await sleep(260); assert.equal(rows().length, 0); assert.match(list.innerHTML, /No memorial matches\./); assert.match(count.textContent, /^0 of 512/);
     q.value = ''; q.fire('input'); await sleep(260); assert.match(count.textContent, /^512 of 512/);
     box.querySelector('[data-side="Confederate"]').fire('click'); assert.match(count.textContent, /^40 of 512/); box.querySelector('[data-side="all"]').fire('click'); assert.match(count.textContent, /^512 of 512/);
-    box.querySelector('[data-where="beyond"]').fire('click'); assert.match(count.textContent, /^77 of 512/); box.querySelector('[data-where="on"]').fire('click'); assert.match(count.textContent, /^435 of 512/); box.querySelector('[data-where="all"]').fire('click');
+    box.querySelector('[data-where="beyond"]').fire('click'); assert.match(count.textContent, /^12 of 512/); box.querySelector('[data-where="on"]').fire('click'); assert.match(count.textContent, /^500 of 512/); box.querySelector('[data-where="all"]').fire('click');
     const g = box.querySelector('#xm-group'), name = th.sitePlaces.memorials.counts().groups[1]; g.value = name.name; g.fire('change'); assert.match(count.textContent, new RegExp('^' + name.n + ' of 512'));  g.value = 'all'; g.fire('change');
     const sw = box.querySelector('#xm-on'); assert.equal(sw.checked, false); sw.checked = true; sw.fire('change'); await sleep(10); assert.equal(it.isOn(), true, 'the panel\'s own switch turns the layer on'); sw.checked = false; sw.fire('change'); await sleep(10); assert.equal(it.isOn(), false);
     const pos = box.querySelector('#xm-pos'); pos.value = 'state-list'; pos.fire('change'); assert.equal(it.positions(), 'state-list'); pos.value = 'list'; pos.fire('change'); assert.equal(it.positions(), 'list');

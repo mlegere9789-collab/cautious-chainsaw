@@ -1,7 +1,7 @@
 // FX3D node tests: spawn determinism, wind advection against analytic cases, smoke mass conservation, budget caps, fire windows, causality (no particle before its cause), dust and ground wetness,
 // night floor, tier files. No browser, no GPU, a few seconds.   node --test docs/battle-theatre/app/tests/fx3d.test.mjs
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
-import { nodeWorld, BT } from './node-world.mjs';
+import { nodeWorld, BT, oldGroundOf } from './node-world.mjs';
 import { makeGeo } from '../src/geo.mjs'; import { Environment } from '../src/environment.mjs'; import { minOf, isoToMin } from '../src/clock.mjs';
 import { createFx, REPLAY_S, gaitSteps } from '../src/fx3d/index.mjs';
 import { puffState, density, rayOpticalDepth, visibleLifetime, spriteOpacity, erf, u01, spriteOffsets, TWO_PI_32, SPRITE_K } from '../src/fx3d/core.mjs';
@@ -20,7 +20,8 @@ import { collectLights, LIGHT_STRIDE } from '../src/fx3d/lights.mjs';
 const APP = path.resolve(BT, 'app'), D = f => JSON.parse(fs.readFileSync(path.join(APP, 'data/fx3d', f), 'utf8')), J = f => JSON.parse(fs.readFileSync(path.join(BT, f), 'utf8'));
 const data = { params: D('params.json'), weapons: D('weapons.json'), fires: D('fires.json') }, P = data.params, tiers = D('TIERS.json'), gaps = D('GAPS.json');
 const environment = new Environment(J('environment/ephemeris_1863.json'), J('environment/weather_timeline.json'));
-const { T: terrain } = await nodeWorld(); const geo = makeGeo(terrain), groundAt = (x, z) => terrain.h(x, z);
+// DEC-GROUND-EXTEND-1: the shots and the fixed coordinates of this file were recorded on the old origin; the terrain is read through the old frame (same heights over the old window), so every shot stands where it stood
+const { T: terrainNew } = await nodeWorld(), terrain = oldGroundOf(terrainNew); const geo = makeGeo(terrain), groundAt = (x, z) => terrain.h(x, z);
 const mkFx = (o = {}) => createFx({ data, environment, geo, groundAt, ...o });
 const at = (m, d, h = 12, mi = 0) => minOf(m, d, h, mi) * 60;               // seconds on the app clock
 const CAM = (x = 0, y = 6, z = 0, fwd = [0, 0, 1]) => ({ pos: [x, y, z], fwd, fovY: 1.0, aspect: 1.78, heightPx: 1080 });
@@ -75,7 +76,9 @@ test('spawn determinism: the same causes give bit-identical events, in any order
 test('golden: a fixed set of shots hashes to the recorded digest (catches silent changes to the spawn model)', () => {
   const fx = shotSet(mkFx()); const h = sha(fx.store.a.slice(0, fx.store.n * STRIDE)), g = path.join(APP, 'tests/fx3d-golden.json');
   if (!fs.existsSync(g)) fs.writeFileSync(g, JSON.stringify({ note: 'sha256 of the Float64 event store after shotSet() in tests/fx3d.test.mjs; regenerate by deleting this file when the spawn model is changed ON PURPOSE', digest: h, events: fx.store.n }, null, 1) + '\n');
-  const rec0 = JSON.parse(fs.readFileSync(g, 'utf8')); assert.equal(h, rec0.digest, 'spawn model changed; if intended delete tests/fx3d-golden.json'); assert.equal(fx.store.n, rec0.events);
+  // DEC-GROUND-EXTEND-1: the exact digest was recorded on the old terrain grid (N 1536); the extended grid (N 2249) moves the last bits of the Float64 heights it samples at the same places, so the model is held by the digest of the values rounded to 1e-6, which is the same on both grids (recorded from the old tree)
+  const hr = sha(Float64Array.from(fx.store.a.slice(0, fx.store.n * STRIDE), v => Math.round(v * 1e6) / 1e6)), rec0 = JSON.parse(fs.readFileSync(g, 'utf8'));
+  assert.equal(hr, rec0.digest_rounded_1e6, 'spawn model changed; if intended delete tests/fx3d-golden.json'); assert.equal(fx.store.n, rec0.events); if (!terrain.meta.extension) assert.equal(h, rec0.digest, 'on the old grid the exact digest holds too');
 });
 
 // ------------------------------------------------------------------------------------------------------------------------------------ wind advection

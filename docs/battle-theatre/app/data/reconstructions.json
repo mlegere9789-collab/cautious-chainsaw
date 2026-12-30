@@ -223,6 +223,62 @@
    "sheet": "J3"
   },
   {
+   "id": "RP-WHEATON-J2A",
+   "name": "Wheaton: the brigade (label NEVIN WHEATON), 2 July (Bachelder 1876, sheet 2)",
+   "unit": "us-6c-3d-wheaton",
+   "claim": "TM2-116",
+   "role": "day",
+   "kind": "reconstructed position",
+   "lng": -77.235804,
+   "lat": 39.79802,
+   "sigma_m": 62.4,
+   "printed": "NEVIN WHEATON",
+   "line_state": "unreadable",
+   "sheet": "J2"
+  },
+  {
+   "id": "RP-WHEATON-J2B",
+   "name": "Wheaton: the brigade (label WHEATON), 2 July (Bachelder 1876, sheet 2)",
+   "unit": "us-6c-3d-wheaton",
+   "claim": "TM2-159",
+   "role": "day",
+   "kind": "reconstructed position",
+   "lng": -77.231834,
+   "lat": 39.796054,
+   "sigma_m": 62.4,
+   "printed": "WHEATON",
+   "line_state": "unreadable",
+   "sheet": "J2"
+  },
+  {
+   "id": "RP-WHEATON-J3A",
+   "name": "Wheaton: the brigade (label WHEATON), 3 July (Bachelder 1876, sheet 3)",
+   "unit": "us-6c-3d-wheaton",
+   "claim": "TM3-104",
+   "role": "day",
+   "kind": "reconstructed position",
+   "lng": -77.242567,
+   "lat": 39.79594,
+   "sigma_m": 62.4,
+   "printed": "WHEATON",
+   "line_state": "unreadable",
+   "sheet": "J3"
+  },
+  {
+   "id": "RP-WHEATON-J3B",
+   "name": "Wheaton: the brigade (label NEVIN 3d), 3 July (Bachelder 1876, sheet 3)",
+   "unit": "us-6c-3d-wheaton",
+   "claim": "TM3-105",
+   "role": "day",
+   "kind": "reconstructed position",
+   "lng": -77.244387,
+   "lat": 39.796138,
+   "sigma_m": 62.4,
+   "printed": "NEVIN 3d",
+   "line_state": "unreadable",
+   "sheet": "J3"
+  },
+  {
    "id": "RP-NELSON-AM",
    "name": "Nelson’s battalion: in rear of the heights overlooking the town, a quarter of a mile left of the Cashtown turnpike (named in words)",
    "unit": "cs-2c-res-art-nelson",
@@ -309,6 +365,261 @@
    "identification": "The brick seminary is the Lutheran Seminary’s building (the gazetteer’s Schmucker Hall, GZ-037); the report places the batteries on the right of the line and beyond it, with no distance, so the centre is the building’s and the uncertainty is the tuning minimum (200 m, not a historical figure): the whole place is a reading of “beyond” as near.",
    "tier": "plausible-procedural",
    "register": "EG-RECON-R16-5-1",
+   "decision": "DEC-ARRIVALS-RULE2-1"
+  },
+  {
+   "id": "RP-ECF-HAMPTON",
+   "name": "Hampton’s brigade: east of the town, on the left of Chambliss’s, 3 July (named in words)",
+   "unit": "cs-cav-hampton",
+   "named": true,
+   "kind": "reconstructed position (named in a report)",
+   "anchor": {
+    "kind": "gazetteer",
+    "name": "East Cavalry Field",
+    "id": "GZ-025"
+   },
+   "lng": -77.16745,
+   "lat": 39.829,
+   "sigma_m": 1111,
+   "words": [
+    {
+     "report": "OR27-2-R567",
+     "page": "724",
+     "phrase": "I took position on the left of Colonel Chambliss, and threw out sharpshooters",
+     "says": "Brig. Gen. Hampton: on the morning of 3 July, after passing Hunterstown and going south across the railroad until the enemy was found, he took position on the left of Colonel Chambliss and threw out sharpshooters (documented, own report; no coordinate)."
+    },
+    {
+     "report": "OR27-2-R567",
+     "page": "724",
+     "phrase": "ordered to move through Hunterstown, and endeavor to get on the right flank",
+     "says": "Brig. Gen. Hampton: on the morning of 3 July he was ordered to move through Hunterstown and endeavor to get on the right flank of the enemy (documented, own report)."
+    },
+    {
+     "report": "OR27-2-R565",
+     "page": "697",
+     "phrase": "where a commanding ridge completely controlled a wide plain of cultivated fields stretching toward Hanover",
+     "says": "Maj. Gen. Stuart: on the morning of 3 July he moved to a position left of Ewell’s left where a commanding ridge controlled a wide plain of cultivated fields stretching toward Hanover (documented, own report; no name for the ridge)."
+    }
+   ],
+   "identification": "Hampton’s words put the brigade south of Hunterstown and across the railroad, on the left of Chambliss’s brigade and facing the enemy; Stuart’s words (p. 697) put the division on the commanding ridge. The report names no hill or field the gazetteer holds. The gazetteer’s East Cavalry Field (GZ-025, the area of the cavalry tablets east of the town between the Hanover road and the York pike) is the area taken: the reading of the reports’ ridge, plain and road as that field is the builder’s (plausible-procedural). The centre and the uncertainty (1,111 m) are the area’s own, so the unit stands somewhere in it; Cress’s ridge itself lies a little beyond the east edge of the loaded ground, where the road data of the repository end.",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-ARRIVALS-2-07",
+   "decision": "DEC-ARRIVALS-RULE2-1"
+  },
+  {
+   "id": "RP-ECF-JENKINS",
+   "name": "Jenkins’s brigade: on Stuart’s ridge east of the town, 3 July (named in words)",
+   "unit": "cs-cav-jenkins",
+   "named": true,
+   "kind": "reconstructed position (named in a report)",
+   "anchor": {
+    "kind": "gazetteer",
+    "name": "East Cavalry Field",
+    "id": "GZ-025"
+   },
+   "lng": -77.16745,
+   "lat": 39.829,
+   "sigma_m": 1111,
+   "words": [
+    {
+     "report": "OR27-2-R565",
+     "page": "697",
+     "phrase": "My command was increased by the addition of Jenkins' brigade",
+     "says": "Maj. Gen. Stuart: on 3 July his command, on the ridge, was increased by the addition of Jenkins’ brigade (documented, own report)."
+    },
+    {
+     "report": "OR27-2-R565",
+     "page": "698",
+     "phrase": "Jenkins' brigade was chiefly employed dismounted, and fought with decided effect",
+     "says": "Maj. Gen. Stuart: Jenkins’ brigade (Col. Ferguson) fought dismounted on the position until its 10 rounds were spent (documented, own report; no hour)."
+    },
+    {
+     "report": "OR27-2-R565",
+     "page": "697",
+     "phrase": "where a commanding ridge completely controlled a wide plain of cultivated fields stretching toward Hanover",
+     "says": "Maj. Gen. Stuart: on the morning of 3 July he moved to a position left of Ewell’s left where a commanding ridge controlled a wide plain of cultivated fields stretching toward Hanover (documented, own report; no name for the ridge)."
+    }
+   ],
+   "identification": "Stuart’s words put Jenkins’ brigade with his command on the commanding ridge and engaged dismounted. The report names no hill or field the gazetteer holds. The gazetteer’s East Cavalry Field (GZ-025, the area of the cavalry tablets east of the town between the Hanover road and the York pike) is the area taken: the reading of the reports’ ridge, plain and road as that field is the builder’s (plausible-procedural). The centre and the uncertainty (1,111 m) are the area’s own, so the unit stands somewhere in it; Cress’s ridge itself lies a little beyond the east edge of the loaded ground, where the road data of the repository end.",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-ARRIVALS-2-07",
+   "decision": "DEC-ARRIVALS-RULE2-1"
+  },
+  {
+   "id": "RP-ECF-HORSEART",
+   "name": "The horse artillery of Stuart’s division: on the ridge east of the town, 3 July (named in words)",
+   "unit": "cs-cav-horse-art",
+   "named": true,
+   "kind": "reconstructed position (named in a report)",
+   "anchor": {
+    "kind": "gazetteer",
+    "name": "East Cavalry Field",
+    "id": "GZ-025"
+   },
+   "lng": -77.16745,
+   "lat": 39.829,
+   "sigma_m": 1111,
+   "words": [
+    {
+     "report": "OR27-2-R565",
+     "page": "698",
+     "phrase": "left the crest, which it was essential for it to occupy on account of being",
+     "says": "Maj. Gen. Stuart: his artillery had left the crest it was essential to occupy (too short a range) and he sent orders for its return (documented, own report; no hour; the horse artillery is the artillery of his division)."
+    },
+    {
+     "report": "OR27-2-R565",
+     "page": "697",
+     "phrase": "where a commanding ridge completely controlled a wide plain of cultivated fields stretching toward Hanover",
+     "says": "Maj. Gen. Stuart: on the morning of 3 July he moved to a position left of Ewell’s left where a commanding ridge controlled a wide plain of cultivated fields stretching toward Hanover (documented, own report; no name for the ridge)."
+    }
+   ],
+   "identification": "Stuart’s words put his artillery at the crest of the position that he held, east of Ewell’s left. The report names no hill or field the gazetteer holds. The gazetteer’s East Cavalry Field (GZ-025, the area of the cavalry tablets east of the town between the Hanover road and the York pike) is the area taken: the reading of the reports’ ridge, plain and road as that field is the builder’s (plausible-procedural). The centre and the uncertainty (1,111 m) are the area’s own, so the unit stands somewhere in it; Cress’s ridge itself lies a little beyond the east edge of the loaded ground, where the road data of the repository end.",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-ARRIVALS-2-07",
+   "decision": "DEC-ARRIVALS-RULE2-1"
+  },
+  {
+   "id": "RP-ECF-CUSTER",
+   "name": "Custer’s brigade: on the pike east of the town, the extreme right of the line, 3 July (named in words)",
+   "unit": "us-cav-3d-custer",
+   "named": true,
+   "kind": "reconstructed position (named in a report)",
+   "anchor": {
+    "kind": "gazetteer",
+    "name": "East Cavalry Field",
+    "id": "GZ-025"
+   },
+   "lng": -77.16745,
+   "lat": 39.829,
+   "sigma_m": 1111,
+   "words": [
+    {
+     "report": "MI-S011",
+     "page": "143",
+     "phrase": "which position formed the extreme right of our line of battle on that day",
+     "says": "Brig. Gen. Custer, in his own report as Kidd quotes it: ordered by a staff officer of Gregg to place his command in position on the pike from York (Hanover) to Gettysburg, which position formed the extreme right of the line of battle on 3 July."
+    },
+    {
+     "report": "MI-S011",
+     "page": "143",
+     "phrase": "Custer in his report mistakes the York for the Hanover road",
+     "says": "Gen. Kidd (1889), a footnote: Custer’s “York” pike is the Hanover road (documented, a regimental history; the pike is the road east of the town to Hanover)."
+    }
+   ],
+   "identification": "Custer’s own words (through Kidd) put the brigade on the pike east of the town to Hanover, the right of the Union line, which Kidd identifies as the Hanover road. The report names no hill or field the gazetteer holds. The gazetteer’s East Cavalry Field (GZ-025, the area of the cavalry tablets east of the town between the Hanover road and the York pike) is the area taken: the reading of the reports’ ridge, plain and road as that field is the builder’s (plausible-procedural). The centre and the uncertainty (1,111 m) are the area’s own, so the unit stands somewhere in it; Cress’s ridge itself lies a little beyond the east edge of the loaded ground, where the road data of the repository end.",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-ARRIVALS-2-07",
+   "decision": "DEC-ARRIVALS-RULE2-1"
+  },
+  {
+   "id": "RP-ECF-CAVART",
+   "name": "The Union cavalry artillery: on the Hanover road at the Rummel-farm fight, 3 July (named in words)",
+   "unit": "us-cav-art",
+   "named": true,
+   "kind": "reconstructed position (named in a report)",
+   "anchor": {
+    "kind": "gazetteer",
+    "name": "East Cavalry Field",
+    "id": "GZ-025"
+   },
+   "lng": -77.16745,
+   "lat": 39.829,
+   "sigma_m": 1111,
+   "words": [
+    {
+     "report": "PA2-S023",
+     "page": "819",
+     "phrase": "of Ouster's Michigan Brigade, back on the Hanover road near the Spangler House",
+     "says": "The 2d Pennsylvania Cavalry (1914): Pennington’s battery, of Custer’s Michigan brigade, stood back on the Hanover road near the Spangler House when the fight at the Rummel farm opened after midday on 3 July (the OCR’s “Ouster’s” for Custer’s is carried as printed; the cavalry artillery of the Union side)."
+    },
+    {
+     "report": "PA2-S023",
+     "page": "819",
+     "phrase": "Randol's Battery of Gregg's Division more to the right",
+     "says": "The 2d Pennsylvania Cavalry (1914): Randol’s battery of Gregg’s division stood more to the right (the second battery of the Union cavalry artillery at the field)."
+    }
+   ],
+   "identification": "The regimental history puts Pennington’s and Randol’s batteries on the Hanover road at the fight, which the Spangler House (not the farm of that name on Cemetery Ridge) marks. The report names no hill or field the gazetteer holds. The gazetteer’s East Cavalry Field (GZ-025, the area of the cavalry tablets east of the town between the Hanover road and the York pike) is the area taken: the reading of the reports’ ridge, plain and road as that field is the builder’s (plausible-procedural). The centre and the uncertainty (1,111 m) are the area’s own, so the unit stands somewhere in it; Cress’s ridge itself lies a little beyond the east edge of the loaded ground, where the road data of the repository end.",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-ARRIVALS-2-07",
+   "decision": "DEC-ARRIVALS-RULE2-1"
+  },
+  {
+   "id": "RP-NEILL-CULP2",
+   "name": "Neill’s brigade: supporting the front line held by Geary and Wadsworth, 2 July evening (named in words)",
+   "unit": "us-6c-2d-neill",
+   "named": true,
+   "kind": "reconstructed position (named in a report)",
+   "anchor": {
+    "kind": "gazetteer",
+    "name": "Culp's Hill",
+    "id": "GZ-002"
+   },
+   "lng": -77.21838,
+   "lat": 39.81753,
+   "sigma_m": 490,
+   "words": [
+    {
+     "report": "OR27-1-R231",
+     "page": "680",
+     "phrase": "supporting the front line, then held by Generals Geary and Wadsworth",
+     "says": "Brig. Gen. Neill: on the evening of 2 July, after first supporting a height crowned by a battery, he was ordered by Slocum to take position supporting the front line, then held by Generals Geary and Wadsworth (documented, own report; no coordinate)."
+    },
+    {
+     "report": "OR27-1-R033",
+     "page": "269",
+     "phrase": "with the brigade to Gulp's Hill, which it held for the two succeeding days",
+     "says": "Col. Morrow (24th Michigan, Wadsworth’s division): the regiment fell back with the brigade to Culp’s Hill (OCR “Gulp’s”) and held it for the two succeeding days (documented, own report; identifies the hill Wadsworth held)."
+    },
+    {
+     "report": "OR27-1-R273",
+     "page": "778-779",
+     "phrase": "in prolongation of the right portion of the line of the Second Division",
+     "says": "Brig. Gen. Ruger: the First Brigade’s line was in prolongation of the right portion of the line of the Second Division (Geary), on Culp’s Hill (documented, own report)."
+    }
+   ],
+   "identification": "Neill’s words, read with Morrow’s and Ruger’s. The report names no hill. Wadsworth’s division fell back to Culp’s Hill (printed “Gulp’s” in the record’s OCR) and held it for the two succeeding days (Morrow, R033 p. 269); the Twelfth Corps’ line on the crest of the same ridge ran from the Second Division (Geary) to Rock Creek (Ruger, R273 pp. 778-779). The reading of “the front line, then held by Generals Geary and Wadsworth” and of “the extreme right of the whole army” as that hill is the builder’s (plausible-procedural); the centre and the uncertainty (490 m) are the gazetteer’s Culp’s Hill (GZ-002) own, which contains the hill’s crest; the first position of 2 July (“a height crowned by a battery”) is not identified and is not placed.",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-ARRIVALS-2-07",
+   "decision": "DEC-ARRIVALS-RULE2-1"
+  },
+  {
+   "id": "RP-NEILL-CULP3",
+   "name": "Neill’s brigade: on the extreme right of the whole army, 3 July (named in words)",
+   "unit": "us-6c-2d-neill",
+   "named": true,
+   "kind": "reconstructed position (named in a report)",
+   "anchor": {
+    "kind": "gazetteer",
+    "name": "Culp's Hill",
+    "id": "GZ-002"
+   },
+   "lng": -77.21838,
+   "lat": 39.81753,
+   "sigma_m": 490,
+   "words": [
+    {
+     "report": "OR27-1-R231",
+     "page": "680",
+     "phrase": "take position with two of my regiments on the extreme right of the whole army",
+     "says": "Brig. Gen. Neill: on the morning of 3 July Slocum ordered him to take position with two of his regiments on the extreme right of the whole army, and he put his whole brigade in position there (documented, own report; no coordinate)."
+    },
+    {
+     "report": "OR27-1-R273",
+     "page": "778-779",
+     "phrase": "along the crest of a rocky, wooded ridge, called Gulp's Hill",
+     "says": "Brig. Gen. Ruger (Twelfth Corps): the First Brigade’s line ran along the crest of the ridge called Culp’s Hill (OCR “Gulp’s”), the right reaching nearly to Rock Creek (documented, own report)."
+    },
+    {
+     "report": "OR27-1-R033",
+     "page": "269",
+     "phrase": "with the brigade to Gulp's Hill, which it held for the two succeeding days",
+     "says": "Col. Morrow (24th Michigan, Wadsworth’s division): the regiment fell back with the brigade to Culp’s Hill (OCR “Gulp’s”) and held it for the two succeeding days (documented, own report; identifies the hill Wadsworth held)."
+    }
+   ],
+   "identification": "Neill’s words, read with Ruger’s and Morrow’s. The report names no hill. Wadsworth’s division fell back to Culp’s Hill (printed “Gulp’s” in the record’s OCR) and held it for the two succeeding days (Morrow, R033 p. 269); the Twelfth Corps’ line on the crest of the same ridge ran from the Second Division (Geary) to Rock Creek (Ruger, R273 pp. 778-779). The reading of “the front line, then held by Generals Geary and Wadsworth” and of “the extreme right of the whole army” as that hill is the builder’s (plausible-procedural); the centre and the uncertainty (490 m) are the gazetteer’s Culp’s Hill (GZ-002) own, which contains the hill’s crest; the first position of 2 July (“a height crowned by a battery”) is not identified and is not placed.",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-ARRIVALS-2-07",
    "decision": "DEC-ARRIVALS-RULE2-1"
   }
  ],
@@ -1047,6 +1358,421 @@
     }
    ],
    "note": "RECONSTRUCTED, not documented. The brigade stands at the label of the day from 3 p. m. on 3 July (Kilpatrick: Merritt came in on Farnsworth’s left; the label lies west of Farnsworth’s evening label, so “left” is read as west: the builder’s reading). The label is documented for the day, its line state is unreadable, the hour is the one the report prints, the slot of each regiment is the builder’s; Merritt had detached the 6th US toward Fairfield (R340, R343): the regiment stands with the brigade here because the sheet prints one label for the brigade. The brigade’s road is the Emmitsburg Road of the PDF ledger (AP-05). Evidence gap EG-RECON-ARRIVALS-2-06."
+  },
+  {
+   "id": "RC-NEILL-1",
+   "units": [
+    "us-6c-2d-neill"
+   ],
+   "place": "Neill’s brigade: supporting the front line held by Geary and Wadsworth, 2 July evening (named in words)",
+   "t": "1863-07-02T20:00",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-02T18:00",
+    "to": "1863-07-02T23:59"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-ARRIVALS-2-07",
+   "decision": "DEC-GROUND-EXTEND-1",
+   "no_sibling_road": true,
+   "basis": [
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R231",
+     "page": "680",
+     "phrase": "supporting the front line, then held by Generals Geary and Wadsworth",
+     "says": "Brig. Gen. Neill: on the evening of 2 July, after first supporting a height crowned by a battery, he was ordered by Slocum to take position supporting the front line, then held by Generals Geary and Wadsworth (documented, own report; no coordinate)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R033",
+     "page": "269",
+     "phrase": "with the brigade to Gulp's Hill, which it held for the two succeeding days",
+     "says": "Col. Morrow (24th Michigan, Wadsworth’s division): the regiment fell back with the brigade to Culp’s Hill (OCR “Gulp’s”) and held it for the two succeeding days (documented, own report; identifies the hill Wadsworth held)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R273",
+     "page": "778-779",
+     "phrase": "in prolongation of the right portion of the line of the Second Division",
+     "says": "Brig. Gen. Ruger: the First Brigade’s line was in prolongation of the right portion of the line of the Second Division (Geary), on Culp’s Hill (documented, own report)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. On the evening of 2 July the brigade supports the front line held by Geary and Wadsworth, read as Culp’s Hill (Neill’s own words; the identification is stated on the place). The window is from the 6 p. m. of Neill’s arrival (the OCR prints “Gp. m.”) to midnight, when he was ordered back to “my original position”, which is not named and is not placed; the hour inside the window is an arbitrary pick and the slot of each regiment inside the place is the builder’s. From midnight to the next stop the layer keeps the brigade at this place (a marked gap, EG-RECON-ARRIVALS-2-07)."
+  },
+  {
+   "id": "RC-NEILL-2",
+   "units": [
+    "us-6c-2d-neill"
+   ],
+   "place": "Neill’s brigade: on the extreme right of the whole army, 3 July (named in words)",
+   "t": "1863-07-03T07:00",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-03T04:03",
+    "to": "1863-07-03T12:00"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-ARRIVALS-2-07",
+   "decision": "DEC-GROUND-EXTEND-1",
+   "no_sibling_road": true,
+   "basis": [
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R231",
+     "page": "680",
+     "phrase": "take position with two of my regiments on the extreme right of the whole army",
+     "says": "Brig. Gen. Neill: on the morning of 3 July Slocum ordered him to take position with two of his regiments on the extreme right of the whole army, and he put his whole brigade in position there (documented, own report; no coordinate)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R273",
+     "page": "778-779",
+     "phrase": "along the crest of a rocky, wooded ridge, called Gulp's Hill",
+     "says": "Brig. Gen. Ruger (Twelfth Corps): the First Brigade’s line ran along the crest of the ridge called Culp’s Hill (OCR “Gulp’s”), the right reaching nearly to Rock Creek (documented, own report)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R033",
+     "page": "269",
+     "phrase": "with the brigade to Gulp's Hill, which it held for the two succeeding days",
+     "says": "Col. Morrow (24th Michigan, Wadsworth’s division): the regiment fell back with the brigade to Culp’s Hill (OCR “Gulp’s”) and held it for the two succeeding days (documented, own report; identifies the hill Wadsworth held)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. On the morning of 3 July Slocum has two regiments take position on the extreme right of the whole army and Neill puts the whole brigade there (his own words): read as the right of the line on Culp’s Hill (identification stated on the place; Ruger’s line reached nearly to Rock Creek). Which two regiments went first is not printed, so the whole brigade is drawn; the hour is an arbitrary pick inside the morning window (civil dawn to noon)."
+  },
+  {
+   "id": "RC-WHEATON-1",
+   "units": [
+    "us-6c-3d-wheaton"
+   ],
+   "place": "Wheaton: the brigade (label NEVIN WHEATON), 2 July (Bachelder 1876, sheet 2)",
+   "t": "1863-07-02T17:30",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-02T16:30",
+    "to": "1863-07-02T19:00"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-ARRIVALS-2-07",
+   "decision": "DEC-GROUND-EXTEND-1",
+   "no_sibling_road": true,
+   "basis": [
+    {
+     "kind": "bachelder",
+     "claim": "TM2-116",
+     "says": "Bachelder 1876, sheet 2: the first of the brigade’s two labels of 2 July (label NEVIN WHEATON; line state unreadable; ±62 m)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R234",
+     "page": "684",
+     "phrase": "we were hastily marched forward and to the left of Rocky Hill",
+     "says": "Col. Nevin (commanding the brigade): at 4.30 p. m. on 2 July the brigade was hastily marched forward and to the left of Rocky Hill [Round Top], the extreme left of the line, to support the Second and Fifth Corps (documented, own report)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. The first line of the brigade (commanded on the field by Col. Nevin) at the left, formed on arrival at about 4.30 p. m. The sheet prints two labels of the brigade for each day whose line states are unreadable and no clock, so the day-position rule refuses them. Nevin’s report orders them: on 2 July the brigade formed its first line at 4.30 p. m. and, after the charge, halted beyond the swamp and stayed there until 6 p. m. on 3 July; the label of 2 July that lies farther south-east (nearer the foot of the hill: TM2-159) is read as the halt, the other (TM2-116) as the first line; on 3 July the only move Nevin prints is the support of Crawford’s reconnaissance to the left at 6 p. m., and the two labels of 3 July, which lie west of both of 2 July, are read in the order east to west (TM3-104, TM3-105), the direction of “the left”. The reverse orders are carried in the register entry EG-RECON-ARRIVALS-2-07 and not drawn."
+  },
+  {
+   "id": "RC-WHEATON-2",
+   "units": [
+    "us-6c-3d-wheaton"
+   ],
+   "place": "Wheaton: the brigade (label WHEATON), 2 July (Bachelder 1876, sheet 2)",
+   "t": "1863-07-02T19:00",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-02T18:00",
+    "to": "1863-07-02T23:59"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-ARRIVALS-2-07",
+   "decision": "DEC-GROUND-EXTEND-1",
+   "no_sibling_road": true,
+   "basis": [
+    {
+     "kind": "bachelder",
+     "claim": "TM2-159",
+     "says": "Bachelder 1876, sheet 2: the second of the brigade’s two labels of 2 July (label WHEATON; line state unreadable; ±62 m)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R234",
+     "page": "685",
+     "phrase": "halted at 100 yards beyond, the left resting at the foot of a small hill",
+     "says": "Col. Nevin: after the charge the brigade crossed a narrow swamp and was halted 100 yards beyond, its left at the foot of a small hill, and remained in that position until 6 p. m. on 3 July (documented, own report; no clock for the halt)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. The position beyond the swamp where the brigade halted after the charge and stayed until 6 p. m. on 3 July (Nevin); the hour is an arbitrary pick inside the evening. The sheet prints two labels of the brigade for each day whose line states are unreadable and no clock, so the day-position rule refuses them. Nevin’s report orders them: on 2 July the brigade formed its first line at 4.30 p. m. and, after the charge, halted beyond the swamp and stayed there until 6 p. m. on 3 July; the label of 2 July that lies farther south-east (nearer the foot of the hill: TM2-159) is read as the halt, the other (TM2-116) as the first line; on 3 July the only move Nevin prints is the support of Crawford’s reconnaissance to the left at 6 p. m., and the two labels of 3 July, which lie west of both of 2 July, are read in the order east to west (TM3-104, TM3-105), the direction of “the left”. The reverse orders are carried in the register entry EG-RECON-ARRIVALS-2-07 and not drawn."
+  },
+  {
+   "id": "RC-WHEATON-3",
+   "units": [
+    "us-6c-3d-wheaton"
+   ],
+   "place": "Wheaton: the brigade (label WHEATON), 3 July (Bachelder 1876, sheet 3)",
+   "t": "1863-07-03T18:30",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-03T18:00",
+    "to": "1863-07-03T23:59"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-ARRIVALS-2-07",
+   "decision": "DEC-GROUND-EXTEND-1",
+   "no_sibling_road": true,
+   "basis": [
+    {
+     "kind": "bachelder",
+     "claim": "TM3-104",
+     "says": "Bachelder 1876, sheet 3: the first of the brigade’s two labels of 3 July (label WHEATON; line state unreadable; ±62 m)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R234",
+     "page": "685",
+     "phrase": "orders were received to support a reconnaissance of General Crawford to the left",
+     "says": "Col. Nevin: at 6 p. m. on 3 July orders were received to support a reconnaissance of General Crawford to the left (documented, own report)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. From 6 p. m. on 3 July the brigade supports Crawford’s reconnaissance to the left (Nevin); the label is the east one of the two of the day. Until then the layer keeps the brigade at the position beyond the swamp. The sheet prints two labels of the brigade for each day whose line states are unreadable and no clock, so the day-position rule refuses them. Nevin’s report orders them: on 2 July the brigade formed its first line at 4.30 p. m. and, after the charge, halted beyond the swamp and stayed there until 6 p. m. on 3 July; the label of 2 July that lies farther south-east (nearer the foot of the hill: TM2-159) is read as the halt, the other (TM2-116) as the first line; on 3 July the only move Nevin prints is the support of Crawford’s reconnaissance to the left at 6 p. m., and the two labels of 3 July, which lie west of both of 2 July, are read in the order east to west (TM3-104, TM3-105), the direction of “the left”. The reverse orders are carried in the register entry EG-RECON-ARRIVALS-2-07 and not drawn."
+  },
+  {
+   "id": "RC-WHEATON-4",
+   "units": [
+    "us-6c-3d-wheaton"
+   ],
+   "place": "Wheaton: the brigade (label NEVIN 3d), 3 July (Bachelder 1876, sheet 3)",
+   "t": "1863-07-03T19:30",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-03T18:00",
+    "to": "1863-07-03T23:59"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-ARRIVALS-2-07",
+   "decision": "DEC-GROUND-EXTEND-1",
+   "no_sibling_road": true,
+   "basis": [
+    {
+     "kind": "bachelder",
+     "claim": "TM3-105",
+     "says": "Bachelder 1876, sheet 3: the second of the brigade’s two labels of 3 July (label NEVIN 3d; line state unreadable; ±62 m)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R234",
+     "page": "685",
+     "phrase": "orders were received to support a reconnaissance of General Crawford to the left",
+     "says": "Col. Nevin: at 6 p. m. on 3 July orders were received to support a reconnaissance of General Crawford to the left (documented, own report)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. The west one of the two labels of 3 July, read as the later (farther “left”); the hour is an arbitrary pick inside the evening window. The sheet prints two labels of the brigade for each day whose line states are unreadable and no clock, so the day-position rule refuses them. Nevin’s report orders them: on 2 July the brigade formed its first line at 4.30 p. m. and, after the charge, halted beyond the swamp and stayed there until 6 p. m. on 3 July; the label of 2 July that lies farther south-east (nearer the foot of the hill: TM2-159) is read as the halt, the other (TM2-116) as the first line; on 3 July the only move Nevin prints is the support of Crawford’s reconnaissance to the left at 6 p. m., and the two labels of 3 July, which lie west of both of 2 July, are read in the order east to west (TM3-104, TM3-105), the direction of “the left”. The reverse orders are carried in the register entry EG-RECON-ARRIVALS-2-07 and not drawn."
+  },
+  {
+   "id": "RC-HAMPTON-1",
+   "units": [
+    "cs-cav-hampton"
+   ],
+   "place": "Hampton’s brigade: east of the town, on the left of Chambliss’s, 3 July (named in words)",
+   "t": "1863-07-03T10:00",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-03T04:03",
+    "to": "1863-07-03T13:00"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-ARRIVALS-2-07",
+   "decision": "DEC-GROUND-EXTEND-1",
+   "no_sibling_road": true,
+   "heading_deg": 225,
+   "heading_basis": "The Confederate cavalry on the ridge faced the Union cavalry to the south-west across the plain (Stuart, Hampton: “facing” the enemy); the bearing 225 degrees is the builder’s (plausible-procedural), fixed so that the slot does not depend on the road the unit came by.",
+   "basis": [
+    {
+     "kind": "report_words",
+     "report": "OR27-2-R567",
+     "page": "724",
+     "phrase": "I took position on the left of Colonel Chambliss, and threw out sharpshooters",
+     "says": "Brig. Gen. Hampton: on the morning of 3 July, after passing Hunterstown and going south across the railroad until the enemy was found, he took position on the left of Colonel Chambliss and threw out sharpshooters (documented, own report; no coordinate)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-2-R567",
+     "page": "724",
+     "phrase": "ordered to move through Hunterstown, and endeavor to get on the right flank",
+     "says": "Brig. Gen. Hampton: on the morning of 3 July he was ordered to move through Hunterstown and endeavor to get on the right flank of the enemy (documented, own report)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-2-R565",
+     "page": "697",
+     "phrase": "where a commanding ridge completely controlled a wide plain of cultivated fields stretching toward Hanover",
+     "says": "Maj. Gen. Stuart: on the morning of 3 July he moved to a position left of Ewell’s left where a commanding ridge controlled a wide plain of cultivated fields stretching toward Hanover (documented, own report; no name for the ridge)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. On the morning of 3 July Hampton’s brigade passes Hunterstown, goes south across the railroad and takes position on the left of Chambliss’s, facing the enemy (his own words), read as the area of the East Cavalry Field (identification stated on the place, ±1,111 m); the hour is an arbitrary pick inside the window from civil dawn to 1 p. m.; the slot of each regiment inside the place is the builder’s. The place is at the east edge of the loaded ground, which ends where the road data of the repository end."
+  },
+  {
+   "id": "RC-JENKINS-1",
+   "units": [
+    "cs-cav-jenkins"
+   ],
+   "place": "Jenkins’s brigade: on Stuart’s ridge east of the town, 3 July (named in words)",
+   "t": "1863-07-03T09:00",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-03T04:03",
+    "to": "1863-07-03T13:00"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-ARRIVALS-2-07",
+   "decision": "DEC-GROUND-EXTEND-1",
+   "no_sibling_road": true,
+   "heading_deg": 225,
+   "heading_basis": "The Confederate cavalry on the ridge faced the Union cavalry to the south-west across the plain (Stuart, Hampton: “facing” the enemy); the bearing 225 degrees is the builder’s (plausible-procedural), fixed so that the slot does not depend on the road the unit came by.",
+   "basis": [
+    {
+     "kind": "report_words",
+     "report": "OR27-2-R565",
+     "page": "697",
+     "phrase": "My command was increased by the addition of Jenkins' brigade",
+     "says": "Maj. Gen. Stuart: on 3 July his command, on the ridge, was increased by the addition of Jenkins’ brigade (documented, own report)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-2-R565",
+     "page": "698",
+     "phrase": "Jenkins' brigade was chiefly employed dismounted, and fought with decided effect",
+     "says": "Maj. Gen. Stuart: Jenkins’ brigade (Col. Ferguson) fought dismounted on the position until its 10 rounds were spent (documented, own report; no hour)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-2-R565",
+     "page": "697",
+     "phrase": "where a commanding ridge completely controlled a wide plain of cultivated fields stretching toward Hanover",
+     "says": "Maj. Gen. Stuart: on the morning of 3 July he moved to a position left of Ewell’s left where a commanding ridge controlled a wide plain of cultivated fields stretching toward Hanover (documented, own report; no name for the ridge)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. On the morning of 3 July Jenkins’ brigade (Col. Ferguson) is added to Stuart’s command on the commanding ridge east of the town and fights dismounted (Stuart’s words), read as the area of the East Cavalry Field (identification stated on the place); the hour is an arbitrary pick inside the window."
+  },
+  {
+   "id": "RC-HORSEART-1",
+   "units": [
+    "cs-cav-horse-art"
+   ],
+   "place": "The horse artillery of Stuart’s division: on the ridge east of the town, 3 July (named in words)",
+   "t": "1863-07-03T10:00",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-03T04:03",
+    "to": "1863-07-03T13:00"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-ARRIVALS-2-07",
+   "decision": "DEC-GROUND-EXTEND-1",
+   "no_sibling_road": true,
+   "heading_deg": 225,
+   "heading_basis": "The Confederate cavalry on the ridge faced the Union cavalry to the south-west across the plain (Stuart, Hampton: “facing” the enemy); the bearing 225 degrees is the builder’s (plausible-procedural), fixed so that the slot does not depend on the road the unit came by.",
+   "basis": [
+    {
+     "kind": "report_words",
+     "report": "OR27-2-R565",
+     "page": "698",
+     "phrase": "left the crest, which it was essential for it to occupy on account of being",
+     "says": "Maj. Gen. Stuart: his artillery had left the crest it was essential to occupy (too short a range) and he sent orders for its return (documented, own report; no hour; the horse artillery is the artillery of his division)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-2-R565",
+     "page": "697",
+     "phrase": "where a commanding ridge completely controlled a wide plain of cultivated fields stretching toward Hanover",
+     "says": "Maj. Gen. Stuart: on the morning of 3 July he moved to a position left of Ewell’s left where a commanding ridge controlled a wide plain of cultivated fields stretching toward Hanover (documented, own report; no name for the ridge)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. The horse artillery of Stuart’s division stands with the command on the ridge east of the town on 3 July (Stuart’s words), read as the area of the East Cavalry Field (identification stated on the place); the hour is an arbitrary pick inside the window."
+  },
+  {
+   "id": "RC-CUSTER-1",
+   "units": [
+    "us-cav-3d-custer"
+   ],
+   "place": "Custer’s brigade: on the pike east of the town, the extreme right of the line, 3 July (named in words)",
+   "t": "1863-07-03T09:00",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-03T04:03",
+    "to": "1863-07-03T12:30"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-ARRIVALS-2-07",
+   "decision": "DEC-GROUND-EXTEND-1",
+   "no_sibling_road": true,
+   "heading_deg": 45,
+   "heading_basis": "The Union cavalry faced the Confederate cavalry to the north-east across the plain; the bearing 45 degrees is the builder’s (plausible-procedural), fixed so that the slot does not depend on the road the unit came by.",
+   "basis": [
+    {
+     "kind": "report_words",
+     "report": "MI-S011",
+     "page": "143",
+     "phrase": "which position formed the extreme right of our line of battle on that day",
+     "says": "Brig. Gen. Custer, in his own report as Kidd quotes it: ordered by a staff officer of Gregg to place his command in position on the pike from York (Hanover) to Gettysburg, which position formed the extreme right of the line of battle on 3 July."
+    },
+    {
+     "kind": "report_words",
+     "report": "MI-S011",
+     "page": "143",
+     "phrase": "Custer in his report mistakes the York for the Hanover road",
+     "says": "Gen. Kidd (1889), a footnote: Custer’s “York” pike is the Hanover road (documented, a regimental history; the pike is the road east of the town to Hanover)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. Early on 3 July Custer’s brigade is turned off the Baltimore pike by Gregg’s staff officer and placed on the pike to Hanover, the extreme right of the Union line (Custer’s own words, through Kidd), where it held the ground until McIntosh relieved it after midday (the 2d Pennsylvania Cavalry); read as the area of the East Cavalry Field (identification stated on the place); the hour is an arbitrary pick inside the window."
+  },
+  {
+   "id": "RC-CAVART-1",
+   "units": [
+    "us-cav-art"
+   ],
+   "place": "The Union cavalry artillery: on the Hanover road at the Rummel-farm fight, 3 July (named in words)",
+   "t": "1863-07-03T10:30",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-03T10:00",
+    "to": "1863-07-03T14:00"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-ARRIVALS-2-07",
+   "decision": "DEC-GROUND-EXTEND-1",
+   "no_sibling_road": true,
+   "heading_deg": 45,
+   "heading_basis": "The Union cavalry faced the Confederate cavalry to the north-east across the plain; the bearing 45 degrees is the builder’s (plausible-procedural), fixed so that the slot does not depend on the road the unit came by.",
+   "basis": [
+    {
+     "kind": "report_words",
+     "report": "PA2-S023",
+     "page": "819",
+     "phrase": "of Ouster's Michigan Brigade, back on the Hanover road near the Spangler House",
+     "says": "The 2d Pennsylvania Cavalry (1914): Pennington’s battery, of Custer’s Michigan brigade, stood back on the Hanover road near the Spangler House when the fight at the Rummel farm opened after midday on 3 July (the OCR’s “Ouster’s” for Custer’s is carried as printed; the cavalry artillery of the Union side)."
+    },
+    {
+     "kind": "report_words",
+     "report": "PA2-S023",
+     "page": "819",
+     "phrase": "Randol's Battery of Gregg's Division more to the right",
+     "says": "The 2d Pennsylvania Cavalry (1914): Randol’s battery of Gregg’s division stood more to the right (the second battery of the Union cavalry artillery at the field)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. The Union cavalry artillery (Pennington’s and Randol’s batteries) answers the Confederate batteries from the Hanover road when the fight at the Rummel farm opens after midday on 3 July (the 2d Pennsylvania Cavalry); the batteries stand at the road from the hour of the stop (an arbitrary pick inside the window, before the fight opened after midday) and the fire that opens at midday is the gun record’s, not this stop’s."
   }
  ],
  "roads": [

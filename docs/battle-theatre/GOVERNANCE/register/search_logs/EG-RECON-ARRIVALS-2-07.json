@@ -4,20 +4,55 @@
   "locator": "tools/bt/or27_find.py --verify, re-run 2026-12-30 by tools/bt/verify_recon_words.py on the held OR27 texts (tmp/library/or27) (Neill, p. 680)",
   "date_searched": "2026-12-30",
   "result": "found",
-  "note": "'to support a height crowned by a battery'; 'Slocum in command'; 'the front line, then held by Generals Geary and Wadsworth'; 'two of my regiments on the extreme right of the whole army' (3 July): no name the gazetteer holds."
+  "note": "'to support a height crowned by a battery'; 'supporting the front line, then held by Generals Geary and Wadsworth'; 'take position with two of my regiments on the extreme right of the whole army' (3 July): no name the gazetteer holds; read with Morrow (R033 p. 269: Wadsworth's division held Gulp's [Culp's] Hill for the two succeeding days) and Ruger (R273 pp. 778-779: the Twelfth Corps line on the crest of Culp's Hill, the right reaching nearly to Rock Creek)."
+ },
+ {
+  "source_id": "OR27-1-R234",
+  "locator": "tools/bt/or27_find.py --verify, re-run 2026-12-30 by tools/bt/verify_recon_words.py on the held OR27 texts (tmp/library/or27) (Nevin, pp. 684-685)",
+  "date_searched": "2026-12-30",
+  "result": "found",
+  "note": "Wheaton's brigade (Nevin commanding): 4.30 p. m. 2 July forward and to the left of Rocky Hill [Round Top]; halted 100 yards beyond the swamp, left at the foot of a small hill; stayed to 6 p. m. 3 July, when orders came to support a reconnaissance to the left."
+ },
+ {
+  "source_id": "OR27-2-R565",
+  "locator": "tools/bt/or27_find.py --verify, re-run 2026-12-30 by tools/bt/verify_recon_words.py on the held OR27 texts (tmp/library/or27) (Stuart, pp. 697-698)",
+  "date_searched": "2026-12-30",
+  "result": "found",
+  "note": "3 July: a position to the left of Ewell's left 'where a commanding ridge completely controlled a wide plain of cultivated fields stretching toward Hanover'; Jenkins' brigade added to the command; the artillery had left the crest; Jenkins fought dismounted. No name for the ridge."
+ },
+ {
+  "source_id": "OR27-2-R567",
+  "locator": "tools/bt/or27_find.py --verify, re-run 2026-12-30 by tools/bt/verify_recon_words.py on the held OR27 texts (tmp/library/or27) (Hampton, p. 724)",
+  "date_searched": "2026-12-30",
+  "result": "found",
+  "note": "3 July: through Hunterstown, across the railroad, south until the enemy; 'I took position on the left of Colonel Chambliss'."
+ },
+ {
+  "source_id": "MI-S011",
+  "locator": "tools/bt/statevol_find.py --verify, re-run 2026-12-30 by tools/bt/verify_recon_words.py on the held state volumes (Kidd 1889, p. 143)",
+  "date_searched": "2026-12-30",
+  "result": "found",
+  "note": "Custer's own report as quoted: placed 'on the pike leading from York (Hanover) to Gettysburg, which position formed the extreme right of our line of battle'; Kidd's footnote: Custer mistakes the York for the Hanover road; the Confederate cavalry 'on Cress' ridge'."
+ },
+ {
+  "source_id": "PA2-S023",
+  "locator": "tools/bt/statevol_find.py --verify, re-run 2026-12-30 by tools/bt/verify_recon_words.py on the held state volumes (2d Pennsylvania Cavalry, p. 819)",
+  "date_searched": "2026-12-30",
+  "result": "found",
+  "note": "Pennington's battery of Custer's brigade 'back on the Hanover road near the Spangler House' and Randol's battery 'more to the right' when the fight at the Rummel farm opened after midday."
  },
  {
   "source_id": "BACHELDER-1876-SHEETS",
   "locator": "app/data/daypositions.json: Wheaton TM2-116, TM2-159, TM3-104, TM3-105 (line states unreadable); Krzyzanowski TMJ1-080; none for Neill, Hampton, Jenkins, Custer",
   "date_searched": "2026-12-30",
   "result": "negative",
-  "note": "No label places Neill, Hampton, Jenkins, Custer inside the loaded ground; Wheaton's two labels per day cannot be ordered by their states."
+  "note": "No label places Neill, Hampton, Jenkins or Custer; Wheaton's two labels per day cannot be ordered by their states or clocks (the order is Nevin's, an inference)."
  },
  {
   "source_id": "LOADED-GROUND",
-  "locator": "render/prototype/data/terrain.json (lng -77.272 to -77.2, lat 39.783 to 39.838)",
+  "locator": "render/prototype/data/terrain.json (extended: lng -77.272 to -77.1665, lat 39.783 to 39.8635)",
   "date_searched": "2026-12-30",
-  "result": "negative",
-  "note": "Hunterstown (-77.160), East Cavalry Field (-77.167) and Rummel's farm lie east of the ground."
+  "result": "found",
+  "note": "The extended ground holds the East Cavalry Field centre (-77.16745, 39.829), Culp's Hill and the label TMJ1-080; Hunterstown (-77.160, 39.882) and Cress's ridge lie beyond the road data of the repository (lng -77.166, lat 39.870) and stay outside."
  }
 ]

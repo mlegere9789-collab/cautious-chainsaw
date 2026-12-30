@@ -35,7 +35,7 @@ test('the product: the members of each printed entry together draw ONE pool shar
   }
   const loner = by('us-art-reserve-huntington-1nh'); assert.equal(loner.strength.shared_entry, undefined); // DEC-RECON-STRENGTHS-1: Huntington's 1st New Hampshire battery has no printed strength; it was drawn at the pool share (107) and is now drawn at the top of its marked reconstruction (the interquartile range of the five battery strengths of its corps, 103 to 104),
   // the pool share it replaced stays on the record. It is still a unit of its own (no entry), drawn once.
-  assert.equal(loner.strength.kind, 'reconstructed'); assert.equal(L.strengths.get(loner.id).shares_replaced, 107); assert.deepEqual([loner.strength.min, loner.strength.max, loner.strength.drawn], [103, 104, 104], 'a battery that is a unit of its own is drawn once, at the top of its reconstructed range'); assert.equal(loner.strength.tier, 'plausible-procedural');
+  assert.equal(loner.strength.kind, 'reconstructed'); assert.equal(L.strengths.get(loner.id).shares_replaced, 103)   /* DEC-GROUND-EXTEND-1: 107 before Taft's 1st Connecticut Heavy (its present part) became a leaf of the Artillery Reserve pool: pool / (n + 1) */ ;; assert.deepEqual([loner.strength.min, loner.strength.max, loner.strength.drawn], [103, 104, 104], 'a battery that is a unit of its own is drawn once, at the top of its reconstructed range'); assert.equal(loner.strength.tier, 'plausible-procedural');
 });
 
 test('the world draws what the layer says: one soldier per figure, entry members included', () => {
@@ -93,7 +93,7 @@ test('an odd documented figure: the remainder to the first member; a range is di
 test('a documented upper bound of the entry clamps the entry once, then the members divide it', () => {
   const [a, b] = GROUPS[1], bound = (sw) => ({ status: 'bound_only', flag: 'bound_only', tier: 'documented', default: null, shared_with: sw, bound: { kind: 'upper', value: 60, hedge: 'not more than 60', basis_key: 'x', as_of: '1863-07-02' }, basis: 'bound', sources: [], cites: [], evidence_ids: [], alternatives: [], note: 'n' });
   const Lx = build(withRecords({ [a]: bound([b]), [b]: bound([a]) })), ua = Lx.units.find(u => u.id === a), ub = Lx.units.find(u => u.id === b);
-  assert.equal(ua.strength.drawn + ub.strength.drawn, 60, 'the entry is clamped to its bound once (the pool share of the two, 107, is above it)');
+  assert.equal(ua.strength.drawn + ub.strength.drawn, 60, 'the entry is clamped to its bound once (the pool share of the two, 103, is above it)');
   assert.deepEqual([ua.strength.drawn, ub.strength.drawn], [30, 30]);
 });
 
@@ -104,5 +104,5 @@ test('the card says that the unit is one battery of a printed entry, who the mem
   assert.match(html, /plausible-procedural/); assert.match(html, /aggregate present 144/, 'the entry\'s own figure stays in sight');
   assert.equal(sharedEntryRows(by('us-art-reserve-huntington-1nh'), nameOf), '', 'a battery that is a unit of its own gets no note');
   const g = sharedEntryRows(by('us-art-reserve-ransom-3usf'), nameOf); assert.match(g, /guns: 3 of the entry's 6/);
-  assert.match(g, /men: 54 of one pool share of 107/);
+  assert.match(g, /men: 52 of one pool share of 103/);
 });

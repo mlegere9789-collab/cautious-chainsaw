@@ -355,11 +355,11 @@ test('activities and departures exist only where a clause prints them: every bui
   const { st } = (() => { const layer = Ld, world = worldFromUnits(T, geo, layer), s = new Stage({ layer, world, T, geo }); s.loadScenario({}); return { st: s }; })(); assert.equal(st.rejected.length, 0);
   const i = st.index.get('us-1c-1d-meredith-19in'); st.apply(minOf(7, 4, 9)); assert.equal(st.present[i], 1); st.apply(leave[0].t + 1); assert.equal(st.present[i], 0, 'gone after it left');
   // a departure from a unit that never entered the ground just ends it; a road that does not leave the ground from where the unit stood is reported, not guessed
-  const doc2 = JSON.parse(JSON.stringify(doc)); doc2.departures[0].road = 'Table Rock Road'; const L2 = createRealHistory({ raw: { ...raw, placement: doc2 }, T: TM }); assert.ok(L2.plans.get('us-1c-1d-meredith-19in').departures[0].error, 'a road that does not leave the ground is reported');
+  const doc2 = JSON.parse(JSON.stringify(doc)); doc2.departures[0].road = 'Granite Schoolhouse Lane'; const L2 = createRealHistory({ raw: { ...raw, placement: doc2 }, T: TM }); assert.ok(L2.plans.get('us-1c-1d-meredith-19in').departures[0].error, 'a road that does not leave the ground is reported');
 });
 
 test('what is drawn: only units with a printed road of approach; every drawn unit has an entry, every other leaf says why not; counts add up', () => {
-  const c = L.counts; assert.equal(c.total, 726); assert.equal(c.moving + c.edge_only + c.not_drawn + c.aggregate + c.not_on_field, 726); assert.ok(c.moving > 0 && c.edge_only > 0 && c.not_drawn >= 4);   // round 17 (DEC-RECON-ARRIVALS-2): 4 left (two headquarters, a person, an artillery group: no strength figure)
+  const c = L.counts; assert.equal(c.total, 726); assert.equal(c.moving + (c.edge_only || 0) + c.not_drawn + c.aggregate + c.not_on_field, 726); assert.ok(c.moving > 0 && c.not_drawn >= 4);   // round 18 (DEC-GROUND-EXTEND-1): the extended ground holds a place for every unit that stood at the edge only, so there is no edge_only status left (the key is absent); Table Rock Road now crosses the ground, Granite Schoolhouse Lane (wholly inside it) is the road that does not leave it;   // round 17 (DEC-RECON-ARRIVALS-2): 4 left (two headquarters, a person, an artillery group: no strength figure)
     // round 17: 45 (76 after round 16's reconstructions, 93 before Johnson's division was drawn): the Eleventh Corps' Third Division, Devin's and Gamble's brigades and the Third Corps' Second Division have roads (DEC-RECON-ARRIVALS-1)
   const { arrivals } = L.both({}), A = new Map(arrivals.map(a => [a.unit, a]));
   for (const u of L.units) {
