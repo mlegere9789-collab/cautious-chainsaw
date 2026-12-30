@@ -56,6 +56,17 @@ class Triage(unittest.TestCase):
         it['reason'] = 'state 10 (Canister variant): the product has no such variant'; it['id'] = 'Q14/Q14.7/drill-state/10/default'
         self.assertEqual(T.classify(it, {}, {}), 'drill-state-canister-variant-absent')
 
+    def test_a_missing_manual_ocr_is_an_environment_class_and_a_window_fired_battery_is_its_own_class(self):
+        o = {'check': 'Q14.4', 'result': 'NOT-RUN', 'id': 'Q14/Q14.4/x', 'reason': 'within the documented maximum (3, largest 2) but the manual phrases are not re-matched here (OCR text not on this machine)', 'evidence': {}}
+        self.assertEqual(T.classify(o, {}, {}), 'manual-ocr-not-on-machine')
+        o['result'] = 'FAIL'
+        self.assertNotEqual(T.classify(o, {}, {}), 'manual-ocr-not-on-machine')         # a FAIL is never filed under the environment class
+        f = {'check': 'Q14.5', 'result': 'FAIL', 'id': 'Q14/Q14.5/cs-x/default', 'evidence': {'layer_guns': {'status': 'drawn', 'count': 17}},
+             'reason': 'gun count: the pieces whose fire the crowd driver builds equal the guns drawn for the battery: the crowd driver fires 10 piece(s); the layer draws 17 (status drawn)'}
+        self.assertEqual(T.classify(f, {}, {}), 'fired-pieces-fewer-than-drawn')
+        f['evidence']['layer_guns']['status'] = 'not_drawn'
+        self.assertEqual(T.classify(f, {}, {}), 'fired-pieces-without-drawn-count')
+
     def test_the_written_triage_is_what_the_generator_gives(self):
         before = json.load(open(T.BEFORE, encoding='utf-8'))
         now = T.snapshot()                       # the scratch tally while horde/q14-triage-now.json exists (the committed Q14.json is rewritten by the chain rebuild), else the committed gate record

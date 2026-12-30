@@ -79,6 +79,10 @@ CAUSE = collections.OrderedDict([
         'evidence change owed to the QC lanes (kit/evidence is not edited here): the lines of cs-art-2c and cs-art-3c that quote that table carry no `as_of`; the statement is after the battle (its own title) and the schema has no open-ended window, so the line cannot be dated without a decision on the form of the window. Listed in Q14-TRIAGE.md section "Evidence changes owed". Register: EG-0974')),
     ('table-explicit-type-ignored', ('product', 'The gate reader took the types the verified table allows from `type_candidates` only and ignored the explicit `type_id` of a piece (4 James rifles of 2nd Connecticut), so a type the table names was refused.',
         'product defect of the gate reader: the allowed types are the explicit `type_id` of every piece and every `type_candidates` entry. The comparison itself is not loosened (a type the table does not name still fails). Test: tests/governance/gates/test_q14.py')),
+    ('manual-ocr-not-on-machine', ('-', 'ENVIRONMENT (not a record gap, not a defect): the item matches a figure or phrase of a drill or ordnance item (Gibbon 1860, Instruction for Field Artillery 1863, Casey/Hardee) but the pinned OCR text of that manual is not held on this machine, so the gate cannot re-match the extract: NOT-RUN, never PASS (environment).',
+        'the OCR acquisitions are owner-held (no download here); the items re-run on a machine that holds tmp/library/misc/<archive id>_djvu.txt with the pinned sha256. Not lowered, not edited; the item count grows with the guns drawn (one Q14.4 item per drawn piece)')),
+    ('fired-pieces-fewer-than-drawn', ('product', 'The guns of the battery are drawn (count adopted) but the crowd driver builds a fire plan for fewer pieces (ten of the 17 or 16 drawn): a fire window that names its pieces (history/fire-windows.mjs piecesOf, DEC-CIN16-VISUAL-14) leaves the others standing, and the gate item demands that every drawn piece fire.',
+        'see DEC-Q20Q14-1')),
     ('fired-pieces-without-drawn-count', ('product', 'The crowd driver built a fire plan of 33 pieces (the men of the battery divided by nine) for a battery whose gun count is not stated and whose guns are not drawn: an invented number of pieces.',
         'product defect fixed in app/src/crowd/anim.mjs: a battery whose guns are not drawn does not serve invented pieces (its men stand); the layer\'s own card still states the clause. Test: app/tests/anim3d.test.mjs')),
     ('army-total-outside-printed-range', ('record', 'The layer draws fewer guns than the plan\'s printed army total (366 to 372 Union, 281 to 282 Confederate): batteries without a stated count, not drawn or whose counts differ by date draw none.',
@@ -138,6 +142,8 @@ CLASS = {
     'undated-figure-vs-dated-figure': ('b', 'evidence change owed to the QC lanes (the lines of Pendleton\'s table carry no as_of)'),
     'table-explicit-type-ignored': ('c', 'fixed in an earlier pass (the runner read only type_candidates)'),
     'fired-pieces-without-drawn-count': ('a', 'fixed in an earlier pass'),
+    'manual-ocr-not-on-machine': ('d', 'the pinned OCR text of the manual is not held here'),
+    'fired-pieces-fewer-than-drawn': ('a', 'see DEC-Q20Q14-1'),
     'army-total-outside-printed-range': ('b', 'closes only as counts are found (EG-0967)'),
     'ammunition-over-allowance': ('a', 'fixed in an earlier pass'),
     'crew-size-not-selectable': ('a', 'fixed (selectable crew size)'),
@@ -208,6 +214,8 @@ def classify(it, bat=None, form=None):
         if d:
             return 'documented-tier-no-claim-support'
         return 'unclassified'
+    if res == 'NOT-RUN' and 'OCR text' in r and 'not on this machine' in r:
+        return 'manual-ocr-not-on-machine'                                    # the pinned OCR of a manual (Gibbon 1860, Instruction for Field Artillery 1863, Casey/Hardee) is not held here: the re-match cannot run (environment, not a defect)
     if c in ('Q14.2', 'Q14.3'):
         if res == 'BLOCKED-INPUT' and 'empty domain' in r:
             return 'no-projectile-events'
@@ -261,7 +269,11 @@ def classify(it, bat=None, form=None):
             if 'the type is one the verified figures allow' in r:
                 return 'table-explicit-type-ignored'
             if 'the pieces whose fire the crowd driver builds' in r:
+                if (ev.get('layer_guns') or {}).get('status') == 'drawn':
+                    return 'fired-pieces-fewer-than-drawn'                   # the guns are drawn; the fire plan serves fewer pieces than are drawn
                 return 'fired-pieces-without-drawn-count'
+            if 'summed over the members of the consolidated entry' in r:
+                return 'inferred-count-not-adopted'                          # a shared entry (Huntington F and G, Thompson C and F, Ransom F and K) of which one member's count rested on an inferred line: only part of the entry was drawn
             if 'count equals a verified total' in r:
                 row = bat.get(bid) or {}
                 lg = ev.get('layer_guns') or {}

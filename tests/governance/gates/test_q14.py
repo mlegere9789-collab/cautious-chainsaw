@@ -323,6 +323,25 @@ class Counts(unittest.TestCase):                       # Q14.5
         self.assertEqual(r['result'], 'FAIL')
         self.assertIn('33', r['reason'])
 
+    # DEC-Q20Q14-1: a documented fire window that names its pieces (gun-fire-record.json play_pieces) is the number the crowd driver serves
+    def _windowed(self, fired, named):
+        D = F.q14_dump()
+        D['batteries'][0]['window_pieces'] = named
+        D['plans']['default'][0].update({'crew': True, 'animator': 'us-b1', 'n': fired, 'activity': 'serve_guns', 'unit': 'us-b1'})
+        return one(run(D=D), 'Q14.5', '/us-b1/')
+
+    def test_pieces_fired_equal_to_the_pieces_a_window_names_pass_that_condition(self):
+        c = self._windowed(4, [4])['evidence']['conditions']
+        self.assertTrue([x for x in c if x['name'].startswith('the pieces whose fire')][0]['ok'])
+
+    def test_pieces_fired_above_the_pieces_a_window_names_fail(self):          # negative control: an invented number is still refused
+        r = self._windowed(5, [4])
+        self.assertEqual(r['result'], 'FAIL')
+        self.assertIn('names [4]', r['reason'])
+
+    def test_fewer_pieces_fired_with_no_window_naming_them_fail(self):
+        self.assertEqual(self._windowed(4, [])['result'], 'FAIL')
+
     def test_a_count_outside_the_verified_total_fails_and_inside_passes(self):
         self.assertEqual(one(run(vb=F.q14_vb(count=6)), 'Q14.5', '/us-b1/')['result'], 'PASS')
         self.assertEqual(one(run(vb=F.q14_vb(count=4)), 'Q14.5', '/us-b1/')['result'], 'FAIL')
@@ -1163,7 +1182,7 @@ class RealData(unittest.TestCase):
             self.assertEqual(i['evidence']['mapping_tier'], 'inferred', i['id'])
         by = {i['id'].split('/')[2]: i['result'] for i in gs}
         self.assertEqual(by['G-01'], 'FAIL')                  # the plan's kit table lists Calef's battery; the roster has no such unit
-        self.assertEqual(by['G-14'], 'FAIL')                  # the Confederate side draws fewer guns than the lowest printed figure of the line
+        self.assertEqual(by['G-14'], 'BLOCKED-INPUT')         # was FAIL while the Confederate side drew fewer guns than the lowest printed figure (138); with the inferred counts adopted (DEC-GUNS-INFERRED-1) it draws 171, inside 138-179, and the row names no membership: nothing to refute or to compare
         self.assertEqual(by['G-17'], 'BLOCKED-INPUT')         # the row prints nothing comparable
         g3 = [i for i in gs if i['id'].endswith('/G-03/default')][0]
         self.assertEqual(g3['result'], 'PASS')                # Hunt prints ONE entry (six 3-inch) for Ricketts' F and G: the layer shares it between the two roster units (3 + 3), it no longer draws 12
@@ -1174,7 +1193,7 @@ class RealData(unittest.TestCase):
                 i = [x for x in gs if x['id'].endswith('/%s/default' % k)][0]
                 for r in i['evidence']['refs']:
                     self.assertEqual(r['anchors_used'], ['commander', 'designation'], (k, r['ref_id']))
-        self.assertNotIn('BLOCKED-INPUT', {v for k, v in by.items() if k not in ('G-02', 'G-11', 'G-13', 'G-17', 'G-18')})
+        self.assertNotIn('BLOCKED-INPUT', {v for k, v in by.items() if k not in ('G-02', 'G-11', 'G-13', 'G-14', 'G-17', 'G-18')})
 
     def test_the_drill_state_machine_is_compared_state_by_state_with_the_real_product(self):
         ds = {i['id'].split('/')[3]: i for i in self.rec['items'] if '/drill-state/' in i['id']}

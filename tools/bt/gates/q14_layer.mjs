@@ -21,6 +21,7 @@ const U = layer.units;
 const { RANGE_TABLE_YD, elevationForRange, flightTimeS, gunImpact } = await imp('src/anim3d/ballistics.mjs');
 const { CREW_POSTS, GUN_INTERVAL_M, GUN_PERIOD_S, CREW_SIZES, CREW_DEFAULT, worldFromUnits } = await imp('src/world-from-units.mjs');
 const { CrowdAnim, CREW_PER_GUN } = await imp('src/crowd/anim.mjs');
+const { piecesOf } = await imp('src/history/fire-windows.mjs');
 const { ClipLibrary } = await imp('src/anim3d/library.mjs');
 const { CORE } = await imp('src/crowd/clips.mjs');
 const { drillMachine, PLAN_DRILL_STATES, CYCLE_ORDER, MIN_STEP_MOTION } = await imp('src/anim3d/gun-drill-states.mjs');
@@ -46,7 +47,9 @@ U.forEach((u, i) => {
     guns: { status: g.status, count: g.count ?? null, types: (g.types || []).map(t => ({ type_id: t.type_id, count: t.count ?? null, printed_type: t.printed_type })), composition: g.composition ?? null, printed: g.printed ?? null, kit_battery: g.kit_battery ?? null, tier: g.tier, weak_source: g.weak_source ?? null, sources: g.sources, reason: g.reason ?? null,
       schedule: g.schedule ? { steps: g.schedule.steps.map(st => ({ from_min: st.from_min, count: st.count, tier: st.tier, evidence_ids: st.evidence_ids })), transitions: g.schedule.transitions.map(t => ({ as_of: t.as_of, state: t.state, guns: t.guns, tier: t.tier, evidence_ids: t.evidence_ids })), tier: g.schedule.tier } : null,
       alternatives: g.alternatives ? { default: g.alternatives.default, selectable: g.alternatives.selectable, agree_on_count: g.alternatives.agree_on_count, ids: g.alternatives.alternatives.map(a => a.id), total_by_id: Object.fromEntries(g.alternatives.alternatives.map(a => [a.id, a.total])) } : null },
-    world: { guns: G, crew_groups: crew.length, crew_total: crew.reduce((s, j) => s + world.units[j].count, 0) } });
+    world: { guns: G, crew_groups: crew.length, crew_total: crew.reduce((s, j) => s + world.units[j].count, 0) },
+    // the pieces a documented fire window of gun-fire-record.json names for the battery (DEC-CIN16-VISUAL-14: the others stand): the crowd driver serves exactly these in the window (Q14.5 DEC-Q20Q14-1)
+    window_pieces: [...new Set(layer.fireWindows({}).filter(w => w.units.includes(u.id) && w.play_pieces).map(w => piecesOf(w, g)).filter(Boolean).map(pc => pc.n))].sort((a, b) => a - b) });
   if (G) { if (u.side === 'union') unionGuns += G; else csGuns += G; }
 });
 

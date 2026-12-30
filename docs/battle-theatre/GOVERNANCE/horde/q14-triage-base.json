@@ -1,17 +1,37 @@
 {
  "counts": {
-  "BLOCKED-INPUT": 25,
-  "COVERED": 5,
-  "FAIL": 61,
+  "BLOCKED-INPUT": 16,
+  "COVERED": 25,
+  "FAIL": 75,
   "N/A": 0,
-  "NOT-RUN": 0,
-  "PASS": 485
+  "NOT-RUN": 115,
+  "PASS": 236
  },
  "covered": [
   "Q14/Q14.2/10pdr_parrott/gap",
   "Q14/Q14.2/14pdr_james_rifle/gap",
   "Q14/Q14.2/20pdr_parrott/gap",
   "Q14/Q14.2/3inch_ordnance_rifle/gap",
+  "Q14/Q14.4/plans-scan/sample-1",
+  "Q14/Q14.4/plans-scan/sample-2",
+  "Q14/Q14.4/plans-scan/sample-3",
+  "Q14/Q14.4/plans-scan/sample-4",
+  "Q14/Q14.4/plans-scan/sample-5",
+  "Q14/Q14.4/plans-scan/sample-6",
+  "Q14/Q14.4/us-12c-1d-colgrove-3wi:fire/default",
+  "Q14/Q14.4/us-12c-1d-mcdougall-20ct:fire/default",
+  "Q14/Q14.4/us-12c-2d-candy-29oh:fire/default",
+  "Q14/Q14.4/us-12c-2d-candy-29oh:fire/default#2",
+  "Q14/Q14.4/us-12c-2d-greene-102ny:fire/default",
+  "Q14/Q14.4/us-12c-2d-greene-149ny:fire/default",
+  "Q14/Q14.4/us-12c-2d-greene-149ny:fire/default#2",
+  "Q14/Q14.4/us-12c-2d-greene-78ny:fire/default",
+  "Q14/Q14.4/us-12c-2d-kane-109pa:fire/default",
+  "Q14/Q14.4/us-12c-2d-kane-111pa:fire/default",
+  "Q14/Q14.4/us-12c-2d-kane-29pa:fire/default",
+  "Q14/Q14.4/us-2c-2d-hall-7mi:fire/default",
+  "Q14/Q14.4/us-3c-1d-trobriand-5mi:fire/default",
+  "Q14/Q14.4/us-3c-1d-trobriand-5mi:fire/default#2",
   "Q14/Q14.4/us-cav-2d-mcintosh-3pa:fire/default"
  ],
  "items": {
@@ -30,10 +50,6 @@
   "Q14/Q14.1/blakely_12pdr/default": [
    "FAIL",
    "weapon-row-gap-or-placeholder"
-  ],
-  "Q14/Q14.1/buck_and_ball_load/default": [
-   "FAIL",
-   "documented-tier-no-claim-support"
   ],
   "Q14/Q14.1/colt_36_unconfirmed/default": [
    "FAIL",
@@ -57,7 +73,7 @@
   ],
   "Q14/Q14.1/gallager_carbine/default": [
    "FAIL",
-   "weapon-row-gap-and-unsupported-tier"
+   "weapon-row-gap-or-placeholder"
   ],
   "Q14/Q14.1/imported_arms_not_covered/default": [
    "FAIL",
@@ -65,19 +81,15 @@
   ],
   "Q14/Q14.1/kerr_rifle/default": [
    "FAIL",
-   "weapon-row-gap-and-unsupported-tier"
+   "weapon-row-gap-or-placeholder"
   ],
   "Q14/Q14.1/lorenz_m1854/default": [
    "FAIL",
    "weapon-row-gap-or-placeholder"
   ],
-  "Q14/Q14.1/m1861_springfield/default": [
-   "FAIL",
-   "documented-tier-no-claim-support"
-  ],
   "Q14/Q14.1/merrill_carbine/default": [
    "FAIL",
-   "weapon-row-gap-and-unsupported-tier"
+   "weapon-row-gap-or-placeholder"
   ],
   "Q14/Q14.1/other_revolvers_gap/default": [
    "FAIL",
@@ -89,35 +101,23 @@
   ],
   "Q14/Q14.1/revolver_unspecified/default": [
    "FAIL",
-   "weapon-row-gap-and-unsupported-tier"
+   "weapon-row-gap-or-placeholder"
   ],
   "Q14/Q14.1/revolving_and_other_breechloaders_gap/default": [
    "FAIL",
    "weapon-row-gap-or-placeholder"
   ],
-  "Q14/Q14.1/richmond_carbine/default": [
-   "FAIL",
-   "documented-tier-no-claim-support"
-  ],
   "Q14/Q14.1/richmond_rifle/default": [
    "FAIL",
-   "weapon-row-gap-and-unsupported-tier"
+   "weapon-row-gap-or-placeholder"
   ],
   "Q14/Q14.1/scoped_target_rifle/default": [
    "FAIL",
    "weapon-row-gap-or-placeholder"
   ],
-  "Q14/Q14.1/sharps_carbine/default": [
-   "FAIL",
-   "documented-tier-no-claim-support"
-  ],
   "Q14/Q14.1/sharps_hankins_carbine/default": [
    "FAIL",
-   "weapon-row-gap-and-unsupported-tier"
-  ],
-  "Q14/Q14.1/sharps_rifle_m1859/default": [
-   "FAIL",
-   "documented-tier-no-claim-support"
+   "weapon-row-gap-or-placeholder"
   ],
   "Q14/Q14.1/sharps_unspecified_pattern/default": [
    "FAIL",
@@ -125,7 +125,7 @@
   ],
   "Q14/Q14.1/smith_carbine/default": [
    "FAIL",
-   "weapon-row-gap-and-unsupported-tier"
+   "weapon-row-gap-or-placeholder"
   ],
   "Q14/Q14.1/smoothbore_69_musket_unspecified/default": [
    "FAIL",
@@ -139,13 +139,13 @@
    "FAIL",
    "weapon-row-gap-or-placeholder"
   ],
-  "Q14/Q14.1/whitworth_rifle/default": [
-   "FAIL",
-   "documented-tier-no-claim-support"
-  ],
   "Q14/Q14.2/10pdr_parrott/gap": [
    "COVERED",
    "unclassified"
+  ],
+  "Q14/Q14.2/12pdr_howitzer/shot@5": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
   ],
   "Q14/Q14.2/14pdr_james_rifle/gap": [
    "COVERED",
@@ -155,33 +155,505 @@
    "COVERED",
    "unclassified"
   ],
+  "Q14/Q14.2/24pdr_howitzer/shell@0": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.2/24pdr_howitzer/shell@1": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.2/24pdr_howitzer/shell@3": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
   "Q14/Q14.2/3inch_ordnance_rifle/gap": [
    "COVERED",
    "unclassified"
   ],
+  "Q14/Q14.2/6pdr_field_gun/shot@1": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.2/6pdr_field_gun/shot@2": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.2/6pdr_field_gun/shot@3": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.2/6pdr_field_gun/shot@4": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.2/6pdr_field_gun/shot@5": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.2/napoleon_12pdr_m1857/case@3.75": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.2/napoleon_12pdr_m1857/shell@3.75": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.2/napoleon_12pdr_m1857/shot@0": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.2/napoleon_12pdr_m1857/shot@1": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.2/napoleon_12pdr_m1857/shot@2": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.2/napoleon_12pdr_m1857/shot@3": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.2/napoleon_12pdr_m1857/shot@5": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.3/band-rule/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
   "Q14/Q14.4/plans-scan/sample-1": [
-   "BLOCKED-INPUT",
-   "rifle-rate-no-documented-maximum"
+   "COVERED",
+   "unclassified"
   ],
   "Q14/Q14.4/plans-scan/sample-2": [
-   "BLOCKED-INPUT",
-   "rifle-rate-no-documented-maximum"
+   "COVERED",
+   "unclassified"
   ],
   "Q14/Q14.4/plans-scan/sample-3": [
-   "BLOCKED-INPUT",
-   "rifle-rate-no-documented-maximum"
+   "COVERED",
+   "unclassified"
   ],
   "Q14/Q14.4/plans-scan/sample-4": [
-   "BLOCKED-INPUT",
-   "rifle-rate-no-documented-maximum"
+   "COVERED",
+   "unclassified"
   ],
   "Q14/Q14.4/plans-scan/sample-5": [
-   "BLOCKED-INPUT",
-   "rifle-rate-no-documented-maximum"
+   "COVERED",
+   "unclassified"
   ],
   "Q14/Q14.4/plans-scan/sample-6": [
-   "BLOCKED-INPUT",
-   "rifle-rate-no-documented-maximum"
+   "COVERED",
+   "unclassified"
+  ],
+  "Q14/Q14.4/us-12c-1d-colgrove-3wi:fire/default": [
+   "COVERED",
+   "unclassified"
+  ],
+  "Q14/Q14.4/us-12c-1d-mcdougall-20ct:fire/default": [
+   "COVERED",
+   "unclassified"
+  ],
+  "Q14/Q14.4/us-12c-2d-candy-29oh:fire/default": [
+   "COVERED",
+   "unclassified"
+  ],
+  "Q14/Q14.4/us-12c-2d-candy-29oh:fire/default#2": [
+   "COVERED",
+   "unclassified"
+  ],
+  "Q14/Q14.4/us-12c-2d-greene-102ny:fire/default": [
+   "COVERED",
+   "unclassified"
+  ],
+  "Q14/Q14.4/us-12c-2d-greene-149ny:fire/default": [
+   "COVERED",
+   "unclassified"
+  ],
+  "Q14/Q14.4/us-12c-2d-greene-149ny:fire/default#2": [
+   "COVERED",
+   "unclassified"
+  ],
+  "Q14/Q14.4/us-12c-2d-greene-78ny:fire/default": [
+   "COVERED",
+   "unclassified"
+  ],
+  "Q14/Q14.4/us-12c-2d-kane-109pa:fire/default": [
+   "COVERED",
+   "unclassified"
+  ],
+  "Q14/Q14.4/us-12c-2d-kane-111pa:fire/default": [
+   "COVERED",
+   "unclassified"
+  ],
+  "Q14/Q14.4/us-12c-2d-kane-29pa:fire/default": [
+   "COVERED",
+   "unclassified"
+  ],
+  "Q14/Q14.4/us-12c-art-4usf#gun100:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-12c-art-4usf#gun100:serve_guns/default#2": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-12c-art-4usf#gun101:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-12c-art-4usf#gun101:serve_guns/default#2": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-12c-art-4usf#gun102:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-12c-art-4usf#gun102:serve_guns/default#2": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-12c-art-4usf#gun103:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-12c-art-4usf#gun103:serve_guns/default#2": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-12c-art-4usf#gun98:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-12c-art-4usf#gun98:serve_guns/default#2": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-12c-art-4usf#gun99:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-12c-art-4usf#gun99:serve_guns/default#2": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-12c-art-5usk#gun104:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-12c-art-5usk#gun104:serve_guns/default#2": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-12c-art-5usk#gun105:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-12c-art-5usk#gun105:serve_guns/default#2": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-12c-art-5usk#gun106:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-12c-art-5usk#gun106:serve_guns/default#2": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-12c-art-5usk#gun107:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-12c-art-5usk#gun107:serve_guns/default#2": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-1c-art-1nyl#gun10:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-1c-art-1nyl#gun11:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-1c-art-1nyl#gun6:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-1c-art-1nyl#gun7:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-1c-art-1nyl#gun8:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-1c-art-1nyl#gun9:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-1c-art-1pab#gun12:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-1c-art-1pab#gun13:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-1c-art-1pab#gun14:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-1c-art-1pab#gun15:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-2c-2d-hall-7mi:fire/default": [
+   "COVERED",
+   "unclassified"
+  ],
+  "Q14/Q14.4/us-3c-1d-trobriand-5mi:fire/default": [
+   "COVERED",
+   "unclassified"
+  ],
+  "Q14/Q14.4/us-3c-1d-trobriand-5mi:fire/default#2": [
+   "COVERED",
+   "unclassified"
+  ],
+  "Q14/Q14.4/us-3c-art-4ny#gun48:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-3c-art-4ny#gun49:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-3c-art-4ny#gun50:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-3c-art-4ny#gun51:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-3c-art-4ny#gun52:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-3c-art-4ny#gun53:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-3c-art-4usk#gun54:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-3c-art-4usk#gun55:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-3c-art-4usk#gun56:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-3c-art-4usk#gun57:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-3c-art-4usk#gun58:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-3c-art-4usk#gun59:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-5c-art-5usd#gun76:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-5c-art-5usd#gun77:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-5c-art-5usd#gun78:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-5c-art-5usd#gun79:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-5c-art-5usd#gun80:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-5c-art-5usd#gun81:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-fitzhugh-1nyg#gun189:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-fitzhugh-1nyg#gun190:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-fitzhugh-1nyg#gun191:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-fitzhugh-1nyg#gun192:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-fitzhugh-1nyg#gun193:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-fitzhugh-1nyg#gun194:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-fitzhugh-mda#gun177:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-fitzhugh-mda#gun178:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-fitzhugh-mda#gun179:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-fitzhugh-mda#gun180:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-fitzhugh-mda#gun181:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-fitzhugh-mda#gun182:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-mcgilvery-15ny#gun138:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-mcgilvery-15ny#gun139:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-mcgilvery-15ny#gun140:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-mcgilvery-15ny#gun141:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-mcgilvery-5ma#gun126:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-mcgilvery-5ma#gun127:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-mcgilvery-5ma#gun128:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-mcgilvery-5ma#gun129:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-mcgilvery-5ma#gun130:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-mcgilvery-5ma#gun131:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-mcgilvery-9ma#gun132:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-mcgilvery-9ma#gun133:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-mcgilvery-9ma#gun134:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-mcgilvery-9ma#gun135:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-mcgilvery-9ma#gun136:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-mcgilvery-9ma#gun137:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-taft-5ny#gun148:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-taft-5ny#gun148:serve_guns/default#2": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-taft-5ny#gun149:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-taft-5ny#gun149:serve_guns/default#2": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-taft-5ny#gun150:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-taft-5ny#gun150:serve_guns/default#2": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-taft-5ny#gun151:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-taft-5ny#gun151:serve_guns/default#2": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-taft-5ny#gun152:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-taft-5ny#gun152:serve_guns/default#2": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-taft-5ny#gun153:serve_guns/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.4/us-art-reserve-taft-5ny#gun153:serve_guns/default#2": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
   ],
   "Q14/Q14.4/us-cav-2d-mcintosh-3pa:fire/default": [
    "COVERED",
@@ -195,6 +667,10 @@
    "BLOCKED-INPUT",
    "emplacement-membership-not-named"
   ],
+  "Q14/Q14.5/G-03/default": [
+   "FAIL",
+   "emplacement-one-entry-two-units"
+  ],
   "Q14/Q14.5/G-04/default": [
    "FAIL",
    "emplacement-battery-not-in-roster"
@@ -203,9 +679,17 @@
    "FAIL",
    "emplacement-battery-not-drawn"
   ],
+  "Q14/Q14.5/G-09/default": [
+   "FAIL",
+   "emplacement-battery-not-drawn"
+  ],
   "Q14/Q14.5/G-11/default": [
    "BLOCKED-INPUT",
    "emplacement-membership-not-named"
+  ],
+  "Q14/Q14.5/G-12/default": [
+   "FAIL",
+   "emplacement-battery-not-in-roster"
   ],
   "Q14/Q14.5/G-13/default": [
    "BLOCKED-INPUT",
@@ -247,6 +731,10 @@
    "FAIL",
    "inferred-count-not-adopted"
   ],
+  "Q14/Q14.5/cs-1c-mclaws-cabell/default": [
+   "FAIL",
+   "inferred-count-not-adopted"
+  ],
   "Q14/Q14.5/cs-1c-pickett-dearing/default": [
    "FAIL",
    "inferred-count-not-adopted"
@@ -255,21 +743,37 @@
    "BLOCKED-INPUT",
    "verified-count-gap"
   ],
+  "Q14/Q14.5/cs-1c-res-art-alexander-bath/default": [
+   "FAIL",
+   "inferred-count-not-adopted"
+  ],
   "Q14/Q14.5/cs-1c-res-art-alexander-bedford/default": [
    "BLOCKED-INPUT",
    "verified-count-gap"
   ],
   "Q14/Q14.5/cs-1c-res-art-alexander-brookssc/default": [
-   "BLOCKED-INPUT",
-   "verified-count-gap"
+   "FAIL",
+   "inferred-count-not-adopted"
+  ],
+  "Q14/Q14.5/cs-1c-res-art-alexander-madisonla/default": [
+   "FAIL",
+   "inferred-count-not-adopted"
   ],
   "Q14/Q14.5/cs-1c-res-art-alexander-richmond/default": [
    "BLOCKED-INPUT",
    "verified-count-gap"
   ],
+  "Q14/Q14.5/cs-1c-res-art-washington/default": [
+   "FAIL",
+   "inferred-count-not-adopted"
+  ],
   "Q14/Q14.5/cs-2c-early-jones/default": [
    "FAIL",
    "undated-figure-vs-dated-figure"
+  ],
+  "Q14/Q14.5/cs-2c-johnson-andrews/default": [
+   "FAIL",
+   "inferred-count-not-adopted"
   ],
   "Q14/Q14.5/cs-2c-res-art-1vaartbn/default": [
    "FAIL",
@@ -277,27 +781,23 @@
   ],
   "Q14/Q14.5/cs-2c-res-art-nelson/default": [
    "FAIL",
-   "engaged-read-as-rival-of-present"
+   "inferred-count-not-adopted"
   ],
   "Q14/Q14.5/cs-2c-rodes-carter/default": [
    "FAIL",
-   "engaged-read-as-rival-of-present"
+   "inferred-count-not-adopted"
   ],
   "Q14/Q14.5/cs-3c-heth-garnett/default": [
-   "FAIL",
-   "engaged-read-as-rival-of-present"
-  ],
-  "Q14/Q14.5/cs-3c-res-art-pegram/default": [
    "FAIL",
    "undated-figure-vs-dated-figure"
   ],
   "Q14/Q14.5/cs-cav-horse-art/default": [
    "FAIL",
-   "count-stated-battery-not-drawn"
+   "inferred-count-not-adopted"
   ],
   "Q14/Q14.5/us-11c-art-13ny/default": [
    "FAIL",
-   "count-stated-battery-not-drawn"
+   "inferred-count-not-adopted"
   ],
   "Q14/Q14.5/us-11c-art-1ohi/default": [
    "FAIL",
@@ -311,6 +811,10 @@
    "FAIL",
    "conflict-count-not-adopted"
   ],
+  "Q14/Q14.5/us-12c-art-1nym/default": [
+   "FAIL",
+   "inferred-count-not-adopted"
+  ],
   "Q14/Q14.5/us-12c-art-pae/default": [
    "FAIL",
    "inferred-count-not-adopted"
@@ -323,13 +827,25 @@
    "FAIL",
    "conflict-count-not-adopted"
   ],
+  "Q14/Q14.5/us-3c-art-1njb/default": [
+   "FAIL",
+   "inferred-count-not-adopted"
+  ],
+  "Q14/Q14.5/us-3c-art-1nyd/default": [
+   "FAIL",
+   "inferred-count-not-adopted"
+  ],
+  "Q14/Q14.5/us-3c-art-1rie/default": [
+   "FAIL",
+   "inferred-count-not-adopted"
+  ],
   "Q14/Q14.5/us-6c-art-1maa/default": [
    "BLOCKED-INPUT",
    "verified-count-gap"
   ],
   "Q14/Q14.5/us-6c-art-1ric/default": [
-   "BLOCKED-INPUT",
-   "verified-count-gap"
+   "FAIL",
+   "inferred-count-not-adopted"
   ],
   "Q14/Q14.5/us-6c-art-1rig/default": [
    "BLOCKED-INPUT",
@@ -344,12 +860,36 @@
    "verified-count-gap"
   ],
   "Q14/Q14.5/us-6c-art-3ny/default": [
-   "BLOCKED-INPUT",
-   "verified-count-gap"
+   "FAIL",
+   "inferred-count-not-adopted"
   ],
   "Q14/Q14.5/us-6c-art-5usf/default": [
    "BLOCKED-INPUT",
    "verified-count-gap"
+  ],
+  "Q14/Q14.5/us-art-reserve-huntington-1paf/default": [
+   "FAIL",
+   "inferred-count-not-adopted"
+  ],
+  "Q14/Q14.5/us-art-reserve-huntington-1pag/default": [
+   "FAIL",
+   "inferred-count-not-adopted"
+  ],
+  "Q14/Q14.5/us-art-reserve-mcgilvery-pac/default": [
+   "FAIL",
+   "inferred-count-not-adopted"
+  ],
+  "Q14/Q14.5/us-art-reserve-mcgilvery-paf/default": [
+   "FAIL",
+   "inferred-count-not-adopted"
+  ],
+  "Q14/Q14.5/us-art-reserve-ransom-3usf/default": [
+   "FAIL",
+   "inferred-count-not-adopted"
+  ],
+  "Q14/Q14.5/us-art-reserve-ransom-3usk/default": [
+   "FAIL",
+   "inferred-count-not-adopted"
   ],
   "Q14/Q14.5/us-art-reserve-taft-1ctheavy-b/default": [
    "BLOCKED-INPUT",
@@ -363,9 +903,49 @@
    "FAIL",
    "formation-total-not-split"
   ],
+  "Q14/Q14.7/crew-posts/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
   "Q14/Q14.7/drill-state-machine/default": [
    "FAIL",
    "drill-state-machine-fails"
+  ],
+  "Q14/Q14.7/drill-state/01/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.7/drill-state/02/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.7/drill-state/03/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.7/drill-state/04/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.7/drill-state/05/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.7/drill-state/06/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.7/drill-state/07/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.7/drill-state/08/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
+  ],
+  "Q14/Q14.7/drill-state/09/default": [
+   "NOT-RUN",
+   "manual-ocr-not-on-machine"
   ],
   "Q14/Q14.7/drill-state/10/default": [
    "FAIL",
@@ -381,27 +961,28 @@
   ]
  },
  "rows": {
-  "Q14.1|FAIL|documented-tier-no-claim-support": 6,
   "Q14.1|FAIL|weapon-conflict-one-position": 2,
-  "Q14.1|FAIL|weapon-row-gap-and-unsupported-tier": 7,
-  "Q14.1|FAIL|weapon-row-gap-or-placeholder": 17,
-  "Q14.4|BLOCKED-INPUT|rifle-rate-no-documented-maximum": 6,
+  "Q14.1|FAIL|weapon-row-gap-or-placeholder": 24,
+  "Q14.2|NOT-RUN|manual-ocr-not-on-machine": 16,
+  "Q14.3|NOT-RUN|manual-ocr-not-on-machine": 1,
+  "Q14.4|NOT-RUN|manual-ocr-not-on-machine": 88,
   "Q14.5|BLOCKED-INPUT|emplacement-membership-not-named": 4,
   "Q14.5|BLOCKED-INPUT|emplacement-row-nothing-comparable": 1,
-  "Q14.5|BLOCKED-INPUT|verified-count-gap": 12,
+  "Q14.5|BLOCKED-INPUT|verified-count-gap": 9,
   "Q14.5|BLOCKED-INPUT|verified-count-unverified": 2,
   "Q14.5|FAIL|army-total-outside-printed-range": 2,
   "Q14.5|FAIL|conflict-count-not-adopted": 3,
-  "Q14.5|FAIL|count-stated-battery-not-drawn": 3,
-  "Q14.5|FAIL|emplacement-battery-not-drawn": 2,
-  "Q14.5|FAIL|emplacement-battery-not-in-roster": 3,
+  "Q14.5|FAIL|count-stated-battery-not-drawn": 1,
+  "Q14.5|FAIL|emplacement-battery-not-drawn": 3,
+  "Q14.5|FAIL|emplacement-battery-not-in-roster": 4,
+  "Q14.5|FAIL|emplacement-one-entry-two-units": 1,
   "Q14.5|FAIL|emplacement-side-guns-below-printed": 1,
-  "Q14.5|FAIL|engaged-read-as-rival-of-present": 3,
   "Q14.5|FAIL|formation-total-not-split": 2,
-  "Q14.5|FAIL|inferred-count-not-adopted": 4,
+  "Q14.5|FAIL|inferred-count-not-adopted": 26,
   "Q14.5|FAIL|undated-figure-vs-dated-figure": 2,
   "Q14.7|FAIL|drill-state-machine-fails": 1,
-  "Q14.7|FAIL|drill-state-not-in-scenario": 3
+  "Q14.7|FAIL|drill-state-not-in-scenario": 3,
+  "Q14.7|NOT-RUN|manual-ocr-not-on-machine": 10
  },
- "run_id": "20261220T102155Z-Q14"
+ "run_id": "20261230T075514Z-Q14"
 }

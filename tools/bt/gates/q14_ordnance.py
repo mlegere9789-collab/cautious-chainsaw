@@ -557,8 +557,8 @@ def q145_counts(rec, env, D, K, rows, rowmap):
         kw = dict(check='Q14.5', scenario='default', subjects=[bid], sub_requirements=rows)
         conds = [cond('the guns the world draws equal the count the layer states', (g['status'] != 'drawn') or b['world']['guns'] == g['count'], 'layer %s, world %s' % (g['count'], b['world']['guns']))]
         if bid in fired:
-            conds.append(cond('the pieces whose fire the crowd driver builds equal the guns drawn for the battery (a battery whose count is not stated fires no invented number of pieces)', fired[bid] == (g['count'] if g['status'] == 'drawn' else 0),
-                              'the crowd driver fires %d piece(s); the layer draws %s (status %s)' % (fired[bid], g['count'] if g['status'] == 'drawn' else 0, g['status'])))
+            conds.append(cond('the pieces whose fire the crowd driver builds equal the guns drawn for the battery, or the pieces a documented fire window names for it (a battery whose count is not stated fires no invented number of pieces)', fired[bid] in (([g['count']] + list(b.get('window_pieces') or [])) if g['status'] == 'drawn' else [0]),
+                              'the crowd driver fires %d piece(s); the layer draws %s (status %s)%s' % (fired[bid], g['count'] if g['status'] == 'drawn' else 0, g['status'], ('; a documented fire window names %s of them' % b['window_pieces']) if b.get('window_pieces') else '')))
         bad = first_failed(conds)
         ev = {'layer_guns': g, 'world': b['world'], 'render': b['render'], 'fired_pieces': fired.get(bid), 'conditions': conds}
         if bad:
