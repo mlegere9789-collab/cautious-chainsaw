@@ -150,7 +150,7 @@ def patches():
 
     def sibling(d):
         for a in d['approach']:
-            if a.get('tier') == 'plausible-procedural':
+            if a.get('tier') == 'plausible-procedural' and 'procedural' not in a:  # the builder (app/tools/build-sibling-approach.mjs) writes the block itself; this is for a file built before it did
                 a['procedural'] = blk('the sibling rule (%s, %s: sibling-rule.mjs), written by the builder the file names (built_by)' % (d.get('decision'), a.get('decision')), 'no random draw: the rule is deterministic (the road every documented sibling formation names)',
                                       'a single named road (%s) taken from %d documented sibling record(s); no distribution' % (a['road'], len(a.get('siblings', []))),
                                       'the sibling records of this approach (each names its own report, page and claim in its own entry): ' + '; '.join('%s: %s' % (s.get('unit_name') or s.get('unit'), s.get('road')) for s in a.get('siblings', [])[:4]),
