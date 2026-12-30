@@ -2,14 +2,14 @@
  "schema": "guns-by-date-1",
  "_doc": "Per-date gun schedule of the batteries whose documented count is not one number for the whole battle (tools/bt/build_guns_by_date.py, DEC-DELEG-K). Each line is a copy of one documented line of kit/verified_batteries.json with its evidence ids; nothing is averaged. default \"schedule\": the documented lines in time order are the count by date; default null: the sources conflict, every line stays selectable and no default is chosen.",
  "source": "kit/verified_batteries.json",
- "rows": 34,
+ "rows": 33,
  "batteries": {
   "CS.ART.1st_Richmond_Howitzers": {
    "name": "1st Richmond Howitzers",
    "army": "CS",
    "level": "battery",
    "table": "batteries",
-   "status": "inferred",
+   "status": "verified",
    "selectable_lines": false,
    "default": "schedule",
    "firing_totals": [
@@ -18,11 +18,11 @@
    ],
    "lines": [
     {
-     "as_of": "1863-07-03",
+     "as_of": "1863-07-01/1863-07-03",
      "state": "engaged",
-     "scope": "other",
+     "scope": "section",
      "total": 2,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "cs-art-1c:0096"
      ],
@@ -36,11 +36,24 @@
      }
     },
     {
+     "as_of": "1863-07-02/1863-07-03",
+     "state": "engaged",
+     "scope": "battery",
+     "total": 4,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-1c:0098"
+     ],
+     "cite": {
+      "id": "cs-art-1c:0098"
+     }
+    },
+    {
      "as_of": "1863-07-03",
      "state": "engaged",
      "scope": "section",
      "total": 2,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "cs-art-1c:0097"
      ],
@@ -51,19 +64,6 @@
       "report_id": "OR27-2-R435",
       "printed_page": 375,
       "offset": 1389610
-     }
-    },
-    {
-     "as_of": "1863-07-03",
-     "state": "engaged",
-     "scope": "battery",
-     "total": 4,
-     "tier": "inferred",
-     "evidence_ids": [
-      "cs-art-1c:0098"
-     ],
-     "cite": {
-      "id": "cs-art-1c:0098"
      }
     }
    ]
@@ -79,7 +79,7 @@
    "firing_totals": [],
    "lines": [
     {
-     "as_of": "1863-07-01/1863-07-02",
+     "as_of": "1863-07-02",
      "state": "disabled",
      "scope": "section",
      "total": 1,
@@ -93,7 +93,7 @@
       "part": 2,
       "report_id": "OR27-2-R563",
       "printed_page": 675,
-      "offset": 2516582
+      "offset": 2516641
      }
     }
    ]
@@ -103,7 +103,7 @@
    "army": "CS",
    "level": "battery",
    "table": "batteries",
-   "status": "inferred",
+   "status": "verified",
    "selectable_lines": false,
    "default": "schedule",
    "firing_totals": [
@@ -115,7 +115,7 @@
      "state": "engaged",
      "scope": "other",
      "total": 6,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "cs-art-3c:0068"
      ],
@@ -183,17 +183,17 @@
    "army": "CS",
    "level": "battery",
    "table": "batteries",
-   "status": "inferred",
+   "status": "verified",
    "selectable_lines": false,
    "default": "schedule",
    "firing_totals": [],
    "lines": [
     {
-     "as_of": "1863-07-13/1863-07-14",
+     "as_of": "1863-07-13",
      "state": "lost",
      "scope": "section",
      "total": 2,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "cs-art-3c:0071"
      ],
@@ -233,7 +233,7 @@
       "part": 2,
       "report_id": "OR27-2-R564",
       "printed_page": 678,
-      "offset": 2525915
+      "offset": 2525882
      }
     }
    ]
@@ -291,7 +291,7 @@
    "army": "US",
    "level": "battery",
    "table": "batteries",
-   "status": "inferred",
+   "status": "verified",
    "selectable_lines": false,
    "default": "schedule",
    "firing_totals": [
@@ -304,7 +304,7 @@
      "state": "present",
      "scope": "battery",
      "total": 4,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "us-art-corps:0156"
      ],
@@ -322,7 +322,7 @@
      "state": "present",
      "scope": "battery",
      "total": 3,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "us-art-corps:0157"
      ],
@@ -373,7 +373,7 @@
      "state": "present",
      "scope": "battery",
      "total": 6,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "us-art-corps:0154"
      ],
@@ -415,7 +415,7 @@
       "part": 1,
       "report_id": "OR27-1-R264",
       "printed_page": 747,
-      "offset": 2612799
+      "offset": 2613394
      }
     },
     {
@@ -423,7 +423,7 @@
      "state": "present",
      "scope": "battery",
      "total": 6,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "us-art-corps:0149"
      ],
@@ -450,24 +450,6 @@
     4
    ],
    "lines": [
-    {
-     "as_of": "1863-07-01",
-     "state": "lost",
-     "scope": "battery",
-     "total": 1,
-     "tier": "inferred",
-     "evidence_ids": [
-      "us-art-corps:0151"
-     ],
-     "cite": {
-      "id": "us-art-corps:0151",
-      "source_id": "OR27-1",
-      "part": 1,
-      "report_id": "OR27-1-R264",
-      "printed_page": 748,
-      "offset": 2616967
-     }
-    },
     {
      "as_of": "1863-07-01",
      "state": "lost",
@@ -509,7 +491,7 @@
      "state": "present",
      "scope": "battery",
      "total": 4,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "us-art-corps:0150"
      ],
@@ -520,6 +502,24 @@
       "report_id": "OR27-1-R264",
       "printed_page": 747,
       "offset": 2613495
+     }
+    },
+    {
+     "as_of": "1863-07-01/1863-07-03",
+     "state": "lost",
+     "scope": "battery",
+     "total": 1,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-corps:0151"
+     ],
+     "cite": {
+      "id": "us-art-corps:0151",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R264",
+      "printed_page": 748,
+      "offset": 2616967
      }
     }
    ]
@@ -552,7 +552,7 @@
       "part": 1,
       "report_id": "OR27-1-R264",
       "printed_page": 747,
-      "offset": 2612799
+      "offset": 2613287
      }
     },
     {
@@ -560,7 +560,7 @@
      "state": "present",
      "scope": "battery",
      "total": 4,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "us-art-corps:0147"
      ],
@@ -749,7 +749,7 @@
      "state": "present",
      "scope": "battery",
      "total": 4,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "us-art-corps:0117"
      ],
@@ -819,7 +819,7 @@
      "state": "present",
      "scope": "battery",
      "total": 6,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "us-art-corps:0106"
      ],
@@ -837,7 +837,7 @@
      "state": "present",
      "scope": "battery",
      "total": 3,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "us-art-corps:0108"
      ],
@@ -924,7 +924,7 @@
      "state": "present",
      "scope": "battery",
      "total": 6,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "us-art-corps:0120"
      ],
@@ -993,7 +993,7 @@
      "state": "present",
      "scope": "battery",
      "total": 4,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "us-art-corps:0298"
      ],
@@ -1011,14 +1011,13 @@
      "state": "present",
      "scope": "battery",
      "total": 6,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "us-art-corps:0299"
      ],
      "cite": {
       "id": "us-art-corps:0299",
       "source_id": "us-art-corps:0001",
-      "printed_page": 204,
       "offset": 472263
      }
     },
@@ -1146,7 +1145,7 @@
      "state": "present",
      "scope": "battery",
      "total": 6,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "us-art-corps:0133"
      ],
@@ -1197,7 +1196,7 @@
      "state": "present",
      "scope": "battery",
      "total": 6,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "us-art-corps:0138"
      ],
@@ -1230,7 +1229,7 @@
      "state": "present",
      "scope": "battery",
      "total": 4,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "us-art-reserve-horse:0155"
      ],
@@ -1255,7 +1254,6 @@
      "cite": {
       "id": "us-art-reserve-horse:0278",
       "source_id": "us-art-reserve-horse:0001",
-      "printed_page": 610,
       "offset": 1325332
      }
     },
@@ -1297,7 +1295,7 @@
      "state": "present",
      "scope": "battery",
      "total": 6,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "us-art-reserve-horse:0159"
      ],
@@ -1354,7 +1352,7 @@
      "state": "present",
      "scope": "battery",
      "total": 6,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "us-art-reserve-horse:0160"
      ],
@@ -1398,7 +1396,7 @@
    "army": "US",
    "level": "battery",
    "table": "batteries",
-   "status": "inferred",
+   "status": "verified",
    "selectable_lines": false,
    "default": "schedule",
    "firing_totals": [
@@ -1410,7 +1408,7 @@
      "state": "present",
      "scope": "battery",
      "total": 6,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "us-art-reserve-horse:0147"
      ],
@@ -1431,7 +1429,7 @@
      "state": "recovered",
      "scope": "battery",
      "total": 4,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "us-art-reserve-horse:0149"
      ],
@@ -1454,7 +1452,7 @@
    "army": "US",
    "level": "battery",
    "table": "batteries",
-   "status": "inferred",
+   "status": "verified",
    "selectable_lines": false,
    "default": "schedule",
    "firing_totals": [
@@ -1466,7 +1464,7 @@
      "state": "present",
      "scope": "battery",
      "total": 6,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "us-art-reserve-horse:0148"
      ],
@@ -1487,7 +1485,7 @@
      "state": "recovered",
      "scope": "battery",
      "total": 4,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "us-art-reserve-horse:0150"
      ],
@@ -1522,7 +1520,7 @@
      "state": "present",
      "scope": "battery",
      "total": 6,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "us-art-reserve-horse:0163"
      ],
@@ -1540,7 +1538,7 @@
      "state": "disabled",
      "scope": "battery",
      "total": 1,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "us-art-reserve-horse:0165"
      ],
@@ -1569,55 +1567,6 @@
       "report_id": "OR27-1-R028",
       "printed_page": 238,
       "offset": 788808
-     }
-    }
-   ]
-  },
-  "cs-1c-res-art-alexander": {
-   "name": "Alexander's battalion",
-   "army": "CS",
-   "level": "artillery_battalion",
-   "table": "formations",
-   "status": "inferred",
-   "selectable_lines": false,
-   "default": "schedule",
-   "firing_totals": [
-    22,
-    26
-   ],
-   "lines": [
-    {
-     "as_of": "1863-07-01/1863-07-03",
-     "state": "engaged",
-     "scope": "battalion",
-     "total": 26,
-     "tier": "inferred",
-     "evidence_ids": [
-      "cs-art-1c:0130"
-     ],
-     "cite": {
-      "id": "cs-art-1c:0130",
-      "source_id": "ALEXANDER-1907",
-      "printed_page": 435,
-      "offset": 1148921
-     }
-    },
-    {
-     "as_of": null,
-     "state": "present",
-     "scope": "battalion",
-     "total": 22,
-     "tier": "inferred",
-     "evidence_ids": [
-      "cs-art-1c:0090"
-     ],
-     "cite": {
-      "id": "cs-art-1c:0090",
-      "source_id": "OR27-2",
-      "part": 2,
-      "report_id": "OR27-2-R428",
-      "printed_page": 355,
-      "offset": 1317263
      }
     }
    ]
@@ -1672,7 +1621,7 @@
      "state": "present",
      "scope": "battalion",
      "total": 16,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "cs-art-2c:0087"
      ],
@@ -1738,7 +1687,7 @@
    "army": "CS",
    "level": "artillery_battalion",
    "table": "formations",
-   "status": "inferred",
+   "status": "verified",
    "selectable_lines": false,
    "default": "schedule",
    "firing_totals": [
@@ -1760,18 +1709,17 @@
      }
     },
     {
-     "as_of": "1863-07-01/1863-07-03",
+     "as_of": "1863-07-02/1863-07-03",
      "state": "present",
      "scope": "battalion",
      "total": 13,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "cs-art-2c:0093"
      ],
      "cite": {
       "id": "cs-art-2c:0093",
       "source_id": "ALEXANDER-1907",
-      "printed_page": 427,
       "offset": 1126631
      }
     },
@@ -1780,7 +1728,7 @@
      "state": "present",
      "scope": "battalion",
      "total": 13,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "cs-art-2c:0089"
      ],
@@ -1800,7 +1748,7 @@
    "army": "CS",
    "level": "artillery_battalion",
    "table": "formations",
-   "status": "inferred",
+   "status": "verified",
    "selectable_lines": false,
    "default": "schedule",
    "firing_totals": [
@@ -1824,9 +1772,9 @@
     {
      "as_of": "1863-07-03",
      "state": "engaged",
-     "scope": "other",
+     "scope": "section",
      "total": 10,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "cs-art-2c:0092"
      ],
@@ -1844,7 +1792,7 @@
      "state": "present",
      "scope": "battalion",
      "total": 16,
-     "tier": "inferred",
+     "tier": "documented",
      "evidence_ids": [
       "cs-art-2c:0086"
      ],
@@ -1877,7 +1825,7 @@
     {
      "as_of": "1863-07-02",
      "state": "engaged",
-     "scope": "other",
+     "scope": "battalion",
      "total": 9,
      "tier": "inferred",
      "evidence_ids": [
@@ -1895,7 +1843,7 @@
     {
      "as_of": "1863-07-02/1863-07-03",
      "state": "present",
-     "scope": "other",
+     "scope": "section",
      "total": 6,
      "tier": "inferred",
      "evidence_ids": [
@@ -1952,15 +1900,15 @@
    "selectable_lines": false,
    "default": "schedule",
    "firing_totals": [
-    17,
-    18
+    18,
+    19
    ],
    "lines": [
     {
      "as_of": "1863-07-01",
-     "state": "engaged",
+     "state": "present",
      "scope": "battalion",
-     "total": 17,
+     "total": 19,
      "tier": "inferred",
      "evidence_ids": [
       "cs-art-3c:0066"
