@@ -19,6 +19,8 @@ def sha(p):
 for e in entries:
     url, lp, want = e.get('source_url'), (e.get('local_path') or '').split(' (')[0].strip(), e.get('sha256')
     if not url or not lp: continue
+    url = url.split()[0]
+    if '/details/' in url: _i = url.rsplit('/', 1)[1]; url = f'https://archive.org/cors/{_i}/{_i}.pdf'
     p = os.path.join(ROOT, lp)
     if os.path.exists(p) and (not want or sha(p) == want): done += 1; continue
     host = url.split('/')[2]
