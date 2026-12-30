@@ -664,3 +664,5 @@ Audit (FIDELITY_AUDIT_E*.md/jsonl, 48 claims read in full): documented sample 22
 - FP10 close-out (DEC-FP10FIX-1): four flagged lines read by a second reader (1 defect, 3 borderline); 3 lines fixed (us-art-corps:0195 as_of 2 July, us-12c:0146 as_of 2-3 July, army-hq:0131 undated).
 - cs-rodes:0044 left (fidelity: Christie/double dagger not declarable under DEC-OCR-NAME); no dataset-wide siblings found.
 - Checker --strict and check_governance fail on baseline in this sandbox (held tmp texts absent); touched ids show no new errors.
+
+- DEC-RECON-STRENGTHS-1 (2026-12-30, reconstruction lane): 296 leaf-unit strengths reconstructed by `tools/bt/oob_reconstruct.py` (plausible-procedural, EG-RECON-STR-1; 3 aggregate proxies inferred, EG-RECON-STR-2; 21 left open, EG-RECON-STR-3), every conflict set carries one choice per alternative, Q01 PASS 3002 to 3005 and FAIL 292 to 289, the table-gap items stay BLOCKED-INPUT by the gate's own rule; Q20 unchanged (141) with the officer obstacle recorded in EG-CAV-09. Search log: register/search_logs/EG-RECON-STR-1.json.

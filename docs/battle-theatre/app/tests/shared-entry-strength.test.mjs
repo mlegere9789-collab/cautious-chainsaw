@@ -33,7 +33,9 @@ test('the product: the members of each printed entry together draw ONE pool shar
     if (a !== 'us-art-reserve-ransom-3usf') assert.ok((Array.isArray(sa.entry_alternatives) && sa.entry_alternatives.length) || (sa.entry_max != null && ua.strength.alternatives.length), 'the entry\'s own figures of the verified table stay on the record (an adopted entry carries them as the unit\'s alternatives)');
     else assert.equal(sa.entry_alternatives, undefined, 'the table holds no strength for Turnbull\'s F and K (a recorded gap): nothing to carry');
   }
-  const loner = by('us-art-reserve-huntington-1nh'); assert.equal(loner.strength.shared_entry, undefined); assert.equal(loner.strength.drawn, 107, 'a battery that is a unit of its own keeps its share');
+  const loner = by('us-art-reserve-huntington-1nh'); assert.equal(loner.strength.shared_entry, undefined); // DEC-RECON-STRENGTHS-1: Huntington's 1st New Hampshire battery has no printed strength; it was drawn at the pool share (107) and is now drawn at the top of its marked reconstruction (the interquartile range of the five battery strengths of its corps, 103 to 104),
+  // the pool share it replaced stays on the record. It is still a unit of its own (no entry), drawn once.
+  assert.equal(loner.strength.kind, 'reconstructed'); assert.equal(L.strengths.get(loner.id).shares_replaced, 107); assert.deepEqual([loner.strength.min, loner.strength.max, loner.strength.drawn], [103, 104, 104], 'a battery that is a unit of its own is drawn once, at the top of its reconstructed range'); assert.equal(loner.strength.tier, 'plausible-procedural');
 });
 
 test('the world draws what the layer says: one soldier per figure, entry members included', () => {

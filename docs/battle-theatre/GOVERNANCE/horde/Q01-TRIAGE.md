@@ -49,9 +49,9 @@ Q01 counts now (`20261230T141054Z-Q01`): PASS 3002, FAIL 292, BLOCKED-INPUT 439,
 | cause | meaning | before | now |
 |---|---|---|---|
 | `table-unverified` | kit unit unverified although its group has an evidence file (the pass left the field open without a gap line) | - | 10 |
-| `table-gap` | kit field is a recorded gap: the pass searched the sources and found no figure (real record gap) | - | 392 |
-| `required-set` | kit unit does not require the figure (groups.json required set omits strength) although the layer draws one | - | 12 |
-| `layer-no-figure` | layer draws the unit with no strength figure (open gap in the layer) | - | 8 |
+| `table-gap` | kit field is a recorded gap: the pass searched the sources and found no figure (real record gap). Since DEC-RECON-STRENGTHS-1 the layer draws a leaf unit of this class with a marked reconstruction (tier plausible-procedural, EG-RECON-STR-1); a reconstruction is never a verified table figure, so the item stays BLOCKED-INPUT | - | 392 |
+| `required-set` | kit unit does not require the figure (groups.json required set omits strength) although the layer draws one (a marked reconstruction since DEC-RECON-STRENGTHS-1, or the pool share) | - | 12 |
+| `layer-no-figure` | layer draws the unit with no strength figure (open gap in the layer: EG-RECON-STR-3 where the reconstruction has too few peers or no battery count) | - | 8 |
 | `layer-procedural-vs-table` | layer carries a plausible-procedural share where the verified table holds a documented figure (layer data to adopt the table) | - | 14 |
 | `strength-conflict-set` | the table holds a conflict set for the unit's strength (alternatives with no default): the layer carries every alternative and draws no documented figure until the owner decides | - | 39 |
 | `layer-printed-vs-table` | a formation carries the PDF's printed single figure (Stone Sentinels, weak) and the table holds Official Records ranges of other bases; the figure feeds the shares of its leaves and is not replaced | - | 9 |
