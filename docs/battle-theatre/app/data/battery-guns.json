@@ -3094,6 +3094,76 @@
    "basis": "INFERRED, not documented: in the verified battery table: one count (10) lies inside the figures of all 2 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-1c:0091, cs-art-1c:0094 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
   },
   {
+   "history": "cs-2c-early-jones",
+   "history_name": "Jones's battalion",
+   "total": 16,
+   "range": [
+    16,
+    16
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "12pdr_howitzer",
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle",
+    "napoleon_12pdr_m1857"
+   ],
+   "guns_printed": "10-pounder Parrotts + 3-inch rifles + Napoleons",
+   "tier": "inferred",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-2c:0087"
+   ],
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     16,
+     16
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-2c:0087",
+    "cs-art-2c:0094"
+   ],
+   "engaged_floor": 12,
+   "composition": [
+    {
+     "count": 2,
+     "type_id": "10pdr_parrott",
+     "type_candidates": [],
+     "printed": "10-pounder Parrotts"
+    },
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "3-inch rifles"
+    },
+    {
+     "count": 8,
+     "type_id": "napoleon_12pdr_m1857",
+     "type_candidates": [],
+     "printed": "Napoleons"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (16) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 12, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-2c:0087 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PRESCENE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
    "history": "cs-2c-johnson-andrews",
    "history_name": "Andrews's battalion",
    "total": 16,
@@ -3343,6 +3413,306 @@
    "basis": "INFERRED, not documented: in the verified battery table: one count (16) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 16, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-2c:0086 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
   },
   {
+   "history": "cs-3c-heth-garnett",
+   "history_name": "Garnett's battalion",
+   "total": 15,
+   "range": [
+    11,
+    15
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "12pdr_howitzer",
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "rifled pieces + Napoleons and howitzers",
+   "tier": "inferred",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-3c:0065",
+    "cs-art-3c:0057"
+   ],
+   "weak_source": false,
+   "dates": {
+    "1863-07-02/1863-07-03": [
+     15,
+     15
+    ],
+    "1863-07-04/1864-01-19": [
+     11,
+     11
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-3c:0063",
+    "cs-art-3c:0065",
+    "cs-art-3c:0057"
+   ],
+   "schedule": {
+    "steps": [
+     {
+      "from_day": 31,
+      "to_day": 32,
+      "count": 15,
+      "keys": [
+       "1863-07-02/1863-07-03"
+      ],
+      "evidence_ids": [
+       "cs-art-3c:0065"
+      ],
+      "tier": "inferred",
+      "from_min": 44640,
+      "basis": "the documented figures of days 31 to 32 (days since 1863-06-01) allow 15 (the top of their common range); held unchanged until the next documented day (inferred)"
+     },
+     {
+      "from_day": 33,
+      "to_day": 232,
+      "count": 11,
+      "keys": [
+       "1863-07-04/1864-01-19"
+      ],
+      "evidence_ids": [
+       "cs-art-3c:0057"
+      ],
+      "tier": "inferred",
+      "from_min": 47520,
+      "basis": "the documented figures of days 33 to 232 (days since 1863-06-01) allow 11 (the top of their common range); held unchanged until the next documented day (inferred)"
+     }
+    ],
+    "transitions": [],
+    "peak": 15,
+    "least": 11,
+    "documented_days": [
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115,
+     116,
+     117,
+     118,
+     119,
+     120,
+     121,
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143,
+     144,
+     145,
+     146,
+     147,
+     148,
+     149,
+     150,
+     151,
+     152,
+     153,
+     154,
+     155,
+     156,
+     157,
+     158,
+     159,
+     160,
+     161,
+     162,
+     163,
+     164,
+     165,
+     166,
+     167,
+     168,
+     169,
+     170,
+     171,
+     172,
+     173,
+     174,
+     175,
+     176,
+     177,
+     178,
+     179,
+     180,
+     181,
+     182,
+     183,
+     184,
+     185,
+     186,
+     187,
+     188,
+     189,
+     190,
+     191,
+     192,
+     193,
+     194,
+     195,
+     196,
+     197,
+     198,
+     199,
+     200,
+     201,
+     202,
+     203,
+     204,
+     205,
+     206,
+     207,
+     208,
+     209,
+     210,
+     211,
+     212,
+     213,
+     214,
+     215,
+     216,
+     217,
+     218,
+     219,
+     220,
+     221,
+     222,
+     223,
+     224,
+     225,
+     226,
+     227,
+     228,
+     229,
+     230,
+     231,
+     232
+    ],
+    "tier": "inferred",
+    "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
+   },
+   "engaged_floor": 9,
+   "composition": null,
+   "basis": "RECONSTRUCTED, not documented: the undated figure of the table \"after Gettysburg\" is placed after the battle (4 July 1863 to 19 January 1864), where the held text puts it (rule RQ-GUN-AFTER, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. RECONSTRUCTED, not documented: the six guns that \"bore no part in these actions\" are a part of the battalion's fifteen of 2 and 3 July (nine rifled pieces and the remaining six), not a second count of the guns present (rule RQ-GUN-PART, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table by date: the count changes on the dates of the figures (15 from day 31, 11 from day 33; days since 1863-06-01); the most drawn at once is 15. The figure is the one the report prints; the evidence line(s) cs-art-3c:0065, cs-art-3c:0057 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-AFTER",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: the undated figure of the table \"after Gettysburg\" is placed after the battle (4 July 1863 to 19 January 1864), where the held text puts it (rule RQ-GUN-AFTER, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    },
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PART",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: the six guns that \"bore no part in these actions\" are a part of the battalion's fifteen of 2 and 3 July (nine rifled pieces and the remaining six), not a second count of the guns present (rule RQ-GUN-PART, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
    "history": "us-11c-art-13ny",
    "history_name": "13th NY",
    "total": 4,
@@ -3508,6 +3878,158 @@
     }
    ],
    "basis": "INFERRED, not documented: in the verified battery table: one count (4 to 6, the top is drawn) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) us-art-corps:0154 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
+  },
+  {
+   "history": "us-11c-art-1ohk",
+   "history_name": "1st OH K",
+   "total": 4,
+   "range": [
+    4,
+    4
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "12pdr_howitzer",
+    "napoleon_12pdr_m1857"
+   ],
+   "guns_printed": "four light 12-pounders",
+   "tier": "inferred",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "us-art-corps:0150"
+   ],
+   "weak_source": false,
+   "dates": {
+    "1863-07-01": [
+     4,
+     4
+    ]
+   },
+   "source_keys": [
+    "OR27-1"
+   ],
+   "evidence_ids": [
+    "us-art-corps:0150"
+   ],
+   "schedule": {
+    "steps": [
+     {
+      "from_day": 30,
+      "to_day": 30,
+      "count": 4,
+      "keys": [
+       "1863-07-01"
+      ],
+      "evidence_ids": [
+       "us-art-corps:0150"
+      ],
+      "tier": "inferred",
+      "from_min": 43200,
+      "basis": "the documented figures of day 30 (days since 1863-06-01) allow 4 (the top of their common range); held unchanged until the next documented day (inferred)"
+     }
+    ],
+    "transitions": [
+     {
+      "as_of": "1863-07-01",
+      "from_min": 43200,
+      "state": "lost",
+      "guns": 1,
+      "scope": "battery",
+      "tier": "inferred",
+      "alt": "A",
+      "evidence_ids": [
+       "us-art-corps:0151"
+      ]
+     },
+     {
+      "as_of": "1863-07-01",
+      "from_min": 43200,
+      "state": "lost",
+      "guns": 1,
+      "scope": "battery",
+      "tier": "documented",
+      "alt": "B",
+      "evidence_ids": [
+       "us-art-corps:0152"
+      ]
+     },
+     {
+      "as_of": "1863-07-01",
+      "from_min": 43200,
+      "state": "lost",
+      "guns": 2,
+      "scope": "battery",
+      "tier": "documented",
+      "alt": "C",
+      "evidence_ids": [
+       "us-art-corps:0153"
+      ]
+     }
+    ],
+    "peak": 4,
+    "least": 4,
+    "documented_days": [
+     30
+    ],
+    "tier": "inferred",
+    "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
+   },
+   "conflict_alternatives": {
+    "default": null,
+    "selectable": true,
+    "agree_on_count": true,
+    "alternatives": [
+     {
+      "id": "A",
+      "as_of": "1863-07-01",
+      "state": "lost",
+      "total": 1,
+      "scope": "battery",
+      "tier": "inferred",
+      "printed": "one gun in the hands of the enemy",
+      "evidence_ids": [
+       "us-art-corps:0151"
+      ]
+     },
+     {
+      "id": "B",
+      "as_of": "1863-07-01",
+      "state": "lost",
+      "total": 1,
+      "scope": "battery",
+      "tier": "documented",
+      "printed": "one light 12-pounder",
+      "evidence_ids": [
+       "us-art-corps:0152"
+      ]
+     },
+     {
+      "id": "C",
+      "as_of": "1863-07-01",
+      "state": "lost",
+      "total": 2,
+      "scope": "battery",
+      "tier": "documented",
+      "printed": "two pieces in the hands of the enemy",
+      "evidence_ids": [
+       "us-art-corps:0153"
+      ]
+     }
+    ]
+   },
+   "composition": [
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "napoleon_12pdr_m1857",
+      "12pdr_howitzer"
+     ],
+     "printed": "four light 12-pounders"
+    }
+   ],
+   "basis": "INFERRED, not documented: in the verified battery table: one count (4) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them); the sources conflict on the wording of the figure (A, B, C) but every alternative states this count. The figure is the one the report prints; the evidence line(s) us-art-corps:0150 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
   },
   {
    "history": "us-12c-art-1nym",
@@ -3941,6 +4463,102 @@
     }
    ],
    "basis": "INFERRED, not documented: in the verified battery table: one count (4 to 6, the top is drawn) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) us-art-corps:0138 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
+  },
+  {
+   "history": "us-6c-art-1ric",
+   "history_name": "1st RI C",
+   "total": 6,
+   "range": [
+    4,
+    6
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [],
+   "guns_printed": "Four pieces + Two pieces, under command of Lieutenant Rich",
+   "tier": "inferred",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "us-art-corps:0317"
+   ],
+   "weak_source": false,
+   "dates": {
+    "1863-06-30/1863-07-09": [
+     4,
+     4
+    ],
+    "1863-07-10": [
+     6,
+     6
+    ]
+   },
+   "source_keys": [
+    "OR27-1"
+   ],
+   "evidence_ids": [
+    "us-art-corps:0317",
+    "us-art-corps:0317"
+   ],
+   "schedule": {
+    "steps": [
+     {
+      "from_day": 29,
+      "to_day": 38,
+      "count": 4,
+      "keys": [
+       "1863-06-30/1863-07-09"
+      ],
+      "evidence_ids": [
+       "us-art-corps:0317"
+      ],
+      "tier": "inferred",
+      "from_min": 41760,
+      "basis": "the documented figures of days 29 to 38 (days since 1863-06-01) allow 4 (the top of their common range); held unchanged until the next documented day (inferred)"
+     },
+     {
+      "from_day": 39,
+      "to_day": 39,
+      "count": 6,
+      "keys": [
+       "1863-07-10"
+      ],
+      "evidence_ids": [
+       "us-art-corps:0317"
+      ],
+      "tier": "inferred",
+      "from_min": 56160,
+      "basis": "the documented figures of day 39 (days since 1863-06-01) allow 6 (the top of their common range); held unchanged until the next documented day (inferred)"
+     }
+    ],
+    "transitions": [],
+    "peak": 6,
+    "least": 4,
+    "documented_days": [
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39
+    ],
+    "tier": "inferred",
+    "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
+   },
+   "composition": null,
+   "basis": "RECONSTRUCTED, not documented: the battery proper is counted apart from its detached section: Waterman (OR27-1-R241, p. 694) prints \"Section under command of Lieutenant Rich attached to General Torbert's brigade\" on 30 June and \"Two pieces, under command of Lieutenant Rich, joined the battery\" on 10 July; on 9 July \"Four pieces moved at 3 a. m.\": the battery proper had four pieces from 30 June to 9 July, six after the section rejoined. The report does not print the battery's establishment (rule RQ-GUN-SECTION, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table by date: the count changes on the dates of the figures (4 from day 29, 6 from day 39; days since 1863-06-01); the most drawn at once is 6. The figure is the one the report prints; the evidence line(s) us-art-corps:0317 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-SECTION",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: the battery proper is counted apart from its detached section: Waterman (OR27-1-R241, p. 694) prints \"Section under command of Lieutenant Rich attached to General Torbert's brigade\" on 30 June and \"Two pieces, under command of Lieutenant Rich, joined the battery\" on 10 July; on 9 July \"Four pieces moved at 3 a. m.\": the battery proper had four pieces from 30 June to 9 July, six after the section rejoined. The report does not print the battery's establishment (rule RQ-GUN-SECTION, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
   },
   {
    "history": "us-art-reserve-huntington-1nh",
@@ -4570,10 +5188,100 @@
     }
    ],
    "basis": "INFERRED, not documented: in the verified battery table: one count (6) lies inside the figures of all 2 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) us-art-reserve-horse:0166, us-art-reserve-horse:0167 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
+  },
+  {
+   "history": "us-cav-art",
+   "history_name": "Horse Artillery",
+   "total": 44,
+   "range": [
+    44,
+    44
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "44 3-inch guns",
+   "tier": "plausible-procedural",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "us-art-reserve-horse:0186"
+   ],
+   "weak_source": false,
+   "dates": {
+    "1863-07-01/1863-07-03": [
+     44,
+     44
+    ]
+   },
+   "source_keys": [
+    "OR27-1"
+   ],
+   "evidence_ids": [
+    "us-art-reserve-horse:0186"
+   ],
+   "composition": [
+    {
+     "count": 44,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "44 3-inch guns"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: the printed total of 44 guns is drawn at the formation; its division among 8 batteries is stated beside it, not drawn: the table prints one total for the Horse Artillery (\"44 3-inch guns\") and the roster holds no battery under it; the eight batteries are those the kit names for it (the batteries of the formation's strength reconstruction, EG-RECON-STR-1) (rule RQ-GUN-FORMATION, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (44) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) us-art-reserve-horse:0186 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-FORMATION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 44 guns is drawn at the formation; its division among 8 batteries is stated beside it, not drawn: the table prints one total for the Horse Artillery (\"44 3-inch guns\") and the roster holds no battery under it; the eight batteries are those the kit names for it (the batteries of the formation's strength reconstruction, EG-RECON-STR-1) (rule RQ-GUN-FORMATION, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "total": 44,
+     "split_by_battery": [
+      {
+       "kit_id": "US.ART.1st_US_E_G",
+       "guns": 6
+      },
+      {
+       "kit_id": "US.ART.1st_US_K",
+       "guns": 6
+      },
+      {
+       "kit_id": "US.ART.2nd_US_A",
+       "guns": 6
+      },
+      {
+       "kit_id": "US.ART.2nd_US_B_L",
+       "guns": 6
+      },
+      {
+       "kit_id": "US.ART.2nd_US_M",
+       "guns": 5
+      },
+      {
+       "kit_id": "US.ART.4th_US_E",
+       "guns": 5
+      },
+      {
+       "kit_id": "US.ART.6th_NY",
+       "guns": 5
+      },
+      {
+       "kit_id": "US.ART.9th_Mich",
+       "guns": 5
+      }
+     ],
+     "split_rule": "even, the remainder to the first (order of the kit ids)"
+    }
+   ]
   }
  ],
  "guns_by_date": {
-  "rows": 34,
+  "rows": 35,
   "basis": "kit/guns_by_date.json (DEC-DELEG-K K7)",
   "scheduled": [
    {
@@ -4587,6 +5295,22 @@
     ],
     "transitions": 0,
     "per_date": false
+   },
+   {
+    "id": "cs-3c-heth-garnett",
+    "name": "Garnett's battalion",
+    "steps": [
+     [
+      31,
+      15
+     ],
+     [
+      33,
+      11
+     ]
+    ],
+    "transitions": 0,
+    "per_date": true
    },
    {
     "id": "us-11c-art-13ny",
@@ -4626,6 +5350,18 @@
      ]
     ],
     "transitions": 0,
+    "per_date": false
+   },
+   {
+    "id": "us-11c-art-1ohk",
+    "name": "1st OH K",
+    "steps": [
+     [
+      30,
+      4
+     ]
+    ],
+    "transitions": 3,
     "per_date": false
    },
    {
@@ -4725,6 +5461,22 @@
     "per_date": false
    },
    {
+    "id": "us-6c-art-1ric",
+    "name": "1st RI C",
+    "steps": [
+     [
+      29,
+      4
+     ],
+     [
+      39,
+      6
+     ]
+    ],
+    "transitions": 0,
+    "per_date": true
+   },
+   {
     "id": "us-art-reserve-mcgilvery-pac",
     "name": "PA C",
     "steps": [
@@ -4795,6 +5547,12 @@
   ],
   "single_count": [
    {
+    "id": "cs-2c-early-jones",
+    "name": "Jones's battalion",
+    "count": 16,
+    "reason": "kit/guns_by_date.json lists the battery, but its present figures agree on one count (16) once the guns engaged are read as a part of the guns present (the day-level schedule has no dated present figure: no dated figure in the states present): it is drawn with that count for the whole battle, no schedule is needed"
+   },
+   {
     "id": "cs-2c-res-art-1vaartbn",
     "name": "1st VA Artillery Bn",
     "count": 20,
@@ -4814,56 +5572,6 @@
    }
   ],
   "alternatives": [
-   {
-    "id": "cs-3c-heth-garnett",
-    "name": "Garnett's battalion",
-    "default": null,
-    "selectable": true,
-    "agree_on_count": false,
-    "firing_totals": [
-     6,
-     11,
-     15
-    ],
-    "alternatives": [
-     {
-      "id": "cs-art-3c:0064",
-      "as_of": "1863-07-02/1863-07-03",
-      "state": "present",
-      "total": 6,
-      "scope": "other",
-      "tier": "inferred",
-      "printed": "four Napoleons + two howitzers",
-      "evidence_ids": [
-       "cs-art-3c:0064"
-      ]
-     },
-     {
-      "id": "cs-art-3c:0057",
-      "as_of": null,
-      "state": "present",
-      "total": 11,
-      "scope": "battalion",
-      "tier": "documented",
-      "printed": "10-pounder Parrotts + 3-inch rifles + Napoleons + 12-pounder howitzers",
-      "evidence_ids": [
-       "cs-art-3c:0057"
-      ]
-     },
-     {
-      "id": "cs-art-3c:0065",
-      "as_of": "1863-07-02/1863-07-03",
-      "state": "present",
-      "total": 15,
-      "scope": "battalion",
-      "tier": "inferred",
-      "printed": "rifled pieces + Napoleons and howitzers",
-      "evidence_ids": [
-       "cs-art-3c:0065"
-      ]
-     }
-    ]
-   },
    {
     "id": "us-11c-art-1ohi",
     "name": "1st OH I",
@@ -4905,8 +5613,10 @@
     "name": "1st OH K",
     "default": null,
     "selectable": true,
-    "agree_on_count": false,
-    "firing_totals": [],
+    "agree_on_count": true,
+    "firing_totals": [
+     4
+    ],
     "alternatives": [
      {
       "id": "A",
@@ -5113,14 +5823,6 @@
     "reason": "a formation or battery of the roster that the layer does not draw guns for (not a leaf battery)"
    },
    {
-    "id": "cs-2c-early-jones",
-    "reason": "no count lies inside every documented figure of day 4 (1863-06-01 + 4 days): undated 16; 1863-06-05 13"
-   },
-   {
-    "id": "cs-3c-heth-garnett",
-    "reason": "the figures of the guns present disagree (6: dated 1863-07-02/1863-07-03, inferred; 11: undated, documented; 15: dated 1863-07-02/1863-07-03, inferred): every position is carried, selectable, with no default (the layer draws no guns until one is selected)"
-   },
-   {
     "id": "CS.ART.1st_Richmond_Howitzers",
     "reason": "not a unit of the roster (history/units.json): the verified table holds the row but the order of battle has no such battery"
    },
@@ -5143,10 +5845,6 @@
    {
     "id": "CS.ART.Pee_Dee",
     "reason": "not a unit of the roster (history/units.json): the verified table holds the row but the order of battle has no such battery"
-   },
-   {
-    "id": "us-11c-art-1ohk",
-    "reason": "the sources conflict on the count (no alternative states a firing count): every alternative is carried, selectable, with no default (the layer draws no guns until one is selected)"
    },
    {
     "id": "us-11c-art-4usg",

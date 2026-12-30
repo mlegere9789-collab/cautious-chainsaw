@@ -56,8 +56,8 @@ class Reconstructed(unittest.TestCase):
         self.assertEqual(d, W)
 
     def test_open_conflicts_stay_open(self):
-        """The two one-position conflicts are not closed by the reconstruction (no second position was found)."""
-        self.assertEqual(len(W['artillery']['pieces']['14pdr_james_rifle']['conflicts'][0]['positions']), 1)
+        """The class reconstruction (RQ-WPN) closes neither conflict. Since DEC-RECON-Q14-2 the James conflict carries the second PRINTED wording (OR27-3 p. 259 "brass"; tests/governance/test_recon_q14_guns.py); Spencer has no second position in the held texts."""
+        self.assertEqual([p['value'] for p in W['artillery']['pieces']['14pdr_james_rifle']['conflicts'][0]['positions']], ['bronze', 'brass'])
         c = [c for c in W['weapons']['spencer_repeater']['conflicts'] if c['id'] == 'CONF-SPENCER-RATE'][0]
         self.assertEqual(len(c['positions']), 1)
 

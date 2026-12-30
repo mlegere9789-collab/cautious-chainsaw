@@ -8,7 +8,7 @@
   "NOT-RUN": 1,
   "PASS": 2029
  },
- "finished_utc": "2026-12-30T20:27:49Z",
+ "finished_utc": "2026-12-30T20:43:22Z",
  "gate": "Q06",
  "incomplete_reasons": [
   "1 item(s) NOT-RUN or BLOCKED-INPUT",
@@ -19,7 +19,7 @@
   "docs/battle-theatre/GOVERNANCE/conflicts_structured.json": "8dda5d91e0021309e1261e62a7a020b2f5b5d6645745dec8663f1710620f70da",
   "docs/battle-theatre/app/data/anim3d/drill-timing.json": "0bc720c8a29647e3ea4dd0fa5a7deaa21bcd3b90c85a52a1c94a5f9c0de11c7d",
   "docs/battle-theatre/app/data/anim3d/gait-sources.json": "52b1d4dda93ba59087f5525dee5f99385a8744ed91d0482e38585e2df6cdac32",
-  "docs/battle-theatre/app/data/battery-guns.json": "9de44aae29425c6ec66bb3400929be7faaf10cf800c81052cf71a3eaea642273",
+  "docs/battle-theatre/app/data/battery-guns.json": "bd61fb70c4495a660d360c4a7768be65f2699e30a0883cd97a955ee2e42a5e98",
   "docs/battle-theatre/app/data/casualty-sources.json": "6e43c25fedc4224f8f6755a60ee6c00946ee11623c1f47c5bd04941b48bafa3e",
   "docs/battle-theatre/app/data/claim-dispositions.json": "1fcacb5fe606c26548be2aaf20898064a8095b39432f1050defaa51a6b8bf0c7",
   "docs/battle-theatre/app/data/conflict-defaults.json": "86e770ec27cff644aed52b9725312b1aa090e7b050c9581b33e57cdc4f5133dc",
@@ -76,7 +76,7 @@
   "docs/battle-theatre/history/units.json": "d16877fec69ee0870106caf2c1d548b4c5b2922c2401d14ddfcb3495de92da52",
   "docs/battle-theatre/kit/artillery_batteries.json": "5b4edcd212a6622b539b3cab82cb3612a2aab4233dee45d14aa9dd7524a6f988",
   "docs/battle-theatre/kit/cavalry_units.json": "aa669ff3916e058347703b53c03f268ddd07ce93680f5adf7d5a3006a2012149",
-  "docs/battle-theatre/kit/kit_specs.json": "3465313b0dcc46a72832cc4b56af7c205ba555126aa3fbed104968a0584b1c8a",
+  "docs/battle-theatre/kit/kit_specs.json": "7cd5ca92a06d67690c2c5917b6bc407e544eed1fbad91ac9071f33d89aee55ac",
   "docs/battle-theatre/kit/weapons.json": "534b95f51d4dbd3b1a56395ceac62d865136a02537ce4f5f7cf49f0e4c1aab07",
   "docs/battle-theatre/render/prototype/data/height.bin": "a0a00ba55b5de6f4ed58f4751f852a4986884a6ce131b9e1f6c15694f7dd8eba",
   "docs/battle-theatre/render/prototype/data/terrain.json": "44dbd99b816541bcee6e1f69f9155c22dcf3ae3c3057df3cad52ac545a779c15",
@@ -86,9 +86,9 @@
   "docs/battle-theatre/sim/": "6cadca08a0846f5bf53301fe6034716cb893986d96ceb97f3d17abf2c64ad1fe",
   "docs/battle-theatre/sim/loss_solver.mjs": "7adb19c2c926c501831fd98f2484907dd286c460928b665a88f96a7153500a51",
   "docs/battle-theatre/sim/rng.mjs": "f233b49b7f9028851f5d39afba2fa2a8d8d2606962c6b4328537a9ba854fee4b",
-  "docs/battle-theatre/structures/structures.json": "3d306966ffa6cd5585cd0687f0e165cc7154eadeb635d998bae63ce052388033",
-  "docs/battle-theatre/structures/works_stages.json": "eda030a1c0e611098f0ca4a4e233ffa2f2cefd506e2063ae9a30927582cccebb",
-  "tmp/q456-cache/f30afffc668be5ae2c9c/b0000.json": "915764dfa97f8296992b753df2e61fdebca4959cb831da934d3c185047554ab9",
+  "docs/battle-theatre/structures/structures.json": "441fa87801c76c6c403502fed102020c469d3949d7afdcd2970821cdec9bb7f3",
+  "docs/battle-theatre/structures/works_stages.json": "3bfec6b50d258d39311a37d26228d077642858d467a21d29fcfafe761a598a49",
+  "tmp/q456-cache/1c206f6f6d9dd6734c34/b0000.json": "915764dfa97f8296992b753df2e61fdebca4959cb831da934d3c185047554ab9",
   "tools/bt/gates/q06_path.mjs": "bdfd04e6da44a38d5605065f60a3c51afa536b404e5c14125f2820e373f027bd",
   "tools/bt/gates/q456_lib.mjs": "b52f2c3cb996c82b5a53c9471139b6d6fe29ca7ac11b4c9cbe223c49110cf94f"
  },
@@ -118,10 +118,10 @@
    "sha256": "52b1d4dda93ba59087f5525dee5f99385a8744ed91d0482e38585e2df6cdac32"
   },
   {
-   "bytes": 128621,
+   "bytes": 147158,
    "path": "docs/battle-theatre/app/data/battery-guns.json",
    "role": "data",
-   "sha256": "9de44aae29425c6ec66bb3400929be7faaf10cf800c81052cf71a3eaea642273"
+   "sha256": "bd61fb70c4495a660d360c4a7768be65f2699e30a0883cd97a955ee2e42a5e98"
   },
   {
    "bytes": 5988,
@@ -461,10 +461,10 @@
    "sha256": "aa669ff3916e058347703b53c03f268ddd07ce93680f5adf7d5a3006a2012149"
   },
   {
-   "bytes": 711304,
+   "bytes": 717525,
    "path": "docs/battle-theatre/kit/kit_specs.json",
    "role": "data",
-   "sha256": "3465313b0dcc46a72832cc4b56af7c205ba555126aa3fbed104968a0584b1c8a"
+   "sha256": "7cd5ca92a06d67690c2c5917b6bc407e544eed1fbad91ac9071f33d89aee55ac"
   },
   {
    "bytes": 218606,
@@ -523,20 +523,20 @@
    "sha256": "f233b49b7f9028851f5d39afba2fa2a8d8d2606962c6b4328537a9ba854fee4b"
   },
   {
-   "bytes": 175994,
+   "bytes": 176734,
    "path": "docs/battle-theatre/structures/structures.json",
    "role": "data",
-   "sha256": "3d306966ffa6cd5585cd0687f0e165cc7154eadeb635d998bae63ce052388033"
+   "sha256": "441fa87801c76c6c403502fed102020c469d3949d7afdcd2970821cdec9bb7f3"
   },
   {
-   "bytes": 29887,
+   "bytes": 29958,
    "path": "docs/battle-theatre/structures/works_stages.json",
    "role": "data",
-   "sha256": "eda030a1c0e611098f0ca4a4e233ffa2f2cefd506e2063ae9a30927582cccebb"
+   "sha256": "3bfec6b50d258d39311a37d26228d077642858d467a21d29fcfafe761a598a49"
   },
   {
    "bytes": 8645,
-   "path": "tmp/q456-cache/f30afffc668be5ae2c9c/b0000.json",
+   "path": "tmp/q456-cache/1c206f6f6d9dd6734c34/b0000.json",
    "role": "data",
    "sha256": "915764dfa97f8296992b753df2e61fdebca4959cb831da934d3c185047554ab9"
   },
@@ -118294,7 +118294,7 @@
   "Q06.3: a path for every leaf unit the layer does not draw (history/undrawn: the four group files hold the research; they are merged into the layer build by their owner) and for the units it shows only at the edge of the ground; each is FAIL here and LINKED-ACTIVE at sub-requirement level only with an L3 register entry"
  ],
  "renderer_class": "node",
- "run_id": "20261230T202730Z-Q06",
+ "run_id": "20261230T204304Z-Q06",
  "runnable_here": true,
  "scenario_set": {
   "count": 2,
@@ -118726,7 +118726,7 @@
   "id": "default"
  },
  "schema": "bt-gate-result/1",
- "started_utc": "2026-12-30T20:27:30Z",
+ "started_utc": "2026-12-30T20:43:04Z",
  "thresholds": [
   {
    "decision": "DD-G01",
