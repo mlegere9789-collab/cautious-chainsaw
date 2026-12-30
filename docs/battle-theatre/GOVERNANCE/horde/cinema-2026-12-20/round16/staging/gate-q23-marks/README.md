@@ -1,0 +1,9 @@
+# Step 7.96: Q23.8 `units-map-marker` tests the marks (2026-12-30, DEC-CIN16-FREEZE-7)
+
+Implements proposal 1 of `../../PROPOSALS-GATE.md`. **It changes a gate's test**, so it is staged for the integrator's or the owner's call; nothing is applied to the real tree.
+
+* `gate.diff` (`patch -p1`; `apply_patch.py` is dry-run by default, idempotent, `manifest.json` = hashes after the patch): `tools/bt/gates/q23_marking.py`, `tools/bt/gates/q23_app.mjs`, `tests/governance/gates/test_q23.py`, `test_q23_app.py`.
+* The item `Q23/Q23.8/units-map-marker` is PASS only when, for the N open-gap units the layer does not draw: the gap tray is drawn and counts N; the app child's holding strip (`holdingUnits` + `holdingHtml` of `app/src/ui/holding-strip.mjs`, built from the layer) lists N units, the markup has a `data-gap-unit` mark for each, the ids are the same units, none carries a coordinate, and each names an open register entry that has a file. Anything else is FAIL ("... have no map marker: <what is missing>"); a missing report of the strip is FAIL.
+* The literal rule of the old test is its own item `units-no-coordinate-in-overlay` (PASS while `overlay.mjs` draws a mark only for a unit present on the stage; FAIL for an overlay that draws absent units, which would need a coordinate no source gives).
+* Negative controls: `test_q23.py` (clean pass; tray not drawn; tray count differs; strip empty; markup without the unit; another unit; a unit with no mark; no register entry; a closed entry; a strip problem; no strip reported; an overlay that draws absent units) and `test_q23_app.py` (the real strip marks the one open-gap stand-in unit; a strip that lists none; markup without the unit; a mark carrying a coordinate).
+* Not decided here (Law cl. 6, PENDING OWNER): whether a mark in the strip satisfies PDF B.2 "map marker"; the item's evidence says so.

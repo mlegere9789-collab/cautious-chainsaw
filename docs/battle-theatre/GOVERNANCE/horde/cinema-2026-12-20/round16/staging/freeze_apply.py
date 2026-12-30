@@ -16,6 +16,8 @@ Order and why (conflicts found in the rehearsal are in FREEZE-REHEARSAL.md):
   6 road-conflicts          the data of DEC-CIN16-ROADS-1, -2, -3 (engine round, DEC-CIN16-ENGINE-1): the four ledger rows (Pendleton OR27-2-R428 p. 349, Brown OR27-2-R468 pp. 456-458) in positions_D.jsonl, `road_conflicts` and two
                             `approach_exclude` rows in claim-curation.json, `own_route_formations` and `nearest_formation_corroborated` in sibling-review.json, the for_owner row of Jones in approach-review.json.  After 5 (both edit
                             sibling-review.json, each its own key); before 8 (placement-claims.json, claim-dispositions.json and the sibling records are rebuilt from them).
+  6.5 procedural-statements  Q02.5 `data.placement_claims` (2026-12-30): the three plausible-procedural readings of the road conflicts carry `procedural` (generator, seed, distribution, documented_context, substitute) and `register` (EG-0947): step 6 writes them into claim-curation.json
+                            (its staged data), this step checks that and makes build-claim-placement.mjs pass the two keys through to placement-claims.json.  After 6, before 8 (the builder rewrites placement-claims.json).  KEYED (the builder).
   7 tests                   the literal counts the newly drawn units change (sibling, history, cinema12-reconstruction, scenario-defaults, daypos, ledgerE tests), tests/cinema16-roads.test.mjs and tests/cinema16-road-conflicts-data.test.mjs.
   7.5 register-links        R16-2 (Q23.8) and R16-Q19.3: code.diff (builders, history layer, gate adapter and gate library), the 47 register entries EG-D16-* and EG-VEG-G*, the register links of the open-gap data, the recorded relations of the sources of the new rows
                             (tools/bt/gates/lib/source_relations.json), conflict-defaults.json and kit_specs.json rebuilt.  Before 8: structures3d.json, claim-dispositions.json and placement-claims.json carry hashes of what it writes.
@@ -34,6 +36,8 @@ Order and why (conflicts found in the rehearsal are in FREEZE-REHEARSAL.md):
   7.95 visual-cannonade     the seventh visual patch (DEC-CIN16-VISUAL-14; "7.95" so that it sorts after 7.9 in the numeric order of this script): the Great Cannonade of 3 July played from the words of the reports (26 windows for 13 batteries, the pieces a report names,
                             the signal one_pm / two_pm and the Union end own / hunt selectable, none the default).  Touches a KEYED data file (app/data/gun-fire-record.json, rebuilt by tools/bt/build_gun_record.py from tools/bt/gun_fire_windows.py) and app/src (history/real.mjs,
                             fire-windows.mjs, stage.mjs, crowd/anim.mjs, crowd/gun-scene.mjs, ui/gun-cue.mjs (new), ui/card.mjs) and tests; after 7.9, no file shared with 7.7 to 7.9; changes the behaviour-cache key like every src and data edit of the freeze.  Before 8 (the derived builders read the record).
+  7.96 gate-q23-marks       Q23.8 `units-map-marker` (2026-12-30, PROPOSALS-GATE.md proposal 1): the item tests the marks of the open-gap units that have no place (gap tray and holding strip), not the source text of overlay.mjs; the literal rule is kept as its own item.
+                            tools/bt/gates (q23_marking.py, q23_app.mjs) and their tests only: no app code, no data, not keyed.  CHANGES A GATE'S TEST: staged for the integrator's or the owner's call; apply last of the code steps, nothing reads it.
     (not in this script, not ready: R16-5 reconstructions, the Q05.5 register entries: FREEZE-REHEARSAL.md section 5; the R16-2 links are step 7.5 since 2026-12-24, the road conflicts step 6)
   8 derived                 the node builders of DERIVED, in that order (see the comment above it), then the checks of section 3 of FREEZE-REHEARSAL.md.
 """
@@ -72,6 +76,7 @@ def steps(root):
         (4, 'schedule-rows (data, code, checker)', py + [b('schedule-rows', 'apply_patch.py'), '--root', root, '--code', '--checker'], [], HERE),
         (5, 'routes (review rows, curation reason, rule and audit-text patches)', py + [b('routes', 'apply_patch.py'), '--root', root], [], HERE),
         (6, 'road-conflicts (ledger rows, road_conflicts, own_route_formations)', py + [b('road-conflicts', 'apply_patch.py'), '--root', root], [], HERE),
+        (6.5, 'procedural-statements (Q02.5: the procedural block and the register id of the three plausible-procedural road readings; the builder passes them through)', py + [b('procedural-statements', 'apply_patch.py'), '--root', root], [], HERE),
         (7, 'tests (literal counts, cinema16-roads, cinema16-road-conflicts-data)', py + [b('tests', 'apply_tests.py'), '--root', root], [], HERE),
         (7.5, 'register-links (R16-2 register links, Q19.3 relations; code.diff, entries, data)', py + [b('register-links', 'apply_links.py'), '--root', root], [], HERE),
         (7.6, 'routes ledger rows: read-only check against the held texts', py + [b('routes', 'ledger_rows.py'), '--root', root, '--check'], 'readonly', HERE),
@@ -79,6 +84,7 @@ def steps(root):
         (7.8, 'visual-d7-smoke (the documented fires at their own places, not at the world origin: code, one doc line, test)', py + [b('visual-d7-smoke', 'apply_patch.py'), '--root', root], [], HERE),
         (7.9, 'visual-battle-smoke (the effects are fed the fire of every animator, also those built after the seek replay: code, contract text, test)', py + [b('visual-battle-smoke', 'apply_patch.py'), '--root', root], [], HERE),
         (7.95, 'visual-cannonade (the Great Cannonade of 3 July from the words of the reports: the record\'s windows and conflicts, the pieces a window names, the window builder, tests)', py + [b('visual-cannonade', 'apply_patch.py'), '--root', root], [], HERE),
+        (7.96, 'gate-q23-marks (Q23.8 units-map-marker tests the marks: gap tray and holding strip; gate code and tests only)', py + [b('gate-q23-marks', 'apply_patch.py'), '--root', root], [], HERE),
     ] + [(8, 'derived: ' + t, ([sys.executable, '-I'] if t.endswith('.py') else ['node']) + [os.path.join(root, 'docs', 'battle-theatre', 'app', 'tools', t)], None, root) for t in DERIVED]
 
 

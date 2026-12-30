@@ -1,0 +1,173 @@
+diff --git a/tests/governance/gates/test_q23.py b/tests/governance/gates/test_q23.py
+index e4d0d774..3fffc9c3 100644
+--- a/tests/governance/gates/test_q23.py
++++ b/tests/governance/gates/test_q23.py
+@@ -292,6 +292,49 @@ class Q23(unittest.TestCase):
+         W.layer(w)['classes']['layer.units'].append(W.rec('unit:u3', 'open gap', ['SRC-A'], register_ids=['EG-0001'], extra={'drawn': False}))
+         self.fails(self.go(w), 'have no map marker', 'Q23/Q23.8/units-map-marker')
+ 
++    # Q23.8 `units-map-marker` tests the MARKS (PROPOSALS-GATE.md proposal 1): the gap tray and the holding strip, not the source text of overlay.mjs.
++    def marked_world(self, **edit):
++        """A world with one open-gap unit that is not drawn, whose mark the app child reports: tray drawn and counting one, the strip listing it with an open register entry."""
++        w = self.w()
++        W.layer(w)['classes']['layer.units'].append(W.rec('unit:u3', 'open gap', ['SRC-A'], register_ids=['EG-0001'], extra={'drawn': False}))
++        a = w['fixture/app_result.json']
++        a['overlay_gaps'] = {'units_without_place': 1, 'works_without_place': 0, 'tray_drawn': True, 'text': 'Open gap: 1 units', 'problems': []}
++        a['holding_strip'] = {'strip_units': 1, 'markup_units': 1, 'expected_units': 1, 'ids': ['u3'], 'register': {'u3': 'EG-0001'}, 'unit_without_mark': [], 'register_not_in_markup': [], 'label': 'Position not documented', 'problems': []}
++        for k, v in edit.items():
++            a['holding_strip' if k.startswith('strip_') else 'overlay_gaps'][k.replace('strip_', '', 1) if k.startswith('strip_') else k] = v
++        return w
++
++    def test_units_with_a_mark_in_the_tray_and_the_strip_pass_and_the_literal_rule_is_its_own_item(self):
++        rec = self.go(self.marked_world())
++        items = fx.items_by_id(rec)
++        self.assertEqual(items['Q23/Q23.8/units-map-marker']['result'], 'PASS', items['Q23/Q23.8/units-map-marker']['reason'])
++        self.assertEqual(items['Q23/Q23.8/units-no-coordinate-in-overlay']['result'], 'PASS')
++        self.assertEqual(rec['counts']['FAIL'], 0)
++
++    def test_the_overlay_that_draws_a_mark_for_an_absent_unit_fails_its_own_item_not_the_marks_item(self):
++        w = self.marked_world()
++        w[BT + 'app/src/overlay.mjs'] = "// marks\nconst S = TIER_STYLE[tier]; // single source flag shown\nexport class O { draw(tMin, opts) { for (const individual of []) {} } ring(c, i) {} }\n"
++        rec = self.go(w)
++        self.fails(rec, 'needs a world coordinate', 'Q23/Q23.8/units-no-coordinate-in-overlay')
++        self.assertEqual(fx.items_by_id(rec)['Q23/Q23.8/units-map-marker']['result'], 'PASS')
++
++    def test_marks_negative_controls(self):
++        for what, edit in (('tray not drawn', {'tray_drawn': False}), ('tray counts another number', {'units_without_place': 2}), ('strip lists none', {'strip_strip_units': 0}),
++                           ('strip markup lacks the unit', {'strip_markup_units': 0}), ('another unit in the strip', {'strip_ids': ['u9']}), ('a unit with no mark', {'strip_unit_without_mark': ['u3']}),
++                           ('the unit has no register entry in its mark', {'strip_register': {'u3': None}}), ('its register entry is not an open entry', {'strip_register': {'u3': 'EG-9999'}}),
++                           ('the strip reports a problem', {'strip_problems': ['a mark of the strip carries a coordinate']})):
++            if what == 'strip lists none':
++                w = self.marked_world(); w['fixture/app_result.json']['holding_strip']['strip_units'] = 0
++            else:
++                w = self.marked_world(**edit)
++            with self.subTest(what):
++                self.fails(self.go(w), 'have no map marker', 'Q23/Q23.8/units-map-marker')
++
++    def test_a_missing_strip_in_the_app_result_is_a_fail_never_a_pass(self):
++        w = self.marked_world()
++        del w['fixture/app_result.json']['holding_strip']
++        self.fails(self.go(w), 'did not report the holding strip', 'Q23/Q23.8/units-map-marker')
++
+     # ------------------------------------------------------------------------------------------ missing input is never a pass
+     def test_missing_app_result_means_the_app_code_did_not_run_and_is_never_a_pass(self):
+         w = self.w()
+diff --git a/tests/governance/gates/test_q23_app.py b/tests/governance/gates/test_q23_app.py
+index cdf8cb54..f21a071b 100644
+--- a/tests/governance/gates/test_q23_app.py
++++ b/tests/governance/gates/test_q23_app.py
+@@ -132,6 +132,33 @@ class Q23App(unittest.TestCase):
+         self.assertIn('1 work ', oo['tray_text'])
+         self.assertNotIn('1 works', oo['tray_text'])      # one work: the singular, not "1 works"
+ 
++    # Q23.8 `units-map-marker` reads the marks of the open-gap units that have no place: the holding strip (DEC-Q23-UNPLACED) and the gap tray, run on the real code
++    def test_the_holding_strip_marks_every_open_gap_unit_that_is_not_drawn(self):
++        self.reset()
++        hs = self.run_child()['holding_strip']
++        self.assertEqual(hs['problems'], [], hs['problems'])
++        self.assertEqual((hs['strip_units'], hs['markup_units'], hs['expected_units'], hs['ids']), (1, 1, 1, ['u-gap']))
++        self.assertEqual(self.run_child()['overlay_gaps']['units_without_place'], 1)
++
++    def test_a_strip_that_lists_no_unit_is_reported(self):
++        self.reset()
++        self.edit('ui/holding-strip.mjs', "export const isUnplaced = u => !!u && u.tier === 'open gap' && !u.drawn;", "export const isUnplaced = u => false;")
++        hs = self.run_child()['holding_strip']
++        self.assertTrue(any('strip lists 0 units' in x for x in hs['problems']), hs['problems'])
++        self.assertTrue(any('no mark in the strip markup' in x for x in hs['problems']), hs['problems'])
++
++    def test_a_strip_whose_markup_has_no_mark_for_a_unit_is_reported(self):
++        self.reset()
++        self.edit('ui/holding-strip.mjs', 'data-gap-unit=', 'data-other=')
++        hs = self.run_child()['holding_strip']
++        self.assertEqual(hs['markup_units'], 0)
++        self.assertTrue(any('no mark in the strip markup' in x for x in hs['problems']), hs['problems'])
++
++    def test_a_strip_mark_with_a_coordinate_is_reported(self):
++        self.reset()
++        self.edit('ui/holding-strip.mjs', "side: u.side, register: u.register || null })", "side: u.side, register: u.register || null, x: 1 })")
++        self.assertTrue(any('coordinate' in x for x in self.run_child()['holding_strip']['problems']))
++
+     def test_a_work_with_no_place_is_a_problem_when_the_overlay_draws_no_tray(self):
+         # DEC-REGRESS-5 (2026-12-24): since the software-GL review the overlay also keeps the gaps it drew (`_trayGaps`) so the caller can repaint the tray last; the mutation removes the whole call
+         self.edit('overlay.mjs', 'if (this.show && opts.gaps && (opts.gaps.units > 0 || opts.gaps.works > 0)) { this.drawGapTray(c, opts.gaps); this._trayGaps = opts.gaps; }', '')
+diff --git a/tools/bt/gates/q23_app.mjs b/tools/bt/gates/q23_app.mjs
+index c386b680..65e6a27a 100644
+--- a/tools/bt/gates/q23_app.mjs
++++ b/tools/bt/gates/q23_app.mjs
+@@ -256,6 +256,21 @@ await guard('overlay_gaps', async () => {
+   }
+   return { units_without_place: nUnits, works_without_place: nWorks, tray_drawn: !!ov.gapTray, text: txt.slice(0, 200), problems };
+ });
++// The marks of the open-gap units that have no place (Q23.8 `units-map-marker`, PROPOSALS-GATE.md proposal 1): the holding strip draws one mark per such unit, with the open-gap glyph, the unit's name and the link to its register entry, at no
++// coordinate (DEC-Q23-UNPLACED, EG-UI-0001). This reads the strip's own list and its own markup, built from the layer the gate reads, and reports what is there: the count, the ids, and for each unit whether its mark is in the markup
++// and whether its register entry is a link there. The Python side compares them with the open-gap units the layer does not draw and with the open register entries; a unit with no mark, a count that differs or a unit with no entry is a FAIL.
++await guard('holding_strip', async () => {
++  if (!layerUnits) return { skipped: 'no layer (--no-layer)' };
++  const H = await imp('src/ui/holding-strip.mjs'), problems = [];
++  const expect = layerUnits.filter(u => u.tier === 'open gap' && !u.drawn), units = H.holdingUnits({ units: layerUnits }), html = H.holdingHtml(units);
++  const inHtml = new Set([...html.matchAll(/data-gap-unit="([^"]*)"/g)].map(m => m[1]));
++  const noMark = expect.filter(u => !inHtml.has(u.id)).map(u => u.id), noLink = units.filter(u => u.register && !html.includes('>' + u.register + '<') && !html.includes(u.register)).map(u => u.id);
++  if (units.length !== expect.length) problems.push('the strip lists ' + units.length + ' units, the layer has ' + expect.length + ' open-gap units that are not drawn');
++  if (noMark.length) problems.push(noMark.length + ' open-gap units have no mark in the strip markup (first: ' + noMark[0] + ')');
++  if (units.some(u => 'x' in u || 'z' in u || 'cx' in u || 'cz' in u || 'lat' in u || 'lon' in u)) problems.push('a mark of the strip carries a coordinate');
++  return { strip_units: units.length, markup_units: inHtml.size, expected_units: expect.length, ids: units.map(u => u.id), register: Object.fromEntries(units.map(u => [u.id, u.register || null])), unit_without_mark: noMark, register_not_in_markup: noLink,
++           label: H.HOLDING_LABEL, not_the_field: H.HOLDING_NOT_FIELD, problems };
++});
+ // ---------------------------------------------------------------- weather, effects, animation clips and hospital sites: the About panel's marks (Q23.3)
+ await guard('scene_marks', async () => {
+   const sm = await imp('src/ui/scene-marks.mjs'), J = f => JSON.parse(fs.readFileSync(path.join(APP, f), 'utf8')), problems = [];
+diff --git a/tools/bt/gates/q23_marking.py b/tools/bt/gates/q23_marking.py
+index 97c31d85..6fad121b 100644
+--- a/tools/bt/gates/q23_marking.py
++++ b/tools/bt/gates/q23_marking.py
+@@ -373,7 +373,9 @@ def gaps(env, rec, sc, app, cc, reg_open_files, reg_idx=()):
+         ev = {'class': cid, 'open_gaps': len(g), 'without_register_entry': len(bad), 'first': pq.first_n([i for i, _ in bad]), 'marker_class_in_TIER_STYLE': marker}
+         rec.item('Q23/Q23.8/%s' % cid, 'FAIL' if (bad or miss_style) else 'PASS', ('%d of %d open gaps have no usable register entry' % (len(bad), len(g))) if bad else ('TIER_STYLE has no marker class for an open gap' if miss_style else
+                  'every open gap of the class has an open register entry and the product has the gap marker class'), ev, check='Q23.8')
+-    # units that are not drawn have no map marker: the overlay draws only the units that are present on the stage
++    # Open-gap units that the layer does not draw have no place at any time (EG-UI-0001), so a mark at a world coordinate would be an invented position (Law cl. 4). Their mark is the holding strip's (DEC-Q23-UNPLACED); the item tests
++    # THE MARKS (PROPOSALS-GATE.md proposal 1), in the same item and with the same FAIL condition: a gap unit with no visible mark, a count that differs, a unit with no open register entry, or a gap tray that does not say the number.
++    # The literal rule of the old test is kept as its own item below ("no unplaced unit has a coordinate in the overlay").
+     uc = sc.by_source_class('layer.units')
+     ms = sc.members(uc) if uc else None
+     op = os.path.join(env.bt, 'app', 'src', 'overlay.mjs')
+@@ -382,8 +384,37 @@ def gaps(env, rec, sc, app, cc, reg_open_files, reg_idx=()):
+         only_present = 'if (!st.present[i]) continue;' in t
+         nd = [m for m in ms if m['tier'] == 'open gap' and not m['extra'].get('drawn')]
+         if nd:
+-            rec.item('Q23/Q23.8/units-map-marker', 'FAIL' if only_present else 'PASS', ('%d open-gap units are not drawn and the overlay draws a mark only for a unit that is present on the stage: they have no map marker (the Units list shows their glyph)' % len(nd)) if only_present else
+-                     'the overlay draws a marker for units that are not drawn', {'open_gap_units_not_drawn': len(nd), 'first': pq.first_n([m['id'] for m in nd]), 'gap_tray_run_by_the_app_child': (app or {}).get('overlay_gaps')}, check='Q23.8')
++            gaps, strip = (app or {}).get('overlay_gaps') or {}, (app or {}).get('holding_strip') or {}
++            ids = [m['id'].split(':', 1)[-1] for m in nd]
++            why = []
++            if not gaps.get('tray_drawn'):
++                why.append('the gap tray is not drawn')
++            if gaps.get('units_without_place') != len(nd):
++                why.append('the gap tray counts %s units, the layer has %d open-gap units that are not drawn' % (gaps.get('units_without_place'), len(nd)))
++            if gaps.get('problems'):
++                why.append('gap tray: ' + '; '.join(gaps['problems'])[:120])
++            if not strip:
++                why.append('the app child did not report the holding strip')
++            else:
++                if strip.get('strip_units') != len(nd) or strip.get('markup_units') != len(nd):
++                    why.append('the holding strip lists %s units (markup %s), expected %d' % (strip.get('strip_units'), strip.get('markup_units'), len(nd)))
++                if sorted(strip.get('ids') or []) != sorted(ids):
++                    why.append('the units of the strip are not the open-gap units that are not drawn')
++                if strip.get('unit_without_mark'):
++                    why.append('%d units have no mark in the strip' % len(strip['unit_without_mark']))
++                if strip.get('problems'):
++                    why.append('strip: ' + '; '.join(strip['problems'])[:120])
++                noreg = [i for i in ids if not (strip.get('register') or {}).get(i) or strip['register'][i] not in reg_open_files]
++                if noreg:
++                    why.append('%d units have no open register entry in their mark (first: %s)' % (len(noreg), noreg[0]))
++            ev = {'open_gap_units_not_drawn': len(nd), 'first': pq.first_n([m['id'] for m in nd]), 'gap_tray_run_by_the_app_child': gaps or None,
++                  'holding_strip_run_by_the_app_child': {k: strip.get(k) for k in ('strip_units', 'markup_units', 'expected_units', 'label')} if strip else None,
++                  'basis': 'DEC-Q23-UNPLACED, EG-UI-0001; whether a mark in the strip satisfies PDF B.2 "map marker" is the owner\'s (Law cl. 6), recorded in PROPOSALS-GATE.md'}
++            rec.item('Q23/Q23.8/units-map-marker', 'FAIL' if why else 'PASS', ('%d open-gap units are not drawn and have no map marker: ' % len(nd) + '; '.join(why)) if why else
++                     'all %d open-gap units that the layer does not draw have a mark (the holding strip: open-gap glyph, name, link to an open register entry, no coordinate) and the gap tray states the number' % len(nd), ev, check='Q23.8')
++            rec.item('Q23/Q23.8/units-no-coordinate-in-overlay', 'FAIL' if not only_present else 'PASS',
++                     'the overlay draws a mark for units that are not present on the stage: that needs a world coordinate that no source gives these units' if not only_present else
++                     'the overlay draws a mark only for a unit that is present on the stage (no unplaced unit is given a coordinate)', {'open_gap_units_not_drawn': len(nd)}, check='Q23.8')
+ 
+ 
+ # ------------------------------------------------------------------------------------------------------------- main
