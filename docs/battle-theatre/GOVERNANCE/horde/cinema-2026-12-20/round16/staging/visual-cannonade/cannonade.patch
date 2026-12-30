@@ -1,12 +1,16 @@
 diff --git a/docs/battle-theatre/app/data-contract.md b/docs/battle-theatre/app/data-contract.md
-index 76aa42bf..b979d57e 100644
+index 76aa42bf..2cb36cac 100644
 --- a/docs/battle-theatre/app/data-contract.md
 +++ b/docs/battle-theatre/app/data-contract.md
-@@ -75,2 +75,4 @@ All events also carry `tier` and `sources`. Activities and what the renderer sho
+@@ -75,4 +75,8 @@ All events also carry `tier` and `sources`. Activities and what the renderer sho
  `march`, `double_quick`, `halt`, `stand`, `rest`, `fire`, `serve_guns` (battery crews), `gallop`, `build_works`, `camp`.
 +
 +An `activity` event of `serve_guns` that comes from a fire window which names its pieces (DEC-CIN16-VISUAL-14, `data/gun-fire-record.json` `play_pieces`) also carries `pieces: { k: [piece numbers] | null (every piece present), n, of, stand_in, tier, basis }`: the pieces in `k` serve, the others of the battery stand (the stage and the crowd driver read it; `history/fire-windows.mjs piecesOf`); `stand_in: true` marks a choice of pieces the report does not make (plausible-procedural). The event after it (`stand`) carries none.
  (`contract.mjs: ACTIVITIES` maps each to a clip for foot and mounted figures.)
+ 
++A battery that has a documented total of rounds (`rounds_documented`) and one or more played fire windows spends it by window (DEC-CIN16-VISUAL-15 and -16; `src/crowd/round-spread.mjs`, `CrowdAnim._windowShares`): a window whose report prints its rounds (`rounds_printed`) gets exactly those (tier documented); every other window gets a share of the rest in proportion to its minutes (whole rounds, largest remainder; tier **inferred**, said in the plan's `stockBasis`); a piece fires in a window no more than the window's share divided by the pieces that play in it, and the battery's total and the 448-round piece allowance stay the outer bounds. A battery without a documented total is not allocated anything (no number is invented): the old cap stands.
++
+ ## 4. Kit manifests &mdash; `kit(unitId, t) -> Manifest`
 diff --git a/docs/battle-theatre/app/data/gun-fire-record.json b/docs/battle-theatre/app/data/gun-fire-record.json
 index b8b5b625..1c2011da 100644
 --- a/docs/battle-theatre/app/data/gun-fire-record.json
@@ -3598,13 +3602,44 @@ index b8b5b625..1c2011da 100644
 +   "why": "the 3 July cannonade: Andrews (R505) prints that on 3 July the battalion was parked near the ordnance train \"and await further orders\" and went to the front \"the same evening\": documented not in the cannonade."
    }
 diff --git a/docs/battle-theatre/app/src/crowd/anim.mjs b/docs/battle-theatre/app/src/crowd/anim.mjs
-index e83f408c..d7febeea 100644
+index e83f408c..0c03af7f 100644
 --- a/docs/battle-theatre/app/src/crowd/anim.mjs
 +++ b/docs/battle-theatre/app/src/crowd/anim.mjs
-@@ -50,2 +50,3 @@ export class CrowdAnim {
+@@ -15,2 +15,4 @@ import { DOUBLE_CANISTER_ID, doubleCanisterYd } from '../anim3d/gun-round.mjs';
+ import { typeCaps } from '../anim3d/gun-stock.mjs';
++import { spreadRounds, perPiece } from './round-spread.mjs';
++import { piecesOf } from '../history/fire-windows.mjs';
+ import { UNLIMBER_S, PROLONGE_S } from '../anim3d/gun-detach.mjs';
+@@ -50,2 +52,3 @@ export class CrowdAnim {
        else if (crew && a === 'fire') a = 'serve_guns';
 +      if (crew && a === 'serve_guns' && b.pieces && b.pieces.k && !b.pieces.k.includes(this.world.extra[ui - this.nL].k)) a = 'stand';      // a window that names its pieces (DEC-CIN16-VISUAL-14, history/fire-windows.mjs piecesOf): the others stand and fire nothing
        if (cav && (a === 'stand' || a === 'halt' || a === 'rest')) a = 'halt_mounted';
+@@ -68,3 +71,3 @@ export class CrowdAnim {
+     if (cav && !crew) { const dm = this._dismounts(lu, segs); if (dm) { segs.length = 0; segs.push(...dm); } }
+-    const out = [], fired = { fired: 0 }, infFired = new Map(), infPlay = new Map();       // infFired: window id -> the most rounds one man has fired in it so far (the stock holds across the stretches a march of the layer cuts the fire into)
++    const out = [], fired = { fired: 0 }, winStart = new Map(), spr = crew ? this._windowShares(lu) : null, infFired = new Map(), infPlay = new Map();       // infFired: window id -> the most rounds one man has fired in it so far (the stock holds across the stretches a march of the layer cuts the fire into)
+     if (!crew && lu.arm === 'infantry') for (let s = 0; s < segs.length; s++) { const g = segs[s]; if (g.activity !== 'fire' || g.dm) continue; const iw = this._infantryWindow(lu.id, g.t0); if (iw) infPlay.set(iw.id, (infPlay.get(iw.id) || 0) + Math.min(s + 1 < segs.length ? segs[s + 1].t0 : iw.to_min * 60, iw.to_min * 60) - g.t0); }     // the playable seconds of each window (a march of the layer cuts it into stretches)
+@@ -75,3 +78,6 @@ export class CrowdAnim {
+         const pieceId = this._pieceId(lu), first = !(s > 0 && segs[s - 1].activity === 'serve_guns');
+-        const cap = pieceRoundsCap(lu.guns), caps = typeCaps({ pieceId, total: cap, guns: lu.guns.count, byType: lu.guns.rounds_documented && lu.guns.rounds_documented.by_type });
++        let cap = pieceRoundsCap(lu.guns), caps = typeCaps({ pieceId, total: cap, guns: lu.guns.count, byType: lu.guns.rounds_documented && lu.guns.rounds_documented.by_type });
++        // DEC-CIN16-VISUAL-15/16: the documented stock is spread over the battery's windows (round-spread.mjs); the piece fires no more than its window's share in the window, and still no more than its stock in all (the battery cap above stays the outer bound)
++        const sh = spr && spr.at(g.t0);
++        if (sh) { if (!winStart.has(sh.id)) winStart.set(sh.id, fired.fired); cap = Math.min(cap, winStart.get(sh.id) + sh.perPiece); caps = { ...caps, basis: (caps.basis ? caps.basis + ' ' : '') + sh.basis }; }
+         out.push(...gunParts(g, end, { profile: this.scene.profile(ui, g.t0, end), pieceId, cap, typeCaps: caps, doubleInsideYd: this.doubleInsideYd, first, nextAct: segs[s + 1] ? segs[s + 1].activity : null, base: GUN_CYCLE, seed: this.seed, unitId: this.unitId(ui), state: fired })); continue;
+@@ -94,2 +100,12 @@ export class CrowdAnim {
+   }
++  // DEC-CIN16-VISUAL-15: the share of the battery's documented rounds that each of its played windows may spend (resolved under the scenario's choices). -> { at(t): { id, rounds, perPiece, basis, tier } | null } or null where no
++  // documented total is printed (nothing is allocated, no number is invented: the battery cap stands). A printed share is 'documented'; every spread share is 'inferred' and says so in the plan's stockBasis.
++  _windowShares(lu) {
++    const doc = lu.guns && lu.guns.rounds_documented, total = doc && Number.isInteger(doc.rounds) ? doc.rounds : null; if (total == null || !this.layer.fireWindows) return null;
++    const ws = this.layer.fireWindows((this.stage && this.stage.choices) || {}).filter(w => w.units.includes(lu.id) && (!w.partial || (w.play_pieces && piecesOf(w, lu.guns)))); if (!ws.length) return null;
++    const r = spreadRounds({ total, windows: ws.map(w => ({ id: w.id, from_min: w.from_min, to_min: w.to_min, rounds_printed: Number.isInteger(w.rounds_printed) ? w.rounds_printed : undefined })) }); if (!r) return null;
++    const by = new Map(ws.map((w, i) => { const a = r.allocations[i], pc = piecesOf(w, lu.guns), n = pc ? pc.n : lu.guns.count, pp = perPiece(a, n);
++      return [w.id, { id: w.id, from: w.from_min * 60, to: w.to_min * 60, rounds: a.rounds, perPiece: pp, tier: a.tier, basis: `Window share ${w.id}: ${a.rounds} of the battery's documented ${total} rounds (${a.basis === 'printed' ? 'printed for this window, documented' : "spread in proportion to the window's minutes, inferred: the report prints no figure for it"}), ${pp} a piece over ${n} pieces${r.flags.length ? '; ' + r.flags.join(', ') : ''}.` }]; }));
++    return { by, at: t => { for (const x of by.values()) if (t >= x.from - 1e-6 && t < x.to + 1e-6) return x; return null; } };
++  }
+   // the infantry window (app/data/infantry-fire-record.json, resolved under the scenario's choices) that holds the unit at second t, or null
 diff --git a/docs/battle-theatre/app/src/crowd/gun-scene.mjs b/docs/battle-theatre/app/src/crowd/gun-scene.mjs
 index 5fa6c230..2f76c38e 100644
 --- a/docs/battle-theatre/app/src/crowd/gun-scene.mjs
@@ -3614,6 +3649,37 @@ index 5fa6c230..2f76c38e 100644
 -    this._docsKey = key; return (this._docs = all.filter(w => Array.isArray(w.range_yd) && w.range_yd.length === 2 && !w.partial));
 +    this._docsKey = key; return (this._docs = all.filter(w => Array.isArray(w.range_yd) && w.range_yd.length === 2 && (!w.partial || w.play_pieces)));
    }
+diff --git a/docs/battle-theatre/app/src/crowd/round-spread.mjs b/docs/battle-theatre/app/src/crowd/round-spread.mjs
+new file mode 100644
+index 00000000..64ee0162
+--- /dev/null
++++ b/docs/battle-theatre/app/src/crowd/round-spread.mjs
+@@ -0,0 +1,25 @@
++// DEC-CIN16-VISUAL-15 (delegated, reversible): how a battery's DOCUMENTED stock of rounds is spread over its fire windows.
++//   1. a window whose report prints its own rounds (`rounds_printed`) gets exactly those rounds (tier documented, basis 'printed');
++//   2. every other window gets a share of what is left PROPORTIONAL TO ITS LENGTH in minutes (tier inferred, basis 'proportional'; whole rounds, largest remainder, ties to the earlier window);
++//   3. the sum never exceeds the documented total: printed figures that together exceed it are taken in time order until it is spent, the rest get 0 and the result carries the flag 'printed_exceeds_total';
++//   4. no documented total (null / not a whole number): nothing is allocated (null); the caller keeps its existing cap (no number is invented).
++// Staged beside the cannonade patch; the engine hook (crowd/anim.mjs pieceRoundsCap per window instead of per battery) is applied at the freeze, not here.
++export const SPREAD_TIER = 'inferred', PRINTED_TIER = 'documented';
++export function spreadRounds({ total, windows }) {
++  if (!Number.isInteger(total) || total < 0) return null;
++  const W = (windows || []).map((w, i) => ({ ...w, i })); for (const w of W) if (!(w.to_min > w.from_min)) throw new Error('window ' + w.id + ' has no length');
++  const out = new Map(), flags = []; let left = total;
++  for (const w of W.filter(x => Number.isInteger(x.rounds_printed)).sort((a, b) => a.from_min - b.from_min || a.i - b.i)) {
++    const r = Math.min(w.rounds_printed, left); if (r < w.rounds_printed) flags.push('printed_exceeds_total'); left -= r; out.set(w.id, { id: w.id, rounds: r, basis: 'printed', tier: PRINTED_TIER });
++  }
++  const rest = W.filter(x => !out.has(x.id)), len = rest.reduce((a, w) => a + (w.to_min - w.from_min), 0);
++  if (rest.length) {
++    const raw = rest.map(w => left * (w.to_min - w.from_min) / len), base = raw.map(Math.floor); let give = left - base.reduce((a, b) => a + b, 0);
++    const order = rest.map((w, k) => k).sort((a, b) => (raw[b] - base[b]) - (raw[a] - base[a]) || rest[a].from_min - rest[b].from_min);
++    for (let k = 0; give > 0; k++, give--) base[order[k]]++;
++    rest.forEach((w, k) => out.set(w.id, { id: w.id, rounds: base[k], basis: 'proportional', tier: SPREAD_TIER }));
++  }
++  const allocations = W.map(w => out.get(w.id)); return { total, allocated: allocations.reduce((a, b) => a + b.rounds, 0), allocations, flags: [...new Set(flags)] };
++}
++// the rounds one piece may fire in a window: the window's share divided by the pieces that play in it (floor: never above the share)
++export const perPiece = (alloc, pieces) => pieces > 0 ? Math.floor(alloc.rounds / pieces) : 0;
 diff --git a/docs/battle-theatre/app/src/history/fire-windows.mjs b/docs/battle-theatre/app/src/history/fire-windows.mjs
 index 53b77c5d..b305523a 100644
 --- a/docs/battle-theatre/app/src/history/fire-windows.mjs
@@ -3638,7 +3704,7 @@ index 53b77c5d..b305523a 100644
 +  return null;
 +}
 diff --git a/docs/battle-theatre/app/src/history/real.mjs b/docs/battle-theatre/app/src/history/real.mjs
-index 1a6310b0..08fbdc73 100644
+index edcd91bc..afa29b94 100644
 --- a/docs/battle-theatre/app/src/history/real.mjs
 +++ b/docs/battle-theatre/app/src/history/real.mjs
 @@ -25,3 +25,3 @@ import { createFigures, RENDERER_SUPPORT } from './figures.mjs';
@@ -3646,7 +3712,7 @@ index 1a6310b0..08fbdc73 100644
 -import { resolveFireWindows, stretchesOf } from './fire-windows.mjs';
 +import { resolveFireWindows, stretchesOf, piecesOf } from './fire-windows.mjs';
  
-@@ -554,4 +554,5 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
+@@ -555,4 +555,5 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
        // the battery's own windows of fire from the reports (gun-fire-record.json): they decide when it serves its guns; a placement clause that opens fire without an end does not (the record holds the end)
 -      const gwAll = fwAll.filter(w => w.units.includes(id)), gw = gwAll.filter(w => !w.partial);
 -      for (const w of gwAll) if (w.partial) actNotes.push({ unit: id, activity: w.id, skipped: 'partial window, recorded and not played (the layer serves a battery whole): ' + w.partial });
@@ -3654,13 +3720,13 @@ index 1a6310b0..08fbdc73 100644
 +      for (const w of gwAll) if (w.partial && !gw.includes(w)) actNotes.push({ unit: id, activity: w.id, skipped: 'partial window, recorded and not played (the layer serves a battery whole): ' + w.partial });
 +      for (const w of gw) { const pc = piecesOf(w, unit.guns); if (pc) actNotes.push({ unit: id, activity: w.id, partly_played: `${pc.n} of ${pc.of} pieces serve${pc.stand_in ? ' (a stand-in: the report names the battery and the time, not each piece)' : ''}; ${pc.basis}`, tier: pc.tier }); }
        for (const n of fwNotes) if (n.units.includes(id)) actNotes.push({ unit: id, activity: n.id, skipped: n.why });
-@@ -574,3 +575,4 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
+@@ -575,3 +576,4 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
        }
 -      for (const w of stretchesOf(gw)) {                                    // windows that touch are one stretch of service; each end carries the tier of its own basis
 +      const gwGroups = new Map(); for (const w of gw) { const k = JSON.stringify((piecesOf(w, unit.guns) || {}).k || null); if (!gwGroups.has(k)) gwGroups.set(k, []); gwGroups.get(k).push(w); }      // windows that play different pieces are different stretches (a stretch is one set of serving pieces)
 +      for (const w of [...gwGroups.values()].flatMap(g => stretchesOf(g).map(x => ({ ...x, pc: piecesOf(g.find(y => y.id === x.start_window), unit.guns) })))) {                                    // windows that touch are one stretch of service; each end carries the tier of its own basis
          const at = [];
-@@ -584,3 +586,3 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
+@@ -585,3 +587,3 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
          if (at.length > 1 && at[1].t <= at[0].t) { actNotes.push({ unit: id, activity: w.ids[0], skipped: 'the unit is on the march through the whole window (a clause inside a march waits for its end)' }); continue; }
 -        for (const a of at) push({ t: a.t, unit: id, type: 'activity', activity: a.act, heading_deg: headingAt(id, a.t, ev, plan), tier: a.tier, sources: ['OR27-GUNS'], window: a.wid });
 +        for (const a of at) push({ t: a.t, unit: id, type: 'activity', activity: a.act, heading_deg: headingAt(id, a.t, ev, plan), tier: a.tier, sources: ['OR27-GUNS'], window: a.wid, ...(a.act === 'serve_guns' && w.pc ? { pieces: { k: w.pc.k, n: w.pc.n, of: w.pc.of, stand_in: w.pc.stand_in, tier: w.pc.tier, basis: w.pc.basis } } : {}) });
@@ -3916,6 +3982,81 @@ index 00000000..35620fa7
 +  const cr1 = scenario(F1, ch.choices); const n = k => cr1._segsOf(crewUi(F1, 'cs-1c-res-art-washington', k)).filter(g => g.plan && g.t0 >= M(13, 0) * 60).length; assert.equal(n(0) + n(8), 0, 'no piece has a plan');
 +  const F2 = await fixture(r => { const c = JSON.parse(JSON.stringify(r)); for (const w of c.gunRecord.windows) if (w.units[0] === 'cs-1c-res-art-washington' && w.play_pieces) w.play_pieces = { select: 'all_present', tier: 'plausible-procedural', basis: 'mutation' }; return c; });
 +  const cr2 = scenario(F2, ch.choices); const m = k => cr2._segsOf(crewUi(F2, 'cs-1c-res-art-washington', k)).filter(g => g.plan && g.t0 >= M(13, 0) * 60).length; assert.ok(m(8) > 0 && m(9) > 0, 'with every piece selected the howitzers WOULD fire: the first test\'s "howitzer k fires no shot" has teeth');
++});
+diff --git a/docs/battle-theatre/app/tests/cannonade-window-cap.test.mjs b/docs/battle-theatre/app/tests/cannonade-window-cap.test.mjs
+new file mode 100644
+index 00000000..2194004f
+--- /dev/null
++++ b/docs/battle-theatre/app/tests/cannonade-window-cap.test.mjs
+@@ -0,0 +1,69 @@
++// DEC-CIN16-VISUAL-16 (delegated, reversible): the per-window round cap of the crowd (crowd/anim.mjs _windowShares, fed by crowd/round-spread.mjs, DEC-CIN16-VISUAL-15) with negative controls.
++//   * a piece fires, in a window, no more than the window's share of the battery's documented rounds divided by the pieces that play (floor);
++//   * the battery never fires above its documented total, in all its windows;
++//   * no shot lies outside its window (the window is as long as its words);
++//   * every spread share is marked 'inferred' in the plan's stockBasis, a printed share 'documented'; a battery without a documented total keeps the old cap and gets no share (no number is invented).
++// Negative controls: a window over its share, a spread share marked documented, a total exceeded: each is flagged by the checks below.   node --test cannonade-window-cap.test.mjs
++import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path';
++import { nodeWorld, BT } from './node-world.mjs';
++import { makeGeo } from '../src/geo.mjs';
++import { loadRawFromDisk, terrainMeta } from '../tools/history-report.mjs';
++import { createRealHistory } from '../src/history/real.mjs';
++import { worldFromUnits } from '../src/world-from-units.mjs';
++import { Stage } from '../src/stage.mjs';
++import { CrowdAnim } from '../src/crowd/anim.mjs';
++import { spreadRounds } from '../src/crowd/round-spread.mjs';
++const skeleton = JSON.parse(fs.readFileSync(path.join(BT, 'app/data/figures3d/skeleton.json'), 'utf8'));
++const DAWN = m => m + 4 * 60 + 3;
++const fixture = async () => { const raw = loadRawFromDisk(), TM = terrainMeta(), { T } = await nodeWorld(), geo = makeGeo(T), L = createRealHistory({ raw, T: TM, helpers: { civilDawn: DAWN } }), world = worldFromUnits(T, geo, L), stage = new Stage({ layer: L, world, T, geo }); return { L, world, stage, nL: L.units.length }; };
++const scenario = (F, choices) => { F.stage.loadScenario({ id: 'x', choices, optionText: {} }); return new CrowdAnim({ skeleton, world: F.world, layer: F.L, stage: F.stage }); };
++const CH = [{ 'CF-GUN-WASH-3JUL': 'one_pm', 'CF-GUN-UNION-CANNON-END': 'own' }, { 'CF-GUN-WASH-3JUL': 'two_pm', 'CF-GUN-UNION-CANNON-END': 'hunt' }];
++// the audit of one scenario: per battery (documented total, windows) the rounds each piece fires inside each window, and in all
++export const audit = (F, cr, choices) => {
++  const wins = F.L.fireWindows(choices), rows = [];
++  F.L.units.forEach((u, li) => {
++    const doc = u.guns && u.guns.rounds_documented, ws = wins.filter(w => w.units.includes(u.id) && (!w.partial || w.play_pieces)); if (!ws.length || !u.guns) return;
++    const pieces = []; for (let k = 0; k < F.world.units[li].guns; k++) { const ui = F.nL + F.world.extra.findIndex(e => e.parent === li && e.k === k); pieces.push(cr._segsOf(ui)); }
++    const shotsIn = (segs, t0, t1) => segs.reduce((n, g, i) => n + (g.plan ? g.plan.shotsInWindow(Math.max(t0, g.t0), Math.min(t1, i + 1 < segs.length ? segs[i + 1].t0 : Infinity)) : 0), 0);
++    const all = pieces.reduce((n, segs) => n + segs.reduce((m, g) => m + (g.plan ? g.plan.lastCycle(0) + 1 : 0), 0), 0);
++    rows.push({ id: u.id, total: doc && Number.isInteger(doc.rounds) ? doc.rounds : null, all, ws, perWin: ws.map(w => ({ w, byPiece: pieces.map(s => shotsIn(s, w.from_min * 60, w.to_min * 60)), plans: pieces.flatMap(s => s.filter(g => g.plan).map(g => g.plan)) })) });
++  });
++  return rows;
++};
++export const violations = rows => { const v = [];
++  for (const r of rows) { if (r.total != null && r.all > r.total) v.push(`${r.id}: ${r.all} rounds above the documented ${r.total}`);
++    if (r.total == null) continue;
++    const sp = spreadRounds({ total: r.total, windows: r.ws.map(w => ({ id: w.id, from_min: w.from_min, to_min: w.to_min, rounds_printed: Number.isInteger(w.rounds_printed) ? w.rounds_printed : undefined })) });
++    r.perWin.forEach(({ w, byPiece }, i) => { const sum = byPiece.reduce((a, b) => a + b, 0); if (sp && sum > sp.allocations[i].rounds) v.push(`${r.id} ${w.id}: ${sum} rounds in a window whose share is ${sp.allocations[i].rounds}`); }); }
++  return v; };
++test('every battery with a documented total: no window above its share, no battery above its total (both scenarios)', async () => {
++  const F = await fixture(); let nb = 0;
++  for (const ch of CH) { const cr = scenario(F, ch), rows = audit(F, cr, ch); nb += rows.filter(r => r.total != null).length; assert.deepEqual(violations(rows), []); }
++  assert.ok(nb >= 4, 'the audit reached the batteries with a documented total: ' + nb);
++});
++test('no shot outside its windows: a played battery fires nothing before its first window, between windows or after its last', async () => {
++  const F = await fixture(); let checked = 0;
++  for (const ch of CH) { const cr = scenario(F, ch);
++    F.L.units.forEach((u, li) => { const ws = F.L.fireWindows(ch).filter(w => w.units.includes(u.id) && (!w.partial || w.play_pieces)); if (!ws.length || !u.guns || !F.world.units[li].guns) return;
++      const iv = ws.map(w => [w.from_min * 60, w.to_min * 60]).sort((a, b) => a[0] - b[0]), gaps = [[-Infinity, iv[0][0]]]; for (let i = 1; i < iv.length; i++) if (iv[i][0] > iv[i - 1][1]) gaps.push([iv[i - 1][1], iv[i][0]]); gaps.push([Math.max(...iv.map(x => x[1])), Infinity]);
++      for (let k = 0; k < F.world.units[li].guns; k++) { const segs = cr._segsOf(F.nL + F.world.extra.findIndex(e => e.parent === li && e.k === k));
++        for (const [a, b] of gaps) { const n = segs.reduce((m, g, i) => m + (g.plan ? g.plan.shotsInWindow(Math.max(a, g.t0), Math.min(b, i + 1 < segs.length ? segs[i + 1].t0 : Infinity)) : 0), 0); assert.equal(n, 0, `${u.id} piece ${k}: ${n} shots outside its windows`); checked++; } } }); }
++  assert.ok(checked > 100, 'pieces and gaps checked: ' + checked);
++});
++// the marking rule of the plan's stockBasis: a spread share is inferred, a printed share documented; a share text that calls a spread share documented is wrong
++export const markOk = b => !/spread in proportion[^)]*documented\)/.test(b) && (/printed for this window, documented/.test(b) || /spread in proportion to the window's minutes, inferred:/.test(b));
++test('the plan of a spread share says inferred, a printed share documented; the share text is in the stockBasis', async () => {
++  const F = await fixture(), ch = CH[0], cr = scenario(F, ch), rows = audit(F, cr, ch); let seen = 0;
++  for (const r of rows) for (const { plans } of r.perWin) for (const p of plans) if (/Window share/.test(p.stockBasis || '')) { seen++; assert.ok(markOk(p.stockBasis), p.stockBasis); }
++  assert.ok(seen > 0);
++});
++test('negative controls: a window over its share, a total exceeded and a spread share marked documented are all flagged', async () => {
++  const F = await fixture(), ch = CH[0], cr = scenario(F, ch), rows = audit(F, cr, ch), r = rows.find(x => x.total != null && x.perWin.some(p => p.byPiece.some(n => n > 0)));
++  const over = JSON.parse(JSON.stringify(rows.map(x => ({ ...x, ws: x.ws, perWin: x.perWin.map(p => ({ w: p.w, byPiece: p.byPiece })) }))));
++  const o = over.find(x => x.id === r.id), pi = o.perWin.findIndex(p => p.byPiece.some(n => n > 0)); o.perWin[pi].byPiece[0] += 100000;       // one piece "fires" far more than the window's share
++  assert.ok(violations(over).some(s => s.startsWith(o.id + ' ') && /share is/.test(s)), 'a window over its share is flagged');
++  const tot = over.map(x => x.id === r.id ? { ...x, all: x.total + 1 } : x); assert.ok(violations(tot).some(s => /above the documented/.test(s)), 'a total exceeded is flagged');
++  const good = "Window share W: 5 of the battery's documented 9 rounds (spread in proportion to the window's minutes, inferred: the report prints no figure for it), 2 a piece over 2 pieces.";
++  assert.ok(markOk(good)); assert.ok(!markOk(good.replace('inferred: the report prints no figure for it', 'documented')), 'a spread share marked documented is flagged'); assert.ok(!markOk('no share text'));
++  assert.equal(spreadRounds({ total: 100, windows: [{ id: 'a', from_min: 0, to_min: 10 }] }).allocations[0].tier, 'inferred');
 +});
 diff --git a/docs/battle-theatre/app/tests/gun-detachment.test.mjs b/docs/battle-theatre/app/tests/gun-detachment.test.mjs
 index 5e1e2c43..3e154bde 100644

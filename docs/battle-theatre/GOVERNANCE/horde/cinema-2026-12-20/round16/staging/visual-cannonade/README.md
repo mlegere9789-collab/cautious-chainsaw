@@ -4,7 +4,7 @@ Written 2026-12-24 by the Cinema lane. Governing text: CLAUDE.md "The Law" (cl. 
 
 | file | what |
 |---|---|
-| `cannonade.patch` | `git diff --binary -U1` (`-p1` from the repository root), 15 files: the window builder (`tools/bt/gun_fire_windows.py`, `build_gun_record.py`), the record (`app/data/gun-fire-record.json`, 24 new windows, 2 changed (the Washington pair gets `play_pieces`), 1 new conflict, 1 relabelled, 11 new gaps and 4 old gaps moved inside windowed batteries, 10 new gaps inside windowed batteries), the layer (`history/real.mjs`, `history/fire-windows.mjs piecesOf`), the stage (`stage.mjs`), the crowd (`crowd/anim.mjs`, `crowd/gun-scene.mjs`), the card (`ui/gun-cue.mjs` new, `ui/card.mjs`), `data-contract.md`, the new test `cannonade-play.test.mjs` and the updated expectations of `gun-fire-windows`, `gun-detachment`, `gun-fire-basis` |
+| `cannonade.patch` | `git diff --binary -U1` (`-p1` from the repository root), 17 files (since DEC-CIN16-VISUAL-16: + `crowd/round-spread.mjs` and `cannonade-window-cap.test.mjs`; `crowd/anim.mjs` caps a piece per window by `round-spread.mjs`): the window builder (`tools/bt/gun_fire_windows.py`, `build_gun_record.py`), the record (`app/data/gun-fire-record.json`, 24 new windows, 2 changed (the Washington pair gets `play_pieces`), 1 new conflict, 1 relabelled, 11 new gaps and 4 old gaps moved inside windowed batteries, 10 new gaps inside windowed batteries), the layer (`history/real.mjs`, `history/fire-windows.mjs piecesOf`), the stage (`stage.mjs`), the crowd (`crowd/anim.mjs`, `crowd/gun-scene.mjs`), the card (`ui/gun-cue.mjs` new, `ui/card.mjs`), `data-contract.md`, the new test `cannonade-play.test.mjs` and the updated expectations of `gun-fire-windows`, `gun-detachment`, `gun-fire-basis` |
 | `apply_patch.py` | `--root DIR [--apply] [--only cnn] [--verify]`; dry run by default; idempotent (`ALREADY` on a re-run); after `--apply` the files are compared with `manifest.json` |
 | `manifest.json` | base commit (`c68b65b1` + 7.7 to 7.9), the 15 files, sha256 of each after the patch |
 | `make_patches.py` | how the patch was made from the scratch worktree (not needed to apply) |
@@ -46,6 +46,10 @@ The record (26 windows in 13:00 to 15:00 with quotes, offsets, tier marks, bases
 ## 5. Re-runs
 
 `freeze_apply.py --root <clean sparse tree> --from 7.7 --to 7.95 --apply` twice: first run `APPLIED` for d4, d5, d6, d7, d7s, bsr, cnn (files match `manifest.json`), second run `ALREADY` for all seven, tree hash identical (byte-identical files). The patch also applies to the pure base (no file is shared with 7.7 to 7.9).
+
+## 5b. DEC-CIN16-VISUAL-15 and -16 (the per-window round cap)
+
+`round-spread.mjs` and `round-spread.test.mjs` are the staged module and its 8 tests (run here, they read `app/data`); the same module is in the patch as `app/src/crowd/round-spread.mjs`, wired in `crowd/anim.mjs` (`_windowShares`). Measurements, the finding about the tip's gun data (DEC-CHAIN-1 shrank the verified batteries from 57 to 36, so the Washington Artillery and Cabell have no guns on the tip) and the test counts: `decision_log.md` DEC-CIN16-VISUAL-16. Manifest: `real.mjs` has two valid hashes (freeze steps 1 to 7.6 also edit it).
 
 ## 6. Measurements (software GL; real layer; same camera and clock; before = origin tip + 7.7 to 7.9, after = + this patch)
 
