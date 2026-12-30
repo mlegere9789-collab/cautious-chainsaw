@@ -116,7 +116,8 @@ fn vnoise(p: vec2f) -> f32 { let i = floor(p); let f = fract(p); let u = f * f *
   let wp = in.wp; let uv = vec2f(wp.x / F.terr.x + 0.5, wp.z / F.terr.y + 0.5);
   var alb = textureSample(aerialTex, wrapS, uv).rgb;
   let dist = length(wp - F.cam.xyz); let near = 1.0 - smoothstep(10.0, 220.0, dist);
-  let n1 = vnoise(wp.xz * 0.9); let n2 = vnoise(wp.xz * 5.0); alb = alb * (1.0 + near * ((n1 - 0.5) * 0.5 + (n2 - 0.5) * 0.45));
+  let fpw = max(abs(dpdx(wp.xz)), abs(dpdy(wp.xz))); let fw = max(fpw.x, fpw.y); let w1 = 1.0 - smoothstep(0.5, 1.5, fw / 1.11); let w2 = 1.0 - smoothstep(0.5, 1.5, fw / 0.2);      // software-GL review 2026-12-24 (D7): an octave of the ground's detail fades out as the pixel grows past its cell (the same as the GLSL terrain program)
+  let n1 = vnoise(wp.xz * 0.9); let n2 = vnoise(wp.xz * 5.0); alb = alb * (1.0 + near * ((n1 - 0.5) * 0.5 * w1 + (n2 - 0.5) * 0.45 * w2));
   let e = 3.0; let hx = hAt(wp.x + e, wp.z) - hAt(wp.x - e, wp.z); let hz = hAt(wp.x, wp.z + e) - hAt(wp.x, wp.z - e);
   let N = normalize(vec3f(-hx, 2.0 * e, -hz));
   let sh = shadowAt(wp);

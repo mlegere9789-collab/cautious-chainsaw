@@ -63,7 +63,7 @@ export function buildModel({ data, T, engine, hospitals = data.hospitals || [], 
   // ---- roads: ribbons in one mesh
   const rv = [], ri = []; const MATR = { macadam: 0, dirt: 1, cart: 2, rail: 3, grade: 4 };
   for (const r of data.roads) {
-    const o = add({ cls: 'roads', id: r.id, name: r.name, meta: r, tier: r.tier, state_id: r.cls === 'rail_track' ? 'RD-gettysburg-railroad' : null, rec: null, geometry: { kind: 'line', err: r.err, conf: r.conf }, sources: src(r.src), lines: [], form: { surface: r.surface, width: r.width_m, basis: `${r.surface_basis}; width ${r.width_m} m ${r.width_basis}`, tier: r.surface_tier } });
+    const o = add({ cls: 'roads', id: r.id, name: r.name, meta: r, tier: r.tier, state_id: r.state_id || (r.cls === 'rail_track' ? 'RD-gettysburg-railroad' : null), rec: r.rec || null, part: r.part || null, geometry: { kind: 'line', err: r.err, conf: r.conf }, sources: src(r.src), lines: [], form: { surface: r.surface, width: r.width_m, basis: `${r.surface_basis}; width ${r.width_m} m ${r.width_basis}`, tier: r.surface_tier } });
     for (const l of r.lines) for (const run of clipRuns(l.map(XZ), half[0], half[1])) { ribbon(run, r.width_m / 2, { mat: MATR[r.surface] ?? 1, obj: o.oid, verts: rv, idx: ri }); o.lines.push(run); }
     if (!o.lines.length) o.dropped = true;
   }

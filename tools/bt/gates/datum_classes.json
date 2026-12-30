@@ -1,6 +1,30 @@
 {
  "schema": "bt-datum-classes/1",
  "_doc": "The datum-class registry of GATE-SPEC.md Q02.1 (the census). Every data file that the page loads (found by the static scan of app/src and render/prototype/src in lib/loadlist.py) has to be in the `files` of at least one class, or the census is FAIL. `source` says where the members of the class are read from (lib/datum_scan.py): the real history layer (`layer`, dumped by q02_layer.mjs with the app's own code), a JSON path, JSONL ledgers, or every tier-bearing record of a file (`walk`). `visible` marks the classes whose values change what is seen or heard (the census of Q19.1). `validity` (`kit` or `state`) marks classes whose items need valid_from/valid_to (Q02.9) or a state_schedule. `claims` marks classes whose records carry source extracts that are re-matched in the stored text (Q02.3). The registry names no tier, source or extract: those are read from the data, never written here.",
+ "tier_statements": {
+  "_doc": "DEC-CIN16-TIER-1 (2026-12-23, under DEC-DELEG-K; reversible). The product has four tiers: documented, inferred, plausible-procedural, open gap. A tier statement may carry a word after its tier name. The words below are NOT tiers and the gate never reads them as tiers: the statement always names one of the four tiers first (the product reads that word with tierName and shows the whole statement beside the mark) and the word says how that tier came about. This table is the one place that defines them; `used_by` lists the classes whose statements use the word.",
+  "computed": {
+   "tier": "inferred",
+   "means": "derived by a stated formula from documented inputs; nothing of it was observed, and no source states the value, so it is never read as documented",
+   "used_by": [
+    "env.ephemeris"
+   ]
+  },
+  "estimates": {
+   "tier": "inferred",
+   "means": "inferred with a stated method (the statement names the method or the observers it rests on); not a measurement at the place and time",
+   "used_by": [
+    "env.weather"
+   ]
+  },
+  "contested": {
+   "tier": "inferred",
+   "means": "sources conflict and every reading is carried as a selectable scenario; none is made the default (Law cl.6). The member keeps the tier of its own reading; the conflict stays visible beside it (tier_printed, the conflict flag, the scenarios)",
+   "used_by": [
+    "structures.state_schedule"
+   ]
+  }
+ },
  "classes": [
   {
    "id": "layer.units",
@@ -536,6 +560,22 @@
    "visible": true,
    "loaded_by": [
     "static scan of app/src"
+   ],
+   "exempt": "navigation data, not battle claims (528 members: 16 tour stops and 512 monument places): each is a place name, a label and a map and camera position that the site's own Virtual Walkthrough and Monuments sections give; none states a time, number, strength, movement or event of 1-3 July 1863, and the day label of a tour stop is the site's own section for the stop. The product says so where the class is shown (shown_in). DEC-CIN16-TIER-1",
+   "exempt_members": {
+    "total": 528,
+    "tour[]": 16,
+    "monuments[]": 512
+   },
+   "shown_in": [
+    {
+     "file": "docs/battle-theatre/app/src/ui/panels.mjs",
+     "text": "used here only as places to fly to"
+    },
+    {
+     "file": "docs/battle-theatre/app/src/ui/panels.mjs",
+     "text": "They are used only as camera positions"
+    }
    ]
   },
   {
@@ -570,6 +610,9 @@
       "src",
       "source"
      ]
+    },
+    "inherit": {
+     "tier": "layer_tier"
     }
    },
    "files": [
@@ -578,7 +621,8 @@
    "visible": true,
    "loaded_by": [
     "static scan of app/src"
-   ]
+   ],
+   "tier_from": "docs/battle-theatre/app/data/site-memorials.json: layer_tier and layer_tier_basis (DEC-CIN16-TIER-1)"
   },
   {
    "id": "data.site_tour_stops",
@@ -595,6 +639,21 @@
    "visible": true,
    "loaded_by": [
     "static scan of app/src"
+   ],
+   "exempt": "navigation data, not battle claims (16 members): the stops of the site's Virtual Walkthrough as camera positions (name, label, day label, map position, viewpoint, heading); the narration, video and street-level image of a stop are not in the file, and no member states a time, number, strength, movement or event of 1-3 July 1863; the day beside a stop is the day the site gives it and moves the camera only, never the clock. The product says so where the class is shown (shown_in). DEC-CIN16-TIER-1",
+   "exempt_members": {
+    "total": 16,
+    "tour[]": 16
+   },
+   "shown_in": [
+    {
+     "file": "docs/battle-theatre/app/src/ext/site-places.mjs",
+     "text": "a stop is not an 1863 feature"
+    },
+    {
+     "file": "docs/battle-theatre/app/src/ext/site-places.mjs",
+     "text": "choosing a stop moves the camera only, never the clock"
+    }
    ]
   },
   {
@@ -643,6 +702,9 @@
    "visible": true,
    "loaded_by": [
     "static scan of app/src"
+   ],
+   "tier_statement_words": [
+    "computed"
    ]
   },
   {
@@ -658,6 +720,9 @@
    "visible": true,
    "loaded_by": [
     "static scan of app/src"
+   ],
+   "tier_statement_words": [
+    "estimates"
    ]
   },
   {
@@ -704,7 +769,10 @@
    "loaded_by": [
     "static scan of app/src"
    ],
-   "validity": "state"
+   "validity": "state",
+   "tier_statement_words": [
+    "contested"
+   ]
   },
   {
    "id": "structures.structures",

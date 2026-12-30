@@ -6,7 +6,8 @@ const nice = s => String(s).replace(/_/g, ' ');
 const TIERS = ['documented', 'inferred', 'plausible-procedural', 'open gap'];
 export function buildKit({ raw, units }) {
   const K = raw.kit;
-  const NA = (id, why) => ({ id: 'KIT-' + id, unit: id, valid_from: null, valid_to: null, items: [{ category: 'Kit', item: why, tier: 'open gap', sources: [], valid_from: null, valid_to: null }], validator: { rule: 'PDF B.6.12 kit validator', passed: null, note: 'not run: ' + why } });
+  const REG_FORMATION = 'EG-D16-01';   // the open register entry that holds a formation above the regiment having no kit record
+  const NA = (id, why, register) => ({ id: 'KIT-' + id, unit: id, valid_from: null, valid_to: null, items: [{ category: 'Kit', item: why, tier: 'open gap', sources: [], valid_from: null, valid_to: null, ...(register ? { register: [register] } : {}) }], validator: { rule: 'PDF B.6.12 kit validator', passed: null, note: 'not run: ' + why } });
   if (!K) return id => NA(id, 'kit data not available to this layer');
   const keyOf = u => u.army + '.' + u.id.split('-').pop().toUpperCase();
   const byKey = new Map();
@@ -17,7 +18,7 @@ export function buildKit({ raw, units }) {
   const fn = (id) => {
     if (cache.has(id)) return cache.get(id);
     const u = by.get(id); let m;
-    if (!u || u.children.length) m = NA(id, 'no kit record for a formation above the regiment');
+    if (!u || u.children.length) m = NA(id, 'no kit record for a formation above the regiment', u && u.children.length ? REG_FORMATION : null);
     else {
       const rec = idToKit.get(id), arm = u.arm === 'cavalry' ? 'cavalry' : u.arm === 'artillery' ? 'artillery' : 'infantry', side = u.army === 'US' ? 'union' : 'confederate';
       const def = K.defaults[`default.${side}.${arm}`], fields = { ...(def ? def.fields : {}), ...(rec ? rec.fields : {}) }, items = [];

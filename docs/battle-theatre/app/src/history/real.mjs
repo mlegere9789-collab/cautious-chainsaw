@@ -23,10 +23,11 @@ import { fateModel, describeLoss, lossPools, windowIndex, windowsOf, solvePlan, 
 import { FORMATION_SECONDS } from './contract.mjs';
 import { createFigures, RENDERER_SUPPORT } from './figures.mjs';
 import { SEED } from '../config.mjs';
-import { resolveFireWindows, stretchesOf } from './fire-windows.mjs';
+import { resolveFireWindows, stretchesOf, piecesOf } from './fire-windows.mjs';
 
 // speeds (m/s). march: the shell's own marching speed (config of the prototype world, 1.25 m/s = 4.5 km/h). double-quick: Hardee 1861 prints 4,000 yards in about 25 minutes
 // (drill/drill_hardee.json, claim check on the Hardee text) = 2.44 m/s. Cavalry has no rate in the repository: it uses the march rate here (a model parameter, not a claim).
+export const REG_GUNS_NO_COUNT = 'EG-D16-02';   // evidence-gap register: batteries and artillery groups with no stated gun count
 export const REG_GAIT_SPLIT = 'EG-0980';   // evidence-gap register: the order (march, then double quick) and the join point of a split leg are a plausible-procedural reconstruction
 export const SPEED = { march: 1.25, double_quick: 4000 * 0.9144 / (25 * 60), quick: 110 * 28 * 0.0254 / 60, dq_min: 165 * 33 * 0.0254 / 60 };
 // A declared gait is a documented gait (gate Q05.1): `march` = a speed from common time (90 x 28 in.) to quick time (110 x 28 in., SPEED.quick), `double_quick` = from the double quick (165 x 33 in., SPEED.dq_min) to the
@@ -162,7 +163,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
     }
     if (m) return { status: 'not_drawn', count: null, types: m.guns, printed: m.guns_printed, kit_battery: m.kit, tier: m.tier, weak_source: m.weak_source, sources: ['KIT-GUNS', ...m.source_keys], reason: `the gun type is stated (${m.guns_printed}) but no count: not drawn` };
     if (c) return { status: 'not_drawn', count: null, printed: c.guns_printed, kit_battery: c.kit, tier: 'open gap', sources: ['KIT-GUNS'], reason: c.reason };
-    return { status: 'not_drawn', count: null, tier: 'open gap', sources: ['KIT-GUNS'], reason: 'no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied' };
+    return { status: 'not_drawn', count: null, tier: 'open gap', sources: ['KIT-GUNS'], reason: 'no stated gun count (PDF B.6.14 gap: gun types are stated for 29 of 125 batteries); no default count is applied', register: [REG_GUNS_NO_COUNT] };
   }
 
   // ---- sources
@@ -257,7 +258,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
   const units = U.map((u, i) => {
     const s = strengths.get(u.id), plan = plans.get(u.id), drawn = drawnIds.has(u.id), leaf = cand.includes(u) || isLeafLevel(u);
     const nm = tidyName(u.name), parent = u.parent ? tidyName(by.get(u.parent).name) : null;
-    const strength = { min: s.min, max: s.max, drawn: drawn ? s.drawn : 0, share: s.drawn, basis: absentBy.has(u.id) ? `documented absent from the field (${absentBy.get(u.id).register}, ${absentBy.get(u.id).decision}): no figure is drawn and none is counted in the field totals` : s.basis, tier: s.tier, sources: s.sources, weak_source: s.weak_source, kind: s.kind, ...(s.basis_key ? { basis_key: s.basis_key } : {}), ...(s.as_of ? { as_of: s.as_of } : {}), ...(s.alternatives ? { alternatives: s.alternatives } : {}), ...(s.bound ? { bound: s.bound } : {}), ...(s.hedge ? { hedge: s.hedge } : {}), ...(s.figure_kind ? { figure_kind: s.figure_kind } : {}), ...(s.composition ? { composition: s.composition } : {}), ...(s.officers_documented === false ? { officers_documented: false } : {}), ...(s.selection_status ? { selection_status: s.selection_status, selection_note: s.selection_note } : {}), ...(s.shared_entry ? { shared_entry: s.shared_entry } : {}) };
+    const strength = { min: s.min, max: s.max, drawn: drawn ? s.drawn : 0, share: s.drawn, basis: absentBy.has(u.id) ? `documented absent from the field (${absentBy.get(u.id).register}, ${absentBy.get(u.id).decision}): no figure is drawn and none is counted in the field totals` : s.basis, tier: s.tier, sources: s.sources, weak_source: s.weak_source, kind: s.kind, ...(s.basis_key ? { basis_key: s.basis_key } : {}), ...(s.as_of ? { as_of: s.as_of } : {}), ...(s.alternatives ? { alternatives: s.alternatives } : {}), ...(s.bound ? { bound: s.bound } : {}), ...(s.hedge ? { hedge: s.hedge } : {}), ...(s.figure_kind ? { figure_kind: s.figure_kind } : {}), ...(s.composition ? { composition: s.composition } : {}), ...(s.officers_documented === false ? { officers_documented: false } : {}), ...(s.selection_status ? { selection_status: s.selection_status, selection_note: s.selection_note } : {}), ...(s.shared_entry ? { shared_entry: s.shared_entry } : {}), ...(s.register ? { register: [s.register] } : {}) };
     let render, tier, why, approach = null;
     if (drawn) { approach = approachCard(u, plan); render = plan.status; tier = 'plausible-procedural'; why = plan.status === 'moving' ? (plan.stops.length ? `Placed by a printed approach road and dated place(s); slot inside the place, strength share and formation are plausible-procedural. ${approach.text} ${offsetNote(plan)}` : `Placed by a printed approach road and a day-level position of the troop maps (documented for the day; the time it got there is modelled, the card says between when and when); slot inside the position, strength share and formation are plausible-procedural. ${approach.text}`) + dayWhy(plan) : `Shown only where its approach road leaves the loaded ground: ${plan.reason}. ${approach.text}${dayWhy(plan)}`; }
     else if (absentBy.has(u.id)) { render = 'not_on_field'; tier = 'documented'; why = absenceText(absentBy.get(u.id)); }
@@ -553,8 +554,9 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
       // activities: only where a clause names one; applied when the unit stands still (a clause that falls inside a march waits for its end), after it is on the field and before it leaves
       const stopIds = new Set([...plan.stops.map(x => x.po), ...(plan.skipped || []).filter(x => x.reason === 'already at this place').map(x => x.entry)]);
       // the battery's own windows of fire from the reports (gun-fire-record.json): they decide when it serves its guns; a placement clause that opens fire without an end does not (the record holds the end)
-      const gwAll = fwAll.filter(w => w.units.includes(id)), gw = gwAll.filter(w => !w.partial);
-      for (const w of gwAll) if (w.partial) actNotes.push({ unit: id, activity: w.id, skipped: 'partial window, recorded and not played (the layer serves a battery whole): ' + w.partial });
+      const gwAll = fwAll.filter(w => w.units.includes(id)), gw = gwAll.filter(w => !w.partial || (w.play_pieces && piecesOf(w, unit.guns)));          // DEC-CIN16-VISUAL-14: a window that names its pieces is played for those pieces
+      for (const w of gwAll) if (w.partial && !gw.includes(w)) actNotes.push({ unit: id, activity: w.id, skipped: 'partial window, recorded and not played (the layer serves a battery whole): ' + w.partial });
+      for (const w of gw) { const pc = piecesOf(w, unit.guns); if (pc) actNotes.push({ unit: id, activity: w.id, partly_played: `${pc.n} of ${pc.of} pieces serve${pc.stand_in ? ' (a stand-in: the report names the battery and the time, not each piece)' : ''}; ${pc.basis}`, tier: pc.tier }); }
       for (const n of fwNotes) if (n.units.includes(id)) actNotes.push({ unit: id, activity: n.id, skipped: n.why });
       const iwAll = ifAll.filter(w => w.units.includes(id)), iw = iwAll.filter(w => !w.partial);
       for (const n of ifNotes) if (n.units.includes(id)) actNotes.push({ unit: id, activity: n.id, skipped: n.why });
@@ -573,7 +575,8 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
         if (leaveAt != null && ta >= leaveAt) { actNotes.push({ unit: id, activity: a.id, skipped: 'after the unit has left' }); continue; }
         push({ t: ta, unit: id, type: 'activity', activity: a.activity, heading_deg: headingAt(id, ta, ev, plan), ...ACT_TAG });
       }
-      for (const w of stretchesOf(gw)) {                                    // windows that touch are one stretch of service; each end carries the tier of its own basis
+      const gwGroups = new Map(); for (const w of gw) { const k = JSON.stringify((piecesOf(w, unit.guns) || {}).k || null); if (!gwGroups.has(k)) gwGroups.set(k, []); gwGroups.get(k).push(w); }      // windows that play different pieces are different stretches (a stretch is one set of serving pieces)
+      for (const w of [...gwGroups.values()].flatMap(g => stretchesOf(g).map(x => ({ ...x, pc: piecesOf(g.find(y => y.id === x.start_window), unit.guns) })))) {                                    // windows that touch are one stretch of service; each end carries the tier of its own basis
         const at = [];
         for (const [tm, act, tier, wid] of [[w.from_min, 'serve_guns', w.start_tier, w.start_window], [w.to_min, 'stand', w.end_tier, w.end_window]]) {
           let ta = tm; if (ta < t0) { actNotes.push({ unit: id, activity: wid, skipped: 'before the unit enters the map' }); break; }
@@ -583,7 +586,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
         }
         if (!at.length) continue;                                           // the stretch begins before the unit is on the map, or after it has left; a stand that falls after the unit has left is closed by its leaving
         if (at.length > 1 && at[1].t <= at[0].t) { actNotes.push({ unit: id, activity: w.ids[0], skipped: 'the unit is on the march through the whole window (a clause inside a march waits for its end)' }); continue; }
-        for (const a of at) push({ t: a.t, unit: id, type: 'activity', activity: a.act, heading_deg: headingAt(id, a.t, ev, plan), tier: a.tier, sources: ['OR27-GUNS'], window: a.wid });
+        for (const a of at) push({ t: a.t, unit: id, type: 'activity', activity: a.act, heading_deg: headingAt(id, a.t, ev, plan), tier: a.tier, sources: ['OR27-GUNS'], window: a.wid, ...(a.act === 'serve_guns' && w.pc ? { pieces: { k: w.pc.k, n: w.pc.n, of: w.pc.of, stand_in: w.pc.stand_in, tier: w.pc.tier, basis: w.pc.basis } } : {}) });
       }
       for (const w of stretchesOf(iw)) {                                    // an infantry window is a stretch of fire: `fire` at its start, `stand` at its end; each end carries the tier of its own basis
         const at = [];

@@ -35,6 +35,7 @@ const xz = c => T.xz(c[0], c[1]), inGround = ([x, z]) => Math.abs(x) <= T.W / 2 
 const SRC = {};
 const srcKeys = p => (p.sources || []).map(s => { const k = s.key || s.src_key || s.cite.slice(0, 40); if (!SRC[k]) SRC[k] = { cite: s.cite, type: s.type || null, url: s.url || null }; return k; }).filter((k, i, a) => a.indexOf(k) === i);
 const TIER_OF_CONF = { Documented: 'documented', Estimated: 'inferred', Contested: 'inferred', Unknown: 'open gap' };
+const REG_CROSSING_TYPE = 'EG-D16-09';   // the open register entry for the bridge type unknown at the Stevens Run crossings (cinema round 16, R16-2)
 const ORDER = ['documented', 'inferred', 'plausible-procedural', 'open gap'], weaker = (a, b) => ORDER[Math.max(ORDER.indexOf(a), ORDER.indexOf(b))];
 
 // ---- geometry helpers (metres in the terrain frame)
@@ -72,6 +73,11 @@ const XW = {
   'bld-spangler-farm': { all: ['STR-SPANGLER_H-HOUSE1', 'STR-SPANGLER_H-OUTBUILDING1', 'STR-SPANGLER_H-OUTBUILDING2', 'STR-SPANGLER_H-OUTBUILDING3', 'STR-SPANGLER_H-OUTBUILDING4', 'STR-SPANGLER_H-OUTBUILDING5'], parts: { barn_forebay: ['STR-SPANGLER_H-BARN1'] } },
   'bld-henry-culp-farm': { all: ['STR-CULP-HOUSE1', 'STR-CULP-OUTBUILDING1', 'STR-CULP-OUTBUILDING2', 'STR-CULP-OUTBUILDING3', 'STR-CULP-OUTBUILDING4'] },
   'bld-poorhouse-christ-lutheran-wills': { all: ['STR-ALMSHOUSE-COMPLEX_BUILDING1', 'STR-ALMSHOUSE-COMPLEX_BUILDING2', 'STR-ALMSHOUSE-COMPLEX_BUILDING3', 'STR-ALMSHOUSE-COMPLEX_BUILDING4', 'STR-ALMSHOUSE-COMPLEX_BUILDING5', 'STR-ALMSHOUSE-COMPLEX_BUILDING6', 'STR-ALMSHOUSE-COMPLEX_BUILDING7', 'STR-ALMSHOUSE-COMPLEX_BUILDING8', 'STR-ALMSHOUSE-COMPLEX_BUILDING9'], parts: { poorhouse: [], christ_lutheran_church: ['STR-TOWN-CHRIST_LUTHERAN'] } },
+  // R16-3 (DEC-CIN16-SCHED-1): records written from quoted sources for four drawn buildings that had none (schedule rows S-0xx name them)
+  'bld-dobbin-house': { all: ['STR-TOWN-DOBBIN_HOUSE'] },
+  'bld-garlach-house': { all: ['STR-TOWN-GARLACH_HOUSE'] },
+  'bld-sheads-house': { all: ['STR-TOWN-SHEADS_HOUSE'] },
+  'bld-mcallister-mill': { all: ['STR-SITE-MCALLISTER_MILL'] },
 };
 // catalogue features of the basemap that no structures.json record names (kept as drawn objects with no schedule row)
 const NO_RECORD_NOTE = 'named in the basemap catalogue only; structures.json has no record for it, so no state row applies';
@@ -156,24 +162,28 @@ const roads = [];
 const SURFACE = f => { const p = f.properties; if (/turnpike/.test(p.subtype)) return { surface: 'macadam', basis: 'NPS-TREAT-2004 p20, 22-23 (three of the roads from Gettysburg were macadamized turnpikes); which three is named only for the Baltimore and Chambersburg pikes' + (p.id === 'RD-006' ? ' (the York Pike is the third by class, not by a printed name: inferred)' : ''), tier: p.id === 'RD-006' ? 'inferred' : 'documented' }; return { surface: 'dirt', basis: 'NPS-TREAT-2004 p20 (most of the ten roads at the square were dirt); generic for a county or township road, a lane or a cart path', tier: 'plausible-procedural' }; };
 const WIDTH = { turnpike: 6.5, 'county road': 5.5, 'township road': 4.5, lane: 3, 'town square': 5.5 };      // the widths the basemap draws (BUILD.md 4.3): generic, not measured
 const widthOf = p => { for (const k of Object.keys(WIDTH)) if (p.subtype.startsWith(k)) return WIDTH[k]; return /lane/.test(p.subtype) ? 3 : 4.5; };
+// R16-3: the structures.json record each drawn road names (the same road is named in both catalogues); a road with no entry keeps no record (open gap, register proposal cinema16-q03-schedule-rows)
+const ROAD_REC = { 'RD-001': 'RD-baltimore-pike', 'RD-002': 'RD-chambersburg-pike', 'RD-004': 'RD-taneytown-road', 'RD-003': 'RD-emmitsburg-road', 'RD-006': 'RD-york-pike', 'RD-007': 'RD-harrisburg-road', 'RD-014': 'RD-wheatfield-road' };
 const road = (f, cls) => {
   const p = f.properties, row = { layer: 'basemap ' + (cls === 'lane' ? 'lanes' : cls.startsWith('rail') ? 'railways' : 'roads'), id: p.id, name: p.name, kind: p.subtype, geometry_kind: 'line', err_m: p.positional_error_m ?? null, conf: p.confidence, record: null };
   if (p.present_1863 !== true || p.confidence === 'Unknown') { row.decision = 'not drawn'; row.group = p.present_1863 === false ? 'post-1863' : 'unknown'; row.reason = p.present_1863 === false ? 'not in 1863 (post-1863 railway)' : 'extent unknown / confidence Unknown: the basemap does not draw it'; inv.push(row); return; }
   const lines = linesOf(f.geometry).map(l => l.map(c => [r6(c[0]), r6(c[1])])), inside = lines.filter(l => l.map(xz).some(inGround));
   if (!inside.length) { row.decision = 'not drawn'; row.group = 'outside'; row.reason = 'outside the loaded ground (6.2 x 6.1 km)'; inv.push(row); return; }
   const surf = cls === 'rail_track' ? { surface: 'rail', basis: 'the line is the railway; track gauge and ballast are not in the record (generic bed)', tier: 'plausible-procedural' } : cls === 'rail_grade' ? { surface: 'grade', basis: 'graded, no track laid (p.subtype); bed colour generic', tier: 'plausible-procedural' } : cls === 'lane' ? { surface: 'cart', basis: 'NPS-TREAT-2004 p27-28: the woodlot section is a cart path, the outer sections improved; generic', tier: 'plausible-procedural' } : SURFACE(f);
-  roads.push({ id: p.id, cls, name: p.name, subtype: p.subtype, surface: surf.surface, surface_basis: surf.basis, surface_tier: surf.tier, width_m: cls === 'rail_track' ? 4 : cls === 'rail_grade' ? 5 : widthOf(p), width_basis: 'generic (the width the basemap draws, BUILD.md 4.3), not measured', err: p.positional_error_m, conf: p.confidence, lines: inside, src: srcKeys(p), period_note: p.period_note || null, tier: TIER_OF_CONF[p.confidence] });
+  roads.push({ id: p.id, cls, name: p.name, subtype: p.subtype, surface: surf.surface, surface_basis: surf.basis, surface_tier: surf.tier, width_m: cls === 'rail_track' ? 4 : cls === 'rail_grade' ? 5 : widthOf(p), width_basis: 'generic (the width the basemap draws, BUILD.md 4.3), not measured', err: p.positional_error_m, conf: p.confidence, lines: inside, src: srcKeys(p), rec: ROAD_REC[p.id] || null, part: null, state_id: ROAD_REC[p.id] || null, period_note: p.period_note || null, tier: TIER_OF_CONF[p.confidence] });
   row.decision = 'drawn'; row.group = cls; row.class = 'roads'; row.reason = `ground ribbon, ${surf.surface} surface (${surf.tier})`; inv.push(row);
 };
 for (const f of ROADS) road(f, 'road');
 for (const f of LANES) road(f, 'lane');
+// the record of each railway marker: the trestle (as before) and, R16-3, the Carlisle Street depot (RL-006 is the depot of the record bld-rr-station, built 1858-59)
+const RAIL_REC = { 'RL-007': 'bld-rock-creek-rr-bridge', 'RL-006': 'bld-rr-station' };
 for (const f of RAIL) {
   const p = f.properties;
   if (f.geometry.type === 'Point') {
     const q = xz(f.geometry.coordinates), row = { layer: 'basemap railways', id: p.id, name: p.name, kind: p.subtype, geometry_kind: 'point', err_m: p.positional_error_m, conf: p.confidence, record: null };
     if (!inGround(q) || p.present_1863 !== true) { row.decision = 'not drawn'; row.group = 'outside'; row.reason = 'outside the loaded ground or not in 1863'; inv.push(row); continue; }
-    points.push({ id: p.id, name: p.name, subtype: p.subtype, kind: p.id === 'RL-007' ? 'trestle' : 'depot', err: p.positional_error_m, conf: p.confidence, gk: 'point', represents: 'site position, not a footprint', src: srcKeys(p), rec: p.id === 'RL-007' ? 'bld-rock-creek-rr-bridge' : null, part: null, state_id: p.id === 'RL-007' ? 'bld-rock-creek-rr-bridge' : null, pt: f.geometry.coordinates.map(r6), tier: TIER_OF_CONF[p.confidence], present: true, notes: p.period_note || null });
-    row.decision = 'marker'; row.group = 'point'; row.class = 'markers'; row.record = p.id === 'RL-007' ? 'bld-rock-creek-rr-bridge' : null; row.reason = 'a point only: a labelled marker'; inv.push(row); continue;
+    points.push({ id: p.id, name: p.name, subtype: p.subtype, kind: p.id === 'RL-007' ? 'trestle' : 'depot', err: p.positional_error_m, conf: p.confidence, gk: 'point', represents: 'site position, not a footprint', src: srcKeys(p), rec: RAIL_REC[p.id] || null, part: null, state_id: RAIL_REC[p.id] || null, pt: f.geometry.coordinates.map(r6), tier: TIER_OF_CONF[p.confidence], present: true, notes: p.period_note || null });
+    row.decision = 'marker'; row.group = 'point'; row.class = 'markers'; row.record = RAIL_REC[p.id] || null; row.reason = 'a point only: a labelled marker'; inv.push(row); continue;
   }
   road(f, p.id === 'RL-001' ? 'rail_track' : 'rail_grade');
 }
@@ -183,7 +193,7 @@ for (const f of BRIDGES) {
   const p = f.properties, q = xz(f.geometry.coordinates), row = { layer: 'basemap bridges', id: p.id, name: p.name, kind: p.subtype, geometry_kind: 'point (road centreline x stream)', err_m: p.positional_error_m, conf: p.confidence, record: null };
   if (!inGround(q)) { row.decision = 'not drawn'; row.group = 'outside'; row.reason = 'outside the loaded ground (6.2 x 6.1 km)'; inv.push(row); continue; }
   const kind = /^ford/.test(p.subtype) ? 'ford' : /^crossing/.test(p.subtype) ? 'crossing' : 'bridge';
-  points.push({ id: p.id, name: p.name, subtype: p.subtype, kind, err: p.positional_error_m, conf: p.confidence, gk: 'crossing point', represents: 'the crossing of the catalogued road centreline with the stream, not a structure outline', src: srcKeys(p), rec: null, part: null, state_id: null, pt: f.geometry.coordinates.map(r6), tier: TIER_OF_CONF[p.confidence], present: true, notes: p.period_note || null });
+  points.push({ id: p.id, name: p.name, subtype: p.subtype, kind, err: p.positional_error_m, conf: p.confidence, gk: 'crossing point', represents: 'the crossing of the catalogued road centreline with the stream, not a structure outline', src: srcKeys(p), rec: null, part: null, state_id: null, pt: f.geometry.coordinates.map(r6), tier: TIER_OF_CONF[p.confidence], present: true, notes: p.period_note || null, ...(TIER_OF_CONF[p.confidence] === 'open gap' ? { register: [REG_CROSSING_TYPE] } : {}) });
   row.decision = 'marker'; row.group = 'point'; row.class = 'markers'; row.reason = `a ${kind} at a point only: a labelled marker`; inv.push(row);
 }
 

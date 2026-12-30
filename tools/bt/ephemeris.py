@@ -748,7 +748,7 @@ def main():
         horizon_label="ASTRONOMICAL HORIZON ONLY. The local horizon (South Mountain to the west, the Round Tops) is NOT modelled. "
                       "PDF B.10.2 says the terrain model must supply it; the PDF's estimate that South Mountain advances apparent sunset by "
                       "10 to 20 minutes is an estimate, not a computed value, and is not applied here.",
-        tier="computed (not measured); the clock is a project convention (no standard time existed in 1863)",
+        tier="inferred (computed: derived by a stated formula from documented inputs, not measured; astropy builtin ephemeris, checked against an own Meeus implementation, for the site position and the date with the Espenak and Meeus delta-T polynomial; the clock is a project convention, no standard time existed in 1863)",
         events_note="events_lmt_minutes_since_midnight: per LMT date, minutes since 00:00 LMT of that date, linear-interpolated between "
                     "minute rows (sub-second); sun_transit/moon_transit are upper transits (azimuth passes 180 deg), *_alt is the altitude at transit.",
         agreement=agreement,

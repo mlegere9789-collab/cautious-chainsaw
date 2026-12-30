@@ -15,7 +15,10 @@ export class Fires {
   constructor(data, P, opts = {}) {
     this.d = data; this.P = P; this.toXZ = opts.toXZ; this.groundAt = opts.groundAt || (() => 0); this.scenario = opts.scenario || {}; this.contact = opts.contact || (() => false);
     this.ign = new Map(); this.host = []; this.refused = []; this.plumeLast = null;
-    this.srcs = data.sources.map(s => { const [x, z] = this.toXZ ? this.toXZ(s.pos.lng, s.pos.lat) : [0, 0]; return { ...s, x, z, y: this.groundAt(x, z) }; });
+    // a source is placed only where the documented longitude and latitude convert to metres. Without the converter it has NO place and is not drawn (it used to be put at the world origin: three plumes on one spot in the middle of
+    // the fields, software-GL review D7); `unplaced` lists them so that a host can say so.
+    this.srcs = data.sources.map(s => { const placed = !!this.toXZ, [x, z] = placed ? this.toXZ(s.pos.lng, s.pos.lat) : [NaN, NaN]; return { ...s, x, z, y: placed ? this.groundAt(x, z) : 0, placed }; });
+    this.unplaced = this.srcs.filter(s => !s.placed).map(s => s.id);
     this.byId = new Map(this.srcs.map(s => [s.id, s]));
   }
   window(s) {
@@ -63,6 +66,7 @@ export class Fires {
   active(t, out = []) {
     out.length = 0; const st = {}; const P = this.P.fire;
     for (const s of this.srcs) {
+      if (!s.placed) continue;
       this.state(s.id, t, st); if (st.flame <= 0 && st.smoke <= 0) continue;
       const hr = P.flame_height_m[s.kind] || P.flame_height_m.small;
       out.push({ id: s.id, x: s.x, y: s.y, z: s.z, kind: s.kind, flame: st.flame, smoke: st.smoke, uncertain: st.uncertain, phase: st.phase, height: hr[0] + (hr[1] - hr[0]) * st.flame, radius: s.kind === 'barn' ? 9 : s.kind === 'house' ? 8 : 3, seed: strHash(s.id), host: false });

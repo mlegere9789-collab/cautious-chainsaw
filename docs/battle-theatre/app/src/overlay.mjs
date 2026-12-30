@@ -2,11 +2,14 @@
 // position uncertainty, labels, placeholder objects (works), and hit testing for clicks. Reads the stage's per-frame unit table; draws nothing else.
 import { speedOfSound } from './audio3d/physics.mjs';
 import { TIER_STYLE } from './config.mjs';
-import { LabelPlacer, ellipsize } from './label-placer.mjs';
+import { LabelPlacer, ellipsize, fitLabel } from './label-placer.mjs';
 import { infantryWindowAt } from './history/fire-windows.mjs';
 import { planCues, clusterText, CUE_PLAN } from './cue-plan.mjs';
 
 export const CLUSTER_MAX_W = 420, CLUSTER_SPOTS = Object.freeze([[12, 14], [12, -8], [-120, 14], [12, 32], [12, -26]]);      // round 10: the words of a cluster of cues are longer than a name, and are tried at four more places before they are given up
+export const LABEL_BACK = 'rgba(14,14,25,.78)';      // the backing of a structure label (the colour of the markers' labels in structures/overlay.mjs)
+const SPOT0 = Object.freeze([Object.freeze([0, 0])]);
+export const WORKS_LABEL = Object.freeze({ maxLines: 3, back: true, spots: Object.freeze([[0, 0], [0, -1.05]]), lead: Object.freeze([-6, 6]) });      // the name of a work or a wall: up to three lines, never cut inside a number, on a backing, at its place or (a box is taller than a line) one box above it with a line to the mark it names (never farther: a label far from its mark names nothing)
 export const LABEL_MAX_W = 260;      // css px: a longer label is cut with an ellipsis (the whole name is on the card)
 
 const GLYPH = {
@@ -117,7 +120,7 @@ export class Overlay {
     return n;
   }
   draw(tMin, opts) {
-    const c = this.c; if (!c) return; const { w, h, dpr } = this; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h); this.tMin = tMin; this.placer.reset(w, h); if (this.cinema && this.claims) for (const b of this.claims) this.placer.boxes.push(b);       // the film's own words (caption, legend, notice) are claimed first: a label never prints over them
+    const c = this.c; if (!c) return; const { w, h, dpr } = this; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h); this.tMin = tMin; this.placer.reset(w, h); if (this._deferred) this._deferred.length = 0; if (this.cinema && this.claims) for (const b of this.claims) this.placer.boxes.push(b);       // the film's own words (caption, legend, notice) are claimed first: a label never prints over them
     const st = this.stage, p = this.proj, units = this.ids; let labels = 0; this.individualsDrawn = 0; this.individualsFull = 0; this.cueFacts = 0; this.reportFronts = 0; this.cueQueue = []; this.cueClusters = 0; this.gapTray = null; this.gapTrayCompact = false; this.labelsPlaced = 0; this.labelsSkipped = 0;
     if (this.show) {
       c.lineWidth = 1.4; c.font = this.font;
@@ -144,10 +147,33 @@ export class Overlay {
   }
   // one text label: cut to LABEL_MAX_W, claimed against the labels already placed this frame (priority = call order), drawn with a dark outline so it reads over grass, fields and the night picture.
   // (x, y) is the text baseline start, as for fillText. Returns whether it was drawn. The tier mark it belongs to is drawn by the caller and is never affected.
-  label(c, text, x, y, color, px, alpha, maxW = LABEL_MAX_W) {
-    c.font = px + 'px system-ui, sans-serif'; const mw = t => c.measureText(t).width, t = ellipsize(text, maxW, mw);
-    const ok = t && this.placer.claim(x - 2, y - px, mw(t) + 4, px + 4); if (!ok) { this.labelsSkipped++; c.font = this.font; return false; }
-    this.labelsPlaced++; c.globalAlpha = alpha; c.lineJoin = 'round'; c.lineWidth = 3.2; c.strokeStyle = 'rgba(8,10,18,.72)'; c.strokeText(t, x, y); c.fillStyle = color; c.fillText(t, x, y); c.globalAlpha = 1; c.lineWidth = 1.4; c.font = this.font; return true;
+  // opt: { maxLines } wraps a name on up to that many lines and never cuts a number (label-placer.mjs fitLabel); { back: true } puts the dark backing of the structure labels behind the words.
+  // While `deferLabels` is on (the theatre sets it when the structure marks follow), the words are claimed here, in priority order, but painted by flushLabels() AFTER the structure marks: an outline of a
+  // wall, a lane or a building is never painted over a label (software-GL review 2026-12-24, D5: dashed outlines ran through "Low stone wall at the foot of Cemetery...").
+  label(c, text, x, y, color, px, alpha, maxW = LABEL_MAX_W, opt = null) {
+    c.font = px + 'px system-ui, sans-serif'; const mw = t => c.measureText(t).width, multi = opt && opt.maxLines > 1;
+    const lines = multi ? fitLabel(text, maxW, mw, opt.maxLines).lines : [ellipsize(text, maxW, mw)], lh = px + 3, bw = lines.reduce((m, l) => Math.max(m, mw(l)), 0) + 4, bh = px + 4 + (lines.length - 1) * lh;
+    let ok = false, lead = null;
+    if (lines.length && lines[0]) {
+      const spots = (opt && opt.spots) || SPOT0;      // the place it asks for, then the others it may take (a wrapped name is taller than a line and may not fit where one line did)
+      for (const [fx, fy] of spots) { const xs = x + fx * bw, ys = y + fy * bh; if (this.placer.free(xs - 2, ys - px, bw, bh)) { ok = this.placer.claim(xs - 2, ys - px, bw, bh); if (ok && (fx || fy) && opt.lead) lead = [x + opt.lead[0], y + opt.lead[1], xs - 4, ys - px + (fy < 0 ? bh : 0)]; x = xs; y = ys; break; } }
+      if (!ok && spots === SPOT0) ok = this.placer.claim(x - 2, y - px, bw, bh);      // the one place: a refusal is counted by the placer, as before
+    }
+    if (!ok) { this.labelsSkipped++; c.font = this.font; return false; }
+    this.labelsPlaced++; const q = { lines, x, y, color, px, alpha, lh, bw, bh, back: !!(opt && opt.back), lead };
+    if (this.deferLabels) { (this._deferred || (this._deferred = [])).push(q); c.font = this.font; return true; }
+    this.paintLabel(c, q); return true;
+  }
+  paintLabel(c, q) {
+    c.font = q.px + 'px system-ui, sans-serif'; c.globalAlpha = q.alpha; if (q.lead) { c.beginPath(); c.moveTo(q.lead[0], q.lead[1]); c.lineTo(q.lead[2], q.lead[3]); c.strokeStyle = q.color; c.lineWidth = 1; c.globalAlpha = q.alpha * 0.8; c.stroke(); c.globalAlpha = q.alpha; }      // a label moved off its place keeps a thin line to the mark it names
+    if (q.back) { c.fillStyle = LABEL_BACK; c.fillRect(q.x - 4, q.y - q.px - 1, q.bw + 4, q.bh + 1); }
+    c.lineJoin = 'round'; c.lineWidth = 3.2; c.strokeStyle = 'rgba(8,10,18,.72)'; c.fillStyle = q.color;
+    for (let k = 0; k < q.lines.length; k++) { c.strokeText(q.lines[k], q.x, q.y + k * q.lh); c.fillText(q.lines[k], q.x, q.y + k * q.lh); }
+    c.globalAlpha = 1; c.lineWidth = 1.4; c.font = this.font;
+  }
+  /** paints the labels that label() held back (the structure marks have been painted by now); the claims were made in call order, so the words keep their priority */
+  flushLabels() {
+    const c = this.c, q = this._deferred; if (!c || !q || !q.length) return 0; const n = q.length; c.save(); for (const l of q) this.paintLabel(c, l); c.restore(); q.length = 0; return n;
   }
   // a dark underlay beneath a mark, so that a mark in any tier colour stays legible over grass, fields and the night picture (the mark's glyph and outline pattern still carry the tier)
   halo(c, w) { c.setLineDash([]); c.strokeStyle = 'rgba(8,10,18,.6)'; c.lineWidth = w; c.stroke(); c.lineWidth = 1.4; }
@@ -241,7 +267,7 @@ export class Overlay {
         let g = this.objPts.get(o.id); if (!g) { g = geo.xz(o.at.lng, o.at.lat); this.objPts.set(o.id, g); }
         const r = o.at.sigma_m; c.beginPath(); let ok = true, f0 = null;
         for (let k = 0; k <= 36; k++) { const a = k / 36 * 6.2832, wx = g[0] + Math.cos(a) * r, wz = g[1] + Math.sin(a) * r; if (!this.project(wx, T.h(wx, wz) + 1.5, wz, p)) { ok = false; break; } if (!f0) f0 = [p[0], p[1], p[2]]; k ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); }
-        if (ok) { c.lineWidth = 1.6; c.strokeStyle = S.color; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]); c.lineWidth = 1.4; if (f0 && f0[2] < 1800) this.label(c, `${o.name} · at ${o.at.place} (no mapped line)${o.pre_existing ? '' : ` · ${Math.round(prog * 100)}% built`}`, f0[0] + 6, f0[1] - 6, S.color, 11.5, 1); }
+        if (ok) { c.lineWidth = 1.6; c.strokeStyle = S.color; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]); c.lineWidth = 1.4; if (f0 && f0[2] < 1800) this.label(c, `${o.name} · at ${o.at.place} (no mapped line)${o.pre_existing ? '' : ` · ${Math.round(prog * 100)}% built`}`, f0[0] + 6, f0[1] - 6, S.color, 11.5, 1, LABEL_MAX_W, WORKS_LABEL); }
         continue;
       }
       let pts = this.objPts.get(o.id); if (!pts) { pts = o.line.map(q => geo.xz(q.lng, q.lat)); this.objPts.set(o.id, pts); }
@@ -254,7 +280,7 @@ export class Overlay {
       }
       this.halo(c, (o.pre_existing ? 2 : 3) + 2); c.lineWidth = o.pre_existing ? 2 : 3; c.strokeStyle = S.color; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]); c.lineWidth = 1.4;
       if (first) { GLYPH[S.glyph](c, first[0], first[1], 5); c.fillStyle = S.color + '55'; c.fill(); c.strokeStyle = S.color; c.setLineDash(S.dash.length ? [3, 2] : []); c.stroke(); c.setLineDash([]); }       // the glyph of the tier at the start of the line
-      if (first && first[2] < 900) this.label(c, o.name + (o.pre_existing ? '' : ` (${Math.round(prog * 100)}% built)`), first[0] + 6, first[1] - 6, S.color, 11.5, 1);
+      if (first && first[2] < 900) this.label(c, o.name + (o.pre_existing ? '' : ` (${Math.round(prog * 100)}% built)`), first[0] + 6, first[1] - 6, S.color, 11.5, 1, LABEL_MAX_W, WORKS_LABEL);
     }
   }
   // click -> unit index (or -1): footprint containing the point, else the nearest mark within 22 px

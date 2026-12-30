@@ -73,7 +73,7 @@ test('the conflicts: every alternative of a window is a declared candidate; ever
 
 test('the gaps: each names the report ids read and a reason; a battery with a window is not also a total gap; the two Alexander batteries are windowed', () => {
   const gapUnits = new Set(REC.gaps.map(g => g.unit)), winUnits = new Set(REC.windows.flatMap(w => w.units));
-  for (const g of REC.gaps) { assert.ok(g.why.length > 40 && g.reports_read.length >= 1 && g.guns > 0, g.unit); assert.ok(!winUnits.has(g.unit), `${g.unit} has a window and a total gap`); }
+  for (const g of REC.gaps) { assert.ok(g.why.length > 40 && g.reports_read.length >= 1 && (g.guns > 0 || g.kind === 'no_guns_drawn' /* DEC-CIN16-VISUAL-14: a battalion whose guns the layer does not draw is listed with the clock its report prints */), g.unit); assert.ok(!winUnits.has(g.unit), `${g.unit} has a window and a total gap`); }
   assert.ok(winUnits.has('cs-1c-res-art-alexander-madisonla') && winUnits.has('cs-1c-res-art-alexander-bath'));
   // the 29 clocked + 19 unclocked + 2 unclaimed batteries of the task (the lists of tmp/gunfire/gap_lists.json, DEC-DELEG-K K8): each is a window or a registered gap, none silently dropped
   const TASK = ["us-1c-art-5me", "us-1c-art-1nyl", "us-1c-art-1pab", "us-2c-art-1rib", "us-2c-art-4usa", "us-3c-art-1njb", "us-3c-art-4ny", "us-3c-art-1rie", "us-3c-art-4usk", "us-5c-art-1ohl", "us-5c-art-5usd", "us-6c-art-1ny", "us-11c-art-1nyi", "us-art-reserve-ransom-5usc", "us-art-reserve-mcgilvery-5ma", "us-art-reserve-mcgilvery-9ma", "us-art-reserve-mcgilvery-15ny", "us-art-reserve-mcgilvery-pac", "us-art-reserve-taft-5ny", "us-art-reserve-huntington-1nh", "us-art-reserve-huntington-1ohh", "us-art-reserve-huntington-1paf", "us-art-reserve-huntington-1pag", "us-art-reserve-huntington-wvc", "us-art-reserve-fitzhugh-6me", "us-art-reserve-fitzhugh-1nj", "us-art-reserve-fitzhugh-1nyg", "us-art-reserve-fitzhugh-1nyk", "cs-3c-pender-poague", "us-1c-art-4usb", "us-2c-art-1nyb", "us-2c-art-1ria", "us-2c-art-1usi", "us-3c-art-1nyd", "us-5c-art-3ma", "us-5c-art-1nyc", "us-5c-art-5usi", "us-art-reserve-ransom-1ush", "us-art-reserve-ransom-3usf", "us-art-reserve-ransom-3usk", "us-art-reserve-ransom-4usc", "us-art-reserve-mcgilvery-paf", "us-art-reserve-taft-2ct", "us-art-reserve-fitzhugh-mda", "cs-1c-res-art-washington", "cs-2c-johnson-andrews", "cs-3c-anderson-cutts", "cs-3c-res-art-mcintosh", "cs-1c-res-art-alexander-madisonla", "cs-1c-res-art-alexander-bath"];
@@ -158,14 +158,16 @@ test('real layer: windows that touch are one stretch of service (1st PA B: 09:30
 test('real layer: a window that falls wholly inside a march leg of the unit plays no serve and no stand (the Sixth Maine arrives at 20:04; the rule view of its conflict, 19:32 to 20:00, ends before that); the note says so', async () => {
   const { L } = await mkLayer({ civilDawn: DAWN }), id = 'us-art-reserve-fitzhugh-6me', ch = { choices: {}, optionText: {} };
   assert.equal(L.fireWindows({}).find(w => w.units.includes(id)).id, 'GW-6ME-2JUL-1930-mcgilvery', 'the rule view of the conflict');
-  assert.deepEqual(L.events(ch).filter(e => e.unit === id && e.sources && e.sources.includes('OR27-GUNS')), [], 'no event of a window the unit marches through');
+  assert.deepEqual(L.events(ch).filter(e => e.unit === id && e.t < D3 && e.sources && e.sources.includes('OR27-GUNS')), [], 'no event of a window the unit marches through (on 2 July: the 3 July cannonade window of McGilvery is DEC-CIN16-VISUAL-14)');
   assert.ok(L.report(ch).activity_notes.some(n => n.unit === id && /march through the whole window/.test(n.skipped || '')));
 });
 
-test('real layer: a partial window is recorded and not played; its battery keeps whatever clause it had', async () => {
+test('real layer: a partial window with no `play_pieces` is recorded and not played; its battery keeps whatever clause it had (the Washington Artillery\'s windows now name their pieces: DEC-CIN16-VISUAL-14, tests/cannonade-play.test.mjs)', async () => {
   const { L } = await mkLayer({ civilDawn: DAWN }), rep = L.report({ choices: {}, optionText: {} }), ev = L.events({ choices: {}, optionText: {} });
-  assert.equal(ev.filter(e => e.unit === 'cs-1c-res-art-washington' && e.sources && e.sources.includes('OR27-GUNS')).length, 0);
-  assert.ok(rep.activity_notes.some(n => n.unit === 'cs-1c-res-art-washington' && /partial/.test(n.skipped || '')), 'the note names the partial window');
+  assert.equal(ev.filter(e => e.unit === 'us-art-reserve-taft-5ny' && e.window === 'GW-5NY-3JUL-1330').length, 0, 'the whole-afternoon window of the 5th New York (three guns after 3 p. m.) is not played');
+  assert.ok(rep.activity_notes.some(n => n.unit === 'us-art-reserve-taft-5ny' && n.activity === 'GW-5NY-3JUL-1330' && /partial/.test(n.skipped || '')), 'the note names the partial window');
+  const wash = ev.filter(e => e.unit === 'cs-1c-res-art-washington' && e.sources && e.sources.includes('OR27-GUNS')); assert.equal(wash.length, 2, 'serve and stand'); assert.deepEqual(wash[0].pieces.k, [0, 1, 2, 3, 4, 5, 6, 7], 'the eight Napoleons');
+  assert.ok(rep.activity_notes.some(n => n.unit === 'cs-1c-res-art-washington' && /8 of 10 pieces serve/.test(n.partly_played || '')), 'the note says the window is partly played');
 });
 
 test('real layer: every played window event names its window, carries the record\'s source key, and a window without a record unit is never played', async () => {

@@ -86,6 +86,7 @@ export function buildCopies(src, also = []) {
     source: { ...from, monuments: { literal: '_A', count: src.monuments.length, canonSha256: src.monumentsSha256, guardPin: P.monuments }, stars: { file: 'data/monuments.json', count: src.stars.monuments.length, sha256: src.starsSha256, pin: P.stars } },
     kept: { monuments: KEPT.monuments.map(k => (k === 'lon' ? 'lng' : k)), stars: KEPT.stars }, notKept: { stars: NOT_KEPT.stars }, renamed: { lon: 'lng' },
     copy: { monumentsSha256: sha256(canon(monuments)), starsSha256: sha256(canon(stars)) },
+    layer_tier: 'inferred', layer_tier_basis: "Tier of every member of monuments[] and stars[] (DEC-CIN16-TIER-1): inferred, the tier the product gives the layer (app/src/ext/site-places.mjs LAYER.tier). A member states the name, the honouree, the place and the position of a LATER memorial as the site lists them. It states nothing about 1-3 July 1863; that the memorials are later than the battle rests on Bachelder 1889, pp. 21-22 (BACH-WHATTOSEE-1889). 503 of the 512 monuments carry no source of their own; the 9 monuments and the 9 stars that cite one (Stone Sentinels, HMDB, Wikipedia) cite it for a position, and none is read here for exactly that claim, so none is raised above the layer tier (Law cl.4). The year each was put up is not in this file: it is documented for 74 and inferred for 1 of the 75 members of site-memorial-years.json (National Park Service reports) and an open gap for every other memorial (proposed EG-MON-01).",
     monuments, stars,
   };
   const tourFile = {

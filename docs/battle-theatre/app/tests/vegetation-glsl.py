@@ -82,7 +82,7 @@ for nme in PROGS:
 
 # ---- 3. the uniforms gl.mjs looks up and sets, with the type of its setter (gl.uniform1i for a sampler unit, 1f, 4f, 3fv)
 EXPECT = {
-  'veg-decal': {'uVegState': 'sampler2D', 'uVisit': 'sampler2D', 'uT': 'float', 'uGrid': 'vec4', 'uOverlay': 'float', 'uVisitOn': 'float', 'uTierCol': 'vec3', 'uCov': 'sampler2D', 'uCovG': 'vec4'},
+  'veg-decal': {'uVegState': 'sampler2D', 'uVisit': 'sampler2D', 'uT': 'float', 'uGrid': 'vec4', 'uOverlay': 'float', 'uVisitOn': 'float', 'uTierCol': 'vec3', 'uCov': 'sampler2D', 'uCovG': 'vec4', 'uIds': 'usampler2D', 'uIdG': 'vec4'},
   'veg-tree': {'uVegState': 'sampler2D', 'uFar': 'float', 'uTrunk': 'float', 'uSpA': 'vec3', 'uSpB': 'vec3', 'uSpC': 'vec3', 'uWind': 'vec4', 'uSway': 'float', 'uReveal': 'vec4', 'uNearBranch': 'float'},
   'veg-tree-shadow': {'uVegState': 'sampler2D', 'uFar': 'float', 'uSpC': 'vec3', 'uWind': 'vec4', 'uSway': 'float', 'uNearBranch': 'float', 'uReveal': 'vec4'},
   'veg-shell': {'uVegState': 'sampler2D', 'uVisit': 'sampler2D', 'uT': 'float', 'uGrid': 'vec4', 'uVisitOn': 'float', 'uRange': 'float', 'uLayers': 'float', 'uWind': 'vec4', 'uSway': 'float', 'uCov': 'sampler2D', 'uCovG': 'vec4'}, 'veg-apron': {}}

@@ -85,7 +85,15 @@
     "time_parse": "clock",
     "granularity": "clock"
    },
-   "closing_window": null
+   "closing_window": {
+    "window": [
+     "1863-07-05T00:00",
+     null,
+     null
+    ],
+    "time_parse": "date",
+    "granularity": "date"
+   }
   },
   {
    "id": "H-03",
@@ -155,7 +163,15 @@
     "time_parse": "date",
     "granularity": "date"
    },
-   "closing_window": null
+   "closing_window": {
+    "window": [
+     "1863-07-11T00:00",
+     null,
+     null
+    ],
+    "time_parse": "date",
+    "granularity": "date"
+   }
   },
   {
    "id": "H-05",
@@ -185,7 +201,15 @@
     "time_parse": "date",
     "granularity": "date"
    },
-   "closing_window": null
+   "closing_window": {
+    "window": [
+     "1863-07-05T00:00",
+     null,
+     null
+    ],
+    "time_parse": "date",
+    "granularity": "date"
+   }
   },
   {
    "id": "H-06",
@@ -460,9 +484,13 @@
    "claim_support_verified": false,
    "parse_status": "parsed",
    "setup_window": {
-    "window": null,
-    "time_parse": "phrase",
-    "granularity": "phrase"
+    "window": [
+     "1863-07-03T00:00",
+     null,
+     null
+    ],
+    "time_parse": "date",
+    "granularity": "date"
    },
    "closing_window": {
     "window": [
@@ -490,8 +518,24 @@
    "weak_source": false,
    "claim_support_verified": false,
    "parse_status": "parsed",
-   "setup_window": null,
-   "closing_window": null
+   "setup_window": {
+    "window": [
+     null,
+     "1863-07-04T23:59",
+     null
+    ],
+    "time_parse": "date",
+    "granularity": "date"
+   },
+   "closing_window": {
+    "window": [
+     "1863-07-26T00:00",
+     null,
+     null
+    ],
+    "time_parse": "date",
+    "granularity": "date"
+   }
   },
   {
    "id": "H-15",
@@ -521,7 +565,15 @@
     "time_parse": "date",
     "granularity": "date"
    },
-   "closing_window": null
+   "closing_window": {
+    "window": [
+     "1863-07-18T00:00",
+     null,
+     null
+    ],
+    "time_parse": "date",
+    "granularity": "date"
+   }
   },
   {
    "id": "H-16",
@@ -579,7 +631,15 @@
     "time_parse": "date",
     "granularity": "date"
    },
-   "closing_window": null
+   "closing_window": {
+    "window": [
+     "1863-07-27T00:00",
+     null,
+     null
+    ],
+    "time_parse": "date",
+    "granularity": "date"
+   }
   },
   {
    "id": "H-18",
@@ -653,7 +713,15 @@
     "time_parse": "date",
     "granularity": "date"
    },
-   "closing_window": null
+   "closing_window": {
+    "window": [
+     "1863-07-04T00:00",
+     "1863-07-04T23:59",
+     null
+    ],
+    "time_parse": "date",
+    "granularity": "date"
+   }
   },
   {
    "id": "H-21",
@@ -715,7 +783,15 @@
     "time_parse": "date",
     "granularity": "date"
    },
-   "closing_window": null
+   "closing_window": {
+    "window": [
+     "1863-08-09T00:00",
+     null,
+     null
+    ],
+    "time_parse": "date",
+    "granularity": "date"
+   }
   },
   {
    "id": "H-23",
@@ -1089,7 +1165,10 @@
    "role": "Stretcher-bearer methods, bandsmen, blankets as litters, wheelbarrows, hospital stewards, 1863 training",
    "notes": "No source retrieved",
    "tier": "open gap",
-   "src": "n/a"
+   "src": "n/a",
+   "register": [
+    "EG-ANIM-11"
+   ]
   }
  ],
  "casualty_behaviours": [
@@ -1147,7 +1226,10 @@
    "actors": "Details",
    "window": "From Jul 4 on",
    "tier": "documented (burning, 3,000-5,000 horses and mules); open gap (details)",
-   "basis": "HN-Storm"
+   "basis": "HN-Storm",
+   "register": [
+    "EG-D16-10"
+   ]
   }
  ],
  "camp_letterman_features_printed": "Camp features: dead house, embalming tent, cookhouse, warehouse tent, cemetery of about 1,200 graves, amputated limbs buried in barrels and later sent to the Army Medical Museum.",

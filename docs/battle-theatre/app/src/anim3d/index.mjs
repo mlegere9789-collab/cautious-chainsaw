@@ -4,7 +4,7 @@
 //   anim.setSegments(unitId, [{ t0, activity, speed, route, posture, plan, night }])   activity timeline from the history layer; plan = FirePlan for 'fire' / 'serve_guns'
 //   anim.setFalls(unitId, fallT, fate)                           from the stage's 'state' events
 //   anim.sampleFigure(unitId, k, t, outFrame, ground?, x, z, yaw) -> clip indices; outFrame is a rig frame (rig.frameLen floats); feed rig.expandFrame / rig.fk / rig.skin, or the baked textures of bake.mjs
-//   anim.advance(t0, t1)                                         emits the events of [t0, t1) on anim.bus, sorted by t
+//   anim.advance(t0, t1, only?)                                  emits the events of [t0, t1) on anim.bus, sorted by t (only: a Set or WeakSet of the animators to run, default all)
 // Everything is a pure function of (inputs, t): seeking never changes what an instant looks or sounds like.
 import { ClipLibrary } from './library.mjs';
 import { UnitAnimator, GAIT_SPEEDS, ClipSel, Seg, SEL_TA, SEL_TB, SEL_W } from './unit-anim.mjs';
@@ -67,9 +67,11 @@ export class AnimSystem {
   // ---- events
   _push(t, type, unit, fig, aux = 0, aux2 = 0) { const q = this.q; if (q.n >= q.t.length) this._grow(); const i = q.n++; q.t[i] = t; q.type[i] = type; q.unit[i] = unit; q.fig[i] = fig; q.aux[i] = aux; q.aux2[i] = aux2; }
   _grow() { const q = this.q, m = q.t.length * 2; const g = (A, T) => { const B = new T(m); B.set(A); return B; }; q.t = g(q.t, Float64Array); q.type = g(q.type, Uint8Array); q.unit = g(q.unit, Int32Array); q.fig = g(q.fig, Int32Array); q.aux = g(q.aux, Float64Array); q.aux2 = g(q.aux2, Int32Array); q.order = new Uint32Array(m); }
-  advance(t0, t1) {
+  // `only` (optional, anything with .has(unitAnimator): a Set or a WeakSet) restricts the window to those animators: the catch-up of fx-host.mjs feeds the effects the shots of animators that were built after
+  // the seek's replay (the crowd driver builds them a few at a time), so that the smoke of a minute does not depend on the order and the speed in which they came to exist. Absent: every animator, as ever.
+  advance(t0, t1, only = null) {
     const q = this.q; q.n = 0;
-    for (const ua of this.unitList) { const S = ua.segs; if (!S.length) continue; const nearList = this.nearSet.get(ua.unitId) || null;
+    for (const ua of this.unitList) { if (only && !only.has(ua)) continue; const S = ua.segs; if (!S.length) continue; const nearList = this.nearSet.get(ua.unitId) || null;
       for (let si = 0; si < S.length; si++) { const s = S[si], sEnd = si + 1 < S.length ? S[si + 1].t0 : Infinity; if (sEnd <= t0 || s.t0 >= t1 + 30) continue;
         if (s.t0 >= t0 && s.t0 < t1) this._push(s.t0, EV.ACT, ua.uidx, -1, si, si > 0 ? si - 1 : -1);
         if ((s.kind === 'fire' || s.kind === 'guns' || (s.kind === 'dismount' && s.activity === 'fire')) && s.plan) this._planEvents(ua, s, sEnd, t0, t1, nearList);

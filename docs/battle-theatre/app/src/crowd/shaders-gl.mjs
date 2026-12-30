@@ -4,7 +4,7 @@
 //   IMP    far impostors: one instance per world figure (all of them), placed by the prototype's own place() from the unit / soldier tables; the baked views carry material ids, colours come from the outfit variant.
 import { MATC, NSLOT } from './tables.mjs';
 import { FLAG_CONST } from './flag-shader.mjs';
-import { LOD_DAB } from './lod.mjs';
+import { LOD_DAB, LOD_FAR } from './lod.mjs';
 import { FLAG_GLSL } from './flag-shader.mjs';
 import { MAT } from '../figures3d/palette.mjs';
 import { FAR_CLOTH } from './far-cloth.mjs';
@@ -98,11 +98,12 @@ void main() {
   float ppm = meta.y, hm = meta.x; float qh = 64.0 / ppm * sc, qw = 48.0 / ppm * sc, yb = (hm * 0.5 - 32.0 / ppm) * sc;
   float pxPerM = scr.y * 0.5 / (misc.x * dist), hpx = qh * pxPerM, cover = 1.0, dm = b > 0.0 ? 1.0 - bandS(hpx * fsc, uR.w, b) : (hpx < uR.w ? 1.0 : 0.0);
   if (hpx < 3.0) { qh = max(qh, 3.0 / pxPerM); qw = max(qw, 1.7 / pxPerM); cover = clamp(hpx / 3.0, 0.12, 1.0); }
+  float kFar = b > 0.0 ? max(smoothstep(${LOD_DAB.lowPx.toFixed(1)}, uR.w, hpx * fsc), (1.0 - min(1.0, max(${LOD_DAB.w.toFixed(3)}, ${LOD_FAR.minPx.toFixed(2)} / max(qw * pxPerM, 0.001)))) / ${(1 - LOD_DAB.w).toFixed(3)}) : 0.0;      // D6: the dab keeps the width of a man (or minPx pixels) at every size (lod.mjs dabKFar)
   vec3 toCam = normalize(vec3(-d3.x, 0.0, -d3.z)); vec3 right = vec3(toCam.z, 0.0, -toCam.x); float cx = float(gl_VertexID & 1) * 2.0 - 1.0; float cy = float((gl_VertexID >> 1) & 1);
   vec3 wp = p.pos + right * (cx * qw * 0.5) + vec3(0.0, yb + cy * qh, 0.0); gl_Position = vp * vec4(wp, 1.0); vWp = wp; vQ = vec2(cx * 0.5 + 0.5, cy);
   float hh = p.head, c = cos(hh), s = sin(hh); float dxm = toCam.x * c - toCam.z * s, dzm = toCam.x * s + toCam.z * c; float yaw = atan(dxm, dzm); if (yaw < 0.0) yaw += 6.2831853;
   float yn = yaw / 6.2831853 * 8.0, view = b > 0.0 ? mod(floor(yn), 8.0) : mod(floor(yn + 0.5), 8.0), fv = b > 0.0 ? fract(yn) : 0.0;      // the eight baked views stand at whole numbers of yn; between two the fragment takes the next view with the share fv
-  vV = vec4(view, float(cls), cover, hash1(uint(gl_InstanceID))); vW = w; vRt = right; vF = vec4(lo / 65534.0, dm, fv, b > 0.0 ? smoothstep(${LOD_DAB.lowPx.toFixed(1)}, uR.w, hpx * fsc) : 0.0);      // w: the dab narrows to the figure's footprint as the figure grows (LOD_DAB)
+  vV = vec4(view, float(cls), cover, hash1(uint(gl_InstanceID))); vW = w; vRt = right; vF = vec4(lo / 65534.0, dm, fv, kFar);      // w: the dab narrows to the figure's footprint as the figure grows (LOD_DAB)
 }`;
 export const IMP_FS = `uniform highp sampler2DArray uImp; in vec3 vWp; in vec2 vQ; flat in uvec4 vW; flat in vec4 vV; flat in vec3 vRt; flat in vec4 vF; out vec4 o;
 void main() {
@@ -110,7 +111,8 @@ void main() {
   float u = vF.x > 0.0 ? (n - vF.x) / (1.0 - vF.x) : n; if (u > vV.z) discard; float uu = vV.z < 1.0 ? u / vV.z : u;      // u, uu: uniform numbers again (the share kept, the share of the dab)
   vec3 toCam = normalize(cam.xyz - vWp); vec3 hc = normalize(vec3(toCam.x, 0.0, toCam.z));
   if (uu < vF.y) { float fw = mix(1.0, ${LOD_DAB.w.toFixed(3)}, vF.w), mt = ${LOD_DAB.top.toFixed(3)} * vF.w, mb = ${LOD_DAB.bottom.toFixed(3)} * vF.w; if (abs(vQ.x - 0.5) > 0.5 * fw || vQ.y < mb || vQ.y > 1.0 - mt) discard;
-    int mm = vQ.y > 0.45 ? ${MATC.COAT} : ${MATC.TROUSERS}; MatR m = resolveMat(mm, vW); o = vec4(fogged(lit(m.alb, m.rough, m.metal, normalize(hc * 0.7 + vec3(0.0, 0.7, 0.0)), vWp, 1.0, 0.8), vWp), 1.0); return; }
+    int mm = vQ.y > ${LOD_FAR.head.toFixed(2)} ? ${MATC.HAIR} : vQ.y > 0.45 ? ${MATC.COAT} : ${MATC.TROUSERS}; MatR m = resolveMat(mm, vW); float tone = ${LOD_FAR.toneBase.toFixed(2)} + ${LOD_FAR.toneSpan.toFixed(2)} * fract(vV.w * 11.3 + 0.17); if (mm == ${MATC.TROUSERS}) tone *= ${LOD_FAR.legTone.toFixed(2)};      // D6: head, coat and legs in three tones, a brightness of its own for every man
+    o = vec4(fogged(lit(m.alb * tone, m.rough, m.metal, normalize(hc * 0.7 + vec3(0.0, 0.7, 0.0)), vWp, 1.0, 0.8), vWp), 1.0); return; }
   float view = vV.x; if (vF.z > 0.0 && fract(ign(gl_FragCoord.yx) + fract(vV.w * 7.0 + 0.37)) < vF.z) view = mod(view + 1.0, 8.0);
   int px = int(view) * 48 + clamp(int(vQ.x * 48.0), 0, 47), py = clamp(int((1.0 - vQ.y) * 64.0), 0, 63); vec4 t = texelFetch(uImp, ivec3(px, py, int(vV.y)), 0); int mat = int(t.r * 255.0 + 0.5); if (mat == 0) discard;
   if (((vW.w >> 16u) & 255u) > 0u && (mat == ${MAT.FLAG_WHITE} || mat == ${MAT.FLAG_RED} || mat == ${MAT.GAP})) discard;      // round 11 (DEC-CIN11-2): the cloth of a bearer beyond the figure levels is the far cloth pass's (a small cloth with the real pattern and the wind), not the baked slab

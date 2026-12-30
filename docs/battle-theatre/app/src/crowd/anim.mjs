@@ -13,6 +13,8 @@ import { GunScene } from './gun-scene.mjs';
 import { gunParts } from './gun-slices.mjs';
 import { DOUBLE_CANISTER_ID, doubleCanisterYd } from '../anim3d/gun-round.mjs';
 import { typeCaps } from '../anim3d/gun-stock.mjs';
+import { spreadRounds, perPiece } from './round-spread.mjs';
+import { piecesOf } from '../history/fire-windows.mjs';
 import { UNLIMBER_S, PROLONGE_S } from '../anim3d/gun-detach.mjs';
 
 const FIRE_CYCLE = { min: 20, max: 30, basis: 'ANIM3D-NOTES 2.3: battle rate of a rifle-musket (kit/weapons.json rate_rounds_per_min; PDF 2-3 a minute), weak sources; the tempo of a real unit at a real minute is an open gap (G-ANIM-01)' };
@@ -48,6 +50,7 @@ export class CrowdAnim {
       if (!crew && !hasGuns && lu.arm === 'artillery' && a === 'serve_guns') a = 'stand';      // a battery whose guns the layer does not draw serves no pieces: the gun count is not stated and none is invented (gate Q14.5)
       else if (!crew && hasGuns && (a === 'serve_guns' || a === 'fire')) a = 'stand';          // the battery's own men are not the detachments: the crews (world units after the layer's) serve the pieces
       else if (crew && a === 'fire') a = 'serve_guns';
+      if (crew && a === 'serve_guns' && b.pieces && b.pieces.k && !b.pieces.k.includes(this.world.extra[ui - this.nL].k)) a = 'stand';      // a window that names its pieces (DEC-CIN16-VISUAL-14, history/fire-windows.mjs piecesOf): the others stand and fire nothing
       if (cav && (a === 'stand' || a === 'halt' || a === 'rest')) a = 'halt_mounted';
       const o = { t0: b.t0, activity: a, speed: b.speed, night: b.night };
       if (a === 'fire') o.mode = 'at_will'; segs.push(o);
@@ -66,14 +69,17 @@ export class CrowdAnim {
       for (let s = 0; s < segs.length; s++) { const g = segs[s], end = s + 1 < segs.length ? segs[s + 1].t0 : Infinity; if (g.activity === 'serve_guns' && ev.t > g.t0 + UNLIMBER_S + PROLONGE_S && ev.t < end) { segs.splice(s + 1, 0, { t0: ev.t, activity: 'retreat', speed: 0, night: g.night, event: ev.id }); break; } }
     }
     if (cav && !crew) { const dm = this._dismounts(lu, segs); if (dm) { segs.length = 0; segs.push(...dm); } }
-    const out = [], fired = { fired: 0 }, infFired = new Map(), infPlay = new Map();       // infFired: window id -> the most rounds one man has fired in it so far (the stock holds across the stretches a march of the layer cuts the fire into)
+    const out = [], fired = { fired: 0 }, winStart = new Map(), spr = crew ? this._windowShares(lu) : null, infFired = new Map(), infPlay = new Map();       // infFired: window id -> the most rounds one man has fired in it so far (the stock holds across the stretches a march of the layer cuts the fire into)
     if (!crew && lu.arm === 'infantry') for (let s = 0; s < segs.length; s++) { const g = segs[s]; if (g.activity !== 'fire' || g.dm) continue; const iw = this._infantryWindow(lu.id, g.t0); if (iw) infPlay.set(iw.id, (infPlay.get(iw.id) || 0) + Math.min(s + 1 < segs.length ? segs[s + 1].t0 : iw.to_min * 60, iw.to_min * 60) - g.t0); }     // the playable seconds of each window (a march of the layer cuts it into stretches)
     // the rounds a piece fires over all its slices stay inside its stock (gate Q14.6)
     for (let s = 0; s < segs.length; s++) {
       const g = segs[s], end = s + 1 < segs.length ? segs[s + 1].t0 : Infinity;
       if (g.activity === 'serve_guns' && crew) {                         // a piece: its serving stretch is cut by the round (state 10) and by an enemy on top of it (state 12), see gun-slices.mjs
         const pieceId = this._pieceId(lu), first = !(s > 0 && segs[s - 1].activity === 'serve_guns');
-        const cap = pieceRoundsCap(lu.guns), caps = typeCaps({ pieceId, total: cap, guns: lu.guns.count, byType: lu.guns.rounds_documented && lu.guns.rounds_documented.by_type });
+        let cap = pieceRoundsCap(lu.guns), caps = typeCaps({ pieceId, total: cap, guns: lu.guns.count, byType: lu.guns.rounds_documented && lu.guns.rounds_documented.by_type });
+        // DEC-CIN16-VISUAL-15/16: the documented stock is spread over the battery's windows (round-spread.mjs); the piece fires no more than its window's share in the window, and still no more than its stock in all (the battery cap above stays the outer bound)
+        const sh = spr && spr.at(g.t0);
+        if (sh) { if (!winStart.has(sh.id)) winStart.set(sh.id, fired.fired); cap = Math.min(cap, winStart.get(sh.id) + sh.perPiece); caps = { ...caps, basis: (caps.basis ? caps.basis + ' ' : '') + sh.basis }; }
         out.push(...gunParts(g, end, { profile: this.scene.profile(ui, g.t0, end), pieceId, cap, typeCaps: caps, doubleInsideYd: this.doubleInsideYd, first, nextAct: segs[s + 1] ? segs[s + 1].activity : null, base: GUN_CYCLE, seed: this.seed, unitId: this.unitId(ui), state: fired })); continue;
       }
       if (g.activity === 'fire') {
@@ -91,6 +97,16 @@ export class CrowdAnim {
       out.push(g);
     }
     return out;
+  }
+  // DEC-CIN16-VISUAL-15: the share of the battery's documented rounds that each of its played windows may spend (resolved under the scenario's choices). -> { at(t): { id, rounds, perPiece, basis, tier } | null } or null where no
+  // documented total is printed (nothing is allocated, no number is invented: the battery cap stands). A printed share is 'documented'; every spread share is 'inferred' and says so in the plan's stockBasis.
+  _windowShares(lu) {
+    const doc = lu.guns && lu.guns.rounds_documented, total = doc && Number.isInteger(doc.rounds) ? doc.rounds : null; if (total == null || !this.layer.fireWindows) return null;
+    const ws = this.layer.fireWindows((this.stage && this.stage.choices) || {}).filter(w => w.units.includes(lu.id) && (!w.partial || (w.play_pieces && piecesOf(w, lu.guns)))); if (!ws.length) return null;
+    const r = spreadRounds({ total, windows: ws.map(w => ({ id: w.id, from_min: w.from_min, to_min: w.to_min, rounds_printed: Number.isInteger(w.rounds_printed) ? w.rounds_printed : undefined })) }); if (!r) return null;
+    const by = new Map(ws.map((w, i) => { const a = r.allocations[i], pc = piecesOf(w, lu.guns), n = pc ? pc.n : lu.guns.count, pp = perPiece(a, n);
+      return [w.id, { id: w.id, from: w.from_min * 60, to: w.to_min * 60, rounds: a.rounds, perPiece: pp, tier: a.tier, basis: `Window share ${w.id}: ${a.rounds} of the battery's documented ${total} rounds (${a.basis === 'printed' ? 'printed for this window, documented' : "spread in proportion to the window's minutes, inferred: the report prints no figure for it"}), ${pp} a piece over ${n} pieces${r.flags.length ? '; ' + r.flags.join(', ') : ''}.` }]; }));
+    return { by, at: t => { for (const x of by.values()) if (t >= x.from - 1e-6 && t < x.to + 1e-6) return x; return null; } };
   }
   // the infantry window (app/data/infantry-fire-record.json, resolved under the scenario's choices) that holds the unit at second t, or null
   _infantryWindow(id, t) { const ws = this.layer.infantryFireWindows ? this.layer.infantryFireWindows((this.stage && this.stage.choices) || {}) : []; return ws.find(w => w.units.includes(id) && t >= w.from_min * 60 - 1e-6 && t < w.to_min * 60 + 1e-6) || null; }

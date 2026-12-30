@@ -178,6 +178,8 @@ def build():
     kit_specs, weapons, artillery, cavalry = build_tables()
     import kit_overrides as KO
     kit_specs, weapons, artillery, cavalry, rep = KO.apply_overrides(kit_specs, weapons, artillery, cavalry)
+    import kit_register as KR                                      # R16-2: the register entries of the open-gap members of kit_specs (Q23.8)
+    kit_specs = KR.link(kit_specs)
     build.override_report = rep
     paths = [dump("kit_specs.json", kit_specs), dump("weapons.json", weapons), dump("artillery_batteries.json", artillery), dump("cavalry_units.json", cavalry)]
     return paths, kit_specs, weapons, artillery, cavalry

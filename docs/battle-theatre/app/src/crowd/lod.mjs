@@ -31,6 +31,15 @@ export const LOD_Q = 65534;                                                     
 // cannot hide a five-fold jump of area, so the dab narrows to the figure's footprint as the figure grows: from the whole quad at lowPx pixels (the earlier look of a small figure, kept) to a strip w wide that leaves top
 // and bottom of the quad's height empty at dabPx, where the baked view takes over.
 export const LOD_DAB = Object.freeze({ w: 0.21, top: 0.105, bottom: 0.018, lowPx: 3 });
+// Software-GL review 2026-12-24, defect D6 (a division at 700 m was a continuous dark slab, at 420 m a row of flat grey blocks): below 3 px the dab was the WHOLE impostor quad, 1.55 m wide for a man 0.5 m across and 0.5 to 0.6 m from the next, so at 700 m
+// (2.1 px a metre) the quads of a rank overlapped into one band and a man was no longer a figure. Now the dab keeps the width of a man down to LOD_FAR.minPx pixels (never less), with the head, coat and legs in three tones and a per-man brightness (a rhythm
+// along the rank, as a rank of men has), so a rank is a row of upright figures with the ground showing between them where the pixels allow. Every figure is still drawn once (one instance per man: nothing is culled or capped); only the shape and tone of a
+// far figure changed. Presentation only, plausible-procedural: the dab colours are the figure's own coat, trousers and hair materials.
+export const LOD_FAR = Object.freeze({ minPx: 1.2, head: 0.78, toneBase: 0.84, toneSpan: 0.32, legTone: 0.78 });
+// the share of the impostor quad's width the dab fills, from the quad's own width in pixels (qwPx, after the 1.7 px minimum): the width of a man (LOD_DAB.w of the quad) or LOD_FAR.minPx pixels, whichever is more, never more than the quad
+export const dabWidthShare = qwPx => Math.min(1, Math.max(LOD_DAB.w, LOD_FAR.minPx / Math.max(qwPx, 0.001)));
+// k of the shader (0 = the whole quad, 1 = the baked silhouette): the narrower of the old rule (by height) and the one by width
+export function dabKFar(hpx, qwPx) { const t = Math.min(1, Math.max(0, (hpx - LOD_DAB.lowPx) / (LOD_FADE.dabPx - LOD_DAB.lowPx))), old = t * t * (3 - 2 * t); return Math.max(old, (1 - dabWidthShare(qwPx)) / (1 - LOD_DAB.w)); }
 const H30 = Math.PI / 6;
 
 // ---------------------------------------------------------------------------------------------------- options and radii

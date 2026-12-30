@@ -5,11 +5,12 @@
 import { buildApron } from './apron.mjs';
 import { LAYER, CHUNK_M, TREE_STRIDE, selectChunks } from './mesh.mjs';
 import { stateAt, sceneMinute } from './model.mjs';
+import { SEAM } from './coverage.mjs';
 import { SHELL, SHELL_VS, SHELL_FS, buildShellChunks, refineChunk, selectShellChunks, ChunkCache } from './shell.mjs';
 import { perspective, lookAt, mul, frustumPlanes, sphereInFrustum } from '../../../../render/prototype/src/math.mjs';
 
 export const STATE_TEX_W = 1024;
-let TEX_STATE = 28, TEX_VISIT = 29, TEX_COV = 27;               // texture units: above the renderer's own (0 to 15), the weather's (12 to 15) and the crowd's (16 to 23); lowered to the last two a small driver offers
+let TEX_STATE = 28, TEX_VISIT = 29, TEX_COV = 27, TEX_IDS = 26;               // texture units: above the renderer's own (0 to 15), the weather's (12 to 15) and the crowd's (16 to 23); lowered to the last two a small driver offers
 export const CROPCODE = { forest_floor: 0, wheat: 1, rye: 2, barley: 3, oats: 4, corn: 5, hay: 6, pasture: 7, open_rock: 8, marsh: 9, rock: 10 };
 export const STAGECODE = { being_cut: 1, cut_shocked: 2, stubble: 3, mown: 4, hay_stubble: 5, plowed: 6, winter_grain_sprouts: 7, corn_stubble: 8, dormant_grass: 9, dormant_marsh: 9, rock: 10, shaded_litter: 11, leaf_litter: 11 };
 const TIERCODE = { documented: 0, inferred: 1, 'plausible-procedural': 2, 'open gap': 3 };
@@ -109,8 +110,19 @@ void main() {
 }`;
 
 const DECAL_FS = /* glsl */`
-uniform sampler2D uVisit; uniform float uT; uniform vec4 uGrid; uniform float uOverlay; uniform float uVisitOn; uniform vec3 uTierCol[4]; uniform sampler2D uCov; uniform vec4 uCovG;
+uniform sampler2D uVisit; uniform float uT; uniform vec4 uGrid; uniform float uOverlay; uniform float uVisitOn; uniform vec3 uTierCol[4]; uniform sampler2D uCov; uniform vec4 uCovG; uniform highp usampler2D uIds; uniform vec4 uIdG;
 in vec3 vWp; flat in float vU; out vec4 o;
+// software-GL review 2026-12-24, D4: the colour a unit's ground has seen from this far (a wood is its canopy beyond 70 m), and the colour of the grounds round a fragment (coverage.mjs buildGroundIds / seamShare: the same taps and weights)
+vec3 groundAlb(int u, float dist) { vec4 s0 = stx(u, 0); vec3 a = s2l(s0.rgb); if (int(s0.w + 0.5) == 0) a = mix(a, s2l(stx(u, 3).yzw), 0.9 * smoothstep(70.0, 520.0, dist)); return a; }
+vec3 seamAlb(int u, vec2 xz, float dist, vec3 own) {
+  if (uIdG.z <= 0.0 || uOverlay > 0.5 || dist > ${SEAM.skipBeyond.toFixed(1)}) return own;
+  ivec2 sz = textureSize(uIds, 0); vec3 acc = vec3(0.0); float cnt = 0.0;
+  for (int r = 0; r < 2; r++) { float R = r == 0 ? ${SEAM.far.toFixed(1)} : ${SEAM.near.toFixed(1)}, wt = r == 0 ? 0.5 : 1.0;
+    for (int k = 0; k < 8; k++) { float an = float(k) * 0.7853982 + 0.3926991; ivec2 c = clamp(ivec2(floor((xz + vec2(cos(an), sin(an)) * R - uIdG.xy) * uIdG.z)), ivec2(0), sz - 1); int n = int(texelFetch(uIds, c, 0).r) - 1;
+      if (n >= 0 && n != u) { acc += groundAlb(n, dist) * wt; cnt += wt; } } }
+  if (cnt <= 0.0) return own;
+  return mix(own, acc / cnt, min(cnt / 12.0, ${SEAM.maxShare.toFixed(2)}));
+}
 void main() {
   // round 10 (DEC-CIN10-7, gap G6): the feather of the cover (coverage.mjs): inside the outline, opacity 0 at the outline to 1 about 10 m in; the tier overlay paints the polygons exactly; presentation only
   float a = 1.0; if (uCovG.z > 0.0) { float cov = texture(uCov, (vWp.xz - uCovG.xy) * uCovG.zw).r; a = smoothstep(0.50, 0.95, cov); } if (uOverlay > 0.5) a = 1.0; if (a < 0.01) discard;
@@ -121,6 +133,7 @@ void main() {
   vec2 xz = vWp.xz; float dist = length(vWp - cam.xyz);
   vec3 alb = s2l(s0.rgb);
   if (crop == 0) alb = mix(alb, s2l(s3.yzw), 0.9 * smoothstep(70.0, 520.0, dist));      // seen from far off, a wood is its canopy (in winter its bare crowns), not its floor; close to, the floor
+  alb = seamAlb(u, xz, dist, alb);      // round 17 (DEC-CIN16-VISUAL-1, D4): near the seam of two grounds the colour goes over to the neighbour's: no hard line between a woodlot floor and a field
   float n1 = vn2(xz * 0.045), n2 = vn2(xz * 0.31), n3 = vn2(xz * 1.9), n4 = vn2(xz * 7.3);
   bool ground = crop >= 1 && crop <= 7;
   float trV = (uVisitOn > 0.5 && ground) ? visitSoft(uVisit, uGrid, uT, xz) : 0.0;
@@ -384,7 +397,7 @@ export class VegGL {
   constructor(host, model, decals, trees, opts = {}) {
     this.host = host; this.R = host.R; this.gl = host.R.gl; this.model = model; this.decals = decals; this.trees = trees; this.dead = false; this.stats = { decalTris: decals.triangles, trees: trees.n, treesDrawn: 0, chunksNear: 0, chunksFar: 0, stateWrites: 0 };
     const gl = this.gl, R = this.R; this.wind = { dirX: 0, dirZ: 0, speed: 0, t: 0, share: 0 }; this.on = { ground: true, trees: true, overlay: false, visit: true, shell: false, feather: true, apron: true }; this.ground = opts.ground || null; this.shell = null; this.shellWhy = '';
-    const units = gl.getParameter(gl.MAX_COMBINED_TEXTURE_IMAGE_UNITS); if (units < 30) { TEX_STATE = units - 3; TEX_VISIT = units - 2; TEX_COV = units - 4; } else { TEX_STATE = 28; TEX_VISIT = 29; TEX_COV = 27; }
+    const units = gl.getParameter(gl.MAX_COMBINED_TEXTURE_IMAGE_UNITS); if (units < 30) { TEX_STATE = units - 3; TEX_VISIT = units - 2; TEX_COV = units - 4; TEX_IDS = units - 5; } else { TEX_STATE = 28; TEX_VISIT = 29; TEX_COV = 27; TEX_IDS = 26; }
     const H = COMMON, made = [];
     try {
       const mk = (name, vs, fs) => { const p = R.prog(name, vs, fs); made.push(p); return p; };
@@ -398,8 +411,8 @@ export class VegGL {
     }
     const set = (p, f) => { gl.useProgram(p); f(p); };
     for (const k of ['decal', 'tree', 'shadow']) set(this.P[k], p => { const l = gl.getUniformLocation(p, 'uVegState'); if (l) gl.uniform1i(l, TEX_STATE); });
-    set(this.P.decal, p => { const l = gl.getUniformLocation(p, 'uVisit'); if (l) gl.uniform1i(l, TEX_VISIT); const c = gl.getUniformLocation(p, 'uCov'); if (c) gl.uniform1i(c, TEX_COV); });
-    this.U = { decal: Object.fromEntries(['uT', 'uGrid', 'uOverlay', 'uVisitOn', 'uTierCol', 'uCovG'].map(n => [n, gl.getUniformLocation(this.P.decal, n)])), tree: Object.fromEntries(['uFar', 'uTrunk', 'uSpA', 'uSpB', 'uSpC', 'uWind', 'uSway', 'uReveal', 'uNearBranch'].map(n => [n, gl.getUniformLocation(this.P.tree, n)])), shadow: Object.fromEntries(['uFar', 'uTrunk', 'uSpC', 'uWind', 'uSway', 'uNearBranch', 'uReveal'].map(n => [n, gl.getUniformLocation(this.P.shadow, n)])) };
+    set(this.P.decal, p => { const l = gl.getUniformLocation(p, 'uVisit'); if (l) gl.uniform1i(l, TEX_VISIT); const c = gl.getUniformLocation(p, 'uCov'); if (c) gl.uniform1i(c, TEX_COV); const d = gl.getUniformLocation(p, 'uIds'); if (d) gl.uniform1i(d, TEX_IDS); });
+    this.U = { decal: Object.fromEntries(['uT', 'uGrid', 'uOverlay', 'uVisitOn', 'uTierCol', 'uCovG', 'uIdG'].map(n => [n, gl.getUniformLocation(this.P.decal, n)])), tree: Object.fromEntries(['uFar', 'uTrunk', 'uSpA', 'uSpB', 'uSpC', 'uWind', 'uSway', 'uReveal', 'uNearBranch'].map(n => [n, gl.getUniformLocation(this.P.tree, n)])), shadow: Object.fromEntries(['uFar', 'uTrunk', 'uSpC', 'uWind', 'uSway', 'uNearBranch', 'uReveal'].map(n => [n, gl.getUniformLocation(this.P.shadow, n)])) };
     const buf = (target, data, usage = gl.STATIC_DRAW) => { const b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, data, usage); return b; };
     this.mem = 0;
     // ground cover
@@ -421,7 +434,7 @@ export class VegGL {
     this.tex = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + TEX_STATE); gl.bindTexture(gl.TEXTURE_2D, this.tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, STATE_TEX_W, this.rows);
     for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
     this.mem += this.stateBuf.byteLength;
-    this.visitTex = null; this.grid = null; this.tq = null; this.choicesKey = null; this.cov = opts.coverage || null; this.covTex = null; if (this.cov) this._makeCoverage();
+    this.visitTex = null; this.grid = null; this.tq = null; this.choicesKey = null; this.cov = opts.coverage || null; this.covTex = null; if (this.cov) this._makeCoverage(); this.ids = opts.groundIds || null; this.idsTex = null; if (this.ids) this._makeIds();
     this.spA = new Float32Array(24 * 3); this.spB = new Float32Array(24 * 3); this.spC = new Float32Array(24 * 3); model.speciesList.forEach((n, i) => this.spC.set(SPECIES_LOOK[n] || DEFAULT_LOOK, i * 3)); const lin = c => c.map(v => Math.pow(Math.max(0, v), 2.2)); model.speciesList.forEach((n, i) => { const c = model.species[n].color; this.spA.set(lin(c[0]), i * 3); this.spB.set(lin(c[1]), i * 3); });
     this.tierCol = new Float32Array([0.30, 0.78, 0.38, 0.95, 0.72, 0.18, 0.62, 0.36, 0.86, 0.60, 0.60, 0.60].map(v => Math.pow(v, 2.2)));
     // the colour of a woodlot seen from above: the mean of its species' mid colours (the data's shares), sRGB; the leaf cover mixes it with bare crowns at each time
@@ -458,6 +471,13 @@ export class VegGL {
     const gl = this.gl, c = this.cov; this.covTex = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + TEX_COV); gl.bindTexture(gl.TEXTURE_2D, this.covTex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.R8, c.nx, c.nz);
     for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
     unpackPlain(gl); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, c.nx, c.nz, gl.RED, gl.UNSIGNED_BYTE, c.tex); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.activeTexture(gl.TEXTURE0); this.mem += c.tex.byteLength;
+  }
+
+  /** software-GL review 2026-12-24, D4 (coverage.mjs buildGroundIds): which ground is on top at each 4 m cell, R16UI, nearest, on its own unit; the decal program reads the grounds round a fragment from it to blend a seam toward the neighbour's colour */
+  _makeIds() {
+    const gl = this.gl, d = this.ids; this.idsTex = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + TEX_IDS); gl.bindTexture(gl.TEXTURE_2D, this.idsTex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.R16UI, d.nx, d.nz);
+    for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
+    unpackPlain(gl); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, d.nx, d.nz, gl.RED_INTEGER, gl.UNSIGNED_SHORT, d.tex); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.activeTexture(gl.TEXTURE0); this.mem += d.tex.byteLength;
   }
 
   /** the table of first visits (grid from plan.mjs): uploaded whole when the plan is done (or on a refresh while it runs) */
@@ -530,6 +550,7 @@ export class VegGL {
       const P = this.P.decal, U = this.U.decal; gl.useProgram(P); gl.uniform1f(U.uT, tMin); gl.uniform1f(U.uOverlay, o.overlay ? 1 : 0); gl.uniform1f(U.uVisitOn, o.visit && this.grid ? 1 : 0); gl.uniform3fv(U.uTierCol, this.tierCol);
       const g = this.grid; gl.uniform4f(U.uGrid, g ? g.x0 : 0, g ? g.z0 : 0, g ? 1 / (g.nx * g.cell) : 1, g ? 1 / (g.nz * g.cell) : 1);
       const cv = this.cov && this.covTex && this.on.feather !== false ? this.cov : null; if (cv) { gl.activeTexture(gl.TEXTURE0 + TEX_COV); gl.bindTexture(gl.TEXTURE_2D, this.covTex); gl.uniform4f(U.uCovG, cv.x0, cv.z0, 1 / cv.W, 1 / cv.H); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); } else gl.uniform4f(U.uCovG, 0, 0, 0, 0);
+      const sm = this.ids && this.idsTex && this.on.feather !== false && !o.overlay ? this.ids : null; if (sm) { gl.activeTexture(gl.TEXTURE0 + TEX_IDS); gl.bindTexture(gl.TEXTURE_2D, this.idsTex); gl.uniform4f(U.uIdG, sm.x0, sm.z0, 1 / sm.cell, 1); } else gl.uniform4f(U.uIdG, 0, 0, 0, 0);       // the seam blend goes with the feather switch and is off while the tier overlay paints the polygons exactly
       gl.bindVertexArray(this.V.decal); gl.drawArrays(gl.TRIANGLES, 0, this.decals.triangles * 3); if (cv) gl.disable(gl.BLEND);
       if (o.shell && this.shell && !o.overlay) this._drawShell(gl, cam, tMin);       // the standing crop near the camera, over the ground cover (not while the tier overlay paints the ground)
     }

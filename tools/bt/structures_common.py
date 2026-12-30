@@ -47,6 +47,8 @@ def classify(printed, keys):
     nonweak = [k for k, v in weak.items() if v is None]
     all_weak = bool(keys) and not nonweak
     tier, reason = prim, 'printed tier kept'
+    if prim == 'contested':
+        tier, reason = 'inferred', "printed tier 'contested' is a conflict flag, not a tier: read as inferred; sources conflict and every reading is selectable as a scenario of the row (DEC-CIN16-TIER-1)"
     if prim == 'documented' and not nonweak:
         tier = 'inferred'
         reason = ('downgraded: PDF printed documented but every cited key is weak (%s) or none cited'

@@ -114,7 +114,7 @@ def window_json(w):
     iso_t = None if t_min is None else iso(w['day'], (t_min - minutes(w['day'], 0, 0)) // 60, (t_min - minutes(w['day'], 0, 0)) % 60)
     return {'id': w['id'], 'units': w['units'], 'day': w['day'], 'from_min': f_min, 'to_min': t_min, 'from_iso': iso_f, 'to_iso': iso_t, 'from_rule': 'civil_dawn' if daylight else None, 'duration_min': w['dur'] if (daylight or (w['to'] is None and w['dur'] is not None)) else None,
             'kind': w['kind'], 'range_yd': w['rng'], 'rounds_printed': w['rounds'], 'tier': weakest(w['start_tier'], w['end_tier']), 'start_tier': w['start_tier'], 'end_tier': w['end_tier'], 'start_basis': w['start_basis'], 'end_basis': w['end_basis'],
-            'partial': w['partial'], 'conflict': w['conflict'], 'alt': w['alt'], 'ocr_note': w['ocr'], 'sources': [source_of(s) for s in w['sources']], 'note': w['note']}
+            'partial': w['partial'], 'conflict': w['conflict'], 'alt': w['alt'], 'ocr_note': w['ocr'], 'sources': [source_of(s) for s in w['sources']], 'note': w['note'], **({'play_pieces': w['play']} if w.get('play') else {})}
 
 
 def build():
@@ -128,7 +128,7 @@ def build():
                     raise SystemExit('quote not found in %s: %r (hits %s)' % (s['report_id'], s['quote'], [x.get('record') for x in h]))
                 s['offset'] = [rid[0]['start'], rid[0]['end']]
                 s['part'] = 1
-    out = {'schema': 'gun-fire-record-1', '_doc': 'Fire windows, printed ranges and dated events of gun detachments, from Official Records reports (every quote found again in the OCR text). Minutes are since 1863-06-01 00:00. A window with no entry here is NOT documented: the layer\'s own activity clause (placement) decides, and no firing time is invented. A window with a `conflict` is one alternative of a source conflict: src/history/fire-windows.mjs chooses by the scenario\'s choice, and an unset choice takes the rule of the conflict (range_end: the latest printed start, the earliest end of those; C-028, K9). from_rule civil_dawn: the start is the civil dawn of `day` plus nothing (a "daylight" convention), the end that start plus duration_min. A window with `partial` is recorded and not played (the layer serves a battery whole). `gaps` lists the batteries whose reports were read and print no window.',
+    out = {'schema': 'gun-fire-record-1', '_doc': 'Fire windows, printed ranges and dated events of gun detachments, from Official Records reports (every quote found again in the OCR text). Minutes are since 1863-06-01 00:00. A window with no entry here is NOT documented: the layer\'s own activity clause (placement) decides, and no firing time is invented. A window with a `conflict` is one alternative of a source conflict: src/history/fire-windows.mjs chooses by the scenario\'s choice, and an unset choice takes the rule of the conflict (range_end: the latest printed start, the earliest end of those; C-028, K9). from_rule civil_dawn: the start is the civil dawn of `day` plus nothing (a "daylight" convention), the end that start plus duration_min. A window with `partial` is recorded and not played (the layer serves a battery whole) unless it also carries `play_pieces` (DEC-CIN16-VISUAL-14: the pieces the report names, or a marked stand-in, are played; the others stand). `gaps` lists the batteries whose reports were read and print no window.',
            'windows': [], 'events': [], 'aggregates': [], 'conflicts': [], 'gaps': []}
     for w in WINDOWS:
         d, h, m = w['from']

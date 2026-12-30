@@ -1222,7 +1222,7 @@ def write_all(args):
                 'basis': 'shares of the acreages the damage claims of the farms in `farms` destroyed (arable and hay), with pasture raised to its floor; a draw from this mix assigns the crop of every cell no claim names'},
     }
     doc = {'schema': SCHEMA, 'meta': meta, 'calendar': calendar_json(), 'species': TB.SPECIES, 'woods_classes': TB.WOODS, 'orchard_classes': TB.ORCHARD, 'scenarios': sc, 'farms': farm_out, 'witness_trees': wts, 'events': events,
-           'gaps': [{'id': g[0], 'title': g[1], 'what': g[2].replace('__ALT__', alt_words).replace('__MIX__', 'wheat %.0f%%, oats %.0f%%, hay %.0f%% (the report\'s: %.0f%%, %.0f%%, %.0f%%)' % tuple(100 * x for x in (mix_alt.get('wheat', 0), mix_alt.get('oats', 0), mix_alt.get('hay', 0), mix.get('wheat', 0), mix.get('oats', 0), mix.get('hay', 0)))), 'why': g[3], 'tier': g[4], 'register': 'ws-world-veg-' + g[0]} for g in TB.GAPS], 'claims': cl_out, 'units': uo}
+           'gaps': [{'id': g[0], 'title': g[1], 'what': g[2].replace('__ALT__', alt_words).replace('__MIX__', 'wheat %.0f%%, oats %.0f%%, hay %.0f%% (the report\'s: %.0f%%, %.0f%%, %.0f%%)' % tuple(100 * x for x in (mix_alt.get('wheat', 0), mix_alt.get('oats', 0), mix_alt.get('hay', 0), mix.get('wheat', 0), mix.get('oats', 0), mix.get('hay', 0)))), 'why': g[3], 'tier': g[4], 'register': 'EG-VEG-' + g[0]} for g in TB.GAPS], 'claims': cl_out, 'units': uo}
     text = json.dumps(doc, ensure_ascii=False, separators=(',', ':'))
     return text, doc
 
@@ -1237,12 +1237,13 @@ def write_register(doc):
     d = os.path.join(ROOT, 'docs', 'battle-theatre', 'GOVERNANCE', 'horde', 'ws-world', 'proposed-register')
     os.makedirs(d, exist_ok=True)
     for g in doc['gaps']:
-        path = os.path.join(d, g['register'] + '.md')
+        pid = 'ws-world-veg-' + g['id']      # the proposal keeps its own id; the entry filed from it is EG-VEG-<gap id> (tools/bt/register_data16.py), the id the data names in `register` (R16-2)
+        path = os.path.join(d, pid + '.md')
         body = ('# %s: %s\n\n| Field | Content |\n|---|---|\n| ID | %s |\n| Requirement IDs | R20, Q21 |\n| Category | %s |\n| Description | %s |\n| Why literal 100%% is not possible or blocked | %s |\n'
                 '| Evidence searched / action | Official Records vol. 27 (tools/bt/or27_find.py), the National Park Service landscape reports saved by the web task (73 texts), the public-domain books and 1863 newspapers of the library; every quote of the claims is looked up again in the saved text (tools/bt/vegetation/verify_claims.py). The claims are in app/data/vegetation.json. |\n'
                 '| Autonomous substitute applied | A calendar of ranges and seeded draws, drawn in the theatre and marked with the tier in the Vegetation panel (More). |\n| Confidence tier | %s |\n'
                 '| Product marking | Tier pill on the unit card and on the legend; the ground overlay hatches every unit that is not documented; the gap is listed in the Vegetation panel. |\n| Review status | internal review only (DEC-006: no public review label) |\n| Owner decision requested | none (work continues) |\n| Status | open |\n') % (
-            g['register'], g['title'], g['register'], 'evidence missing', g['what'], g['why'], g['tier'])
+            pid, g['title'], pid, 'evidence missing', g['what'], g['why'], g['tier'])
         with open(path, 'w', encoding='utf-8') as f:
             f.write(body)
 

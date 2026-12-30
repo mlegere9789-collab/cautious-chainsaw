@@ -15,7 +15,7 @@ How a window is read (the rules are the same for every entry; none is chosen per
          E5 a period word the report prints ("until dark", "near night", "just before sundown"): the labelled convention of history/placement.mjs PERIODS (dusk 19:32, night 20:04) -> plausible-procedural
          E6 a duration printed by OTHER reports for the same fire applied to this start (XII Corps alternatives)          -> inferred
   A report that gives neither a start nor any end of this kinds leaves a registered gap (GAPS), never a time.
-The window tier is the weakest of its start and end. Partial = the report fires only part of the battery (the layer serves a battery whole, so a partial window is recorded and NOT played).
+The window tier is the weakest of its start and end. Partial = the report fires only part of the battery: such a window is recorded and NOT played, unless it carries `play` (DEC-CIN16-VISUAL-14: the pieces the report names by type, or a marked stand-in where it names a number, are played and the others stand).
 Conflicts: where two reports print different clocks for the same battery's fire, each is a window with the same `conflict` id and its own `alt` key; none is picked here (see
 src/history/fire-windows.mjs for the view an unset choice takes: the rule of C-028)."""
 
@@ -27,9 +27,9 @@ def S(rid, quote, role):
     return {'rid': rid, 'quote': quote, 'role': role}
 
 
-def W(id, units, day, frm, to=None, *, dur=None, kind='continuous', rng=None, rounds=None, place=None, start_tier, end_tier, start_basis, end_basis, sources, note='', conflict=None, alt=None, partial=None, ocr=None):
+def W(id, units, day, frm, to=None, *, dur=None, kind='continuous', rng=None, rounds=None, place=None, start_tier, end_tier, start_basis, end_basis, sources, note='', conflict=None, alt=None, partial=None, ocr=None, play=None):
     return dict(id=id, units=units, day=day, frm=frm, to=to, dur=dur, kind=kind, rng=rng, rounds=rounds, place=place, start_tier=start_tier, end_tier=end_tier, start_basis=start_basis, end_basis=end_basis,
-                sources=sources, note=note, conflict=conflict, alt=alt, partial=partial, ocr=ocr)
+                sources=sources, note=note, conflict=conflict, alt=alt, partial=partial, ocr=ocr, play=play)
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------- the 3 July XII Corps first fire (CF-GUN-XII-START)
@@ -191,12 +191,14 @@ W_CS = [
     W('GW-WASH-3JUL-signal-1pm', ['cs-1c-res-art-washington'], 3, (13, 0), (13, 30), start_tier='documented', end_tier='plausible-procedural', start_basis='printed: "Between 1 and 2 p. m. you ordered me to give the signal for opening along the entire line": the printed RANGE; its earlier end (1 p. m.)',
       end_basis='LOWER BOUND (E4): "About thirty minutes after the signal guns had been fired, our infantry moved forward": the battalion was still firing then; the fire ran on (the advance, the guns that ran out of ammunition)',
       partial='Eshleman prints eight Napoleons and two 12-pounder howitzers, the howitzers "held in reserve": eight of ten pieces opened at the signal',
+      play={'select': 'type', 'type_id': 'napoleon_12pdr_m1857', 'count': 8, 'of': 10, 'tier': 'documented', 'basis': 'Eshleman prints "eight Napoleon guns and two 12-pounder howitzers" and the two howitzers "were held in reserve": the pieces of the Napoleon type serve, the howitzers do not (the report names the type, not the position of each piece in the line)'},
       sources=[S('R466', '1 and 2 p. m. you ordered me to give the signal for opening along the entire', 'start (a range of an hour; the OCR of the word before it, Between, is garbled)'), S('R466', 'Ahout thirty minutes after the signal guns had been fired, our infantry moved forward over the plateau in our front', 'lower bound (OCR "Ahout")')],
-      note='Washington Artillery Battalion (Eshleman), the signal guns of the cannonade of 3 July. Recorded, not played (partial).', conflict='CF-GUN-WASH-3JUL', alt='one_pm'),
+      note='Washington Artillery Battalion (Eshleman), the signal guns of the cannonade of 3 July. Played for the eight Napoleons the report names (DEC-CIN16-VISUAL-14); the two howitzers held in reserve do not serve.', conflict='CF-GUN-WASH-3JUL', alt='one_pm'),
     W('GW-WASH-3JUL-signal-2pm', ['cs-1c-res-art-washington'], 3, (14, 0), (14, 30), start_tier='documented', end_tier='plausible-procedural', start_basis='printed: "Between 1 and 2 p. m. ...": the printed RANGE; its later end (2 p. m.)', end_basis='LOWER BOUND (E4): thirty minutes after the signal the infantry moved forward',
       partial='Eight of ten pieces (the two howitzers were held in reserve)',
+      play={'select': 'type', 'type_id': 'napoleon_12pdr_m1857', 'count': 8, 'of': 10, 'tier': 'documented', 'basis': 'Eshleman prints "eight Napoleon guns and two 12-pounder howitzers" and the two howitzers "were held in reserve": the pieces of the Napoleon type serve, the howitzers do not (the report names the type, not the position of each piece in the line)'},
       sources=[S('R466', '1 and 2 p. m. you ordered me to give the signal for opening along the entire', 'start (a range of an hour; the OCR of the word before is "Bet\\\\\'(_-en")'), S('R466', 'Ahout thirty minutes after the signal guns had been fired, our infantry moved forward over the plateau in our front', 'lower bound (OCR "Ahout")')],
-      note='The other end of the printed range. Recorded, not played (partial).', conflict='CF-GUN-WASH-3JUL', alt='two_pm'),
+      note='The other end of the printed range. Played for the eight Napoleons the report names (DEC-CIN16-VISUAL-14).', conflict='CF-GUN-WASH-3JUL', alt='two_pm'),
     W('GW-ANDREWS-2JUL-1600-brown', ['cs-2c-johnson-andrews'], 2, (16, 0), DUSK, start_tier='inferred', end_tier='plausible-procedural', start_basis='printed (Brown): "On the 2d, about 4 o\'clock, a heavy fire was opened upon the enemy\'s line from Andrews\' battalion"; the meridian is not printed (p. m. read from the context); Andrews\' own report has the hour OCR-damaged ("About -1 o\'clock")',
       end_basis='CONVENTION (E5): Andrews: "sustained ... until near night"; Ewell: the artillery firing "ceased ... just before sundown": sunset 19:32 (history/placement.mjs PERIODS)',
       sources=[S('R468', 'On the 2d, about 4 o\'clock, a heavy fire was opened upon the enemy\'s line from Andrews\' battalion (under Major [J. W. ] Latimer), on our extreme left', 'start (Brown, chief of artillery of the corps)'), S('R505', 'This unequal contest was sustained by both the officers and men with great fortitude until near night', 'end (Andrews)'),
@@ -211,6 +213,96 @@ W_CS = [
 # the windows in the order they are written (the first two keep their indexes: the XII Corps windows of commit 6635230b)
 ALL = XII_ALTS + C1_WINDOWS + [W_1PAB_MORNING] + W_3C + W_5C + W_PO + W_RIG + W_CS
 
+
+# ---------------------------------------------------------------------------------------------------------------------------------- the Great Cannonade, 3 July (DEC-CIN16-VISUAL-14)
+# Windows built ONLY from the words the reports print (rules S1-S4 / E1-E6 above): every unit named here is a battery of the layer whose gun count is drawn; a battalion whose guns the layer does not draw has no pieces to play
+# and is listed under GAPS (kind 'no_guns_drawn') with the clock its report prints. The two alternatives of the signal are the clocks the reports print for it (CF-GUN-WASH-3JUL): about 1 p. m. (Lee, Pendleton, Cabell,
+# Walker, Eshleman's earlier end) and about 2 p. m. (Longstreet, Eshleman's later end); the Union side's two ends are CF-GUN-UNION-CANNON-END. None is picked.
+# `play` = which pieces of a battery the window plays: select 'type' (the type the report prints, matched on the layer's type list) or 'count_first' (the report prints the number and not which pieces: a STAND-IN, plausible-procedural).
+C_UEND = 'CF-GUN-UNION-CANNON-END'
+S_LEE = S('R426', 'About 1 p. m., at a given signal, a heavy cannonade was opened, and continued for about two hours with marked effect', 'the signal at about 1 p. m. and the length of the cannonade (Lee, the army\'s report): the advance of the infantry follows it')
+S_LS = S('R430', 'All of the batteries of the First and Third Corps, and some of those of the Second, were put into the best positions', 'the batteries named: First and Third Corps (Longstreet)')
+S_LS2 = S('R430', 'About 2 p. m. General Pickett, who had been charged with the duty of arranging the lines behind our batteries, reported that the troops were in order', 'the clock of the order to open (Longstreet): about 2 p. m.')
+S_LS3 = S('R430', 'Colonel Walton was ordered to open the batteries. The signal guns were fired, and all the batteries opened very handsomely', 'the signal guns fired and all the batteries opened (Longstreet)')
+S_SIG = S('R466', '1 and 2 p. m. you ordered me to give the signal for opening along the entire', 'the signal: a range of an hour (Eshleman; OCR garbles the word before it)')
+S_THIRTY = S('R466', 'Ahout thirty minutes after the signal guns had been fired, our infantry moved forward over the plateau in our front', 'lower bound (OCR "Ahout")')
+S_TAYLOR = S('R466', 'Captain Taylor, on my right, and Major Dearing, on my left, at this juncture ran out of ammunition and withdrew', 'Taylor (the Bath battery) was in the line at the signal and ran out of ammunition after the infantry moved: the fire ran at least to the thirty minutes (Eshleman)')
+S_TAYLOR2 = S('R465', 'I remained in this position until after the heavy cannonade of the 3d', 'Taylor\'s own report: the battery stood in its position through the cannonade (no clock)')
+S_WALKER = S('R535', 'kept up an incessant fire from about 1 j). m. to the time of the advance of the infantry', 'the clock of the fire of the Third Corps battalions (Walker, chief of artillery of the corps; OCR "j)." for "p.")')
+S_WALKER2 = S('R535', 'the battalions f)f Pegram, ^Mcintosh, Lane, and a part of Garnett\'s battalion, under Major Richardson, were put in position', 'the battalions named (OCR kept); Poague\'s "later in the day"')
+S_CAB = S('R435', 'The fire of the artillery was opened about 1 p. m. For over two hours the cannonading on both sides was almost continuous and incessant', 'the clock of the fire (Cabell: about 1 p. m., over two hours)')
+S_CAB2 = S('R435', 'The artillery ceased firing, and a part of Pickett\'s division passed over the ground occupied by these batteries', 'the end of the fire (no clock): Pickett\'s division passes')
+S_HUNT_END = S('R028', 'About 2. 30 p. m. , finding our ammunition running low and that it was very unsafe to bring up loads of it', 'the clock of the order to stop (Hunt; OCR spacing kept)')
+S_HUNT_END2 = S('R028', 'I directed that the fire should be gradually stopped, which was done', 'the order to stop the fire of the line (Hunt, chief of artillery)')
+S_MCG = [S('R318', 'At about 12.30 o\'clock the enemy opened a terrific fire upon our lines with at least one hundred and forty guns', 'the enemy\'s opening (McGilvery): 12.30'),
+         S('R318', 'After the enemyhad fired about one hour and a half, and expended at least 10,000 rounds of ammunition', 'the interval before the battery\'s own slow fire (OCR "enemyhad")'),
+         S('R318', 'a slow, well-directed fire from all the guns under my command was concentrated upon single batteries of the enemy', 'the fire of all his guns (McGilvery): 12.30 plus about an hour and a half')]
+S_MCG3 = S('R318', 'At about 3 p. m. a line of battle of about 3,000 or 4,000 men appeared, advancing directly upon our front, which was completely broken up and scattered by our fire', 'the fire is still going at about 3 p. m.: lower bound')
+MCG_BASIS = 'derived: the enemy opened "at about 12.30 o\'clock" and the slow fire of "all the guns under my command" followed "after the enemy had fired about one hour and a half": about 14:00 (two "about" clocks of one report; the unit is on his list of guns)'
+MCG_LOWER = 'LOWER BOUND (E4): "At about 3 p. m." his line is still firing ("broken up and scattered by our fire"); nothing is printed after it; the window ends there'
+HUNT_UPPER = 'UPPER BOUND (E3): "About 2.30 p. m. ... I directed that the fire should be gradually stopped, which was done" (Hunt, chief of artillery): the fire of the line ends there, the stop being gradual'
+END_ALT = ' Alternatives: Hunt (14:30) and the brigade commander\'s own report; none is picked (rule range_end).'
+
+
+def mcg(uid, short, qs, role):
+    note = 'The brigade commander\'s report (McGilvery R318) names ' + role + ' on his line of 39 guns and fires "all the guns under my command" from about 14:00. The unit has no report of its own for the cannonade (or it is quoted); the pieces are the layer\'s present pieces (guns-by-date): none is chosen.' + END_ALT
+    return [W('GW-%s-3JUL-1400-own' % short, [uid], 3, (14, 0), (15, 0), start_tier='inferred', end_tier='plausible-procedural', start_basis=MCG_BASIS, end_basis=MCG_LOWER, sources=S_MCG + [S_MCG3] + qs, note=note, conflict=C_UEND, alt='own'),
+            W('GW-%s-3JUL-1400-hunt' % short, [uid], 3, (14, 0), (14, 30), start_tier='inferred', end_tier='plausible-procedural', start_basis=MCG_BASIS, end_basis=HUNT_UPPER, sources=S_MCG + [S_HUNT_END, S_HUNT_END2] + qs, note=note, conflict=C_UEND, alt='hunt')]
+
+
+def sig(wid, uid, frm_a, to_a, frm_b, to_b, start_tier_a, start_basis_a, end_tier, end_basis, srcs_a, srcs_b, note, play=None, end_tier_b=None, end_basis_b=None):
+    return [W(wid + '-1pm', [uid], 3, frm_a, to_a, start_tier=start_tier_a, end_tier=end_tier, start_basis=start_basis_a, end_basis=end_basis, sources=srcs_a, note=note, conflict='CF-GUN-WASH-3JUL', alt='one_pm', play=play),
+            W(wid + '-2pm', [uid], 3, frm_b, to_b, start_tier='inferred', end_tier=end_tier_b or end_tier, start_basis='printed (Longstreet): "About 2 p. m. ... Colonel Walton was ordered to open the batteries. The signal guns were fired, and all the batteries opened": the batteries of the First and Third Corps (the unit is of one of them: inferred)',
+              end_basis=end_basis_b or end_basis, sources=srcs_b, note=note, conflict='CF-GUN-WASH-3JUL', alt='two_pm', play=play)]
+
+
+END_ADV = 'inferred: the fire is printed as ending at "the advance of the infantry" (Walker) / "The artillery ceased firing, and a part of Pickett\'s division passed over the ground" (Cabell); Lee prints the cannonade "about two hours" after about 1 p. m.: 15:00. Eshleman (about 30 minutes after the signal) and Alexander print earlier clocks for the advance (C-030); that axis is carried in C-030 and not here'
+W_CAN = []
+# Bath battery (Taylor, four Napoleons): the signal's alternatives; the window is the lower bound of the Washington windows (the same sentence of Eshleman)
+W_CAN += sig('GW-BATH-3JUL-signal', 'cs-1c-res-art-alexander-bath', (13, 0), (13, 30), (14, 0), (14, 30), 'inferred',
+             'printed (Eshleman): the signal was ordered "Between 1 and 2 p. m. ... for opening along the entire line" and "all the battalions along the line" opened with the Washington guns; Taylor (the Bath battery) stood on Eshleman\'s right (the earlier end 13:00; inferred for this battery)',
+             'plausible-procedural', 'LOWER BOUND (E4): Eshleman: thirty minutes after the signal the infantry moved forward and Taylor "at this juncture ran out of ammunition and withdrew": the battery was firing at least that long; the end is not printed',
+             [S_SIG, S_THIRTY, S_TAYLOR, S_TAYLOR2], [S_SIG, S_LS, S_LS2, S_LS3, S_THIRTY, S_TAYLOR, S_TAYLOR2],
+             'Bath battery (Capt. O. B. Taylor, four Napoleons), Alexander\'s battalion, on the right of the Washington Artillery near the peach orchard. No clock of its own for the cannonade is printed: Eshleman\'s signal and the thirty minutes are the words. The four guns are the whole battery.')
+# Cabell's battalion (15 pieces): one report; its own clock and the end printed as an event
+W_CAN += sig('GW-CABELL-3JUL-cannonade', 'cs-1c-mclaws-cabell', (13, 0), (15, 0), (14, 0), (15, 0), 'documented',
+             'printed: "The fire of the artillery was opened about 1 p. m." (Cabell)',
+             'inferred', 'derived: "For over two hours the cannonading ... almost continuous and incessant" (a lower bound of the length) and the end event "The artillery ceased firing, and a part of Pickett\'s division passed over the ground": 15:00 (Lee: about two hours after about 1 p. m.)',
+             [S_CAB, S_CAB2, S_LEE], [S_CAB, S_CAB2, S_LEE, S_LS, S_LS2, S_LS3],
+             'Cabell\'s battalion (the layer draws 15 pieces, the types of the table open): the report names Carlton\'s battery and a section of McCarthy\'s (two Napoleons) in the line opposite the cemetery and the sections of Payne, Anderson and Furlong on the advanced line; it does not say which pieces fire at which minute. The layer plays its present pieces (stand-in selection, plausible-procedural). The placement clause of 2 July (AC-24, serve_guns from 16:00 with no end) no longer decides for this battalion: its windows decide (K9).',
+             play={'select': 'all_present', 'tier': 'plausible-procedural', 'basis': 'Cabell names the batteries in action and the clock, not each piece (his battalion\'s pieces are drawn undated, types open): every piece the layer shows present serves; no piece is chosen.'},
+             end_tier_b='inferred')
+# the Third Corps battalions: Walker's clock for the battalions he names
+WALK_START = 'printed (Walker, chief of artillery of the Third Corps): the battalions "kept up an incessant fire from about 1 p. m."; the report of the battalion itself prints no clock (inferred for this battalion)'
+for uid, short, note, play, extra in [
+    ('cs-3c-res-art-mcintosh', 'McINTOSH', 'McIntosh\'s battalion (15 pieces): his own report prints "Previous to the charge of our men, a general fire of artillery commenced on the right, and extended along the left" and no clock; Walker prints the clock for the battalions he names. The layer plays its present pieces.',
+     {'select': 'all_present', 'tier': 'plausible-procedural', 'basis': 'Walker and McIntosh name the battalion and the time, not each piece: every piece the layer shows present serves; no piece is chosen.'}, [S('R563', 'Previous to the charge of our men. a general fire of artillery commenced on the right, and extended along the left', 'the battalion fires in the general fire before the charge (McIntosh; no clock)')]),
+    ('cs-3c-anderson-cutts', 'CUTTS', 'Lane\'s report (the Sumter battalion, Cutts absent): the guns "immediately under my command" on the ridge east of the town, fronting Cemetery Hill, "took part in the actions of the 2d and 3d": two 20-pounder Parrotts and three 3-inch navy Parrotts of Wingfield, five pieces of Ross: ten pieces of the seventeen drawn; Patterson\'s six pieces and one howitzer had been sent to Wilcox on 2 July and the report does not say where they stood on the 3d. The ten are a stand-in (the types are open in the layer).',
+     {'select': 'count_first', 'count': 10, 'of': 17, 'tier': 'plausible-procedural', 'basis': 'Lane prints ten pieces at the position (two 20-pounder Parrotts and three 3-inch navy Parrotts of Wingfield, five of Ross) and not which of the seventeen drawn pieces they are: the first ten by number stand in (plausible-procedural); the other seven (Patterson\'s, sent to Wilcox on 2 July) are not played.'},
+     [S('R548', 'With these guns immediately under my command, I took part in the actions of the 2d and', 'the ten pieces at the position took part in the actions of the 2d and 3d (Lane; OCR ";3d")')]),
+    ('cs-3c-pender-poague', 'POAGUE', 'Poague\'s battalion (16 pieces): "I at last succeeded in getting ten of my guns into position. The balance (six howitzers) were kept a short distance in rear" and "In the general engagement that occurred about the middle of the day, the battalion participated"; the six howitzers "I got no service out of". Walker prints the clock. Ten of sixteen pieces play (a stand-in: the types are open in the layer).',
+     {'select': 'count_first', 'count': 10, 'of': 16, 'tier': 'plausible-procedural', 'basis': 'Poague prints ten guns in position and six howitzers kept in rear ("I got no service out of those useless guns"); the layer holds no type per piece, so which ten of the sixteen is not told: the first ten by number stand in (plausible-procedural).'},
+     [S('R562', 'In the general engagement that occurred about the middle of the day, the battalion participated', 'the battalion participates in the general engagement (Poague: "about the middle of the day", no clock)'), S('R562', 'at last succeeded in getting ten of my guns into position. The balance (six howitzers) were kept a short distance in rear', 'ten guns in position, six howitzers in rear'), S('R562', 'I got no service out of those useless guns', 'the six howitzers fire no shot')])]:
+    W_CAN += sig('GW-%s-3JUL-cannonade' % short, uid, (13, 0), (15, 0), (14, 0), (15, 0), 'inferred', WALK_START, 'inferred', END_ADV,
+                 [S_WALKER, S_WALKER2, S_LEE] + extra, [S_WALKER, S_WALKER2, S_LEE, S_LS, S_LS2, S_LS3] + extra, note, play=play)
+# Taft's 5th New York: its own report (13.30 to 3 p. m.), Hunt's end as the alternative
+TAFT = [S('R325', 'The enemy opened fire again about 1.30 p. m., which was returned by my battery. Soon after, one of my guns burst at the muzzle, and at 3 p. m. that portion of the battery firing northward ceased firing', 'start (the return of the enemy\'s fire), the burst gun, the northward guns cease at 3 p. m. (Taft)')]
+TAFT_PLAY = {'select': 'count_first', 'count': 5, 'of': 6, 'tier': 'plausible-procedural', 'basis': 'Taft prints that "one of my guns burst at the muzzle" soon after 1.30 p. m. (no clock, no gun named): five of the six pieces serve to the end of the window; the first five by number stand in (plausible-procedural); the sixth fired before it burst and is not played.'}
+W_CAN += [
+    W('GW-5NY-3JUL-1330-cannonade-own', ['us-art-reserve-taft-5ny'], 3, (13, 30), (15, 0), start_tier='inferred', end_tier='documented', start_basis='printed: "The enemy opened fire again about 1.30 p. m., which was returned by my battery": the return follows the enemy\'s opening (inferred)',
+      end_basis='printed: "at 3 p. m. that portion of the battery firing northward ceased firing" (the other three guns went on to 4 p. m.: recorded in GW-5NY-3JUL-1330, not played)', sources=TAFT, play=TAFT_PLAY, conflict=C_UEND, alt='own',
+      note='Taft (5th New York, 20-pounder Parrotts) on Cemetery Hill: the cannonade stretch of the recorded window GW-5NY-3JUL-1330 (13.30 to about 18.00, partial, not played): 13:30 to 15:00, five of six pieces.' + END_ALT),
+    W('GW-5NY-3JUL-1330-cannonade-hunt', ['us-art-reserve-taft-5ny'], 3, (13, 30), (14, 30), start_tier='inferred', end_tier='plausible-procedural', start_basis='printed: "The enemy opened fire again about 1.30 p. m., which was returned by my battery": the return follows the enemy\'s opening (inferred)',
+      end_basis=HUNT_UPPER, sources=TAFT + [S_HUNT_END, S_HUNT_END2], play=TAFT_PLAY, conflict=C_UEND, alt='hunt',
+      note='Taft\'s start with Hunt\'s end of the line\'s fire (14:30).' + END_ALT)]
+# McGilvery's line (R318): the units of the layer on his list of 39 guns that his report fires from about 14:00
+W_CAN += mcg('us-art-reserve-mcgilvery-5ma', '5MA', [S('R318', 'Phillips\' Fifth Massachusetts, six 3-inch rifled guns', 'the battery on his line (McGilvery)'), S('R319', 'Having received orders from General Hunt and from you not to reply to their batteries, I remained silent for the first half hour', 'Phillips: silent for the first half hour (a short fire by Hancock\'s order then; "we soon ceased firing": no clock)')], 'Phillips\' Fifth Massachusetts')
+W_CAN += mcg('us-art-reserve-mcgilvery-15ny', '15NY', [S('R318', 'Hart\'s Fifteenth New York Independent Battery, four light 12- pounders', 'the battery on his line (McGilvery)'), S('R321', 'After the enemy opened with all of his batteries, I was ordered by Major McGilvery to return their fire, which I did', 'Hart: ordered to return the fire (no clock)')], 'Hart\'s Fifteenth New York')
+W_CAN += mcg('us-art-reserve-taft-2ct', '2CT', [S('R318', 'First [Second] Connecticut, four James rifled and two howitzers', 'the battery on his line (McGilvery; the brackets are the printed correction)')], 'the Second Connecticut (four James rifles and two howitzers)')
+W_CAN += mcg('us-art-reserve-mcgilvery-pac', 'PAC', [S('R318', 'Thompson\'s battery, F and C, consolidated Pennsylvania Artillery, five 3-inch rifled guns', 'the consolidated battery on his line (McGilvery)')], 'Thompson\'s consolidated Pennsylvania batteries C and F (five guns: three of C and two of F in the layer\'s schedule)')
+W_CAN += mcg('us-art-reserve-mcgilvery-paf', 'PAF', [S('R318', 'Thompson\'s battery, F and C, consolidated Pennsylvania Artillery, five 3-inch rifled guns', 'the consolidated battery on his line (McGilvery)')], 'Thompson\'s consolidated Pennsylvania batteries C and F (five guns: three of C and two of F in the layer\'s schedule)')
+W_CAN += mcg('us-art-reserve-fitzhugh-6me', '6ME', [S('R318', 'Dow\'s Sixth Maiiie Battery, four light 12-pounders', 'the battery on his line (McGilvery; OCR "Maiiie")'), S('R331', 'This fire lasted without much abatement about one hour and a half, when we discovered the enemy advancing under cover of the artillery', 'Dow\'s own clocks run earlier ("about 11 o\'clock" for the enemy\'s opening): his fire would begin about 12:30; no end is printed: not an alternative of this record, listed in EG-GUN-03')], 'Dow\'s Sixth Maine')
+ALL = ALL + W_CAN
 
 # ---------------------------------------------------------------------------------------------------------------------------------- the conflicts (descriptors read by the scenario panel)
 CONFLICTS = [
@@ -230,9 +322,16 @@ CONFLICTS = [
     {'id': C_RIG, 'element': 'the fire of Rigby\'s Maryland A battery on the morning of 3 July', 'rule': 'range_end',
      'pdf_note': 'Related to C-028 (the general fire at 05:30).', 'cands': [('rigby', 'Rigby (R332), Tyler (R315): from daylight (civil dawn), about three hours'), ('hunt', 'Hunt (R028): with all the batteries from 5.30 a. m. to 10 a. m., at intervals')],
      'register': 'EG-GUN-05', 'ref': 'C-028'},
-    {'id': 'CF-GUN-WASH-3JUL', 'element': 'the signal guns of the cannonade of 3 July (Washington Artillery Battalion)', 'rule': 'range_end',
-     'pdf_note': 'Not a row of the plan (C-029 is the end of the cannonade).', 'cands': [('one_pm', 'Eshleman (R466): between 1 and 2 p. m., the earlier end (13:00)'), ('two_pm', 'Eshleman (R466): between 1 and 2 p. m., the later end (14:00)')],
+    {'id': 'CF-GUN-WASH-3JUL', 'element': 'the clock of the signal guns of the cannonade of 3 July (the Washington Artillery Battalion and every battery whose report puts it in action at the signal)', 'rule': 'range_end',
+     'pdf_note': 'Not a row of the plan (C-029 is the end of the cannonade, C-030 the step-off of the infantry; neither is wired to these windows).',
+     'cands': [('one_pm', 'About 1 p. m.: Lee (R426: "About 1 p. m., at a given signal, a heavy cannonade was opened"), Pendleton (R428), Cabell (R435), Walker (R535, the Third Corps battalions), Eshleman (R466: between 1 and 2 p. m., the earlier end, 13:00)'),
+               ('two_pm', 'About 2 p. m.: Longstreet (R430: "About 2 p. m. ... The signal guns were fired, and all the batteries opened"), Eshleman (R466: between 1 and 2 p. m., the later end, 14:00)')],
      'register': 'EG-GUN-05', 'ref': None},
+    {'id': C_UEND, 'element': 'the end of the fire of the Union batteries of the Third Day\'s cannonade (Cemetery Hill and the line of the Artillery Reserve)', 'rule': 'range_end',
+     'pdf_note': 'Related to C-029 (the end of the cannonade: 14:00, 14:30, 15:00), which is not wired to these windows.',
+     'cands': [('own', 'the brigade commander\'s own report: Taft (R325) the northward guns cease at 3 p. m. (15:00); McGilvery (R318) his line is still firing at about 3 p. m. (15:00, a lower bound)'),
+               ('hunt', 'Hunt (R028): "About 2.30 p. m. ... I directed that the fire should be gradually stopped" (14:30)')],
+     'register': 'EG-GUN-05', 'ref': 'C-029'},
     {'id': C_AND, 'element': 'the fire of Andrews\' battalion (Johnson\'s division) on the afternoon of 2 July', 'rule': 'range_end',
      'pdf_note': 'Not a row of the plan.', 'cands': [('brown', 'Brown (R468), Andrews (R505): about 4 o\'clock until near night'), ('ewell', 'Ewell (R467): about 5 p. m., an hour')],
      'register': 'EG-GUN-05', 'ref': None},
@@ -292,4 +391,84 @@ GAPS_INSIDE = [
     ('us-art-reserve-fitzhugh-mda', 'the fire of 2 July "at about 2 o\'clock ... distant about 2,500 yards ... I ceased firing for that day": no end clock.'),
     ('us-art-reserve-mcgilvery-9ma', 'the 3 July fire at "12 o\'clock" under Baxter (15 rounds at skirmishers in a barn about 600 yd): no end clock.'),
     ('us-art-reserve-fitzhugh-6me', 'the 3 July fire after the cannonade: "This fire lasted ... about one hour and a half" from about 11 o\'clock, so about 12.30; no end clock.'),
+]
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------- the Great Cannonade: what each report prints for the batteries that have no window (DEC-CIN16-VISUAL-14)
+# Every battery or battalion whose report was read for the cannonade of 3 July is either played above (W_CAN, with the words) or listed here with the words the reports print and the reason they give no window:
+# a start with no end, an end with no start, the enemy's clock and not the battery's, no clock, "not engaged". Nothing is filled. `kind` 'no_guns_drawn' = the report prints a clock but the layer draws no guns for the battalion (DEC-DELEG-K K7: no count is invented).
+_MOVE_TO_INSIDE = {                    # units that now carry a window: their old gap stays as a gap INSIDE a windowed battery
+    'cs-3c-pender-poague': 'the 7 a. m. fire of five guns ("the guns under Captain Wyatt opened ... In a few minutes ... I directed the firing to cease"): a start, no end clock; the fire of "about the middle of the day" is played from Walker\'s clock (GW-POAGUE-3JUL-cannonade-*), ten pieces.',
+    'cs-3c-anderson-cutts': 'the 2 July fire (Lane: "took part in the actions of the 2d and 3d", no clock) and the seven pieces sent to Wilcox on 2 July (Patterson\'s, one of Ross\'s): the report does not say where they stood on the 3d; the 3 July fire is played from Walker\'s clock for ten pieces (GW-CUTTS-3JUL-cannonade-*).',
+    'cs-3c-res-art-mcintosh': 'the fire of 1 and 2 July ("The firing in the afternoon became extremely warm"): no clock; the 3 July fire is played from Walker\'s clock (GW-McINTOSH-3JUL-cannonade-*), all present pieces.',
+    'us-art-reserve-taft-2ct': 'no report of the battery itself was found (Sterling made none): the 3 July fire is McGilvery\'s (GW-2CT-3JUL-1400-*), from about 14:00; 2 July none.',
+}
+GAPS = [g for g in GAPS if g['unit'] not in _MOVE_TO_INSIDE]
+GAPS_INSIDE = GAPS_INSIDE + list(_MOVE_TO_INSIDE.items())
+_2C = [S('R076', 'The artillery of the corps, imperfectly supplied with ammunition, replied to the enemy most gallantly', 'the batteries of the Second Corps replied (Hancock): no clock for the first round'),
+       S('R076', 'The remaining batteries continued their fire until only canister remained to them, and then ceased', 'the fire ended when only canister remained (Hancock): no clock'),
+       S('R076', 'After an hour and forty-five minutes, the fire of the enemy became less furious', 'the enemy\'s fire (not the batteries\') slackens after 1 h 45 min (Hancock)'),
+       S('R098', 'for two hours the most terrific shower of shot and shell continued, ably responded to by our batteries', 'Gibbon: two hours from 1 o\'clock, "ably responded to by our batteries" (the division\'s batteries, not named, no clock of their own first round)'),
+       S('R132', 'At 1 p. m. the artillery of the enemy opened along the whole line', 'the enemy\'s clock (Hazard, chief of artillery of the corps)'),
+       S('R132', 'The batteries did not at first reply, till the fire of the enemy becoming too terrible, they returned it till all their ammunition, excepting canister, had been expended', 'the brigade\'s reply began after a delay with no clock and ended when the ammunition but canister was spent (Hazard): no start, no end clock'),
+       S('R104', 'By 2.45 o\'clock had silenced the Rhode Island battery and all the guns but one of Cushing\'s battery', 'an upper bound for Brown\'s and Cushing\'s fire (Webb): silenced by 14:45; no start')]
+_2C_WHY = ' CANNONADE (3 July, DEC-CIN16-VISUAL-14): Hancock, Gibbon, Hazard and Webb put the Second Corps batteries in action in the cannonade (the enemy opened at 1 p. m.; "for two hours ... ably responded to by our batteries"; Brown and Cushing silenced by 2.45) but the brigade commander prints that "The batteries did not at first reply" with no clock for the first round, and no end clock either (fire "until only canister remained"): a window from 13:00 would claim fire before the reply began, so none is built; the upper bound 14:45 and the enemy\'s clocks are kept here.'
+_ADD = {
+    'us-2c-art-1rib': (_2C_WHY + ' Brown "retired before the cannonading ceased" (Hancock).', _2C + [S('R076', 'Brown\'s battery (B, First Rhode Island), which had suffered severely on the 2d, and expended all of its canister on that day, retired before the cannonading ceased', 'Brown retired before the cannonade ceased (Hancock)')], ['R076', 'R098', 'R104', 'R132']),
+    'us-2c-art-4usa': (_2C_WHY, _2C, ['R076', 'R098', 'R104', 'R132']),
+    'us-2c-art-1ria': (_2C_WHY, _2C, ['R076', 'R098', 'R132']),
+    'us-2c-art-1usi': (_2C_WHY, _2C, ['R076', 'R098', 'R132']),
+    'us-2c-art-1nyb': (_2C_WHY + ' Rorty was killed and the battery "entirely exhausted" (Hazard).', _2C, ['R076', 'R098', 'R132']),
+    'us-art-reserve-huntington-1nh': (' CANNONADE (3 July): Edgell prints "At 2.30 p. m. I was ordered to take up my old position on Cemetery Hill ... I commenced again to throw shell at the enemy\'s batteries" and that "by the direction of General Meade the firing was discontinued by the batteries on the hill" before the attack "at about 4 p. m."; the discontinuing has no clock: a start (14:30), no end: no window.',
+        [S('R326', 'At 2.30 p. m. I was ordered to take up my old position on Cemetery Hill', 'the start of the cannonade fire (Edgell): 14:30'), S('R326', 'by the direction of General Meade the firing was discontinued by the batteries on the hill', 'the end of the fire (Edgell): no clock')], ['R326']),
+    'us-art-reserve-fitzhugh-1nj': (' CANNONADE (3 July): Hunt prints that Fitzhugh\'s, Parsons\', Weir\'s and Cowan\'s batteries "reached this point" and were put in position "About 3 p. m., and soon after the enemy\'s fire had ceased": the cannonade was over when they came (no window in 13:00 to 15:00).',
+        [S('R028', 'About 3 p. m., and soon after the enemy\'s fire had ceased, he formed a column of attack in the edge of the woods in front of the Second Corps', 'Hunt: the enemy\'s fire had ceased by about 3 p. m.; the batteries came then')], ['R028']),
+    'us-art-reserve-fitzhugh-1nyk': (' CANNONADE (3 July): see 1st NJ A (Hunt: the batteries of Fitzhugh, Parsons, Weir and Cowan came about 3 p. m.).', [], ['R028']),
+    'us-art-reserve-ransom-5usc': (' CANNONADE (3 July): Weir: "Remained in park until 1.3( o\'clock ... when the enemy opened fire along the whole line, and it became so hot that we fell back out of range" (OCR "1.3(", read 1.30): in park, not in action in the cannonade.',
+        [S('R317', 'when the enemy opened fire along the whole line, and it became so hot that we fell bacK out of range', 'Weir: in park at the enemy\'s opening, out of range (no fire of the battery)')], ['R317']),
+    'us-5c-art-1ohl': (' CANNONADE (3 July): Hunt prints "Gibbs\' was, however, too distant from the enemy\'s position for 12-pounders, and was not used during the day, although under fire": documented not firing.', [S('R028', 'Gibbs\' was, however, too distant from the enemy\'s position for 12-pounders, and was not used during the day, although under fire', 'documented not firing (Hunt)')], ['R028']),
+    'us-1c-art-4usb': (' CANNONADE (3 July): no report of the battery or of Wainwright\'s brigade gives its fire a clock in 13:00 to 15:00.', [], ['R071']),
+    'us-11c-art-1nyi': (' CANNONADE (3 July): Wiedrich prints "until about 1 p. m., when the battle became general"; Osborn prints "About 3 p. m. they opened along our whole front ... I ordered all our guns to cease firing" (OCR; the clock differs from every other report, 13:00 to 14:00; no clock of the battery\'s own first round or end): no window.',
+        [S('R265', 'until about 1 p. m., when the battle became general, and the enemy Isrought all his gjins to bear on our lines', 'the general fire at about 1 p. m. (Wiedrich; OCR kept): no clock for the battery\'s own fire'), S('R264', 'About 3 p. m. they opened along our whole front with an unbroken line of artillery', 'Osborn (OCR "3"): the enemy opened about 3 p. m.; the order to cease firing has no clock')], ['R265', 'R264']),
+    'us-art-reserve-huntington-1paf': (' CANNONADE (3 July): the report (Ricketts) has no clock of the cannonade for either battery.', [], ['R328']),
+    'us-art-reserve-huntington-1pag': (' CANNONADE (3 July): see 1st PA F.', [], ['R328']),
+    'us-art-reserve-ransom-1ush': (' CANNONADE (3 July): Tyler: the reserve park was shelled "about 12 o\'clock ... the cannonading being kept up for more than two hours" and the batteries of the park were ordered to the rear; no fire of the battery is clocked.', [S('R315', 'the enemy opened a terrific fire of artillery,\' which, passing over the crest of the hill, concentrated behind the lines where the reserve was lying', 'the reserve park under fire (Tyler; OCR kept): not a fire of the batteries')], ['R315']),
+}
+for g in GAPS:
+    a = _ADD.get(g['unit'])
+    if a:
+        g['why'] += a[0]; g['sources'] = g['sources'] + a[1]; g['reports_read'] = sorted(set(g['reports_read'] + a[2]))
+# new gaps: a battery of the layer with guns drawn that no earlier lane listed (the report prints no clock for its fire in the cannonade) and the battalions whose guns the layer does not draw
+GAPS += [
+    G('cs-2c-rodes-carter', 16, 'no_clock', 'Carter: "On Friday, July 3, ten rifled guns were posted on the high ridge on the right and left of the railroad cut, and their fires directed on the batteries planted on the Cemetery Hill ... to divert the fire of the enemy\'s guns from Hill\'s and Pickett\'s troops in their charge"; Brown (R468): "On the 3d, the First Virginia Artillery and a portion of Carter\'s and Nelson\'s battalions engaged the enemy\'s batteries, in order to divert their fire from our infantry advancing from the right": the fire is tied to the charge, with no clock; ten of sixteen pieces would be the number printed, nothing else.', ['R531', 'R468', 'R532'],
+      [S('R531', 'On Friday, July 3, ten rifled guns were posted on the high ridge on the right and left of the railroad cut', 'ten rifled guns, no clock'), S('R468', 'On the 3d, the First Virginia Artillery and a portion of Carter\'s and [William] Nelson\'s battalions engaged the enemy\'s batteries, in order to divert their fire from our infantry advancing from the right', 'the fire is timed by the infantry\'s advance, no clock (Brown)')]),
+    G('cs-1c-pickett-dearing', None, 'no_guns_drawn', 'Dearing: "When the signal guns were fired, I at once brought my battalion in battery to the front, and commenced firing slowly and deliberately": a start (the signal: 13:00 or 14:00 by the alternatives), and "I had sent back my caissons an hour and a half before for a fresh supply": the end has no clock. The layer draws no guns for the battalion (the count of the verified table is an inferred line, DEC-DELEG-K K7): there is nothing to play.', ['R442', 'R466'],
+      [S('R442', 'When the signal guns were fired, I at once brought my battalion in battery to the front, and commenced firing slowly and deliberately', 'start: the signal'), S('R442', 'I had sent back my caissons an hour and a half before for a fresh supply', 'the ammunition ran out: no clock')]),
+    G('cs-1c-hood-henry', None, 'no_guns_drawn', 'Henry: "July 3. - Engaged the enemy again in the same position with the whole battalion ... Expended about 1,500 rounds of ammunition" (two days): no clock; Eshleman prints that one piece of Henry\'s battalion advanced with Miller. No guns drawn for the battalion (K7).', ['R463', 'R466'],
+      [S('R463', 'Engaged the enemy again in the same position', 'the 3d: engaged, no clock')]),
+    G('cs-3c-res-art-pegram', None, 'no_guns_drawn', 'Walker prints the clock for Pegram\'s battalion with the others of the Third Corps ("kept up an incessant fire from about 1 p. m. to the time of the advance of the infantry"); Brunson (Pegram\'s battalion) prints "3,800 rounds ... in the three days\' fight" and no clock. The layer draws no guns for the battalion (K7): the clock is Walker\'s and nothing is played.', ['R535', 'R564'],
+      [S('R535', 'kept up an incessant fire from about 1 j). m. to the time of the advance of the infantry', 'the clock (Walker)')]),
+    G('cs-3c-heth-garnett', None, 'no_guns_drawn', 'Walker names "a part of Garnett\'s battalion, under Major Richardson" in the line on the 2d and 3d; Pendleton detailed two batteries of it to Imboden on the 4th; Garnett and Richardson print no clock for the 3d. No guns drawn (K7).', ['R535', 'R554', 'R555'], [S('R535', 'the battalions f)f Pegram, ^Mcintosh, Lane, and a part of Garnett\'s battalion, under Major Richardson, were put in position', 'in position (Walker; OCR kept)')]),
+    G('cs-1c-res-art-alexander-ashland', None, 'no_guns_drawn', 'Alexander\'s report (R464) prints no clock for the 3d: "at dawn I again placed the whole battalion in position ... During the afternoon, the batteries all maintained their respective positions"; Dearing sent for Moody\'s and Taylor\'s batteries after his ammunition ran out. Ashland, Bedford, Brooks and Richmond: no guns drawn (K7).', ['R464', 'R442'],
+      [S('R464', 'at dawn I again placed the whole battalion in position for the attack upon the enemy\'s new line', 'the 3d: in position at dawn, no clock for any fire')]),
+    G('cs-1c-res-art-alexander-bedford', None, 'no_guns_drawn', 'See Ashland (Alexander\'s battalion, no guns drawn).', ['R464']),
+    G('cs-1c-res-art-alexander-brookssc', None, 'no_guns_drawn', 'See Ashland (Alexander\'s battalion, no guns drawn).', ['R464']),
+    G('cs-1c-res-art-alexander-richmond', None, 'no_guns_drawn', 'See Ashland (Alexander\'s battalion, no guns drawn).', ['R464']),
+    G('cs-2c-res-art-1vaartbn', None, 'no_guns_drawn', 'Dance (1st Virginia Artillery): "The firing commenced at this position about 2 o\'clock, and was continued for several hours, until the assaults made by Generals A. P. Hill and Longstreet were abandoned" (the batteries of Watson and Smith and two rifled guns of Hupp; "we were ordered to fire only solid shot"): a start (14:00, Longstreet\'s alternative) and an end with no clock. Carter: "These three batteries had been ordered to fire, in conjunction with a large number of guns on their right, on a salient part of the enemy\'s line prior to the charge". The battalion is not drawn (no count).', ['R532', 'R531'],
+      [S('R532', 'The firing commenced at this position about 2 o\'clock, and was continued for several hours, until the assaults made by Generals A. P. Hill and Longstreet were abandoned', 'start about 2 o\'clock, end: the assaults abandoned (no clock)')]),
+    G('cs-2c-res-art-nelson', 13, 'no_guns_drawn', 'Nelson: "About 12 m. I was ordered to draw the attention of the enemy\'s batteries from our infantry ... and fired about 20 or 25 rounds from a point to the left and somewhat in advance of Captain Graham\'s position": noon, 20 to 25 rounds, before every other report\'s opening; the battalion is not drawn (not on the field in the layer).', ['R533'],
+      [S('R533', 'About 12 m. I was ordered to draw the attention of the enemy\'s batteries from our infantry, in connection with Captain Graham, ', 'noon: 20 or 25 rounds (Nelson)')]),
+]
+# windowed batteries whose cannonade fire the reports leave without a clock
+GAPS_INSIDE += [
+    ('cs-1c-mclaws-cabell', 'the 2 July fire: the placement clause AC-24 ("Jul 2 16:00 Huger\'s four batteries and Cabell open", a printed start, no end) played from the unit\'s arrival at 18:51 until its 448-round ceiling was spent after midnight; now that the battalion has windows its windows decide and the clause does not (K9: "a clause with no end does not"). Cabell prints no clock for 2 July; Alexander prints "a half hour" for his four batteries "assisted by Cabell\'s battalion" (not a window of Cabell\'s own): the 2 July fire of this battalion has no window and is an open gap.'),
+    ('cs-1c-res-art-alexander-madisonla', 'the 3 July fire: Dearing prints that "Captain Moody\'s four 24-pounder howitzers" and a part of his battery "remained under a very heavy fire for upward of an hour without being able to fire a single shot" and were then sent to Dearing near 6 o\'clock; no clock for any shot of the cannonade: not played.'),
+    ('us-art-reserve-fitzhugh-1nyg', 'the 3 July cannonade: McGilvery lists Ames\' six guns on his line from the morning, but Ames prints that he was ordered to the rear at about 10 a. m. ("I remained sheltered until about 12 m."), then to the front "to charge upon our lines" where he fired at the advancing lines: his own report has him sheltered in the cannonade (no window: the two reports differ).'),
+    ('us-1c-art-1nyl', 'the 3 July cannonade: Breck prints "At about 2 p. m. a battery nearly 3,500 yards distant on my front opened and delivered at intervals an irregular and inaccurate fire, to which at first my gunners replied, but shortly after were forbidden to return the fire": a start (14:00), no end clock.'),
+    ('us-1c-art-1pab', 'the 3 July cannonade: Cooper prints "about 3 p. m., during a heavy cannonade, the battery was ordered into position among the batteries in the Second Corps front, and immediately opened": the start (15:00) is the end of the window; no fire before it is printed.'),
+    ('us-1c-art-5me', 'the 3 July fire: "In the afternoon, engaged at extreme range the enemy\'s battery": no clock (Whittier).'),
+    ('us-12c-art-4usf', 'the 3 July afternoon: Muhlenberg prints that the batteries "were exposed to a most terrific fire during the afternoon of the 3d, the enemy opening with all his artillery upon the left and center of the army": the enemy\'s fire, no clock for the batteries\' own.'),
+    ('us-12c-art-5usk', 'the 3 July afternoon: same words of Muhlenberg as for Battery F, 4th US: no clock for the batteries\' own fire.'),
+    ('us-5c-art-5usd', 'the 3 July fire: Martin: "the battery opened upon the enemy at intervals during the day, whenever he made his appearance in force": no clock.'),
+    ('cs-2c-johnson-andrews', 'the 3 July cannonade: Andrews (R505) prints that on 3 July the battalion was parked near the ordnance train "and await further orders" and went to the front "the same evening": documented not in the cannonade.'),
 ]

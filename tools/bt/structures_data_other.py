@@ -124,7 +124,7 @@ LETTERMAN_ROLES = [
  dict(role='Ambulance Corps losses', notes='1 officer and 4 privates killed, 17 wounded; some wounded fetched after daylight from beyond the farthest pickets under fire. By early morning Jul 4 no wounded remained on the field within Union lines', tier='documented', src='Letterman-Exc'),
  dict(role='Confederate side', notes='Lafayette Guild, Lee\'s medical director. Ambulance trains left Jul 4 by two routes (Cashtown and Fairfield) with "broken-down" cavalry escort; the Fairfield column was hit by Union cavalry; wounded were concentrated at Williamsport and crossed the Potomac by raft and ferry. Guild says every available means of transport was used and describes no ambulance shortage', tier='documented', src='Guild-OR; Wiki-Guild'),
  dict(role='Confederate evacuation animation', notes='The "shortage of ambulances" claim is widely repeated but is not in Guild\'s report. Animate improvised wagons (requisitioned local and captured vehicles), flagged unverified', tier='inferred', src='notes inference'),
- dict(role='Stretcher-bearer methods, bandsmen, blankets as litters, wheelbarrows, hospital stewards, 1863 training', notes='No source retrieved', tier='open gap', src='n/a'),
+ dict(role='Stretcher-bearer methods, bandsmen, blankets as litters, wheelbarrows, hospital stewards, 1863 training', notes='No source retrieved', tier='open gap', src='n/a', register=['EG-ANIM-11']),
 ]
 
 # ---- B.8.5.4 casualty behaviours (p.99)
@@ -136,7 +136,7 @@ CASUALTY_BEHAVIOURS = [
  dict(behaviour='Ambulance trains to rail depot; about 2,000 waiting at the tracks Jul 8; 11,425 evacuated Jul 22', actors='Ambulance Corps; medical staff', window='From Jul 4; Jul 8; Jul 22', tier='documented', basis='NPS-Essay5'),
  dict(behaviour='Wounded fetched after daylight from beyond the pickets under fire; Ambulance Corps takes casualties', actors='Ambulance Corps', window='Jul 4-5', tier='documented', basis='Letterman-Exc'),
  dict(behaviour='Confederate wounded loaded into improvised wagons and ambulances; trains leave by Cashtown and Fairfield roads', actors='Confederate train and escort', window='Jul 4', tier='documented (trains), inferred (wagon types)', basis='Guild-OR'),
- dict(behaviour='Burial details bury dead; horse carcasses burned with kerosene', actors='Details', window='From Jul 4 on', tier='documented (burning, 3,000-5,000 horses and mules); open gap (details)', basis='HN-Storm'),
+ dict(behaviour='Burial details bury dead; horse carcasses burned with kerosene', actors='Details', window='From Jul 4 on', tier='documented (burning, 3,000-5,000 horses and mules); open gap (details)', basis='HN-Storm', register=['EG-D16-10']),
 ]
 
 # ---- B.8.6 horses and livestock (p.99-100)

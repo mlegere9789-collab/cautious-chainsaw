@@ -14,7 +14,9 @@
   "siblings_disagree": "the documented sibling formations of the corps name different roads (for example the Second Corps: Early the Harrisburg Road, Rodes the Carlisle Road): none is chosen",
   "no_sibling_road": "no other formation of the corps has a documented road of approach, so there is nothing to take the road from",
   "sibling_road_no_day_position": "the sibling road is available, but the unit has no single-label day position (a Bachelder sheet), so a drawn unit would only stand in a column at the edge of the ground: not drawn",
-  "cavalry_own_road_only": "Stuart’s cavalry: drawn only by a road documented for its own brigade or division, and only earlier marches are printed (no day position either)"
+  "cavalry_own_road_only": "Stuart’s cavalry: drawn only by a road documented for its own brigade or division, and only earlier marches are printed (no day position either)",
+  "own_route_formation": "the formation the unit belongs to has its own route: its own reports contradict the road of every sibling formation (data/sibling-review.json own_route_formations), so no sibling road is taken for it until a road is documented for its own line of command",
+  "road_conflict_no_place": "the road of the unit is carried as a conflict of sources (every reading selectable), but the record gives the unit no place on the loaded ground that it can reach: nothing is drawn where no place exists (no sibling road is taken for it)"
  },
  "blocking_classes": [
   "unplaceable",
@@ -22,6 +24,13 @@
   "outside_ground",
   "disagree"
  ],
+ "own_route_formations": {
+  "us-cav-3d": "the division's own reports contradict the sibling roads: it came on from the east on 2 and 3 July (Hunterstown, Two Taverns, the Baltimore pike) and Custer's 3 July position lies east of the loaded ground; a sibling road (Emmitsburg Road of the 1st Division, Hanover Road of the 2nd) would be a route the division's own record contradicts (DEC-CIN16-ROADS-1)",
+  "us-cav-art": "the horse artillery's reports are position statements only (the Carlisle road on 30 June, each side of the Cashtown road on 1 July, the Baltimore pike on the night of 2 July): none is an approach, and none agrees with a sibling road (DEC-CIN16-ROADS-1)"
+ },
+ "nearest_formation_corroborated": {
+  "us-cav-1d": "the nearest-formation rule may take the road of Merritt's Reserve Brigade (AP-05, Emmitsburg Road) for Devin's and Gamble's brigades although only one sub-formation of the division carries a documented record, because the division's own reports corroborate the road: Devin (OR27-1-R339 p. 938) \"marched by Emmitsburg to Gettysburg, Pa., and encamped\", the Itinerary (R007 p. 144) \"from near Fairfield, via Emmitsburg, to Gettysburg\" for Gamble's and Devin's brigades, Buford (R337 p. 926) \"turned my column toward Emmitsburg without serious molestation\" (the three quotations found again on the held OCR with tools/bt/or27_find.py --verify, 2026-12-24; round16/staging/routes/first-cavalry-division.json C1, C3, C4). No OR report prints the road NAME; the identification with the Emmitsburg Road is inferred (DEC-CIN16-ROUTES-3). A formation without such evidence of its own is not listed (the 3rd Cavalry Division is in own_route_formations instead)."
+ },
  "approach": [
   {
    "id": "AP-44",
@@ -512,6 +521,230 @@
     "PD-1c-res-art-washington-01"
    ],
    "note": "cs-1c-res-art has no road of approach on its line of command. Every documented formation of cs-1c (1) names Chambersburg Pike; no report on the line of command names another road, one the repository cannot place, or one outside the loaded ground (the claims read are in reviewed). The road is MODELLED from the siblings, not printed for this unit."
+  },
+  {
+   "id": "AP-52",
+   "kind": "sibling",
+   "unit": "cs-2c-johnson-steuart",
+   "formation": "cs-2c-johnson",
+   "road": "Chambersburg Pike",
+   "modelled": true,
+   "tier": "plausible-procedural",
+   "decision": "DEC-015",
+   "register": "EG-0070",
+   "added_in": "v6",
+   "siblings": [
+    {
+     "ap": "AP-19",
+     "unit": "cs-2c-johnson-nicholls",
+     "unit_name": "Nicholls/Williams",
+     "road": "Chambersburg Pike",
+     "tier": "inferred",
+     "source": "claim",
+     "claim": "PD-2c-johnson-nicholls-01",
+     "claims": [
+      "PD-2c-johnson-nicholls-01"
+     ],
+     "report": "OR27-2-R483",
+     "page": "513",
+     "ledger": "D",
+     "claim_tier": "documented",
+     "phrase": "marching on the Cashtown road",
+     "phrase_in": "quote",
+     "identification": "printed as the Cashtown road, the road from Cashtown to Gettysburg: the gazetteer's Chambersburg Pike (the ledger references GZ-040)"
+    },
+    {
+     "ap": "AP-20",
+     "unit": "cs-2c-johnson-andrews",
+     "unit_name": "Andrews's battalion (Johnson)",
+     "road": "Chambersburg Pike",
+     "tier": "inferred",
+     "source": "claim",
+     "claim": "PD-2c-johnson-andrews-01",
+     "claims": [
+      "PD-2c-johnson-andrews-01"
+     ],
+     "report": "OR27-2-R505",
+     "page": "543",
+     "ledger": "D",
+     "claim_tier": "documented",
+     "phrase": "moving along the Chambersburg road",
+     "phrase_in": "record",
+     "identification": "printed as the Chambersburg road: the gazetteer's Chambersburg Pike (alias Chambersburg Road)"
+    }
+   ],
+   "claims": [
+    "PD-2c-johnson-nicholls-01",
+    "PD-2c-johnson-andrews-01"
+   ],
+   "leaves": [
+    "cs-2c-johnson-steuart-1mdbn",
+    "cs-2c-johnson-steuart-1nc",
+    "cs-2c-johnson-steuart-3nc",
+    "cs-2c-johnson-steuart-10va",
+    "cs-2c-johnson-steuart-23va",
+    "cs-2c-johnson-steuart-37va"
+   ],
+   "reviewed": [
+    "PD-2c-01",
+    "PD-2c-03",
+    "PD-2c-johnson-02",
+    "PD-2c-johnson-03",
+    "PD-2c-johnson-06",
+    "PD-2c-johnson-07",
+    "PD-2c-johnson-steuart-01"
+   ],
+   "note": "cs-2c-johnson-steuart has no road of approach on its line of command. Every documented formation of cs-2c-johnson (2) names Chambersburg Pike; no report on the line of command names another road, one the repository cannot place, or one outside the loaded ground (the claims read are in reviewed). The road is MODELLED from the siblings, not printed for this unit."
+  },
+  {
+   "id": "AP-53",
+   "kind": "sibling",
+   "unit": "cs-2c-johnson-stonewall",
+   "formation": "cs-2c-johnson",
+   "road": "Chambersburg Pike",
+   "modelled": true,
+   "tier": "plausible-procedural",
+   "decision": "DEC-015",
+   "register": "EG-0070",
+   "added_in": "v6",
+   "siblings": [
+    {
+     "ap": "AP-19",
+     "unit": "cs-2c-johnson-nicholls",
+     "unit_name": "Nicholls/Williams",
+     "road": "Chambersburg Pike",
+     "tier": "inferred",
+     "source": "claim",
+     "claim": "PD-2c-johnson-nicholls-01",
+     "claims": [
+      "PD-2c-johnson-nicholls-01"
+     ],
+     "report": "OR27-2-R483",
+     "page": "513",
+     "ledger": "D",
+     "claim_tier": "documented",
+     "phrase": "marching on the Cashtown road",
+     "phrase_in": "quote",
+     "identification": "printed as the Cashtown road, the road from Cashtown to Gettysburg: the gazetteer's Chambersburg Pike (the ledger references GZ-040)"
+    },
+    {
+     "ap": "AP-20",
+     "unit": "cs-2c-johnson-andrews",
+     "unit_name": "Andrews's battalion (Johnson)",
+     "road": "Chambersburg Pike",
+     "tier": "inferred",
+     "source": "claim",
+     "claim": "PD-2c-johnson-andrews-01",
+     "claims": [
+      "PD-2c-johnson-andrews-01"
+     ],
+     "report": "OR27-2-R505",
+     "page": "543",
+     "ledger": "D",
+     "claim_tier": "documented",
+     "phrase": "moving along the Chambersburg road",
+     "phrase_in": "record",
+     "identification": "printed as the Chambersburg road: the gazetteer's Chambersburg Pike (alias Chambersburg Road)"
+    }
+   ],
+   "claims": [
+    "PD-2c-johnson-nicholls-01",
+    "PD-2c-johnson-andrews-01"
+   ],
+   "leaves": [
+    "cs-2c-johnson-stonewall-2va",
+    "cs-2c-johnson-stonewall-4va",
+    "cs-2c-johnson-stonewall-5va",
+    "cs-2c-johnson-stonewall-27va",
+    "cs-2c-johnson-stonewall-33va"
+   ],
+   "reviewed": [
+    "PD-2c-01",
+    "PD-2c-03",
+    "PD-2c-johnson-02",
+    "PD-2c-johnson-03",
+    "PD-2c-johnson-06",
+    "PD-2c-johnson-07",
+    "PD-2c-johnson-stonewall-01",
+    "PD-2c-johnson-stonewall-02",
+    "PD-2c-johnson-stonewall-5va-01"
+   ],
+   "note": "cs-2c-johnson-stonewall has no road of approach on its line of command. Every documented formation of cs-2c-johnson (2) names Chambersburg Pike; no report on the line of command names another road, one the repository cannot place, or one outside the loaded ground (the claims read are in reviewed). The road is MODELLED from the siblings, not printed for this unit."
+  },
+  {
+   "id": "AP-54",
+   "kind": "sibling",
+   "unit": "cs-2c-johnson-jones",
+   "formation": "cs-2c-johnson",
+   "road": "Chambersburg Pike",
+   "modelled": true,
+   "tier": "plausible-procedural",
+   "decision": "DEC-015",
+   "register": "EG-0070",
+   "added_in": "v6",
+   "siblings": [
+    {
+     "ap": "AP-19",
+     "unit": "cs-2c-johnson-nicholls",
+     "unit_name": "Nicholls/Williams",
+     "road": "Chambersburg Pike",
+     "tier": "inferred",
+     "source": "claim",
+     "claim": "PD-2c-johnson-nicholls-01",
+     "claims": [
+      "PD-2c-johnson-nicholls-01"
+     ],
+     "report": "OR27-2-R483",
+     "page": "513",
+     "ledger": "D",
+     "claim_tier": "documented",
+     "phrase": "marching on the Cashtown road",
+     "phrase_in": "quote",
+     "identification": "printed as the Cashtown road, the road from Cashtown to Gettysburg: the gazetteer's Chambersburg Pike (the ledger references GZ-040)"
+    },
+    {
+     "ap": "AP-20",
+     "unit": "cs-2c-johnson-andrews",
+     "unit_name": "Andrews's battalion (Johnson)",
+     "road": "Chambersburg Pike",
+     "tier": "inferred",
+     "source": "claim",
+     "claim": "PD-2c-johnson-andrews-01",
+     "claims": [
+      "PD-2c-johnson-andrews-01"
+     ],
+     "report": "OR27-2-R505",
+     "page": "543",
+     "ledger": "D",
+     "claim_tier": "documented",
+     "phrase": "moving along the Chambersburg road",
+     "phrase_in": "record",
+     "identification": "printed as the Chambersburg road: the gazetteer's Chambersburg Pike (alias Chambersburg Road)"
+    }
+   ],
+   "claims": [
+    "PD-2c-johnson-nicholls-01",
+    "PD-2c-johnson-andrews-01"
+   ],
+   "leaves": [
+    "cs-2c-johnson-jones-21va",
+    "cs-2c-johnson-jones-25va",
+    "cs-2c-johnson-jones-42va",
+    "cs-2c-johnson-jones-44va",
+    "cs-2c-johnson-jones-48va",
+    "cs-2c-johnson-jones-50va"
+   ],
+   "reviewed": [
+    "PD-2c-01",
+    "PD-2c-03",
+    "PD-2c-johnson-02",
+    "PD-2c-johnson-03",
+    "PD-2c-johnson-06",
+    "PD-2c-johnson-07",
+    "PD-2c-johnson-jones-01",
+    "PD-2c-johnson-jones-42va-01"
+   ],
+   "note": "cs-2c-johnson-jones has no road of approach on its line of command. Every documented formation of cs-2c-johnson (2) names Chambersburg Pike; no report on the line of command names another road, one the repository cannot place, or one outside the loaded ground (the claims read are in reviewed). The road is MODELLED from the siblings, not printed for this unit."
   }
  ],
  "leaves": {
@@ -867,57 +1100,57 @@
   },
   "us-cav-1d-gamble-8il": {
    "status": "open",
-   "code": "road_not_resolvable",
-   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (POS-E-US-CAV-1D-003: “via Boonsboro and Fairfield (the Fairfield road)”)",
+   "code": "sibling_road_no_day_position",
+   "why": "the sibling road is available, but the unit has no single-label day position (a Bachelder sheet), so a drawn unit would only stand in a column at the edge of the ground: not drawn",
    "v5_code": "movement_order",
    "day_position": false
   },
   "us-cav-1d-gamble-12il": {
    "status": "open",
-   "code": "road_not_resolvable",
-   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (POS-E-US-CAV-1D-003: “via Boonsboro and Fairfield (the Fairfield road)”)",
+   "code": "sibling_road_no_day_position",
+   "why": "the sibling road is available, but the unit has no single-label day position (a Bachelder sheet), so a drawn unit would only stand in a column at the edge of the ground: not drawn",
    "v5_code": "movement_order",
    "day_position": false
   },
   "us-cav-1d-gamble-3in": {
    "status": "open",
-   "code": "road_not_resolvable",
-   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (POS-E-US-CAV-1D-003: “via Boonsboro and Fairfield (the Fairfield road)”)",
+   "code": "sibling_road_no_day_position",
+   "why": "the sibling road is available, but the unit has no single-label day position (a Bachelder sheet), so a drawn unit would only stand in a column at the edge of the ground: not drawn",
    "v5_code": "movement_order",
    "day_position": false
   },
   "us-cav-1d-gamble-8ny": {
    "status": "open",
-   "code": "road_not_resolvable",
-   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (POS-E-US-CAV-1D-003: “via Boonsboro and Fairfield (the Fairfield road)”)",
+   "code": "sibling_road_no_day_position",
+   "why": "the sibling road is available, but the unit has no single-label day position (a Bachelder sheet), so a drawn unit would only stand in a column at the edge of the ground: not drawn",
    "v5_code": "movement_order",
    "day_position": false
   },
   "us-cav-1d-devin-6ny": {
    "status": "open",
-   "code": "road_not_resolvable",
-   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (POS-E-US-CAV-1D-003: “via Boonsboro and Fairfield (the Fairfield road)”)",
+   "code": "sibling_road_no_day_position",
+   "why": "the sibling road is available, but the unit has no single-label day position (a Bachelder sheet), so a drawn unit would only stand in a column at the edge of the ground: not drawn",
    "v5_code": "movement_order",
    "day_position": false
   },
   "us-cav-1d-devin-9ny": {
    "status": "open",
-   "code": "road_not_resolvable",
-   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (POS-E-US-CAV-1D-003: “via Boonsboro and Fairfield (the Fairfield road)”)",
+   "code": "sibling_road_no_day_position",
+   "why": "the sibling road is available, but the unit has no single-label day position (a Bachelder sheet), so a drawn unit would only stand in a column at the edge of the ground: not drawn",
    "v5_code": "movement_order",
    "day_position": false
   },
   "us-cav-1d-devin-17pa": {
    "status": "open",
-   "code": "road_not_resolvable",
-   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (POS-E-US-CAV-1D-003: “via Boonsboro and Fairfield (the Fairfield road)”)",
+   "code": "sibling_road_no_day_position",
+   "why": "the sibling road is available, but the unit has no single-label day position (a Bachelder sheet), so a drawn unit would only stand in a column at the edge of the ground: not drawn",
    "v5_code": "movement_order",
    "day_position": false
   },
   "us-cav-1d-devin-3wvaandc": {
    "status": "open",
-   "code": "road_not_resolvable",
-   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (POS-E-US-CAV-1D-003: “via Boonsboro and Fairfield (the Fairfield road)”)",
+   "code": "sibling_road_no_day_position",
+   "why": "the sibling road is available, but the unit has no single-label day position (a Bachelder sheet), so a drawn unit would only stand in a column at the edge of the ground: not drawn",
    "v5_code": "movement_order",
    "day_position": false
   },
@@ -1383,143 +1616,136 @@
    "code": "sibling",
    "why": "drawn by the road of the sibling formations of cs-1c: Chambersburg Pike"
   },
-  "cs-2c-early-jones": {
-   "status": "open",
-   "code": "reports_disagree",
-   "why": "a road of approach is printed for cs-2c-early (Harrisburg Road), but reports of this unit print another (York road (Brown, chief of artillery, OR27-2-R468 pp. 456-458: “coming up on the York road with Early’s division”); Heidlersburg road = the Harrisburg Road (Early, OR27-2-R470 p. 468, concordance RC-01)) and disagree: none is chosen (PD-2c-early-jones-05, PD-2c-early-06)",
-   "v5_code": "reports_disagree",
-   "day_position": true
-  },
   "cs-2c-johnson-steuart-1mdbn": {
-   "status": "open",
-   "code": "road_not_resolvable",
-   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (PD-2c-johnson-07: “Gettysburg and York Railroad”)",
-   "v5_code": "road_not_resolvable",
-   "day_position": true
+   "status": "drawn",
+   "approach": "AP-52",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-2c-johnson: Chambersburg Pike"
   },
   "cs-2c-johnson-steuart-1nc": {
-   "status": "open",
-   "code": "road_not_resolvable",
-   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (PD-2c-johnson-07: “Gettysburg and York Railroad”)",
-   "v5_code": "road_not_resolvable",
-   "day_position": true
+   "status": "drawn",
+   "approach": "AP-52",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-2c-johnson: Chambersburg Pike"
   },
   "cs-2c-johnson-steuart-3nc": {
-   "status": "open",
-   "code": "road_not_resolvable",
-   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (PD-2c-johnson-07: “Gettysburg and York Railroad”)",
-   "v5_code": "road_not_resolvable",
-   "day_position": true
+   "status": "drawn",
+   "approach": "AP-52",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-2c-johnson: Chambersburg Pike"
   },
   "cs-2c-johnson-steuart-10va": {
-   "status": "open",
-   "code": "road_not_resolvable",
-   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (PD-2c-johnson-07: “Gettysburg and York Railroad”)",
-   "v5_code": "road_not_resolvable",
-   "day_position": true
+   "status": "drawn",
+   "approach": "AP-52",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-2c-johnson: Chambersburg Pike"
   },
   "cs-2c-johnson-steuart-23va": {
-   "status": "open",
-   "code": "road_not_resolvable",
-   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (PD-2c-johnson-07: “Gettysburg and York Railroad”)",
-   "v5_code": "road_not_resolvable",
-   "day_position": true
+   "status": "drawn",
+   "approach": "AP-52",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-2c-johnson: Chambersburg Pike"
   },
   "cs-2c-johnson-steuart-37va": {
-   "status": "open",
-   "code": "road_not_resolvable",
-   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (PD-2c-johnson-07: “Gettysburg and York Railroad”)",
-   "v5_code": "road_not_resolvable",
-   "day_position": true
+   "status": "drawn",
+   "approach": "AP-52",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-2c-johnson: Chambersburg Pike"
   },
   "cs-2c-johnson-stonewall-2va": {
-   "status": "open",
-   "code": "road_not_resolvable",
-   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (PD-2c-johnson-07: “Gettysburg and York Railroad”)",
-   "v5_code": "road_not_resolvable",
-   "day_position": true
+   "status": "drawn",
+   "approach": "AP-53",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-2c-johnson: Chambersburg Pike"
   },
   "cs-2c-johnson-stonewall-4va": {
-   "status": "open",
-   "code": "road_not_resolvable",
-   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (PD-2c-johnson-07: “Gettysburg and York Railroad”)",
-   "v5_code": "road_not_resolvable",
-   "day_position": true
+   "status": "drawn",
+   "approach": "AP-53",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-2c-johnson: Chambersburg Pike"
   },
   "cs-2c-johnson-stonewall-5va": {
-   "status": "open",
-   "code": "road_not_resolvable",
-   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (PD-2c-johnson-07: “Gettysburg and York Railroad”)",
-   "v5_code": "road_not_resolvable",
-   "day_position": true
+   "status": "drawn",
+   "approach": "AP-53",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-2c-johnson: Chambersburg Pike"
   },
   "cs-2c-johnson-stonewall-27va": {
-   "status": "open",
-   "code": "road_not_resolvable",
-   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (PD-2c-johnson-07: “Gettysburg and York Railroad”)",
-   "v5_code": "road_not_resolvable",
-   "day_position": true
+   "status": "drawn",
+   "approach": "AP-53",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-2c-johnson: Chambersburg Pike"
   },
   "cs-2c-johnson-stonewall-33va": {
-   "status": "open",
-   "code": "road_not_resolvable",
-   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (PD-2c-johnson-07: “Gettysburg and York Railroad”)",
-   "v5_code": "road_not_resolvable",
-   "day_position": true
+   "status": "drawn",
+   "approach": "AP-53",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-2c-johnson: Chambersburg Pike"
   },
   "cs-2c-johnson-jones-21va": {
-   "status": "open",
-   "code": "road_not_resolvable",
-   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (PD-2c-johnson-07: “Gettysburg and York Railroad”)",
-   "v5_code": "road_not_resolvable",
-   "day_position": true
+   "status": "drawn",
+   "approach": "AP-54",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-2c-johnson: Chambersburg Pike"
   },
   "cs-2c-johnson-jones-25va": {
-   "status": "open",
-   "code": "road_not_resolvable",
-   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (PD-2c-johnson-07: “Gettysburg and York Railroad”)",
-   "v5_code": "road_not_resolvable",
-   "day_position": true
+   "status": "drawn",
+   "approach": "AP-54",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-2c-johnson: Chambersburg Pike"
   },
   "cs-2c-johnson-jones-42va": {
-   "status": "open",
-   "code": "road_not_resolvable",
-   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (PD-2c-johnson-07: “Gettysburg and York Railroad”)",
-   "v5_code": "road_not_resolvable",
-   "day_position": true
+   "status": "drawn",
+   "approach": "AP-54",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-2c-johnson: Chambersburg Pike"
   },
   "cs-2c-johnson-jones-44va": {
-   "status": "open",
-   "code": "road_not_resolvable",
-   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (PD-2c-johnson-07: “Gettysburg and York Railroad”)",
-   "v5_code": "road_not_resolvable",
-   "day_position": true
+   "status": "drawn",
+   "approach": "AP-54",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-2c-johnson: Chambersburg Pike"
   },
   "cs-2c-johnson-jones-48va": {
-   "status": "open",
-   "code": "road_not_resolvable",
-   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (PD-2c-johnson-07: “Gettysburg and York Railroad”)",
-   "v5_code": "road_not_resolvable",
-   "day_position": true
+   "status": "drawn",
+   "approach": "AP-54",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-2c-johnson: Chambersburg Pike"
   },
   "cs-2c-johnson-jones-50va": {
-   "status": "open",
-   "code": "road_not_resolvable",
-   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (PD-2c-johnson-07: “Gettysburg and York Railroad”)",
-   "v5_code": "road_not_resolvable",
-   "day_position": true
+   "status": "drawn",
+   "approach": "AP-54",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-2c-johnson: Chambersburg Pike"
   },
   "cs-2c-res-art-1vaartbn": {
    "status": "open",
-   "code": "siblings_disagree",
-   "why": "the documented sibling formations of the corps name different roads (for example the Second Corps: Early the Harrisburg Road, Rodes the Carlisle Road): none is chosen (Chambersburg Pike (AP-19, cs-2c-johnson-nicholls); Chambersburg Pike (AP-20, cs-2c-johnson-andrews); Harrisburg Road (AP-36, cs-2c-early); Harrisburg Road (AP-37, cs-2c-early-hays); Harrisburg Road (AP-38, cs-2c-early-hoke); Carlisle Road (AP-39, cs-2c-rodes); Carlisle Road (AP-40, cs-2c-rodes-carter))",
+   "code": "road_conflict_no_place",
+   "why": "the road of the unit is carried as a conflict of sources (every reading selectable), but the record gives the unit no place on the loaded ground that it can reach: nothing is drawn where no place exists (no sibling road is taken for it) (CF-ROAD-2C-RESERVE)",
    "v5_code": "movement_order",
    "day_position": false
   },
   "cs-2c-res-art-nelson": {
    "status": "open",
-   "code": "siblings_disagree",
-   "why": "the documented sibling formations of the corps name different roads (for example the Second Corps: Early the Harrisburg Road, Rodes the Carlisle Road): none is chosen (Chambersburg Pike (AP-19, cs-2c-johnson-nicholls); Chambersburg Pike (AP-20, cs-2c-johnson-andrews); Harrisburg Road (AP-36, cs-2c-early); Harrisburg Road (AP-37, cs-2c-early-hays); Harrisburg Road (AP-38, cs-2c-early-hoke); Carlisle Road (AP-39, cs-2c-rodes); Carlisle Road (AP-40, cs-2c-rodes-carter))",
+   "code": "road_conflict_no_place",
+   "why": "the road of the unit is carried as a conflict of sources (every reading selectable), but the record gives the unit no place on the loaded ground that it can reach: nothing is drawn where no place exists (no sibling road is taken for it) (CF-ROAD-2C-RESERVE)",
    "v5_code": "movement_order",
    "day_position": true
   },
@@ -1691,6 +1917,18 @@
   "PD-1c-pickett-dearing-01",
   "PD-1c-res-art-alexander-01",
   "PD-1c-res-art-washington-01",
+  "PD-2c-01",
+  "PD-2c-03",
+  "PD-2c-johnson-02",
+  "PD-2c-johnson-03",
+  "PD-2c-johnson-06",
+  "PD-2c-johnson-07",
+  "PD-2c-johnson-jones-01",
+  "PD-2c-johnson-jones-42va-01",
+  "PD-2c-johnson-steuart-01",
+  "PD-2c-johnson-stonewall-01",
+  "PD-2c-johnson-stonewall-02",
+  "PD-2c-johnson-stonewall-5va-01",
   "POS-C-0002",
   "POS-C-0007",
   "POS-C-0009",
@@ -1703,8 +1941,8 @@
   "POS-E-CS-1C-PICKETT-002"
  ],
  "counts": {
-  "open_leaves_v5": 164,
-  "drawn": 56,
-  "records": 8
+  "open_leaves_v5": 163,
+  "drawn": 73,
+  "records": 11
  }
 }

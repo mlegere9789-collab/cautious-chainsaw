@@ -8,7 +8,8 @@
 //    alternative stays one choice away (the scenario panel lists them, data.mjs loadConflicts).
 //  * "daylight" (from_rule civil_dawn) has no printed clock: it is the CIVIL DAWN of the window's day from the ephemeris of the app (helpers.civilDawn, the same helper the arrival ledger reads for "dawn"), the end that
 //    start plus duration_min (or a printed end clock `to_min`, the infantry record); tier inferred. With no civil dawn in the helpers the alternative cannot be placed: it is left out of the rule and a note says so; no clock is invented.
-//  * A window with `partial` (the report fires a part of the battery) is returned flagged; the layer records it and does not play it (it serves a battery whole).
+//  * A window with `partial` (the report fires a part of the battery) is returned flagged; the layer records it and does not play it, UNLESS it also carries `play_pieces` (DEC-CIN16-VISUAL-14): then the pieces the report names are played
+//    (piecesOf: by the type it prints, or a marked stand-in where it prints a number and not which pieces) and the others stand.
 export const RULE_RANGE_END = 'range_end';
 const ORDER = ['documented', 'inferred', 'plausible-procedural'];
 export const weakestTier = (...t) => t.reduce((a, b) => (ORDER.indexOf(b) > ORDER.indexOf(a) ? b : a));
@@ -55,3 +56,14 @@ export function stretchesOf(windows) {
 
 // Round 8 (DEC-CIN8-3): the window of the infantry record that holds a unit at a minute (minutes of the app clock, as from_min and to_min are), or null. Pure; the overlay reads the tier of the fire from it.
 export const infantryWindowAt = (windows, unitId, tMin) => (windows || []).find(w => w.units && w.units.includes(unitId) && tMin >= w.from_min - 1e-9 && tMin < w.to_min - 1e-9) || null;
+
+// DEC-CIN16-VISUAL-14: the pieces of a battery that a window plays. `guns` is the layer unit's `guns` ({ count, types: [{ count, type_id }] }); the result is { k: [piece numbers] | null (every piece present), n, of, stand_in, tier, basis } or null
+// (no pieces named, or the layer draws no guns for the unit). select 'type': the pieces of the type the report prints, numbered in the order of the layer's type list (a window that names a type the unit does not hold plays no piece);
+// select 'count_first': the report prints how many pieces and not which: the first n by number STAND IN (plausible-procedural, marked); select 'all_present': the report names the battery and the time, every piece the layer shows present serves.
+export function piecesOf(w, guns) {
+  const p = w && w.play_pieces, N = guns && guns.count > 0 ? guns.count : 0; if (!p || !N) return null;
+  if (p.select === 'all_present') return { k: null, n: N, of: N, stand_in: false, tier: p.tier, basis: p.basis };
+  if (p.select === 'count_first') { const n = Math.min(p.count, N); return { k: Array.from({ length: n }, (_, i) => i), n, of: N, stand_in: true, tier: p.tier, basis: p.basis }; }
+  if (p.select === 'type') { const k = []; let i = 0; for (const t of (guns.types || [])) for (let c = 0; c < t.count; c++, i++) if (t.type_id === p.type_id) k.push(i); return { k, n: k.length, of: N, stand_in: false, tier: p.tier, basis: p.basis }; }
+  return null;
+}

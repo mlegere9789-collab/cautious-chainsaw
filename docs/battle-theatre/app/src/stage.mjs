@@ -53,7 +53,7 @@ export class Stage {
     this.turnR = this._turnRadii();                                         // the radius of the figure farthest from each unit's origin (what a rigid turn swings): soldiers in either layout, and for a battery its gun pieces and their crews
     this.sold0 = Float32Array.from(world.sold);                        // the slots as built (the first layout): the rewrite restores from here
     this.turnBox = this._turnBoxes();                                      // [widest lateral reach, rearmost, foremost] of the same figures: the corners that a rigid turn swings (turnTimeFor)
-    this.present = new Uint8Array(this.n); this.gunLive = new Uint8Array(this.n).fill(1); this.act = new Array(this.n).fill(null); this.sig = new Float32Array(this.n); this.cx = new Float32Array(this.n); this.cz = new Float32Array(this.n); this.ch = new Float32Array(this.n);
+    this.present = new Uint8Array(this.n); this.gunLive = new Uint8Array(this.n).fill(1); this.act = new Array(this.n).fill(null); this.pcs = new Array(this.n).fill(null); this.sig = new Float32Array(this.n); this.cx = new Float32Array(this.n); this.cz = new Float32Array(this.n); this.ch = new Float32Array(this.n);
     this.gunSince = null; this.dirtyUnits = true; this.dirtyGuns = true; this.dirtySlots = false; this.dirtyFalls = false; this.builtTo = -Infinity; this.rejected = [];
     this.animT = undefined; this.rebaseFlag = true; this.unsupported = []; this.detail = []; this.dt = new Array(this.nL).fill(null); this.track = new Array(this.nL).fill(null);
     for (let i = 0; i < this.nL; i++) { const u = world.units[i]; u.r0 = u.radius; }
@@ -105,11 +105,11 @@ export class Stage {
 
   // ---- the state of one unit: a pure step, shared by the cache reducer and by the per-unit replay used for the places where men fell
   _step(cur, e) {
-    if (e.type === 'enter') return { x: e.x, z: e.z, path: null, act: 'stand', head: null, headFrom: null, actT: e.t, t0: e.t, loss: null, fb0: 0, fb1: 0, ft0: e.t, fdur: 1 };
+    if (e.type === 'enter') return { x: e.x, z: e.z, path: null, act: 'stand', pcs: null, head: null, headFrom: null, actT: e.t, t0: e.t, loss: null, fb0: 0, fb1: 0, ft0: e.t, fdur: 1 };
     if (!cur) return cur;                                                  // events for a unit that is not on the field do nothing
     if (e.type === 'path') return { ...cur, path: e.path };
     if (e.type === 'activity') {
-      if (cur.head == null) return { ...cur, act: e.activity, head: e.head ?? 0, headFrom: e.head ?? 0, actT: e.t, turnS: TURN_S };
+      if (cur.head == null) return { ...cur, act: e.activity, pcs: e.pieces || null, head: e.head ?? 0, headFrom: e.head ?? 0, actT: e.t, turnS: TURN_S };
       const from = this._heading(cur, e.t), to = e.head ?? cur.head, ui = this.index.get(e.unit), bb = this.bbox[ui] || [-1, 1, -1, 1], ext = Math.max(this.turnR[ui] || 0, Math.hypot(Math.max(Math.abs(bb[0]), Math.abs(bb[1])), Math.max(Math.abs(bb[2]), Math.abs(bb[3]))) - 1.5);
       const dA = Math.abs(((to - from + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI);
       // a block turns as a rigid body about its origin. Two times bind it. (1) The wheel: its far end, radius r, swings at the wheeling flank's documented full step at most (WHEEL_FLANK_MS, Hardee 382): T >= dA r / WHEEL_FLANK_MS; a turn at that rate is the drill's own and is tier inferred (the geometry is ours). (2) and (3) The far end also moves with the unit, and the gate's rule for a column (GATE-SPEC-B Q05.3, DD-G-Q05-03) is that its speed sqrt(v^2 + (omega r)^2) at the peak of the smoothstep turn (omega = 1.5 dA / T) stays within MAX_TURN_EDGE_MS: T >= 1.5 dA r / sqrt(MAX^2 - v^2). Where (2) is the longer, or the 25 s floor is, the time is the product's own and the turn is tier plausible-procedural (a unit on a double-quick leg has little room, so such turns are long, up to MAX_TURN_S; the card says so).
@@ -119,7 +119,7 @@ export class Stage {
       const dS = ((to - from + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI, box = this.turnBox[ui] || [ext, -ext, ext], lim = MAX_TURN_EDGE_MS * 0.999;
       let tBox = 0;
       if (dA > 1e-9 && this._turnPeak(box, dS, to, v, turnS) > lim) { if (turnS < MAX_TURN_S) { let lo = turnS, hi = MAX_TURN_S; for (let k = 0; k < 30 && hi - lo > 0.5; k++) { const m = (lo + hi) / 2; if (this._turnPeak(box, dS, to, v, m) > lim) lo = m; else hi = m; } tBox = turnS = hi; } }
-      return { ...cur, headFrom: from, act: e.activity, head: to, actT: e.t, turnS, turnTier: turnS === tWheel && tWheel >= tEdge && !tBox ? 'inferred' : 'plausible-procedural' };
+      return { ...cur, headFrom: from, act: e.activity, pcs: e.pieces || null, head: to, actT: e.t, turnS, turnTier: turnS === tWheel && tWheel >= tEdge && !tBox ? 'inferred' : 'plausible-procedural' };
     }
     if (e.type === 'state') return { ...cur, loss: e.loss };
     if (e.type === 'formation') return { ...cur, fb0: this._blend(cur, e.t), fb1: e.target, ft0: e.t, fdur: e.dur };
@@ -149,7 +149,7 @@ export class Stage {
       const i = this.index.get(e.unit), ev = { t: e.t * 60, unit: e.unit, type: e.type };
       if (e.type === 'enter') { const [x, z] = geo.xz(e.at.lng, e.at.lat); ev.x = x; ev.z = z; }
       if (e.type === 'path') { ev.path = { t: e.wp.map(w => w.t * 60), x: [], z: [], s: e.wp.map(w => w.sigma_m) }; for (const w of e.wp) { const [x, z] = geo.xz(w.lng, w.lat); ev.path.x.push(x); ev.path.z.push(z); } }
-      if (e.type === 'activity') { ev.activity = e.activity; if (e.heading_deg != null) ev.head = bearingToH(e.heading_deg); const lg = (legsBy.get(e.unit) || []).filter(l => ev.t >= l.t0 - 1e-6 && ev.t <= l.t1 + 1e-6); if (lg.length) ev.vHint = Math.max(...lg.map(l => l.v)); }
+      if (e.type === 'activity') { ev.activity = e.activity; if (e.pieces) ev.pieces = e.pieces; if (e.heading_deg != null) ev.head = bearingToH(e.heading_deg); const lg = (legsBy.get(e.unit) || []).filter(l => ev.t >= l.t0 - 1e-6 && ev.t <= l.t1 + 1e-6); if (lg.length) ev.vHint = Math.max(...lg.map(l => l.v)); }
       if (e.type === 'formation') {
         const w = W.units[i], target = w && w.alt ? (e.formation === w.altFormation ? 1 : e.formation === w.baseFormation ? 0 : null) : null;
         if (target == null) { this.unsupported.push({ unit: e.unit, formation: e.formation, t: e.t, reason: w && w.alt ? `the unit has the layouts ${w.baseFormation} and ${w.altFormation} only` : 'the renderer has one slot layout for this unit (no second layout was built: the unit has no printed change of formation, or it is mounted)' }); continue; }
@@ -193,14 +193,14 @@ export class Stage {
     const tr = this.track[i]; if (!tr || !tr.length) return (this.segs[i] = []);
     const ev = tr.slice().sort((a, b) => a.t - b.t), times = new Set(); let leaveT = Infinity;
     for (const e of ev) { if (e.type === 'enter' || e.type === 'activity' || e.type === 'path' || e.type === 'leave') times.add(e.t); if (e.type === 'path') for (const t of e.path.t) times.add(t); if (e.type === 'leave') leaveT = Math.min(leaveT, e.t); }
-    const T = [...times].filter(t => t <= leaveT).sort((a, b) => a - b), out = []; let act = 'stand', path = null, on = false, ei = 0;
+    const T = [...times].filter(t => t <= leaveT).sort((a, b) => a - b), out = []; let act = 'stand', path = null, on = false, ei = 0, pc = null;
     for (const tb of T) {
-      while (ei < ev.length && ev[ei].t <= tb) { const e = ev[ei++]; if (e.type === 'enter') { on = true; act = 'stand'; path = null; } else if (!on) continue; else if (e.type === 'path') path = e.path; else if (e.type === 'activity') act = e.activity; else if (e.type === 'leave') on = false; }
+      while (ei < ev.length && ev[ei].t <= tb) { const e = ev[ei++]; if (e.type === 'enter') { on = true; act = 'stand'; path = null; pc = null; } else if (!on) continue; else if (e.type === 'path') path = e.path; else if (e.type === 'activity') { act = e.activity; pc = e.pieces || null; } else if (e.type === 'leave') on = false; }
       if (!on) continue;
       let v = 0; if (path) { const p = path, k = p.t.length - 1; if (tb >= p.t[0] && tb < p.t[k]) { let j = 0; while (p.t[j + 1] <= tb) j++; const dt = p.t[j + 1] - p.t[j]; v = dt > 0 ? Math.hypot(p.x[j + 1] - p.x[j], p.z[j + 1] - p.z[j]) / dt : 0; } }
-      const moving = v > 0.15, a = moving ? (v > 2.0 ? 'double_quick' : 'march') : (act === 'march' || act === 'double_quick' ? 'stand' : act), sp = moving ? v : 0, prev = out[out.length - 1];
-      if (prev && prev.activity === a && Math.abs(prev.speed - sp) < 0.02) continue;
-      const tod = (tb / 60) % 1440; out.push({ t0: tb, activity: a, speed: sp, night: tod < 270 || tod >= 1170 });
+      const moving = v > 0.15, a = moving ? (v > 2.0 ? 'double_quick' : 'march') : (act === 'march' || act === 'double_quick' ? 'stand' : act), sp = moving ? v : 0, prev = out[out.length - 1], pcOut = a === 'serve_guns' ? pc : null;
+      if (prev && prev.activity === a && Math.abs(prev.speed - sp) < 0.02 && (prev.pieces || null) === pcOut) continue;
+      const tod = (tb / 60) % 1440; out.push({ t0: tb, activity: a, speed: sp, night: tod < 270 || tod >= 1170, ...(pcOut ? { pieces: pcOut } : {}) });
     }
     return (this.segs[i] = out);
   }
@@ -236,17 +236,18 @@ export class Stage {
     const st = cache.at(tSec), f = this.w.unitF, o2 = [0, 0, 0], pres = this.presence, ids = this.layer.units, nL = this.nL;
     let units = 0, soldiers = 0, uni = 0, con = 0, mounted = 0, changed = false;
     for (let i = 0; i < this.n; i++) {
-      const o = i * UNIT_STRIDE; let x = HIDDEN, z = HIDDEN, h = f[o + 2], clip = f[o + 3], act = null, on = false;
+      const o = i * UNIT_STRIDE; let x = HIDDEN, z = HIDDEN, h = f[o + 2], clip = f[o + 3], act = null, on = false, pcs = null;
       if (i < nL) {
         const rec = st.u[i], p = pres[ids[i].id] || NEVER; on = !!rec && tSec >= p.from && (p.to == null || tSec <= p.to);
-        if (on) { this._pos(rec, tSec, o2); x = o2[0]; z = o2[1]; this.sig[i] = o2[2]; h = this._heading(rec, tSec); act = rec.act; const a = ACTIVITIES[act] || ACTIVITIES.stand; clip = this.klass[i] === 1 ? a.mounted : a.foot; }
+        if (on) { this._pos(rec, tSec, o2); x = o2[0]; z = o2[1]; this.sig[i] = o2[2]; h = this._heading(rec, tSec); act = rec.act; pcs = rec.pcs || null; const a = ACTIVITIES[act] || ACTIVITIES.stand; clip = this.klass[i] === 1 ? a.mounted : a.foot; }
       } else {          // a crew figure group: follows its battery
         const e = this.extra[i - nL]; on = this.present[e.parent] === 1; this.gunLive[i] = !this.gunSteps[e.parent] || gunsOnField(this.gunSteps[e.parent], tMin) > e.k ? 1 : 0;      // the gunners are men of the strength and stay drawn while the battery is on the field (one-to-one, Q01.6); the PIECE of a battery whose count changes by date is on the field while the schedule's count is above its number (gunLive, Q14.5)
-        if (on) { const c = Math.cos(this.ch[e.parent]), s = Math.sin(this.ch[e.parent]); x = this.cx[e.parent] + e.dx * c + e.dz * s; z = this.cz[e.parent] - e.dx * s + e.dz * c; h = this.ch[e.parent] + (e.dh || 0); act = this.act[e.parent]; clip = (ACTIVITIES[act] || ACTIVITIES.stand).foot; this.sig[i] = this.sig[e.parent]; }
+        if (on) { const c = Math.cos(this.ch[e.parent]), s = Math.sin(this.ch[e.parent]); x = this.cx[e.parent] + e.dx * c + e.dz * s; z = this.cz[e.parent] - e.dx * s + e.dz * c; h = this.ch[e.parent] + (e.dh || 0); act = this.act[e.parent]; if (act === 'serve_guns') { const pc = this.pcs[e.parent]; if (pc && pc.k && !pc.k.includes(e.k)) act = 'stand'; }      /* DEC-CIN16-VISUAL-14: a window that names its pieces: the others stand */
+          clip = (ACTIVITIES[act] || ACTIVITIES.stand).foot; this.sig[i] = this.sig[e.parent]; }
       }
       if (on) { if (i < nL) units++; soldiers += this.count[i]; if (this.team[i] === 0) uni += this.count[i]; else con += this.count[i]; if (this.klass[i] === 1) mounted += this.count[i]; }
       if (f[o] !== Math.fround(x) || f[o + 1] !== Math.fround(z) || f[o + 2] !== Math.fround(h) || f[o + 3] !== clip) { f[o] = x; f[o + 1] = z; f[o + 2] = h; f[o + 3] = clip; f[o + 4] = 0; f[o + 5] = 0; f[o + 8] = 0; changed = true; }
-      this.present[i] = on ? 1 : 0; this.act[i] = act; this.cx[i] = x; this.cz[i] = z; this.ch[i] = h;
+      this.present[i] = on ? 1 : 0; this.act[i] = act; this.pcs[i] = pcs; this.cx[i] = x; this.cz[i] = z; this.ch[i] = h;
     }
     if (changed) this.dirtyUnits = true;
     const down = this._detail(st, tSec, animT);
@@ -326,7 +327,7 @@ export class Stage {
       const gi = this.gunOf[i]; if (gi < 0) continue; const o = gi * 8;
       const pi = i < nL ? i : this.extra[i - nL].parent, rec = st.u[pi], p = pres[ids[pi].id] || NEVER;
       let on = !!rec && tSec >= p.from && (p.to == null || tSec <= p.to); if (on && i >= nL) { const gs = this.gunSteps[pi]; if (gs && gunsOnField(gs, tMin) <= this.extra[i - nL].k) on = false; }      // a piece that the guns-by-date schedule has off the field is not placed
-      const firing = on && rec.act === 'serve_guns';
+      const firing = on && rec.act === 'serve_guns' && (i < nL || !rec.pcs || !rec.pcs.k || rec.pcs.k.includes(this.extra[i - nL].k));      // the pieces a window names (DEC-CIN16-VISUAL-14)
       if (on) { this._pos(rec, tSec, tmp); if (i < nL) { g[o] = tmp[0]; g[o + 1] = tmp[1]; } else { const e = this.extra[i - nL], hh = this._heading(rec, tSec), c = Math.cos(hh), s = Math.sin(hh); g[o] = tmp[0] + e.dx * c + e.dz * s; g[o + 1] = tmp[1] - e.dx * s + e.dz * c; } } else { g[o] = HIDDEN; g[o + 1] = HIDDEN; }
       g[o + 4] = firing ? g0[o + 4] : 1e12;
     }

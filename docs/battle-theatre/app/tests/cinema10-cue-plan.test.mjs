@@ -34,7 +34,7 @@ test('deterministic: the same cues in any order give the same plan', () => {
 });
 test('the overlay never drops a count silently: a cluster label that does not fit where it is asked is tried at four other places before it is given up, its words are not cut at the width of a name (a longer limit), and with eight or more firing regiments in view one line of totals is the first thing placed', () => {
   const o = fs.readFileSync(new URL('../src/overlay.mjs', import.meta.url), 'utf8');
-  assert.ok(/export const CLUSTER_MAX_W = \d+, CLUSTER_SPOTS = /.test(o)); assert.ok(/label\(c, text, x, y, color, px, alpha, maxW = LABEL_MAX_W\)/.test(o) && /ellipsize\(text, maxW, mw\)/.test(o), 'label takes its own limit');
+  assert.ok(/export const CLUSTER_MAX_W = \d+, CLUSTER_SPOTS = /.test(o)); assert.ok(/label\(c, text, x, y, color, px, alpha, maxW = LABEL_MAX_W(, opt = null)?\)/.test(o) && /ellipsize\(text, maxW, mw\)/.test(o), 'label takes its own limit');
   assert.ok(/for \(const \[ox, oy\] of CLUSTER_SPOTS\)/.test(o) , 'places to try');
   assert.ok(/plan\.total >= CUE_PLAN\.summaryFrom/.test(o) && /in view/.test(o), 'the totals line');
 });

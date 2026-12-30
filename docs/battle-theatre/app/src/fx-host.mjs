@@ -23,20 +23,29 @@ import { GPUPasses } from './weather3d/gpu.mjs';
 const FX_EVENTS = ['fire', 'misfire', 'fall', 'unit_march', 'impact'];
 export const DEFAULTS = { tier: 'desktop', driveAnim: true, maxWindowS: 30, drawWeather: true, drawFx: true };
 
+// Where the documented fires stand. The contract (docs/FX-HOST-CONTRACT.md) says `geo` defaults to `host.geo`, but the RenderHost never had one, so createFx got null and every fire of
+// data/fx3d/fires.json (Sherfy barn, Bliss house and barn, ...) was placed at the world origin: three plumes stacked on one spot in the middle of the fields (the pale blotch of day-mass-ridge,
+// software-GL review D7). The theatre's terrain converts longitude and latitude to metres (render/prototype/src/world.mjs xz), so that is the fallback. null only when there is no terrain at all.
+export function geoOf(host, o = {}) {
+  if (o.geo) return o.geo; if (host && host.geo) return host.geo;
+  const T = host && host.world && host.world.T; return T && typeof T.xz === 'function' ? { xz: (lng, lat) => T.xz(lng, lat) } : null;
+}
+
 async function loadData(url) {
   const get = async f => { const r = await fetch(url + f); if (!r.ok) throw new Error('fx3d data: ' + f + ' ' + r.status); return r.json(); };
   const [params, weapons, fires] = await Promise.all([get('params.json'), get('weapons.json'), get('fires.json')]); return { params, weapons, fires };
 }
 
 export class FxHost {
-  constructor(host, opts) { this.host = host; this.opts = { ...DEFAULTS, ...opts }; this.dead = false; this.log = []; this.prevT = null; this.dirty = false; this.cur = null; this.statsOut = { replays: 0, replayedEvents: 0, suspendedFrames: 0, frames: 0 }; this.choicesKey = null; }
+  constructor(host, opts) { this.host = host; this.opts = { ...DEFAULTS, ...opts }; this.dead = false; this.log = []; this.prevT = null; this.dirty = false; this.cur = null; this.statsOut = { replays: 0, replayedEvents: 0, suspendedFrames: 0, frames: 0, catchUps: 0, catchUpEvents: 0 }; this.choicesKey = null; this.fed = new WeakSet(); this.fedLen = 0; this.fedFirst = null; this.fedLast = null; }
   static async create(host, opts = {}) {
     const o = { ...DEFAULTS, ...opts }, me = new FxHost(host, o), R = host && host.R, api = host && host.api;
     const environment = o.environment || host.environment; if (!environment) throw new Error('fx-host: opts.environment (the Environment of src/environment.mjs) is required');
     let data = o.data; if (!data) { const base = o.dataUrl || (await import('./config.mjs')).URLS.data + 'fx3d/'; data = await loadData(base); }
     const groundAt = o.groundAt || (host.world && host.world.T ? (x, z) => host.world.T.h(x, z) : () => 0);
     const choices0 = typeof o.choices === 'function' ? o.choices() : (o.choices || {}); me.choicesKey = JSON.stringify(choices0);
-    me.fx = createFx({ data, environment, geo: o.geo || host.geo || null, groundAt, tier: o.tier, api: api === 'webgpu' ? 'webgpu' : 'webgl2', choices: choices0, soldiers: o.soldiers ?? (host.world && host.world.count) ?? undefined, fireScenario: o.fireScenario || {}, contact: o.contact || (() => false) });
+    me.fx = createFx({ data, environment, geo: geoOf(host, o), groundAt, tier: o.tier, api: api === 'webgpu' ? 'webgpu' : 'webgl2', choices: choices0, soldiers: o.soldiers ?? (host.world && host.world.count) ?? undefined, fireScenario: o.fireScenario || {}, contact: o.contact || (() => false) });
+    if (me.fx.fires.unplaced.length) me.log.push('fx-host: no geo converter (opts.geo, host.geo or host.world.T.xz): ' + me.fx.fires.unplaced.length + ' documented fires have no place and are not drawn');
     me.weather = new WeatherTimeline(environment, { choices: choices0, fxenv: me.fx.env, nightFloor: o.nightFloor });
     me.kappa = [data.params.smoke.kappa_m2_per_kg, data.params.dust.kappa_m2_per_kg];
     me.anim = o.anim || host.anim || null; me.subs = [];
@@ -95,21 +104,39 @@ export class FxHost {
   }
   _restoreFlags() { const R = this._R; if (R && this.prevFlags) { R.o.flags.sky = this.prevFlags.sky; R.o.flags.particles = this.prevFlags.particles; } }
   // re-emit the fire plan over [from, to] into the effect handlers ONLY (the other bus subscribers, AUDIO among them, see nothing of a replay)
-  _replay(from, to) {
+  // `only` (a Set of animators): the catch-up of _catchUp below; absent: every animator that exists. A catch-up leaves out `unit_march`: a replay puts all the dust of a column at the place the column has NOW
+  // (crowd.mjs placement is the unit's place at the clock, not at the tick), so 300 s of a column's dust would pile up at its head; the shots, the falls and the strikes of units that stand are where they were
+  _replay(from, to, only = null) {
     const a = this.anim; if (!a || !this.bus || !this.handlers) return 0; const bus = this.bus, saved = bus.h, mine = {}; for (const k of Object.keys(saved)) mine[k] = [];
-    for (const t of FX_EVENTS) mine[t] = [this.handlers[t]]; bus.h = mine; let n = 0; try { n = a.advance(from, to) || 0; } finally { bus.h = saved; }
-    this.statsOut.replays++; this.statsOut.replayedEvents += n; return n;
+    for (const t of FX_EVENTS) if (!(only && t === 'unit_march')) mine[t] = [this.handlers[t]]; bus.h = mine; let n = 0; try { n = (only ? a.advance(from, to, only) : a.advance(from, to)) || 0; } finally { bus.h = saved; }
+    if (only) { this.statsOut.catchUps++; this.statsOut.catchUpEvents += n; } else { this.statsOut.replays++; this.statsOut.replayedEvents += n; this._markFed(); }
+    return n;
+  }
+  // The animators are built a few at a time by the crowd driver (the figures first; every unit that is present within a 6 ms budget a frame), so a seek's replay finds only those that exist at that frame: the smoke of a battery
+  // whose animator comes later (the guns come last) used to be missing for good, and what a minute showed depended on the speed of the machine. _markFed notes the animators the effects have been fed; _catchUp replays the
+  // 300 s before `prev` for the animators that are new (the live window [prev, t] has just been advanced for every animator, new ones included), so a unit's shots reach the effects whenever its animator comes to exist.
+  _markFed() { const L = this.anim && this.anim.unitList; if (!Array.isArray(L)) return; for (const ua of L) this.fed.add(ua); this.fedLen = L.length; this.fedFirst = L.length ? L[0] : null; this.fedLast = L.length ? L[L.length - 1] : null; }
+  // the animators were discarded and are being built again (a scenario reset of the crowd driver): what the store holds came from the old ones, so it is cleared and replayed whole, never fed twice
+  _animsReset() { const L = this.anim && this.anim.unitList; return Array.isArray(L) && this.fedLen > 0 && (L.length < this.fedLen || L[0] !== this.fedFirst); }
+  _catchUp(prev) {
+    const a = this.anim, L = a && a.unitList; if (!Array.isArray(L) || !this.bus || !this.handlers) return 0;
+    if (L.length === this.fedLen && (L.length ? L[L.length - 1] : null) === this.fedLast) return 0;
+    const fresh = new Set(); for (const ua of L) if (!this.fed.has(ua)) fresh.add(ua);
+    this._markFed(); if (!fresh.size) return 0;
+    return this._replay(prev - REPLAY_S, prev, fresh);
   }
   // time and anim: live window forward, replay after a seek (once the clock has settled: a scrub drag does not replay on every move)
   _drive(t) {
     const prev = this.prevT; this.prevT = t; const o = this.opts; let state = 'live';
     if (prev == null) { this.fx.seek(t); this.dirty = true; }
     else if (t < prev - 1e-6 || t - prev > o.maxWindowS) { this.fx.seek(t); this.dirty = true; }
+    if (prev != null && this.anim && o.driveAnim && o.catchUp !== false && !this.dirty && this._animsReset()) { this.fx.seek(t); this.dirty = true; }
     const dt = prev == null ? 0 : t - prev, settled = prev == null || (dt >= 0 && dt <= o.maxWindowS);
     if (this.dirty && settled && this.anim && o.driveAnim) { this._replay(t - REPLAY_S, t); this.dirty = false; state = 'replayed'; }
     else if (this.dirty && !(this.anim && o.driveAnim)) { this.dirty = false; state = 'no-anim'; }
     else if (this.dirty) { state = 'suspended'; this.statsOut.suspendedFrames++; }
     else if (this.anim && o.driveAnim && dt > 0) this.anim.advance(prev, t);
+    if (state === 'live' && prev != null && this.anim && o.driveAnim && o.catchUp !== false) this._catchUp(prev);
     return state;
   }
   update(frame) {

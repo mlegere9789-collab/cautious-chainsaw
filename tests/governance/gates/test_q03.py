@@ -472,7 +472,7 @@ class Structures(Q03Base):
 
     def test_building_destroyed_in_1863_with_no_row_is_fail(self):
         w = self.world()
-        w.add_building('STR-BURNT', 'Burnt', rec='bld-snyder-farm', built='1862', status='destroyed_1863')
+        w.add_building('STR-BURNT', 'Burnt', rec='bld-henry-culp-farm', built='1862', status='destroyed_1863')      # round 16: bld-snyder-farm has the 'stood unchanged' row S-098 now; this record has none (an open gap of DEC-CIN16-SCHED-5)
         rec = self.go(w)
         self.fails(rec, 'Q03/Q03.3/object/STR-BURNT', 'destroyed in 1863')
 

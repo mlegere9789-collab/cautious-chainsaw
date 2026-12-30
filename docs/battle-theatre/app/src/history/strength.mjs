@@ -8,6 +8,8 @@
 //     kind 'procedural': min = max = null (the record has no figure); drawn = the share, the number of figures the renderer instances
 //     kind 'none'      : not on the field (gating rule 2) or no pool; drawn = 0
 export const BASIS_PRINTED = 'single figure printed in the PDF B.3 table (Stone Sentinels, caveats in B.1; a weak source); the PDF declares no range, so none is given (C-047)';
+// The open register entries that hold the two causes of an open-gap strength: EG-0942 (headquarters, persons and an artillery group with no figure) and EG-D16-03 (listed as not on the field).
+export const REG_NO_FIGURE = 'EG-0942', REG_NOT_ON_FIELD = 'EG-D16-03';
 export const BASIS_PROCEDURAL = 'plausible-procedural: corps figure shared by regiment count, Busey and Martin not available';
 // A printed entry that the roster expands into one unit per battery (Hunt: "Ricketts' (F and G, First Pennsylvania, six 3-inch)") is ONE battery: the units record it as `entry` {members, printed}
 // (from kit/verified_oob.json). It takes one share of the pool, not one per member; the members divide that share evenly, the remainder to the first member (order of the unit ids),
@@ -50,7 +52,7 @@ export function allocateStrengths(units) {
   // everything else: aggregates and leaves with no pool
   for (const u of units) if (!out.has(u.id)) {
     if (u.children.length) out.set(u.id, { min: null, max: null, drawn: 0, kind: 'none', basis: 'aggregate: its leaf units carry the figures; no figure is printed for this unit', tier: 'inferred', sources: ['PDF-B3'], weak_source: true });
-    else out.set(u.id, { min: null, max: null, drawn: 0, kind: 'none', basis: onField(u) ? 'no figure and no figured ancestor in the record' : 'not on the field (PDF B.2.4 gating rule 2): no figure is drawn', tier: 'open gap', sources: ['PDF-B24'], weak_source: false });
+    else out.set(u.id, { min: null, max: null, drawn: 0, kind: 'none', basis: onField(u) ? 'no figure and no figured ancestor in the record' : 'not on the field (PDF B.2.4 gating rule 2): no figure is drawn', tier: 'open gap', sources: ['PDF-B24'], weak_source: false, register: onField(u) ? REG_NO_FIGURE : REG_NOT_ON_FIELD });
   }
   return { strengths: out, pools, claimed };
 }

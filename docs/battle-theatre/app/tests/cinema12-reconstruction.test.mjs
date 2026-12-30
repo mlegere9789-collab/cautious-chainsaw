@@ -73,7 +73,7 @@ test('the loader refuses a stop that breaks a rule (red first)', () => {
 test('the fifteen regiments are drawn; Dearing\'s battalion and every earlier unit still are; none appears before its gate', () => {
   const by = new Map(L.units.map(u => [u.id, u]));
   for (const id of PICKETT) { const u = by.get(id); assert.equal(u.drawn, true, id); assert.equal(u.render.status, 'moving', id); assert.ok(u.strength.drawn > 0); assert.equal(u.tier, 'plausible-procedural'); assert.match(u.render.reason, /MODELLED APPROACH/); }
-  assert.equal(L.counts.drawn, 454); assert.equal(L.counts.not_drawn, 93);
+  assert.equal(L.counts.drawn, 472); assert.equal(L.counts.not_drawn, 75);   // round 16 (freeze): 454 and 93 before Johnson's division (17 units) was drawn by the nearest-formation rule and Jones' battalion by its road conflict (CF-ROAD-2C-JONES, DEC-CIN16-ENGINE-1)
   const gate = T(3, 4, 36); for (const id of PICKETT) { const en = ev.find(e => e.unit === id && e.type === 'enter'); assert.ok(en.t >= gate - 1e-6, `${id} enters at ${en.t}, not before its gate ${gate}`); const first = ev.filter(e => e.unit === id).reduce((a, e) => Math.min(a, e.t), Infinity); assert.ok(first >= gate - 1e-6); }
   assert.equal(by.get('cs-1c-pickett-dearing').drawn, true);
 });
@@ -109,8 +109,8 @@ test('the card says what is documented and what is reconstructed, names the regi
   assert.ok(stops.some(s => s.conflict === 'C-030')); assert.ok(L.meta.linkedConflicts.includes('C-030'), 'the panel marks the step-off conflict as used in this preview, and the gates vary it (S*)'); assert.ok(u.sources.includes('EG-0071') || L.sources['EG-0071'], 'the register source exists'); assert.ok(L.sources['EG-0071'] && /DEC-CIN12-1/.test(L.sources['EG-0071'].citation));
 });
 
-test('the other open gaps are unchanged: 93 leaf units still have no place, each with its reason; the 15 left the list', () => {
-  const nd = L.units.filter(u => u.render.status === 'not_drawn'); assert.equal(nd.length, 93);
+test('the other open gaps are unchanged: 75 leaf units still have no place, each with its reason; the 15 left the list (and, in round 16, Johnson\'s 17)', () => {
+  const nd = L.units.filter(u => u.render.status === 'not_drawn'); assert.equal(nd.length, 75);
   for (const u of nd) assert.match(u.render.reason, /Open gap/, u.id); assert.ok(!nd.some(u => PICKETT.includes(u.id)));
 });
 

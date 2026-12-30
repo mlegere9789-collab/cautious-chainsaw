@@ -94,7 +94,7 @@ CONFLICTS = [
          agreed=["direction S (Jul 3: S to SSW)", "'gentle'"],
          pdf_note="The difference is probably a unit or transcription issue.",
          pdf_handling="Open gap. Render a wind of 2 to 6 mph from S to SSW. The range is inferred.",
-         tier_as_printed="open gap (render range inferred)", tier="open gap"),
+         tier_as_printed="open gap (render range inferred)", tier="open gap", register=["EG-FX-G09", "EG-0257"]),
     dict(id="CF-JUL4-RAIN-TIMING", element="July 4 rain timing", days=["1863-07-04", "1863-07-05"],
          candidates=[dict(source="Strategypage", schedule="showers 6 am to noon; heavier 1 to 2 pm; very heavy from 9 pm"),
                      dict(source="TeachersFirst", schedule="showers at 6 am; 2:15 to 4 pm; and 4 am Jul 5")],
@@ -116,7 +116,7 @@ CONFLICTS = [
     dict(id="CF-JUL2-CLOUD-2PM", element="July 2 cloud cover at 2 pm", days=["1863-07-02"],
          candidates=[dict(source="TeachersFirst (one reading)", reading="3/10", meaning="ambiguous: clear or covered"),
                      ],
-         pdf_handling="Carried as ambiguous.", tier_as_printed="carried as ambiguous", tier="open gap"),
+         pdf_handling="Carried as ambiguous.", tier_as_printed="carried as ambiguous", tier="open gap", register=["EG-0257"]),
 ]
 
 # --- moonlight by night (PDF p.112)
@@ -204,7 +204,7 @@ def build():
         dict(lmt="1863-07-01T21:00", description="overcast", fraction_covered=1.0, tier="documented (secondary)", note="Table 1: '9 pm sky overcast'"),
         dict(lmt="1863-07-02T08:00", description="overcast", fraction_covered=1.0, tier="documented (secondary)", note="Table 1"),
         dict(lmt="1863-07-02T14:00", description="3/10 - ambiguous (clear versus covered)", fraction_covered=[0.3, 0.7],
-             tier="open gap (carried as ambiguous)", note="PDF: 'the fetch summary is ambiguous'; both readings listed, neither chosen"),
+             tier="open gap (carried as ambiguous)", note="PDF: 'the fetch summary is ambiguous'; both readings listed, neither chosen", register=["EG-0257"]),
         dict(lmt="1863-07-02T21:00", description="cirrus", fraction_covered=None, tier="documented (secondary)", note="no tenths in the PDF"),
         dict(lmt="1863-07-03T08:00", description="overcast", fraction_covered=1.0, tier="documented (secondary)", note="Table 1"),
         dict(lmt="1863-07-03T14:00", description="4/10 covered", fraction_covered=0.4, tier="documented (secondary)", note="Table 1"),
@@ -306,7 +306,7 @@ def build():
         humidity_guess_for_rendering=dict(tier="inferred, no measured values behind it",
                                           dawn_jul2_relative_humidity_pct=[75, 90], afternoon_jul2_relative_humidity_pct=[55, 70],
                                           jul3_and_jul4="'very humid' (no number)"),
-        heat_index_estimates_F=dict(tier="estimates (Nese and Harding, Harrisburg observers 35 miles away)",
+        heat_index_estimates_F=dict(tier="inferred (estimates: inferred with a stated method; Nese and Harding's heat indices are estimates from Harrisburg observers 35 miles away, not measurements at Gettysburg)",
                                     jul2=">= 90, possibly about 100 in sun", jul3_charge=[98, 105], jul3_direct_sun_extra=[10, 15]),
         epilogue_nov_1863=dict(
             source="PDF B.12.2 row E-007 and B.12.3 state S-085/S-086 (pp.117-119)",

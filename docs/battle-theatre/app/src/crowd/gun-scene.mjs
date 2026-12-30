@@ -20,7 +20,7 @@ export class GunScene {
     const ch = (this.st && this.st.choices) || {}, key = this.windowsFn ? JSON.stringify(ch) : 'static';
     if (this._docs && this._docsKey === key) return this._docs;
     const all = this.windowsFn ? this.windowsFn(ch) : ((this.record && this.record.windows) || []);
-    this._docsKey = key; return (this._docs = all.filter(w => Array.isArray(w.range_yd) && w.range_yd.length === 2 && !w.partial));
+    this._docsKey = key; return (this._docs = all.filter(w => Array.isArray(w.range_yd) && w.range_yd.length === 2 && (!w.partial || w.play_pieces)));
   }
   // the documented range window of battery `bid` at tSec ({ id, lo_yd, hi_yd, tier }) or null: the half-open window [from, to)
   docAt(bid, tSec) { for (const w of this.docs) if (w.units.includes(bid) && tSec >= w.from_min * 60 && tSec < w.to_min * 60) return { id: w.id, lo_yd: w.range_yd[0], hi_yd: w.range_yd[1], tier: w.tier }; return null; }

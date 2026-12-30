@@ -34,11 +34,11 @@ const rec = (id, o) => ({ id, tier: o.tier ?? null, sources: arr(o.sources).map(
 for (const u of L.units) {
   add('layer.units', rec('unit:' + u.id, { tier: u.tier, sources: u.sources, register: u.register, extra: { drawn: !!u.drawn, level: u.level, arm: u.arm, status: u.status } }));
   const s = u.strength || {};
-  add('layer.unit.strength', rec('strength:' + u.id, { tier: s.tier, sources: s.sources, basis: s.basis, weak_source: s.weak_source, extra: { kind: s.kind, min: s.min, max: s.max, drawn: s.drawn } }));
+  add('layer.unit.strength', rec('strength:' + u.id, { tier: s.tier, sources: s.sources, basis: s.basis, weak_source: s.weak_source, register: s.register, extra: { kind: s.kind, min: s.min, max: s.max, drawn: s.drawn } }));
   const c = u.casualties || {};
   if (c.kind && c.kind !== 'none') add('layer.unit.casualties', rec('casualties:' + u.id, { tier: c.tier, sources: c.sources, basis: c.basis, weak_source: c.weak_source, extra: { kind: c.kind, printed_tier: c.printed_tier || null } }));
   const g = u.guns || {};
-  if (g.status && g.status !== 'not_applicable') add('layer.unit.guns', rec('guns:' + u.id, { tier: g.tier, sources: g.sources, basis: g.reason || g.printed || null, weak_source: g.weak_source, extra: { status: g.status, count: g.count ?? null } }));
+  if (g.status && g.status !== 'not_applicable') add('layer.unit.guns', rec('guns:' + u.id, { tier: g.tier, sources: g.sources, basis: g.reason || g.printed || null, weak_source: g.weak_source, register: g.register, extra: { status: g.status, count: g.count ?? null } }));
   const a = u.approach;
   if (a && (a.id || a.tier)) add('layer.unit.approach', rec('approach:' + u.id, { tier: a.tier, sources: a.report ? [a.report] : [], basis: a.text || null, register: a.register, claims: a.claims, quote: a.phrase, extra: { modelled: !!a.modelled, claim_tier: a.claim_tier || null, entry: a.id || null } }));
   const p = u.provenance;
@@ -57,7 +57,7 @@ both.events.forEach((e, i) => add('layer.events', rec('event:' + i + ':' + e.uni
 // ---- the kit manifest of every unit (one datum per item)
 for (const u of L.units) {
   let k; try { k = L.kit(u.id, 0); } catch (e) { continue; }
-  (k.items || []).forEach((it, i) => add('layer.kit_items', rec('kit:' + u.id + ':' + i + ':' + it.category, { tier: it.tier, sources: it.sources, basis: it.item, extra: { valid_from: it.valid_from ?? null, valid_to: it.valid_to ?? null, category: it.category, kit_valid_from: k.valid_from ?? null, kit_valid_to: k.valid_to ?? null } })));
+  (k.items || []).forEach((it, i) => add('layer.kit_items', rec('kit:' + u.id + ':' + i + ':' + it.category, { tier: it.tier, sources: it.sources, basis: it.item, register: it.register, extra: { valid_from: it.valid_from ?? null, valid_to: it.valid_to ?? null, category: it.category, kit_valid_from: k.valid_from ?? null, kit_valid_to: k.valid_to ?? null } })));
 }
 
 // ---- works and structures that the layer carries (objects)

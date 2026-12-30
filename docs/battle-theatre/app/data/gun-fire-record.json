@@ -1,6 +1,6 @@
 {
  "schema": "gun-fire-record-1",
- "_doc": "Fire windows, printed ranges and dated events of gun detachments, from Official Records reports (every quote found again in the OCR text). Minutes are since 1863-06-01 00:00. A window with no entry here is NOT documented: the layer's own activity clause (placement) decides, and no firing time is invented. A window with a `conflict` is one alternative of a source conflict: src/history/fire-windows.mjs chooses by the scenario's choice, and an unset choice takes the rule of the conflict (range_end: the latest printed start, the earliest end of those; C-028, K9). from_rule civil_dawn: the start is the civil dawn of `day` plus nothing (a \"daylight\" convention), the end that start plus duration_min. A window with `partial` is recorded and not played (the layer serves a battery whole). `gaps` lists the batteries whose reports were read and print no window.",
+ "_doc": "Fire windows, printed ranges and dated events of gun detachments, from Official Records reports (every quote found again in the OCR text). Minutes are since 1863-06-01 00:00. A window with no entry here is NOT documented: the layer's own activity clause (placement) decides, and no firing time is invented. A window with a `conflict` is one alternative of a source conflict: src/history/fire-windows.mjs chooses by the scenario's choice, and an unset choice takes the rule of the conflict (range_end: the latest printed start, the earliest end of those; C-028, K9). from_rule civil_dawn: the start is the civil dawn of `day` plus nothing (a \"daylight\" convention), the end that start plus duration_min. A window with `partial` is recorded and not played (the layer serves a battery whole) unless it also carries `play_pieces` (DEC-CIN16-VISUAL-14: the pieces the report names, or a marked stand-in, are played; the others stand). `gaps` lists the batteries whose reports were read and print no window.",
  "windows": [
   {
    "id": "GW-XII-0330-1",
@@ -1893,7 +1893,15 @@
      "part": 2
     }
    ],
-   "note": "Washington Artillery Battalion (Eshleman), the signal guns of the cannonade of 3 July. Recorded, not played (partial)."
+   "note": "Washington Artillery Battalion (Eshleman), the signal guns of the cannonade of 3 July. Played for the eight Napoleons the report names (DEC-CIN16-VISUAL-14); the two howitzers held in reserve do not serve.",
+   "play_pieces": {
+    "select": "type",
+    "type_id": "napoleon_12pdr_m1857",
+    "count": 8,
+    "of": 10,
+    "tier": "documented",
+    "basis": "Eshleman prints \"eight Napoleon guns and two 12-pounder howitzers\" and the two howitzers \"were held in reserve\": the pieces of the Napoleon type serve, the howitzers do not (the report names the type, not the position of each piece in the line)"
+   }
   },
   {
    "id": "GW-WASH-3JUL-signal-2pm",
@@ -1945,7 +1953,15 @@
      "part": 2
     }
    ],
-   "note": "The other end of the printed range. Recorded, not played (partial)."
+   "note": "The other end of the printed range. Played for the eight Napoleons the report names (DEC-CIN16-VISUAL-14).",
+   "play_pieces": {
+    "select": "type",
+    "type_id": "napoleon_12pdr_m1857",
+    "count": 8,
+    "of": 10,
+    "tier": "documented",
+    "basis": "Eshleman prints \"eight Napoleon guns and two 12-pounder howitzers\" and the two howitzers \"were held in reserve\": the pieces of the Napoleon type serve, the howitzers do not (the report names the type, not the position of each piece in the line)"
+   }
   },
   {
    "id": "GW-ANDREWS-2JUL-1600-brown",
@@ -2074,6 +2090,2336 @@
     }
    ],
    "note": "Ewell (corps commander): about 5 p. m., an hour. Brown and Andrews print about 4 o'clock and until near night."
+  },
+  {
+   "id": "GW-BATH-3JUL-signal-1pm",
+   "units": [
+    "cs-1c-res-art-alexander-bath"
+   ],
+   "day": 3,
+   "from_min": 46860,
+   "to_min": 46890,
+   "from_iso": "1863-07-03T13:00",
+   "to_iso": "1863-07-03T13:30",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "plausible-procedural",
+   "start_tier": "inferred",
+   "end_tier": "plausible-procedural",
+   "start_basis": "printed (Eshleman): the signal was ordered \"Between 1 and 2 p. m. ... for opening along the entire line\" and \"all the battalions along the line\" opened with the Washington guns; Taylor (the Bath battery) stood on Eshleman's right (the earlier end 13:00; inferred for this battery)",
+   "end_basis": "LOWER BOUND (E4): Eshleman: thirty minutes after the signal the infantry moved forward and Taylor \"at this juncture ran out of ammunition and withdrew\": the battery was firing at least that long; the end is not printed",
+   "partial": null,
+   "conflict": "CF-GUN-WASH-3JUL",
+   "alt": "one_pm",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-2-R466",
+     "author": "Maj. B. F. Eslileman, Washington (Louisiana) Artillery.",
+     "printed_page": "434",
+     "quote": "1 and 2 p. m. you ordered me to give the signal for opening along the entire",
+     "role": "the signal: a range of an hour (Eshleman; OCR garbles the word before it)",
+     "offset": [
+      1610925,
+      1611019
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R466",
+     "author": "Maj. B. F. Eslileman, Washington (Louisiana) Artillery.",
+     "printed_page": "435",
+     "quote": "Ahout thirty minutes after the signal guns had been fired, our infantry moved forward over the plateau in our front",
+     "role": "lower bound (OCR \"Ahout\")",
+     "offset": [
+      1611697,
+      1611833
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R466",
+     "author": "Maj. B. F. Eslileman, Washington (Louisiana) Artillery.",
+     "printed_page": "435",
+     "quote": "Captain Taylor, on my right, and Major Dearing, on my left, at this juncture ran out of ammunition and withdrew",
+     "role": "Taylor (the Bath battery) was in the line at the signal and ran out of ammunition after the infantry moved: the fire ran at least to the thirty minutes (Eshleman)",
+     "offset": [
+      1612556,
+      1612686
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R465",
+     "author": "Capt. Osmond B. Taylor, Virginia Battery.",
+     "printed_page": "~432 (431-432)",
+     "quote": "I remained in this position until after the heavy cannonade of the 3d",
+     "role": "Taylor's own report: the battery stood in its position through the cannonade (no clock)",
+     "offset": [
+      1602857,
+      1602938
+     ],
+     "part": 2
+    }
+   ],
+   "note": "Bath battery (Capt. O. B. Taylor, four Napoleons), Alexander's battalion, on the right of the Washington Artillery near the peach orchard. No clock of its own for the cannonade is printed: Eshleman's signal and the thirty minutes are the words. The four guns are the whole battery."
+  },
+  {
+   "id": "GW-BATH-3JUL-signal-2pm",
+   "units": [
+    "cs-1c-res-art-alexander-bath"
+   ],
+   "day": 3,
+   "from_min": 46920,
+   "to_min": 46950,
+   "from_iso": "1863-07-03T14:00",
+   "to_iso": "1863-07-03T14:30",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "plausible-procedural",
+   "start_tier": "inferred",
+   "end_tier": "plausible-procedural",
+   "start_basis": "printed (Longstreet): \"About 2 p. m. ... Colonel Walton was ordered to open the batteries. The signal guns were fired, and all the batteries opened\": the batteries of the First and Third Corps (the unit is of one of them: inferred)",
+   "end_basis": "LOWER BOUND (E4): Eshleman: thirty minutes after the signal the infantry moved forward and Taylor \"at this juncture ran out of ammunition and withdrew\": the battery was firing at least that long; the end is not printed",
+   "partial": null,
+   "conflict": "CF-GUN-WASH-3JUL",
+   "alt": "two_pm",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-2-R466",
+     "author": "Maj. B. F. Eslileman, Washington (Louisiana) Artillery.",
+     "printed_page": "434",
+     "quote": "1 and 2 p. m. you ordered me to give the signal for opening along the entire",
+     "role": "the signal: a range of an hour (Eshleman; OCR garbles the word before it)",
+     "offset": [
+      1610925,
+      1611019
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "All of the batteries of the First and Third Corps, and some of those of the Second, were put into the best positions",
+     "role": "the batteries named: First and Third Corps (Longstreet)",
+     "offset": [
+      1332202,
+      1332340
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "About 2 p. m. General Pickett, who had been charged with the duty of arranging the lines behind our batteries, reported that the troops were in order",
+     "role": "the clock of the order to open (Longstreet): about 2 p. m.",
+     "offset": [
+      1332678,
+      1332853
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "Colonel Walton was ordered to open the batteries. The signal guns were fired, and all the batteries opened very handsomely",
+     "role": "the signal guns fired and all the batteries opened (Longstreet)",
+     "offset": [
+      1332895,
+      1333036
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R466",
+     "author": "Maj. B. F. Eslileman, Washington (Louisiana) Artillery.",
+     "printed_page": "435",
+     "quote": "Ahout thirty minutes after the signal guns had been fired, our infantry moved forward over the plateau in our front",
+     "role": "lower bound (OCR \"Ahout\")",
+     "offset": [
+      1611697,
+      1611833
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R466",
+     "author": "Maj. B. F. Eslileman, Washington (Louisiana) Artillery.",
+     "printed_page": "435",
+     "quote": "Captain Taylor, on my right, and Major Dearing, on my left, at this juncture ran out of ammunition and withdrew",
+     "role": "Taylor (the Bath battery) was in the line at the signal and ran out of ammunition after the infantry moved: the fire ran at least to the thirty minutes (Eshleman)",
+     "offset": [
+      1612556,
+      1612686
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R465",
+     "author": "Capt. Osmond B. Taylor, Virginia Battery.",
+     "printed_page": "~432 (431-432)",
+     "quote": "I remained in this position until after the heavy cannonade of the 3d",
+     "role": "Taylor's own report: the battery stood in its position through the cannonade (no clock)",
+     "offset": [
+      1602857,
+      1602938
+     ],
+     "part": 2
+    }
+   ],
+   "note": "Bath battery (Capt. O. B. Taylor, four Napoleons), Alexander's battalion, on the right of the Washington Artillery near the peach orchard. No clock of its own for the cannonade is printed: Eshleman's signal and the thirty minutes are the words. The four guns are the whole battery."
+  },
+  {
+   "id": "GW-CABELL-3JUL-cannonade-1pm",
+   "units": [
+    "cs-1c-mclaws-cabell"
+   ],
+   "day": 3,
+   "from_min": 46860,
+   "to_min": 46980,
+   "from_iso": "1863-07-03T13:00",
+   "to_iso": "1863-07-03T15:00",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "inferred",
+   "start_tier": "documented",
+   "end_tier": "inferred",
+   "start_basis": "printed: \"The fire of the artillery was opened about 1 p. m.\" (Cabell)",
+   "end_basis": "derived: \"For over two hours the cannonading ... almost continuous and incessant\" (a lower bound of the length) and the end event \"The artillery ceased firing, and a part of Pickett's division passed over the ground\": 15:00 (Lee: about two hours after about 1 p. m.)",
+   "partial": null,
+   "conflict": "CF-GUN-WASH-3JUL",
+   "alt": "one_pm",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-2-R435",
+     "author": "Col. H. C. Cabell, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "376",
+     "quote": "The fire of the artillery was opened about 1 p. m. For over two hours the cannonading on both sides was almost continuous and incessant",
+     "role": "the clock of the fire (Cabell: about 1 p. m., over two hours)",
+     "offset": [
+      1390345,
+      1390507
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R435",
+     "author": "Col. H. C. Cabell, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "376",
+     "quote": "The artillery ceased firing, and a part of Pickett's division passed over the ground occupied by these batteries",
+     "role": "the end of the fire (no clock): Pickett's division passes",
+     "offset": [
+      1391035,
+      1391164
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R426",
+     "author": "Gen. Robert E. Lee, C. S. Army, commanding Army of Northern — ' Virginia.",
+     "printed_page": "320",
+     "quote": "About 1 p. m., at a given signal, a heavy cannonade was opened, and continued for about two hours with marked effect",
+     "role": "the signal at about 1 p. m. and the length of the cannonade (Lee, the army's report): the advance of the infantry follows it",
+     "offset": [
+      1218274,
+      1218411
+     ],
+     "part": 2
+    }
+   ],
+   "note": "Cabell's battalion (the layer draws 15 pieces, the types of the table open): the report names Carlton's battery and a section of McCarthy's (two Napoleons) in the line opposite the cemetery and the sections of Payne, Anderson and Furlong on the advanced line; it does not say which pieces fire at which minute. The layer plays its present pieces (stand-in selection, plausible-procedural). The placement clause of 2 July (AC-24, serve_guns from 16:00 with no end) no longer decides for this battalion: its windows decide (K9).",
+   "play_pieces": {
+    "select": "all_present",
+    "tier": "plausible-procedural",
+    "basis": "Cabell names the batteries in action and the clock, not each piece (his battalion's pieces are drawn undated, types open): every piece the layer shows present serves; no piece is chosen."
+   }
+  },
+  {
+   "id": "GW-CABELL-3JUL-cannonade-2pm",
+   "units": [
+    "cs-1c-mclaws-cabell"
+   ],
+   "day": 3,
+   "from_min": 46920,
+   "to_min": 46980,
+   "from_iso": "1863-07-03T14:00",
+   "to_iso": "1863-07-03T15:00",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "inferred",
+   "start_tier": "inferred",
+   "end_tier": "inferred",
+   "start_basis": "printed (Longstreet): \"About 2 p. m. ... Colonel Walton was ordered to open the batteries. The signal guns were fired, and all the batteries opened\": the batteries of the First and Third Corps (the unit is of one of them: inferred)",
+   "end_basis": "derived: \"For over two hours the cannonading ... almost continuous and incessant\" (a lower bound of the length) and the end event \"The artillery ceased firing, and a part of Pickett's division passed over the ground\": 15:00 (Lee: about two hours after about 1 p. m.)",
+   "partial": null,
+   "conflict": "CF-GUN-WASH-3JUL",
+   "alt": "two_pm",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-2-R435",
+     "author": "Col. H. C. Cabell, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "376",
+     "quote": "The fire of the artillery was opened about 1 p. m. For over two hours the cannonading on both sides was almost continuous and incessant",
+     "role": "the clock of the fire (Cabell: about 1 p. m., over two hours)",
+     "offset": [
+      1390345,
+      1390507
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R435",
+     "author": "Col. H. C. Cabell, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "376",
+     "quote": "The artillery ceased firing, and a part of Pickett's division passed over the ground occupied by these batteries",
+     "role": "the end of the fire (no clock): Pickett's division passes",
+     "offset": [
+      1391035,
+      1391164
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R426",
+     "author": "Gen. Robert E. Lee, C. S. Army, commanding Army of Northern — ' Virginia.",
+     "printed_page": "320",
+     "quote": "About 1 p. m., at a given signal, a heavy cannonade was opened, and continued for about two hours with marked effect",
+     "role": "the signal at about 1 p. m. and the length of the cannonade (Lee, the army's report): the advance of the infantry follows it",
+     "offset": [
+      1218274,
+      1218411
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "All of the batteries of the First and Third Corps, and some of those of the Second, were put into the best positions",
+     "role": "the batteries named: First and Third Corps (Longstreet)",
+     "offset": [
+      1332202,
+      1332340
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "About 2 p. m. General Pickett, who had been charged with the duty of arranging the lines behind our batteries, reported that the troops were in order",
+     "role": "the clock of the order to open (Longstreet): about 2 p. m.",
+     "offset": [
+      1332678,
+      1332853
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "Colonel Walton was ordered to open the batteries. The signal guns were fired, and all the batteries opened very handsomely",
+     "role": "the signal guns fired and all the batteries opened (Longstreet)",
+     "offset": [
+      1332895,
+      1333036
+     ],
+     "part": 2
+    }
+   ],
+   "note": "Cabell's battalion (the layer draws 15 pieces, the types of the table open): the report names Carlton's battery and a section of McCarthy's (two Napoleons) in the line opposite the cemetery and the sections of Payne, Anderson and Furlong on the advanced line; it does not say which pieces fire at which minute. The layer plays its present pieces (stand-in selection, plausible-procedural). The placement clause of 2 July (AC-24, serve_guns from 16:00 with no end) no longer decides for this battalion: its windows decide (K9).",
+   "play_pieces": {
+    "select": "all_present",
+    "tier": "plausible-procedural",
+    "basis": "Cabell names the batteries in action and the clock, not each piece (his battalion's pieces are drawn undated, types open): every piece the layer shows present serves; no piece is chosen."
+   }
+  },
+  {
+   "id": "GW-McINTOSH-3JUL-cannonade-1pm",
+   "units": [
+    "cs-3c-res-art-mcintosh"
+   ],
+   "day": 3,
+   "from_min": 46860,
+   "to_min": 46980,
+   "from_iso": "1863-07-03T13:00",
+   "to_iso": "1863-07-03T15:00",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "inferred",
+   "start_tier": "inferred",
+   "end_tier": "inferred",
+   "start_basis": "printed (Walker, chief of artillery of the Third Corps): the battalions \"kept up an incessant fire from about 1 p. m.\"; the report of the battalion itself prints no clock (inferred for this battalion)",
+   "end_basis": "inferred: the fire is printed as ending at \"the advance of the infantry\" (Walker) / \"The artillery ceased firing, and a part of Pickett's division passed over the ground\" (Cabell); Lee prints the cannonade \"about two hours\" after about 1 p. m.: 15:00. Eshleman (about 30 minutes after the signal) and Alexander print earlier clocks for the advance (C-030); that axis is carried in C-030 and not here",
+   "partial": null,
+   "conflict": "CF-GUN-WASH-3JUL",
+   "alt": "one_pm",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "kept up an incessant fire from about 1 j). m. to the time of the advance of the infantry",
+     "role": "the clock of the fire of the Third Corps battalions (Walker, chief of artillery of the corps; OCR \"j).\" for \"p.\")",
+     "offset": [
+      2268123,
+      2268229
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "the battalions f)f Pegram, ^Mcintosh, Lane, and a part of Garnett's battalion, under Major Richardson, were put in position",
+     "role": "the battalions named (OCR kept); Poague's \"later in the day\"",
+     "offset": [
+      2267437,
+      2267578
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R426",
+     "author": "Gen. Robert E. Lee, C. S. Army, commanding Army of Northern — ' Virginia.",
+     "printed_page": "320",
+     "quote": "About 1 p. m., at a given signal, a heavy cannonade was opened, and continued for about two hours with marked effect",
+     "role": "the signal at about 1 p. m. and the length of the cannonade (Lee, the army's report): the advance of the infantry follows it",
+     "offset": [
+      1218274,
+      1218411
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R563",
+     "author": "Maj. D. G. Mcintosh, C. S. Artillery, commanding Reserve Artillery Battahon.",
+     "printed_page": "675",
+     "quote": "Previous to the charge of our men. a general fire of artillery commenced on the right, and extended along the left",
+     "role": "the battalion fires in the general fire before the charge (McIntosh; no clock)",
+     "offset": [
+      2517995,
+      2518129
+     ],
+     "part": 2
+    }
+   ],
+   "note": "McIntosh's battalion (15 pieces): his own report prints \"Previous to the charge of our men, a general fire of artillery commenced on the right, and extended along the left\" and no clock; Walker prints the clock for the battalions he names. The layer plays its present pieces.",
+   "play_pieces": {
+    "select": "all_present",
+    "tier": "plausible-procedural",
+    "basis": "Walker and McIntosh name the battalion and the time, not each piece: every piece the layer shows present serves; no piece is chosen."
+   }
+  },
+  {
+   "id": "GW-McINTOSH-3JUL-cannonade-2pm",
+   "units": [
+    "cs-3c-res-art-mcintosh"
+   ],
+   "day": 3,
+   "from_min": 46920,
+   "to_min": 46980,
+   "from_iso": "1863-07-03T14:00",
+   "to_iso": "1863-07-03T15:00",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "inferred",
+   "start_tier": "inferred",
+   "end_tier": "inferred",
+   "start_basis": "printed (Longstreet): \"About 2 p. m. ... Colonel Walton was ordered to open the batteries. The signal guns were fired, and all the batteries opened\": the batteries of the First and Third Corps (the unit is of one of them: inferred)",
+   "end_basis": "inferred: the fire is printed as ending at \"the advance of the infantry\" (Walker) / \"The artillery ceased firing, and a part of Pickett's division passed over the ground\" (Cabell); Lee prints the cannonade \"about two hours\" after about 1 p. m.: 15:00. Eshleman (about 30 minutes after the signal) and Alexander print earlier clocks for the advance (C-030); that axis is carried in C-030 and not here",
+   "partial": null,
+   "conflict": "CF-GUN-WASH-3JUL",
+   "alt": "two_pm",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "kept up an incessant fire from about 1 j). m. to the time of the advance of the infantry",
+     "role": "the clock of the fire of the Third Corps battalions (Walker, chief of artillery of the corps; OCR \"j).\" for \"p.\")",
+     "offset": [
+      2268123,
+      2268229
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "the battalions f)f Pegram, ^Mcintosh, Lane, and a part of Garnett's battalion, under Major Richardson, were put in position",
+     "role": "the battalions named (OCR kept); Poague's \"later in the day\"",
+     "offset": [
+      2267437,
+      2267578
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R426",
+     "author": "Gen. Robert E. Lee, C. S. Army, commanding Army of Northern — ' Virginia.",
+     "printed_page": "320",
+     "quote": "About 1 p. m., at a given signal, a heavy cannonade was opened, and continued for about two hours with marked effect",
+     "role": "the signal at about 1 p. m. and the length of the cannonade (Lee, the army's report): the advance of the infantry follows it",
+     "offset": [
+      1218274,
+      1218411
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "All of the batteries of the First and Third Corps, and some of those of the Second, were put into the best positions",
+     "role": "the batteries named: First and Third Corps (Longstreet)",
+     "offset": [
+      1332202,
+      1332340
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "About 2 p. m. General Pickett, who had been charged with the duty of arranging the lines behind our batteries, reported that the troops were in order",
+     "role": "the clock of the order to open (Longstreet): about 2 p. m.",
+     "offset": [
+      1332678,
+      1332853
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "Colonel Walton was ordered to open the batteries. The signal guns were fired, and all the batteries opened very handsomely",
+     "role": "the signal guns fired and all the batteries opened (Longstreet)",
+     "offset": [
+      1332895,
+      1333036
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R563",
+     "author": "Maj. D. G. Mcintosh, C. S. Artillery, commanding Reserve Artillery Battahon.",
+     "printed_page": "675",
+     "quote": "Previous to the charge of our men. a general fire of artillery commenced on the right, and extended along the left",
+     "role": "the battalion fires in the general fire before the charge (McIntosh; no clock)",
+     "offset": [
+      2517995,
+      2518129
+     ],
+     "part": 2
+    }
+   ],
+   "note": "McIntosh's battalion (15 pieces): his own report prints \"Previous to the charge of our men, a general fire of artillery commenced on the right, and extended along the left\" and no clock; Walker prints the clock for the battalions he names. The layer plays its present pieces.",
+   "play_pieces": {
+    "select": "all_present",
+    "tier": "plausible-procedural",
+    "basis": "Walker and McIntosh name the battalion and the time, not each piece: every piece the layer shows present serves; no piece is chosen."
+   }
+  },
+  {
+   "id": "GW-CUTTS-3JUL-cannonade-1pm",
+   "units": [
+    "cs-3c-anderson-cutts"
+   ],
+   "day": 3,
+   "from_min": 46860,
+   "to_min": 46980,
+   "from_iso": "1863-07-03T13:00",
+   "to_iso": "1863-07-03T15:00",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "inferred",
+   "start_tier": "inferred",
+   "end_tier": "inferred",
+   "start_basis": "printed (Walker, chief of artillery of the Third Corps): the battalions \"kept up an incessant fire from about 1 p. m.\"; the report of the battalion itself prints no clock (inferred for this battalion)",
+   "end_basis": "inferred: the fire is printed as ending at \"the advance of the infantry\" (Walker) / \"The artillery ceased firing, and a part of Pickett's division passed over the ground\" (Cabell); Lee prints the cannonade \"about two hours\" after about 1 p. m.: 15:00. Eshleman (about 30 minutes after the signal) and Alexander print earlier clocks for the advance (C-030); that axis is carried in C-030 and not here",
+   "partial": null,
+   "conflict": "CF-GUN-WASH-3JUL",
+   "alt": "one_pm",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "kept up an incessant fire from about 1 j). m. to the time of the advance of the infantry",
+     "role": "the clock of the fire of the Third Corps battalions (Walker, chief of artillery of the corps; OCR \"j).\" for \"p.\")",
+     "offset": [
+      2268123,
+      2268229
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "the battalions f)f Pegram, ^Mcintosh, Lane, and a part of Garnett's battalion, under Major Richardson, were put in position",
+     "role": "the battalions named (OCR kept); Poague's \"later in the day\"",
+     "offset": [
+      2267437,
+      2267578
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R426",
+     "author": "Gen. Robert E. Lee, C. S. Army, commanding Army of Northern — ' Virginia.",
+     "printed_page": "320",
+     "quote": "About 1 p. m., at a given signal, a heavy cannonade was opened, and continued for about two hours with marked effect",
+     "role": "the signal at about 1 p. m. and the length of the cannonade (Lee, the army's report): the advance of the infantry follows it",
+     "offset": [
+      1218274,
+      1218411
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R548",
+     "author": "Maj. John Lane, Sumter (Georgia) Artillery, commanding Artillery Bat- talion.",
+     "printed_page": "~635 (635-636)",
+     "quote": "With these guns immediately under my command, I took part in the actions of the 2d and",
+     "role": "the ten pieces at the position took part in the actions of the 2d and 3d (Lane; OCR \";3d\")",
+     "offset": [
+      2361691,
+      2361793
+     ],
+     "part": 2
+    }
+   ],
+   "note": "Lane's report (the Sumter battalion, Cutts absent): the guns \"immediately under my command\" on the ridge east of the town, fronting Cemetery Hill, \"took part in the actions of the 2d and 3d\": two 20-pounder Parrotts and three 3-inch navy Parrotts of Wingfield, five pieces of Ross: ten pieces of the seventeen drawn; Patterson's six pieces and one howitzer had been sent to Wilcox on 2 July and the report does not say where they stood on the 3d. The ten are a stand-in (the types are open in the layer).",
+   "play_pieces": {
+    "select": "count_first",
+    "count": 10,
+    "of": 17,
+    "tier": "plausible-procedural",
+    "basis": "Lane prints ten pieces at the position (two 20-pounder Parrotts and three 3-inch navy Parrotts of Wingfield, five of Ross) and not which of the seventeen drawn pieces they are: the first ten by number stand in (plausible-procedural); the other seven (Patterson's, sent to Wilcox on 2 July) are not played."
+   }
+  },
+  {
+   "id": "GW-CUTTS-3JUL-cannonade-2pm",
+   "units": [
+    "cs-3c-anderson-cutts"
+   ],
+   "day": 3,
+   "from_min": 46920,
+   "to_min": 46980,
+   "from_iso": "1863-07-03T14:00",
+   "to_iso": "1863-07-03T15:00",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "inferred",
+   "start_tier": "inferred",
+   "end_tier": "inferred",
+   "start_basis": "printed (Longstreet): \"About 2 p. m. ... Colonel Walton was ordered to open the batteries. The signal guns were fired, and all the batteries opened\": the batteries of the First and Third Corps (the unit is of one of them: inferred)",
+   "end_basis": "inferred: the fire is printed as ending at \"the advance of the infantry\" (Walker) / \"The artillery ceased firing, and a part of Pickett's division passed over the ground\" (Cabell); Lee prints the cannonade \"about two hours\" after about 1 p. m.: 15:00. Eshleman (about 30 minutes after the signal) and Alexander print earlier clocks for the advance (C-030); that axis is carried in C-030 and not here",
+   "partial": null,
+   "conflict": "CF-GUN-WASH-3JUL",
+   "alt": "two_pm",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "kept up an incessant fire from about 1 j). m. to the time of the advance of the infantry",
+     "role": "the clock of the fire of the Third Corps battalions (Walker, chief of artillery of the corps; OCR \"j).\" for \"p.\")",
+     "offset": [
+      2268123,
+      2268229
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "the battalions f)f Pegram, ^Mcintosh, Lane, and a part of Garnett's battalion, under Major Richardson, were put in position",
+     "role": "the battalions named (OCR kept); Poague's \"later in the day\"",
+     "offset": [
+      2267437,
+      2267578
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R426",
+     "author": "Gen. Robert E. Lee, C. S. Army, commanding Army of Northern — ' Virginia.",
+     "printed_page": "320",
+     "quote": "About 1 p. m., at a given signal, a heavy cannonade was opened, and continued for about two hours with marked effect",
+     "role": "the signal at about 1 p. m. and the length of the cannonade (Lee, the army's report): the advance of the infantry follows it",
+     "offset": [
+      1218274,
+      1218411
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "All of the batteries of the First and Third Corps, and some of those of the Second, were put into the best positions",
+     "role": "the batteries named: First and Third Corps (Longstreet)",
+     "offset": [
+      1332202,
+      1332340
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "About 2 p. m. General Pickett, who had been charged with the duty of arranging the lines behind our batteries, reported that the troops were in order",
+     "role": "the clock of the order to open (Longstreet): about 2 p. m.",
+     "offset": [
+      1332678,
+      1332853
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "Colonel Walton was ordered to open the batteries. The signal guns were fired, and all the batteries opened very handsomely",
+     "role": "the signal guns fired and all the batteries opened (Longstreet)",
+     "offset": [
+      1332895,
+      1333036
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R548",
+     "author": "Maj. John Lane, Sumter (Georgia) Artillery, commanding Artillery Bat- talion.",
+     "printed_page": "~635 (635-636)",
+     "quote": "With these guns immediately under my command, I took part in the actions of the 2d and",
+     "role": "the ten pieces at the position took part in the actions of the 2d and 3d (Lane; OCR \";3d\")",
+     "offset": [
+      2361691,
+      2361793
+     ],
+     "part": 2
+    }
+   ],
+   "note": "Lane's report (the Sumter battalion, Cutts absent): the guns \"immediately under my command\" on the ridge east of the town, fronting Cemetery Hill, \"took part in the actions of the 2d and 3d\": two 20-pounder Parrotts and three 3-inch navy Parrotts of Wingfield, five pieces of Ross: ten pieces of the seventeen drawn; Patterson's six pieces and one howitzer had been sent to Wilcox on 2 July and the report does not say where they stood on the 3d. The ten are a stand-in (the types are open in the layer).",
+   "play_pieces": {
+    "select": "count_first",
+    "count": 10,
+    "of": 17,
+    "tier": "plausible-procedural",
+    "basis": "Lane prints ten pieces at the position (two 20-pounder Parrotts and three 3-inch navy Parrotts of Wingfield, five of Ross) and not which of the seventeen drawn pieces they are: the first ten by number stand in (plausible-procedural); the other seven (Patterson's, sent to Wilcox on 2 July) are not played."
+   }
+  },
+  {
+   "id": "GW-POAGUE-3JUL-cannonade-1pm",
+   "units": [
+    "cs-3c-pender-poague"
+   ],
+   "day": 3,
+   "from_min": 46860,
+   "to_min": 46980,
+   "from_iso": "1863-07-03T13:00",
+   "to_iso": "1863-07-03T15:00",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "inferred",
+   "start_tier": "inferred",
+   "end_tier": "inferred",
+   "start_basis": "printed (Walker, chief of artillery of the Third Corps): the battalions \"kept up an incessant fire from about 1 p. m.\"; the report of the battalion itself prints no clock (inferred for this battalion)",
+   "end_basis": "inferred: the fire is printed as ending at \"the advance of the infantry\" (Walker) / \"The artillery ceased firing, and a part of Pickett's division passed over the ground\" (Cabell); Lee prints the cannonade \"about two hours\" after about 1 p. m.: 15:00. Eshleman (about 30 minutes after the signal) and Alexander print earlier clocks for the advance (C-030); that axis is carried in C-030 and not here",
+   "partial": null,
+   "conflict": "CF-GUN-WASH-3JUL",
+   "alt": "one_pm",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "kept up an incessant fire from about 1 j). m. to the time of the advance of the infantry",
+     "role": "the clock of the fire of the Third Corps battalions (Walker, chief of artillery of the corps; OCR \"j).\" for \"p.\")",
+     "offset": [
+      2268123,
+      2268229
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "the battalions f)f Pegram, ^Mcintosh, Lane, and a part of Garnett's battalion, under Major Richardson, were put in position",
+     "role": "the battalions named (OCR kept); Poague's \"later in the day\"",
+     "offset": [
+      2267437,
+      2267578
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R426",
+     "author": "Gen. Robert E. Lee, C. S. Army, commanding Army of Northern — ' Virginia.",
+     "printed_page": "320",
+     "quote": "About 1 p. m., at a given signal, a heavy cannonade was opened, and continued for about two hours with marked effect",
+     "role": "the signal at about 1 p. m. and the length of the cannonade (Lee, the army's report): the advance of the infantry follows it",
+     "offset": [
+      1218274,
+      1218411
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "674",
+     "quote": "In the general engagement that occurred about the middle of the day, the battalion participated",
+     "role": "the battalion participates in the general engagement (Poague: \"about the middle of the day\", no clock)",
+     "offset": [
+      2511529,
+      2511638
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "673",
+     "quote": "at last succeeded in getting ten of my guns into position. The balance (six howitzers) were kept a short distance in rear",
+     "role": "ten guns in position, six howitzers in rear",
+     "offset": [
+      2509644,
+      2509786
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "674",
+     "quote": "I got no service out of those useless guns",
+     "role": "the six howitzers fire no shot",
+     "offset": [
+      2511827,
+      2511877
+     ],
+     "part": 2
+    }
+   ],
+   "note": "Poague's battalion (16 pieces): \"I at last succeeded in getting ten of my guns into position. The balance (six howitzers) were kept a short distance in rear\" and \"In the general engagement that occurred about the middle of the day, the battalion participated\"; the six howitzers \"I got no service out of\". Walker prints the clock. Ten of sixteen pieces play (a stand-in: the types are open in the layer).",
+   "play_pieces": {
+    "select": "count_first",
+    "count": 10,
+    "of": 16,
+    "tier": "plausible-procedural",
+    "basis": "Poague prints ten guns in position and six howitzers kept in rear (\"I got no service out of those useless guns\"); the layer holds no type per piece, so which ten of the sixteen is not told: the first ten by number stand in (plausible-procedural)."
+   }
+  },
+  {
+   "id": "GW-POAGUE-3JUL-cannonade-2pm",
+   "units": [
+    "cs-3c-pender-poague"
+   ],
+   "day": 3,
+   "from_min": 46920,
+   "to_min": 46980,
+   "from_iso": "1863-07-03T14:00",
+   "to_iso": "1863-07-03T15:00",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "inferred",
+   "start_tier": "inferred",
+   "end_tier": "inferred",
+   "start_basis": "printed (Longstreet): \"About 2 p. m. ... Colonel Walton was ordered to open the batteries. The signal guns were fired, and all the batteries opened\": the batteries of the First and Third Corps (the unit is of one of them: inferred)",
+   "end_basis": "inferred: the fire is printed as ending at \"the advance of the infantry\" (Walker) / \"The artillery ceased firing, and a part of Pickett's division passed over the ground\" (Cabell); Lee prints the cannonade \"about two hours\" after about 1 p. m.: 15:00. Eshleman (about 30 minutes after the signal) and Alexander print earlier clocks for the advance (C-030); that axis is carried in C-030 and not here",
+   "partial": null,
+   "conflict": "CF-GUN-WASH-3JUL",
+   "alt": "two_pm",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "kept up an incessant fire from about 1 j). m. to the time of the advance of the infantry",
+     "role": "the clock of the fire of the Third Corps battalions (Walker, chief of artillery of the corps; OCR \"j).\" for \"p.\")",
+     "offset": [
+      2268123,
+      2268229
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "the battalions f)f Pegram, ^Mcintosh, Lane, and a part of Garnett's battalion, under Major Richardson, were put in position",
+     "role": "the battalions named (OCR kept); Poague's \"later in the day\"",
+     "offset": [
+      2267437,
+      2267578
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R426",
+     "author": "Gen. Robert E. Lee, C. S. Army, commanding Army of Northern — ' Virginia.",
+     "printed_page": "320",
+     "quote": "About 1 p. m., at a given signal, a heavy cannonade was opened, and continued for about two hours with marked effect",
+     "role": "the signal at about 1 p. m. and the length of the cannonade (Lee, the army's report): the advance of the infantry follows it",
+     "offset": [
+      1218274,
+      1218411
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "All of the batteries of the First and Third Corps, and some of those of the Second, were put into the best positions",
+     "role": "the batteries named: First and Third Corps (Longstreet)",
+     "offset": [
+      1332202,
+      1332340
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "About 2 p. m. General Pickett, who had been charged with the duty of arranging the lines behind our batteries, reported that the troops were in order",
+     "role": "the clock of the order to open (Longstreet): about 2 p. m.",
+     "offset": [
+      1332678,
+      1332853
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "Colonel Walton was ordered to open the batteries. The signal guns were fired, and all the batteries opened very handsomely",
+     "role": "the signal guns fired and all the batteries opened (Longstreet)",
+     "offset": [
+      1332895,
+      1333036
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "674",
+     "quote": "In the general engagement that occurred about the middle of the day, the battalion participated",
+     "role": "the battalion participates in the general engagement (Poague: \"about the middle of the day\", no clock)",
+     "offset": [
+      2511529,
+      2511638
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "673",
+     "quote": "at last succeeded in getting ten of my guns into position. The balance (six howitzers) were kept a short distance in rear",
+     "role": "ten guns in position, six howitzers in rear",
+     "offset": [
+      2509644,
+      2509786
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "674",
+     "quote": "I got no service out of those useless guns",
+     "role": "the six howitzers fire no shot",
+     "offset": [
+      2511827,
+      2511877
+     ],
+     "part": 2
+    }
+   ],
+   "note": "Poague's battalion (16 pieces): \"I at last succeeded in getting ten of my guns into position. The balance (six howitzers) were kept a short distance in rear\" and \"In the general engagement that occurred about the middle of the day, the battalion participated\"; the six howitzers \"I got no service out of\". Walker prints the clock. Ten of sixteen pieces play (a stand-in: the types are open in the layer).",
+   "play_pieces": {
+    "select": "count_first",
+    "count": 10,
+    "of": 16,
+    "tier": "plausible-procedural",
+    "basis": "Poague prints ten guns in position and six howitzers kept in rear (\"I got no service out of those useless guns\"); the layer holds no type per piece, so which ten of the sixteen is not told: the first ten by number stand in (plausible-procedural)."
+   }
+  },
+  {
+   "id": "GW-5NY-3JUL-1330-cannonade-own",
+   "units": [
+    "us-art-reserve-taft-5ny"
+   ],
+   "day": 3,
+   "from_min": 46890,
+   "to_min": 46980,
+   "from_iso": "1863-07-03T13:30",
+   "to_iso": "1863-07-03T15:00",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "inferred",
+   "start_tier": "inferred",
+   "end_tier": "documented",
+   "start_basis": "printed: \"The enemy opened fire again about 1.30 p. m., which was returned by my battery\": the return follows the enemy's opening (inferred)",
+   "end_basis": "printed: \"at 3 p. m. that portion of the battery firing northward ceased firing\" (the other three guns went on to 4 p. m.: recorded in GW-5NY-3JUL-1330, not played)",
+   "partial": null,
+   "conflict": "CF-GUN-UNION-CANNON-END",
+   "alt": "own",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-1-R325",
+     "author": "Capt. EUjah D. Taft, Fifth New York Battery.",
+     "printed_page": "891",
+     "quote": "The enemy opened fire again about 1.30 p. m., which was returned by my battery. Soon after, one of my guns burst at the muzzle, and at 3 p. m. that portion of the battery firing northward ceased firing",
+     "role": "start (the return of the enemy's fire), the burst gun, the northward guns cease at 3 p. m. (Taft)",
+     "offset": [
+      3145492,
+      3145731
+     ],
+     "part": 1
+    }
+   ],
+   "note": "Taft (5th New York, 20-pounder Parrotts) on Cemetery Hill: the cannonade stretch of the recorded window GW-5NY-3JUL-1330 (13.30 to about 18.00, partial, not played): 13:30 to 15:00, five of six pieces. Alternatives: Hunt (14:30) and the brigade commander's own report; none is picked (rule range_end).",
+   "play_pieces": {
+    "select": "count_first",
+    "count": 5,
+    "of": 6,
+    "tier": "plausible-procedural",
+    "basis": "Taft prints that \"one of my guns burst at the muzzle\" soon after 1.30 p. m. (no clock, no gun named): five of the six pieces serve to the end of the window; the first five by number stand in (plausible-procedural); the sixth fired before it burst and is not played."
+   }
+  },
+  {
+   "id": "GW-5NY-3JUL-1330-cannonade-hunt",
+   "units": [
+    "us-art-reserve-taft-5ny"
+   ],
+   "day": 3,
+   "from_min": 46890,
+   "to_min": 46950,
+   "from_iso": "1863-07-03T13:30",
+   "to_iso": "1863-07-03T14:30",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "plausible-procedural",
+   "start_tier": "inferred",
+   "end_tier": "plausible-procedural",
+   "start_basis": "printed: \"The enemy opened fire again about 1.30 p. m., which was returned by my battery\": the return follows the enemy's opening (inferred)",
+   "end_basis": "UPPER BOUND (E3): \"About 2.30 p. m. ... I directed that the fire should be gradually stopped, which was done\" (Hunt, chief of artillery): the fire of the line ends there, the stop being gradual",
+   "partial": null,
+   "conflict": "CF-GUN-UNION-CANNON-END",
+   "alt": "hunt",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-1-R325",
+     "author": "Capt. EUjah D. Taft, Fifth New York Battery.",
+     "printed_page": "891",
+     "quote": "The enemy opened fire again about 1.30 p. m., which was returned by my battery. Soon after, one of my guns burst at the muzzle, and at 3 p. m. that portion of the battery firing northward ceased firing",
+     "role": "start (the return of the enemy's fire), the burst gun, the northward guns cease at 3 p. m. (Taft)",
+     "offset": [
+      3145492,
+      3145731
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R028",
+     "author": "Brig. Gen. Henry J. Hunt, U. S. Army, Chief of ArtiUery.",
+     "printed_page": "239",
+     "quote": "About 2. 30 p. m. , finding our ammunition running low and that it was very unsafe to bring up loads of it",
+     "role": "the clock of the order to stop (Hunt; OCR spacing kept)",
+     "offset": [
+      793273,
+      793399
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R028",
+     "author": "Brig. Gen. Henry J. Hunt, U. S. Army, Chief of ArtiUery.",
+     "printed_page": "239",
+     "quote": "I directed that the fire should be gradually stopped, which was done",
+     "role": "the order to stop the fire of the line (Hunt, chief of artillery)",
+     "offset": [
+      793466,
+      793547
+     ],
+     "part": 1
+    }
+   ],
+   "note": "Taft's start with Hunt's end of the line's fire (14:30). Alternatives: Hunt (14:30) and the brigade commander's own report; none is picked (rule range_end).",
+   "play_pieces": {
+    "select": "count_first",
+    "count": 5,
+    "of": 6,
+    "tier": "plausible-procedural",
+    "basis": "Taft prints that \"one of my guns burst at the muzzle\" soon after 1.30 p. m. (no clock, no gun named): five of the six pieces serve to the end of the window; the first five by number stand in (plausible-procedural); the sixth fired before it burst and is not played."
+   }
+  },
+  {
+   "id": "GW-5MA-3JUL-1400-own",
+   "units": [
+    "us-art-reserve-mcgilvery-5ma"
+   ],
+   "day": 3,
+   "from_min": 46920,
+   "to_min": 46980,
+   "from_iso": "1863-07-03T14:00",
+   "to_iso": "1863-07-03T15:00",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "plausible-procedural",
+   "start_tier": "inferred",
+   "end_tier": "plausible-procedural",
+   "start_basis": "derived: the enemy opened \"at about 12.30 o'clock\" and the slow fire of \"all the guns under my command\" followed \"after the enemy had fired about one hour and a half\": about 14:00 (two \"about\" clocks of one report; the unit is on his list of guns)",
+   "end_basis": "LOWER BOUND (E4): \"At about 3 p. m.\" his line is still firing (\"broken up and scattered by our fire\"); nothing is printed after it; the window ends there",
+   "partial": null,
+   "conflict": "CF-GUN-UNION-CANNON-END",
+   "alt": "own",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "883",
+     "quote": "At about 12.30 o'clock the enemy opened a terrific fire upon our lines with at least one hundred and forty guns",
+     "role": "the enemy's opening (McGilvery): 12.30",
+     "offset": [
+      3116312,
+      3116443
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "After the enemyhad fired about one hour and a half, and expended at least 10,000 rounds of ammunition",
+     "role": "the interval before the battery's own slow fire (OCR \"enemyhad\")",
+     "offset": [
+      3116910,
+      3117031
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "a slow, well-directed fire from all the guns under my command was concentrated upon single batteries of the enemy",
+     "role": "the fire of all his guns (McGilvery): 12.30 plus about an hour and a half",
+     "offset": [
+      3117103,
+      3117234
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "At about 3 p. m. a line of battle of about 3,000 or 4,000 men appeared, advancing directly upon our front, which was completely broken up and scattered by our fire",
+     "role": "the fire is still going at about 3 p. m.: lower bound",
+     "offset": [
+      3117364,
+      3117559
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "883",
+     "quote": "Phillips' Fifth Massachusetts, six 3-inch rifled guns",
+     "role": "the battery on his line (McGilvery)",
+     "offset": [
+      3115723,
+      3115782
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R319",
+     "author": "Capt. Charles A. Phillips, Battery E, Massachusetts Light Artillery.",
+     "printed_page": "885",
+     "quote": "Having received orders from General Hunt and from you not to reply to their batteries, I remained silent for the first half hour",
+     "role": "Phillips: silent for the first half hour (a short fire by Hancock's order then; \"we soon ceased firing\": no clock)",
+     "offset": [
+      3122215,
+      3122365
+     ],
+     "part": 1
+    }
+   ],
+   "note": "The brigade commander's report (McGilvery R318) names Phillips' Fifth Massachusetts on his line of 39 guns and fires \"all the guns under my command\" from about 14:00. The unit has no report of its own for the cannonade (or it is quoted); the pieces are the layer's present pieces (guns-by-date): none is chosen. Alternatives: Hunt (14:30) and the brigade commander's own report; none is picked (rule range_end)."
+  },
+  {
+   "id": "GW-5MA-3JUL-1400-hunt",
+   "units": [
+    "us-art-reserve-mcgilvery-5ma"
+   ],
+   "day": 3,
+   "from_min": 46920,
+   "to_min": 46950,
+   "from_iso": "1863-07-03T14:00",
+   "to_iso": "1863-07-03T14:30",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "plausible-procedural",
+   "start_tier": "inferred",
+   "end_tier": "plausible-procedural",
+   "start_basis": "derived: the enemy opened \"at about 12.30 o'clock\" and the slow fire of \"all the guns under my command\" followed \"after the enemy had fired about one hour and a half\": about 14:00 (two \"about\" clocks of one report; the unit is on his list of guns)",
+   "end_basis": "UPPER BOUND (E3): \"About 2.30 p. m. ... I directed that the fire should be gradually stopped, which was done\" (Hunt, chief of artillery): the fire of the line ends there, the stop being gradual",
+   "partial": null,
+   "conflict": "CF-GUN-UNION-CANNON-END",
+   "alt": "hunt",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "883",
+     "quote": "At about 12.30 o'clock the enemy opened a terrific fire upon our lines with at least one hundred and forty guns",
+     "role": "the enemy's opening (McGilvery): 12.30",
+     "offset": [
+      3116312,
+      3116443
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "After the enemyhad fired about one hour and a half, and expended at least 10,000 rounds of ammunition",
+     "role": "the interval before the battery's own slow fire (OCR \"enemyhad\")",
+     "offset": [
+      3116910,
+      3117031
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "a slow, well-directed fire from all the guns under my command was concentrated upon single batteries of the enemy",
+     "role": "the fire of all his guns (McGilvery): 12.30 plus about an hour and a half",
+     "offset": [
+      3117103,
+      3117234
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R028",
+     "author": "Brig. Gen. Henry J. Hunt, U. S. Army, Chief of ArtiUery.",
+     "printed_page": "239",
+     "quote": "About 2. 30 p. m. , finding our ammunition running low and that it was very unsafe to bring up loads of it",
+     "role": "the clock of the order to stop (Hunt; OCR spacing kept)",
+     "offset": [
+      793273,
+      793399
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R028",
+     "author": "Brig. Gen. Henry J. Hunt, U. S. Army, Chief of ArtiUery.",
+     "printed_page": "239",
+     "quote": "I directed that the fire should be gradually stopped, which was done",
+     "role": "the order to stop the fire of the line (Hunt, chief of artillery)",
+     "offset": [
+      793466,
+      793547
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "883",
+     "quote": "Phillips' Fifth Massachusetts, six 3-inch rifled guns",
+     "role": "the battery on his line (McGilvery)",
+     "offset": [
+      3115723,
+      3115782
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R319",
+     "author": "Capt. Charles A. Phillips, Battery E, Massachusetts Light Artillery.",
+     "printed_page": "885",
+     "quote": "Having received orders from General Hunt and from you not to reply to their batteries, I remained silent for the first half hour",
+     "role": "Phillips: silent for the first half hour (a short fire by Hancock's order then; \"we soon ceased firing\": no clock)",
+     "offset": [
+      3122215,
+      3122365
+     ],
+     "part": 1
+    }
+   ],
+   "note": "The brigade commander's report (McGilvery R318) names Phillips' Fifth Massachusetts on his line of 39 guns and fires \"all the guns under my command\" from about 14:00. The unit has no report of its own for the cannonade (or it is quoted); the pieces are the layer's present pieces (guns-by-date): none is chosen. Alternatives: Hunt (14:30) and the brigade commander's own report; none is picked (rule range_end)."
+  },
+  {
+   "id": "GW-15NY-3JUL-1400-own",
+   "units": [
+    "us-art-reserve-mcgilvery-15ny"
+   ],
+   "day": 3,
+   "from_min": 46920,
+   "to_min": 46980,
+   "from_iso": "1863-07-03T14:00",
+   "to_iso": "1863-07-03T15:00",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "plausible-procedural",
+   "start_tier": "inferred",
+   "end_tier": "plausible-procedural",
+   "start_basis": "derived: the enemy opened \"at about 12.30 o'clock\" and the slow fire of \"all the guns under my command\" followed \"after the enemy had fired about one hour and a half\": about 14:00 (two \"about\" clocks of one report; the unit is on his list of guns)",
+   "end_basis": "LOWER BOUND (E4): \"At about 3 p. m.\" his line is still firing (\"broken up and scattered by our fire\"); nothing is printed after it; the window ends there",
+   "partial": null,
+   "conflict": "CF-GUN-UNION-CANNON-END",
+   "alt": "own",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "883",
+     "quote": "At about 12.30 o'clock the enemy opened a terrific fire upon our lines with at least one hundred and forty guns",
+     "role": "the enemy's opening (McGilvery): 12.30",
+     "offset": [
+      3116312,
+      3116443
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "After the enemyhad fired about one hour and a half, and expended at least 10,000 rounds of ammunition",
+     "role": "the interval before the battery's own slow fire (OCR \"enemyhad\")",
+     "offset": [
+      3116910,
+      3117031
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "a slow, well-directed fire from all the guns under my command was concentrated upon single batteries of the enemy",
+     "role": "the fire of all his guns (McGilvery): 12.30 plus about an hour and a half",
+     "offset": [
+      3117103,
+      3117234
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "At about 3 p. m. a line of battle of about 3,000 or 4,000 men appeared, advancing directly upon our front, which was completely broken up and scattered by our fire",
+     "role": "the fire is still going at about 3 p. m.: lower bound",
+     "offset": [
+      3117364,
+      3117559
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "883",
+     "quote": "Hart's Fifteenth New York Independent Battery, four light 12- pounders",
+     "role": "the battery on his line (McGilvery)",
+     "offset": [
+      3115641,
+      3115720
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R321",
+     "author": "Capt. Patrick Hart, Fifteenth New York Battery.",
+     "printed_page": "888",
+     "quote": "After the enemy opened with all of his batteries, I was ordered by Major McGilvery to return their fire, which I did",
+     "role": "Hart: ordered to return the fire (no clock)",
+     "offset": [
+      3132962,
+      3133101
+     ],
+     "part": 1
+    }
+   ],
+   "note": "The brigade commander's report (McGilvery R318) names Hart's Fifteenth New York on his line of 39 guns and fires \"all the guns under my command\" from about 14:00. The unit has no report of its own for the cannonade (or it is quoted); the pieces are the layer's present pieces (guns-by-date): none is chosen. Alternatives: Hunt (14:30) and the brigade commander's own report; none is picked (rule range_end)."
+  },
+  {
+   "id": "GW-15NY-3JUL-1400-hunt",
+   "units": [
+    "us-art-reserve-mcgilvery-15ny"
+   ],
+   "day": 3,
+   "from_min": 46920,
+   "to_min": 46950,
+   "from_iso": "1863-07-03T14:00",
+   "to_iso": "1863-07-03T14:30",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "plausible-procedural",
+   "start_tier": "inferred",
+   "end_tier": "plausible-procedural",
+   "start_basis": "derived: the enemy opened \"at about 12.30 o'clock\" and the slow fire of \"all the guns under my command\" followed \"after the enemy had fired about one hour and a half\": about 14:00 (two \"about\" clocks of one report; the unit is on his list of guns)",
+   "end_basis": "UPPER BOUND (E3): \"About 2.30 p. m. ... I directed that the fire should be gradually stopped, which was done\" (Hunt, chief of artillery): the fire of the line ends there, the stop being gradual",
+   "partial": null,
+   "conflict": "CF-GUN-UNION-CANNON-END",
+   "alt": "hunt",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "883",
+     "quote": "At about 12.30 o'clock the enemy opened a terrific fire upon our lines with at least one hundred and forty guns",
+     "role": "the enemy's opening (McGilvery): 12.30",
+     "offset": [
+      3116312,
+      3116443
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "After the enemyhad fired about one hour and a half, and expended at least 10,000 rounds of ammunition",
+     "role": "the interval before the battery's own slow fire (OCR \"enemyhad\")",
+     "offset": [
+      3116910,
+      3117031
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "a slow, well-directed fire from all the guns under my command was concentrated upon single batteries of the enemy",
+     "role": "the fire of all his guns (McGilvery): 12.30 plus about an hour and a half",
+     "offset": [
+      3117103,
+      3117234
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R028",
+     "author": "Brig. Gen. Henry J. Hunt, U. S. Army, Chief of ArtiUery.",
+     "printed_page": "239",
+     "quote": "About 2. 30 p. m. , finding our ammunition running low and that it was very unsafe to bring up loads of it",
+     "role": "the clock of the order to stop (Hunt; OCR spacing kept)",
+     "offset": [
+      793273,
+      793399
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R028",
+     "author": "Brig. Gen. Henry J. Hunt, U. S. Army, Chief of ArtiUery.",
+     "printed_page": "239",
+     "quote": "I directed that the fire should be gradually stopped, which was done",
+     "role": "the order to stop the fire of the line (Hunt, chief of artillery)",
+     "offset": [
+      793466,
+      793547
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "883",
+     "quote": "Hart's Fifteenth New York Independent Battery, four light 12- pounders",
+     "role": "the battery on his line (McGilvery)",
+     "offset": [
+      3115641,
+      3115720
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R321",
+     "author": "Capt. Patrick Hart, Fifteenth New York Battery.",
+     "printed_page": "888",
+     "quote": "After the enemy opened with all of his batteries, I was ordered by Major McGilvery to return their fire, which I did",
+     "role": "Hart: ordered to return the fire (no clock)",
+     "offset": [
+      3132962,
+      3133101
+     ],
+     "part": 1
+    }
+   ],
+   "note": "The brigade commander's report (McGilvery R318) names Hart's Fifteenth New York on his line of 39 guns and fires \"all the guns under my command\" from about 14:00. The unit has no report of its own for the cannonade (or it is quoted); the pieces are the layer's present pieces (guns-by-date): none is chosen. Alternatives: Hunt (14:30) and the brigade commander's own report; none is picked (rule range_end)."
+  },
+  {
+   "id": "GW-2CT-3JUL-1400-own",
+   "units": [
+    "us-art-reserve-taft-2ct"
+   ],
+   "day": 3,
+   "from_min": 46920,
+   "to_min": 46980,
+   "from_iso": "1863-07-03T14:00",
+   "to_iso": "1863-07-03T15:00",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "plausible-procedural",
+   "start_tier": "inferred",
+   "end_tier": "plausible-procedural",
+   "start_basis": "derived: the enemy opened \"at about 12.30 o'clock\" and the slow fire of \"all the guns under my command\" followed \"after the enemy had fired about one hour and a half\": about 14:00 (two \"about\" clocks of one report; the unit is on his list of guns)",
+   "end_basis": "LOWER BOUND (E4): \"At about 3 p. m.\" his line is still firing (\"broken up and scattered by our fire\"); nothing is printed after it; the window ends there",
+   "partial": null,
+   "conflict": "CF-GUN-UNION-CANNON-END",
+   "alt": "own",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "883",
+     "quote": "At about 12.30 o'clock the enemy opened a terrific fire upon our lines with at least one hundred and forty guns",
+     "role": "the enemy's opening (McGilvery): 12.30",
+     "offset": [
+      3116312,
+      3116443
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "After the enemyhad fired about one hour and a half, and expended at least 10,000 rounds of ammunition",
+     "role": "the interval before the battery's own slow fire (OCR \"enemyhad\")",
+     "offset": [
+      3116910,
+      3117031
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "a slow, well-directed fire from all the guns under my command was concentrated upon single batteries of the enemy",
+     "role": "the fire of all his guns (McGilvery): 12.30 plus about an hour and a half",
+     "offset": [
+      3117103,
+      3117234
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "At about 3 p. m. a line of battle of about 3,000 or 4,000 men appeared, advancing directly upon our front, which was completely broken up and scattered by our fire",
+     "role": "the fire is still going at about 3 p. m.: lower bound",
+     "offset": [
+      3117364,
+      3117559
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "883",
+     "quote": "First [Second] Connecticut, four James rifled and two howitzers",
+     "role": "the battery on his line (McGilvery; the brackets are the printed correction)",
+     "offset": [
+      3115567,
+      3115638
+     ],
+     "part": 1
+    }
+   ],
+   "note": "The brigade commander's report (McGilvery R318) names the Second Connecticut (four James rifles and two howitzers) on his line of 39 guns and fires \"all the guns under my command\" from about 14:00. The unit has no report of its own for the cannonade (or it is quoted); the pieces are the layer's present pieces (guns-by-date): none is chosen. Alternatives: Hunt (14:30) and the brigade commander's own report; none is picked (rule range_end)."
+  },
+  {
+   "id": "GW-2CT-3JUL-1400-hunt",
+   "units": [
+    "us-art-reserve-taft-2ct"
+   ],
+   "day": 3,
+   "from_min": 46920,
+   "to_min": 46950,
+   "from_iso": "1863-07-03T14:00",
+   "to_iso": "1863-07-03T14:30",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "plausible-procedural",
+   "start_tier": "inferred",
+   "end_tier": "plausible-procedural",
+   "start_basis": "derived: the enemy opened \"at about 12.30 o'clock\" and the slow fire of \"all the guns under my command\" followed \"after the enemy had fired about one hour and a half\": about 14:00 (two \"about\" clocks of one report; the unit is on his list of guns)",
+   "end_basis": "UPPER BOUND (E3): \"About 2.30 p. m. ... I directed that the fire should be gradually stopped, which was done\" (Hunt, chief of artillery): the fire of the line ends there, the stop being gradual",
+   "partial": null,
+   "conflict": "CF-GUN-UNION-CANNON-END",
+   "alt": "hunt",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "883",
+     "quote": "At about 12.30 o'clock the enemy opened a terrific fire upon our lines with at least one hundred and forty guns",
+     "role": "the enemy's opening (McGilvery): 12.30",
+     "offset": [
+      3116312,
+      3116443
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "After the enemyhad fired about one hour and a half, and expended at least 10,000 rounds of ammunition",
+     "role": "the interval before the battery's own slow fire (OCR \"enemyhad\")",
+     "offset": [
+      3116910,
+      3117031
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "a slow, well-directed fire from all the guns under my command was concentrated upon single batteries of the enemy",
+     "role": "the fire of all his guns (McGilvery): 12.30 plus about an hour and a half",
+     "offset": [
+      3117103,
+      3117234
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R028",
+     "author": "Brig. Gen. Henry J. Hunt, U. S. Army, Chief of ArtiUery.",
+     "printed_page": "239",
+     "quote": "About 2. 30 p. m. , finding our ammunition running low and that it was very unsafe to bring up loads of it",
+     "role": "the clock of the order to stop (Hunt; OCR spacing kept)",
+     "offset": [
+      793273,
+      793399
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R028",
+     "author": "Brig. Gen. Henry J. Hunt, U. S. Army, Chief of ArtiUery.",
+     "printed_page": "239",
+     "quote": "I directed that the fire should be gradually stopped, which was done",
+     "role": "the order to stop the fire of the line (Hunt, chief of artillery)",
+     "offset": [
+      793466,
+      793547
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "883",
+     "quote": "First [Second] Connecticut, four James rifled and two howitzers",
+     "role": "the battery on his line (McGilvery; the brackets are the printed correction)",
+     "offset": [
+      3115567,
+      3115638
+     ],
+     "part": 1
+    }
+   ],
+   "note": "The brigade commander's report (McGilvery R318) names the Second Connecticut (four James rifles and two howitzers) on his line of 39 guns and fires \"all the guns under my command\" from about 14:00. The unit has no report of its own for the cannonade (or it is quoted); the pieces are the layer's present pieces (guns-by-date): none is chosen. Alternatives: Hunt (14:30) and the brigade commander's own report; none is picked (rule range_end)."
+  },
+  {
+   "id": "GW-PAC-3JUL-1400-own",
+   "units": [
+    "us-art-reserve-mcgilvery-pac"
+   ],
+   "day": 3,
+   "from_min": 46920,
+   "to_min": 46980,
+   "from_iso": "1863-07-03T14:00",
+   "to_iso": "1863-07-03T15:00",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "plausible-procedural",
+   "start_tier": "inferred",
+   "end_tier": "plausible-procedural",
+   "start_basis": "derived: the enemy opened \"at about 12.30 o'clock\" and the slow fire of \"all the guns under my command\" followed \"after the enemy had fired about one hour and a half\": about 14:00 (two \"about\" clocks of one report; the unit is on his list of guns)",
+   "end_basis": "LOWER BOUND (E4): \"At about 3 p. m.\" his line is still firing (\"broken up and scattered by our fire\"); nothing is printed after it; the window ends there",
+   "partial": null,
+   "conflict": "CF-GUN-UNION-CANNON-END",
+   "alt": "own",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "883",
+     "quote": "At about 12.30 o'clock the enemy opened a terrific fire upon our lines with at least one hundred and forty guns",
+     "role": "the enemy's opening (McGilvery): 12.30",
+     "offset": [
+      3116312,
+      3116443
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "After the enemyhad fired about one hour and a half, and expended at least 10,000 rounds of ammunition",
+     "role": "the interval before the battery's own slow fire (OCR \"enemyhad\")",
+     "offset": [
+      3116910,
+      3117031
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "a slow, well-directed fire from all the guns under my command was concentrated upon single batteries of the enemy",
+     "role": "the fire of all his guns (McGilvery): 12.30 plus about an hour and a half",
+     "offset": [
+      3117103,
+      3117234
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "At about 3 p. m. a line of battle of about 3,000 or 4,000 men appeared, advancing directly upon our front, which was completely broken up and scattered by our fire",
+     "role": "the fire is still going at about 3 p. m.: lower bound",
+     "offset": [
+      3117364,
+      3117559
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "883",
+     "quote": "Thompson's battery, F and C, consolidated Pennsylvania Artillery, five 3-inch rifled guns",
+     "role": "the consolidated battery on his line (McGilvery)",
+     "offset": [
+      3115785,
+      3115885
+     ],
+     "part": 1
+    }
+   ],
+   "note": "The brigade commander's report (McGilvery R318) names Thompson's consolidated Pennsylvania batteries C and F (five guns: three of C and two of F in the layer's schedule) on his line of 39 guns and fires \"all the guns under my command\" from about 14:00. The unit has no report of its own for the cannonade (or it is quoted); the pieces are the layer's present pieces (guns-by-date): none is chosen. Alternatives: Hunt (14:30) and the brigade commander's own report; none is picked (rule range_end)."
+  },
+  {
+   "id": "GW-PAC-3JUL-1400-hunt",
+   "units": [
+    "us-art-reserve-mcgilvery-pac"
+   ],
+   "day": 3,
+   "from_min": 46920,
+   "to_min": 46950,
+   "from_iso": "1863-07-03T14:00",
+   "to_iso": "1863-07-03T14:30",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "plausible-procedural",
+   "start_tier": "inferred",
+   "end_tier": "plausible-procedural",
+   "start_basis": "derived: the enemy opened \"at about 12.30 o'clock\" and the slow fire of \"all the guns under my command\" followed \"after the enemy had fired about one hour and a half\": about 14:00 (two \"about\" clocks of one report; the unit is on his list of guns)",
+   "end_basis": "UPPER BOUND (E3): \"About 2.30 p. m. ... I directed that the fire should be gradually stopped, which was done\" (Hunt, chief of artillery): the fire of the line ends there, the stop being gradual",
+   "partial": null,
+   "conflict": "CF-GUN-UNION-CANNON-END",
+   "alt": "hunt",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "883",
+     "quote": "At about 12.30 o'clock the enemy opened a terrific fire upon our lines with at least one hundred and forty guns",
+     "role": "the enemy's opening (McGilvery): 12.30",
+     "offset": [
+      3116312,
+      3116443
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "After the enemyhad fired about one hour and a half, and expended at least 10,000 rounds of ammunition",
+     "role": "the interval before the battery's own slow fire (OCR \"enemyhad\")",
+     "offset": [
+      3116910,
+      3117031
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "a slow, well-directed fire from all the guns under my command was concentrated upon single batteries of the enemy",
+     "role": "the fire of all his guns (McGilvery): 12.30 plus about an hour and a half",
+     "offset": [
+      3117103,
+      3117234
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R028",
+     "author": "Brig. Gen. Henry J. Hunt, U. S. Army, Chief of ArtiUery.",
+     "printed_page": "239",
+     "quote": "About 2. 30 p. m. , finding our ammunition running low and that it was very unsafe to bring up loads of it",
+     "role": "the clock of the order to stop (Hunt; OCR spacing kept)",
+     "offset": [
+      793273,
+      793399
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R028",
+     "author": "Brig. Gen. Henry J. Hunt, U. S. Army, Chief of ArtiUery.",
+     "printed_page": "239",
+     "quote": "I directed that the fire should be gradually stopped, which was done",
+     "role": "the order to stop the fire of the line (Hunt, chief of artillery)",
+     "offset": [
+      793466,
+      793547
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "883",
+     "quote": "Thompson's battery, F and C, consolidated Pennsylvania Artillery, five 3-inch rifled guns",
+     "role": "the consolidated battery on his line (McGilvery)",
+     "offset": [
+      3115785,
+      3115885
+     ],
+     "part": 1
+    }
+   ],
+   "note": "The brigade commander's report (McGilvery R318) names Thompson's consolidated Pennsylvania batteries C and F (five guns: three of C and two of F in the layer's schedule) on his line of 39 guns and fires \"all the guns under my command\" from about 14:00. The unit has no report of its own for the cannonade (or it is quoted); the pieces are the layer's present pieces (guns-by-date): none is chosen. Alternatives: Hunt (14:30) and the brigade commander's own report; none is picked (rule range_end)."
+  },
+  {
+   "id": "GW-PAF-3JUL-1400-own",
+   "units": [
+    "us-art-reserve-mcgilvery-paf"
+   ],
+   "day": 3,
+   "from_min": 46920,
+   "to_min": 46980,
+   "from_iso": "1863-07-03T14:00",
+   "to_iso": "1863-07-03T15:00",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "plausible-procedural",
+   "start_tier": "inferred",
+   "end_tier": "plausible-procedural",
+   "start_basis": "derived: the enemy opened \"at about 12.30 o'clock\" and the slow fire of \"all the guns under my command\" followed \"after the enemy had fired about one hour and a half\": about 14:00 (two \"about\" clocks of one report; the unit is on his list of guns)",
+   "end_basis": "LOWER BOUND (E4): \"At about 3 p. m.\" his line is still firing (\"broken up and scattered by our fire\"); nothing is printed after it; the window ends there",
+   "partial": null,
+   "conflict": "CF-GUN-UNION-CANNON-END",
+   "alt": "own",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "883",
+     "quote": "At about 12.30 o'clock the enemy opened a terrific fire upon our lines with at least one hundred and forty guns",
+     "role": "the enemy's opening (McGilvery): 12.30",
+     "offset": [
+      3116312,
+      3116443
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "After the enemyhad fired about one hour and a half, and expended at least 10,000 rounds of ammunition",
+     "role": "the interval before the battery's own slow fire (OCR \"enemyhad\")",
+     "offset": [
+      3116910,
+      3117031
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "a slow, well-directed fire from all the guns under my command was concentrated upon single batteries of the enemy",
+     "role": "the fire of all his guns (McGilvery): 12.30 plus about an hour and a half",
+     "offset": [
+      3117103,
+      3117234
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "At about 3 p. m. a line of battle of about 3,000 or 4,000 men appeared, advancing directly upon our front, which was completely broken up and scattered by our fire",
+     "role": "the fire is still going at about 3 p. m.: lower bound",
+     "offset": [
+      3117364,
+      3117559
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "883",
+     "quote": "Thompson's battery, F and C, consolidated Pennsylvania Artillery, five 3-inch rifled guns",
+     "role": "the consolidated battery on his line (McGilvery)",
+     "offset": [
+      3115785,
+      3115885
+     ],
+     "part": 1
+    }
+   ],
+   "note": "The brigade commander's report (McGilvery R318) names Thompson's consolidated Pennsylvania batteries C and F (five guns: three of C and two of F in the layer's schedule) on his line of 39 guns and fires \"all the guns under my command\" from about 14:00. The unit has no report of its own for the cannonade (or it is quoted); the pieces are the layer's present pieces (guns-by-date): none is chosen. Alternatives: Hunt (14:30) and the brigade commander's own report; none is picked (rule range_end)."
+  },
+  {
+   "id": "GW-PAF-3JUL-1400-hunt",
+   "units": [
+    "us-art-reserve-mcgilvery-paf"
+   ],
+   "day": 3,
+   "from_min": 46920,
+   "to_min": 46950,
+   "from_iso": "1863-07-03T14:00",
+   "to_iso": "1863-07-03T14:30",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "plausible-procedural",
+   "start_tier": "inferred",
+   "end_tier": "plausible-procedural",
+   "start_basis": "derived: the enemy opened \"at about 12.30 o'clock\" and the slow fire of \"all the guns under my command\" followed \"after the enemy had fired about one hour and a half\": about 14:00 (two \"about\" clocks of one report; the unit is on his list of guns)",
+   "end_basis": "UPPER BOUND (E3): \"About 2.30 p. m. ... I directed that the fire should be gradually stopped, which was done\" (Hunt, chief of artillery): the fire of the line ends there, the stop being gradual",
+   "partial": null,
+   "conflict": "CF-GUN-UNION-CANNON-END",
+   "alt": "hunt",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "883",
+     "quote": "At about 12.30 o'clock the enemy opened a terrific fire upon our lines with at least one hundred and forty guns",
+     "role": "the enemy's opening (McGilvery): 12.30",
+     "offset": [
+      3116312,
+      3116443
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "After the enemyhad fired about one hour and a half, and expended at least 10,000 rounds of ammunition",
+     "role": "the interval before the battery's own slow fire (OCR \"enemyhad\")",
+     "offset": [
+      3116910,
+      3117031
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "a slow, well-directed fire from all the guns under my command was concentrated upon single batteries of the enemy",
+     "role": "the fire of all his guns (McGilvery): 12.30 plus about an hour and a half",
+     "offset": [
+      3117103,
+      3117234
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R028",
+     "author": "Brig. Gen. Henry J. Hunt, U. S. Army, Chief of ArtiUery.",
+     "printed_page": "239",
+     "quote": "About 2. 30 p. m. , finding our ammunition running low and that it was very unsafe to bring up loads of it",
+     "role": "the clock of the order to stop (Hunt; OCR spacing kept)",
+     "offset": [
+      793273,
+      793399
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R028",
+     "author": "Brig. Gen. Henry J. Hunt, U. S. Army, Chief of ArtiUery.",
+     "printed_page": "239",
+     "quote": "I directed that the fire should be gradually stopped, which was done",
+     "role": "the order to stop the fire of the line (Hunt, chief of artillery)",
+     "offset": [
+      793466,
+      793547
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "883",
+     "quote": "Thompson's battery, F and C, consolidated Pennsylvania Artillery, five 3-inch rifled guns",
+     "role": "the consolidated battery on his line (McGilvery)",
+     "offset": [
+      3115785,
+      3115885
+     ],
+     "part": 1
+    }
+   ],
+   "note": "The brigade commander's report (McGilvery R318) names Thompson's consolidated Pennsylvania batteries C and F (five guns: three of C and two of F in the layer's schedule) on his line of 39 guns and fires \"all the guns under my command\" from about 14:00. The unit has no report of its own for the cannonade (or it is quoted); the pieces are the layer's present pieces (guns-by-date): none is chosen. Alternatives: Hunt (14:30) and the brigade commander's own report; none is picked (rule range_end)."
+  },
+  {
+   "id": "GW-6ME-3JUL-1400-own",
+   "units": [
+    "us-art-reserve-fitzhugh-6me"
+   ],
+   "day": 3,
+   "from_min": 46920,
+   "to_min": 46980,
+   "from_iso": "1863-07-03T14:00",
+   "to_iso": "1863-07-03T15:00",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "plausible-procedural",
+   "start_tier": "inferred",
+   "end_tier": "plausible-procedural",
+   "start_basis": "derived: the enemy opened \"at about 12.30 o'clock\" and the slow fire of \"all the guns under my command\" followed \"after the enemy had fired about one hour and a half\": about 14:00 (two \"about\" clocks of one report; the unit is on his list of guns)",
+   "end_basis": "LOWER BOUND (E4): \"At about 3 p. m.\" his line is still firing (\"broken up and scattered by our fire\"); nothing is printed after it; the window ends there",
+   "partial": null,
+   "conflict": "CF-GUN-UNION-CANNON-END",
+   "alt": "own",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "883",
+     "quote": "At about 12.30 o'clock the enemy opened a terrific fire upon our lines with at least one hundred and forty guns",
+     "role": "the enemy's opening (McGilvery): 12.30",
+     "offset": [
+      3116312,
+      3116443
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "After the enemyhad fired about one hour and a half, and expended at least 10,000 rounds of ammunition",
+     "role": "the interval before the battery's own slow fire (OCR \"enemyhad\")",
+     "offset": [
+      3116910,
+      3117031
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "a slow, well-directed fire from all the guns under my command was concentrated upon single batteries of the enemy",
+     "role": "the fire of all his guns (McGilvery): 12.30 plus about an hour and a half",
+     "offset": [
+      3117103,
+      3117234
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "At about 3 p. m. a line of battle of about 3,000 or 4,000 men appeared, advancing directly upon our front, which was completely broken up and scattered by our fire",
+     "role": "the fire is still going at about 3 p. m.: lower bound",
+     "offset": [
+      3117364,
+      3117559
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "883",
+     "quote": "Dow's Sixth Maiiie Battery, four light 12-pounders",
+     "role": "the battery on his line (McGilvery; OCR \"Maiiie\")",
+     "offset": [
+      3115351,
+      3115407
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R331",
+     "author": "Lieut. Edwin B. Dow, Sixth Maine Battery.",
+     "printed_page": "898",
+     "quote": "This fire lasted without much abatement about one hour and a half, when we discovered the enemy advancing under cover of the artillery",
+     "role": "Dow's own clocks run earlier (\"about 11 o'clock\" for the enemy's opening): his fire would begin about 12:30; no end is printed: not an alternative of this record, listed in EG-GUN-03",
+     "offset": [
+      3170155,
+      3170311
+     ],
+     "part": 1
+    }
+   ],
+   "note": "The brigade commander's report (McGilvery R318) names Dow's Sixth Maine on his line of 39 guns and fires \"all the guns under my command\" from about 14:00. The unit has no report of its own for the cannonade (or it is quoted); the pieces are the layer's present pieces (guns-by-date): none is chosen. Alternatives: Hunt (14:30) and the brigade commander's own report; none is picked (rule range_end)."
+  },
+  {
+   "id": "GW-6ME-3JUL-1400-hunt",
+   "units": [
+    "us-art-reserve-fitzhugh-6me"
+   ],
+   "day": 3,
+   "from_min": 46920,
+   "to_min": 46950,
+   "from_iso": "1863-07-03T14:00",
+   "to_iso": "1863-07-03T14:30",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "plausible-procedural",
+   "start_tier": "inferred",
+   "end_tier": "plausible-procedural",
+   "start_basis": "derived: the enemy opened \"at about 12.30 o'clock\" and the slow fire of \"all the guns under my command\" followed \"after the enemy had fired about one hour and a half\": about 14:00 (two \"about\" clocks of one report; the unit is on his list of guns)",
+   "end_basis": "UPPER BOUND (E3): \"About 2.30 p. m. ... I directed that the fire should be gradually stopped, which was done\" (Hunt, chief of artillery): the fire of the line ends there, the stop being gradual",
+   "partial": null,
+   "conflict": "CF-GUN-UNION-CANNON-END",
+   "alt": "hunt",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "883",
+     "quote": "At about 12.30 o'clock the enemy opened a terrific fire upon our lines with at least one hundred and forty guns",
+     "role": "the enemy's opening (McGilvery): 12.30",
+     "offset": [
+      3116312,
+      3116443
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "After the enemyhad fired about one hour and a half, and expended at least 10,000 rounds of ammunition",
+     "role": "the interval before the battery's own slow fire (OCR \"enemyhad\")",
+     "offset": [
+      3116910,
+      3117031
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "884",
+     "quote": "a slow, well-directed fire from all the guns under my command was concentrated upon single batteries of the enemy",
+     "role": "the fire of all his guns (McGilvery): 12.30 plus about an hour and a half",
+     "offset": [
+      3117103,
+      3117234
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R028",
+     "author": "Brig. Gen. Henry J. Hunt, U. S. Army, Chief of ArtiUery.",
+     "printed_page": "239",
+     "quote": "About 2. 30 p. m. , finding our ammunition running low and that it was very unsafe to bring up loads of it",
+     "role": "the clock of the order to stop (Hunt; OCR spacing kept)",
+     "offset": [
+      793273,
+      793399
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R028",
+     "author": "Brig. Gen. Henry J. Hunt, U. S. Army, Chief of ArtiUery.",
+     "printed_page": "239",
+     "quote": "I directed that the fire should be gradually stopped, which was done",
+     "role": "the order to stop the fire of the line (Hunt, chief of artillery)",
+     "offset": [
+      793466,
+      793547
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "883",
+     "quote": "Dow's Sixth Maiiie Battery, four light 12-pounders",
+     "role": "the battery on his line (McGilvery; OCR \"Maiiie\")",
+     "offset": [
+      3115351,
+      3115407
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R331",
+     "author": "Lieut. Edwin B. Dow, Sixth Maine Battery.",
+     "printed_page": "898",
+     "quote": "This fire lasted without much abatement about one hour and a half, when we discovered the enemy advancing under cover of the artillery",
+     "role": "Dow's own clocks run earlier (\"about 11 o'clock\" for the enemy's opening): his fire would begin about 12:30; no end is printed: not an alternative of this record, listed in EG-GUN-03",
+     "offset": [
+      3170155,
+      3170311
+     ],
+     "part": 1
+    }
+   ],
+   "note": "The brigade commander's report (McGilvery R318) names Dow's Sixth Maine on his line of 39 guns and fires \"all the guns under my command\" from about 14:00. The unit has no report of its own for the cannonade (or it is quoted); the pieces are the layer's present pieces (guns-by-date): none is chosen. Alternatives: Hunt (14:30) and the brigade commander's own report; none is picked (rule range_end)."
   }
  ],
  "events": [
@@ -2260,21 +4606,39 @@
   },
   {
    "id": "CF-GUN-WASH-3JUL",
-   "element": "the signal guns of the cannonade of 3 July (Washington Artillery Battalion)",
+   "element": "the clock of the signal guns of the cannonade of 3 July (the Washington Artillery Battalion and every battery whose report puts it in action at the signal)",
    "rule": "range_end",
-   "pdf_note": "Not a row of the plan (C-029 is the end of the cannonade).",
+   "pdf_note": "Not a row of the plan (C-029 is the end of the cannonade, C-030 the step-off of the infantry; neither is wired to these windows).",
    "candidates": [
     {
      "key": "one_pm",
-     "label": "Eshleman (R466): between 1 and 2 p. m., the earlier end (13:00)"
+     "label": "About 1 p. m.: Lee (R426: \"About 1 p. m., at a given signal, a heavy cannonade was opened\"), Pendleton (R428), Cabell (R435), Walker (R535, the Third Corps battalions), Eshleman (R466: between 1 and 2 p. m., the earlier end, 13:00)"
     },
     {
      "key": "two_pm",
-     "label": "Eshleman (R466): between 1 and 2 p. m., the later end (14:00)"
+     "label": "About 2 p. m.: Longstreet (R430: \"About 2 p. m. ... The signal guns were fired, and all the batteries opened\"), Eshleman (R466: between 1 and 2 p. m., the later end, 14:00)"
     }
    ],
    "register": "EG-GUN-05",
    "ref": null
+  },
+  {
+   "id": "CF-GUN-UNION-CANNON-END",
+   "element": "the end of the fire of the Union batteries of the Third Day's cannonade (Cemetery Hill and the line of the Artillery Reserve)",
+   "rule": "range_end",
+   "pdf_note": "Related to C-029 (the end of the cannonade: 14:00, 14:30, 15:00), which is not wired to these windows.",
+   "candidates": [
+    {
+     "key": "own",
+     "label": "the brigade commander's own report: Taft (R325) the northward guns cease at 3 p. m. (15:00); McGilvery (R318) his line is still firing at about 3 p. m. (15:00, a lower bound)"
+    },
+    {
+     "key": "hunt",
+     "label": "Hunt (R028): \"About 2.30 p. m. ... I directed that the fire should be gradually stopped\" (14:30)"
+    }
+   ],
+   "register": "EG-GUN-05",
+   "ref": "C-029"
   },
   {
    "id": "CF-GUN-ANDREWS-2JUL",
@@ -2326,27 +4690,209 @@
    "unit": "us-2c-art-1rib",
    "guns": 6,
    "kind": "unit_clock",
-   "why": "Brown's battery: Webb and Gibbon print clocks of the brigade and division (assault 6.30 p. m., enemy fire 1 p. m., \"silenced by 2.45\" on 3 July); no report clocks the battery's own first round or its stop.",
+   "why": "Brown's battery: Webb and Gibbon print clocks of the brigade and division (assault 6.30 p. m., enemy fire 1 p. m., \"silenced by 2.45\" on 3 July); no report clocks the battery's own first round or its stop. CANNONADE (3 July, DEC-CIN16-VISUAL-14): Hancock, Gibbon, Hazard and Webb put the Second Corps batteries in action in the cannonade (the enemy opened at 1 p. m.; \"for two hours ... ably responded to by our batteries\"; Brown and Cushing silenced by 2.45) but the brigade commander prints that \"The batteries did not at first reply\" with no clock for the first round, and no end clock either (fire \"until only canister remained\"): a window from 13:00 would claim fire before the reply began, so none is built; the upper bound 14:45 and the enemy's clocks are kept here. Brown \"retired before the cannonading ceased\" (Hancock).",
    "reports_read": [
-    "OR27-1-R132",
+    "OR27-1-R076",
     "OR27-1-R098",
     "OR27-1-R104",
-    "OR27-1-R076"
+    "OR27-1-R132"
    ],
-   "sources": []
+   "sources": [
+    {
+     "report_id": "OR27-1-R076",
+     "author": "Maj. G«n. Winfield S. Hancock, U. S. Army, commanding Second Army Corps.",
+     "printed_page": "373",
+     "quote": "The artillery of the corps, imperfectly supplied with ammunition, replied to the enemy most gallantly",
+     "role": "the batteries of the Second Corps replied (Hancock): no clock for the first round",
+     "offset": [
+      1304636,
+      1304751
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R076",
+     "author": "Maj. G«n. Winfield S. Hancock, U. S. Army, commanding Second Army Corps.",
+     "printed_page": "373",
+     "quote": "The remaining batteries continued their fire until only canister remained to them, and then ceased",
+     "role": "the fire ended when only canister remained (Hancock): no clock",
+     "offset": [
+      1305118,
+      1305232
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R076",
+     "author": "Maj. G«n. Winfield S. Hancock, U. S. Army, commanding Second Army Corps.",
+     "printed_page": "373",
+     "quote": "After an hour and forty-five minutes, the fire of the enemy became less furious",
+     "role": "the enemy's fire (not the batteries') slackens after 1 h 45 min (Hancock)",
+     "offset": [
+      1305236,
+      1305328
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R098",
+     "author": "Brig. Gen. John Gibbon, U. S. Army, commanding Second Division of, and Second Army Corps.",
+     "printed_page": "417",
+     "quote": "for two hours the most terrific shower of shot and shell continued, ably responded to by our batteries",
+     "role": "Gibbon: two hours from 1 o'clock, \"ably responded to by our batteries\" (the division's batteries, not named, no clock of their own first round)",
+     "offset": [
+      1461720,
+      1461839
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R132",
+     "author": "Capt. John G. Hazard, First Rhode Island Light Artillery, commanding ArtUlery Brigade, Second Army Corps.",
+     "printed_page": "~479 (478-479)",
+     "quote": "At 1 p. m. the artillery of the enemy opened along the whole line",
+     "role": "the enemy's clock (Hazard, chief of artillery of the corps)",
+     "offset": [
+      1676132,
+      1676210
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R132",
+     "author": "Capt. John G. Hazard, First Rhode Island Light Artillery, commanding ArtUlery Brigade, Second Army Corps.",
+     "printed_page": "480",
+     "quote": "The batteries did not at first reply, till the fire of the enemy becoming too terrible, they returned it till all their ammunition, excepting canister, had been expended",
+     "role": "the brigade's reply began after a delay with no clock and ended when the ammunition but canister was spent (Hazard): no start, no end clock",
+     "offset": [
+      1676513,
+      1676711
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R104",
+     "author": "Brig. Gen. Alexander S. Webb, U. S. Army, commanding Second Bri- gade.",
+     "printed_page": "428",
+     "quote": "By 2.45 o'clock had silenced the Rhode Island battery and all the guns but one of Cushing's battery",
+     "role": "an upper bound for Brown's and Cushing's fire (Webb): silenced by 14:45; no start",
+     "offset": [
+      1498205,
+      1498323
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R076",
+     "author": "Maj. G«n. Winfield S. Hancock, U. S. Army, commanding Second Army Corps.",
+     "printed_page": "373",
+     "quote": "Brown's battery (B, First Rhode Island), which had suffered severely on the 2d, and expended all of its canister on that day, retired before the cannonading ceased",
+     "role": "Brown retired before the cannonade ceased (Hancock)",
+     "offset": [
+      1304877,
+      1305068
+     ],
+     "part": 1
+    }
+   ]
   },
   {
    "unit": "us-2c-art-4usa",
    "guns": 6,
    "kind": "unit_clock",
-   "why": "Cushing's battery: same reports as Brown's (Hazard: \"silenced by 2.45 ... all the guns but one of Cushing's\" is the enemy's fire, not an end of firing by choice); no clock of its own first round.",
+   "why": "Cushing's battery: same reports as Brown's (Hazard: \"silenced by 2.45 ... all the guns but one of Cushing's\" is the enemy's fire, not an end of firing by choice); no clock of its own first round. CANNONADE (3 July, DEC-CIN16-VISUAL-14): Hancock, Gibbon, Hazard and Webb put the Second Corps batteries in action in the cannonade (the enemy opened at 1 p. m.; \"for two hours ... ably responded to by our batteries\"; Brown and Cushing silenced by 2.45) but the brigade commander prints that \"The batteries did not at first reply\" with no clock for the first round, and no end clock either (fire \"until only canister remained\"): a window from 13:00 would claim fire before the reply began, so none is built; the upper bound 14:45 and the enemy's clocks are kept here.",
    "reports_read": [
-    "OR27-1-R132",
+    "OR27-1-R076",
     "OR27-1-R098",
     "OR27-1-R104",
-    "OR27-1-R076"
+    "OR27-1-R132"
    ],
-   "sources": []
+   "sources": [
+    {
+     "report_id": "OR27-1-R076",
+     "author": "Maj. G«n. Winfield S. Hancock, U. S. Army, commanding Second Army Corps.",
+     "printed_page": "373",
+     "quote": "The artillery of the corps, imperfectly supplied with ammunition, replied to the enemy most gallantly",
+     "role": "the batteries of the Second Corps replied (Hancock): no clock for the first round",
+     "offset": [
+      1304636,
+      1304751
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R076",
+     "author": "Maj. G«n. Winfield S. Hancock, U. S. Army, commanding Second Army Corps.",
+     "printed_page": "373",
+     "quote": "The remaining batteries continued their fire until only canister remained to them, and then ceased",
+     "role": "the fire ended when only canister remained (Hancock): no clock",
+     "offset": [
+      1305118,
+      1305232
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R076",
+     "author": "Maj. G«n. Winfield S. Hancock, U. S. Army, commanding Second Army Corps.",
+     "printed_page": "373",
+     "quote": "After an hour and forty-five minutes, the fire of the enemy became less furious",
+     "role": "the enemy's fire (not the batteries') slackens after 1 h 45 min (Hancock)",
+     "offset": [
+      1305236,
+      1305328
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R098",
+     "author": "Brig. Gen. John Gibbon, U. S. Army, commanding Second Division of, and Second Army Corps.",
+     "printed_page": "417",
+     "quote": "for two hours the most terrific shower of shot and shell continued, ably responded to by our batteries",
+     "role": "Gibbon: two hours from 1 o'clock, \"ably responded to by our batteries\" (the division's batteries, not named, no clock of their own first round)",
+     "offset": [
+      1461720,
+      1461839
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R132",
+     "author": "Capt. John G. Hazard, First Rhode Island Light Artillery, commanding ArtUlery Brigade, Second Army Corps.",
+     "printed_page": "~479 (478-479)",
+     "quote": "At 1 p. m. the artillery of the enemy opened along the whole line",
+     "role": "the enemy's clock (Hazard, chief of artillery of the corps)",
+     "offset": [
+      1676132,
+      1676210
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R132",
+     "author": "Capt. John G. Hazard, First Rhode Island Light Artillery, commanding ArtUlery Brigade, Second Army Corps.",
+     "printed_page": "480",
+     "quote": "The batteries did not at first reply, till the fire of the enemy becoming too terrible, they returned it till all their ammunition, excepting canister, had been expended",
+     "role": "the brigade's reply began after a delay with no clock and ended when the ammunition but canister was spent (Hazard): no start, no end clock",
+     "offset": [
+      1676513,
+      1676711
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R104",
+     "author": "Brig. Gen. Alexander S. Webb, U. S. Army, commanding Second Bri- gade.",
+     "printed_page": "428",
+     "quote": "By 2.45 o'clock had silenced the Rhode Island battery and all the guns but one of Cushing's battery",
+     "role": "an upper bound for Brown's and Cushing's fire (Webb): silenced by 14:45; no start",
+     "offset": [
+      1498205,
+      1498323
+     ],
+     "part": 1
+    }
+   ]
   },
   {
    "unit": "us-3c-art-1rie",
@@ -2376,12 +4922,26 @@
    "unit": "us-5c-art-1ohl",
    "guns": 6,
    "kind": "no_clock",
-   "why": "Gibbs prints only \"about the middle of the afternoon\" for the call to the left; Martin prints that the artillery entered the field \"between 4 and 5 p. m.\"; no clock of the opening or the end of its fire.",
+   "why": "Gibbs prints only \"about the middle of the afternoon\" for the call to the left; Martin prints that the artillery entered the field \"between 4 and 5 p. m.\"; no clock of the opening or the end of its fire. CANNONADE (3 July): Hunt prints \"Gibbs' was, however, too distant from the enemy's position for 12-pounders, and was not used during the day, although under fire\": documented not firing.",
    "reports_read": [
-    "OR27-1-R222",
-    "OR27-1-R221"
+    "OR27-1-R028",
+    "OR27-1-R221",
+    "OR27-1-R222"
    ],
-   "sources": []
+   "sources": [
+    {
+     "report_id": "OR27-1-R028",
+     "author": "Brig. Gen. Henry J. Hunt, U. S. Army, Chief of ArtiUery.",
+     "printed_page": "238",
+     "quote": "Gibbs' was, however, too distant from the enemy's position for 12-pounders, and was not used during the day, although under fire",
+     "role": "documented not firing (Hunt)",
+     "offset": [
+      790400,
+      790548
+     ],
+     "part": 1
+    }
+   ]
   },
   {
    "unit": "us-6c-art-1ny",
@@ -2410,33 +4970,97 @@
    "unit": "us-11c-art-1nyi",
    "guns": 6,
    "kind": "start_only",
-   "why": "Wiedrich: 1 July \"about 5 p. m.\" opened with shells, the fire \"kept up until late in the evening\"; 2 July \"from early in the morning until about 3 p. m.\" shots exchanged, \"About 8 p. m.\" canister at the charge; none has both a start and an end clock. The 2 July duel of Wainwright's thirteen guns covers four of this battery's six guns (partial).",
+   "why": "Wiedrich: 1 July \"about 5 p. m.\" opened with shells, the fire \"kept up until late in the evening\"; 2 July \"from early in the morning until about 3 p. m.\" shots exchanged, \"About 8 p. m.\" canister at the charge; none has both a start and an end clock. The 2 July duel of Wainwright's thirteen guns covers four of this battery's six guns (partial). CANNONADE (3 July): Wiedrich prints \"until about 1 p. m., when the battle became general\"; Osborn prints \"About 3 p. m. they opened along our whole front ... I ordered all our guns to cease firing\" (OCR; the clock differs from every other report, 13:00 to 14:00; no clock of the battery's own first round or end): no window.",
    "reports_read": [
-    "OR27-1-R265",
-    "OR27-1-R071"
+    "OR27-1-R071",
+    "OR27-1-R264",
+    "OR27-1-R265"
    ],
-   "sources": []
+   "sources": [
+    {
+     "report_id": "OR27-1-R265",
+     "author": "Capt. Michael Wiedrich, Battery I, First New York Light Artillery.",
+     "printed_page": "752",
+     "quote": "until about 1 p. m., when the battle became general, and the enemy Isrought all his gjins to bear on our lines",
+     "role": "the general fire at about 1 p. m. (Wiedrich; OCR kept): no clock for the battery's own fire",
+     "offset": [
+      2631677,
+      2631808
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R264",
+     "author": "Maj. Thomas W. Osbom, First New York Light- Artillery, conmianding Artillery Brigade, Eleventh Army Corps.",
+     "printed_page": "750",
+     "quote": "About 3 p. m. they opened along our whole front with an unbroken line of artillery",
+     "role": "Osborn (OCR \"3\"): the enemy opened about 3 p. m.; the order to cease firing has no clock",
+     "offset": [
+      2623970,
+      2624069
+     ],
+     "part": 1
+    }
+   ]
   },
   {
    "unit": "us-art-reserve-ransom-5usc",
    "guns": 6,
    "kind": "position_clock",
-   "why": "Weir: \"About 4 o'clock was ordered ... to take up a position\", \"ordered ... to open fire to the left\" in \"a short time\"; 3 July \"relieved about 6.30\"; no clock for the first round of either fire.",
+   "why": "Weir: \"About 4 o'clock was ordered ... to take up a position\", \"ordered ... to open fire to the left\" in \"a short time\"; 3 July \"relieved about 6.30\"; no clock for the first round of either fire. CANNONADE (3 July): Weir: \"Remained in park until 1.3( o'clock ... when the enemy opened fire along the whole line, and it became so hot that we fell back out of range\" (OCR \"1.3(\", read 1.30): in park, not in action in the cannonade.",
    "reports_read": [
-    "OR27-1-R317",
-    "OR27-1-R315"
+    "OR27-1-R315",
+    "OR27-1-R317"
    ],
-   "sources": []
+   "sources": [
+    {
+     "report_id": "OR27-1-R317",
+     "author": "Lieut. Gulian V. Weir, Battery C, Fifth U. S. Artillery, First Regular Brigade.",
+     "printed_page": "880",
+     "quote": "when the enemy opened fire along the whole line, and it became so hot that we fell bacK out of range",
+     "role": "Weir: in park at the enemy's opening, out of range (no fire of the battery)",
+     "offset": [
+      3102025,
+      3102145
+     ],
+     "part": 1
+    }
+   ]
   },
   {
    "unit": "us-art-reserve-huntington-1nh",
    "guns": 6,
    "kind": "start_only",
-   "why": "Edgell: 2 July \"at 4 p. m. ... went into position\", \"later in the afternoon gradually ceased\" (no clock); 3 July \"At 2.30 p. m. ... commenced again\", \"at about 4 p. m. ... a rapid fire of case shot\", no end clocks. Printed range \"2,000 yards and over\".",
+   "why": "Edgell: 2 July \"at 4 p. m. ... went into position\", \"later in the afternoon gradually ceased\" (no clock); 3 July \"At 2.30 p. m. ... commenced again\", \"at about 4 p. m. ... a rapid fire of case shot\", no end clocks. Printed range \"2,000 yards and over\". CANNONADE (3 July): Edgell prints \"At 2.30 p. m. I was ordered to take up my old position on Cemetery Hill ... I commenced again to throw shell at the enemy's batteries\" and that \"by the direction of General Meade the firing was discontinued by the batteries on the hill\" before the attack \"at about 4 p. m.\"; the discontinuing has no clock: a start (14:30), no end: no window.",
    "reports_read": [
     "OR27-1-R326"
    ],
-   "sources": []
+   "sources": [
+    {
+     "report_id": "OR27-1-R326",
+     "author": "Capt. Frederick M. Edgell, First New Hampshire Battery, Third Volun- teer Brigade.",
+     "printed_page": "893",
+     "quote": "At 2.30 p. m. I was ordered to take up my old position on Cemetery Hill",
+     "role": "the start of the cannonade fire (Edgell): 14:30",
+     "offset": [
+      3150463,
+      3150551
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R326",
+     "author": "Capt. Frederick M. Edgell, First New Hampshire Battery, Third Volun- teer Brigade.",
+     "printed_page": "893",
+     "quote": "by the direction of General Meade the firing was discontinued by the batteries on the hill",
+     "role": "the end of the fire (Edgell): no clock",
+     "offset": [
+      3150932,
+      3151037
+     ],
+     "part": 1
+    }
+   ]
   },
   {
    "unit": "us-art-reserve-huntington-1ohh",
@@ -2452,7 +5076,7 @@
    "unit": "us-art-reserve-huntington-1paf",
    "guns": 3,
    "kind": "start_only",
-   "why": "Ricketts (one report for F and G): ordered to report \"At 4 p. m.\"; \"About 8 p. m.\" the column charged and the canister was spent; no end clock.",
+   "why": "Ricketts (one report for F and G): ordered to report \"At 4 p. m.\"; \"About 8 p. m.\" the column charged and the canister was spent; no end clock. CANNONADE (3 July): the report (Ricketts) has no clock of the cannonade for either battery.",
    "reports_read": [
     "OR27-1-R328"
    ],
@@ -2462,7 +5086,7 @@
    "unit": "us-art-reserve-huntington-1pag",
    "guns": 3,
    "kind": "start_only",
-   "why": "Same report as 1st PA F (Ricketts: Batteries F and G in one report); no clock for the fire of either battery except the evening charge, which has no end.",
+   "why": "Same report as 1st PA F (Ricketts: Batteries F and G in one report); no clock for the fire of either battery except the evening charge, which has no end. CANNONADE (3 July): see 1st PA F.",
    "reports_read": [
     "OR27-1-R328"
    ],
@@ -2482,11 +5106,12 @@
    "unit": "us-art-reserve-fitzhugh-1nj",
    "guns": 6,
    "kind": "conflict_no_end",
-   "why": "Parsons: \"about 3 p. m., I received orders from General Hunt to move the battery to the front\", about 120 and 80 rounds, then \"orders ... to cease firing\" (no clock); Fitzhugh: the batteries \"unengaged until 1 p. m. of Friday, July 3 ... put them in position\". The starts differ (13:00 and about 15:00) and no report prints an end: two starts are carried in the register, no window.",
+   "why": "Parsons: \"about 3 p. m., I received orders from General Hunt to move the battery to the front\", about 120 and 80 rounds, then \"orders ... to cease firing\" (no clock); Fitzhugh: the batteries \"unengaged until 1 p. m. of Friday, July 3 ... put them in position\". The starts differ (13:00 and about 15:00) and no report prints an end: two starts are carried in the register, no window. CANNONADE (3 July): Hunt prints that Fitzhugh's, Parsons', Weir's and Cowan's batteries \"reached this point\" and were put in position \"About 3 p. m., and soon after the enemy's fire had ceased\": the cannonade was over when they came (no window in 13:00 to 15:00).",
    "reports_read": [
-    "OR27-1-R333",
+    "OR27-1-R028",
+    "OR27-1-R315",
     "OR27-1-R330",
-    "OR27-1-R315"
+    "OR27-1-R333"
    ],
    "sources": [
     {
@@ -2512,6 +5137,18 @@
       3160956
      ],
      "part": 1
+    },
+    {
+     "report_id": "OR27-1-R028",
+     "author": "Brig. Gen. Henry J. Hunt, U. S. Army, Chief of ArtiUery.",
+     "printed_page": "239",
+     "quote": "About 3 p. m., and soon after the enemy's fire had ceased, he formed a column of attack in the edge of the woods in front of the Second Corps",
+     "role": "Hunt: the enemy's fire had ceased by about 3 p. m.; the batteries came then",
+     "offset": [
+      793751,
+      793921
+     ],
+     "part": 1
     }
    ]
   },
@@ -2519,8 +5156,9 @@
    "unit": "us-art-reserve-fitzhugh-1nyk",
    "guns": 6,
    "kind": "conflict_no_end",
-   "why": "Fitzhugh for Battery K: unengaged until 1 p. m., then fired \"percussion and time shell\"; the other report on the same wing (Parsons) has about 3 p. m.; no end clock.",
+   "why": "Fitzhugh for Battery K: unengaged until 1 p. m., then fired \"percussion and time shell\"; the other report on the same wing (Parsons) has about 3 p. m.; no end clock. CANNONADE (3 July): see 1st NJ A (Hunt: the batteries of Fitzhugh, Parsons, Weir and Cowan came about 3 p. m.).",
    "reports_read": [
+    "OR27-1-R028",
     "OR27-1-R330",
     "OR27-1-R333"
    ],
@@ -2540,33 +5178,10 @@
    ]
   },
   {
-   "unit": "cs-3c-pender-poague",
-   "guns": 16,
-   "kind": "partial",
-   "why": "Poague: \"About 7 o'clock on the morning of the 3d ... the guns under Captain Wyatt opened ... In a few minutes ... I directed the firing to cease\": five of sixteen guns, no end clock. \"In the general engagement ... about the middle of the day, the battalion participated\": no clock.",
-   "reports_read": [
-    "OR27-2-R562"
-   ],
-   "sources": [
-    {
-     "report_id": "OR27-2-R562",
-     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
-     "printed_page": "673",
-     "quote": "About 7 o'clock on the morning of the 3d, while I myself was at the position occupied by Captain Ward, the guns under Captain Wyatt opened on the enemy's position",
-     "role": "five guns, start only",
-     "offset": [
-      2510757,
-      2510948
-     ],
-     "part": 2
-    }
-   ]
-  },
-  {
    "unit": "us-1c-art-4usb",
    "guns": 4,
    "kind": "start_only",
-   "why": "Doubleday: \"about 3 p. m. Battery B, Fourth Regular Artillery, commanded by Lieutenant Stewart, came to our assistance\"; Wainwright and Dawes give no clock for the fire.",
+   "why": "Doubleday: \"about 3 p. m. Battery B, Fourth Regular Artillery, commanded by Lieutenant Stewart, came to our assistance\"; Wainwright and Dawes give no clock for the fire. CANNONADE (3 July): no report of the battery or of Wainwright's brigade gives its fire a clock in 13:00 to 15:00.",
    "reports_read": [
     "OR27-1-R029",
     "OR27-1-R035",
@@ -2578,34 +5193,292 @@
    "unit": "us-2c-art-1nyb",
    "guns": 4,
    "kind": "unit_clock",
-   "why": "Rorty's battery took the field \"as it was about to engage\" on 2 July (Hazard); the brigade clocks (11 a. m., about 4, 6 p. m.; 3 July 8 a. m., 1 p. m.) are not the battery's.",
+   "why": "Rorty's battery took the field \"as it was about to engage\" on 2 July (Hazard); the brigade clocks (11 a. m., about 4, 6 p. m.; 3 July 8 a. m., 1 p. m.) are not the battery's. CANNONADE (3 July, DEC-CIN16-VISUAL-14): Hancock, Gibbon, Hazard and Webb put the Second Corps batteries in action in the cannonade (the enemy opened at 1 p. m.; \"for two hours ... ably responded to by our batteries\"; Brown and Cushing silenced by 2.45) but the brigade commander prints that \"The batteries did not at first reply\" with no clock for the first round, and no end clock either (fire \"until only canister remained\"): a window from 13:00 would claim fire before the reply began, so none is built; the upper bound 14:45 and the enemy's clocks are kept here. Rorty was killed and the battery \"entirely exhausted\" (Hazard).",
    "reports_read": [
-    "OR27-1-R132",
-    "OR27-1-R076"
+    "OR27-1-R076",
+    "OR27-1-R098",
+    "OR27-1-R132"
    ],
-   "sources": []
+   "sources": [
+    {
+     "report_id": "OR27-1-R076",
+     "author": "Maj. G«n. Winfield S. Hancock, U. S. Army, commanding Second Army Corps.",
+     "printed_page": "373",
+     "quote": "The artillery of the corps, imperfectly supplied with ammunition, replied to the enemy most gallantly",
+     "role": "the batteries of the Second Corps replied (Hancock): no clock for the first round",
+     "offset": [
+      1304636,
+      1304751
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R076",
+     "author": "Maj. G«n. Winfield S. Hancock, U. S. Army, commanding Second Army Corps.",
+     "printed_page": "373",
+     "quote": "The remaining batteries continued their fire until only canister remained to them, and then ceased",
+     "role": "the fire ended when only canister remained (Hancock): no clock",
+     "offset": [
+      1305118,
+      1305232
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R076",
+     "author": "Maj. G«n. Winfield S. Hancock, U. S. Army, commanding Second Army Corps.",
+     "printed_page": "373",
+     "quote": "After an hour and forty-five minutes, the fire of the enemy became less furious",
+     "role": "the enemy's fire (not the batteries') slackens after 1 h 45 min (Hancock)",
+     "offset": [
+      1305236,
+      1305328
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R098",
+     "author": "Brig. Gen. John Gibbon, U. S. Army, commanding Second Division of, and Second Army Corps.",
+     "printed_page": "417",
+     "quote": "for two hours the most terrific shower of shot and shell continued, ably responded to by our batteries",
+     "role": "Gibbon: two hours from 1 o'clock, \"ably responded to by our batteries\" (the division's batteries, not named, no clock of their own first round)",
+     "offset": [
+      1461720,
+      1461839
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R132",
+     "author": "Capt. John G. Hazard, First Rhode Island Light Artillery, commanding ArtUlery Brigade, Second Army Corps.",
+     "printed_page": "~479 (478-479)",
+     "quote": "At 1 p. m. the artillery of the enemy opened along the whole line",
+     "role": "the enemy's clock (Hazard, chief of artillery of the corps)",
+     "offset": [
+      1676132,
+      1676210
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R132",
+     "author": "Capt. John G. Hazard, First Rhode Island Light Artillery, commanding ArtUlery Brigade, Second Army Corps.",
+     "printed_page": "480",
+     "quote": "The batteries did not at first reply, till the fire of the enemy becoming too terrible, they returned it till all their ammunition, excepting canister, had been expended",
+     "role": "the brigade's reply began after a delay with no clock and ended when the ammunition but canister was spent (Hazard): no start, no end clock",
+     "offset": [
+      1676513,
+      1676711
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R104",
+     "author": "Brig. Gen. Alexander S. Webb, U. S. Army, commanding Second Bri- gade.",
+     "printed_page": "428",
+     "quote": "By 2.45 o'clock had silenced the Rhode Island battery and all the guns but one of Cushing's battery",
+     "role": "an upper bound for Brown's and Cushing's fire (Webb): silenced by 14:45; no start",
+     "offset": [
+      1498205,
+      1498323
+     ],
+     "part": 1
+    }
+   ]
   },
   {
    "unit": "us-2c-art-1ria",
    "guns": 6,
    "kind": "unit_clock",
-   "why": "Arnold: Hazard and Hancock print brigade and corps clocks only.",
+   "why": "Arnold: Hazard and Hancock print brigade and corps clocks only. CANNONADE (3 July, DEC-CIN16-VISUAL-14): Hancock, Gibbon, Hazard and Webb put the Second Corps batteries in action in the cannonade (the enemy opened at 1 p. m.; \"for two hours ... ably responded to by our batteries\"; Brown and Cushing silenced by 2.45) but the brigade commander prints that \"The batteries did not at first reply\" with no clock for the first round, and no end clock either (fire \"until only canister remained\"): a window from 13:00 would claim fire before the reply began, so none is built; the upper bound 14:45 and the enemy's clocks are kept here.",
    "reports_read": [
-    "OR27-1-R132",
-    "OR27-1-R076"
+    "OR27-1-R076",
+    "OR27-1-R098",
+    "OR27-1-R132"
    ],
-   "sources": []
+   "sources": [
+    {
+     "report_id": "OR27-1-R076",
+     "author": "Maj. G«n. Winfield S. Hancock, U. S. Army, commanding Second Army Corps.",
+     "printed_page": "373",
+     "quote": "The artillery of the corps, imperfectly supplied with ammunition, replied to the enemy most gallantly",
+     "role": "the batteries of the Second Corps replied (Hancock): no clock for the first round",
+     "offset": [
+      1304636,
+      1304751
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R076",
+     "author": "Maj. G«n. Winfield S. Hancock, U. S. Army, commanding Second Army Corps.",
+     "printed_page": "373",
+     "quote": "The remaining batteries continued their fire until only canister remained to them, and then ceased",
+     "role": "the fire ended when only canister remained (Hancock): no clock",
+     "offset": [
+      1305118,
+      1305232
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R076",
+     "author": "Maj. G«n. Winfield S. Hancock, U. S. Army, commanding Second Army Corps.",
+     "printed_page": "373",
+     "quote": "After an hour and forty-five minutes, the fire of the enemy became less furious",
+     "role": "the enemy's fire (not the batteries') slackens after 1 h 45 min (Hancock)",
+     "offset": [
+      1305236,
+      1305328
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R098",
+     "author": "Brig. Gen. John Gibbon, U. S. Army, commanding Second Division of, and Second Army Corps.",
+     "printed_page": "417",
+     "quote": "for two hours the most terrific shower of shot and shell continued, ably responded to by our batteries",
+     "role": "Gibbon: two hours from 1 o'clock, \"ably responded to by our batteries\" (the division's batteries, not named, no clock of their own first round)",
+     "offset": [
+      1461720,
+      1461839
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R132",
+     "author": "Capt. John G. Hazard, First Rhode Island Light Artillery, commanding ArtUlery Brigade, Second Army Corps.",
+     "printed_page": "~479 (478-479)",
+     "quote": "At 1 p. m. the artillery of the enemy opened along the whole line",
+     "role": "the enemy's clock (Hazard, chief of artillery of the corps)",
+     "offset": [
+      1676132,
+      1676210
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R132",
+     "author": "Capt. John G. Hazard, First Rhode Island Light Artillery, commanding ArtUlery Brigade, Second Army Corps.",
+     "printed_page": "480",
+     "quote": "The batteries did not at first reply, till the fire of the enemy becoming too terrible, they returned it till all their ammunition, excepting canister, had been expended",
+     "role": "the brigade's reply began after a delay with no clock and ended when the ammunition but canister was spent (Hazard): no start, no end clock",
+     "offset": [
+      1676513,
+      1676711
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R104",
+     "author": "Brig. Gen. Alexander S. Webb, U. S. Army, commanding Second Bri- gade.",
+     "printed_page": "428",
+     "quote": "By 2.45 o'clock had silenced the Rhode Island battery and all the guns but one of Cushing's battery",
+     "role": "an upper bound for Brown's and Cushing's fire (Webb): silenced by 14:45; no start",
+     "offset": [
+      1498205,
+      1498323
+     ],
+     "part": 1
+    }
+   ]
   },
   {
    "unit": "us-2c-art-1usi",
    "guns": 6,
    "kind": "unit_clock",
-   "why": "Woodruff: Hazard prints \"eight separate engagements\" in the forenoon of 3 July without a clock; 1 p. m. is the enemy's fire.",
+   "why": "Woodruff: Hazard prints \"eight separate engagements\" in the forenoon of 3 July without a clock; 1 p. m. is the enemy's fire. CANNONADE (3 July, DEC-CIN16-VISUAL-14): Hancock, Gibbon, Hazard and Webb put the Second Corps batteries in action in the cannonade (the enemy opened at 1 p. m.; \"for two hours ... ably responded to by our batteries\"; Brown and Cushing silenced by 2.45) but the brigade commander prints that \"The batteries did not at first reply\" with no clock for the first round, and no end clock either (fire \"until only canister remained\"): a window from 13:00 would claim fire before the reply began, so none is built; the upper bound 14:45 and the enemy's clocks are kept here.",
    "reports_read": [
-    "OR27-1-R132",
-    "OR27-1-R076"
+    "OR27-1-R076",
+    "OR27-1-R098",
+    "OR27-1-R132"
    ],
-   "sources": []
+   "sources": [
+    {
+     "report_id": "OR27-1-R076",
+     "author": "Maj. G«n. Winfield S. Hancock, U. S. Army, commanding Second Army Corps.",
+     "printed_page": "373",
+     "quote": "The artillery of the corps, imperfectly supplied with ammunition, replied to the enemy most gallantly",
+     "role": "the batteries of the Second Corps replied (Hancock): no clock for the first round",
+     "offset": [
+      1304636,
+      1304751
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R076",
+     "author": "Maj. G«n. Winfield S. Hancock, U. S. Army, commanding Second Army Corps.",
+     "printed_page": "373",
+     "quote": "The remaining batteries continued their fire until only canister remained to them, and then ceased",
+     "role": "the fire ended when only canister remained (Hancock): no clock",
+     "offset": [
+      1305118,
+      1305232
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R076",
+     "author": "Maj. G«n. Winfield S. Hancock, U. S. Army, commanding Second Army Corps.",
+     "printed_page": "373",
+     "quote": "After an hour and forty-five minutes, the fire of the enemy became less furious",
+     "role": "the enemy's fire (not the batteries') slackens after 1 h 45 min (Hancock)",
+     "offset": [
+      1305236,
+      1305328
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R098",
+     "author": "Brig. Gen. John Gibbon, U. S. Army, commanding Second Division of, and Second Army Corps.",
+     "printed_page": "417",
+     "quote": "for two hours the most terrific shower of shot and shell continued, ably responded to by our batteries",
+     "role": "Gibbon: two hours from 1 o'clock, \"ably responded to by our batteries\" (the division's batteries, not named, no clock of their own first round)",
+     "offset": [
+      1461720,
+      1461839
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R132",
+     "author": "Capt. John G. Hazard, First Rhode Island Light Artillery, commanding ArtUlery Brigade, Second Army Corps.",
+     "printed_page": "~479 (478-479)",
+     "quote": "At 1 p. m. the artillery of the enemy opened along the whole line",
+     "role": "the enemy's clock (Hazard, chief of artillery of the corps)",
+     "offset": [
+      1676132,
+      1676210
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R132",
+     "author": "Capt. John G. Hazard, First Rhode Island Light Artillery, commanding ArtUlery Brigade, Second Army Corps.",
+     "printed_page": "480",
+     "quote": "The batteries did not at first reply, till the fire of the enemy becoming too terrible, they returned it till all their ammunition, excepting canister, had been expended",
+     "role": "the brigade's reply began after a delay with no clock and ended when the ammunition but canister was spent (Hazard): no start, no end clock",
+     "offset": [
+      1676513,
+      1676711
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R104",
+     "author": "Brig. Gen. Alexander S. Webb, U. S. Army, commanding Second Bri- gade.",
+     "printed_page": "428",
+     "quote": "By 2.45 o'clock had silenced the Rhode Island battery and all the guns but one of Cushing's battery",
+     "role": "an upper bound for Brown's and Cushing's fire (Webb): silenced by 14:45; no start",
+     "offset": [
+      1498205,
+      1498323
+     ],
+     "part": 1
+    }
+   ]
   },
   {
    "unit": "us-3c-art-1nyd",
@@ -2665,11 +5538,24 @@
    "unit": "us-art-reserve-ransom-1ush",
    "guns": 6,
    "kind": "no_clock",
-   "why": "Tyler: Lieutenant Eakin \"ordered to Cemetery Hill, where he was wounded soon after his guns went into battery\": no clock.",
+   "why": "Tyler: Lieutenant Eakin \"ordered to Cemetery Hill, where he was wounded soon after his guns went into battery\": no clock. CANNONADE (3 July): Tyler: the reserve park was shelled \"about 12 o'clock ... the cannonading being kept up for more than two hours\" and the batteries of the park were ordered to the rear; no fire of the battery is clocked.",
    "reports_read": [
     "OR27-1-R315"
    ],
-   "sources": []
+   "sources": [
+    {
+     "report_id": "OR27-1-R315",
+     "author": "Brig. Gen. Robert O. Tyler, commanding Artillery Reserve, Army of the Potomac.",
+     "printed_page": "874",
+     "quote": "the enemy opened a terrific fire of artillery,' which, passing over the crest of the hill, concentrated behind the lines where the reserve was lying",
+     "role": "the reserve park under fire (Tyler; OCR kept): not a fire of the batteries",
+     "offset": [
+      3080745,
+      3080916
+     ],
+     "part": 1
+    }
+   ]
   },
   {
    "unit": "us-art-reserve-ransom-3usf",
@@ -2704,37 +5590,251 @@
    "sources": []
   },
   {
-   "unit": "us-art-reserve-taft-2ct",
-   "guns": 6,
+   "unit": "cs-2c-rodes-carter",
+   "guns": 16,
    "kind": "no_clock",
-   "why": "McGilvery names the \"First [Second] Connecticut\" battery in his line on 3 July; Sterling made no report that was found; no clock.",
+   "why": "Carter: \"On Friday, July 3, ten rifled guns were posted on the high ridge on the right and left of the railroad cut, and their fires directed on the batteries planted on the Cemetery Hill ... to divert the fire of the enemy's guns from Hill's and Pickett's troops in their charge\"; Brown (R468): \"On the 3d, the First Virginia Artillery and a portion of Carter's and Nelson's battalions engaged the enemy's batteries, in order to divert their fire from our infantry advancing from the right\": the fire is tied to the charge, with no clock; ten of sixteen pieces would be the number printed, nothing else.",
    "reports_read": [
-    "OR27-1-R318",
-    "OR27-1-R315"
+    "OR27-2-R531",
+    "OR27-2-R468",
+    "OR27-2-R532"
    ],
-   "sources": []
+   "sources": [
+    {
+     "report_id": "OR27-2-R531",
+     "author": "Lieut. Col. Thomas H. Carter, C. S. Artillery, commanding Artillery",
+     "printed_page": "603",
+     "quote": "On Friday, July 3, ten rifled guns were posted on the high ridge on the right and left of the railroad cut",
+     "role": "ten rifled guns, no clock",
+     "offset": [
+      2241434,
+      2241561
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R468",
+     "author": "Col. J. Thompson Brown, First Virginia Artillery, Chief of Artillery.",
+     "printed_page": "~456 (456-458)-~457 (456-458)",
+     "quote": "On the 3d, the First Virginia Artillery and a portion of Carter's and [William] Nelson's battalions engaged the enemy's batteries, in order to divert their fire from our infantry advancing from the right",
+     "role": "the fire is timed by the infantry's advance, no clock (Brown)",
+     "offset": [
+      1696863,
+      1697098
+     ],
+     "part": 2
+    }
+   ]
   },
   {
-   "unit": "cs-3c-anderson-cutts",
-   "guns": 17,
-   "kind": "no_clock",
-   "why": "Lane: the guns were in position \"east of the town ... nearly 1,400 yards\" from Cemetery Hill and \"took part in the actions of the 2d and 3d\"; no clock of any fire. Poague (the other report of the claim) is above.",
+   "unit": "cs-1c-pickett-dearing",
+   "guns": null,
+   "kind": "no_guns_drawn",
+   "why": "Dearing: \"When the signal guns were fired, I at once brought my battalion in battery to the front, and commenced firing slowly and deliberately\": a start (the signal: 13:00 or 14:00 by the alternatives), and \"I had sent back my caissons an hour and a half before for a fresh supply\": the end has no clock. The layer draws no guns for the battalion (the count of the verified table is an inferred line, DEC-DELEG-K K7): there is nothing to play.",
    "reports_read": [
-    "OR27-2-R548",
+    "OR27-2-R442",
+    "OR27-2-R466"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R442",
+     "author": "Maj. James Dearing, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "388",
+     "quote": "When the signal guns were fired, I at once brought my battalion in battery to the front, and commenced firing slowly and deliberately",
+     "role": "start: the signal",
+     "offset": [
+      1436992,
+      1437147
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R442",
+     "author": "Maj. James Dearing, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "389",
+     "quote": "I had sent back my caissons an hour and a half before for a fresh supply",
+     "role": "the ammunition ran out: no clock",
+     "offset": [
+      1438165,
+      1438252
+     ],
+     "part": 2
+    }
+   ]
+  },
+  {
+   "unit": "cs-1c-hood-henry",
+   "guns": null,
+   "kind": "no_guns_drawn",
+   "why": "Henry: \"July 3. - Engaged the enemy again in the same position with the whole battalion ... Expended about 1,500 rounds of ammunition\" (two days): no clock; Eshleman prints that one piece of Henry's battalion advanced with Miller. No guns drawn for the battalion (K7).",
+   "reports_read": [
+    "OR27-2-R463",
+    "OR27-2-R466"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R463",
+     "author": "Maj. M. W. Henry, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "428",
+     "quote": "Engaged the enemy again in the same position",
+     "role": "the 3d: engaged, no clock",
+     "offset": [
+      1587069,
+      1587120
+     ],
+     "part": 2
+    }
+   ]
+  },
+  {
+   "unit": "cs-3c-res-art-pegram",
+   "guns": null,
+   "kind": "no_guns_drawn",
+   "why": "Walker prints the clock for Pegram's battalion with the others of the Third Corps (\"kept up an incessant fire from about 1 p. m. to the time of the advance of the infantry\"); Brunson (Pegram's battalion) prints \"3,800 rounds ... in the three days' fight\" and no clock. The layer draws no guns for the battalion (K7): the clock is Walker's and nothing is played.",
+   "reports_read": [
+    "OR27-2-R535",
+    "OR27-2-R564"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "kept up an incessant fire from about 1 j). m. to the time of the advance of the infantry",
+     "role": "the clock (Walker)",
+     "offset": [
+      2268123,
+      2268229
+     ],
+     "part": 2
+    }
+   ]
+  },
+  {
+   "unit": "cs-3c-heth-garnett",
+   "guns": null,
+   "kind": "no_guns_drawn",
+   "why": "Walker names \"a part of Garnett's battalion, under Major Richardson\" in the line on the 2d and 3d; Pendleton detailed two batteries of it to Imboden on the 4th; Garnett and Richardson print no clock for the 3d. No guns drawn (K7).",
+   "reports_read": [
+    "OR27-2-R535",
     "OR27-2-R554",
     "OR27-2-R555"
    ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "the battalions f)f Pegram, ^Mcintosh, Lane, and a part of Garnett's battalion, under Major Richardson, were put in position",
+     "role": "in position (Walker; OCR kept)",
+     "offset": [
+      2267437,
+      2267578
+     ],
+     "part": 2
+    }
+   ]
+  },
+  {
+   "unit": "cs-1c-res-art-alexander-ashland",
+   "guns": null,
+   "kind": "no_guns_drawn",
+   "why": "Alexander's report (R464) prints no clock for the 3d: \"at dawn I again placed the whole battalion in position ... During the afternoon, the batteries all maintained their respective positions\"; Dearing sent for Moody's and Taylor's batteries after his ammunition ran out. Ashland, Bedford, Brooks and Richmond: no guns drawn (K7).",
+   "reports_read": [
+    "OR27-2-R464",
+    "OR27-2-R442"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R464",
+     "author": "Col. E. Porter Alexander, C. S. Army, commanding battalion Reserve",
+     "printed_page": "430",
+     "quote": "at dawn I again placed the whole battalion in position for the attack upon the enemy's new line",
+     "role": "the 3d: in position at dawn, no clock for any fire",
+     "offset": [
+      1593085,
+      1593197
+     ],
+     "part": 2
+    }
+   ]
+  },
+  {
+   "unit": "cs-1c-res-art-alexander-bedford",
+   "guns": null,
+   "kind": "no_guns_drawn",
+   "why": "See Ashland (Alexander's battalion, no guns drawn).",
+   "reports_read": [
+    "OR27-2-R464"
+   ],
    "sources": []
   },
   {
-   "unit": "cs-3c-res-art-mcintosh",
-   "guns": 15,
-   "kind": "no_clock",
-   "why": "McIntosh: \"The firing in the afternoon became extremely warm\" (2 July) and the \"general fire of artillery\" of 3 July before the charge: no clock.",
+   "unit": "cs-1c-res-art-alexander-brookssc",
+   "guns": null,
+   "kind": "no_guns_drawn",
+   "why": "See Ashland (Alexander's battalion, no guns drawn).",
    "reports_read": [
-    "OR27-2-R563"
+    "OR27-2-R464"
    ],
    "sources": []
+  },
+  {
+   "unit": "cs-1c-res-art-alexander-richmond",
+   "guns": null,
+   "kind": "no_guns_drawn",
+   "why": "See Ashland (Alexander's battalion, no guns drawn).",
+   "reports_read": [
+    "OR27-2-R464"
+   ],
+   "sources": []
+  },
+  {
+   "unit": "cs-2c-res-art-1vaartbn",
+   "guns": null,
+   "kind": "no_guns_drawn",
+   "why": "Dance (1st Virginia Artillery): \"The firing commenced at this position about 2 o'clock, and was continued for several hours, until the assaults made by Generals A. P. Hill and Longstreet were abandoned\" (the batteries of Watson and Smith and two rifled guns of Hupp; \"we were ordered to fire only solid shot\"): a start (14:00, Longstreet's alternative) and an end with no clock. Carter: \"These three batteries had been ordered to fire, in conjunction with a large number of guns on their right, on a salient part of the enemy's line prior to the charge\". The battalion is not drawn (no count).",
+   "reports_read": [
+    "OR27-2-R532",
+    "OR27-2-R531"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R532",
+     "author": "Capt. Willis J. Dance, First Virginia Artillery, commanding battalion",
+     "printed_page": "604",
+     "quote": "The firing commenced at this position about 2 o'clock, and was continued for several hours, until the assaults made by Generals A. P. Hill and Longstreet were abandoned",
+     "role": "start about 2 o'clock, end: the assaults abandoned (no clock)",
+     "offset": [
+      2246070,
+      2246267
+     ],
+     "part": 2
+    }
+   ]
+  },
+  {
+   "unit": "cs-2c-res-art-nelson",
+   "guns": 13,
+   "kind": "no_guns_drawn",
+   "why": "Nelson: \"About 12 m. I was ordered to draw the attention of the enemy's batteries from our infantry ... and fired about 20 or 25 rounds from a point to the left and somewhat in advance of Captain Graham's position\": noon, 20 to 25 rounds, before every other report's opening; the battalion is not drawn (not on the field in the layer).",
+   "reports_read": [
+    "OR27-2-R533"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R533",
+     "author": "Lieut. Col. WiUiam Nelson, C. S. ArtUlery, commanding battalion Re- serve Artillery.",
+     "printed_page": "605",
+     "quote": "About 12 m. I was ordered to draw the attention of the enemy's batteries from our infantry, in connection with Captain Graham, ",
+     "role": "noon: 20 or 25 rounds (Nelson)",
+     "offset": [
+      2249993,
+      2250140
+     ],
+     "part": 2
+    }
+   ]
   }
  ],
  "gaps_inside_windowed_batteries": [
@@ -2757,6 +5857,62 @@
   {
    "unit": "us-art-reserve-fitzhugh-6me",
    "why": "the 3 July fire after the cannonade: \"This fire lasted ... about one hour and a half\" from about 11 o'clock, so about 12.30; no end clock."
+  },
+  {
+   "unit": "cs-3c-pender-poague",
+   "why": "the 7 a. m. fire of five guns (\"the guns under Captain Wyatt opened ... In a few minutes ... I directed the firing to cease\"): a start, no end clock; the fire of \"about the middle of the day\" is played from Walker's clock (GW-POAGUE-3JUL-cannonade-*), ten pieces."
+  },
+  {
+   "unit": "cs-3c-anderson-cutts",
+   "why": "the 2 July fire (Lane: \"took part in the actions of the 2d and 3d\", no clock) and the seven pieces sent to Wilcox on 2 July (Patterson's, one of Ross's): the report does not say where they stood on the 3d; the 3 July fire is played from Walker's clock for ten pieces (GW-CUTTS-3JUL-cannonade-*)."
+  },
+  {
+   "unit": "cs-3c-res-art-mcintosh",
+   "why": "the fire of 1 and 2 July (\"The firing in the afternoon became extremely warm\"): no clock; the 3 July fire is played from Walker's clock (GW-McINTOSH-3JUL-cannonade-*), all present pieces."
+  },
+  {
+   "unit": "us-art-reserve-taft-2ct",
+   "why": "no report of the battery itself was found (Sterling made none): the 3 July fire is McGilvery's (GW-2CT-3JUL-1400-*), from about 14:00; 2 July none."
+  },
+  {
+   "unit": "cs-1c-mclaws-cabell",
+   "why": "the 2 July fire: the placement clause AC-24 (\"Jul 2 16:00 Huger's four batteries and Cabell open\", a printed start, no end) played from the unit's arrival at 18:51 until its 448-round ceiling was spent after midnight; now that the battalion has windows its windows decide and the clause does not (K9: \"a clause with no end does not\"). Cabell prints no clock for 2 July; Alexander prints \"a half hour\" for his four batteries \"assisted by Cabell's battalion\" (not a window of Cabell's own): the 2 July fire of this battalion has no window and is an open gap."
+  },
+  {
+   "unit": "cs-1c-res-art-alexander-madisonla",
+   "why": "the 3 July fire: Dearing prints that \"Captain Moody's four 24-pounder howitzers\" and a part of his battery \"remained under a very heavy fire for upward of an hour without being able to fire a single shot\" and were then sent to Dearing near 6 o'clock; no clock for any shot of the cannonade: not played."
+  },
+  {
+   "unit": "us-art-reserve-fitzhugh-1nyg",
+   "why": "the 3 July cannonade: McGilvery lists Ames' six guns on his line from the morning, but Ames prints that he was ordered to the rear at about 10 a. m. (\"I remained sheltered until about 12 m.\"), then to the front \"to charge upon our lines\" where he fired at the advancing lines: his own report has him sheltered in the cannonade (no window: the two reports differ)."
+  },
+  {
+   "unit": "us-1c-art-1nyl",
+   "why": "the 3 July cannonade: Breck prints \"At about 2 p. m. a battery nearly 3,500 yards distant on my front opened and delivered at intervals an irregular and inaccurate fire, to which at first my gunners replied, but shortly after were forbidden to return the fire\": a start (14:00), no end clock."
+  },
+  {
+   "unit": "us-1c-art-1pab",
+   "why": "the 3 July cannonade: Cooper prints \"about 3 p. m., during a heavy cannonade, the battery was ordered into position among the batteries in the Second Corps front, and immediately opened\": the start (15:00) is the end of the window; no fire before it is printed."
+  },
+  {
+   "unit": "us-1c-art-5me",
+   "why": "the 3 July fire: \"In the afternoon, engaged at extreme range the enemy's battery\": no clock (Whittier)."
+  },
+  {
+   "unit": "us-12c-art-4usf",
+   "why": "the 3 July afternoon: Muhlenberg prints that the batteries \"were exposed to a most terrific fire during the afternoon of the 3d, the enemy opening with all his artillery upon the left and center of the army\": the enemy's fire, no clock for the batteries' own."
+  },
+  {
+   "unit": "us-12c-art-5usk",
+   "why": "the 3 July afternoon: same words of Muhlenberg as for Battery F, 4th US: no clock for the batteries' own fire."
+  },
+  {
+   "unit": "us-5c-art-5usd",
+   "why": "the 3 July fire: Martin: \"the battery opened upon the enemy at intervals during the day, whenever he made his appearance in force\": no clock."
+  },
+  {
+   "unit": "cs-2c-johnson-andrews",
+   "why": "the 3 July cannonade: Andrews (R505) prints that on 3 July the battalion was parked near the ordnance train \"and await further orders\" and went to the front \"the same evening\": documented not in the cannonade."
   }
  ]
 }

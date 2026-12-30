@@ -72,7 +72,7 @@ export async function init(ctx) {
   // for the rest of the page (the Views list, the tests): everything goes through the same doors the viewer uses
   th.sitePlaces = th.sitePlaces || {};
   th.sitePlaces.memorials = { layer: P.LAYER, isOn: () => !!(S && S.on), setOn: v => (S ? S.toggle.set(!!v) : false), select: (no, o) => select(no, o), selected: () => (S ? S.selected : -1), flyTo: no => flyTo(no), counts: () => (S ? S.index.counts : null),
-    drawn: () => (S ? S.drawn : 0), label: () => (S && S.canvas && S.selected >= 0 && S.selBox ? { x: S.selBox[0], y: S.selBox[1], w: S.selBox[2], h: S.selBox[3], side: S.selSide, text: S.selText } : null), marksInView: () => (S && S.canvas ? S.L.n : 0), hiddenByGround: () => (S && S.canvas ? S.L.hidden : 0), positions: () => (S ? S.positions : null), setPositions: k => setPositions(k), integrity: () => (S ? S.integrity : null), find: f => (S ? P.filterMemorials(S.index, f).map(it => it.no) : []) };
+    drawn: () => (S ? S.drawn : 0), label: () => (S && S.canvas && S.selected >= 0 && S.selBox ? { x: S.selBox[0], y: S.selBox[1], w: S.selBox[2], h: S.selBox[3], side: S.selSide, text: S.selText } : null), labelBoxes: () => (S && S.canvas && S.on && S.labelBoxes ? S.labelBoxes : []), marksInView: () => (S && S.canvas ? S.L.n : 0), hiddenByGround: () => (S && S.canvas ? S.L.hidden : 0), positions: () => (S ? S.positions : null), setPositions: k => setPositions(k), integrity: () => (S ? S.integrity : null), find: f => (S ? P.filterMemorials(S.index, f).map(it => it.no) : []) };
 }
 
 // ---------------------------------------------------------------- the layer switch, the picked memorial, the camera

@@ -348,7 +348,7 @@ export function drawMarks(c, index, L, state, tier) {
     if (any) { c.fillStyle = g < 3 ? SIDE_COLOR[SIDES[g]] + 'b8' : 'rgba(14,14,25,.5)'; c.fill(); }
   }
   if (n) { c.beginPath(); for (let k = 0; k < n; k++) stone(c, L.sx[k], L.sy[k], L.r[k]); c.lineWidth = 1.3; c.strokeStyle = tier.color; c.setLineDash(dashed ? [3, 2] : []); c.stroke(); c.setLineDash([]); }
-  c.textBaseline = 'alphabetic';
+  c.textBaseline = 'alphabetic'; if (state) state.labelBoxes = [];          // the boxes of the names drawn below, for the shell's own marks (a hospital badge keeps off them, the structure outlines are cut out of them: software-GL review 2026-12-24, D5)
   for (let q = L.nLabels - 1; q >= 0; q--) {                      // the picked memorial last, on top
     const k = L.lab[q], it = items[L.idx[k]], sel = it.no === selNo, ax = L.sx[k]; let txt = sel ? (it.selLbl || (it.selLbl = markLabel(it))) : it.lbl, x = ax + 9, y = L.sy[k] - 16;
     c.font = sel ? '600 12.5px system-ui, sans-serif' : '11.5px system-ui, sans-serif';
@@ -359,6 +359,7 @@ export function drawMarks(c, index, L, state, tier) {
       if (pl.cut) { txt = fitLabel(c, it, pl.maxW); w = c.measureText(txt).width + LABEL.pad; x = clamp(ax - w / 2, pl.x, Math.max(pl.x, pl.x + pl.maxW - w)); }          // no stretch is wide enough: the name is shortened, never the words after it
     }
     if (sel && state) { state.selBox = [x, y - 13, w, LABEL.h]; state.selText = txt; }              // where the picked memorial's name stands, for whoever checks it (the page's own test)
+    if (state && state.labelBoxes) state.labelBoxes.push([x, y - 13, w, LABEL.h]);
     c.fillStyle = sel ? 'rgba(14,14,25,.88)' : 'rgba(14,14,25,.78)'; c.fillRect(x, y - 13, w, LABEL.h);
     (GLYPH[tier.glyph] || GLYPH.square)(c, x + 8, y - 4, 4); c.fillStyle = tier.color + '55'; c.fill(); c.lineWidth = 1.3; c.strokeStyle = tier.color; c.setLineDash(dashed ? [2, 1.5] : []); c.stroke(); c.setLineDash([]);
     c.fillStyle = sel ? '#e8d5a3' : '#ecebe6'; c.fillText(txt, x + 16, y);

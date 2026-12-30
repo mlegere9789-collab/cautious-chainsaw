@@ -21,6 +21,8 @@ export const BLOCKING_CLASSES = ['unplaceable', 'other_approach', 'outside_groun
 // `review.own_route_formations` ({ formation id: why }, data/sibling-review.json) lists the formations whose own reports contradict the road of every sibling formation (the 3rd Cavalry Division and the horse artillery, DEC-CIN16-ROADS-1):
 // a unit on their line of command takes no sibling road, however many siblings agree, unless a road is documented for the unit's own line of command (then it is not an open leaf at all).
 export const isDocumentedAp = a => a.kind !== 'sibling' && a.kind !== 'conflict';
+// the nearest-formation fallback (DEC-CIN16-ROUTES-1) needs documented records on this many of the formation's own sub-formations
+export const NEAREST_MIN_SUBFORMATIONS = 2;
 // what the reasons are called in the audit (the old codes stay for the open gaps that keep them)
 export const SIBLING_CODES = [
   ['siblings_disagree', 'the documented sibling formations of the corps name different roads (for example the Second Corps: Early the Harrisburg Road, Rodes the Carlisle Road): none is chosen'],
@@ -72,7 +74,15 @@ export function siblingRule({ L5, rows, review, leafReason, gateOf, firstId = nu
     // Stuart's cavalry: the sibling rule is not applied (clause 2)
     if (ch.includes('cs-cav-div')) { say('open', 'cavalry_own_road_only', SIBLING_CODES.find(c => c[0] === 'cavalry_own_road_only')[1]); continue; }
     // (a) the documented siblings of the corps
-    const inChain = new Set(ch), sibs = ownAps.filter(a => { if (!by.has(a.unit)) return false; const ac = chainOf(by, a.unit); return a.unit !== top && ac.includes(top) && !inChain.has(a.unit) && !PL.entryOf(a).error; });
+    const inChain = new Set(ch), guarded = ch.find(x => ownRoute[x]), nearestOk = review.nearest_formation_corroborated || {};
+    const sibsUnder = sc => ownAps.filter(a => { if (!by.has(a.unit)) return false; const ac = chainOf(by, a.unit); return a.unit !== sc && ac.includes(sc) && !inChain.has(a.unit) && !PL.entryOf(a).error; });
+    // the sub-formations of `sc` (its direct children) that carry a documented record among `list`: how many independent formations print a road
+    const kidsOf = (sc, list) => new Set(list.map(a => { const ac = chainOf(by, a.unit); return ac[ac.indexOf(sc) - 1]; }));
+    let scope = top, sibs = sibsUnder(top);
+    // (a') where the siblings of the corps disagree, the NEAREST enclosing formation whose own sub-formations print documented roads is used, if they agree (DEC-CIN16-ROUTES-1: Johnson's division, Nicholls' brigade and Andrews' battalion on the
+    // Chambersburg Pike). Hardened (DEC-CIN16-ENGINE-1): (i) the nearest formation must have documented records on at least NEAREST_MIN_SUBFORMATIONS of its own sub-formations (a single record under a division, one brigade's, cannot draw
+    // the rest of the division on its road without its own evidence), unless sibling-review.json nearest_formation_corroborated names the formation and the evidence of its own (the First Cavalry Division: both brigades "via Emmitsburg"); (ii) never for a formation on whose line of command an own_route_formations entry stands (the 3rd Cavalry Division, the horse artillery: their own reports contradict a sibling road)
+    if (!guarded && new Set(sibs.map(a => roadId(a.road))).size > 1) { for (let i = 1; i < ch.length - 1; i++) { const s2 = sibsUnder(ch[i]); if (s2.length && (kidsOf(ch[i], s2).size >= NEAREST_MIN_SUBFORMATIONS || nearestOk[ch[i]])) { sibs = s2; scope = ch[i]; break; } } }
     if (!sibs.length) { say('open', 'no_sibling_road', SIBLING_CODES.find(c => c[0] === 'no_sibling_road')[1]); continue; }
     const roads = [...new Set(sibs.map(a => roadId(a.road)))];
     if (roads.length > 1) { say('open', 'siblings_disagree', `${SIBLING_CODES.find(c => c[0] === 'siblings_disagree')[1]} (${[...new Set(sibs.map(a => `${a.road} (${a.id}, ${a.unit})`))].join('; ')})`, { roads: [...new Set(sibs.map(a => a.road))] }); continue; }
@@ -84,7 +94,7 @@ export function siblingRule({ L5, rows, review, leafReason, gateOf, firstId = nu
     // (c) a gate and a day position
     const gate = gateOf(u.id);
     if (!Number.isFinite(gate) || !hasDay(u)) { say('open', 'sibling_road_no_day_position', SIBLING_CODES.find(c => c[0] === 'sibling_road_no_day_position')[1], { road, siblings: sibs.map(a => a.id) }); continue; }
-    say('sibling', 'sibling', `drawn by the road of the sibling formations of ${top}: ${road}`, { road, siblings: sibs.map(a => a.id), reviewed: mine.map(r => r.claim) });
+    say('sibling', 'sibling', `drawn by the road of the sibling formations of ${scope}: ${road}`, { road, scope, siblings: sibs.map(a => a.id), reviewed: mine.map(r => r.claim) });
     for (const r of mine) explicit.add(r.claim);
   }
   // clause 3: attach at the highest formation below the corps all of whose leaves are drawn by the rule or already have a nearer road
@@ -92,23 +102,23 @@ export function siblingRule({ L5, rows, review, leafReason, gateOf, firstId = nu
   const okLeaf = (u, x) => { if (u.render.status === 'not_on_field' || !L5.plans.get(u.id) || PL.roadConflictOf(u.id)) return true; const v = verdict.get(u.id); if (v) return v.status === 'sibling'; const info = PL.approachInfo(u.id); return !!info && chainOf(by, u.id).indexOf(info.owner) < chainOf(by, u.id).indexOf(x); };
   const allOk = x => leavesUnder(x).every(u => okLeaf(u, x)) && by.get(x).level !== 'corps' && by.get(x).level !== 'army';
   const nodeOf = new Map();
-  for (const u of open) { const v = verdict.get(u.id); if (v.status !== 'sibling') continue; const ch = chainOf(by, u.id); let node = u.id; for (let i = 1; i < ch.length; i++) { if (allOk(ch[i])) node = ch[i]; else break; } nodeOf.set(u.id, node); }
+  for (const u of open) { const v = verdict.get(u.id); if (v.status !== 'sibling') continue; const ch = chainOf(by, u.id); let node = u.id; const sc0 = verdict.get(u.id).scope || null; for (let i = 1; i < ch.length; i++) { if (sc0 && sc0 !== ch[ch.length - 2] && ch[i] === sc0) break; if (allOk(ch[i])) node = ch[i]; else break; } nodeOf.set(u.id, node); }
   const rosterIdx = new Map(L5.units.map((u, i) => [u.id, i])), nodes = [...new Set(nodeOf.values())].sort((a, b) => rosterIdx.get(a) - rosterIdx.get(b));
   const approach = [];
   let n = firstId ?? (Math.max(0, ...PL.ap.filter(isDocumentedAp).map(a => +/\d+/.exec(a.id)[0])) + 1);
   for (const node of nodes) {
     const leaves = open.filter(u => nodeOf.get(u.id) === node).map(u => u.id), v = verdict.get(leaves[0]), top = v.top;
     for (const l of leaves) { const w = verdict.get(l); if (w.road !== v.road || w.top !== top) errors.push(`${node}: leaves differ in road or corps`); }
-    const sibs = ownAps.filter(a => by.has(a.unit) && chainOf(by, a.unit).includes(top) && a.unit !== top && !chainOf(by, node).includes(a.unit) && !PL.entryOf(a).error);
+    const sc = v.scope || top, sibs = ownAps.filter(a => by.has(a.unit) && chainOf(by, a.unit).includes(sc) && a.unit !== sc && !chainOf(by, node).includes(a.unit) && !PL.entryOf(a).error);
     const reviewed = [...new Set(leaves.flatMap(l => verdict.get(l).reviewed))].sort();
     const sibRow = a => {
       const c = a.claim ? (PL.claims[a.claim] || null) : null, u = by.get(a.unit);
       return { ap: a.id, unit: a.unit, unit_name: u.name, road: a.road, tier: a.tier, source: a.claim ? 'claim' : 'ledger_row', ...(a.claim ? { claim: a.claim, claims: a.claims, report: c.report, ...(c.source_kind ? { source_kind: c.source_kind, work: c.work } : {}), page: c.page, ledger: c.ledger, claim_tier: a.claim_tier } : { row: a.row, cell: a.cell }),
         phrase: a.phrase, phrase_in: a.phrase_in || 'ledger_cell', ...(a.concordance ? { concordance: a.concordance.id, printed_name: a.concordance.printed_name } : {}), ...(a.identification ? { identification: a.identification } : {}) };
     };
-    approach.push({ id: `AP-${String(n++).padStart(2, '0')}`, kind: 'sibling', unit: node, formation: top, road: v.road, modelled: true, tier: MODELLED_TIER, decision: RULE_ID, register: REGISTER, added_in: 'v6',
+    approach.push({ id: `AP-${String(n++).padStart(2, '0')}`, kind: 'sibling', unit: node, formation: sc, road: v.road, modelled: true, tier: MODELLED_TIER, decision: RULE_ID, register: REGISTER, added_in: 'v6',
       siblings: sibs.map(sibRow), claims: [...new Set(sibs.flatMap(a => a.claims || (a.claim ? [a.claim] : [])))], leaves, reviewed,
-      note: `${node} has no road of approach on its line of command. Every documented formation of ${top} (${sibs.length}) names ${v.road}; no report on the line of command names another road, one the repository cannot place, or one outside the loaded ground (the claims read are in reviewed). The road is MODELLED from the siblings, not printed for this unit.` });
+      note: `${node} has no road of approach on its line of command. Every documented formation of ${sc} (${sibs.length}) names ${v.road}; no report on the line of command names another road, one the repository cannot place, or one outside the loaded ground (the claims read are in reviewed). The road is MODELLED from the siblings, not printed for this unit.` });
   }
   for (const [id, v] of verdict) if (v.status === 'sibling' && !nodeOf.has(id)) errors.push(`${id}: no node`);
   return { approach, verdict, nodeOf, errors, explicit: [...explicit].sort() };

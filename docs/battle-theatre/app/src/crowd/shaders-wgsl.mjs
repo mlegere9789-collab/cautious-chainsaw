@@ -1,7 +1,7 @@
 // WGSL of the figure pass (WebGPU): the same three programs as shaders-gl.mjs (MID: bone-matrix texture, NEAR: CPU palette, IMP: far impostors), appended to the prototype's own common(K) (frame block, units / soldier tables,
 // hAt, place, shadowAt, lit, fogged ...). Bind group 1 holds this pass's data; see gpu.mjs.
 import { MATC, NSLOT } from './tables.mjs';
-import { LOD_DAB } from './lod.mjs';
+import { LOD_DAB, LOD_FAR } from './lod.mjs';
 import { FLAG_WGSL, FLAG_CONST } from './flag-shader.mjs';
 import { MAT } from '../figures3d/palette.mjs';
 import { FAR_CLOTH } from './far-cloth.mjs';
@@ -99,19 +99,20 @@ struct IOut { @builtin(position) pos: vec4f, @location(0) wp: vec3f, @location(1
   let ppm = imeta.y; let hm = imeta.x; var qh = 64.0 / ppm * sc; var qw = 48.0 / ppm * sc; let yb = (hm * 0.5 - 32.0 / ppm) * sc;
   let pxPerM = F.scr.y * 0.5 / (F.misc.x * dist); let hpx = qh * pxPerM; var cover = 1.0; var dm = select(0.0, 1.0, hpx < cfg.dab); if (b > 0.0) { dm = 1.0 - bandS(hpx * fsc, cfg.dab, b); }
   if (hpx < 3.0) { qh = max(qh, 3.0 / pxPerM); qw = max(qw, 1.7 / pxPerM); cover = clamp(hpx / 3.0, 0.12, 1.0); }
+  var kFar = 0.0; if (b > 0.0) { kFar = max(smoothstep(${LOD_DAB.lowPx.toFixed(1)}, cfg.dab, hpx * fsc), (1.0 - min(1.0, max(${LOD_DAB.w.toFixed(3)}, ${LOD_FAR.minPx.toFixed(2)} / max(qw * pxPerM, 0.001)))) / ${(1 - LOD_DAB.w).toFixed(3)}); }      // D6: the dab keeps the width of a man (or minPx pixels) at every size (lod.mjs dabKFar)
   let toCam = normalize(vec3f(-d3.x, 0.0, -d3.z)); let right = vec3f(toCam.z, 0.0, -toCam.x); let cx = f32(vi & 1u) * 2.0 - 1.0; let cy = f32((vi >> 1u) & 1u);
   let wp = p.pos + right * (cx * qw * 0.5) + vec3f(0.0, yb + cy * qh, 0.0); o.pos = F.vp * vec4f(wp, 1.0); o.wp = wp; o.q = vec2f(cx * 0.5 + 0.5, cy);
   let c = cos(p.head); let s = sin(p.head); let dxm = toCam.x * c - toCam.z * s; let dzm = toCam.x * s + toCam.z * c; var yaw = atan2(dxm, dzm); if (yaw < 0.0) { yaw += 6.2831853; }
   let yn = yaw / 6.2831853 * 8.0; var view = floor(yn + 0.5) % 8.0; var fv = 0.0; if (b > 0.0) { view = floor(yn) % 8.0; fv = fract(yn); }      // the eight baked views stand at whole numbers of yn; between two the fragment takes the next view with the share fv
-  o.v = vec4f(view, f32(cls), cover, hsh(ii * 7u + 3u)); o.w = w; o.rt = right; var kd = 0.0; if (b > 0.0) { kd = smoothstep(${LOD_DAB.lowPx.toFixed(1)}, cfg.dab, hpx * fsc); } o.f = vec4f(lo / 65534.0, dm, fv, kd); return o;      // w: the dab narrows to the figure's footprint as the figure grows (LOD_DAB)
+  o.v = vec4f(view, f32(cls), cover, hsh(ii * 7u + 3u)); o.w = w; o.rt = right; o.f = vec4f(lo / 65534.0, dm, fv, kFar); return o;      // w: the dab narrows to the figure's footprint as the figure grows (LOD_DAB)
 }
 @fragment fn fs_imp(i: IOut) -> @location(0) vec4f {
   let fc = fragXY(i.pos); let n = fract(ign(fc) + i.v.w); if (n < i.f.x) { discard; }                                          // [0, lo) is kept by the 3D levels
   var u = n; if (i.f.x > 0.0) { u = (n - i.f.x) / (1.0 - i.f.x); } if (u > i.v.z) { discard; } var uu = u; if (i.v.z < 1.0) { uu = u / i.v.z; }      // u, uu: uniform numbers again (the share kept, the share of the dab)
   let toCam = normalize(F.cam.xyz - i.wp); let hc = normalize(vec3f(toCam.x, 0.0, toCam.z));
   if (uu < i.f.y) { let fw = mix(1.0, ${LOD_DAB.w.toFixed(3)}, i.f.w); let mt = ${LOD_DAB.top.toFixed(3)} * i.f.w; let mb = ${LOD_DAB.bottom.toFixed(3)} * i.f.w; if (abs(i.q.x - 0.5) > 0.5 * fw || i.q.y < mb || i.q.y > 1.0 - mt) { discard; }
-    let mm = select(${MATC.TROUSERS}, ${MATC.COAT}, i.q.y > 0.45); let m = resolveMat(mm, i.w);
-    return vec4f(fogged(lit(m.alb, m.rough, m.metal, normalize(hc * 0.7 + vec3f(0.0, 0.7, 0.0)), i.wp, 1.0, 0.8), i.wp), 1.0); }
+    var mm = select(${MATC.TROUSERS}, ${MATC.COAT}, i.q.y > 0.45); if (i.q.y > ${LOD_FAR.head.toFixed(2)}) { mm = ${MATC.HAIR}; } let m = resolveMat(mm, i.w); var tone = ${LOD_FAR.toneBase.toFixed(2)} + ${LOD_FAR.toneSpan.toFixed(2)} * fract(i.v.w * 11.3 + 0.17); if (mm == ${MATC.TROUSERS}) { tone = tone * ${LOD_FAR.legTone.toFixed(2)}; }      // D6: head, coat and legs in three tones, a brightness of its own for every man
+    return vec4f(fogged(lit(m.alb * tone, m.rough, m.metal, normalize(hc * 0.7 + vec3f(0.0, 0.7, 0.0)), i.wp, 1.0, 0.8), i.wp), 1.0); }
   var view = i.v.x; if (i.f.z > 0.0 && fract(ign(vec2f(fc.y, fc.x)) + fract(i.v.w * 7.0 + 0.37)) < i.f.z) { view = (view + 1.0) % 8.0; }
   let px = i32(view) * 48 + clamp(i32(i.q.x * 48.0), 0, 47); let py = clamp(i32((1.0 - i.q.y) * 64.0), 0, 63); let t = textureLoad(impT, vec2<i32>(px, py), i32(i.v.y), 0); let mat = i32(t.r * 255.0 + 0.5); if (mat == 0) { discard; }
   if (((i.w.w >> 16u) & 255u) > 0u && (mat == ${MAT.FLAG_WHITE} || mat == ${MAT.FLAG_RED} || mat == ${MAT.GAP})) { discard; }      // round 11 (DEC-CIN11-2): the cloth of a bearer beyond the figure levels is the far cloth pass's

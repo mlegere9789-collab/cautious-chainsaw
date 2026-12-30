@@ -16,7 +16,7 @@
    "^SStone-"
   ],
   "generator": "tools/bt/build_structures.py",
-  "record_count": 130,
+  "record_count": 137,
   "kind_counts": {
    "barricade": 1,
    "earthwork": 1,
@@ -35,7 +35,7 @@
    "preexisting_wall_or_fence": 13,
    "terrain_excavation": 1,
    "gun_emplacement": 18,
-   "building": 40,
+   "building": 44,
    "bridge": 1,
    "fence_post_and_rail": 2,
    "fence": 10,
@@ -43,7 +43,7 @@
    "fence_virginia_worm": 1,
    "fence_iron_other": 1,
    "stone_wall": 1,
-   "road": 6,
+   "road": 9,
    "avenue_not_in_1863": 1,
    "crop": 1,
    "cemetery": 1,
@@ -655,7 +655,10 @@
     "open gap",
     "whole row is an open gap: No source found for rail breastworks on Cemetery Ridge. Do not animate rail piles as documented. A July 2 evening gap south of the Copse implies no continuous works there"
    ],
-   "schedule_rows": []
+   "schedule_rows": [],
+   "register": [
+    "EG-0078"
+   ]
   },
   {
    "id": "E-18",
@@ -686,7 +689,10 @@
     "open gap",
     "whole row is an open gap: No Confederate works found in the notes for July 2-3"
    ],
-   "schedule_rows": []
+   "schedule_rows": [],
+   "register": [
+    "EG-0079"
+   ]
   },
   {
    "id": "P-01",
@@ -1839,7 +1845,9 @@
    ],
    "conflicts": [],
    "gaps": [],
-   "schedule_rows": []
+   "schedule_rows": [
+    "S-093"
+   ]
   },
   {
    "id": "bld-rr-station",
@@ -2257,7 +2265,9 @@
    ],
    "conflicts": [],
    "gaps": [],
-   "schedule_rows": []
+   "schedule_rows": [
+    "S-092"
+   ]
   },
   {
    "id": "bld-mcmillan-farm",
@@ -2288,7 +2298,9 @@
    ],
    "conflicts": [],
    "gaps": [],
-   "schedule_rows": []
+   "schedule_rows": [
+    "S-096"
+   ]
   },
   {
    "id": "bld-herbst",
@@ -2362,7 +2374,8 @@
     "Orchard position uncertain (west vs east of house on period maps)"
    ],
    "schedule_rows": [
-    "S-079"
+    "S-079",
+    "S-090"
    ]
   },
   {
@@ -2426,7 +2439,9 @@
    ],
    "conflicts": [],
    "gaps": [],
-   "schedule_rows": []
+   "schedule_rows": [
+    "S-095"
+   ]
   },
   {
    "id": "bld-bliss-farm",
@@ -2695,7 +2710,8 @@
    "conflicts": [],
    "gaps": [],
    "schedule_rows": [
-    "S-032"
+    "S-032",
+    "S-099"
    ]
   },
   {
@@ -2726,7 +2742,9 @@
    ],
    "conflicts": [],
    "gaps": [],
-   "schedule_rows": []
+   "schedule_rows": [
+    "S-097"
+   ]
   },
   {
    "id": "bld-snyder-farm",
@@ -2756,7 +2774,9 @@
    ],
    "conflicts": [],
    "gaps": [],
-   "schedule_rows": []
+   "schedule_rows": [
+    "S-098"
+   ]
   },
   {
    "id": "bld-slyder-farm",
@@ -2792,7 +2812,8 @@
    "conflicts": [],
    "gaps": [],
    "schedule_rows": [
-    "S-032"
+    "S-032",
+    "S-091"
    ]
   },
   {
@@ -2926,7 +2947,9 @@
    ],
    "conflicts": [],
    "gaps": [],
-   "schedule_rows": []
+   "schedule_rows": [
+    "S-089"
+   ]
   },
   {
    "id": "bld-biggs-house",
@@ -3130,7 +3153,10 @@
     "Building data: open gap",
     "open gap"
    ],
-   "schedule_rows": []
+   "schedule_rows": [],
+   "register": [
+    "EG-D16-11"
+   ]
   },
   {
    "id": "bld-daniel-lady-farm",
@@ -3209,7 +3235,12 @@
     "No source retrieved",
     "open gap"
    ],
-   "schedule_rows": []
+   "schedule_rows": [
+    "S-094"
+   ],
+   "register": [
+    "EG-D16-11"
+   ]
   },
   {
    "id": "FEN-emmitsburg-road",
@@ -3898,7 +3929,9 @@
    ],
    "conflicts": [],
    "gaps": [],
-   "schedule_rows": []
+   "schedule_rows": [
+    "S-104"
+   ]
   },
   {
    "id": "RD-turnpikes",
@@ -3924,7 +3957,9 @@
     "Surface, width, grade"
    ],
    "parts": [],
-   "schedule_rows": []
+   "schedule_rows": [
+    "S-109"
+   ]
   },
   {
    "id": "RD-baltimore-pike",
@@ -3948,7 +3983,9 @@
     "1863 surface not stated"
    ],
    "parts": [],
-   "schedule_rows": []
+   "schedule_rows": [
+    "S-105"
+   ]
   },
   {
    "id": "RD-taneytown-road",
@@ -3977,7 +4014,9 @@
      "part": "rock_creek_covered_bridge_horners_mill"
     }
    ],
-   "schedule_rows": []
+   "schedule_rows": [
+    "S-107"
+   ]
   },
   {
    "id": "RD-wheatfield-road",
@@ -4001,7 +4040,9 @@
     "Width"
    ],
    "parts": [],
-   "schedule_rows": []
+   "schedule_rows": [
+    "S-108"
+   ]
   },
   {
    "id": "RD-chambersburg-pike",
@@ -4025,7 +4066,9 @@
     "Surface, width"
    ],
    "parts": [],
-   "schedule_rows": []
+   "schedule_rows": [
+    "S-106"
+   ]
   },
   {
    "id": "RD-avenues",
@@ -4433,6 +4476,267 @@
    ],
    "tier_note": "a stub named by schedule row(s) S-088, not a B.8.2 structure: it cites no source of its own, so it is marked inferred, never documented; the tier and the source keys of each state are on the schedule row (state_schedule.json)",
    "reasoning": "the object exists in this record only because the plan's schedule row(s) S-088 name it as the object of a state change; nothing else is known of it here"
+  },
+  {
+   "id": "bld-dobbin-house",
+   "section": "CIN16-R16-3",
+   "kind": "building",
+   "name": "Dobbin House",
+   "location": "89 Steinwehr Avenue (Emmitsburg Road)",
+   "preexisting": true,
+   "description": "Stone house built 1776 by the Rev. Alexander Dobbin (NPS Cultural Landscape Report for Gettysburg National Cemetery; Gettysburg Design Guide)",
+   "role_in_battle": null,
+   "state_and_damage_printed": "not printed in B.8.2 or B.8.4 (the record is new in R16-3); see the schedule row S-100",
+   "what_survives": "Survives (altered: the drawn outline is the 2013 roof)",
+   "dimensions": null,
+   "parse_status": "parsed",
+   "built": "1776",
+   "parts": [],
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3, DEC-CIN16-SCHED-1)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred: new record written from the quoted sources of schedule row S-100",
+   "claim_support_verified": false,
+   "source_keys": [
+    "NPS-CLR-CEMETERY",
+    "NPS-DESIGN-GUIDE"
+   ],
+   "conflicts": [],
+   "gaps": [
+    "surface and width not stated"
+   ],
+   "schedule_rows": [
+    "S-100"
+   ],
+   "evidence_ids": [
+    "DOBBIN-CLR-CEM",
+    "DOBBIN-DESIGN-GUIDE"
+   ]
+  },
+  {
+   "id": "bld-garlach-house",
+   "section": "CIN16-R16-3",
+   "kind": "building",
+   "name": "Garlach house",
+   "location": "Baltimore Street, foot of Baltimore Hill",
+   "preexisting": true,
+   "description": "Home of Henry Garlach, cabinetmaker; General Schimmelpfennig hid in its yard on 1-4 July 1863 (Miller 1909). No built year found.",
+   "role_in_battle": "Hiding place of General Schimmelpfennig",
+   "state_and_damage_printed": "not printed in B.8.2 or B.8.4 (the record is new in R16-3); see the schedule row S-101",
+   "what_survives": "Survives (the drawn outline is the 2023 building outline)",
+   "dimensions": null,
+   "parse_status": "parsed",
+   "built": null,
+   "parts": [],
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3, DEC-CIN16-SCHED-1)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred: new record written from the quoted sources of schedule row S-101",
+   "claim_support_verified": false,
+   "source_keys": [
+    "MILLER-1909"
+   ],
+   "conflicts": [],
+   "gaps": [
+    "no built year found"
+   ],
+   "schedule_rows": [
+    "S-101"
+   ],
+   "evidence_ids": [
+    "GARLACH-MILLER-1909"
+   ]
+  },
+  {
+   "id": "bld-sheads-house",
+   "section": "CIN16-R16-3",
+   "kind": "building",
+   "name": "Sheads house",
+   "location": "Buford Avenue (Chambersburg Pike), Seminary Ridge",
+   "preexisting": true,
+   "description": "House of the Sheads family beside the Lutheran Theological Seminary; shown in a Waud drawing of 1 July 1863 (NPS CLR First Day 2021, fig. 1.38). Built year not established (the registry's 1862 is from Wikipedia, not used).",
+   "role_in_battle": null,
+   "state_and_damage_printed": "not printed in B.8.2 or B.8.4 (the record is new in R16-3); see the schedule row S-102",
+   "what_survives": "Survives (altered: the drawn outline is the 2013 roof)",
+   "dimensions": null,
+   "parse_status": "parsed",
+   "built": null,
+   "parts": [],
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3, DEC-CIN16-SCHED-1)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred: new record written from the quoted sources of schedule row S-102",
+   "claim_support_verified": false,
+   "source_keys": [
+    "NPS-CLR-1STDAY"
+   ],
+   "conflicts": [],
+   "gaps": [
+    "no built year found"
+   ],
+   "schedule_rows": [
+    "S-102"
+   ],
+   "evidence_ids": [
+    "SHEADS-CLR-WAUD"
+   ]
+  },
+  {
+   "id": "bld-mcallister-mill",
+   "section": "CIN16-R16-3",
+   "kind": "building",
+   "name": "McAllister's Mill complex",
+   "location": "Rock Creek, north of the Baltimore Pike",
+   "preexisting": true,
+   "description": "Grist and saw mills with two dams on Rock Creek (NPS Record of Treatment 2018, Ponds and Dams; Tilberg 1939). The individual buildings are not located.",
+   "role_in_battle": "Dams influenced the Union line on 2 July",
+   "state_and_damage_printed": "not printed in B.8.2 or B.8.4 (the record is new in R16-3); see the schedule row S-103",
+   "what_survives": "Not stated (the dam broke in 1877)",
+   "dimensions": null,
+   "parse_status": "parsed",
+   "built": null,
+   "parts": [],
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3, DEC-CIN16-SCHED-1)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred: new record written from the quoted sources of schedule row S-103",
+   "claim_support_verified": false,
+   "source_keys": [
+    "NPS-CLR-ROT-V1",
+    "NPS-ROCK-CREEK"
+   ],
+   "conflicts": [],
+   "gaps": [
+    "no built year found"
+   ],
+   "schedule_rows": [
+    "S-103"
+   ],
+   "evidence_ids": [
+    "MCALLISTER-ROT1-A",
+    "MCALLISTER-ROT1-B",
+    "MCALLISTER-TILBERG-1939"
+   ]
+  },
+  {
+   "id": "RD-emmitsburg-road",
+   "section": "CIN16-R16-3",
+   "kind": "road",
+   "name": "Emmitsburg Road",
+   "location": null,
+   "preexisting": true,
+   "exists_in_1863": true,
+   "description": "County road from Gettysburg to Emmitsburg (named in OR27-1-R006 p. 131; the Dobbin house of 1776 stood on it, NPS CLR Gettysburg National Cemetery)",
+   "role_in_battle": null,
+   "state_and_damage_printed": "not printed in B.8.2 or B.8.4 (the record is new in R16-3); see the schedule row S-110",
+   "what_survives": null,
+   "dimensions": null,
+   "parse_status": "parsed",
+   "parts": [],
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3, DEC-CIN16-SCHED-1)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred: new record written from the quoted sources of schedule row S-110",
+   "claim_support_verified": false,
+   "source_keys": [
+    "OR27-1",
+    "NPS-CLR-CEMETERY"
+   ],
+   "conflicts": [],
+   "gaps": [
+    "surface, width and grade not stated"
+   ],
+   "schedule_rows": [
+    "S-110"
+   ],
+   "evidence_ids": [
+    "R-EMMITSBURG-R006",
+    "DOBBIN-CLR-CEM"
+   ]
+  },
+  {
+   "id": "RD-harrisburg-road",
+   "section": "CIN16-R16-3",
+   "kind": "road",
+   "name": "Harrisburg Road",
+   "location": null,
+   "preexisting": true,
+   "exists_in_1863": true,
+   "description": "County road north-east of the borough (named in OR27-1-R006 p. 115)",
+   "role_in_battle": null,
+   "state_and_damage_printed": "not printed in B.8.2 or B.8.4 (the record is new in R16-3); see the schedule row S-111",
+   "what_survives": null,
+   "dimensions": null,
+   "parse_status": "parsed",
+   "parts": [],
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3, DEC-CIN16-SCHED-1)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred: new record written from the quoted sources of schedule row S-111",
+   "claim_support_verified": false,
+   "source_keys": [
+    "OR27-1"
+   ],
+   "conflicts": [],
+   "gaps": [
+    "surface, width and grade not stated"
+   ],
+   "schedule_rows": [
+    "S-111"
+   ],
+   "evidence_ids": [
+    "R-HARRISBURG-R006"
+   ]
+  },
+  {
+   "id": "RD-york-pike",
+   "section": "CIN16-R16-3",
+   "kind": "road",
+   "name": "York Pike",
+   "location": null,
+   "preexisting": true,
+   "exists_in_1863": true,
+   "description": "Turnpike from Gettysburg to York: organized 1804, completed 15 December 1819 (History of Cumberland and Adams Counties 1886); named in OR27-1-R264 p. 748",
+   "role_in_battle": null,
+   "state_and_damage_printed": "not printed in B.8.2 or B.8.4 (the record is new in R16-3); see the schedule row S-112",
+   "what_survives": null,
+   "dimensions": null,
+   "parse_status": "parsed",
+   "parts": [],
+   "tier": "inferred",
+   "tier_printed": "inferred (Cinema round 16, R16-3, DEC-CIN16-SCHED-1)",
+   "tier_mixed": false,
+   "weak_source": false,
+   "weak_keys": [],
+   "tier_reason": "inferred: new record written from the quoted sources of schedule row S-112",
+   "claim_support_verified": false,
+   "source_keys": [
+    "OR27-1",
+    "HISTORY-ADAMS-1886"
+   ],
+   "conflicts": [],
+   "gaps": [
+    "surface, width and grade not stated"
+   ],
+   "schedule_rows": [
+    "S-112"
+   ],
+   "evidence_ids": [
+    "R-YORK-R264",
+    "R-YORK-HIST-1886"
+   ]
   }
  ]
 }

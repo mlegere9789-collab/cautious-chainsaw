@@ -397,6 +397,15 @@ class Manifests:
         for a, d in sorted(aliases.items()):
             if d.get('target') in self.fields:
                 self._add(a, self.origin[d['target']], dict(self.fields[d['target']]), soft=True)
+        try:                                           # relations between sources, read from the held texts (lib/source_relations.json, written by tools/bt/source_relations_scan.py): applied to a source that already
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'source_relations.json'), encoding='utf-8') as fh:     # resolves and has no relation recorded; a source that does not resolve gets none
+                relations = (json.load(fh).get('relations') or {})
+        except (OSError, ValueError):
+            relations = {}
+        for k, d in sorted(relations.items()):
+            f = self.fields.get(k)
+            if f is not None and f.get('independent_of') is None and f.get('derived_from') is None and ('independent_of' in d or 'derived_from' in d):
+                self.fields[k] = dict(f, independent_of=d.get('independent_of'), derived_from=d.get('derived_from'))
         rp = os.path.join(env.gov, 'register_index.json')
         try:
             for e in rec.read_json(rp, 'register index'):

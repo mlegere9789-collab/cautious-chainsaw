@@ -10,6 +10,8 @@ import { build } from '../../../../tools/bt/build_conflict_defaults.mjs';
 const J = f => JSON.parse(fs.readFileSync(path.join(BT, f), 'utf8'));
 const SRC = J('GOVERNANCE/decisions/conflict_defaults.json'), conf = await loadConflicts(), reg = conf.filter(c => c.kind === 'register');
 const norm = s => String(s).toLowerCase().replace(/[^a-z0-9:]+/g, ' ').trim();
+// round 16 (DEC-CIN16-ENGINE-1): the two road conflicts (CF-ROAD-*) are conflicts of the product with a delegated starting view and no value in the plan: the 47 register conflicts are counted as before, the road conflicts beside them
+const roads = conf.filter(c => c.kind === 'road'), ROADS = roads.length;
 
 test('the shipped defaults file is the delegated decision file, built (no hand edit)', () => {
   assert.deepEqual(J('app/data/conflict-defaults.json'), build(SRC));
@@ -33,13 +35,13 @@ test('every other value stays selectable: the plan\'s value, each printed value,
   }
 });
 test('the theatre opens on the delegated defaults, not on the PDF values', () => {
-  const sc = DEFAULT_SCENARIO(conf); assert.deepEqual(sc.choices, defaultChoices(conf)); assert.equal(Object.keys(sc.choices).length, 47); assert.ok(Object.values(sc.choices).every(v => v === DELEGATED_KEY));
+  const sc = DEFAULT_SCENARIO(conf); assert.deepEqual(sc.choices, defaultChoices(conf)); assert.equal(Object.keys(sc.choices).length, 47 + ROADS); assert.equal(ROADS, 2); assert.ok(Object.values(sc.choices).every(v => v === DELEGATED_KEY));
   assert.ok(scenarioIsDefault(sc, conf)); assert.match(scenarioLabel(sc, conf), /Delegated defaults \(reversible by the owner\)/); assert.equal(scenarioKind(sc, conf).kind, 'delegated');
   for (const c of conf.filter(c => c.kind === 'weather')) assert.equal(currentKey(sc, c), PDF_KEY, 'weather conflicts have no delegated default and stay as printed');
 });
 test('the control "switch to the PDF\'s recommended value" sets all 47 and the switch back restores the defaults; one choice is a custom view', () => {
   const sc = DEFAULT_SCENARIO(conf); switchToPdf(sc, conf);
-  assert.deepEqual(sc.choices, pdfChoices(conf)); assert.equal(Object.keys(sc.choices).length, 47); assert.ok(Object.values(sc.choices).every(v => v === PDF_KEY)); assert.equal(scenarioKind(sc, conf).kind, 'pdf'); assert.match(scenarioLabel(sc, conf), /PDF recommended values/); assert.equal(sc.id, 'pdf-recommended');
+  assert.deepEqual(sc.choices, pdfChoices(conf)); assert.equal(Object.keys(sc.choices).length, 47 + ROADS); assert.ok(reg.every(c => sc.choices[c.id] === PDF_KEY)); assert.ok(roads.every(c => sc.choices[c.id] === DELEGATED_KEY), 'the plan prints no road: a road conflict stays on its starting view when the plan\'s values are asked for'); assert.equal(scenarioKind(sc, conf).kind, 'pdf'); assert.match(scenarioLabel(sc, conf), /PDF recommended values/); assert.equal(sc.id, 'pdf-recommended');
   resetToDelegated(sc, conf); assert.ok(scenarioIsDefault(sc, conf)); assert.equal(sc.id, 'delegated-defaults');
   const c4 = conf.find(c => c.id === 'C-004'); setChoice(sc, conf, c4, 'v0'); assert.equal(sc.choices['C-004'], 'v0'); assert.deepEqual(scenarioKind(sc, conf), { kind: 'custom', dDiff: 1, pDiff: 47 }); assert.match(scenarioLabel(sc, conf), /Custom: 1 choice differs/);
   setChoice(sc, conf, c4, PDF_KEY); assert.equal(sc.choices['C-004'], PDF_KEY, 'the plan\'s value is stored explicitly');
@@ -48,7 +50,7 @@ test('the control "switch to the PDF\'s recommended value" sets all 47 and the s
 test('without the defaults file the view falls back to the plan\'s values and says so', async () => {
   const keep = globalThis.fetch; globalThis.fetch = async (u, ...a) => /conflict-defaults\.json/.test(String(u)) ? { ok: false, status: 404, json: async () => ({}) } : keep(u, ...a);
   const w = console.warn; console.warn = () => {};
-  try { const c2 = await loadConflicts(); assert.ok(c2.every(c => !c.delegated)); const sc = DEFAULT_SCENARIO(c2); assert.deepEqual(sc.choices, {}); assert.equal(scenarioLabel(sc, c2), 'PDF recommended, pending owner'); } finally { globalThis.fetch = keep; console.warn = w; }
+  try { const c2 = await loadConflicts(); assert.ok(c2.filter(c => c.kind !== 'road').every(c => !c.delegated)); assert.ok(c2.filter(c => c.kind === 'road').every(c => c.delegated), 'a road conflict has its own starting view whether or not the defaults file is there'); const sc = DEFAULT_SCENARIO(c2); assert.deepEqual(sc.choices, {}); assert.equal(scenarioLabel(sc, c2), 'PDF recommended, pending owner'); } finally { globalThis.fetch = keep; console.warn = w; }
 });
 test('the delegated option text carries the time the default names (it drives the arrival of the linked units)', () => {
   const t = id => conf.find(c => c.id === id).options[0].text;

@@ -6,7 +6,7 @@
 import { APRON_NOTICE } from './apron.mjs';
 import { VegModel, stateAt, checkVegetation, scenarioOption, isoMin, minToIso, TIERS, weakest, SEASON_SPLIT, sceneMinute } from './model.mjs';
 import { buildDecals, buildTrees, LAYER } from './mesh.mjs';
-import { buildCoverage } from './coverage.mjs';
+import { buildCoverage, buildGroundIds } from './coverage.mjs';
 import { VegGL } from './gl.mjs';
 import { makeGrid, rasterMask, VisitPlanner, stageProvider } from './plan.mjs';
 import { SHELL } from './shell.mjs';
@@ -47,7 +47,8 @@ export async function init(ctx) {
     s.underKey = scenarioOption(model, effChoices(s), 'CF-VEG-UNDER'); addWitnessTrees(s, trees, model, project);
     s.build = { decalMs: 0, ms: Math.round(performance.now() - t0), decalTriangles: decals.triangles, trees: trees.n, notClean: decals.notClean };
     let coverage = null; try { coverage = buildCoverage(model, project, ground); } catch (e) { console.warn('vegetation: no feather', e); }      // round 10 (DEC-CIN10-7): the feather of the ground cover's edge: a presentation aid, a raster of the outlines (coverage.mjs)
-    s.gl = new VegGL(ctx.host, model, decals, trees, { ground, shell: wantShell(), coverage }); s.trees = trees;
+    let groundIds = null; try { groundIds = buildGroundIds(model, project, ground); } catch (e) { console.warn('vegetation: no seam blend', e); }      // software-GL review 2026-12-24, D4: which ground is on top at each cell, for the blend at the seam of two grounds (coverage.mjs)
+    s.gl = new VegGL(ctx.host, model, decals, trees, { ground, shell: wantShell(), coverage, groundIds }); s.trees = trees;
     s.hook = ctx.host.addSceneHook({ scene: (gl, R) => { if (S && S.on && S.cam) S.gl.scene(gl, R, S.cam, S.t); }, shadow: (gl, c, R) => { if (S && S.on && S.cam) S.gl.shadow(gl, c, R, S.cam); } });
     startPlanner(s);
     s.status = 'drawn on WebGL2';
@@ -221,7 +222,7 @@ function renderPanel(box, th, sc) {
     <label class="check"><input type="checkbox" id="veg-trees" ${s.gl && s.gl.on.trees ? 'checked' : ''}> Show the trees</label>
     <label class="check"><input type="checkbox" id="veg-tiers" ${s.gl && s.gl.on.overlay ? 'checked' : ''}> Show the tier on the ground (hatching and tint)</label>
     ${s.shellToggle ? `<label class="check"><input type="checkbox" id="veg-crop" ${s.gl && s.gl.on.shell ? 'checked' : ''}> Show standing crops near the camera (stacked layers, within ${SHELL.range} m: a stand-in for single plants; their height, stage, colour, cut, trampling and flattening are the state of the data)</label>${s.gl && s.gl.shellWhy ? `<p class="mini">The standing crop is not drawn on this graphics driver: ${esc(s.gl.shellWhy)}</p>` : ''}` : ''}
-    <label class="check"><input type="checkbox" id="veg-feather" ${!s.gl || s.gl.on.feather !== false ? 'checked' : ''}> Feather the edge of the ground cover about 10 m inside each outline (a presentation aid, plausible-procedural: the outlines, colours and states of the fields and woodlot floors are the data's and no area is added; the tier overlay draws them exactly)</label>
+    <label class="check"><input type="checkbox" id="veg-feather" ${!s.gl || s.gl.on.feather !== false ? 'checked' : ''}> Feather the edge of the ground cover about 10 m inside each outline, and blend the colour of two grounds that meet over about 8 m on each side of their line (a presentation aid, plausible-procedural: the outlines, colours and states of the fields and woodlot floors are the data's and no area is added; the tier overlay draws them exactly)</label>
     <label class="check"><input type="checkbox" id="veg-apron" ${!s.gl || s.gl.on.apron !== false ? 'checked' : ''}> ${esc(APRON_NOTICE)}</label>
     <label class="check"><input type="checkbox" id="veg-reveal" ${(s.reveal == null ? true : s.reveal) ? 'checked' : ''}> Thin the crowns where the camera looks down at a wood, so that the men under them show (a presentation aid, on by default in every view and acting only where men stand under the thinned crowns: the trees are not moved, removed or counted out, trunks and shadows stay)</label>
     <label class="check"><input type="checkbox" id="veg-visit" ${s.gl && s.gl.on.visit ? 'checked' : ''}> Trample the fields where the troops the theatre draws walked (the events of the record trample them in any case)</label>

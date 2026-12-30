@@ -73,7 +73,11 @@ The sim event cache replays these. Event types:
 All events also carry `tier` and `sources`. Activities and what the renderer shows:
 
 `march`, `double_quick`, `halt`, `stand`, `rest`, `fire`, `serve_guns` (battery crews), `gallop`, `build_works`, `camp`.
+
+An `activity` event of `serve_guns` that comes from a fire window which names its pieces (DEC-CIN16-VISUAL-14, `data/gun-fire-record.json` `play_pieces`) also carries `pieces: { k: [piece numbers] | null (every piece present), n, of, stand_in, tier, basis }`: the pieces in `k` serve, the others of the battery stand (the stage and the crowd driver read it; `history/fire-windows.mjs piecesOf`); `stand_in: true` marks a choice of pieces the report does not make (plausible-procedural). The event after it (`stand`) carries none.
 (`contract.mjs: ACTIVITIES` maps each to a clip for foot and mounted figures.)
+
+A battery that has a documented total of rounds (`rounds_documented`) and one or more played fire windows spends it by window (DEC-CIN16-VISUAL-15 and -16; `src/crowd/round-spread.mjs`, `CrowdAnim._windowShares`): a window whose report prints its rounds (`rounds_printed`) gets exactly those (tier documented); every other window gets a share of the rest in proportion to its minutes (whole rounds, largest remainder; tier **inferred**, said in the plan's `stockBasis`); a piece fires in a window no more than the window's share divided by the pieces that play in it, and the battery's total and the 448-round piece allowance stay the outer bounds. A battery without a documented total is not allocated anything (no number is invented): the old cap stands.
 
 ## 4. Kit manifests &mdash; `kit(unitId, t) -> Manifest`
 
