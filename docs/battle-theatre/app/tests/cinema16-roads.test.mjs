@@ -29,8 +29,8 @@ test('the 17 units of Johnson\'s division are drawn on the Chambersburg Pike by 
   for (const id of ids) assert.equal(SA.leaves[id].road, 'Chambersburg Pike', id);
 });
 
-test('the First Cavalry Division has the road and no place: the eight units stay open with sibling_road_no_day_position (R16-5 gives them places)', () => {
-  for (const id of FIRST_CAV) { assert.equal(SA.leaves[id].status, 'open', id); assert.equal(SA.leaves[id].code, 'sibling_road_no_day_position', id); }
+test('the First Cavalry Division has a road of its own (round 17, DEC-RECON-ARRIVALS-1: Bachelder 1904 p. 9, a second-read ledger row): the eight units are no longer open leaves of the sibling rule', () => {
+  for (const id of FIRST_CAV) assert.equal(SA.leaves[id], undefined, id);      // round 16: they stayed open with sibling_road_no_day_position (a modelled road and no place)
 });
 
 test('approach record ids are unique across sibling-approach.json and reconstructions.json (the reconstruction builder numbers after the highest sibling id)', () => {
@@ -68,6 +68,7 @@ test('the rule patch is HARDENED (DEC-CIN16-ENGINE-1): one documented record und
   const jr = run(REV); assert.equal([...jr.verdict].filter(([id, v]) => id.startsWith('cs-2c-johnson-') && v.status === 'sibling').length, 17); assert.equal(jr.verdict.get('cs-2c-johnson-steuart-1nc').scope, 'cs-2c-johnson');
   // the First Cavalry Division keeps its modelled road through the named corroboration (the division's own reports: both brigades "via Emmitsburg"): without it the single record of Merritt's brigade would not draw them
   assert.ok(REV.nearest_formation_corroborated && REV.nearest_formation_corroborated['us-cav-1d']);
-  const nc = run({ ...REV, nearest_formation_corroborated: {} }); for (const id of FIRST_CAV) assert.equal(nc.verdict.get(id).code, 'siblings_disagree', id + ' without the corroboration');
-  const wc = run(REV); for (const id of FIRST_CAV) assert.equal(wc.verdict.get(id).code, 'sibling_road_no_day_position', id + ' with it');
+  // round 17 (DEC-RECON-ARRIVALS-1): the eight units now have a documented road of their own (Bachelder 1904, inferred), so the rule no longer has a verdict for them, with or without the corroboration
+  const nc = run({ ...REV, nearest_formation_corroborated: {} }); for (const id of FIRST_CAV) assert.equal(nc.verdict.has(id), false, id + ' without the corroboration');
+  const wc = run(REV); for (const id of FIRST_CAV) assert.equal(wc.verdict.has(id), false, id + ' with it');
 });

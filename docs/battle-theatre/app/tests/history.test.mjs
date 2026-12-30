@@ -304,7 +304,10 @@ test('approaches: every drawn unit takes the nearest printed road of its own lin
   }
   assert.ok(inf >= 30 && proc >= 30 && mod >= 30, `${inf} inferred, ${proc} plausible-procedural (corps-level road), ${mod} modelled`); assert.equal(conf, 1, 'Jones\' battalion is the one drawn unit whose road is a road conflict (the two reserve battalions have no place)');
   // an approach whose road never enters the loaded ground gives no entry and says why on the card (AP-07)
-  const u = L.units.find(x => x.id === 'us-3c-2d-carr-1ma'); assert.equal(u.drawn, false); assert.match(u.render.reason, /Black Horse Tavern Road.*does not cross into the loaded ground/);
+  // round 17 (DEC-RECON-ARRIVALS-1): the Second Division's own report prints the road it finally reached (POS-B-us-3c-2d-carr-R17-01 and -brewster-R17-01, nearer than the division's AP-07), so Carr's regiments are drawn on the Emmitsburg Road;
+  // AP-07 itself (the PDF ledger's Black Horse Tavern Road for the division) stays in the data, outside the loaded ground, and is not used by any unit
+  const u = L.units.find(x => x.id === 'us-3c-2d-carr-1ma'); assert.equal(u.drawn, true); assert.equal(u.approach.road, 'Emmitsburg Road'); assert.equal(u.approach.owner, 'us-3c-2d-carr'); assert.equal(u.approach.tier, 'inferred');
+  assert.ok(L.units.every(x => !x.drawn || !x.approach || x.approach.road !== 'Black Horse Tavern Road'), 'no unit takes the road that does not cross the ground');
   // column order is roster (ledger) order within one road
   const col = L.units.filter(x => x.drawn && x.approach.id === 'AP-01'); assert.deepEqual(col.map(x => x.approach.column.index), col.map((_, i) => i + 1)); assert.deepEqual(col.map(x => x.id), L.units.filter(x => col.includes(x)).map(x => x.id));
 });
@@ -346,7 +349,7 @@ test('activities and departures exist only where a clause prints them: every bui
 });
 
 test('what is drawn: only units with a printed road of approach; every drawn unit has an entry, every other leaf says why not; counts add up', () => {
-  const c = L.counts; assert.equal(c.total, 726); assert.equal(c.moving + c.edge_only + c.not_drawn + c.aggregate + c.not_on_field, 726); assert.ok(c.moving > 0 && c.edge_only > 0 && c.not_drawn > 70);   // round 16: 76 with the reconstructions (93 before Johnson's division was drawn)
+  const c = L.counts; assert.equal(c.total, 726); assert.equal(c.moving + c.edge_only + c.not_drawn + c.aggregate + c.not_on_field, 726); assert.ok(c.moving > 0 && c.edge_only > 0 && c.not_drawn > 40);   // round 17: 45 (76 after round 16's reconstructions, 93 before Johnson's division was drawn): the Eleventh Corps' Third Division, Devin's and Gamble's brigades and the Third Corps' Second Division have roads (DEC-RECON-ARRIVALS-1)
   const { arrivals } = L.both({}), A = new Map(arrivals.map(a => [a.unit, a]));
   for (const u of L.units) {
     if (u.drawn) { assert.ok(A.get(u.id).entry, `${u.id}: drawn without an entry`); assert.ok(u.strength.drawn > 0); assert.equal(u.tier, 'plausible-procedural'); }

@@ -16,6 +16,7 @@ import { isoToMin } from '../src/clock.mjs';
 
 const ROOT = path.resolve(BT, '../..'), rawFull = loadRawFromDisk({ reconstructions: false }), docAll = rawFull.placementClaims, dispAll = rawFull.claimDispositions,
   raw = { ...rawFull, siblingApproach: null, placementClaims: withoutV8(docAll) }, TM = terrainMeta(),   // this file tests the claims pipeline in its state before the sibling records of v6 (tests/sibling.test.mjs tests those) and before ledger E (v8: tests/ledgerE.test.mjs tests that)
+  R17 = new Set(docAll.approach.filter(a => a.added_in === 'round 17').map(a => a.id)),      // round 17 (DEC-RECON-ARRIVALS-1): the approach records of the second-read rows; this file tests the pipeline before them (tests/ledgerE.test.mjs and tests/arrivals-recon.test.mjs test them)
   doc = raw.placementClaims, disp = { ...dispAll, rows: dispAll.rows.filter(r => r[1] !== 'E' && r[4] !== 'used_absence') };
 const helpers = { civilDawn: m => m + 4 * 60 + 3 };
 const L = createRealHistory({ raw, T: TM, helpers }), L0 = createRealHistory({ raw: { ...raw, placementClaims: null }, T: TM, helpers });
@@ -129,7 +130,7 @@ test('every claim read has exactly one disposition and a reason; the counts add 
   const D = ['unresolved', 'used_approach', 'used_approach_support', 'used_stop', 'used_stop_support', 'used_departure', 'transcribed_inert', 'transcribed_not_applied'];
   let used = 0; for (const r of disp.rows) {
     assert.ok(D.includes(r[4]), `${r[0]}: ${r[4]}`);
-    if (r[4] === 'unresolved') { assert.ok(r[5], `${r[0]}: a reason code`); assert.ok(r[6] && r[6].length >= 8, `${r[0]}: a reason`); } else { used++; assert.ok(r[7], `${r[0]}: names its entry`); assert.ok(ents.some(e => e.id === r[7]) || r[4].endsWith('support'), `${r[0]} → ${r[7]}`); }
+    if (r[4] === 'unresolved') { assert.ok(r[5], `${r[0]}: a reason code`); assert.ok(r[6] && r[6].length >= 8, `${r[0]}: a reason`); } else { used++; assert.ok(r[7], `${r[0]}: names its entry`); assert.ok(ents.some(e => e.id === r[7]) || r[4].endsWith('support') || R17.has(r[7]), `${r[0]} → ${r[7]}`);   /* R17: a claim used by a round-17 record, which this v4 state does not hold */ }
   }
   assert.equal(used + disp.rows.filter(r => r[4] === 'unresolved').length, disp.rows.length);
   for (const e of ents) assert.ok(disp.rows.some(r => r[0] === e.claim && /^(used|transcribed)/.test(r[4])), `${e.id}: its claim is marked used`);

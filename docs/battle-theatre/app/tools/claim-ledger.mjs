@@ -42,6 +42,7 @@ export function unusable(c) {
 export function sourceOf(c) {
   const s = c.source || {};
   if (s.report_id || s.record_id) return { kind: 'or27', id: s.report_id || s.record_id };
+  if (s.source_kind === 'book') return { kind: 'book', id: s.source_id, volume: null, work: s.work || null, cite: s.cite || null };      // round 17 (DEC-RECON-ARRIVALS-1): a printed book that is neither an OR27 report nor a state regimental volume (Howard 1907, Bachelder 1904)
   if (s.section) return { kind: 'statevol', id: s.section, volume: s.volume || null, work: s.work || null, cite: s.cite || null };
   return { kind: 'unknown', id: null };
 }
@@ -50,7 +51,7 @@ const words = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 export function digest(c) {
   const s = c.source || {}, w = c.when || {}, p = c.place || {};
   return { id: c.claim_id, ledger: c.ledger, unit: c.unit_id, kind: c.kind, tier: c.tier, fidelity: c.fidelity_check, verified: c.claim_support_verified === true,
-    report: sourceOf(c).id, ...(sourceOf(c).kind === 'statevol' ? { source_kind: 'statevol', volume: sourceOf(c).volume, work: sourceOf(c).work, cite: sourceOf(c).cite } : {}), author: s.author || null, page: s.printed_page ?? null, interpolated: !!s.interpolated, quote: s.quote || '', quote_words: words(s.quote),
+    report: sourceOf(c).id, ...(['statevol', 'book'].includes(sourceOf(c).kind) ? { source_kind: sourceOf(c).kind, volume: sourceOf(c).volume, work: sourceOf(c).work, cite: sourceOf(c).cite } : {}), author: s.author || null, page: s.printed_page ?? null, interpolated: !!s.interpolated, quote: s.quote || '', quote_words: words(s.quote),
     when: { printed: w.printed ?? null, date: w.date ?? null, t_iso: w.t_iso ?? null, approx: !!w.approx }, place: { printed: p.printed ?? null, gazetteer_ref: p.gazetteer_ref ?? null, direction_or_road: p.direction_or_road ?? null },
     conflicts_with: c.conflicts_with || [], ocr_uncertain: !!c.ocr_uncertain, activity: c.activity || '' };
 }
@@ -61,6 +62,6 @@ export { printedClocks, clockAgrees, printedPeriod, PERIOD_CLOCK } from '../src/
 // ---- the state of data/placement-claims.json before ledger E (history layer v7 and earlier): no v8 approach record, no stop or departure read from a state regimental volume, no documented absence.
 // The tests of the older layers run on it, so that each layer is tested in the state it was written for; tests/ledgerE.test.mjs tests what v8 adds.
 export function withoutV8(doc) {
-  const v8 = e => e.added_in === 'v8' || e.ledger === 'E';
+  const v8 = e => e.added_in === 'v8' || e.added_in === 'round 17' || e.ledger === 'E';      // round 17 (DEC-RECON-ARRIVALS-1): the approach records read from the second-read rows of the routes bundle and the Humphreys brigade rows are later than v8 too
   return { ...doc, approach: (doc.approach || []).filter(a => !v8(a)), positions: (doc.positions || []).filter(p => !v8(p)), departures: (doc.departures || []).filter(d => !v8(d)), documented_absent: [] };
 }

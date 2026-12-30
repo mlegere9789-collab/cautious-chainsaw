@@ -95,7 +95,7 @@ export function buildClaims({ raw = { ...loadRawFromDisk(), siblingApproach: nul
     if (!PHRASE_FIELDS.includes(e.phrase_in)) { errors.push(`${what} ${e.claim}: phrase_in must be one of ${PHRASE_FIELDS.join(', ')}`); return false; }
     if (e.phrase_in === 'record') {
       const v = verified.get(e.claim + '|' + e.phrase), src = sourceOf(c), rid = src.kind === 'or27' ? src.id : null;
-      if (src.kind !== 'or27') { errors.push(`${what} ${e.claim}: a 'record' phrase is checked against an OR27 record; this claim cites ${src.kind === 'statevol' ? 'a state regimental volume (' + src.id + ')' : 'no record'}: use quote, place.printed or direction_or_road`); return false; }
+      if (src.kind !== 'or27') { errors.push(`${what} ${e.claim}: a 'record' phrase is checked against an OR27 record; this claim cites ${src.kind === 'statevol' ? 'a state regimental volume (' + src.id + ')' : src.kind === 'book' ? 'a book (' + src.id + ')' : 'no record'}: use quote, place.printed or direction_or_road`); return false; }
       if (!v || !v.found || v.record !== rid) { errors.push(`${what} ${e.claim}: the phrase “${e.phrase}” is not confirmed in record ${rid} (run tools/verify_claim_phrases.py)`); return false; }
       return true;
     }
@@ -335,7 +335,7 @@ export function buildClaims({ raw = { ...loadRawFromDisk(), siblingApproach: nul
     layer = null;
   }
   // the page and the words of each reading, for the picker of the product (data.mjs reads them) and the card: written from the claims and the approach records, re-derived and compared by tests/cinema16-road-conflicts.test.mjs
-  const srcOf = c => (c.source_kind === 'statevol' ? `state regimental volume ${c.work || c.volume}, section ${c.report}` : `OR27 report ${c.report}`) + (c.author ? ` (${c.author})` : '');
+  const srcOf = c => (c.source_kind === 'book' ? `${c.work} (${c.report})` : c.source_kind === 'statevol' ? `state regimental volume ${c.work || c.volume}, section ${c.report}` : `OR27 report ${c.report}`) + (c.author ? ` (${c.author})` : '');
   for (const rc of roadConflicts) for (const rd of rc.readings) {
     rd.words = [...(rd.evidence || []).map(e => { const c = layer.placement.claims[e.claim]; return { source: srcOf(c), page: c.page, ref: e.claim, phrase: e.phrase }; }),
       ...(rd.basis === 'formations' ? layer.placement.roadDocs(layer.placement.rcBy.get(rc.id), rd).map(d => { const c = d.claim ? layer.placement.claims[d.claim] : null; return { source: c ? srcOf(c) : `PDF ledger row ${d.row}`, page: c ? c.page : null, ref: d.ap, phrase: d.phrase }; }).filter((w, i, a) => a.findIndex(x => x.ref === w.ref) === i) : [])];

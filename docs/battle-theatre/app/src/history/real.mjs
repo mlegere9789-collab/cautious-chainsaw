@@ -87,7 +87,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
     : arm(u) === 'artillery' ? { kind: 'battery', ranks: 1, facing_default_deg: null, tier: 'plausible-procedural', note: 'drawn as a block of crew figures; gun counts are an open gap (kit/artillery_batteries.json) and no guns are drawn' }
     : { kind: 'column_fours', ranks: 1, facing_default_deg: null, tier: 'plausible-procedural', note: 'a column of fours; the ledger prints no formation (a printed “deploys” gives a second layout, drawn as a change of formation: formation.changes)' });
   // where a ledger claim comes from, in words: an OR27 report (ledgers A to D) or a section of a state regimental volume (ledger E, history layer v8)
-  const srcWords = c => (c.source_kind === 'statevol' ? `state regimental volume ${c.work || c.volume}, section ${c.report}` : `OR27 report ${c.report}`);
+  const srcWords = c => (c.source_kind === 'book' ? `${c.work} (${c.report})` : c.source_kind === 'statevol' ? `state regimental volume ${c.work || c.volume}, section ${c.report}` : `OR27 report ${c.report}`);
   const index = new Map(U.map((u, i) => [u.id, i]));
   const cand = U.filter(u => isLeafLevel(u) && onField(u) && !am.notOnField(u.id) && strengths.get(u.id).drawn > 0);
   const reconLine = new Set(); if (reconOn) for (const e of raw.reconstructions.positions) if (e.formation === 'line') for (const x of e.units) reconLine.add(x);      // round 12: units a reconstructed stop deploys into line (their slots are packed with a line's width)
