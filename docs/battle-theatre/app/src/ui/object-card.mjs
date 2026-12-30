@@ -46,7 +46,8 @@ export function mountObjectCard(th) {
         ${form}
         <h3>Evidence</h3>
         <table class="table"><tr><th>Tier</th><td>${pill(o.tier)} <span class="mini">of its existence and position</span></td></tr>${rec ? `<tr><th>Record</th><td>${esc(rec.name)}<br><span class="mini">${esc(rec.section || '')} · printed tier ${esc(rec.tier_printed || rec.tier || '—')}${rec.weak_source ? ' · weak sources only' : ''}</span></td></tr>` : ''}${src}</table>
-        ${o.meta && o.meta.rec && o.meta.rec.rule ? `<p class="mini">Attribution to ${esc(o.meta.rec.id)}: ${esc(o.meta.rec.rule)}.</p>` : ''}
+        ${o.meta && o.meta.rec && o.meta.rec.rule && !o.meta.rec.unnamed ? `<p class="mini">Attribution to ${esc(o.meta.rec.id)}: ${esc(o.meta.rec.rule)}.</p>` : ''}
+        ${o.meta && o.meta.existence ? `<p class="mini"><b>Existence in July 1863:</b> ${esc(o.meta.existence.text)}</p>` : ''}
         ${o.meta && o.meta.notes ? `<p class="mini">${esc(o.meta.notes)}</p>` : ''}${o.meta && o.meta.period_note ? `<p class="mini">${esc(o.meta.period_note)}</p>` : ''}
         ${conf}${gaps}
         <p class="mini" style="margin-top:10px">Reconstruction from period maps and later documentation, not a photograph of 1863. Seeded, unverified: the schedule rows are transcribed from the plan and no primary source has been opened to confirm them.</p>

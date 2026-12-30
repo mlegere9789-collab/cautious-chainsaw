@@ -253,6 +253,34 @@ def strength_record(tu, sources=None, evidence=None):
 INFERRED_PREFIX = 'INFERRED, not documented (every table line of this figure that is not documented is tier inferred: the report prints the figure, but the unit, the day or the claim is read from the page and is not stated in the quoted words): '
 
 
+def conflict_choices(tu, evidence):
+    """The CHOICES of a conflict set (DEC-RECON-STRENGTHS-1): one entry per alternative of the table's conflict set, never merged. A table line carries an `alt` letter; the lines of one letter are one alternative.
+    An alternative states its letter, the range of each basis kind of its lines (documented or inferred, the tier of the weakest line), and what the layer would draw if it were chosen (`if_chosen`: the best eligible
+    figure of the alternative by the ranking of this module, or why none is eligible). A line without a letter belongs to every alternative of its basis; here it is listed under its own key `common`. No alternative is the default."""
+    figs = [f for f in ((tu or {}).get('strength') or {}).get('figures') or []]
+    letters = sorted({f['alt'] for f in figs if f.get('alt')})
+    out = []
+    for let in letters:
+        mine = [f for f in figs if f.get('alt') == let]
+        sub = {'strength': {'figures': mine, 'ranges': {}}}
+        cands = candidates(sub, evidence, ('documented', 'inferred'))
+        elig = sorted((c for c in cands if c['why'] is None), key=_rank)
+        by_key = {}
+        for f in mine:
+            e = by_key.setdefault(f['basis'] + '|' + f['men'], {'key': f['basis'] + '|' + f['men'], 'low': f['low'], 'high': f['high'], 'by_as_of': {}, 'tier': f['tier'], 'evidence_ids': []})
+            e['low'] = f['low'] if e['low'] is None or f['low'] is None else min(e['low'], f['low'])
+            e['high'] = None if e['high'] is None or f['high'] is None else max(e['high'], f['high'])
+            d0 = e['by_as_of'].get(f.get('as_of') or 'undated')
+            e['by_as_of'][f.get('as_of') or 'undated'] = [f['low'], f['high']] if d0 is None else [min(d0[0], f['low']) if None not in (d0[0], f['low']) else None, max(d0[1], f['high']) if None not in (d0[1], f['high']) else None]
+            e['tier'] = 'inferred' if 'inferred' in (e['tier'], f['tier']) else 'documented'
+            e['evidence_ids'] = sorted(set(e['evidence_ids']) | set(f.get('evidence_ids') or []))
+        c = elig[0] if elig else None
+        out.append({'id': let, 'tier': 'inferred' if any(f.get('tier') != 'documented' for f in mine) else 'documented', 'figures': [by_key[k] for k in sorted(by_key)],
+                    'if_chosen': ({'key': c['key'], 'min': c['low'], 'max': c['high'], 'as_of': c['as_of'], 'tier': 'inferred' if any(f.get('tier') != 'documented' for f in c['figs']) else 'documented', 'evidence_ids': sorted({e for f in c['figs'] for e in f.get('evidence_ids') or []})}
+                                  if c and not (c['hedge'] and c['hedge']['kind'] in ('upper', 'lower')) else {'eligible': False, 'why': '; '.join(sorted({x['why'] for x in cands if x['why']})) or 'only a bound is eligible'})})
+    return out
+
+
 def _strength_record(tu, sources, evidence, tiers):
     ranges = ((tu or {}).get('strength') or {}).get('ranges') or {}
     if not ranges:
@@ -260,7 +288,7 @@ def _strength_record(tu, sources, evidence, tiers):
     cands = candidates(tu, evidence, tiers)
     alts = _alternatives(tu, cands)
     if (tu.get('fields') or {}).get('strength') == 'conflict' or any(f.get('alt') for f in (tu.get('strength') or {}).get('figures') or []):
-        return {'status': 'conflict', 'alternatives': alts, 'default': None,
+        return {'status': 'conflict', 'alternatives': alts, 'selectable': conflict_choices(tu, evidence), 'default': None,
                 'note': 'the table holds a conflict set for this unit: every alternative is carried as a selectable scenario and none is the default; the figure drawn stays the procedural share until the owner decides'}
     elig = sorted((c for c in cands if c['why'] is None), key=_rank)
     if not cands:
@@ -361,7 +389,9 @@ def source_registry(units, sources_doc):
     out = {}
     for u in units:
         for rec in (u.get('strength_verified'),):
-            if rec and rec.get('status') in ('adopted', 'bound_only'):
+            if rec and rec.get('status') == 'reconstructed':
+                out.setdefault('KIT-OOB-RECON', {'label': 'Marked reconstruction of a unit strength from the strengths the record holds for its peers, held under the total of its formation: not a source, not documented', 'cite': 'register EG-RECON-STR-1', 'weak': True})
+            elif rec and rec.get('status') in ('adopted', 'bound_only'):
                 for s in rec['sources']:
                     if s not in out:
                         d = srcs.get(s)
@@ -374,6 +404,8 @@ def apply(units, table=None, table_path=TABLE, sources_path=SOURCES, evidence=No
     for u in units:
         u.pop('commanders_verified', None)
         u.pop('strength_verified', None)
+        u.pop('strength_reconstruction_open', None)
+        u.pop('strength_conflict', None)
         u.pop('entry', None)
     table = table if table is not None else load_table(table_path)
     if not table:
@@ -399,6 +431,11 @@ def apply(units, table=None, table_path=TABLE, sources_path=SOURCES, evidence=No
             cnt['commanders'] += 1
             if not any(x.get('tier') == 'documented' for x in c):
                 cnt['commanders_inferred_only'] += 1
+        if u.get('children') and ((t.get('fields') or {}).get('strength') == 'conflict' or any(f.get('alt') for f in (t.get('strength') or {}).get('figures') or [])):
+            # a formation whose strength is a conflict set: its figure is the PDF's printed one (or none); the alternatives are carried with their tiers, selectable, none the default (Law cl. 6)
+            u['strength_conflict'] = {'status': 'conflict', 'alternatives': _alternatives(t, candidates(t, evidence, ('documented', 'inferred'))), 'selectable': conflict_choices(t, evidence), 'default': None,
+                                      'note': 'the table holds a conflict set for this formation: every alternative is carried as a selectable scenario and none is the default; the figure carried stays the one the PDF prints (or none) until the owner decides'}
+            cnt['strength_conflict_formation'] = cnt.get('strength_conflict_formation', 0) + 1
         if not u.get('children'):
             s = strength_record(t, srcs, evidence)
             if s:
@@ -406,6 +443,19 @@ def apply(units, table=None, table_path=TABLE, sources_path=SOURCES, evidence=No
                 cnt['strength_' + s['status']] += 1
                 if s.get('tier') == 'inferred':
                     cnt['strength_%s_inferred' % s['status']] += 1
+    recon_out, recon_sum = {}, None
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    import oob_reconstruct as _R              # DEC-RECON-STRENGTHS-1: the marked reconstruction of what the three passes above left without a figure
+    recon_out, recon_sum = _R.reconstruct(units, table, evidence)
+    by_id = {u['id']: u for u in units}
+    for uid, rec in sorted(recon_out.items()):
+        by_id[uid]['strength_verified'] = rec
+        cnt['strength_reconstructed' if rec['status'] == 'reconstructed' else 'strength_aggregate_proxy'] = cnt.get('strength_reconstructed' if rec['status'] == 'reconstructed' else 'strength_aggregate_proxy', 0) + 1
+    if recon_sum is not None:
+        cnt['strength_reconstruction_open'] = recon_sum['open']
+        for uid, why in sorted(recon_sum['open_units'].items()):
+            by_id[uid]['strength_reconstruction_open'] = why
     return {'applied': True, 'table_sha256': file_sha(table_path) if table is not None and os.path.exists(table_path) else None, 'counts': cnt, 'selection': SELECTION, 'sources': source_registry(units, sdoc)}
 
 
@@ -418,10 +468,10 @@ def check(units_path=UNITS, table_path=TABLE):
     bad = []
     if (doc.get('meta') or {}).get('oob_adoption') != summary:
         bad.append('meta.oob_adoption is stale: builder gives %s' % json.dumps(summary.get('counts')))
-    have = {u['id']: (u.get('commanders_verified'), u.get('strength_verified'), u.get('entry')) for u in doc['units']}
+    have = {u['id']: (u.get('commanders_verified'), u.get('strength_verified'), u.get('entry'), u.get('strength_reconstruction_open'), u.get('strength_conflict')) for u in doc['units']}
     for u in fresh:
         h = have.get(u['id'])
-        if h != (u.get('commanders_verified'), u.get('strength_verified'), u.get('entry')):
+        if h != (u.get('commanders_verified'), u.get('strength_verified'), u.get('entry'), u.get('strength_reconstruction_open'), u.get('strength_conflict')):
             bad.append('unit %s: adoption record differs from the verified table' % u['id'])
     return bad
 

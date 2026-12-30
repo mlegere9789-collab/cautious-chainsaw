@@ -19,9 +19,9 @@ BAD = ('FAIL', 'BLOCKED-INPUT')
 CAUSE = collections.OrderedDict([
     ('kit-evidence-not-run', 'kit unit unverified: its research group has no evidence file yet (kit/evidence/<group>.jsonl)'),
     ('table-unverified', 'kit unit unverified although its group has an evidence file (the pass left the field open without a gap line)'),
-    ('table-gap', 'kit field is a recorded gap: the pass searched the sources and found no figure (real record gap)'),
-    ('required-set', 'kit unit does not require the figure (groups.json required set omits strength) although the layer draws one'),
-    ('layer-no-figure', 'layer draws the unit with no strength figure (open gap in the layer)'),
+    ('table-gap', 'kit field is a recorded gap: the pass searched the sources and found no figure (real record gap). Since DEC-RECON-STRENGTHS-1 the layer draws a leaf unit of this class with a marked reconstruction (tier plausible-procedural, EG-RECON-STR-1); a reconstruction is never a verified table figure, so the item stays BLOCKED-INPUT'),
+    ('required-set', 'kit unit does not require the figure (groups.json required set omits strength) although the layer draws one (a marked reconstruction since DEC-RECON-STRENGTHS-1, or the pool share)'),
+    ('layer-no-figure', 'layer draws the unit with no strength figure (open gap in the layer: EG-RECON-STR-3 where the reconstruction has too few peers or no battery count)'),
     ('layer-procedural-vs-table', 'layer carries a plausible-procedural share where the verified table holds a documented figure (layer data to adopt the table)'),
     ('layer-lacks-commander', 'layer holds no commander (or not the whole succession) of a unit whose commanders the table verifies (layer data to adopt the table)'),
     ('strength-conflict-set', 'the table holds a conflict set for the unit\'s strength (alternatives with no default): the layer carries every alternative and draws no documented figure until the owner decides'),

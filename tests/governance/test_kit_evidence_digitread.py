@@ -399,5 +399,59 @@ class NameCrops(unittest.TestCase):
             self.assertEqual(DR.verify_image(o), ('ok', ''), o['id'])
 
 
+class NoteNameAndMark(unittest.TestCase):
+    """DEC-OCR-NAME-NOTE: a printed correction of one near-miss name token that the line's own note spells (Christie) and of a garbled footnote mark (double dagger); nothing else is loosened."""
+    ROD = line('cs-rodes:0044')
+
+    def test_the_line_passes_plain_and_strict(self):
+        for strict in (False, True):
+            self.assertEqual(run(self.ROD, strict), [])
+        self.assertEqual([c['kind'] for c in self.ROD['image_read']['changes']], ['mark', 'notename', 'name', 'name'])
+        self.assertEqual(DR.verify_image(self.ROD)[0], 'ok')
+
+    def test_notename_units(self):
+        o = {'note': 'The footnote prints Colonel Christie as wounded.', 'value': {'name': 'X'}}
+        self.assertTrue(DR.change_notename_ok('Cliristie.', 'Christie.', o))
+        self.assertFalse(DR.change_notename_ok('Cliristie.', 'Christie', o))              # punctuation must match
+        self.assertFalse(DR.change_notename_ok('Cliristie.', 'Chrysler.', o))             # a word the note does not spell
+        self.assertFalse(DR.change_notename_ok('Smith.', 'Christie.', o))                 # not a near miss
+        self.assertFalse(DR.change_notename_ok('Cliristie. Col.', 'Christie. Col.', o))   # one token only
+        self.assertFalse(DR.change_notename_ok('Cliristie.', 'Christie.', {'value': {}}))  # no note
+        self.assertFalse(DR.change_notename_ok('christie.', 'Christie.', o))              # case-only change is no change
+
+    def test_mark_units(self):
+        o = {'note': 'marked with a double dagger'}
+        self.assertTrue(DR.change_mark_ok(': :j:', ':\u2021', o))
+        self.assertFalse(DR.change_mark_ok(': :j:', ':\u2021', {'note': 'no mark named'}))
+        self.assertFalse(DR.change_mark_ok(': :j:', ': X', o))                            # no mark char
+        self.assertFalse(DR.change_mark_ok(': :j:', ':\u2021\u2021', o))                  # exactly one
+        self.assertFalse(DR.change_mark_ok('Christie', '\u2021 Smith', o))               # a word hides behind the mark
+        self.assertFalse(DR.change_mark_ok('12 :j:', ':\u2021', o))                      # no digit on the OCR side
+
+    def test_the_old_limits_still_hold(self):
+        o = copy.deepcopy(self.ROD)                                                        # a name the note does not spell is refused under the notename kind
+        o['note'] = o['note'].replace('Colonel Christie', 'Colonel C.')
+        o['note'] = o['note'].replace('Christie', 'Colonel')
+        self.assertIn('IMAGE_READ', codes(run(o)))
+        o = copy.deepcopy(self.ROD)                                                        # the same change under kind name is still refused (the line does not state Christie)
+        for c in o['image_read']['changes']:
+            if c['printed'] == 'Christie.':
+                c['kind'] = 'name'
+        self.assertTrue(any('that the line itself states' in m for _c, m in run(o)))
+        o = copy.deepcopy(self.ROD)                                                        # a different word under the mark kind is refused
+        setq(o, o['quote'].replace('North Carolina :\u2021', 'North Carolina Smith'))
+        for c in o['image_read']['changes']:
+            if c['kind'] == 'mark':
+                c['printed'] = 'Smith'
+        self.assertIn('IMAGE_READ', codes(run(o)))
+
+    def test_a_stale_scan_record_fails(self):
+        r = record()
+        e = dict(r['cs-rodes:0044'])
+        e['corrections'] = e['corrections'][:2]
+        r['cs-rodes:0044'] = e
+        self.assertIn('IMAGE_READ', codes(run(self.ROD, record=r)))
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -462,7 +462,20 @@
     "time_parse": "date",
     "granularity": "date"
    },
-   "closing_window": null
+   "closing_window": {
+    "window": [
+     "1863-07-07T00:00",
+     "1863-07-07T23:59",
+     null
+    ],
+    "time_parse": "date",
+    "granularity": "date",
+    "reconstruction": {
+     "rule": "RX-HOSPITAL",
+     "tier": "plausible-procedural",
+     "basis": "II Corps site: the closing window of the II Corps record H-11 (7 July 1863), the plan prints no site-level closing"
+    }
+   }
   },
   {
    "id": "H-13",
@@ -603,7 +616,20 @@
     "time_parse": "date",
     "granularity": "date"
    },
-   "closing_window": null
+   "closing_window": {
+    "window": [
+     "1863-07-03T23:59",
+     "1863-11-20T23:59",
+     null
+    ],
+    "time_parse": "date",
+    "granularity": "date",
+    "reconstruction": {
+     "rule": "RX-HOSPITAL",
+     "tier": "plausible-procedural",
+     "basis": "no closing printed: not before the end of its setup day and not after the closing of the general hospital at Camp Letterman (H-23, 20 November 1863)"
+    }
+   }
   },
   {
    "id": "H-17",
@@ -658,8 +684,34 @@
    "weak_source": false,
    "claim_support_verified": false,
    "parse_status": "parsed",
-   "setup_window": null,
-   "closing_window": null
+   "setup_window": {
+    "window": [
+     "1863-06-30T00:00",
+     "1863-07-04T23:59",
+     null
+    ],
+    "time_parse": "date",
+    "granularity": "date",
+    "reconstruction": {
+     "rule": "RX-HOSPITAL",
+     "tier": "plausible-procedural",
+     "basis": "no time printed: the envelope of the setup windows of the field sites the plan does print (1863-06-30 to 1863-07-04)"
+    }
+   },
+   "closing_window": {
+    "window": [
+     "1863-07-04T23:59",
+     "1863-11-20T23:59",
+     null
+    ],
+    "time_parse": "date",
+    "granularity": "date",
+    "reconstruction": {
+     "rule": "RX-HOSPITAL",
+     "tier": "plausible-procedural",
+     "basis": "no closing printed: not before the end of the setup envelope and not after the closing of Camp Letterman (H-23)"
+    }
+   }
   },
   {
    "id": "H-19",
@@ -680,8 +732,34 @@
    "weak_source": false,
    "claim_support_verified": false,
    "parse_status": "parsed",
-   "setup_window": null,
-   "closing_window": null
+   "setup_window": {
+    "window": [
+     "1863-06-30T00:00",
+     "1863-07-04T23:59",
+     null
+    ],
+    "time_parse": "date",
+    "granularity": "date",
+    "reconstruction": {
+     "rule": "RX-HOSPITAL",
+     "tier": "plausible-procedural",
+     "basis": "no time printed: the envelope of the setup windows of the field sites the plan does print (1863-06-30 to 1863-07-04)"
+    }
+   },
+   "closing_window": {
+    "window": [
+     "1863-07-04T23:59",
+     "1863-11-20T23:59",
+     null
+    ],
+    "time_parse": "date",
+    "granularity": "date",
+    "reconstruction": {
+     "rule": "RX-HOSPITAL",
+     "tier": "plausible-procedural",
+     "basis": "no closing printed: not before the end of the setup envelope and not after the closing of Camp Letterman (H-23)"
+    }
+   }
   },
   {
    "id": "H-20",
@@ -755,7 +833,20 @@
     "time_parse": "date",
     "granularity": "date"
    },
-   "closing_window": null
+   "closing_window": {
+    "window": [
+     "1863-07-02T23:59",
+     "1863-11-20T23:59",
+     null
+    ],
+    "time_parse": "date",
+    "granularity": "date",
+    "reconstruction": {
+     "rule": "RX-HOSPITAL",
+     "tier": "plausible-procedural",
+     "basis": "no closing printed: not before the end of its setup day and not after the closing of the general hospital at Camp Letterman (H-23, 20 November 1863)"
+    }
+   }
   },
   {
    "id": "H-22",

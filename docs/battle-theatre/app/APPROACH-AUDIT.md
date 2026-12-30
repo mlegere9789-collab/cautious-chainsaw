@@ -14,7 +14,7 @@ The question (brief sibling-roads): 133 leaf units were open gaps at v5 because 
 | placed (a road and a place) | 390 | 463 | +73 |
 | at the arrival edge only | 24 | 24 | +0 |
 | open gap (leaf units, not drawn) | 133 | 60 | -73 |
-| figures drawn (one soldier per figure) | 121,232 | 145,283 | +24,051 |
+| figures drawn (one soldier per figure) | 124,117 | 147,469 | +23,352 |
 | approach records | 50 | 61 | +11 |
 | drawn units, approach tier inferred | 243 | 243 | +0 |
 | drawn units, approach tier plausible-procedural | 171 | 244 | +73 |
@@ -29,10 +29,10 @@ The question (brief sibling-roads): 133 leaf units were open gaps at v5 because 
 | basis of the approach | tier | units | share of the 726 | share of the units drawn | figures | share of the figures drawn |
 |---|---|---|---|---|---|---|
 | documented | documented | 0 | 0.0% | 0.0% | 0 | 0.0% |
-| a road printed for the unit itself or for a formation below the corps (a PDF ledger row or a re-read claim of the Official Records) | inferred | 243 | 33.5% | 49.9% | 76,125 | 52.4% |
-| a road printed only for the corps, inherited down the line of command | plausible-procedural | 170 | 23.4% | 34.9% | 44,801 | 30.8% |
-| a MODELLED road taken from the sibling formations of the corps (DEC-015) | plausible-procedural | 74 | 10.2% | 15.2% | 24,357 | 16.8% |
-| **all drawn units** | | 487 | 67.1% | 100.0% | 145,283 | 100.0% |
+| a road printed for the unit itself or for a formation below the corps (a PDF ledger row or a re-read claim of the Official Records) | inferred | 243 | 33.5% | 49.9% | 80,195 | 54.4% |
+| a road printed only for the corps, inherited down the line of command | plausible-procedural | 170 | 23.4% | 34.9% | 43,466 | 29.5% |
+| a MODELLED road taken from the sibling formations of the corps (DEC-015) | plausible-procedural | 74 | 10.2% | 15.2% | 23,808 | 16.1% |
+| **all drawn units** | | 487 | 67.1% | 100.0% | 147,469 | 100.0% |
 
 By tier of the approach: documented 0 (0.0% of the 726), inferred 243 (33.5%), plausible-procedural 244 (33.6%; 170 of them inherit a corps-level road and 74 rest on a modelled road). At v5: inferred 243 (33.5%), plausible-procedural 171 (23.6%). Every drawn unit is plausible-procedural as a unit (its slot, formation and strength share are modelled); the tiers here are those of its road of approach. The position on each day is the troop-map position, documented for the day (DEC-010), for modelled units as for the others.
 
@@ -42,17 +42,17 @@ One record is attached at the highest formation below the corps all of whose lea
 
 | record | attached to | corps | road | documented siblings it rests on | leaf units drawn | figures | placed | day stops applied | claims read |
 |---|---|---|---|---|---|---|---|---|---|
-| AP-48 | `us-5c-1d` | `us-5c` | Hanover Road | AP-04 (`us-5c-1d-vincent-20me`, PDF row `us-5c`: “Jul 1 night: night march from Hanover (20th Maine)”); AP-11 (`us-5c-2d`, OR27-1-R203 p. 634, `POS-C-0105`: “Gettysburg and Hanover road”) | 10 | 3,048 | 10 | 13 | 4 |
+| AP-48 | `us-5c-1d` | `us-5c` | Hanover Road | AP-04 (`us-5c-1d-vincent-20me`, PDF row `us-5c`: “Jul 1 night: night march from Hanover (20th Maine)”); AP-11 (`us-5c-2d`, OR27-1-R203 p. 634, `POS-C-0105`: “Gettysburg and Hanover road”) | 10 | 3,100 | 10 | 13 | 4 |
 | AP-49 | `us-5c-3d` | `us-5c` | Hanover Road | AP-04 (`us-5c-1d-vincent-20me`, PDF row `us-5c`: “Jul 1 night: night march from Hanover (20th Maine)”); AP-11 (`us-5c-2d`, OR27-1-R203 p. 634, `POS-C-0105`: “Gettysburg and Hanover road”) | 9 | 3,289 | 9 | 9 | 5 |
-| AP-50 | `us-5c-art` | `us-5c` | Hanover Road | AP-04 (`us-5c-1d-vincent-20me`, PDF row `us-5c`: “Jul 1 night: night march from Hanover (20th Maine)”); AP-11 (`us-5c-2d`, OR27-1-R203 p. 634, `POS-C-0105`: “Gettysburg and Hanover road”) | 5 | 1,400 | 5 | 10 | 5 |
+| AP-50 | `us-5c-art` | `us-5c` | Hanover Road | AP-04 (`us-5c-1d-vincent-20me`, PDF row `us-5c`: “Jul 1 night: night march from Hanover (20th Maine)”); AP-11 (`us-5c-2d`, OR27-1-R203 p. 634, `POS-C-0105`: “Gettysburg and Hanover road”) | 5 | 570 | 5 | 10 | 5 |
 | AP-51 | `cs-1c-mclaws-barksdale` | `cs-1c` | Chambersburg Pike | AP-41 (`cs-1c-mclaws-kershaw`, OR27-2-R432 p. 366, `PD-1c-mclaws-kershaw-02`: “a point on the Gettysburg road, some 2 miles from that place”) | 4 | 1,620 | 4 | 4 | 8 |
-| AP-52 | `cs-1c-mclaws-cabell` | `cs-1c` | Chambersburg Pike | AP-41 (`cs-1c-mclaws-kershaw`, OR27-2-R432 p. 366, `PD-1c-mclaws-kershaw-02`: “a point on the Gettysburg road, some 2 miles from that place”) | 1 | 320 | 1 | 1 | 11 |
-| AP-53 | `cs-1c-pickett-dearing` | `cs-1c` | Chambersburg Pike | AP-41 (`cs-1c-mclaws-kershaw`, OR27-2-R432 p. 366, `PD-1c-mclaws-kershaw-02`: “a point on the Gettysburg road, some 2 miles from that place”) | 1 | 320 | 1 | 1 | 7 |
-| AP-54 | `cs-1c-hood` | `cs-1c` | Chambersburg Pike | AP-41 (`cs-1c-mclaws-kershaw`, OR27-2-R432 p. 366, `PD-1c-mclaws-kershaw-02`: “a point on the Gettysburg road, some 2 miles from that place”) | 19 | 6,756 | 19 | 33 | 14 |
-| AP-55 | `cs-1c-res-art` | `cs-1c` | Chambersburg Pike | AP-41 (`cs-1c-mclaws-kershaw`, OR27-2-R432 p. 366, `PD-1c-mclaws-kershaw-02`: “a point on the Gettysburg road, some 2 miles from that place”) | 7 | 2,240 | 7 | 7 | 6 |
-| AP-56 | `cs-2c-johnson-steuart` | `cs-2c-johnson` | Chambersburg Pike | AP-19 (`cs-2c-johnson-nicholls`, OR27-2-R483 p. 513, `PD-2c-johnson-nicholls-01`: “marching on the Cashtown road”); AP-20 (`cs-2c-johnson-andrews`, OR27-2-R505 p. 543, `PD-2c-johnson-andrews-01`: “moving along the Chambersburg road”) | 6 | 1,936 | 6 | 6 | 7 |
-| AP-57 | `cs-2c-johnson-stonewall` | `cs-2c-johnson` | Chambersburg Pike | AP-19 (`cs-2c-johnson-nicholls`, OR27-2-R483 p. 513, `PD-2c-johnson-nicholls-01`: “marching on the Cashtown road”); AP-20 (`cs-2c-johnson-andrews`, OR27-2-R505 p. 543, `PD-2c-johnson-andrews-01`: “moving along the Chambersburg road”) | 5 | 1,338 | 5 | 5 | 9 |
-| AP-58 | `cs-2c-johnson-jones` | `cs-2c-johnson` | Chambersburg Pike | AP-19 (`cs-2c-johnson-nicholls`, OR27-2-R483 p. 513, `PD-2c-johnson-nicholls-01`: “marching on the Cashtown road”); AP-20 (`cs-2c-johnson-andrews`, OR27-2-R505 p. 543, `PD-2c-johnson-andrews-01`: “moving along the Chambersburg road”) | 6 | 1,784 | 6 | 12 | 8 |
+| AP-52 | `cs-1c-mclaws-cabell` | `cs-1c` | Chambersburg Pike | AP-41 (`cs-1c-mclaws-kershaw`, OR27-2-R432 p. 366, `PD-1c-mclaws-kershaw-02`: “a point on the Gettysburg road, some 2 miles from that place”) | 1 | 456 | 1 | 1 | 11 |
+| AP-53 | `cs-1c-pickett-dearing` | `cs-1c` | Chambersburg Pike | AP-41 (`cs-1c-mclaws-kershaw`, OR27-2-R432 p. 366, `PD-1c-mclaws-kershaw-02`: “a point on the Gettysburg road, some 2 miles from that place”) | 1 | 456 | 1 | 1 | 7 |
+| AP-54 | `cs-1c-hood` | `cs-1c` | Chambersburg Pike | AP-41 (`cs-1c-mclaws-kershaw`, OR27-2-R432 p. 366, `PD-1c-mclaws-kershaw-02`: “a point on the Gettysburg road, some 2 miles from that place”) | 19 | 7,591 | 19 | 33 | 14 |
+| AP-55 | `cs-1c-res-art` | `cs-1c` | Chambersburg Pike | AP-41 (`cs-1c-mclaws-kershaw`, OR27-2-R432 p. 366, `PD-1c-mclaws-kershaw-02`: “a point on the Gettysburg road, some 2 miles from that place”) | 7 | 1,140 | 7 | 7 | 6 |
+| AP-56 | `cs-2c-johnson-steuart` | `cs-2c-johnson` | Chambersburg Pike | AP-19 (`cs-2c-johnson-nicholls`, OR27-2-R483 p. 513, `PD-2c-johnson-nicholls-01`: “marching on the Cashtown road”); AP-20 (`cs-2c-johnson-andrews`, OR27-2-R505 p. 543, `PD-2c-johnson-andrews-01`: “moving along the Chambersburg road”) | 6 | 1,960 | 6 | 6 | 7 |
+| AP-57 | `cs-2c-johnson-stonewall` | `cs-2c-johnson` | Chambersburg Pike | AP-19 (`cs-2c-johnson-nicholls`, OR27-2-R483 p. 513, `PD-2c-johnson-nicholls-01`: “marching on the Cashtown road”); AP-20 (`cs-2c-johnson-andrews`, OR27-2-R505 p. 543, `PD-2c-johnson-andrews-01`: “moving along the Chambersburg road”) | 5 | 1,362 | 5 | 5 | 9 |
+| AP-58 | `cs-2c-johnson-jones` | `cs-2c-johnson` | Chambersburg Pike | AP-19 (`cs-2c-johnson-nicholls`, OR27-2-R483 p. 513, `PD-2c-johnson-nicholls-01`: “marching on the Cashtown road”); AP-20 (`cs-2c-johnson-andrews`, OR27-2-R505 p. 543, `PD-2c-johnson-andrews-01`: “moving along the Chambersburg road”) | 6 | 1,808 | 6 | 12 | 8 |
 
 ## Still undrawn (after v6): by reason
 
@@ -156,7 +156,7 @@ The rule used for a road of approach (DEC-009, DEC-012, extended by DEC-013 a an
 | placed | 242 | 390 | +148 |
 | at the arrival edge only | 21 | 24 | +3 |
 | open gap (leaf units) | 285 | 133 | -152 |
-| figures drawn | 82,252 | 121,232 | +38,980 |
+| figures drawn | 84,543 | 124,117 | +39,574 |
 | approach records | 32 | 50 | +18 |
 | drawn units, approach tier inferred | 152 | 243 | +91 |
 | drawn units, approach tier plausible-procedural | 111 | 171 | +60 |

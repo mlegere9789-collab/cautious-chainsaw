@@ -20,6 +20,7 @@ const INPUTS = {
   'basemap1863/fences.geojson': path.join(BM, 'roads-rail-water/fences.geojson'), 'basemap1863/roads.geojson': path.join(BM, 'roads-rail-water/roads.geojson'), 'basemap1863/lanes.geojson': path.join(BM, 'roads-rail-water/lanes.geojson'),
   'basemap1863/railways.geojson': path.join(BM, 'roads-rail-water/railways.geojson'), 'basemap1863/bridges.geojson': path.join(BM, 'roads-rail-water/bridges.geojson'), 'basemap1863/structures.geojson': path.join(BM, 'structures/structures.geojson'),
   'basemap1863/lanes_inventory.json': path.join(BM, 'roads-rail-water/lanes_inventory.json'), 'basemap1863/railways_no_geometry.json': path.join(BM, 'roads-rail-water/railways_no_geometry.json'),
+  'structures/existence_links.json': path.join(STRUCT, 'existence_links.json'),
 };
 
 const T = await nodeTerrain();
@@ -29,6 +30,11 @@ const FEN = rd(INPUTS['basemap1863/fences.geojson']).features, ROADS = rd(INPUTS
   LANE_INV = rd(INPUTS['basemap1863/lanes_inventory.json']), RAIL_NOGEO = rd(INPUTS['basemap1863/railways_no_geometry.json']);
 const GAZ = new Gazetteer(rd(APP, 'data/gazetteer.json')), OB = buildObjects({ raw: { structures: SJ, works: WK }, gaz: GAZ }), OBBY = new Map(OB.list.map(o => [o.ref, o]));
 const REC = new Map(SJ.structures.map(s => [s.id, s])), STRBY = new Map(STR.map(f => [f.properties.id, f]));
+// DEC-RECON-EXISTENCE-1: the record (and part) that carries the schedule row of a drawn object whose existence in July 1863 is read from a held passage (tier inferred) or by a stated rule (tier plausible-procedural);
+// written by tools/bt/recon_existence.py. The link's tier weakens the drawn object's tier and its text is shown on the object card (`existence`).
+const XL = rd(INPUTS['structures/existence_links.json']).links;
+for (const [id, l] of Object.entries(XL)) { if (!REC.has(l.rec)) throw new Error(`existence link ${id}: record ${l.rec} missing`); if (l.part && !(REC.get(l.rec).parts || []).some(p => p.id === `${l.rec}#${l.part}`)) throw new Error(`existence link ${id}: part ${l.part} missing`); }
+const exOf = l => (l ? { level: l.tier, rule: l.rule || null, row: l.row, text: l.text, evidence: l.evidence || [] } : null);   // `level`, not `tier`: a dict with a `tier` key is a datum of the Q23 scan, and a second one inside an object would make its other sub-objects count as untiered members
 const xz = c => T.xz(c[0], c[1]), inGround = ([x, z]) => Math.abs(x) <= T.W / 2 && Math.abs(z) <= T.H / 2;
 
 // ---- source table (deduplicated; every feature points at keys)
@@ -83,6 +89,7 @@ const XW = {
 const NO_RECORD_NOTE = 'named in the basemap catalogue only; structures.json has no record for it, so no state row applies';
 const strToRec = new Map();   // STR id -> { rec, part }
 for (const [rec, v] of Object.entries(XW)) { for (const id of v.all || []) strToRec.set(id, { rec, part: null }); for (const [pt, ids] of Object.entries(v.parts || {})) for (const id of ids) strToRec.set(id, { rec, part: pt }); }
+for (const [id, l] of Object.entries(XL)) if (STRBY.has(id)) strToRec.set(id, { rec: l.rec, part: l.part || null, ex: l });
 for (const id of strToRec.keys()) if (!STRBY.has(id)) throw new Error('crosswalk names a feature the basemap does not have: ' + id);
 for (const [rec, v] of Object.entries(XW)) { if (!REC.has(rec)) throw new Error('crosswalk record missing: ' + rec); const have = new Set((REC.get(rec).parts || []).map(p => p.id.split('#')[1])); for (const pt of Object.keys(v.parts || {})) if (!have.has(pt)) throw new Error(`${rec} has no part ${pt}`); }
 // the farm-level surnames both catalogues share (a sanity check that the crosswalk is a name identity, not a guess)
@@ -112,8 +119,11 @@ for (const f of STR) {
   const base = { id: p.id, name: p.name, subtype: p.subtype, err: p.positional_error_m ?? null, conf, gk, represents: p.geometry_represents || null, status: p.status || null, farm: p.farm_name || null, dims: p.dims_documented || null, mat: matClass(p.material), material_text: p.material || null, roof_text: p.roof || null, built: p.built || null, src: srcKeys(p), rec: link ? link.rec : null, part: link ? link.part : null, state_id: link ? stateIdOf(link.rec, link.part) : null, notes: p.notes || null, review: p.review_status || null, present: p.present_1863 === true };
   const recTier = link ? (REC.get(link.rec).tier || null) : null;
   base.tier = weaker(recTier || 'inferred', TIER_OF_CONF[conf] || 'inferred');
+  if (link && link.ex) { base.tier = weaker(base.tier, link.ex.tier); base.existence = exOf(link.ex); }
   if (!g) { row.decision = 'not drawn'; row.reason = 'no georeferenced geometry in the repository (UNKNOWN position)'; row.group = 'no geometry'; inv.push(row); continue; }
   if (!base.present) { row.decision = 'not drawn'; row.reason = 'rejected: not a building symbol (the review found no building at the point)'; row.group = 'rejected'; inv.push(row); continue; }
+  // the registry itself says the feature is not drawn (STR-BORO-MASS-003 is the plate's mass for Penn Hall, drawn at its true position as STR-TOWN-PENN_HALL): drawing it again would be a duplicate (Q03.3: the record says not drawn but the scene draws it)
+  if (/^not_drawn/.test(p.status || '')) { row.decision = 'not drawn'; row.reason = `the registry says it is not drawn (status ${p.status}): ${((p.notes || '').split('FIX:').pop() || '').trim().slice(0, 160)}`; row.group = 'registry: not drawn'; inv.push(row); continue; }
   // a footprint that is the outline of a later building (a barn of 1935 on the old foundation, a church rebuilt after the battle) is not the 1863 structure: not drawn, listed as a marked gap (Q03.3, Q03.4; no 1863 footprint is invented)
   if (/^later building/i.test(base.represents || '') || /rebuilt|reconstruct|replaced|later building/i.test(base.built || '') || (/\b(1[89]\d\d)\b/.test(base.built || '') && +(base.built.match(/\b(1[89]\d\d)\b/)[1]) > 1863)) {
     row.decision = 'not drawn'; row.reason = `the only geometry is the outline of a later building (${(base.represents || base.built || '').slice(0, 90)}); the 1863 footprint is not documented, so nothing is drawn for the 1863 structure (an open gap, the record and its state schedule are kept)`; row.group = 'later building'; inv.push(row); continue;
@@ -149,11 +159,13 @@ for (const f of FEN) {
   if (nIn === 0) { row.decision = 'not drawn'; row.group = 'outside'; row.reason = 'outside the loaded ground (6.2 x 6.1 km)'; inv.push(row); continue; }
   const style = styleOf(p), sm = sample(w);
   let rec = null;
+  const xl = XL[p.id] || null;
   for (const rule of FEN_RULES) {
     const fr = sm.filter(q => dpoly(q, ROAD_LINES[rule.road]) <= rule.maxM).length / sm.length;
     if (fr >= rule.minFrac && style === rule.style) { rec = { id: rule.rec, rule: `${Math.round(fr * 100)}% of the line lies within ${rule.maxM} m of ${rule.road} (road error ${ROADS.find(r => r.properties.id === rule.road).properties.positional_error_m} m, fence error ${p.positional_error_m} m); style ${style} matches the record`, tier: 'inferred' }; break; }
   }
-  fences.push({ id: p.id, way: p.osm_way_id, style, recStyle: rec ? (REC.get(rec.id).kind === 'fence_virginia_worm' ? 'worm' : 'rail') : null, coords: line.map(c => [r6(c[0]), r6(c[1])]), err: p.positional_error_m, conf: p.confidence, check: p.period_map_check, src: srcKeys(p), len_m: p.length_m, rec, tier: rec ? 'inferred' : 'inferred', partlyOutside: nIn < w.length });
+  if (!rec && xl) rec = { id: xl.rec, rule: `existence in July 1863 by the rule ${xl.rule} (${xl.tier}); schedule row ${xl.row}`, tier: xl.tier, unnamed: true, styleFromRecord: false };
+  fences.push({ id: p.id, way: p.osm_way_id, style, recStyle: rec && rec.styleFromRecord !== false ? (REC.get(rec.id).kind === 'fence_virginia_worm' ? 'worm' : 'rail') : null, coords: line.map(c => [r6(c[0]), r6(c[1])]), err: p.positional_error_m, conf: p.confidence, check: p.period_map_check, src: srcKeys(p), len_m: p.length_m, rec, tier: xl ? weaker('inferred', xl.tier) : 'inferred', existence: exOf(xl), partlyOutside: nIn < w.length });
   row.decision = 'drawn'; row.group = rec ? 'fence attributed' : 'fence'; row.class = 'fences'; row.record = rec ? rec.id : null; row.reason = `${style === 'stone' ? 'stone wall' : 'rail fence'} line confirmed on the period sheet (continuity ${p.period_map_check.continuity}); 1863 style not read from the sheet` + (nIn < w.length ? '; the part outside the loaded ground is clipped' : '') + (rec ? `; attributed to ${rec.id} (inferred): ${rec.rule}` : ''); inv.push(row);
 }
 
@@ -170,7 +182,7 @@ const road = (f, cls) => {
   const lines = linesOf(f.geometry).map(l => l.map(c => [r6(c[0]), r6(c[1])])), inside = lines.filter(l => l.map(xz).some(inGround));
   if (!inside.length) { row.decision = 'not drawn'; row.group = 'outside'; row.reason = 'outside the loaded ground (6.2 x 6.1 km)'; inv.push(row); return; }
   const surf = cls === 'rail_track' ? { surface: 'rail', basis: 'the line is the railway; track gauge and ballast are not in the record (generic bed)', tier: 'plausible-procedural' } : cls === 'rail_grade' ? { surface: 'grade', basis: 'graded, no track laid (p.subtype); bed colour generic', tier: 'plausible-procedural' } : cls === 'lane' ? { surface: 'cart', basis: 'NPS-TREAT-2004 p27-28: the woodlot section is a cart path, the outer sections improved; generic', tier: 'plausible-procedural' } : SURFACE(f);
-  roads.push({ id: p.id, cls, name: p.name, subtype: p.subtype, surface: surf.surface, surface_basis: surf.basis, surface_tier: surf.tier, width_m: cls === 'rail_track' ? 4 : cls === 'rail_grade' ? 5 : widthOf(p), width_basis: 'generic (the width the basemap draws, BUILD.md 4.3), not measured', err: p.positional_error_m, conf: p.confidence, lines: inside, src: srcKeys(p), rec: ROAD_REC[p.id] || null, part: null, state_id: ROAD_REC[p.id] || null, period_note: p.period_note || null, tier: TIER_OF_CONF[p.confidence] });
+  roads.push({ id: p.id, cls, name: p.name, subtype: p.subtype, surface: surf.surface, surface_basis: surf.basis, surface_tier: surf.tier, width_m: cls === 'rail_track' ? 4 : cls === 'rail_grade' ? 5 : widthOf(p), width_basis: 'generic (the width the basemap draws, BUILD.md 4.3), not measured', err: p.positional_error_m, conf: p.confidence, lines: inside, src: srcKeys(p), rec: ROAD_REC[p.id] || (XL[p.id] ? XL[p.id].rec : null), part: XL[p.id] && !ROAD_REC[p.id] ? XL[p.id].part || null : null, state_id: ROAD_REC[p.id] || (XL[p.id] ? stateIdOf(XL[p.id].rec, XL[p.id].part) : null), period_note: p.period_note || null, tier: XL[p.id] ? weaker(TIER_OF_CONF[p.confidence], XL[p.id].tier) : TIER_OF_CONF[p.confidence], existence: exOf(XL[p.id]) });
   row.decision = 'drawn'; row.group = cls; row.class = 'roads'; row.reason = `ground ribbon, ${surf.surface} surface (${surf.tier})`; inv.push(row);
 };
 for (const f of ROADS) road(f, 'road');
@@ -193,7 +205,7 @@ for (const f of BRIDGES) {
   const p = f.properties, q = xz(f.geometry.coordinates), row = { layer: 'basemap bridges', id: p.id, name: p.name, kind: p.subtype, geometry_kind: 'point (road centreline x stream)', err_m: p.positional_error_m, conf: p.confidence, record: null };
   if (!inGround(q)) { row.decision = 'not drawn'; row.group = 'outside'; row.reason = 'outside the loaded ground (6.2 x 6.1 km)'; inv.push(row); continue; }
   const kind = /^ford/.test(p.subtype) ? 'ford' : /^crossing/.test(p.subtype) ? 'crossing' : 'bridge';
-  points.push({ id: p.id, name: p.name, subtype: p.subtype, kind, err: p.positional_error_m, conf: p.confidence, gk: 'crossing point', represents: 'the crossing of the catalogued road centreline with the stream, not a structure outline', src: srcKeys(p), rec: null, part: null, state_id: null, pt: f.geometry.coordinates.map(r6), tier: TIER_OF_CONF[p.confidence], present: true, notes: p.period_note || null, ...(TIER_OF_CONF[p.confidence] === 'open gap' ? { register: [REG_CROSSING_TYPE] } : {}) });
+  points.push({ id: p.id, name: p.name, subtype: p.subtype, kind, err: p.positional_error_m, conf: p.confidence, gk: 'crossing point', represents: 'the crossing of the catalogued road centreline with the stream, not a structure outline', src: srcKeys(p), rec: XL[p.id] ? XL[p.id].rec : null, part: null, state_id: XL[p.id] ? XL[p.id].rec : null, pt: f.geometry.coordinates.map(r6), tier: XL[p.id] ? weaker(TIER_OF_CONF[p.confidence], XL[p.id].tier) : TIER_OF_CONF[p.confidence], existence: exOf(XL[p.id]), present: true, notes: p.period_note || null, ...(TIER_OF_CONF[p.confidence] === 'open gap' ? { register: [REG_CROSSING_TYPE] } : {}) });
   row.decision = 'marker'; row.group = 'point'; row.class = 'markers'; row.reason = `a ${kind} at a point only: a labelled marker`; inv.push(row);
 }
 

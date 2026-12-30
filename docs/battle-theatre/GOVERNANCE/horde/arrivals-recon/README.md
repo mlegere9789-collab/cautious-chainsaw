@@ -23,6 +23,8 @@ Then the derived builders, in this order (each reads what the one before wrote):
 | Q01 PASS / FAIL | 3002 / 292 | 3039 / 255 |
 | Q23 | FAIL 1, NOT-RUN 2 | unchanged |
 
+After the merge with the strengths and existence lanes (origin tip 90f142f8) Q01 reads PASS 3042, FAIL 252; the Q01.5 and Q06 counts are unchanged by that merge. Two literals of `tests/ledgerE.test.mjs` (the 84th Pennsylvania's share 249 to 354, the number of changed shares 18 to 6) fail on the merged tree because of the strengths lane's figures, not because of this change; they were not edited here.
+
 The 30 units drawn by a road of their own: the Third Division of the Eleventh Corps (10 regiments, Taneytown Road, inferred), the First Cavalry Division's Devin and Gamble brigades (8 regiments, Emmitsburg Road, inferred), Brewster's and Carr's brigades of the Third Corps' Second Division (12 regiments, Emmitsburg Road, inferred).
 
 ## What is open, with the reason and the specified work
