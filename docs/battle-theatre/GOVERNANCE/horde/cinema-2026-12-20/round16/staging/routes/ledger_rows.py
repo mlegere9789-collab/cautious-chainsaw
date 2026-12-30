@@ -140,6 +140,9 @@ def build(tmp):
          'identification': "printed as the Emmettsburg road (Bachelder, 1904); the gazetteer road is Emmitsburg Road (GZ-041). The Itinerary of the Official Records prints 'via Emmitsburg'; Hunt's 'Boonsboro and Fairfield' (POS-E-US-CAV-1D-003) is in tension and is carried, not chosen.",
          'why': "Bachelder's cavalry of Buford came up from the south by the Emmettsburg road on 30 June. Tier inferred.", 'status': 'PENDING as above; the units stay undrawn until R16-5 gives them places (no single-label day position)'},
     ]
+    # Second reader (2026-12-30, DEC-CIN16-LEDGERREAD-9): independent re-read of the printed pages; see ledger-second-read.jsonl
+    row1['second_reading'] = {'verdict': 'supported (as corrected)', 'date': '2026-12-30', 'page': '408', 'scan_leaf': 436, 'decision': 'DEC-CIN16-LEDGERREAD-9', 'basis': 'quote, place words, hour clause, speaker and the 408 folio re-read on the print; first reader correction (407 to 408) confirmed', 'record': 'staging/ledger-second-read.jsonl'}
+    row2['second_reading'] = {'verdict': 'supported (as corrected)', 'date': '2026-12-30', 'page': '9 (counted)', 'scan_leaf': 17, 'decision': 'DEC-CIN16-LEDGERREAD-9', 'basis': 'quote and activity re-read on the print; folio 8 (leaf 16) and folio 11 (leaf 19) re-seen, so leaf 17 is p. 9 by count; tier stays inferred', 'record': 'staging/ledger-second-read.jsonl'}
     return sources, [row1, row2], not_written, curation
 
 
