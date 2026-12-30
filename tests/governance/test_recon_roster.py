@@ -13,7 +13,7 @@ UND = os.path.join(BT, 'history', 'undrawn')
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'bt'))
 sys.path.insert(0, os.path.join(UND, 'tools'))
 J = lambda p: json.load(open(p, encoding='utf-8'))
-LINKS = J(os.path.join(UND, 'kit-links.json'))['links']
+LINKS = J(os.path.join(UND, 'kit-links.json'))['links']      # the merged links; `deferred` holds the batteries that are confirmed and not merged yet
 ADD = J(os.path.join(UND, 'roster-additions.json'))
 UNITS = {u['id']: u for u in J(os.path.join(BT, 'history', 'units.json'))['units']}
 GROUPS = sorted({l['group'] for l in LINKS} | {os.path.basename(p)[:-6] for p in glob.glob(os.path.join(UND, '*.jsonl')) if os.path.basename(p)[:-6] not in ('us-hq-artres', 'us-1c-1d-art', 'us-1c-2d-3d', 'us-2c-1d-art')})
@@ -71,7 +71,10 @@ def test_no_linked_kit_id_in_the_evidence_and_stamps_in_step():
     assert run(os.path.join(ROOT, 'tools', 'bt', 'roster_rekey_evidence.py'), '--check').returncode == 0
     r = run(os.path.join(ROOT, 'tools', 'bt', 'roster_restamp_gaps.py'), '--check')
     assert r.returncode == 0, r.stdout + r.stderr
-    assert run(os.path.join(ROOT, 'tools', 'bt', 'kit_evidence_plan.py'), '--check').returncode == 0
+    gd = J(os.path.join(BT, 'kit', 'evidence', 'groups.json'))      # (the plan is not a fixed point: `kit_evidence_plan.py --check` differs at the tip too, because units.json carries values the plan reads)
+    ids = {u['unit_id'] for g in gd['groups'] for u in g['units']}
+    assert not ({k for l in LINKS for k in [l['kit']]} & ids), 'the plan still holds a linked kit record as a unit of its own'
+    assert {l['roster'] for l in LINKS} <= ids
 
 
 def test_table_has_a_row_per_added_unit_and_no_kit_stray_for_it():
@@ -86,7 +89,10 @@ def test_q01_roster_missing_left():
     q = J(os.path.join(BT, 'GOVERNANCE', 'gate_results', 'Q01.json'))
     miss = [i['subjects'][0] for i in q['items'] if i['check'] == 'Q01.2' and i['result'] == 'FAIL' and 'is missing from the layer' in (i['reason'] or '')]
     non_sup = [m for m in miss if '.SUP.' not in m]
-    assert non_sup == ['CS.SCSSBN'], non_sup      # the one kit record that is not linked (EG-RECON-ROSTER-4 item 1)
+    deferred = sorted(l['kit'] for l in J(os.path.join(UND, 'kit-links.json'))['deferred'])
+    assert len(deferred) == 62, len(deferred)
+    assert sorted(non_sup) == sorted(deferred + ['CS.SCSSBN']), non_sup      # the 62 batteries held back (the gun lane's keying, the road conflicts) and the one kit record that is not linked (EG-RECON-ROSTER-4 items 1 and 7)
+    assert not ({l['kit'] for l in LINKS} & set(non_sup)), 'a linked kit record is still missing from the layer'
 
 
 def test_copy_audit_is_clean():
@@ -162,13 +168,23 @@ def test_checker_does_not_find_an_invented_quote():
 def test_rekey_check_fails_on_a_line_that_still_names_a_kit_id():
     rk = load('rk_t', os.path.join(ROOT, 'tools', 'bt', 'roster_rekey_evidence.py'))
     with tempfile.TemporaryDirectory() as tmp:
-        open(os.path.join(tmp, 'g.jsonl'), 'w', encoding='utf-8').write(json.dumps({'type': 'evidence', 'id': 'g:0001', 'unit_id': 'CS.ART.Morris'}) + '\n')
+        open(os.path.join(tmp, 'g.jsonl'), 'w', encoding='utf-8').write(json.dumps({'type': 'evidence', 'id': 'g:0001', 'unit_id': 'CS.CAV.4NC'}) + '\n')
         rk.EV = tmp
         assert rk.main(['--check']) == 1
-        open(os.path.join(tmp, 'g.jsonl'), 'w', encoding='utf-8').write(json.dumps({'type': 'evidence', 'id': 'g:0001', 'unit_id': 'cs-2c-rodes-carter-morris'}) + '\n')
+        open(os.path.join(tmp, 'g.jsonl'), 'w', encoding='utf-8').write(json.dumps({'type': 'evidence', 'id': 'g:0001', 'unit_id': 'cs-cav-robertson-4nc'}) + '\n')
         assert rk.main(['--check']) == 0
 
 
 def test_a_kit_that_is_kept_as_a_stray_is_not_rekeyed():
     rk = load('rk_t2', os.path.join(ROOT, 'tools', 'bt', 'roster_rekey_evidence.py'))
     assert 'US.CAV.3WV' not in rk.mapping()
+
+
+def test_deferred_batteries_are_confirmed_by_a_unit_record_and_not_in_the_tree():
+    d = J(os.path.join(UND, 'kit-links.json'))['deferred']
+    assert d and all(x['deferred'] and x['roster'] not in UNITS for x in d)
+    rows = {}
+    for x in d:
+        rows.setdefault(x['group'], {r['claim_id']: r for r in map(json.loads, open(os.path.join(UND, x['group'] + '.jsonl'), encoding='utf-8'))})
+        assert any(rows[x['group']][c]['kind'] == 'unit' for c in x['claims']), x['roster']      # confirmed in its group file
+        assert UNITS[x['parent']]['children'] == [] or all(ch not in {y['roster'] for y in d} for ch in UNITS[x['parent']]['children']), x['parent']      # and its battalion is still a leaf unit

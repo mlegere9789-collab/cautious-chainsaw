@@ -2,7 +2,7 @@
  "schema": "guns-by-date-1",
  "_doc": "Per-date gun schedule of the batteries whose documented count is not one number for the whole battle (tools/bt/build_guns_by_date.py, DEC-DELEG-K). Each line is a copy of one documented line of kit/verified_batteries.json with its evidence ids; nothing is averaged. default \"schedule\": the documented lines in time order are the count by date; default null: the sources conflict, every line stays selectable and no default is chosen.",
  "source": "kit/verified_batteries.json",
- "rows": 34,
+ "rows": 35,
  "batteries": {
   "CS.ART.1st_Richmond_Howitzers": {
    "name": "1st Richmond Howitzers",
@@ -264,7 +264,8 @@
       "report_id": "OR27-1-R378",
       "printed_page": 1045,
       "offset": 3683959
-     }
+     },
+     "outside_scene": true
     },
     {
      "as_of": "1863-06-09",
@@ -282,7 +283,8 @@
       "report_id": "OR27-1-R370",
       "printed_page": 1026,
       "offset": 3615554
-     }
+     },
+     "outside_scene": true
     }
    ]
   },
@@ -1212,6 +1214,57 @@
     }
    ]
   },
+  "us-6c-art-1ric": {
+   "name": "1st RI C",
+   "army": "US",
+   "level": "battery",
+   "table": "batteries",
+   "status": "inferred",
+   "selectable_lines": false,
+   "default": "schedule",
+   "firing_totals": [
+    4,
+    6
+   ],
+   "lines": [
+    {
+     "as_of": "1863-06-30/1863-07-09",
+     "state": "present",
+     "scope": "battery",
+     "total": 4,
+     "tier": "inferred",
+     "evidence_ids": [
+      "us-art-corps:0317"
+     ],
+     "cite": {
+      "id": "us-art-corps:0317",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R241",
+      "printed_page": 694,
+      "offset": 2427189
+     }
+    },
+    {
+     "as_of": "1863-07-10",
+     "state": "present",
+     "scope": "battery",
+     "total": 6,
+     "tier": "inferred",
+     "evidence_ids": [
+      "us-art-corps:0317"
+     ],
+     "cite": {
+      "id": "us-art-corps:0317",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R241",
+      "printed_page": 694,
+      "offset": 2427189
+     }
+    }
+   ]
+  },
   "us-art-reserve-mcgilvery-9ma": {
    "name": "9th MA",
    "army": "US",
@@ -1652,7 +1705,8 @@
       "report_id": "OR27-2-R478",
       "printed_page": 493,
       "offset": 1837239
-     }
+     },
+     "outside_scene": true
     },
     {
      "as_of": "1863-07-01/1863-07-03",
@@ -1908,7 +1962,8 @@
       "report_id": "OR27-2-R554",
       "printed_page": 653,
       "offset": 2429641
-     }
+     },
+     "part_of_total": true
     },
     {
      "as_of": "1863-07-02/1863-07-03",
@@ -1924,11 +1979,11 @@
      }
     },
     {
-     "as_of": null,
+     "as_of": "1863-07-04/1864-01-19",
      "state": "present",
      "scope": "battalion",
      "total": 11,
-     "tier": "documented",
+     "tier": "inferred",
      "evidence_ids": [
       "cs-art-3c:0057"
      ],

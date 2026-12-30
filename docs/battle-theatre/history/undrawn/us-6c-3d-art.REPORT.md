@@ -13,7 +13,7 @@ The checker's `--complete` list for the group: 21 of 21 units and 84 of 85 items
 
 ## 3. What the roster merge took from this file
 
-Nothing of this file is merged into the roster in this pass: the units it confirms have no row in the verified table (the table is built from the kit evidence plan), so a roster unit for them would stand in the layer without a table row. They stay confirmed here, ready for the merge when the evidence plan holds them.
+The file holds no unit to add (gap records and status records only): nothing of it enters the roster.
 
 ## 4. Owed (nothing is dropped)
 

@@ -170,6 +170,8 @@ def build_tables():
         "action_table_note": "The B.6.15.3 action-by-action table (June 26 - July 16) is event data, not kit data; it is NOT reproduced here (routed to the timeline: GOVERNANCE/timeline_seed.jsonl). Listed in KIT-NOTES.md.",
         "sources": used_sources(CV.CAV_CARDS, CV.STRENGTHS, CV.HORSES, CV.CARBINE_FACTS)[0],
     }
+    # DEC-STRUCT-WEAK-1: the manifest the gate reads (kit_specs.json sources) holds every key that the four tables cite; tools/bt/recon_kit_sources_union.py applies the same union to the committed file
+    kit_specs["sources"] = dict(sorted({**kit_specs["sources"], **weapons["sources"], **artillery["sources"], **cavalry["sources"]}.items()))
     return kit_specs, weapons, artillery, cavalry
 
 

@@ -345,9 +345,9 @@ def main(argv=None):
     hb = CU.find_quote(REPO, 'OR27-2', qb)[0]
     sb = or_source('OR27-2-R527', qb, hb['offset'], None, None)
     sb['passage'] = [2220700, 2222700]
-    w.add('unit', 'cs-2c-rodes-blackford', 'documented', 'Maj. Eugene Blackford, Fifth Alabama, reports "the action of the corps of sharpshooters under my command" on 1 to 3 July, after instructions from General Rodes: a body of sharpshooters of Rodes\' division that stood outside its regiments and brigades.', sb,
+    w.add('unit', 'cs-2c-rodes-blackford', 'documented', 'Maj. Eugene Blackford, Fifth Alabama, reports "the action of the corps of sharpshooters under my command" on 1 to 3 July, after instructions from General Rodes.', sb,
           unit={'action': 'add', 'parent': 'cs-2c-rodes', 'name': "Blackford's sharpshooter battalion (Rodes' division)", 'level': 'battalion', 'arm': 'infantry', 'status': 'on_field'},
-          note='The kit record CS.5ALBN names this body "5th Alabama Battalion (Blackford\'s sharpshooters)"; the roster\'s 5th Alabama Battalion stands in Archer\'s brigade (cs-3c-heth-archer-5albn) and is another unit. The men of the corps are drawn from the regiments of the division, so the layer draws them twice unless the figure of the regiments is read as net of them (a marked reconstruction of this unit\'s figure is the builder\'s).')
+          note='The kit record CS.5ALBN names this body "5th Alabama Battalion (Blackford\'s sharpshooters)"; the roster\'s 5th Alabama Battalion stands in Archer\'s brigade (cs-3c-heth-archer-5albn) and is another unit. If the men of the corps were detailed from the regiments of the division, as such bodies were, the layer draws them twice, because the regiments are drawn at their full figures (a marked reconstruction of this unit\'s figure is the builder\'s; EG-RECON-ROSTER-3). No held text says how the corps was made up.')
     w = writers['cs-3c-pender-resart']
     qh = 'Capt. William T. Haskell, in command of a select batialion of sharpshooters'
     hh = CU.find_quote(REPO, 'OR27-2', qh)[0]
@@ -355,7 +355,7 @@ def main(argv=None):
     sh['passage'] = [2470600, 2472200]
     w.add('unit', 'cs-3c-pender-mcgowan-haskell', 'documented', 'Col. Abner Perrin, commanding McGowan\'s brigade, reports Capt. William T. Haskell "in command of a select battalion of sharpshooters" (the OCR prints batialion) that charged the enemy skirmishers on 2 July, Haskell being mortally wounded.', sh, ocr=True,
           unit={'action': 'add', 'parent': 'cs-3c-pender-mcgowan', 'name': "Haskell's sharpshooter battalion (McGowan's brigade)", 'level': 'battalion', 'arm': 'infantry', 'status': 'on_field'},
-          note='The kit record CS.SCSSBN (a South Carolina sharpshooter battalion, brigade unknown) is this battalion: R557 is the report of the brigade commander and names it. NOT merged into the roster in this pass: the kit evidence line of the record (army-hq:0151) stands in the group army-hq, which does not hold McGowan\'s brigade, so a link would orphan the line; a new evidence line in the group cs-pender (documented, from R557) is owed first. The men are drawn from the regiments of the brigade, so the layer would draw them twice unless the figure of the regiments is read as net of them.')
+          note='The kit record CS.SCSSBN (a South Carolina sharpshooter battalion, brigade unknown) is this battalion: R557 is the report of the brigade commander and names it. NOT merged into the roster in this pass: the kit evidence line of the record (army-hq:0151) stands in the group army-hq, which does not hold McGowan\'s brigade, so a link would orphan the line; a new evidence line in the group cs-pender (documented, from R557) is owed first. If its men were detailed from the regiments of the brigade, the layer would draw them twice (EG-RECON-ROSTER-3); no held text says how the battalion was made up.')
     w = writers['us-5c']
     q5 = 'receiving additions from the old Fifth New York (Duryea Zouaves)'
     h5 = CU.find_quote(REPO, 'NY3', q5)[0]

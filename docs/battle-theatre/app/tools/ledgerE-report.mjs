@@ -14,7 +14,7 @@ const WHOLE = /never on the field|not engaged in the battle|guarding corps train
 
 export function ledgerEReport(raw, T) {
   const cd = raw.placementClaims, dp = raw.claimDispositions; if (!cd || !(cd.ledgers || {}).E) return null;
-  const L = createRealHistory({ raw, T, helpers }), Lv7 = createRealHistory({ raw: { ...raw, placementClaims: withoutV8(cd) }, T, helpers });
+  const L = createRealHistory({ raw, T, helpers }), Lv7 = createRealHistory({ raw: { ...raw, placementClaims: withoutV8(cd), ...(raw.reconstructions ? { reconstructions: { ...raw.reconstructions, roads: (raw.reconstructions.roads || []).filter(r => !r.attached_to) } } : {}) }, T, helpers });      // round 17: a reconstructed road attached to a formation whose road is a ledger-E row (Dilger's battery, the Third Division) rests on that row: the layer without ledger E has no such record
   const led = loadLedgers(), E = led.claims.filter(c => c.ledger === 'E'), byTier = a => { const m = { documented: 0, inferred: 0, 'plausible-procedural': 0, other: 0 }; for (const c of a) m[c.tier in m ? c.tier : 'other']++; return m; };
   const rows = dp.rows.filter(r => r[1] === 'E'), claimById = new Map(led.claims.map(c => [c.claim_id, c])), eIds = new Set(E.map(c => c.claim_id));
   const dispOf = id => (rows.find(r => r[0] === id) || [])[4];

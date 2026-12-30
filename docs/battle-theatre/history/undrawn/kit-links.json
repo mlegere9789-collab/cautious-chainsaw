@@ -2,666 +2,6 @@
  "_doc": "Which kit record (kit/verified_oob.json, the unit ids of the Official Records tables as the kit plan holds them) is which unit of the roster, written by tools/write_roster_groups.py with the evidence of each link (same printed name, same parent), and the unit record(s) of the group file that carry the roster unit. Read by tools/bt/roster_merge.py (the integrator) and by tools/bt/kit_crosswalk.py (the alias that links a kit record to its roster unit). A link with `reconstruction` true is a kit record that is no unit: the roster carries a placeholder, marked RECONSTRUCTED, not documented, and does not draw it (register EG-RECON-ROSTER-n).",
  "links": [
   {
-   "kit": "CS.5ALBN",
-   "roster": "cs-2c-rodes-blackford",
-   "group": "cs-2c-rodes-resart",
-   "claims": [
-    "U-cs-2c-rodes-resart-0014"
-   ],
-   "kit_name": "5th Alabama Battalion (Blackford's sharpshooters)",
-   "roster_name": "Blackford's sharpshooter battalion (Rodes' division)",
-   "parent": "cs-2c-rodes",
-   "level": "battalion",
-   "arm": "infantry",
-   "status": "on_field",
-   "basis": "the kit record CS.5ALBN (5th Alabama Battalion (Blackford's sharpshooters)) is the unit of the unit record U-cs-2c-rodes-resart-0014: Blackford's corps of sharpshooters of Rodes' division (R527); the roster's 5th Alabama Battalion of Archer's brigade is another unit"
-  },
-  {
-   "kit": "CS.ART.1st_Md",
-   "roster": "cs-2c-johnson-andrews-1mdbattery",
-   "group": "cs-2c-johnson",
-   "claims": [
-    "U-cs-2c-johnson-0001"
-   ],
-   "kit_name": "1st Md battery",
-   "roster_name": "1st Maryland Battery (Dement)",
-   "parent": "cs-2c-johnson-andrews",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.1st_Md (1st Md battery, parent cs-2c-johnson-andrews) and the unit record U-cs-2c-johnson-0001 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.1st_NC_A",
-   "roster": "cs-1c-mclaws-cabell-1ncarta",
-   "group": "cs-1c-mclaws",
-   "claims": [
-    "U-cs-1c-mclaws-0001"
-   ],
-   "kit_name": "1st NC A battery",
-   "roster_name": "1st North Carolina Artillery, Battery A (Manly)",
-   "parent": "cs-1c-mclaws-cabell",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.1st_NC_A (1st NC A battery, parent cs-1c-mclaws-cabell) and the unit record U-cs-1c-mclaws-0001 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.1st_Richmond_Howitzers",
-   "roster": "cs-1c-mclaws-cabell-1richmondhowitzers",
-   "group": "cs-1c-mclaws",
-   "claims": [
-    "U-cs-1c-mclaws-0003"
-   ],
-   "kit_name": "1st Richmond Howitzers",
-   "roster_name": "1st Richmond Howitzers (McCarthy)",
-   "parent": "cs-1c-mclaws-cabell",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.1st_Richmond_Howitzers (1st Richmond Howitzers, parent cs-1c-mclaws-cabell) and the unit record U-cs-1c-mclaws-0003 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.2nd_Rockbridge",
-   "roster": "cs-3c-res-art-mcintosh-2rockbridge",
-   "group": "cs-3c-pender-resart",
-   "claims": [
-    "U-cs-3c-pender-resart-0007"
-   ],
-   "kit_name": "2nd Rockbridge battery",
-   "roster_name": "2d Rockbridge (Virginia) Artillery (Wallace)",
-   "parent": "cs-3c-res-art-mcintosh",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.2nd_Rockbridge (2nd Rockbridge battery, parent cs-3c-res-art-mcintosh) and the unit record U-cs-3c-pender-resart-0007 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Alleghany",
-   "roster": "cs-2c-johnson-andrews-alleghany",
-   "group": "cs-2c-johnson",
-   "claims": [
-    "U-cs-2c-johnson-0002"
-   ],
-   "kit_name": "Alleghany battery",
-   "roster_name": "Alleghany (Virginia) Artillery (Carpenter)",
-   "parent": "cs-2c-johnson-andrews",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Alleghany (Alleghany battery, parent cs-2c-johnson-andrews) and the unit record U-cs-2c-johnson-0002 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Blount_s",
-   "roster": "cs-1c-pickett-dearing-blount",
-   "group": "cs-1c-pickett",
-   "claims": [
-    "U-cs-1c-pickett-0004"
-   ],
-   "kit_name": "Blount's battery",
-   "roster_name": "Virginia Battery (Blount)",
-   "parent": "cs-1c-pickett-dearing",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Blount_s (Blount's battery, parent cs-1c-pickett-dearing) and the unit record U-cs-1c-pickett-0004 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Branch_NC",
-   "roster": "cs-1c-hood-henry-branchnc",
-   "group": "cs-1c-hood-resart",
-   "claims": [
-    "U-cs-1c-hood-resart-0001"
-   ],
-   "kit_name": "Branch NC battery",
-   "roster_name": "Branch (North Carolina) Artillery (Latham)",
-   "parent": "cs-1c-hood-henry",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Branch_NC (Branch NC battery, parent cs-1c-hood-henry) and the unit record U-cs-1c-hood-resart-0001 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Breathed",
-   "roster": "cs-cav-horse-art-breathed",
-   "group": "cs-cav-hq",
-   "claims": [
-    "U-cs-cav-hq-0001"
-   ],
-   "kit_name": "Breathed battery",
-   "roster_name": "Breathed's (Virginia) Battery",
-   "parent": "cs-cav-horse-art",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Breathed (Breathed battery, parent cs-cav-horse-art) and the unit record U-cs-cav-hq-0001 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Charleston_German_SC",
-   "roster": "cs-1c-hood-henry-germansc",
-   "group": "cs-1c-hood-resart",
-   "claims": [
-    "U-cs-1c-hood-resart-0002"
-   ],
-   "kit_name": "Charleston German SC battery",
-   "roster_name": "German (South Carolina) Artillery (Bachman)",
-   "parent": "cs-1c-hood-henry",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Charleston_German_SC (Charleston German SC battery, parent cs-1c-hood-henry) and the unit record U-cs-1c-hood-resart-0002 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Chesapeake",
-   "roster": "cs-2c-johnson-andrews-chesapeake",
-   "group": "cs-2c-johnson",
-   "claims": [
-    "U-cs-2c-johnson-0003"
-   ],
-   "kit_name": "Chesapeake battery",
-   "roster_name": "Chesapeake (Maryland) Artillery (Brown)",
-   "parent": "cs-2c-johnson-andrews",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Chesapeake (Chesapeake battery, parent cs-2c-johnson-andrews) and the unit record U-cs-2c-johnson-0003 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Chew",
-   "roster": "cs-cav-horse-art-chew",
-   "group": "cs-cav-hq",
-   "claims": [
-    "U-cs-cav-hq-0002"
-   ],
-   "kit_name": "Chew battery",
-   "roster_name": "Chew's (Virginia) Battery",
-   "parent": "cs-cav-horse-art",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Chew (Chew battery, parent cs-cav-horse-art) and the unit record U-cs-cav-hq-0002 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Crenshaw",
-   "roster": "cs-3c-res-art-pegram-crenshaw",
-   "group": "cs-3c-pender-resart",
-   "claims": [
-    "U-cs-3c-pender-resart-0009"
-   ],
-   "kit_name": "Crenshaw battery",
-   "roster_name": "Crenshaw (Virginia) Battery",
-   "parent": "cs-3c-res-art-pegram",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Crenshaw (Crenshaw battery, parent cs-3c-res-art-pegram) and the unit record U-cs-3c-pender-resart-0009 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Danville",
-   "roster": "cs-3c-res-art-mcintosh-danville",
-   "group": "cs-3c-pender-resart",
-   "claims": [
-    "U-cs-3c-pender-resart-0005"
-   ],
-   "kit_name": "Danville battery",
-   "roster_name": "Danville (Virginia) Artillery (Rice)",
-   "parent": "cs-3c-res-art-mcintosh",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Danville (Danville battery, parent cs-3c-res-art-mcintosh) and the unit record U-cs-3c-pender-resart-0005 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Donaldsonville",
-   "roster": "cs-3c-heth-garnett-donaldsonville",
-   "group": "cs-3c-heth",
-   "claims": [
-    "U-cs-3c-heth-0001"
-   ],
-   "kit_name": "Donaldsonville battery",
-   "roster_name": "Donaldsonville (Louisiana) Artillery (Maurin)",
-   "parent": "cs-3c-heth-garnett",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Donaldsonville (Donaldsonville battery, parent cs-3c-heth-garnett) and the unit record U-cs-3c-heth-0001 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Fauquier",
-   "roster": "cs-1c-pickett-dearing-fauquier",
-   "group": "cs-1c-pickett",
-   "claims": [
-    "U-cs-1c-pickett-0001"
-   ],
-   "kit_name": "Fauquier battery",
-   "roster_name": "Fauquier (Virginia) Artillery (Stribling)",
-   "parent": "cs-1c-pickett-dearing",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Fauquier (Fauquier battery, parent cs-1c-pickett-dearing) and the unit record U-cs-1c-pickett-0001 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Fredericksburg",
-   "roster": "cs-3c-res-art-pegram-fredericksburg",
-   "group": "cs-3c-pender-resart",
-   "claims": [
-    "U-cs-3c-pender-resart-0010"
-   ],
-   "kit_name": "Fredericksburg battery",
-   "roster_name": "Fredericksburg (Virginia) Artillery (Marye)",
-   "parent": "cs-3c-res-art-pegram",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Fredericksburg (Fredericksburg battery, parent cs-3c-res-art-pegram) and the unit record U-cs-3c-pender-resart-0010 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Griffin",
-   "roster": "cs-cav-horse-art-griffin",
-   "group": "cs-cav-hq",
-   "claims": [
-    "U-cs-cav-hq-0003"
-   ],
-   "kit_name": "Griffin battery",
-   "roster_name": "Griffin's (Maryland) Battery",
-   "parent": "cs-cav-horse-art",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Griffin (Griffin battery, parent cs-cav-horse-art) and the unit record U-cs-cav-hq-0003 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.HURT",
-   "roster": "cs-3c-res-art-mcintosh-hardawayal",
-   "group": "cs-3c-pender-resart",
-   "claims": [
-    "U-cs-3c-pender-resart-0006"
-   ],
-   "kit_name": "Hardaway AL battery",
-   "roster_name": "Hardaway (Alabama) Artillery (Hurt)",
-   "parent": "cs-3c-res-art-mcintosh",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.HURT (Hardaway AL battery, parent cs-3c-res-art-mcintosh) and the unit record U-cs-3c-pender-resart-0006 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Hampden",
-   "roster": "cs-1c-pickett-dearing-hampden",
-   "group": "cs-1c-pickett",
-   "claims": [
-    "U-cs-1c-pickett-0002"
-   ],
-   "kit_name": "Hampden battery",
-   "roster_name": "Hampden (Virginia) Artillery (Caskie)",
-   "parent": "cs-1c-pickett-dearing",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Hampden (Hampden battery, parent cs-1c-pickett-dearing) and the unit record U-cs-1c-pickett-0002 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Hart",
-   "roster": "cs-cav-horse-art-hart",
-   "group": "cs-cav-hq",
-   "claims": [
-    "U-cs-cav-hq-0004"
-   ],
-   "kit_name": "Hart battery",
-   "roster_name": "Hart's (South Carolina) Battery",
-   "parent": "cs-cav-horse-art",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Hart (Hart battery, parent cs-cav-horse-art) and the unit record U-cs-cav-hq-0004 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Huger",
-   "roster": "cs-3c-heth-garnett-huger",
-   "group": "cs-3c-heth",
-   "claims": [
-    "U-cs-3c-heth-0002"
-   ],
-   "kit_name": "Huger battery",
-   "roster_name": "Huger (Virginia) Artillery (Moore)",
-   "parent": "cs-3c-heth-garnett",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Huger (Huger battery, parent cs-3c-heth-garnett) and the unit record U-cs-3c-heth-0002 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Jefferson_Davis_AL",
-   "roster": "cs-2c-rodes-carter-jeffdavisal",
-   "group": "cs-2c-rodes-resart",
-   "claims": [
-    "U-cs-2c-rodes-resart-0001"
-   ],
-   "kit_name": "Jefferson Davis AL battery",
-   "roster_name": "Jeff. Davis (Alabama) Artillery (Reese)",
-   "parent": "cs-2c-rodes-carter",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Jefferson_Davis_AL (Jefferson Davis AL battery, parent cs-2c-rodes-carter) and the unit record U-cs-2c-rodes-resart-0001 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Johnson_s",
-   "roster": "cs-3c-res-art-mcintosh-johnson",
-   "group": "cs-3c-pender-resart",
-   "claims": [
-    "U-cs-3c-pender-resart-0008"
-   ],
-   "kit_name": "Johnson's battery",
-   "roster_name": "Virginia Battery (Johnson)",
-   "parent": "cs-3c-res-art-mcintosh",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Johnson_s (Johnson's battery, parent cs-3c-res-art-mcintosh) and the unit record U-cs-3c-pender-resart-0008 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.King_William",
-   "roster": "cs-2c-rodes-carter-kingwilliam",
-   "group": "cs-2c-rodes-resart",
-   "claims": [
-    "U-cs-2c-rodes-resart-0002"
-   ],
-   "kit_name": "King William battery",
-   "roster_name": "King William (Virginia) Artillery (Carter)",
-   "parent": "cs-2c-rodes-carter",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.King_William (King William battery, parent cs-2c-rodes-carter) and the unit record U-cs-2c-rodes-resart-0002 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Lee",
-   "roster": "cs-2c-johnson-andrews-lee",
-   "group": "cs-2c-johnson",
-   "claims": [
-    "U-cs-2c-johnson-0004"
-   ],
-   "kit_name": "Lee battery",
-   "roster_name": "Lee (Virginia) Battery (Raine)",
-   "parent": "cs-2c-johnson-andrews",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Lee (Lee battery, parent cs-2c-johnson-andrews) and the unit record U-cs-2c-johnson-0004 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Letcher",
-   "roster": "cs-3c-res-art-pegram-letcher",
-   "group": "cs-3c-pender-resart",
-   "claims": [
-    "U-cs-3c-pender-resart-0011"
-   ],
-   "kit_name": "Letcher battery",
-   "roster_name": "Letcher (Virginia) Artillery (Brander)",
-   "parent": "cs-3c-res-art-pegram",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Letcher (Letcher battery, parent cs-3c-res-art-pegram) and the unit record U-cs-3c-pender-resart-0011 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Lewis",
-   "roster": "cs-3c-heth-garnett-lewis",
-   "group": "cs-3c-heth",
-   "claims": [
-    "U-cs-3c-heth-0003"
-   ],
-   "kit_name": "Lewis battery",
-   "roster_name": "Lewis (Virginia) Artillery (Lewis)",
-   "parent": "cs-3c-heth-garnett",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Lewis (Lewis battery, parent cs-3c-heth-garnett) and the unit record U-cs-3c-heth-0003 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.McGregor",
-   "roster": "cs-cav-horse-art-mcgregor",
-   "group": "cs-cav-hq",
-   "claims": [
-    "U-cs-cav-hq-0005"
-   ],
-   "kit_name": "McGregor battery",
-   "roster_name": "McGregor's (Virginia) Battery",
-   "parent": "cs-cav-horse-art",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.McGregor (McGregor battery, parent cs-cav-horse-art) and the unit record U-cs-cav-hq-0005 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Miller",
-   "roster": "cs-1c-res-art-washington-3co",
-   "group": "cs-1c-hood-resart",
-   "claims": [
-    "U-cs-1c-hood-resart-0007"
-   ],
-   "kit_name": "Miller battery",
-   "roster_name": "Washington Artillery, Third Company (Miller)",
-   "parent": "cs-1c-res-art-washington",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Miller (Miller battery, parent cs-1c-res-art-washington) and the unit record U-cs-1c-hood-resart-0007 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Moorman",
-   "roster": "cs-cav-horse-art-moorman",
-   "group": "cs-cav-hq",
-   "claims": [
-    "U-cs-cav-hq-0006"
-   ],
-   "kit_name": "Moorman battery",
-   "roster_name": "Moorman's (Virginia) Battery",
-   "parent": "cs-cav-horse-art",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Moorman (Moorman battery, parent cs-cav-horse-art) and the unit record U-cs-cav-hq-0006 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Morris",
-   "roster": "cs-2c-rodes-carter-morris",
-   "group": "cs-2c-rodes-resart",
-   "claims": [
-    "U-cs-2c-rodes-resart-0003"
-   ],
-   "kit_name": "Morris battery",
-   "roster_name": "Morris (Virginia) Artillery (Page)",
-   "parent": "cs-2c-rodes-carter",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Morris (Morris battery, parent cs-2c-rodes-carter) and the unit record U-cs-2c-rodes-resart-0003 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Norcom",
-   "roster": "cs-1c-res-art-washington-4co",
-   "group": "cs-1c-hood-resart",
-   "claims": [
-    "U-cs-1c-hood-resart-0008"
-   ],
-   "kit_name": "Norcom battery",
-   "roster_name": "Washington Artillery, Fourth Company (Norcom)",
-   "parent": "cs-1c-res-art-washington",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Norcom (Norcom battery, parent cs-1c-res-art-washington) and the unit record U-cs-1c-hood-resart-0008 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Norfolk_Blues",
-   "roster": "cs-3c-heth-garnett-norfolkblues",
-   "group": "cs-3c-heth",
-   "claims": [
-    "U-cs-3c-heth-0004"
-   ],
-   "kit_name": "Norfolk Blues battery",
-   "roster_name": "Norfolk Light Artillery Blues (Grandy)",
-   "parent": "cs-3c-heth-garnett",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Norfolk_Blues (Norfolk Blues battery, parent cs-3c-heth-garnett) and the unit record U-cs-3c-heth-0004 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Orange",
-   "roster": "cs-2c-rodes-carter-orange",
-   "group": "cs-2c-rodes-resart",
-   "claims": [
-    "U-cs-2c-rodes-resart-0004"
-   ],
-   "kit_name": "Orange battery",
-   "roster_name": "Orange (Virginia) Artillery (Fry)",
-   "parent": "cs-2c-rodes-carter",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Orange (Orange battery, parent cs-2c-rodes-carter) and the unit record U-cs-2c-rodes-resart-0004 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Palmetto_SC",
-   "roster": "cs-1c-hood-henry-palmettosc",
-   "group": "cs-1c-hood-resart",
-   "claims": [
-    "U-cs-1c-hood-resart-0003"
-   ],
-   "kit_name": "Palmetto SC battery",
-   "roster_name": "Palmetto (South Carolina) Light Artillery (Garden)",
-   "parent": "cs-1c-hood-henry",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Palmetto_SC (Palmetto SC battery, parent cs-1c-hood-henry) and the unit record U-cs-1c-hood-resart-0003 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Pee_Dee",
-   "roster": "cs-3c-res-art-pegram-peedeesc",
-   "group": "cs-3c-pender-resart",
-   "claims": [
-    "U-cs-3c-pender-resart-0012"
-   ],
-   "kit_name": "Pee Dee battery",
-   "roster_name": "Pee Dee (South Carolina) Artillery (Zimmerman)",
-   "parent": "cs-3c-res-art-pegram",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Pee_Dee (Pee Dee battery, parent cs-3c-res-art-pegram) and the unit record U-cs-3c-pender-resart-0012 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Pulaski_GA",
-   "roster": "cs-1c-mclaws-cabell-pulaskiga",
-   "group": "cs-1c-mclaws",
-   "claims": [
-    "U-cs-1c-mclaws-0002"
-   ],
-   "kit_name": "Pulaski GA battery",
-   "roster_name": "Pulaski (Georgia) Artillery",
-   "parent": "cs-1c-mclaws-cabell",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Pulaski_GA (Pulaski GA battery, parent cs-1c-mclaws-cabell) and the unit record U-cs-1c-mclaws-0002 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Purcell",
-   "roster": "cs-3c-res-art-pegram-purcell",
-   "group": "cs-3c-pender-resart",
-   "claims": [
-    "U-cs-3c-pender-resart-0013"
-   ],
-   "kit_name": "Purcell battery",
-   "roster_name": "Purcell (Virginia) Artillery (McGraw)",
-   "parent": "cs-3c-res-art-pegram",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Purcell (Purcell battery, parent cs-3c-res-art-pegram) and the unit record U-cs-3c-pender-resart-0013 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Richardson",
-   "roster": "cs-1c-res-art-washington-2co",
-   "group": "cs-1c-hood-resart",
-   "claims": [
-    "U-cs-1c-hood-resart-0006"
-   ],
-   "kit_name": "Richardson battery",
-   "roster_name": "Washington Artillery, Second Company (Richardson)",
-   "parent": "cs-1c-res-art-washington",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Richardson (Richardson battery, parent cs-1c-res-art-washington) and the unit record U-cs-1c-hood-resart-0006 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Richmond_Fayette",
-   "roster": "cs-1c-pickett-dearing-richmondfayette",
-   "group": "cs-1c-pickett",
-   "claims": [
-    "U-cs-1c-pickett-0003"
-   ],
-   "kit_name": "Richmond Fayette battery",
-   "roster_name": "Richmond Fayette Artillery (Macon)",
-   "parent": "cs-1c-pickett-dearing",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Richmond_Fayette (Richmond Fayette battery, parent cs-1c-pickett-dearing) and the unit record U-cs-1c-pickett-0003 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Rowan_NC",
-   "roster": "cs-1c-hood-henry-rowannc",
-   "group": "cs-1c-hood-resart",
-   "claims": [
-    "U-cs-1c-hood-resart-0004"
-   ],
-   "kit_name": "Rowan NC battery",
-   "roster_name": "Rowan (North Carolina) Artillery (Reilly)",
-   "parent": "cs-1c-hood-henry",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Rowan_NC (Rowan NC battery, parent cs-1c-hood-henry) and the unit record U-cs-1c-hood-resart-0004 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Squires",
-   "roster": "cs-1c-res-art-washington-1co",
-   "group": "cs-1c-hood-resart",
-   "claims": [
-    "U-cs-1c-hood-resart-0005"
-   ],
-   "kit_name": "Squires battery",
-   "roster_name": "Washington Artillery, First Company (Squires)",
-   "parent": "cs-1c-res-art-washington",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Squires (Squires battery, parent cs-1c-res-art-washington) and the unit record U-cs-1c-hood-resart-0005 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "CS.ART.Troup_GA",
-   "roster": "cs-1c-mclaws-cabell-troupga",
-   "group": "cs-1c-mclaws",
-   "claims": [
-    "U-cs-1c-mclaws-0004"
-   ],
-   "kit_name": "Troup GA battery",
-   "roster_name": "Troup (Georgia) Artillery",
-   "parent": "cs-1c-mclaws-cabell",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record CS.ART.Troup_GA (Troup GA battery, parent cs-1c-mclaws-cabell) and the unit record U-cs-1c-mclaws-0004 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
    "kit": "CS.CAV.11VA",
    "roster": "cs-cav-jones-11va",
    "group": "cs-cav-hq",
@@ -844,126 +184,6 @@
    "basis": "the kit record US.5NY_INF (5th New York Infantry (Duryee's Zouaves)) is the unit of the unit record U-us-5c-0004: the Duryee Zouaves, which the table does not print in the Fifth Corps"
   },
   {
-   "kit": "US.ART.1st_US_E_G",
-   "roster": "us-cav-art-1useg",
-   "group": "us-cav-2d-3d-art",
-   "claims": [
-    "U-us-cav-2d-3d-art-0012"
-   ],
-   "kit_name": "1st US E & G",
-   "roster_name": "1st United States, Batteries E and G (horse artillery, Second Brigade)",
-   "parent": "us-cav-art",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record US.ART.1st_US_E_G (1st US E & G, parent us-cav-art) and the unit record U-us-cav-2d-3d-art-0012 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "US.ART.1st_US_K",
-   "roster": "us-cav-art-1usk",
-   "group": "us-cav-2d-3d-art",
-   "claims": [
-    "U-us-cav-2d-3d-art-0013"
-   ],
-   "kit_name": "1st US K",
-   "roster_name": "1st United States, Battery K (horse artillery, Second Brigade)",
-   "parent": "us-cav-art",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record US.ART.1st_US_K (1st US K, parent us-cav-art) and the unit record U-us-cav-2d-3d-art-0013 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "US.ART.2nd_US_A",
-   "roster": "us-cav-art-2usa",
-   "group": "us-cav-2d-3d-art",
-   "claims": [
-    "U-us-cav-2d-3d-art-0014"
-   ],
-   "kit_name": "2nd US A",
-   "roster_name": "2d United States, Battery A (horse artillery, Second Brigade)",
-   "parent": "us-cav-art",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record US.ART.2nd_US_A (2nd US A, parent us-cav-art) and the unit record U-us-cav-2d-3d-art-0014 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "US.ART.2nd_US_B_L",
-   "roster": "us-cav-art-2usbl",
-   "group": "us-cav-2d-3d-art",
-   "claims": [
-    "U-us-cav-2d-3d-art-0009"
-   ],
-   "kit_name": "2nd US B & L",
-   "roster_name": "2d United States, Batteries B and L (horse artillery, First Brigade)",
-   "parent": "us-cav-art",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record US.ART.2nd_US_B_L (2nd US B & L, parent us-cav-art) and the unit record U-us-cav-2d-3d-art-0009 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "US.ART.2nd_US_M",
-   "roster": "us-cav-art-2usm",
-   "group": "us-cav-2d-3d-art",
-   "claims": [
-    "U-us-cav-2d-3d-art-0010"
-   ],
-   "kit_name": "2nd US M",
-   "roster_name": "2d United States, Battery M (horse artillery, First Brigade)",
-   "parent": "us-cav-art",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record US.ART.2nd_US_M (2nd US M, parent us-cav-art) and the unit record U-us-cav-2d-3d-art-0010 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "US.ART.4th_US_E",
-   "roster": "us-cav-art-4use",
-   "group": "us-cav-2d-3d-art",
-   "claims": [
-    "U-us-cav-2d-3d-art-0011"
-   ],
-   "kit_name": "4th US E",
-   "roster_name": "4th United States, Battery E (horse artillery, First Brigade)",
-   "parent": "us-cav-art",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record US.ART.4th_US_E (4th US E, parent us-cav-art) and the unit record U-us-cav-2d-3d-art-0011 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "US.ART.6th_NY",
-   "roster": "us-cav-art-6ny",
-   "group": "us-cav-2d-3d-art",
-   "claims": [
-    "U-us-cav-2d-3d-art-0008"
-   ],
-   "kit_name": "6th NY",
-   "roster_name": "6th New York Battery (horse artillery, First Brigade)",
-   "parent": "us-cav-art",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record US.ART.6th_NY (6th NY, parent us-cav-art) and the unit record U-us-cav-2d-3d-art-0008 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "US.ART.9th_Mich",
-   "roster": "us-cav-art-9mi",
-   "group": "us-cav-2d-3d-art",
-   "claims": [
-    "U-us-cav-2d-3d-art-0007"
-   ],
-   "kit_name": "9th Mich.",
-   "roster_name": "9th Michigan Battery (horse artillery, First Brigade)",
-   "parent": "us-cav-art",
-   "level": "battery",
-   "arm": "artillery",
-   "status": "on_field",
-   "basis": "the kit record US.ART.9th_Mich (9th Mich., parent us-cav-art) and the unit record U-us-cav-2d-3d-art-0007 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
    "kit": "US.CAV.PURNELL_A",
    "roster": "us-cav-2d-mcintosh-purnell-a",
    "group": "us-cav-2d-3d-art",
@@ -996,6 +216,86 @@
  ],
  "deferred": [
   {
+   "kit": "CS.5ALBN",
+   "roster": "cs-2c-rodes-blackford",
+   "group": "cs-2c-rodes-resart",
+   "claims": [
+    "U-cs-2c-rodes-resart-0014"
+   ],
+   "kit_name": "5th Alabama Battalion (Blackford's sharpshooters)",
+   "roster_name": "Blackford's sharpshooter battalion (Rodes' division)",
+   "parent": "cs-2c-rodes",
+   "level": "battalion",
+   "arm": "infantry",
+   "status": "on_field",
+   "basis": "the kit record CS.5ALBN (5th Alabama Battalion (Blackford's sharpshooters)) is the unit of the unit record U-cs-2c-rodes-resart-0014: Blackford's corps of sharpshooters of Rodes' division (R527); the roster's 5th Alabama Battalion of Archer's brigade is another unit",
+   "deferred": "app/data/infantry-fire-record.json (tools/bt/infantry_fire_extract.py; test infantry-fire-record) must list every infantry unit of the roster that is on the field as a window or a registered gap, and the record is the infantry-fire lane's generated data: a unit merged before it is rebuilt turns that test red; merge when the record is rebuilt (the unit has a report of its own, R527, for the window)"
+  },
+  {
+   "kit": "CS.ART.1st_Md",
+   "roster": "cs-2c-johnson-andrews-1mdbattery",
+   "group": "cs-2c-johnson",
+   "claims": [
+    "U-cs-2c-johnson-0001"
+   ],
+   "kit_name": "1st Md battery",
+   "roster_name": "1st Maryland Battery (Dement)",
+   "parent": "cs-2c-johnson-andrews",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.1st_Md (1st Md battery, parent cs-2c-johnson-andrews) and the unit record U-cs-2c-johnson-0001 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.1st_NC_A",
+   "roster": "cs-1c-mclaws-cabell-1ncarta",
+   "group": "cs-1c-mclaws",
+   "claims": [
+    "U-cs-1c-mclaws-0001"
+   ],
+   "kit_name": "1st NC A battery",
+   "roster_name": "1st North Carolina Artillery, Battery A (Manly)",
+   "parent": "cs-1c-mclaws-cabell",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.1st_NC_A (1st NC A battery, parent cs-1c-mclaws-cabell) and the unit record U-cs-1c-mclaws-0001 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.1st_Richmond_Howitzers",
+   "roster": "cs-1c-mclaws-cabell-1richmondhowitzers",
+   "group": "cs-1c-mclaws",
+   "claims": [
+    "U-cs-1c-mclaws-0003"
+   ],
+   "kit_name": "1st Richmond Howitzers",
+   "roster_name": "1st Richmond Howitzers (McCarthy)",
+   "parent": "cs-1c-mclaws-cabell",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.1st_Richmond_Howitzers (1st Richmond Howitzers, parent cs-1c-mclaws-cabell) and the unit record U-cs-1c-mclaws-0003 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.2nd_Rockbridge",
+   "roster": "cs-3c-res-art-mcintosh-2rockbridge",
+   "group": "cs-3c-pender-resart",
+   "claims": [
+    "U-cs-3c-pender-resart-0007"
+   ],
+   "kit_name": "2nd Rockbridge battery",
+   "roster_name": "2d Rockbridge (Virginia) Artillery (Wallace)",
+   "parent": "cs-3c-res-art-mcintosh",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.2nd_Rockbridge (2nd Rockbridge battery, parent cs-3c-res-art-mcintosh) and the unit record U-cs-3c-pender-resart-0007 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
    "kit": "CS.ART.2nd_and_3rd_Richmond_Howitzers",
    "roster": "cs-2c-res-art-1vaartbn-2and3rh",
    "group": "cs-2c-rodes-resart",
@@ -1010,6 +310,22 @@
    "status": "on_field",
    "basis": "the kit record CS.ART.2nd_and_3rd_Richmond_Howitzers (2nd and 3rd Richmond Howitzers, parent cs-2c-res-art-1vaartbn) and the unit record U-cs-2c-rodes-resart-0013 of the group file say the same battery or regiment: the same printed name and the same parent",
    "deferred": "placement.json holds a road conflict (CF-ROAD-2C-RESERVE or CF-ROAD-2C-JONES) on the battalion as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries"
+  },
+  {
+   "kit": "CS.ART.Alleghany",
+   "roster": "cs-2c-johnson-andrews-alleghany",
+   "group": "cs-2c-johnson",
+   "claims": [
+    "U-cs-2c-johnson-0002"
+   ],
+   "kit_name": "Alleghany battery",
+   "roster_name": "Alleghany (Virginia) Artillery (Carpenter)",
+   "parent": "cs-2c-johnson-andrews",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Alleghany (Alleghany battery, parent cs-2c-johnson-andrews) and the unit record U-cs-2c-johnson-0002 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
   },
   {
    "kit": "CS.ART.Amherst",
@@ -1028,6 +344,70 @@
    "deferred": "placement.json holds a road conflict (CF-ROAD-2C-RESERVE or CF-ROAD-2C-JONES) on the battalion as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries"
   },
   {
+   "kit": "CS.ART.Blount_s",
+   "roster": "cs-1c-pickett-dearing-blount",
+   "group": "cs-1c-pickett",
+   "claims": [
+    "U-cs-1c-pickett-0004"
+   ],
+   "kit_name": "Blount's battery",
+   "roster_name": "Virginia Battery (Blount)",
+   "parent": "cs-1c-pickett-dearing",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Blount_s (Blount's battery, parent cs-1c-pickett-dearing) and the unit record U-cs-1c-pickett-0004 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.Branch_NC",
+   "roster": "cs-1c-hood-henry-branchnc",
+   "group": "cs-1c-hood-resart",
+   "claims": [
+    "U-cs-1c-hood-resart-0001"
+   ],
+   "kit_name": "Branch NC battery",
+   "roster_name": "Branch (North Carolina) Artillery (Latham)",
+   "parent": "cs-1c-hood-henry",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Branch_NC (Branch NC battery, parent cs-1c-hood-henry) and the unit record U-cs-1c-hood-resart-0001 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.Breathed",
+   "roster": "cs-cav-horse-art-breathed",
+   "group": "cs-cav-hq",
+   "claims": [
+    "U-cs-cav-hq-0001"
+   ],
+   "kit_name": "Breathed battery",
+   "roster_name": "Breathed's (Virginia) Battery",
+   "parent": "cs-cav-horse-art",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Breathed (Breathed battery, parent cs-cav-horse-art) and the unit record U-cs-cav-hq-0001 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "app/data/reconstructions.json (app/tools/build-reconstructions.mjs, DEC-RECON-ARRIVALS-2) holds a road conflict (CF-ROAD-STUART-FLEE or CF-ROAD-CAV-ART) on the horse artillery formation as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries"
+  },
+  {
+   "kit": "CS.ART.Charleston_German_SC",
+   "roster": "cs-1c-hood-henry-germansc",
+   "group": "cs-1c-hood-resart",
+   "claims": [
+    "U-cs-1c-hood-resart-0002"
+   ],
+   "kit_name": "Charleston German SC battery",
+   "roster_name": "German (South Carolina) Artillery (Bachman)",
+   "parent": "cs-1c-hood-henry",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Charleston_German_SC (Charleston German SC battery, parent cs-1c-hood-henry) and the unit record U-cs-1c-hood-resart-0002 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
    "kit": "CS.ART.Charlottesville",
    "roster": "cs-2c-early-jones-charlottesville",
    "group": "cs-2c-early",
@@ -1042,6 +422,38 @@
    "status": "on_field",
    "basis": "the kit record CS.ART.Charlottesville (Charlottesville battery, parent cs-2c-early-jones) and the unit record U-cs-2c-early-0002 of the group file say the same battery or regiment: the same printed name and the same parent",
    "deferred": "placement.json holds a road conflict (CF-ROAD-2C-RESERVE or CF-ROAD-2C-JONES) on the battalion as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries"
+  },
+  {
+   "kit": "CS.ART.Chesapeake",
+   "roster": "cs-2c-johnson-andrews-chesapeake",
+   "group": "cs-2c-johnson",
+   "claims": [
+    "U-cs-2c-johnson-0003"
+   ],
+   "kit_name": "Chesapeake battery",
+   "roster_name": "Chesapeake (Maryland) Artillery (Brown)",
+   "parent": "cs-2c-johnson-andrews",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Chesapeake (Chesapeake battery, parent cs-2c-johnson-andrews) and the unit record U-cs-2c-johnson-0003 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.Chew",
+   "roster": "cs-cav-horse-art-chew",
+   "group": "cs-cav-hq",
+   "claims": [
+    "U-cs-cav-hq-0002"
+   ],
+   "kit_name": "Chew battery",
+   "roster_name": "Chew's (Virginia) Battery",
+   "parent": "cs-cav-horse-art",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Chew (Chew battery, parent cs-cav-horse-art) and the unit record U-cs-cav-hq-0002 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "app/data/reconstructions.json (app/tools/build-reconstructions.mjs, DEC-RECON-ARRIVALS-2) holds a road conflict (CF-ROAD-STUART-FLEE or CF-ROAD-CAV-ART) on the horse artillery formation as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries"
   },
   {
    "kit": "CS.ART.Courtney",
@@ -1060,6 +472,70 @@
    "deferred": "placement.json holds a road conflict (CF-ROAD-2C-RESERVE or CF-ROAD-2C-JONES) on the battalion as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries"
   },
   {
+   "kit": "CS.ART.Crenshaw",
+   "roster": "cs-3c-res-art-pegram-crenshaw",
+   "group": "cs-3c-pender-resart",
+   "claims": [
+    "U-cs-3c-pender-resart-0009"
+   ],
+   "kit_name": "Crenshaw battery",
+   "roster_name": "Crenshaw (Virginia) Battery",
+   "parent": "cs-3c-res-art-pegram",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Crenshaw (Crenshaw battery, parent cs-3c-res-art-pegram) and the unit record U-cs-3c-pender-resart-0009 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.Danville",
+   "roster": "cs-3c-res-art-mcintosh-danville",
+   "group": "cs-3c-pender-resart",
+   "claims": [
+    "U-cs-3c-pender-resart-0005"
+   ],
+   "kit_name": "Danville battery",
+   "roster_name": "Danville (Virginia) Artillery (Rice)",
+   "parent": "cs-3c-res-art-mcintosh",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Danville (Danville battery, parent cs-3c-res-art-mcintosh) and the unit record U-cs-3c-pender-resart-0005 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.Donaldsonville",
+   "roster": "cs-3c-heth-garnett-donaldsonville",
+   "group": "cs-3c-heth",
+   "claims": [
+    "U-cs-3c-heth-0001"
+   ],
+   "kit_name": "Donaldsonville battery",
+   "roster_name": "Donaldsonville (Louisiana) Artillery (Maurin)",
+   "parent": "cs-3c-heth-garnett",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Donaldsonville (Donaldsonville battery, parent cs-3c-heth-garnett) and the unit record U-cs-3c-heth-0001 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.Fauquier",
+   "roster": "cs-1c-pickett-dearing-fauquier",
+   "group": "cs-1c-pickett",
+   "claims": [
+    "U-cs-1c-pickett-0001"
+   ],
+   "kit_name": "Fauquier battery",
+   "roster_name": "Fauquier (Virginia) Artillery (Stribling)",
+   "parent": "cs-1c-pickett-dearing",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Fauquier (Fauquier battery, parent cs-1c-pickett-dearing) and the unit record U-cs-1c-pickett-0001 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
    "kit": "CS.ART.Fluvanna",
    "roster": "cs-2c-res-art-nelson-fluvanna",
    "group": "cs-2c-rodes-resart",
@@ -1074,6 +550,198 @@
    "status": "on_field",
    "basis": "the kit record CS.ART.Fluvanna (Fluvanna battery, parent cs-2c-res-art-nelson) and the unit record U-cs-2c-rodes-resart-0011 of the group file say the same battery or regiment: the same printed name and the same parent",
    "deferred": "placement.json holds a road conflict (CF-ROAD-2C-RESERVE or CF-ROAD-2C-JONES) on the battalion as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries"
+  },
+  {
+   "kit": "CS.ART.Fredericksburg",
+   "roster": "cs-3c-res-art-pegram-fredericksburg",
+   "group": "cs-3c-pender-resart",
+   "claims": [
+    "U-cs-3c-pender-resart-0010"
+   ],
+   "kit_name": "Fredericksburg battery",
+   "roster_name": "Fredericksburg (Virginia) Artillery (Marye)",
+   "parent": "cs-3c-res-art-pegram",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Fredericksburg (Fredericksburg battery, parent cs-3c-res-art-pegram) and the unit record U-cs-3c-pender-resart-0010 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.Griffin",
+   "roster": "cs-cav-horse-art-griffin",
+   "group": "cs-cav-hq",
+   "claims": [
+    "U-cs-cav-hq-0003"
+   ],
+   "kit_name": "Griffin battery",
+   "roster_name": "Griffin's (Maryland) Battery",
+   "parent": "cs-cav-horse-art",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Griffin (Griffin battery, parent cs-cav-horse-art) and the unit record U-cs-cav-hq-0003 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "app/data/reconstructions.json (app/tools/build-reconstructions.mjs, DEC-RECON-ARRIVALS-2) holds a road conflict (CF-ROAD-STUART-FLEE or CF-ROAD-CAV-ART) on the horse artillery formation as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries"
+  },
+  {
+   "kit": "CS.ART.HURT",
+   "roster": "cs-3c-res-art-mcintosh-hardawayal",
+   "group": "cs-3c-pender-resart",
+   "claims": [
+    "U-cs-3c-pender-resart-0006"
+   ],
+   "kit_name": "Hardaway AL battery",
+   "roster_name": "Hardaway (Alabama) Artillery (Hurt)",
+   "parent": "cs-3c-res-art-mcintosh",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.HURT (Hardaway AL battery, parent cs-3c-res-art-mcintosh) and the unit record U-cs-3c-pender-resart-0006 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.Hampden",
+   "roster": "cs-1c-pickett-dearing-hampden",
+   "group": "cs-1c-pickett",
+   "claims": [
+    "U-cs-1c-pickett-0002"
+   ],
+   "kit_name": "Hampden battery",
+   "roster_name": "Hampden (Virginia) Artillery (Caskie)",
+   "parent": "cs-1c-pickett-dearing",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Hampden (Hampden battery, parent cs-1c-pickett-dearing) and the unit record U-cs-1c-pickett-0002 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.Hart",
+   "roster": "cs-cav-horse-art-hart",
+   "group": "cs-cav-hq",
+   "claims": [
+    "U-cs-cav-hq-0004"
+   ],
+   "kit_name": "Hart battery",
+   "roster_name": "Hart's (South Carolina) Battery",
+   "parent": "cs-cav-horse-art",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Hart (Hart battery, parent cs-cav-horse-art) and the unit record U-cs-cav-hq-0004 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "app/data/reconstructions.json (app/tools/build-reconstructions.mjs, DEC-RECON-ARRIVALS-2) holds a road conflict (CF-ROAD-STUART-FLEE or CF-ROAD-CAV-ART) on the horse artillery formation as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries"
+  },
+  {
+   "kit": "CS.ART.Huger",
+   "roster": "cs-3c-heth-garnett-huger",
+   "group": "cs-3c-heth",
+   "claims": [
+    "U-cs-3c-heth-0002"
+   ],
+   "kit_name": "Huger battery",
+   "roster_name": "Huger (Virginia) Artillery (Moore)",
+   "parent": "cs-3c-heth-garnett",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Huger (Huger battery, parent cs-3c-heth-garnett) and the unit record U-cs-3c-heth-0002 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.Jefferson_Davis_AL",
+   "roster": "cs-2c-rodes-carter-jeffdavisal",
+   "group": "cs-2c-rodes-resart",
+   "claims": [
+    "U-cs-2c-rodes-resart-0001"
+   ],
+   "kit_name": "Jefferson Davis AL battery",
+   "roster_name": "Jeff. Davis (Alabama) Artillery (Reese)",
+   "parent": "cs-2c-rodes-carter",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Jefferson_Davis_AL (Jefferson Davis AL battery, parent cs-2c-rodes-carter) and the unit record U-cs-2c-rodes-resart-0001 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.Johnson_s",
+   "roster": "cs-3c-res-art-mcintosh-johnson",
+   "group": "cs-3c-pender-resart",
+   "claims": [
+    "U-cs-3c-pender-resart-0008"
+   ],
+   "kit_name": "Johnson's battery",
+   "roster_name": "Virginia Battery (Johnson)",
+   "parent": "cs-3c-res-art-mcintosh",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Johnson_s (Johnson's battery, parent cs-3c-res-art-mcintosh) and the unit record U-cs-3c-pender-resart-0008 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.King_William",
+   "roster": "cs-2c-rodes-carter-kingwilliam",
+   "group": "cs-2c-rodes-resart",
+   "claims": [
+    "U-cs-2c-rodes-resart-0002"
+   ],
+   "kit_name": "King William battery",
+   "roster_name": "King William (Virginia) Artillery (Carter)",
+   "parent": "cs-2c-rodes-carter",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.King_William (King William battery, parent cs-2c-rodes-carter) and the unit record U-cs-2c-rodes-resart-0002 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.Lee",
+   "roster": "cs-2c-johnson-andrews-lee",
+   "group": "cs-2c-johnson",
+   "claims": [
+    "U-cs-2c-johnson-0004"
+   ],
+   "kit_name": "Lee battery",
+   "roster_name": "Lee (Virginia) Battery (Raine)",
+   "parent": "cs-2c-johnson-andrews",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Lee (Lee battery, parent cs-2c-johnson-andrews) and the unit record U-cs-2c-johnson-0004 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.Letcher",
+   "roster": "cs-3c-res-art-pegram-letcher",
+   "group": "cs-3c-pender-resart",
+   "claims": [
+    "U-cs-3c-pender-resart-0011"
+   ],
+   "kit_name": "Letcher battery",
+   "roster_name": "Letcher (Virginia) Artillery (Brander)",
+   "parent": "cs-3c-res-art-pegram",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Letcher (Letcher battery, parent cs-3c-res-art-pegram) and the unit record U-cs-3c-pender-resart-0011 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.Lewis",
+   "roster": "cs-3c-heth-garnett-lewis",
+   "group": "cs-3c-heth",
+   "claims": [
+    "U-cs-3c-heth-0003"
+   ],
+   "kit_name": "Lewis battery",
+   "roster_name": "Lewis (Virginia) Artillery (Lewis)",
+   "parent": "cs-3c-heth-garnett",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Lewis (Lewis battery, parent cs-3c-heth-garnett) and the unit record U-cs-3c-heth-0003 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
   },
   {
    "kit": "CS.ART.Louisiana_Guard",
@@ -1092,6 +760,22 @@
    "deferred": "placement.json holds a road conflict (CF-ROAD-2C-RESERVE or CF-ROAD-2C-JONES) on the battalion as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries"
   },
   {
+   "kit": "CS.ART.McGregor",
+   "roster": "cs-cav-horse-art-mcgregor",
+   "group": "cs-cav-hq",
+   "claims": [
+    "U-cs-cav-hq-0005"
+   ],
+   "kit_name": "McGregor battery",
+   "roster_name": "McGregor's (Virginia) Battery",
+   "parent": "cs-cav-horse-art",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.McGregor (McGregor battery, parent cs-cav-horse-art) and the unit record U-cs-cav-hq-0005 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "app/data/reconstructions.json (app/tools/build-reconstructions.mjs, DEC-RECON-ARRIVALS-2) holds a road conflict (CF-ROAD-STUART-FLEE or CF-ROAD-CAV-ART) on the horse artillery formation as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries"
+  },
+  {
    "kit": "CS.ART.Milledge_GA",
    "roster": "cs-2c-res-art-nelson-milledge",
    "group": "cs-2c-rodes-resart",
@@ -1106,6 +790,134 @@
    "status": "on_field",
    "basis": "the kit record CS.ART.Milledge_GA (Milledge GA battery, parent cs-2c-res-art-nelson) and the unit record U-cs-2c-rodes-resart-0012 of the group file say the same battery or regiment: the same printed name and the same parent",
    "deferred": "placement.json holds a road conflict (CF-ROAD-2C-RESERVE or CF-ROAD-2C-JONES) on the battalion as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries"
+  },
+  {
+   "kit": "CS.ART.Miller",
+   "roster": "cs-1c-res-art-washington-3co",
+   "group": "cs-1c-hood-resart",
+   "claims": [
+    "U-cs-1c-hood-resart-0007"
+   ],
+   "kit_name": "Miller battery",
+   "roster_name": "Washington Artillery, Third Company (Miller)",
+   "parent": "cs-1c-res-art-washington",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Miller (Miller battery, parent cs-1c-res-art-washington) and the unit record U-cs-1c-hood-resart-0007 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.Moorman",
+   "roster": "cs-cav-horse-art-moorman",
+   "group": "cs-cav-hq",
+   "claims": [
+    "U-cs-cav-hq-0006"
+   ],
+   "kit_name": "Moorman battery",
+   "roster_name": "Moorman's (Virginia) Battery",
+   "parent": "cs-cav-horse-art",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Moorman (Moorman battery, parent cs-cav-horse-art) and the unit record U-cs-cav-hq-0006 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "app/data/reconstructions.json (app/tools/build-reconstructions.mjs, DEC-RECON-ARRIVALS-2) holds a road conflict (CF-ROAD-STUART-FLEE or CF-ROAD-CAV-ART) on the horse artillery formation as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries"
+  },
+  {
+   "kit": "CS.ART.Morris",
+   "roster": "cs-2c-rodes-carter-morris",
+   "group": "cs-2c-rodes-resart",
+   "claims": [
+    "U-cs-2c-rodes-resart-0003"
+   ],
+   "kit_name": "Morris battery",
+   "roster_name": "Morris (Virginia) Artillery (Page)",
+   "parent": "cs-2c-rodes-carter",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Morris (Morris battery, parent cs-2c-rodes-carter) and the unit record U-cs-2c-rodes-resart-0003 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.Norcom",
+   "roster": "cs-1c-res-art-washington-4co",
+   "group": "cs-1c-hood-resart",
+   "claims": [
+    "U-cs-1c-hood-resart-0008"
+   ],
+   "kit_name": "Norcom battery",
+   "roster_name": "Washington Artillery, Fourth Company (Norcom)",
+   "parent": "cs-1c-res-art-washington",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Norcom (Norcom battery, parent cs-1c-res-art-washington) and the unit record U-cs-1c-hood-resart-0008 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.Norfolk_Blues",
+   "roster": "cs-3c-heth-garnett-norfolkblues",
+   "group": "cs-3c-heth",
+   "claims": [
+    "U-cs-3c-heth-0004"
+   ],
+   "kit_name": "Norfolk Blues battery",
+   "roster_name": "Norfolk Light Artillery Blues (Grandy)",
+   "parent": "cs-3c-heth-garnett",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Norfolk_Blues (Norfolk Blues battery, parent cs-3c-heth-garnett) and the unit record U-cs-3c-heth-0004 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.Orange",
+   "roster": "cs-2c-rodes-carter-orange",
+   "group": "cs-2c-rodes-resart",
+   "claims": [
+    "U-cs-2c-rodes-resart-0004"
+   ],
+   "kit_name": "Orange battery",
+   "roster_name": "Orange (Virginia) Artillery (Fry)",
+   "parent": "cs-2c-rodes-carter",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Orange (Orange battery, parent cs-2c-rodes-carter) and the unit record U-cs-2c-rodes-resart-0004 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.Palmetto_SC",
+   "roster": "cs-1c-hood-henry-palmettosc",
+   "group": "cs-1c-hood-resart",
+   "claims": [
+    "U-cs-1c-hood-resart-0003"
+   ],
+   "kit_name": "Palmetto SC battery",
+   "roster_name": "Palmetto (South Carolina) Light Artillery (Garden)",
+   "parent": "cs-1c-hood-henry",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Palmetto_SC (Palmetto SC battery, parent cs-1c-hood-henry) and the unit record U-cs-1c-hood-resart-0003 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.Pee_Dee",
+   "roster": "cs-3c-res-art-pegram-peedeesc",
+   "group": "cs-3c-pender-resart",
+   "claims": [
+    "U-cs-3c-pender-resart-0012"
+   ],
+   "kit_name": "Pee Dee battery",
+   "roster_name": "Pee Dee (South Carolina) Artillery (Zimmerman)",
+   "parent": "cs-3c-res-art-pegram",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Pee_Dee (Pee Dee battery, parent cs-3c-res-art-pegram) and the unit record U-cs-3c-pender-resart-0012 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
   },
   {
    "kit": "CS.ART.Powhatan",
@@ -1124,6 +936,70 @@
    "deferred": "placement.json holds a road conflict (CF-ROAD-2C-RESERVE or CF-ROAD-2C-JONES) on the battalion as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries"
   },
   {
+   "kit": "CS.ART.Pulaski_GA",
+   "roster": "cs-1c-mclaws-cabell-pulaskiga",
+   "group": "cs-1c-mclaws",
+   "claims": [
+    "U-cs-1c-mclaws-0002"
+   ],
+   "kit_name": "Pulaski GA battery",
+   "roster_name": "Pulaski (Georgia) Artillery",
+   "parent": "cs-1c-mclaws-cabell",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Pulaski_GA (Pulaski GA battery, parent cs-1c-mclaws-cabell) and the unit record U-cs-1c-mclaws-0002 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.Purcell",
+   "roster": "cs-3c-res-art-pegram-purcell",
+   "group": "cs-3c-pender-resart",
+   "claims": [
+    "U-cs-3c-pender-resart-0013"
+   ],
+   "kit_name": "Purcell battery",
+   "roster_name": "Purcell (Virginia) Artillery (McGraw)",
+   "parent": "cs-3c-res-art-pegram",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Purcell (Purcell battery, parent cs-3c-res-art-pegram) and the unit record U-cs-3c-pender-resart-0013 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.Richardson",
+   "roster": "cs-1c-res-art-washington-2co",
+   "group": "cs-1c-hood-resart",
+   "claims": [
+    "U-cs-1c-hood-resart-0006"
+   ],
+   "kit_name": "Richardson battery",
+   "roster_name": "Washington Artillery, Second Company (Richardson)",
+   "parent": "cs-1c-res-art-washington",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Richardson (Richardson battery, parent cs-1c-res-art-washington) and the unit record U-cs-1c-hood-resart-0006 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "CS.ART.Richmond_Fayette",
+   "roster": "cs-1c-pickett-dearing-richmondfayette",
+   "group": "cs-1c-pickett",
+   "claims": [
+    "U-cs-1c-pickett-0003"
+   ],
+   "kit_name": "Richmond Fayette battery",
+   "roster_name": "Richmond Fayette Artillery (Macon)",
+   "parent": "cs-1c-pickett-dearing",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Richmond_Fayette (Richmond Fayette battery, parent cs-1c-pickett-dearing) and the unit record U-cs-1c-pickett-0003 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
    "kit": "CS.ART.Rockbridge",
    "roster": "cs-2c-res-art-1vaartbn-rockbridge",
    "group": "cs-2c-rodes-resart",
@@ -1138,6 +1014,22 @@
    "status": "on_field",
    "basis": "the kit record CS.ART.Rockbridge (Rockbridge battery, parent cs-2c-res-art-1vaartbn) and the unit record U-cs-2c-rodes-resart-0008 of the group file say the same battery or regiment: the same printed name and the same parent",
    "deferred": "placement.json holds a road conflict (CF-ROAD-2C-RESERVE or CF-ROAD-2C-JONES) on the battalion as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries"
+  },
+  {
+   "kit": "CS.ART.Rowan_NC",
+   "roster": "cs-1c-hood-henry-rowannc",
+   "group": "cs-1c-hood-resart",
+   "claims": [
+    "U-cs-1c-hood-resart-0004"
+   ],
+   "kit_name": "Rowan NC battery",
+   "roster_name": "Rowan (North Carolina) Artillery (Reilly)",
+   "parent": "cs-1c-hood-henry",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Rowan_NC (Rowan NC battery, parent cs-1c-hood-henry) and the unit record U-cs-1c-hood-resart-0004 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
   },
   {
    "kit": "CS.ART.Salem",
@@ -1156,6 +1048,22 @@
    "deferred": "placement.json holds a road conflict (CF-ROAD-2C-RESERVE or CF-ROAD-2C-JONES) on the battalion as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries"
   },
   {
+   "kit": "CS.ART.Squires",
+   "roster": "cs-1c-res-art-washington-1co",
+   "group": "cs-1c-hood-resart",
+   "claims": [
+    "U-cs-1c-hood-resart-0005"
+   ],
+   "kit_name": "Squires battery",
+   "roster_name": "Washington Artillery, First Company (Squires)",
+   "parent": "cs-1c-res-art-washington",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Squires (Squires battery, parent cs-1c-res-art-washington) and the unit record U-cs-1c-hood-resart-0005 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
    "kit": "CS.ART.Staunton",
    "roster": "cs-2c-early-jones-staunton",
    "group": "cs-2c-early",
@@ -1170,6 +1078,150 @@
    "status": "on_field",
    "basis": "the kit record CS.ART.Staunton (Staunton battery, parent cs-2c-early-jones) and the unit record U-cs-2c-early-0005 of the group file say the same battery or regiment: the same printed name and the same parent",
    "deferred": "placement.json holds a road conflict (CF-ROAD-2C-RESERVE or CF-ROAD-2C-JONES) on the battalion as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries"
+  },
+  {
+   "kit": "CS.ART.Troup_GA",
+   "roster": "cs-1c-mclaws-cabell-troupga",
+   "group": "cs-1c-mclaws",
+   "claims": [
+    "U-cs-1c-mclaws-0004"
+   ],
+   "kit_name": "Troup GA battery",
+   "roster_name": "Troup (Georgia) Artillery",
+   "parent": "cs-1c-mclaws-cabell",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record CS.ART.Troup_GA (Troup GA battery, parent cs-1c-mclaws-cabell) and the unit record U-cs-1c-mclaws-0004 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries"
+  },
+  {
+   "kit": "US.ART.1st_US_E_G",
+   "roster": "us-cav-art-1useg",
+   "group": "us-cav-2d-3d-art",
+   "claims": [
+    "U-us-cav-2d-3d-art-0012"
+   ],
+   "kit_name": "1st US E & G",
+   "roster_name": "1st United States, Batteries E and G (horse artillery, Second Brigade)",
+   "parent": "us-cav-art",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record US.ART.1st_US_E_G (1st US E & G, parent us-cav-art) and the unit record U-us-cav-2d-3d-art-0012 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "app/data/reconstructions.json (app/tools/build-reconstructions.mjs, DEC-RECON-ARRIVALS-2) holds a road conflict (CF-ROAD-STUART-FLEE or CF-ROAD-CAV-ART) on the horse artillery formation as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries"
+  },
+  {
+   "kit": "US.ART.1st_US_K",
+   "roster": "us-cav-art-1usk",
+   "group": "us-cav-2d-3d-art",
+   "claims": [
+    "U-us-cav-2d-3d-art-0013"
+   ],
+   "kit_name": "1st US K",
+   "roster_name": "1st United States, Battery K (horse artillery, Second Brigade)",
+   "parent": "us-cav-art",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record US.ART.1st_US_K (1st US K, parent us-cav-art) and the unit record U-us-cav-2d-3d-art-0013 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "app/data/reconstructions.json (app/tools/build-reconstructions.mjs, DEC-RECON-ARRIVALS-2) holds a road conflict (CF-ROAD-STUART-FLEE or CF-ROAD-CAV-ART) on the horse artillery formation as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries"
+  },
+  {
+   "kit": "US.ART.2nd_US_A",
+   "roster": "us-cav-art-2usa",
+   "group": "us-cav-2d-3d-art",
+   "claims": [
+    "U-us-cav-2d-3d-art-0014"
+   ],
+   "kit_name": "2nd US A",
+   "roster_name": "2d United States, Battery A (horse artillery, Second Brigade)",
+   "parent": "us-cav-art",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record US.ART.2nd_US_A (2nd US A, parent us-cav-art) and the unit record U-us-cav-2d-3d-art-0014 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "app/data/reconstructions.json (app/tools/build-reconstructions.mjs, DEC-RECON-ARRIVALS-2) holds a road conflict (CF-ROAD-STUART-FLEE or CF-ROAD-CAV-ART) on the horse artillery formation as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries"
+  },
+  {
+   "kit": "US.ART.2nd_US_B_L",
+   "roster": "us-cav-art-2usbl",
+   "group": "us-cav-2d-3d-art",
+   "claims": [
+    "U-us-cav-2d-3d-art-0009"
+   ],
+   "kit_name": "2nd US B & L",
+   "roster_name": "2d United States, Batteries B and L (horse artillery, First Brigade)",
+   "parent": "us-cav-art",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record US.ART.2nd_US_B_L (2nd US B & L, parent us-cav-art) and the unit record U-us-cav-2d-3d-art-0009 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "app/data/reconstructions.json (app/tools/build-reconstructions.mjs, DEC-RECON-ARRIVALS-2) holds a road conflict (CF-ROAD-STUART-FLEE or CF-ROAD-CAV-ART) on the horse artillery formation as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries"
+  },
+  {
+   "kit": "US.ART.2nd_US_M",
+   "roster": "us-cav-art-2usm",
+   "group": "us-cav-2d-3d-art",
+   "claims": [
+    "U-us-cav-2d-3d-art-0010"
+   ],
+   "kit_name": "2nd US M",
+   "roster_name": "2d United States, Battery M (horse artillery, First Brigade)",
+   "parent": "us-cav-art",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record US.ART.2nd_US_M (2nd US M, parent us-cav-art) and the unit record U-us-cav-2d-3d-art-0010 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "app/data/reconstructions.json (app/tools/build-reconstructions.mjs, DEC-RECON-ARRIVALS-2) holds a road conflict (CF-ROAD-STUART-FLEE or CF-ROAD-CAV-ART) on the horse artillery formation as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries"
+  },
+  {
+   "kit": "US.ART.4th_US_E",
+   "roster": "us-cav-art-4use",
+   "group": "us-cav-2d-3d-art",
+   "claims": [
+    "U-us-cav-2d-3d-art-0011"
+   ],
+   "kit_name": "4th US E",
+   "roster_name": "4th United States, Battery E (horse artillery, First Brigade)",
+   "parent": "us-cav-art",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record US.ART.4th_US_E (4th US E, parent us-cav-art) and the unit record U-us-cav-2d-3d-art-0011 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "app/data/reconstructions.json (app/tools/build-reconstructions.mjs, DEC-RECON-ARRIVALS-2) holds a road conflict (CF-ROAD-STUART-FLEE or CF-ROAD-CAV-ART) on the horse artillery formation as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries"
+  },
+  {
+   "kit": "US.ART.6th_NY",
+   "roster": "us-cav-art-6ny",
+   "group": "us-cav-2d-3d-art",
+   "claims": [
+    "U-us-cav-2d-3d-art-0008"
+   ],
+   "kit_name": "6th NY",
+   "roster_name": "6th New York Battery (horse artillery, First Brigade)",
+   "parent": "us-cav-art",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record US.ART.6th_NY (6th NY, parent us-cav-art) and the unit record U-us-cav-2d-3d-art-0008 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "app/data/reconstructions.json (app/tools/build-reconstructions.mjs, DEC-RECON-ARRIVALS-2) holds a road conflict (CF-ROAD-STUART-FLEE or CF-ROAD-CAV-ART) on the horse artillery formation as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries"
+  },
+  {
+   "kit": "US.ART.9th_Mich",
+   "roster": "us-cav-art-9mi",
+   "group": "us-cav-2d-3d-art",
+   "claims": [
+    "U-us-cav-2d-3d-art-0007"
+   ],
+   "kit_name": "9th Mich.",
+   "roster_name": "9th Michigan Battery (horse artillery, First Brigade)",
+   "parent": "us-cav-art",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "basis": "the kit record US.ART.9th_Mich (9th Mich., parent us-cav-art) and the unit record U-us-cav-2d-3d-art-0007 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "app/data/reconstructions.json (app/tools/build-reconstructions.mjs, DEC-RECON-ARRIVALS-2) holds a road conflict (CF-ROAD-STUART-FLEE or CF-ROAD-CAV-ART) on the horse artillery formation as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries"
   }
  ]
 }

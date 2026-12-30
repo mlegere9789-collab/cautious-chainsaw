@@ -137,6 +137,179 @@
    "printed": "ARMISTEAD",
    "line_state": "unreadable",
    "sheet": "J3"
+  },
+  {
+   "id": "RP-SEMMES-EVE",
+   "name": "Semmes: the line at evening, 2 July (Bachelder 1876, sheet 2)",
+   "unit": "cs-1c-mclaws-semmes",
+   "claim": "TM2-104",
+   "role": "evening",
+   "kind": "reconstructed position",
+   "lng": -77.246526,
+   "lat": 39.796484,
+   "sigma_m": 176.1,
+   "printed": "SEMMES GA.",
+   "line_state": "evening",
+   "sheet": "J2"
+  },
+  {
+   "id": "RP-WOFFORD-INT1",
+   "name": "Wofford: an intermediate line, 2 July, west of the Wheatfield (Bachelder 1876, sheet 2)",
+   "unit": "cs-1c-mclaws-wofford",
+   "claim": "TM2-078",
+   "role": "intermediate",
+   "kind": "reconstructed position",
+   "lng": -77.25831,
+   "lat": 39.803684,
+   "sigma_m": 147.1,
+   "printed": "WOFFORD GA.",
+   "line_state": "intermediate",
+   "sheet": "J2"
+  },
+  {
+   "id": "RP-WOFFORD-INT2",
+   "name": "Wofford: the intermediate line printed 7 P.M., 2 July (Bachelder 1876, sheet 2)",
+   "unit": "cs-1c-mclaws-wofford",
+   "claim": "TM2-103",
+   "role": "intermediate",
+   "kind": "reconstructed position",
+   "lng": -77.246452,
+   "lat": 39.799182,
+   "sigma_m": 130,
+   "printed": "WOFFORD 7 P.M.",
+   "line_state": "intermediate",
+   "sheet": "J2"
+  },
+  {
+   "id": "RP-WOFFORD-EVE",
+   "name": "Wofford: the line at evening, 2 July (Bachelder 1876, sheet 2)",
+   "unit": "cs-1c-mclaws-wofford",
+   "claim": "TM2-118",
+   "role": "evening",
+   "kind": "reconstructed position",
+   "lng": -77.23863,
+   "lat": 39.796605,
+   "sigma_m": 95.8,
+   "printed": "WOFFORD GA.",
+   "line_state": "evening",
+   "sheet": "J2"
+  },
+  {
+   "id": "RP-FARNSWORTH-EVE",
+   "name": "Farnsworth: the line at evening, 3 July (Bachelder 1876, sheet 3)",
+   "unit": "us-cav-3d-farnsworth",
+   "claim": "TM3-158",
+   "role": "evening",
+   "kind": "reconstructed position",
+   "lng": -77.252023,
+   "lat": 39.784782,
+   "sigma_m": 57,
+   "printed": "FARNSWORTH",
+   "line_state": "evening",
+   "sheet": "J3"
+  },
+  {
+   "id": "RP-MERRITT-J3",
+   "name": "Merritt: the Reserve Brigade, 3 July (Bachelder 1876, sheet 3)",
+   "unit": "us-cav-1d-merritt",
+   "claim": "TM3-160",
+   "role": "day",
+   "kind": "reconstructed position",
+   "lng": -77.259572,
+   "lat": 39.783608,
+   "sigma_m": 62.4,
+   "printed": "MERRITT (Reserve Brigade) CAV.",
+   "line_state": "unreadable",
+   "sheet": "J3"
+  },
+  {
+   "id": "RP-NELSON-AM",
+   "name": "Nelson’s battalion: in rear of the heights overlooking the town, a quarter of a mile left of the Cashtown turnpike (named in words)",
+   "unit": "cs-2c-res-art-nelson",
+   "named": true,
+   "kind": "reconstructed position (named in a report)",
+   "anchor": {
+    "kind": "gazetteer",
+    "name": "Seminary Ridge",
+    "id": "GZ-073"
+   },
+   "lng": -77.24502,
+   "lat": 39.82842,
+   "distance_m": 402,
+   "sigma_m": 496,
+   "words": [
+    {
+     "report": "OR27-2-R533",
+     "page": "605",
+     "phrase": "immediately in rear of heights overlooking the town",
+     "says": "Maj. Nelson: early on Thursday morning (2 July) he kept his guns in readiness for action immediately in rear of heights overlooking the town (documented, own report; no coordinate)."
+    },
+    {
+     "report": "OR27-2-R533",
+     "page": "605",
+     "phrase": "about one-fourth of a mile to the left of the Cashtown turnpike",
+     "says": "The same sentence: and about one-fourth of a mile to the left of the Cashtown turnpike (402 m, the report’s own distance, taken as the least uncertainty of the place; “left” facing the town or facing the road is not printed and is absorbed by it)."
+    }
+   ],
+   "identification": "The report names no hill. The gazetteer’s Seminary Ridge (GZ-073) is the heights west of the town that the Cashtown road crosses; the reading of “heights overlooking the town” as that ridge is the builder’s (plausible-procedural). The centre is the ridge’s own; the uncertainty is the ridge’s (496 m), which already contains the stated quarter of a mile (402 m).",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-R16-5-1",
+   "decision": "DEC-ARRIVALS-RULE2-1"
+  },
+  {
+   "id": "RP-NELSON-COLLEGE",
+   "name": "Nelson’s battalion: immediately in rear of the Gettysburg College (named in words)",
+   "unit": "cs-2c-res-art-nelson",
+   "named": true,
+   "kind": "reconstructed position (named in a report)",
+   "anchor": {
+    "kind": "structure",
+    "name": "Pennsylvania Hall (\"Old Dorm\"), Pennsylvania College",
+    "file": "app/data/structures3d.json",
+    "id": "STR-TOWN-PENN_HALL"
+   },
+   "lng": -77.234322,
+   "lat": 39.834959,
+   "sigma_m": 200,
+   "words": [
+    {
+     "report": "OR27-2-R533",
+     "page": "605",
+     "phrase": "a point immediately in rear of the Gettysburg College",
+     "says": "Maj. Nelson: about 11 a. m. (2 July) he was ordered to bring his battalion to a point immediately in rear of the Gettysburg College, park his batteries and await events (documented, own report)."
+    }
+   ],
+   "identification": "The College is Pennsylvania College (now Gettysburg College); its building of 1863 that the repository holds is Pennsylvania Hall (the Old Dorm), whose footprint (structures3d.json, error 4 m) gives the centre; “in rear” names no direction and no distance, so the uncertainty is the tuning minimum (200 m, not a historical figure).",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-R16-5-1",
+   "decision": "DEC-ARRIVALS-RULE2-1"
+  },
+  {
+   "id": "RP-1VAART-RIGHT",
+   "name": "First Virginia Artillery: on the right of the line, beyond the brick seminary (named in words)",
+   "unit": "cs-2c-res-art-1vaartbn",
+   "named": true,
+   "kind": "reconstructed position (named in a report)",
+   "anchor": {
+    "kind": "gazetteer",
+    "name": "Schmucker Hall",
+    "id": "GZ-037"
+   },
+   "lng": -77.24394,
+   "lat": 39.83157,
+   "sigma_m": 200,
+   "words": [
+    {
+     "report": "OR27-2-R468",
+     "page": "456-458",
+     "phrase": "on the right of our line, extending beyond the brick seminary",
+     "says": "Brown: on the 2d, about 4 o’clock, a heavy fire was opened from the batteries of the First Virginia Artillery on the right of our line, extending beyond the brick seminary (documented, a report of the corps’ chief of artillery; the page is interpolated and the record’s OCR is carried as printed)."
+    }
+   ],
+   "identification": "The brick seminary is the Lutheran Seminary’s building (the gazetteer’s Schmucker Hall, GZ-037); the report places the batteries on the right of the line and beyond it, with no distance, so the centre is the building’s and the uncertainty is the tuning minimum (200 m, not a historical figure): the whole place is a reading of “beyond” as near.",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-R16-5-1",
+   "decision": "DEC-ARRIVALS-RULE2-1"
   }
  ],
  "positions": [
@@ -484,6 +657,946 @@
     }
    ],
    "note": "The step-off. The brigade leaves its first line at the step-off clock of the scenario (15:00 by default; the register's other readings stay selectable) and marches at common time, by the waypoint of the sheet's arrow, to the line the sheet prints at the Union position. The march ends where it ends (about a quarter of an hour at common time); no halt, fence, loss or check is drawn that no report times. The place at the end is documented for the day (the label), the order of the three labels is the order of the arrow and of the reports, and the hour is the reconstruction's. The line stands 66 m behind the label’s own place along its heading (the label is ±73.5 m, so the line is inside it; Round 13, DEC-CIN13-1): Peyton puts Armistead \"in rear\" (no distance); the plan’s row T3-101 (a lead, unverified) says a few yards behind, so 11 m (12 yards) behind Kemper’s line, 66 m behind the label, the most that 90 percent of the label’s uncertainty allows; the distance behind Kemper is a gap (EG-0071)."
+  },
+  {
+   "id": "RC-SEMMES-1",
+   "units": [
+    "cs-1c-mclaws-semmes"
+   ],
+   "place": "Semmes: the line at evening, 2 July (Bachelder 1876, sheet 2)",
+   "t": "1863-07-02T19:32",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-02T19:32",
+    "to": "1863-07-02T23:59"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-ARRIVALS-2-01",
+   "decision": "DEC-RECON-ARRIVALS-2",
+   "basis": [
+    {
+     "kind": "bachelder",
+     "claim": "TM2-104",
+     "says": "Bachelder 1876, sheet 2: Semmes’s line at evening (label SEMMES GA., line state evening; ±176 m). The sheet’s other evening label of the brigade (TM2-098) is OCR-uncertain and is not used."
+    },
+    {
+     "kind": "convention",
+     "says": "Evening (the legend’s state): the stop stands at the evening convention, sunset 19:32 (PDF B.2.2, the plan’s labelled convention; the plan gives no clock for “evening”), applied to 2 July."
+    },
+    {
+     "kind": "ledger_claim",
+     "claim": "PD-1c-mclaws-semmes-01",
+     "report": "OR27-2-R432",
+     "page": "367",
+     "phrase": "About 3 p. m. the head of my column",
+     "field": "additional_quotes",
+     "says": "Brig. Gen. Kershaw: about 3 p. m. the head of his column came into the open field in front of a stone wall; the division was then formed along it (documented, own report; the sentence of the formation prints no clock of its own)."
+    },
+    {
+     "kind": "ledger_claim",
+     "claim": "PD-1c-mclaws-semmes-02",
+     "report": "OR27-2-R432",
+     "page": "368",
+     "phrase": "General Semmes promptly responded to my call, and put his brigade in motion toward",
+     "field": "quote",
+     "says": "Kershaw: Semmes put his brigade in motion toward the right of Kershaw’s line during the attack on 2 July (documented; no clock in the sentence)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. The brigade stands at the line the sheet prints at evening from the evening convention (19:32); the label is documented for the day, the hour is the convention’s and the slot of each regiment inside the label’s place is the builder’s. Before it the brigade marches from the road of its approach (a modelled road: the Chambersburg Pike, which every documented formation of the First Corps names) and waits at the edge until it must leave to arrive in time: no report prints a place for the brigade in the afternoon of 2 July beyond the stone wall of Kershaw’s line, which no label of the brigade marks. Nothing is drawn for 3 July, for which the sheet prints no label of Semmes (Gee, OR27-2-R451 p. 403, and White, R448 p. 397, place the brigade on the line on the morning of 3 July in words only)."
+  },
+  {
+   "id": "RC-WOFFORD-1",
+   "units": [
+    "cs-1c-mclaws-wofford"
+   ],
+   "place": "Wofford: an intermediate line, 2 July, west of the Wheatfield (Bachelder 1876, sheet 2)",
+   "t": "1863-07-02T17:00",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-02T15:00",
+    "to": "1863-07-02T19:00"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-ARRIVALS-2-01",
+   "decision": "DEC-RECON-ARRIVALS-2",
+   "basis": [
+    {
+     "kind": "bachelder",
+     "claim": "TM2-078",
+     "says": "Bachelder 1876, sheet 2: an intermediate line of Wofford (label WOFFORD GA., ±147 m), the westernmost of the brigade’s three labels of the day."
+    },
+    {
+     "kind": "ledger_claim",
+     "claim": "PD-1c-mclaws-semmes-01",
+     "report": "OR27-2-R432",
+     "page": "367",
+     "phrase": "About 3 p. m. the head of my column",
+     "field": "additional_quotes",
+     "says": "Brig. Gen. Kershaw: about 3 p. m. the head of his column came into the open field in front of a stone wall; the division was then formed along it (documented, own report; the sentence of the formation prints no clock of its own)."
+    },
+    {
+     "kind": "ledger_claim",
+     "claim": "PD-1c-mclaws-semmes-01",
+     "report": "OR27-2-R432",
+     "page": "367",
+     "phrase": "Along this wall the division was then formed, Semmes in reserve to me and",
+     "field": "quote",
+     "says": "Kershaw: the division formed along the wall, Semmes in reserve to him (documented)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. The first of Wofford’s three places of 2 July, in the order of the advance that Kershaw prints (west to east) and of the legend’s line states. The label is documented for the day; the hour is the middle of the window between Kershaw’s “About 3 p. m.” (the division formed) and the 7 P.M. that the next label prints (an arbitrary pick inside it); the order of the two intermediate labels is the builder’s reading of the direction of the advance (the sheet prints a clock beside one only)."
+  },
+  {
+   "id": "RC-WOFFORD-2",
+   "units": [
+    "cs-1c-mclaws-wofford"
+   ],
+   "place": "Wofford: the intermediate line printed 7 P.M., 2 July (Bachelder 1876, sheet 2)",
+   "t": "1863-07-02T19:00",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-02T19:00",
+    "to": "1863-07-02T19:00"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-ARRIVALS-2-01",
+   "decision": "DEC-RECON-ARRIVALS-2",
+   "basis": [
+    {
+     "kind": "bachelder",
+     "claim": "TM2-103",
+     "says": "Bachelder 1876, sheet 2: an intermediate line of Wofford with the clock 7 P.M. printed beside it (label WOFFORD 7 P.M., ±130 m)."
+    },
+    {
+     "kind": "ledger_claim",
+     "claim": "PD-1c-mclaws-wofford-01",
+     "report": "OR27-2-R432",
+     "page": "369-370",
+     "phrase": "On emerging from the wood, I saw Wofford coming in in splendid style",
+     "field": "quote",
+     "says": "Kershaw: Wofford came in “in splendid style” beyond the wheat-field toward the foot of the mountain (documented; the near-nightfall clause is in a later sentence)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. The second place of 2 July: the intermediate line that the sheet marks 7 P.M. The clock is the sheet’s; the label is documented for the day; the slot inside the place is the builder’s."
+  },
+  {
+   "id": "RC-WOFFORD-3",
+   "units": [
+    "cs-1c-mclaws-wofford"
+   ],
+   "place": "Wofford: the line at evening, 2 July (Bachelder 1876, sheet 2)",
+   "t": "1863-07-02T19:32",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-02T19:32",
+    "to": "1863-07-02T23:59"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-ARRIVALS-2-01",
+   "decision": "DEC-RECON-ARRIVALS-2",
+   "basis": [
+    {
+     "kind": "bachelder",
+     "claim": "TM2-118",
+     "says": "Bachelder 1876, sheet 2: the line of Wofford at evening (label WOFFORD GA., line state evening; ±96 m)."
+    },
+    {
+     "kind": "convention",
+     "says": "Evening (the legend’s state): the stop stands at the evening convention, sunset 19:32 (PDF B.2.2, the plan’s labelled convention; the plan gives no clock for “evening”), applied to 2 July."
+    },
+    {
+     "kind": "ledger_claim",
+     "claim": "PD-1c-mclaws-wofford-02",
+     "report": "OR27-2-R430",
+     "page": "359",
+     "phrase": "point to point, however, xmtil nearly night, when a strong force met the",
+     "field": "additional_quotes",
+     "says": "Lt. Gen. Longstreet: nearly night (2 July): a strong force met the line; Wofford’s brigade was driven back at the same time (documented; the record’s OCR reads \"xmtil\" for \"until\", carried as printed)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. The third place of 2 July: the line the sheet prints at evening, taken at the evening convention (19:32). Longstreet prints that the force that met the line near nightfall drove Wofford’s brigade back; the sheet’s evening label is the line it prints for the end of the day, and the two are carried side by side, none corrected to the other. 3 July: the sheet prints an intermediate and an evening label (TM3-108, TM3-118) that the day-position rule orders by their states; they are not part of this reconstruction."
+  },
+  {
+   "id": "RC-NELSON-1",
+   "units": [
+    "cs-2c-res-art-nelson"
+   ],
+   "place": "Nelson’s battalion: in rear of the heights overlooking the town, a quarter of a mile left of the Cashtown turnpike (named in words)",
+   "t": "1863-07-02T07:30",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-02T04:03",
+    "to": "1863-07-02T11:00"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-R16-5-1",
+   "decision": "DEC-RECON-ARRIVALS-2",
+   "no_sibling_road": true,
+   "basis": [
+    {
+     "kind": "report_words",
+     "report": "OR27-2-R533",
+     "page": "605",
+     "phrase": "immediately in rear of heights overlooking the town",
+     "says": "Maj. Nelson: early on Thursday morning (2 July) he kept his guns in readiness for action immediately in rear of heights overlooking the town (documented, own report; no coordinate)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-2-R533",
+     "page": "605",
+     "phrase": "about one-fourth of a mile to the left of the Cashtown turnpike",
+     "says": "The same sentence: and about one-fourth of a mile to the left of the Cashtown turnpike (402 m, the report’s own distance, taken as the least uncertainty of the place; “left” facing the town or facing the road is not printed and is absorbed by it)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-2-R533",
+     "page": "605",
+     "phrase": "early on Thursday morning to keep my guns in readiness",
+     "says": "Maj. Nelson: early on Thursday morning (2 July) he was to keep his guns in readiness for action (documented, own report; no clock is printed)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. Early on 2 July the battalion stands in rear of the heights overlooking the town, about a quarter of a mile to the left of the Cashtown turnpike (Nelson’s own words). The place is a reading of those words (rule 2 of reconstructions.json, amended by DEC-ARRIVALS-RULE2-1); the hour is the middle of the window between civil dawn and the 11 a. m. order (an arbitrary pick inside it); the slot of each battery inside the place is the builder’s. Evidence gap EG-RECON-R16-5-1."
+  },
+  {
+   "id": "RC-NELSON-2",
+   "units": [
+    "cs-2c-res-art-nelson"
+   ],
+   "place": "Nelson’s battalion: immediately in rear of the Gettysburg College (named in words)",
+   "t": "1863-07-02T11:00",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-02T10:00",
+    "to": "1863-07-02T12:00"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-R16-5-1",
+   "decision": "DEC-RECON-ARRIVALS-2",
+   "no_sibling_road": true,
+   "basis": [
+    {
+     "kind": "report_words",
+     "report": "OR27-2-R533",
+     "page": "605",
+     "phrase": "a point immediately in rear of the Gettysburg College",
+     "says": "Maj. Nelson: about 11 a. m. (2 July) he was ordered to bring his battalion to a point immediately in rear of the Gettysburg College, park his batteries and await events (documented, own report)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-2-R533",
+     "page": "605",
+     "phrase": "About 11a. m. I was ordered to bring my battalion",
+     "says": "Maj. Nelson: about 11 a. m. the order to move was given (documented, own report)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. About 11 a. m. on 2 July the battalion parks immediately in rear of the Gettysburg College (Nelson’s own words). “About” is read as a window of one hour either side (the builder’s reading); the place is the College building’s, with the tuning uncertainty; the slot of each battery is the builder’s. Evidence gap EG-RECON-R16-5-1."
+  },
+  {
+   "id": "RC-NELSON-3",
+   "units": [
+    "cs-2c-res-art-nelson"
+   ],
+   "place": "Nelson’s battalion: in rear of the heights overlooking the town, a quarter of a mile left of the Cashtown turnpike (named in words)",
+   "t": "1863-07-02T20:04",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-02T12:00",
+    "to": "1863-07-02T23:59"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-R16-5-1",
+   "decision": "DEC-RECON-ARRIVALS-2",
+   "no_sibling_road": true,
+   "basis": [
+    {
+     "kind": "report_words",
+     "report": "OR27-2-R533",
+     "page": "605",
+     "phrase": "until night, when I returned to the position which I occupied in the morning",
+     "says": "Maj. Nelson: he returned at night to the position he held in the morning (documented, own report)."
+    },
+    {
+     "kind": "convention",
+     "says": "Night: the stop stands at the start of [NIGHT], 20:04 (PDF B.2.2, the plan’s labelled convention; the report prints “until night” and no clock)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-2-R533",
+     "page": "605",
+     "phrase": "immediately in rear of heights overlooking the town",
+     "says": "Maj. Nelson: early on Thursday morning (2 July) he kept his guns in readiness for action immediately in rear of heights overlooking the town (documented, own report; no coordinate)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. At night on 2 July the battalion returns to the position it held in the morning (Nelson’s own words), taken at the start of night (20:04, the plan’s labelled convention). On 3 July Nelson reports to Johnson on the extreme left: no place is printed, so none is drawn (a marked gap). Evidence gap EG-RECON-R16-5-1."
+  },
+  {
+   "id": "RC-1VAART-1",
+   "units": [
+    "cs-2c-res-art-1vaartbn"
+   ],
+   "place": "First Virginia Artillery: on the right of the line, beyond the brick seminary (named in words)",
+   "t": "1863-07-02T16:00",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-02T15:00",
+    "to": "1863-07-02T17:00"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-R16-5-1",
+   "decision": "DEC-RECON-ARRIVALS-2",
+   "no_sibling_road": true,
+   "basis": [
+    {
+     "kind": "report_words",
+     "report": "OR27-2-R468",
+     "page": "456-458",
+     "phrase": "on the right of our line, extending beyond the brick seminary",
+     "says": "Brown: on the 2d, about 4 o’clock, a heavy fire was opened from the batteries of the First Virginia Artillery on the right of our line, extending beyond the brick seminary (documented, a report of the corps’ chief of artillery; the page is interpolated and the record’s OCR is carried as printed)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-2-R468",
+     "page": "456-458",
+     "phrase": "On the 2d, about 4 o'clock, a heavy fire was opened",
+     "says": "Brown: on the 2d, about 4 o’clock, a heavy fire was opened from the batteries of the First Virginia Artillery (documented, a report of the corps’ chief of artillery)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. About 4 o’clock on 2 July the First Virginia Artillery opens fire on the right of the line, extending beyond the brick seminary (Brown’s words). “About 4 o’clock” is read as a window of one hour either side (the builder’s reading); the place is the seminary building’s with the tuning uncertainty; no report of the battalion’s commander is held. On 3 July the battalion engages the enemy’s batteries: no place is printed, so none is drawn. Evidence gap EG-RECON-R16-5-1."
+  },
+  {
+   "id": "RC-FARNSWORTH-1",
+   "units": [
+    "us-cav-3d-farnsworth"
+   ],
+   "place": "Farnsworth: the line at evening, 3 July (Bachelder 1876, sheet 3)",
+   "t": "1863-07-03T19:32",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-03T19:32",
+    "to": "1863-07-03T23:59"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-ARRIVALS-2-03",
+   "decision": "DEC-RECON-ARRIVALS-2",
+   "no_sibling_road": true,
+   "basis": [
+    {
+     "kind": "bachelder",
+     "claim": "TM3-158",
+     "says": "Bachelder 1876, sheet 3: the line of Farnsworth’s brigade at evening (label FARNSWORTH, line state evening; ±57 m)."
+    },
+    {
+     "kind": "convention",
+     "says": "Evening (the legend’s state): the stop stands at the evening convention, sunset 19:32 (PDF B.2.2, the plan’s labelled convention; the plan gives no clock for “evening”), applied to 3 July."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R359",
+     "page": "993",
+     "phrase": "I ordered an attack with both brigades",
+     "says": "Brig. Gen. Kilpatrick: at 5.30 p. m. on 3 July he ordered an attack with both brigades (documented, own report): Farnsworth’s charge, the action that the sheet’s evening line follows."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. The brigade stands at the line the sheet prints at evening on 3 July from the evening convention (19:32); the label is documented for the day, the hour is the convention’s and the slot of each regiment is the builder’s. Before it the brigade marches from the Baltimore Pike (a reconstructed road, RR-FARNSWORTH) and waits at the edge until it must leave to arrive in time: no report prints a place for the brigade between its arrival early on 3 July and the charge that no label of the brigade marks. Evidence gap EG-RECON-ARRIVALS-2-03."
+  },
+  {
+   "id": "RC-MERRITT-1",
+   "units": [
+    "us-cav-1d-merritt"
+   ],
+   "place": "Merritt: the Reserve Brigade, 3 July (Bachelder 1876, sheet 3)",
+   "t": "1863-07-03T15:00",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-03T12:00",
+    "to": "1863-07-03T23:59"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-ARRIVALS-2-06",
+   "decision": "DEC-RECON-ARRIVALS-2",
+   "no_sibling_road": true,
+   "basis": [
+    {
+     "kind": "bachelder",
+     "claim": "TM3-160",
+     "says": "Bachelder 1876, sheet 3: the Reserve Brigade of the First Cavalry Division (label MERRITT (Reserve Brigade) CAV.; line state unreadable; ±62 m)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R359",
+     "page": "993",
+     "phrase": "General Merritt came in on General Farnsworth's left",
+     "says": "Brig. Gen. Kilpatrick: at 3 p. m. on 3 July General Merritt came in on General Farnsworth’s left (documented, own report; the clock is the claim’s own)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R340",
+     "page": "943",
+     "phrase": "marched with the brigade about 12 m. to attack the enemy's right and rear",
+     "says": "Brig. Gen. Merritt: about 12 m. (noon, 3 July) he marched with the brigade to attack the enemy’s right and rear (documented, own report)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. The brigade stands at the label of the day from 3 p. m. on 3 July (Kilpatrick: Merritt came in on Farnsworth’s left; the label lies west of Farnsworth’s evening label, so “left” is read as west: the builder’s reading). The label is documented for the day, its line state is unreadable, the hour is the one the report prints, the slot of each regiment is the builder’s; Merritt had detached the 6th US toward Fairfield (R340, R343): the regiment stands with the brigade here because the sheet prints one label for the brigade. The brigade’s road is the Emmitsburg Road of the PDF ledger (AP-05). Evidence gap EG-RECON-ARRIVALS-2-06."
+  }
+ ],
+ "roads": [
+  {
+   "id": "RR-01",
+   "kind": "reconstructed",
+   "unit": "us-cav-3d-farnsworth",
+   "leaves": [
+    "us-cav-3d-farnsworth-5ny",
+    "us-cav-3d-farnsworth-18pa",
+    "us-cav-3d-farnsworth-1vt",
+    "us-cav-3d-farnsworth-1wv"
+   ],
+   "road": "Baltimore Pike",
+   "tier": "inferred",
+   "modelled": true,
+   "label": "RECONSTRUCTED, not documented",
+   "decision": "DEC-RECON-ARRIVALS-2",
+   "register": "EG-RECON-ARRIVALS-2-03",
+   "added_in": "round 17",
+   "why": "Custer’s report (quoted by Kidd) names the First Brigade (Farnsworth) as the brigade he was ordered to follow on the road leading from Two Taverns to Gettysburg, and the 18th Pennsylvania’s history prints a short rest at the junction of Rock Creek and the Baltimore pike on the way around the left of the enemy’s line; the road from Two Taverns to Gettysburg is the gazetteer’s Baltimore Pike (identification inferred). No report prints that the brigade marched onto the ground by it: DEC-CIN16-ROADS-1 left the brigade without a road for that reason, and this record is the reconstruction that its own words support.",
+   "words": [
+    {
+     "report": "MI-S011",
+     "page": "143",
+     "phrase": "follow the First Brigade (Farnsworth) on the road leading from Two Taverns to Gettysburg",
+     "says": "Brig. Gen. Custer, in his own report as Kidd quotes it: ordered early on 3 July to follow Farnsworth’s brigade on the road leading from Two Taverns to Gettysburg.",
+     "work": "Michigan at Gettysburg (1889)"
+    },
+    {
+     "report": "PA2-S029",
+     "page": "895",
+     "phrase": "Halting only for a short rest at the junction of Rock creek and Baltimore",
+     "says": "18th Pennsylvania Cavalry (Lieut. Col. Phillips, dedication address): after dark on 2 July and early on 3 July the command halted only for a short rest at the junction of Rock Creek and the Baltimore pike (the pike’s name is the next word of the line, “pike”, on the following line of the page).",
+     "work": "Pennsylvania at Gettysburg (1914) vol. 2"
+    }
+   ]
+  },
+  {
+   "id": "RR-02",
+   "kind": "reconstructed",
+   "unit": "cs-anv-hq",
+   "leaves": [
+    "cs-anv-hq"
+   ],
+   "road": "Chambersburg Pike",
+   "tier": "inferred",
+   "modelled": true,
+   "label": "RECONSTRUCTED, not documented",
+   "decision": "DEC-RECON-ARRIVALS-2",
+   "register": "EG-RECON-ARRIVALS-2-05",
+   "added_in": "round 17",
+   "why": "Lee’s headquarters were to be at Cashtown on 1 July and he came to Gettysburg from there; the one road of the gazetteer that joins Cashtown and Gettysburg is the Chambersburg Pike (the gazetteer’s Cashtown, GZ-075, lies on it). No report prints the road for the headquarters. The layer draws no figure for a headquarters (the record gives none), so the road is carried and nothing is drawn: Q01.5 stays open for this unit for that reason.",
+   "words": [
+    {
+     "report": "OR27-3-D1847",
+     "page": "948",
+     "phrase": "My headquarters for the present will be at Cashtown",
+     "says": "Gen. Lee (dispatch dated Greenwood, 1 July): his headquarters for the present would be at Cashtown (documented)."
+    },
+    {
+     "report": "OR27-2-R428",
+     "page": "348",
+     "phrase": "After a briei pause near Cashtown, to see how it would prove",
+     "says": "Brig. Gen. Pendleton: after a brief pause near Cashtown (the record’s OCR reads “briei” for “brief”, carried as printed) the commanding general went on toward Gettysburg."
+    }
+   ]
+  },
+  {
+   "id": "RR-03",
+   "kind": "reconstructed",
+   "unit": "us-aop-hq",
+   "leaves": [
+    "us-aop-hq"
+   ],
+   "road": "Taneytown Road",
+   "tier": "inferred",
+   "modelled": true,
+   "label": "RECONSTRUCTED, not documented",
+   "decision": "DEC-RECON-ARRIVALS-2",
+   "register": "EG-RECON-ARRIVALS-2-05",
+   "added_in": "round 17",
+   "why": "Meade broke up his headquarters at Taneytown at 10 p. m. on 1 July and arrived at the field at 1 a. m. on 2 July (Meade, OR27-1-R006 p. 115); the one road of the gazetteer that joins Taneytown and the field is the Taneytown Road. No report prints the road. The layer draws no figure for a headquarters, so the road is carried and nothing is drawn.",
+   "words": [
+    {
+     "report": "OR27-1-R006",
+     "page": "115",
+     "phrase": "I broke up my headquarters, which until then had been at Taneytown",
+     "says": "Maj. Gen. Meade: at 10 p. m. on 1 July he broke up his headquarters, which had been at Taneytown (documented, own report)."
+    },
+    {
+     "report": "OR27-1-R006",
+     "page": "115",
+     "phrase": "and proceeded to the field, arriving there at 1 a. m. of the 2d",
+     "says": "Maj. Gen. Meade: he proceeded to the field, arriving there at 1 a. m. on 2 July (documented, own report)."
+    }
+   ]
+  },
+  {
+   "id": "RR-04",
+   "kind": "reconstructed",
+   "unit": "us-11c-art-1ohi",
+   "leaves": [
+    "us-11c-art-1ohi"
+   ],
+   "road": "Taneytown Road",
+   "tier": "inferred",
+   "modelled": true,
+   "label": "RECONSTRUCTED, not documented",
+   "decision": "DEC-RECON-ARRIVALS-2",
+   "register": "EG-RECON-ARRIVALS-2-04",
+   "added_in": "round 17",
+   "attached_to": "us-11c-3d",
+   "why": "The single-reading attachment record: three reports attach Dilger’s battery to the Third Division (Osborn, the corps’ chief of artillery; Schurz, the division’s commander; Dilger himself) and the Third Division’s road is documented (a second-read row of ledger E from Howard 1907, p. 408: the route from Taneytown, tier inferred); no report prints a road for the battery. The record takes the road of the division the reports attach it to; the loader re-reads the division’s documented records and refuses the record if they name another road.",
+   "words": [
+    {
+     "report": "OR27-1-R264",
+     "page": "747",
+     "phrase": "Captain Dilgerin advance with the Third Division",
+     "says": "Maj. Osborn: Captain Dilger in advance with the Third Division (the record’s OCR reads “Dilgerin”, carried as printed; documented, own report)."
+    },
+    {
+     "report": "OR27-1-R253",
+     "page": "728",
+     "phrase": "Dilger, whose battery was attached to the Third Division",
+     "says": "Maj. Gen. Schurz, commanding the Third Division: Captain Dilger, whose battery was attached to the Third Division (documented, own report)."
+    },
+    {
+     "report": "OR27-1-R267",
+     "page": "754",
+     "phrase": "attached to the division of Maj. Gen. C. Schurz",
+     "says": "Capt. Dilger: the battery arrived at Gettysburg at about 10 a. m. on 1 July, attached to the division of Maj. Gen. C. Schurz (documented, own report; Schurz commanded the Third Division)."
+    }
+   ]
+  }
+ ],
+ "road_conflicts": [
+  {
+   "id": "CF-ROAD-STUART-WLEE",
+   "topic": "Road of approach of Chambliss’ (W. H. F. Lee’s) and Jenkins’ brigades of Stuart’s cavalry: no report prints a road for either brigade; the division-level words name the York road and the Heidlersburg road",
+   "units": [
+    "cs-cav-chambliss-10va",
+    "cs-cav-chambliss-13va",
+    "cs-cav-chambliss-2nc",
+    "cs-cav-chambliss-9va",
+    "cs-cav-jenkins-14va",
+    "cs-cav-jenkins-16va",
+    "cs-cav-jenkins-17va",
+    "cs-cav-jenkins-34vabn",
+    "cs-cav-jenkins-36vabn"
+   ],
+   "start": "york-pike",
+   "register": "EG-RECON-ARRIVALS-2-02",
+   "decision": "DEC-RECON-ARRIVALS-2, DEC-CIN16-ROUTES-4",
+   "note": "RECONSTRUCTED, not documented. The units reached the field on 2 and 3 July from beyond the loaded ground (Carlisle, Dover, Hunterstown); no held report prints the road of either brigade. Jenkins’ brigade was not in Stuart’s command before 3 July (R565 pp. 697-698). The starting view is a delegated choice; every reading stays selectable.",
+   "added_in": "round 17",
+   "edge_only_ok": true,
+   "class": "weighted",
+   "class_why": "the York road is named by two witnesses for the cavalry division’s position (Stuart, Early) and, for Chambliss’ and Jenkins’ brigades on 3 July, by a Union witness; the Heidlersburg road is named by Stuart beside it but is a position, and its identification with the Harrisburg Road is itself inferred (CF-9 class weighted)",
+   "readings": [
+    {
+     "key": "york-pike",
+     "road": "York Pike",
+     "label": "the York road of Stuart’s position on 2 July",
+     "basis": "reconstructed",
+     "tier": "plausible-procedural",
+     "why": "Stuart (R565 p. 697) and Early (R470 p. 470) put the cavalry division on the York road on 2 July and Kidd puts Chambliss’ and Jenkins’ brigades on the York turnpike on 3 July; the gazetteer’s York Pike carries the name (alias York Road). Whether either brigade marched in by it is not printed: the reading of a division position as the brigade’s road is plausible-procedural.",
+     "words": [
+      {
+       "report": "OR27-2-R565",
+       "page": "697",
+       "phrase": "I took my position that day on the York and Heidlersburg roads",
+       "says": "Maj. Gen. Stuart: on 2 July his division took its position on the York and Heidlersburg roads (two roads at once; a position, not a march)."
+      },
+      {
+       "report": "OR27-2-R470",
+       "page": "470",
+       "phrase": "Smith being left, under General J. E. B. Stuart, to guard the York road",
+       "says": "Maj. Gen. Early: on 2 July Smith’s brigade was left under Stuart to guard the York road (a second witness that the cavalry division stood on the York road)."
+      },
+      {
+       "report": "MI-S011",
+       "page": "147",
+       "phrase": "Stuart moved two and a half miles out on the York turnpike",
+       "says": "Gen. Kidd (a Union witness, 1889): on 3 July Stuart moved two and a half miles out on the York turnpike (a move after arrival, to Cress’ ridge).",
+       "work": "Michigan at Gettysburg (1889)"
+      },
+      {
+       "report": "MI-S011",
+       "page": "147",
+       "phrase": "he took with him Chambliss' and Jenkins' Brigades of cavalry and Griffin's Battery",
+       "says": "Gen. Kidd: Stuart took Chambliss’ and Jenkins’ brigades with him on that move.",
+       "work": "Michigan at Gettysburg (1889)"
+      }
+     ]
+    },
+    {
+     "key": "harrisburg-road",
+     "road": "Harrisburg Road",
+     "label": "the Heidlersburg road named beside the York road",
+     "basis": "reconstructed",
+     "tier": "plausible-procedural",
+     "why": "Stuart prints that his division took its position on the York and Heidlersburg roads; the Heidlersburg road is the gazetteer’s Harrisburg Road by the concordance RC-01 (tier inferred, no period sheet prints the name); Early’s division came by it on 1 July. No report puts either brigade on it before the field.",
+     "why_not_default": "Stuart names the Heidlersburg road together with the York road and prints no brigade on either; the identification of the name with the Harrisburg Road is inferred, and the second witness (Early) names the York road alone for 2 July.",
+     "words": [
+      {
+       "report": "OR27-2-R565",
+       "page": "697",
+       "phrase": "I took my position that day on the York and Heidlersburg roads",
+       "says": "Maj. Gen. Stuart: on 2 July his division took its position on the York and Heidlersburg roads (two roads at once; a position, not a march)."
+      },
+      {
+       "report": "OR27-2-R470",
+       "page": "468",
+       "phrase": "on arriving in sight of that place, on the direct road from Heidlersburg",
+       "says": "Maj. Gen. Early: on 1 July his division came to Gettysburg on the direct road from Heidlersburg (the Harrisburg Road by concordance RC-01, inferred); the cavalry is not said to have gone with it."
+      }
+     ],
+     "procedural": {
+      "generator": "docs/battle-theatre/app/tools/build-reconstructions.mjs: selection from the record, not generation: the reading takes the road that the words of the reports above support and applies it to the units of this conflict; authored under the delegation (DEC-RECON-ARRIVALS-2); no random generator is run.",
+      "seed": "No seed exists: one fixed, deterministic choice of a road; no random number is drawn (stated because the gate asks for the key; nothing is invented).",
+      "distribution": "A categorical choice among the readings of the conflict (york-pike, harrisburg-road): each is selectable, none is given a probability or weight; the data's starting view is a delegated choice, not a distribution.",
+      "documented_context": "Documented: Stuart (OR27-2-R565 p. 697) and Early (R470 p. 470) place the cavalry division on the York road on 2 July; Stuart prints the Heidlersburg road beside it; Hampton (R567 p. 724) places his own brigade at Hunterstown. No report prints a road of approach for Chambliss’, Fitz Lee’s or Jenkins’ brigade or for the horse artillery: reading a division position as the brigade’s road is the plausible-procedural part.",
+      "substitute": "Where the road is not one the record prints for the unit, the starting view stays a delegated choice and the other readings are shown only as selectable scenarios marked plausible-procedural; a unit with no place it can reach is shown at the edge of the ground only (nothing is drawn where no place exists)."
+     },
+     "register": "EG-RECON-ARRIVALS-2-02"
+    }
+   ]
+  },
+  {
+   "id": "CF-ROAD-STUART-FLEE",
+   "topic": "Road of approach of Fitz Lee’s brigade and the horse artillery of Stuart’s cavalry: no report prints a road for either; the division-level words name the York road and the Heidlersburg road, and Hampton’s own report puts the leading brigade at Hunterstown",
+   "units": [
+    "cs-cav-flee-1mdbn",
+    "cs-cav-flee-1va",
+    "cs-cav-flee-2va",
+    "cs-cav-flee-3va",
+    "cs-cav-flee-4va",
+    "cs-cav-flee-5va",
+    "cs-cav-horse-art"
+   ],
+   "start": "york-pike",
+   "register": "EG-RECON-ARRIVALS-2-02",
+   "decision": "DEC-RECON-ARRIVALS-2, DEC-CIN16-ROUTES-4",
+   "note": "RECONSTRUCTED, not documented. Fitz Lee’s brigade led Stuart’s column from Carlisle on 1 July (R565 p. 697) and “came up” to Hampton’s left on 3 July (R567 p. 724); no report prints its road onto the ground. The starting view is a delegated choice; every reading stays selectable.",
+   "added_in": "round 17",
+   "edge_only_ok": true,
+   "class": "weighted",
+   "class_why": "the York road is named by two witnesses for the division’s position; the Hunterstown road rests on Hampton’s report for Hampton’s own brigade only and on a plan (Kidd: to follow) for these units; the Heidlersburg road is a position name with an inferred identification (CF-9 class weighted)",
+   "readings": [
+    {
+     "key": "york-pike",
+     "road": "York Pike",
+     "label": "the York road of Stuart’s position on 2 July",
+     "basis": "reconstructed",
+     "tier": "plausible-procedural",
+     "why": "The same words as for Chambliss’ and Jenkins’ brigades: the cavalry division stood on the York road on 2 July (Stuart, Early); nothing prints Fitz Lee’s or the horse artillery’s own road.",
+     "words": [
+      {
+       "report": "OR27-2-R565",
+       "page": "697",
+       "phrase": "I took my position that day on the York and Heidlersburg roads",
+       "says": "Maj. Gen. Stuart: on 2 July his division took its position on the York and Heidlersburg roads (two roads at once; a position, not a march)."
+      },
+      {
+       "report": "OR27-2-R470",
+       "page": "470",
+       "phrase": "Smith being left, under General J. E. B. Stuart, to guard the York road",
+       "says": "Maj. Gen. Early: on 2 July Smith’s brigade was left under Stuart to guard the York road (a second witness that the cavalry division stood on the York road)."
+      }
+     ]
+    },
+    {
+     "key": "harrisburg-road",
+     "road": "Harrisburg Road",
+     "label": "the Heidlersburg road named beside the York road",
+     "basis": "reconstructed",
+     "tier": "plausible-procedural",
+     "why": "Stuart names the Heidlersburg road beside the York road (identified with the Harrisburg Road by RC-01, inferred); Early’s division came by it on 1 July.",
+     "why_not_default": "Stuart names the Heidlersburg road together with the York road and prints no brigade on either; the identification of the name is inferred.",
+     "words": [
+      {
+       "report": "OR27-2-R565",
+       "page": "697",
+       "phrase": "I took my position that day on the York and Heidlersburg roads",
+       "says": "Maj. Gen. Stuart: on 2 July his division took its position on the York and Heidlersburg roads (two roads at once; a position, not a march)."
+      },
+      {
+       "report": "OR27-2-R470",
+       "page": "468",
+       "phrase": "on arriving in sight of that place, on the direct road from Heidlersburg",
+       "says": "Maj. Gen. Early: on 1 July his division came to Gettysburg on the direct road from Heidlersburg (the Harrisburg Road by concordance RC-01, inferred); the cavalry is not said to have gone with it."
+      }
+     ],
+     "procedural": {
+      "generator": "docs/battle-theatre/app/tools/build-reconstructions.mjs: selection from the record, not generation: the reading takes the road that the words of the reports above support and applies it to the units of this conflict; authored under the delegation (DEC-RECON-ARRIVALS-2); no random generator is run.",
+      "seed": "No seed exists: one fixed, deterministic choice of a road; no random number is drawn (stated because the gate asks for the key; nothing is invented).",
+      "distribution": "A categorical choice among the readings of the conflict (york-pike, harrisburg-road, hunterstown-road): each is selectable, none is given a probability or weight; the data's starting view is a delegated choice, not a distribution.",
+      "documented_context": "Documented: Stuart (OR27-2-R565 p. 697) and Early (R470 p. 470) place the cavalry division on the York road on 2 July; Stuart prints the Heidlersburg road beside it; Hampton (R567 p. 724) places his own brigade at Hunterstown. No report prints a road of approach for Chambliss’, Fitz Lee’s or Jenkins’ brigade or for the horse artillery: reading a division position as the brigade’s road is the plausible-procedural part.",
+      "substitute": "Where the road is not one the record prints for the unit, the starting view stays a delegated choice and the other readings are shown only as selectable scenarios marked plausible-procedural; a unit with no place it can reach is shown at the edge of the ground only (nothing is drawn where no place exists)."
+     },
+     "register": "EG-RECON-ARRIVALS-2-02"
+    },
+    {
+     "key": "hunterstown-road",
+     "road": "Hunterstown Road",
+     "label": "the road of the leading brigade, by Hunterstown",
+     "basis": "reconstructed",
+     "tier": "plausible-procedural",
+     "why": "Hampton’s brigade, the leading brigade of the column, was at Hunterstown on 2 July (Hampton, Lee), and Fitz Lee came up to Hampton’s left on 3 July and was to follow (Kidd); the gazetteer’s Hunterstown Road runs from Hunterstown to the town. The road is printed for Hampton’s brigade alone.",
+     "why_not_default": "The words print Hunterstown for Hampton’s brigade only; for Fitz Lee’s brigade they print a plan (“were to follow”) and a position on 3 July, and for the horse artillery nothing.",
+     "words": [
+      {
+       "report": "OR27-2-R567",
+       "page": "724",
+       "phrase": "The brigade was stationed on July 2, at Hunterstown",
+       "says": "Brig. Gen. Hampton: his brigade was at Hunterstown on 2 July (the leading brigade of Stuart’s column: Lee, OR27-2-R426 p. 322)."
+      },
+      {
+       "report": "OR27-2-R567",
+       "page": "724",
+       "phrase": "General Fitz. Lee came up, and took position on my left",
+       "says": "Brig. Gen. Hampton: Fitz Lee came up on 3 July and took position on Hampton’s left (no road for Fitz Lee’s brigade is printed)."
+      },
+      {
+       "report": "MI-S011",
+       "page": "147",
+       "phrase": "Hampton and Fitzhugh Lee were to follow",
+       "says": "Gen. Kidd: Hampton and Fitz Lee were to follow Stuart (a plan, not a march).",
+       "work": "Michigan at Gettysburg (1889)"
+      }
+     ],
+     "procedural": {
+      "generator": "docs/battle-theatre/app/tools/build-reconstructions.mjs: selection from the record, not generation: the reading takes the road that the words of the reports above support and applies it to the units of this conflict; authored under the delegation (DEC-RECON-ARRIVALS-2); no random generator is run.",
+      "seed": "No seed exists: one fixed, deterministic choice of a road; no random number is drawn (stated because the gate asks for the key; nothing is invented).",
+      "distribution": "A categorical choice among the readings of the conflict (york-pike, harrisburg-road, hunterstown-road): each is selectable, none is given a probability or weight; the data's starting view is a delegated choice, not a distribution.",
+      "documented_context": "Documented: Stuart (OR27-2-R565 p. 697) and Early (R470 p. 470) place the cavalry division on the York road on 2 July; Stuart prints the Heidlersburg road beside it; Hampton (R567 p. 724) places his own brigade at Hunterstown. No report prints a road of approach for Chambliss’, Fitz Lee’s or Jenkins’ brigade or for the horse artillery: reading a division position as the brigade’s road is the plausible-procedural part.",
+      "substitute": "Where the road is not one the record prints for the unit, the starting view stays a delegated choice and the other readings are shown only as selectable scenarios marked plausible-procedural; a unit with no place it can reach is shown at the edge of the ground only (nothing is drawn where no place exists)."
+     },
+     "register": "EG-RECON-ARRIVALS-2-02"
+    }
+   ]
+  },
+  {
+   "id": "CF-ROAD-CUSTER",
+   "topic": "Road by which Custer’s brigade came onto the ground on 3 July: the road from Two Taverns to Gettysburg behind Farnsworth, or the pike from York (Hanover) to Gettysburg that Gregg’s staff officer placed it on",
+   "units": [
+    "us-cav-3d-custer-1mi",
+    "us-cav-3d-custer-5mi",
+    "us-cav-3d-custer-6mi",
+    "us-cav-3d-custer-7mi"
+   ],
+   "start": "baltimore-pike",
+   "register": "EG-RECON-ARRIVALS-2-03",
+   "decision": "DEC-RECON-ARRIVALS-2, DEC-CIN16-ROADS-1",
+   "note": "RECONSTRUCTED, not documented. Custer’s own report (quoted by Kidd, 1889) prints the road it was ordered to move on and the pike it was then placed on; DEC-CIN16-ROADS-1 left the brigade without a road because neither is a road “marched in on” alone. Both are carried. The brigade’s position of 3 July lies east of the loaded ground (Rummel’s farm), so the unit is shown at the edge only (Q06.3 stays FAIL).",
+   "added_in": "round 17",
+   "edge_only_ok": true,
+   "class": "weighted",
+   "class_why": "the road Custer was ordered to follow is printed first in his own report and is the one he moved out on; the pike he was then placed on is the position the report prints for 3 July (CF-9 class weighted)",
+   "readings": [
+    {
+     "key": "baltimore-pike",
+     "road": "Baltimore Pike",
+     "label": "the road from Two Taverns to Gettysburg, behind Farnsworth",
+     "basis": "reconstructed",
+     "tier": "inferred",
+     "why": "Custer (report quoted by Kidd, p. 143): he was ordered to follow the First Brigade (Farnsworth) on the road leading from Two Taverns to Gettysburg, and Kidd (p. 139-142) puts the brigade at Two Taverns on the Baltimore pike at three o’clock in the morning; the road from Two Taverns to Gettysburg is the gazetteer’s Baltimore Pike (identification inferred).",
+     "words": [
+      {
+       "report": "MI-S011",
+       "page": "143",
+       "phrase": "follow the First Brigade (Farnsworth) on the road leading from Two Taverns to Gettysburg",
+       "says": "Brig. Gen. Custer, in his own report as Kidd quotes it: ordered early on 3 July to follow Farnsworth’s brigade on the road leading from Two Taverns to Gettysburg.",
+       "work": "Michigan at Gettysburg (1889)"
+      },
+      {
+       "report": "MI-S011",
+       "page": "139-142",
+       "phrase": "It was three o'clock in the morning (Kilpatrick says dayhght) when Custer's Brigade went",
+       "says": "Gen. Kidd: three o’clock in the morning (Kilpatrick says daylight) when Custer’s brigade went to Two Taverns, on the Baltimore pike (page interpolated; the OCR is carried as printed).",
+       "work": "Michigan at Gettysburg (1889)"
+      }
+     ]
+    },
+    {
+     "key": "hanover-road",
+     "road": "Hanover Road",
+     "label": "the pike from York (Hanover) to Gettysburg, where Gregg placed the brigade",
+     "basis": "reconstructed",
+     "tier": "plausible-procedural",
+     "why": "Custer’s report (quoted by Kidd, p. 143): when the column had moved out on the road designated, a staff officer of Gregg ordered him to place it in position on the pike leading from York (Hanover) to Gettysburg, the extreme right of the line: the road of the place the brigade was sent to, which lies east of the loaded ground.",
+     "why_not_default": "The report prints this pike as the place the brigade was placed on after it had moved out on the Two Taverns road, not as the road it came onto the ground by; its position lies east of the loaded ground.",
+     "words": [
+      {
+       "report": "MI-S011",
+       "page": "143",
+       "phrase": "place it in position on the pike leading from York* (Hanover) to Gettysburg",
+       "says": "Brig. Gen. Custer, in his own report as Kidd quotes it: a staff officer of Gregg ordered him to place the command in position on the pike leading from York (Hanover) to Gettysburg, the extreme right of the line of battle.",
+       "work": "Michigan at Gettysburg (1889)"
+      }
+     ],
+     "procedural": {
+      "generator": "docs/battle-theatre/app/tools/build-reconstructions.mjs: selection from the record, not generation: the reading takes the road that the words of the reports above support and applies it to the units of this conflict; authored under the delegation (DEC-RECON-ARRIVALS-2); no random generator is run.",
+      "seed": "No seed exists: one fixed, deterministic choice of a road; no random number is drawn (stated because the gate asks for the key; nothing is invented).",
+      "distribution": "A categorical choice among the readings of the conflict (baltimore-pike, hanover-road): each is selectable, none is given a probability or weight; the data's starting view is a delegated choice, not a distribution.",
+      "documented_context": "Documented: Custer’s own report, as Kidd quotes it, prints the order to follow Farnsworth on the road from Two Taverns to Gettysburg and, after the column had moved out, the order to place the command on the pike from York (Hanover) to Gettysburg. Which of the two is the road it entered the ground by is not printed: the plausible-procedural part.",
+      "substitute": "Where the road is not one the record prints for the unit, the starting view stays a delegated choice and the other readings are shown only as selectable scenarios marked plausible-procedural; a unit with no place it can reach is shown at the edge of the ground only (nothing is drawn where no place exists)."
+     },
+     "register": "EG-RECON-ARRIVALS-2-03"
+    }
+   ]
+  },
+  {
+   "id": "CF-ROAD-CAV-ART",
+   "topic": "Road of approach of the cavalry artillery: the road between the two places Robertson’s report prints (Taneytown, then the battle-ground), or the Baltimore pike on which his batteries encamped on the night of 2 July",
+   "units": [
+    "us-cav-art"
+   ],
+   "start": "taneytown-road",
+   "register": "EG-RECON-ARRIVALS-2-03",
+   "decision": "DEC-RECON-ARRIVALS-2, DEC-CIN16-ROADS-1",
+   "note": "RECONSTRUCTED, not documented. Robertson (horse artillery brigade) prints no road name: he marched from Taneytown at 11.30 p. m. on 1 July and arrived near the battle-ground at 6.30 a. m. on 2 July; the road between the two places is the gazetteer’s Taneytown Road (inferred). The Baltimore pike is where he encamped on the night of 2 July. The group’s other batteries (Elder, Graham, Pennington) are with the divisions and are not read here.",
+   "added_in": "round 17",
+   "edge_only_ok": true,
+   "class": "weighted",
+   "class_why": "the Taneytown Road joins the two places the report prints for the approach; the Baltimore pike is a night position after the batteries had reached the field (CF-9 class weighted)",
+   "readings": [
+    {
+     "key": "taneytown-road",
+     "road": "Taneytown Road",
+     "label": "the road from Taneytown to the battle-ground",
+     "basis": "reconstructed",
+     "tier": "inferred",
+     "why": "Robertson (OR27-1-R368 p. 1021): encamped at Taneytown until 11.30 p. m. on 1 July, then marched and arrived near the battle-ground of Gettysburg at 6.30 a. m. on 2 July; the road between the two places is the Taneytown Road (the one road of the gazetteer that joins them; inferred).",
+     "words": [
+      {
+       "report": "OR27-1-R368",
+       "page": "1021",
+       "phrase": "arrived near the battle-ground of Gettysburg at 6.30 a. m. on the 2d",
+       "says": "Capt. Robertson: marched at 11.30 p. m. on 1 July from Taneytown and arrived near the battle-ground at 6.30 a. m. on 2 July (documented, own report; no road is named)."
+      }
+     ]
+    },
+    {
+     "key": "baltimore-pike",
+     "road": "Baltimore Pike",
+     "label": "the pike on which the batteries encamped on 2 July",
+     "basis": "reconstructed",
+     "tier": "plausible-procedural",
+     "why": "Robertson: held his batteries in reserve near the battle-ground until nearly dark on 2 July, then moved back about 2 miles on the Baltimore pike and encamped: a night position after the arrival, read here as a road the batteries used.",
+     "why_not_default": "The words print the Baltimore pike as the place the batteries moved back to on the night of 2 July, after they had reached the field.",
+     "words": [
+      {
+       "report": "OR27-1-R368",
+       "page": "1021",
+       "phrase": "I moved back about 2 miles on the Baltimore pike",
+       "says": "Capt. Robertson: nearly dark on 2 July, by direction of the Cavalry Corps, he moved back about 2 miles on the Baltimore pike and encamped for the night (a position after arrival, not an approach)."
+      }
+     ],
+     "procedural": {
+      "generator": "docs/battle-theatre/app/tools/build-reconstructions.mjs: selection from the record, not generation: the reading takes the road that the words of the reports above support and applies it to the units of this conflict; authored under the delegation (DEC-RECON-ARRIVALS-2); no random generator is run.",
+      "seed": "No seed exists: one fixed, deterministic choice of a road; no random number is drawn (stated because the gate asks for the key; nothing is invented).",
+      "distribution": "A categorical choice among the readings of the conflict (taneytown-road, baltimore-pike): each is selectable, none is given a probability or weight; the data's starting view is a delegated choice, not a distribution.",
+      "documented_context": "Documented: Robertson prints the two places of his march (Taneytown, the battle-ground) and, for the night of 2 July, the Baltimore pike. That the road between the first two is the Taneytown Road is inferred from the gazetteer; that the batteries used the Baltimore pike to arrive is the plausible-procedural reading.",
+      "substitute": "Where the road is not one the record prints for the unit, the starting view stays a delegated choice and the other readings are shown only as selectable scenarios marked plausible-procedural; a unit with no place it can reach is shown at the edge of the ground only (nothing is drawn where no place exists)."
+     },
+     "register": "EG-RECON-ARRIVALS-2-03"
+    }
+   ]
+  },
+  {
+   "id": "CF-ROAD-11C-ARTY",
+   "topic": "Road of approach of the three Eleventh Corps batteries that no division is stated to have carried: with the Second Division by the Horner’s Mill route (the Taneytown Road), or by the Emmitsburg Road with the First Division",
+   "units": [
+    "us-11c-art-13ny",
+    "us-11c-art-1ohk",
+    "us-11c-art-4usg"
+   ],
+   "start": "taneytown-road",
+   "register": "EG-RECON-ARRIVALS-2-04",
+   "decision": "DEC-RECON-ARRIVALS-2, DEC-CIN16-ROUTES-3",
+   "note": "RECONSTRUCTED, not documented. Osborn (OR27-1-R264 p. 747) prints the order of march of the five batteries: Dilger with the Third Division, Wheeler with the First Division and in the centre, the three others following in rear of the centre division; Wheeler himself prints that he marched with the Second Division (R266 p. 752). The roads of the divisions: Howard (1907) prints that Steinwehr’s and Schurz’s divisions followed the Horner’s Mill road into the route from Taneytown; the First Division came by the Emmitsburg road. The starting view is a delegated choice.",
+   "added_in": "round 17",
+   "edge_only_ok": true,
+   "class": "weighted",
+   "class_why": "Osborn’s order of march puts two of the three in rear of the centre division and Wheeler’s own report puts the third with the Second Division, whose road Howard (1907) prints; Osborn alone puts Wheeler with the First Division (CF-9 class weighted)",
+   "readings": [
+    {
+     "key": "taneytown-road",
+     "road": "Taneytown Road",
+     "label": "with the Second Division by the Horner’s Mill road (the route from Taneytown)",
+     "basis": "reconstructed",
+     "tier": "plausible-procedural",
+     "why": "Osborn (R264 p. 747): the three remaining batteries followed closely in rear of the centre division; Wheeler (R266 p. 752): he marched from Emmitsburg with the Second Division; Howard (1907, p. 408): Steinwehr’s and Schurz’s divisions were to follow a road passing Horner’s Mill and entering the route from Taneytown (the Taneytown Road of the gazetteer; inferred). That the batteries took the division’s road is the reconstruction.",
+     "words": [
+      {
+       "report": "OR27-1-R264",
+       "page": "747",
+       "phrase": "the three remaining batteries following closely in rear of the center division",
+       "says": "Maj. Osborn: on the morning of 1 July the artillery of the corps moved from Emmitsburg in this order: Dilger with the Third Division, Wheeler with the First and in the centre, the three remaining batteries following closely in rear of the centre division (documented, own report; no road is named)."
+      },
+      {
+       "report": "OR27-1-R266",
+       "page": "752",
+       "phrase": "I marched from Emmitsburg with the Second Division",
+       "says": "Lieut. Wheeler (13th New York): on 1 July he marched from Emmitsburg with the Second Division, General Steinwehr (documented, own report; no road is named)."
+      },
+      {
+       "report": "HOWARD-1907",
+       "page": "408",
+       "phrase": "passing Horner's Mill and entering the route from Taneytown",
+       "says": "Maj. Gen. Howard (1907): Steinwehr’s and Schurz’s divisions followed a road clearer and better, a little farther to the eastward, passing Horner’s Mill and entering the route from Taneytown (read on the scan, DEC-CIN16-LEDGERREAD-5).",
+       "work": "Autobiography of Oliver Otis Howard (1907)"
+      }
+     ]
+    },
+    {
+     "key": "emmitsburg-road",
+     "road": "Emmitsburg Road",
+     "label": "by the Emmitsburg Road, as the First Division and Wiedrich’s battery",
+     "basis": "reconstructed",
+     "tier": "plausible-procedural",
+     "why": "Osborn (R264 p. 747) puts Wheeler with the First Division, which arrived by the Emmitsburg road proper (Howard, R253 p. 727); Wiedrich’s battery, one of the three that followed the centre division, took the road called the Emmitsburg Road (New York at Gettysburg, p. 1246). The words print the road for the First Division and for one battery, not for these three.",
+     "why_not_default": "The words put Wheeler with the First Division in a sentence that Wheeler’s own report contradicts; for Heckman’s and Wilkeson’s batteries no report prints a road, and Wiedrich’s battery is another battery.",
+     "words": [
+      {
+       "report": "OR27-1-R264",
+       "page": "747",
+       "phrase": "Lieutenant Wheeler with the First Division and in the center",
+       "says": "Maj. Osborn: Wheeler marched with the First Division and in the centre of the column (documented, own report)."
+      },
+      {
+       "report": "NY3-S024",
+       "page": "1246",
+       "phrase": "taking the road which led to Gettysburg, called the Emmitsburg Road",
+       "says": "New York at Gettysburg (1902), the history of Wiedrich’s battery (1st New York Light, Battery I): in the morning of 1 July the battery took the road which led to Gettysburg, called the Emmitsburg Road.",
+       "work": "New York at Gettysburg (1902) vol. 3"
+      }
+     ],
+     "procedural": {
+      "generator": "docs/battle-theatre/app/tools/build-reconstructions.mjs: selection from the record, not generation: the reading takes the road that the words of the reports above support and applies it to the units of this conflict; authored under the delegation (DEC-RECON-ARRIVALS-2); no random generator is run.",
+      "seed": "No seed exists: one fixed, deterministic choice of a road; no random number is drawn (stated because the gate asks for the key; nothing is invented).",
+      "distribution": "A categorical choice among the readings of the conflict (taneytown-road, emmitsburg-road): each is selectable, none is given a probability or weight; the data's starting view is a delegated choice, not a distribution.",
+      "documented_context": "Documented: Osborn’s order of march (OR27-1-R264 p. 747) and Wheeler’s own report (R266 p. 752) disagree about the division of the 13th New York Battery; no report prints the road of Heckman’s or Wilkeson’s battery. Which road each took is the plausible-procedural part.",
+      "substitute": "Where the road is not one the record prints for the unit, the starting view stays a delegated choice and the other readings are shown only as selectable scenarios marked plausible-procedural; a unit with no place it can reach is shown at the edge of the ground only (nothing is drawn where no place exists)."
+     },
+     "register": "EG-RECON-ARRIVALS-2-04"
+    }
+   ]
   }
  ],
  "approach": [
@@ -673,6 +1786,148 @@
     "POS-E-CS-1C-PICKETT-002"
    ],
    "note": "cs-1c-pickett-armistead has no road of approach on its line of command. Every documented formation of cs-1c (1) names Chambersburg Pike; no report on the line of command names another road, one the repository cannot place, or one outside the loaded ground. The road is MODELLED from the siblings, not printed for this unit, and the unit stands at reconstructed places (EG-0071).",
+   "procedural": {
+    "generator": "docs/battle-theatre/app/data/sibling-approach.json: the sibling rule (DEC-015, DEC-015: sibling-rule.mjs), written by the builder the file names (built_by)",
+    "seed": "no random draw: the rule is deterministic (the road every documented sibling formation names)",
+    "distribution": "a single named road (Chambersburg Pike) taken from 1 documented sibling record(s); no distribution",
+    "documented_context": "the sibling records of this approach (each names its own report, page and claim in its own entry): Kershaw: Chambersburg Pike",
+    "substitute": "the road is MODELLED, not documented for the unit (register EG-0070)",
+    "recorded_by": "DEC-RECON-Q02Q19-1"
+   }
+  },
+  {
+   "id": "AP-62",
+   "kind": "sibling",
+   "unit": "cs-1c-mclaws-semmes",
+   "formation": "cs-1c",
+   "road": "Chambersburg Pike",
+   "modelled": true,
+   "tier": "plausible-procedural",
+   "decision": "DEC-015",
+   "register": "EG-0070",
+   "added_in": "round 17",
+   "siblings": [
+    {
+     "ap": "AP-41",
+     "unit": "cs-1c-mclaws-kershaw",
+     "unit_name": "Kershaw",
+     "road": "Chambersburg Pike",
+     "tier": "inferred",
+     "source": "claim",
+     "claim": "PD-1c-mclaws-kershaw-02",
+     "claims": [
+      "PD-1c-mclaws-kershaw-02"
+     ],
+     "report": "OR27-2-R432",
+     "page": "366",
+     "ledger": "D",
+     "claim_tier": "documented",
+     "phrase": "a point on the Gettysburg road, some 2 miles from that place",
+     "phrase_in": "quote",
+     "concordance": "RC-03",
+     "printed_name": "Gettysburg road",
+     "identification": "printed as the Gettysburg road, from Fayetteville: RC-03, the Chambersburg Pike, for this passage only (tier inferred); not a name of a road elsewhere"
+    }
+   ],
+   "claims": [
+    "PD-1c-mclaws-kershaw-02"
+   ],
+   "leaves": [
+    "cs-1c-mclaws-semmes-10ga",
+    "cs-1c-mclaws-semmes-50ga",
+    "cs-1c-mclaws-semmes-51ga",
+    "cs-1c-mclaws-semmes-53ga"
+   ],
+   "reviewed": [
+    "PD-1c-02",
+    "PD-1c-03",
+    "PD-1c-04",
+    "PD-1c-07",
+    "PD-1c-mclaws-01",
+    "PD-1c-mclaws-barksdale-03",
+    "PD-1c-mclaws-barksdale-07",
+    "PD-1c-mclaws-cabell-02",
+    "PD-1c-mclaws-cabell-03",
+    "PD-1c-mclaws-cabell-05",
+    "PD-1c-mclaws-cabell-07",
+    "PD-1c-mclaws-cabell-11",
+    "PD-1c-mclaws-semmes-05",
+    "PD-1c-mclaws-wofford-04",
+    "POS-E-CS-1C-MCLAWS-001"
+   ],
+   "note": "cs-1c-mclaws-semmes has no road of approach on its line of command. Every documented formation of cs-1c (1) names Chambersburg Pike; no report on the line of command names another road, one the repository cannot place, or one outside the loaded ground. The road is MODELLED from the siblings, not printed for this unit, and the unit stands at reconstructed places (EG-RECON-ARRIVALS-2-01).",
+   "procedural": {
+    "generator": "docs/battle-theatre/app/data/sibling-approach.json: the sibling rule (DEC-015, DEC-015: sibling-rule.mjs), written by the builder the file names (built_by)",
+    "seed": "no random draw: the rule is deterministic (the road every documented sibling formation names)",
+    "distribution": "a single named road (Chambersburg Pike) taken from 1 documented sibling record(s); no distribution",
+    "documented_context": "the sibling records of this approach (each names its own report, page and claim in its own entry): Kershaw: Chambersburg Pike",
+    "substitute": "the road is MODELLED, not documented for the unit (register EG-0070)",
+    "recorded_by": "DEC-RECON-Q02Q19-1"
+   }
+  },
+  {
+   "id": "AP-63",
+   "kind": "sibling",
+   "unit": "cs-1c-mclaws-wofford",
+   "formation": "cs-1c",
+   "road": "Chambersburg Pike",
+   "modelled": true,
+   "tier": "plausible-procedural",
+   "decision": "DEC-015",
+   "register": "EG-0070",
+   "added_in": "round 17",
+   "siblings": [
+    {
+     "ap": "AP-41",
+     "unit": "cs-1c-mclaws-kershaw",
+     "unit_name": "Kershaw",
+     "road": "Chambersburg Pike",
+     "tier": "inferred",
+     "source": "claim",
+     "claim": "PD-1c-mclaws-kershaw-02",
+     "claims": [
+      "PD-1c-mclaws-kershaw-02"
+     ],
+     "report": "OR27-2-R432",
+     "page": "366",
+     "ledger": "D",
+     "claim_tier": "documented",
+     "phrase": "a point on the Gettysburg road, some 2 miles from that place",
+     "phrase_in": "quote",
+     "concordance": "RC-03",
+     "printed_name": "Gettysburg road",
+     "identification": "printed as the Gettysburg road, from Fayetteville: RC-03, the Chambersburg Pike, for this passage only (tier inferred); not a name of a road elsewhere"
+    }
+   ],
+   "claims": [
+    "PD-1c-mclaws-kershaw-02"
+   ],
+   "leaves": [
+    "cs-1c-mclaws-wofford-16ga",
+    "cs-1c-mclaws-wofford-18ga",
+    "cs-1c-mclaws-wofford-24ga",
+    "cs-1c-mclaws-wofford-cobbslegion",
+    "cs-1c-mclaws-wofford-phillipslegion",
+    "cs-1c-mclaws-wofford-3gasharpshooters"
+   ],
+   "reviewed": [
+    "PD-1c-02",
+    "PD-1c-03",
+    "PD-1c-04",
+    "PD-1c-07",
+    "PD-1c-mclaws-01",
+    "PD-1c-mclaws-barksdale-03",
+    "PD-1c-mclaws-barksdale-07",
+    "PD-1c-mclaws-cabell-02",
+    "PD-1c-mclaws-cabell-03",
+    "PD-1c-mclaws-cabell-05",
+    "PD-1c-mclaws-cabell-07",
+    "PD-1c-mclaws-cabell-11",
+    "PD-1c-mclaws-semmes-05",
+    "PD-1c-mclaws-wofford-04",
+    "POS-E-CS-1C-MCLAWS-001"
+   ],
+   "note": "cs-1c-mclaws-wofford has no road of approach on its line of command. Every documented formation of cs-1c (1) names Chambersburg Pike; no report on the line of command names another road, one the repository cannot place, or one outside the loaded ground. The road is MODELLED from the siblings, not printed for this unit, and the unit stands at reconstructed places (EG-RECON-ARRIVALS-2-01).",
    "procedural": {
     "generator": "docs/battle-theatre/app/data/sibling-approach.json: the sibling rule (DEC-015, DEC-015: sibling-rule.mjs), written by the builder the file names (built_by)",
     "seed": "no random draw: the rule is deterministic (the road every documented sibling formation names)",

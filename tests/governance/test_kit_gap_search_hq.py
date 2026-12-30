@@ -61,7 +61,7 @@ class ArmyHq(unittest.TestCase):
     def test_the_roster_gap_carries_a_record_and_its_musician_rules_are_accepted(self):
         g = gaps('army-hq')['army-hq:0046']
         self.assertTrue(GP.has_precision(g))
-        self.assertEqual(sorted(g['unit_ids']), ['CS.OTHERS', 'US.SUP.MUSICIAN'])
+        self.assertEqual(sorted(g['unit_ids']), ['US.SUP.MUSICIAN', 'cs-anv-others-generic'])      # DEC-RECON-ROSTER-1: the kit record CS.OTHERS is the placeholder unit cs-anv-others-generic of the roster
         self.assertNotIn('were not read', g['note'])
         rec = record()
         self.assertEqual(GP.precision_findings(g, rec), [])

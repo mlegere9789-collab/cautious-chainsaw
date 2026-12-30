@@ -16,7 +16,7 @@ The checker's `--complete` list for the group: 23 of 23 units and 114 of 118 ite
 
 ## 3. What the roster merge took from this file
 
-Nothing of this file is merged into the roster in this pass: the units it confirms have no row in the verified table (the table is built from the kit evidence plan), so a roster unit for them would stand in the layer without a table row. They stay confirmed here, ready for the merge when the evidence plan holds them.
+Confirmed by the unit records above and not merged: `us-6c-hq-1njcav-l`, `us-6c-hq-1pacav-h`, `us-6c-1d-provost-4nj`. The verified table (built from the kit evidence plan) holds no row of its own for them (the Signal Corps stands in it as a support-class row and the two Richmond Howitzers as one record: classes that Q01.2 judges separately), so a roster unit for them would stand in the layer without a table row.
 
 ## 4. Owed (nothing is dropped)
 

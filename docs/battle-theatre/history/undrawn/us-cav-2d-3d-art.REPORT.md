@@ -27,7 +27,9 @@ The checker's `--complete` list for the group: 18 of 18 units and 74 of 89 items
 
 ## 3. What the roster merge took from this file
 
-Merged into the order-of-battle tree by `tools/bt/roster_merge.py` and `tools/bt/build_arrivals.py` (kit-links.json): `us-cav-art-1useg` (kit record US.ART.1st_US_E_G), `us-cav-art-1usk` (kit record US.ART.1st_US_K), `us-cav-art-2usa` (kit record US.ART.2nd_US_A), `us-cav-art-2usbl` (kit record US.ART.2nd_US_B_L), `us-cav-art-2usm` (kit record US.ART.2nd_US_M), `us-cav-art-4use` (kit record US.ART.4th_US_E), `us-cav-art-6ny` (kit record US.ART.6th_NY), `us-cav-art-9mi` (kit record US.ART.9th_Mich), `us-cav-2d-mcintosh-purnell-a` (kit record US.CAV.PURNELL_A).
+Merged into the order-of-battle tree by `tools/bt/roster_merge.py` and `tools/bt/build_arrivals.py` (kit-links.json): `us-cav-2d-mcintosh-purnell-a` (kit record US.CAV.PURNELL_A).
+Confirmed by the unit records above and **held back** (kit-links.json `deferred`): `us-cav-art-1useg`, `us-cav-art-1usk`, `us-cav-art-2usa`, `us-cav-art-2usbl`, `us-cav-art-2usm`, `us-cav-art-4use`, `us-cav-art-6ny`, `us-cav-art-9mi`. Reason: app/data/reconstructions.json (app/tools/build-reconstructions.mjs, DEC-RECON-ARRIVALS-2) holds a road conflict (CF-ROAD-STUART-FLEE or CF-ROAD-CAV-ART) on the horse artillery formation as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries.
+Confirmed by the unit records above and not merged: `us-cav-2d-hq-1oh-a`, `us-cav-2d-mcintosh-3paheavy-h`, `us-cav-3d-hq-1oh-c`. The verified table (built from the kit evidence plan) holds no row of its own for them (the Signal Corps stands in it as a support-class row and the two Richmond Howitzers as one record: classes that Q01.2 judges separately), so a roster unit for them would stand in the layer without a table row.
 
 ## 4. Owed (nothing is dropped)
 

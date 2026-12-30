@@ -17,7 +17,8 @@ The checker's `--complete` list for the group: 19 of 19 units and 62 of 67 items
 
 ## 3. What the roster merge took from this file
 
-Nothing of this file is merged into the roster in this pass: the units it confirms have no row in the verified table (the table is built from the kit evidence plan), so a roster unit for them would stand in the layer without a table row. They stay confirmed here, ready for the merge when the evidence plan holds them.
+Confirmed by the unit records above and **held back** (kit-links.json `deferred`): `cs-2c-early-jones-charlottesville`, `cs-2c-early-jones-courtney`, `cs-2c-early-jones-louisianaguard`, `cs-2c-early-jones-staunton`. Reason: placement.json holds a road conflict (CF-ROAD-2C-RESERVE or CF-ROAD-2C-JONES) on the battalion as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries.
+Confirmed by the unit records above and not merged: `cs-2c-escort-randolph`. The verified table (built from the kit evidence plan) holds no row of its own for them (the Signal Corps stands in it as a support-class row and the two Richmond Howitzers as one record: classes that Q01.2 judges separately), so a roster unit for them would stand in the layer without a table row.
 
 ## 4. Owed (nothing is dropped)
 

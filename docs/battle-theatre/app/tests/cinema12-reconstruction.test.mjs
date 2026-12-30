@@ -29,8 +29,10 @@ const both = L.both({}), ev = both.events;
 
 test('the data file is what the builder gives now; every place is its claim\'s own; the layer validates it', async () => {
   assert.equal(fs.readFileSync(path.join(BT, 'app/data/reconstructions.json'), 'utf8'), JSON.stringify(await build(), null, 1) + '\n', 'app/data/reconstructions.json is stale: run node docs/battle-theatre/app/tools/build-reconstructions.mjs');
-  assert.equal(R.decision, 'DEC-CIN12-1'); assert.equal(R.register, 'EG-0071'); assert.equal(R.positions.length, 6); assert.equal(R.places.length, 9); assert.deepEqual(R.approach.map(a => a.unit), ['cs-1c-pickett-garnett', 'cs-1c-pickett-kemper', 'cs-1c-pickett-armistead']); assert.ok(R.approach.every(a => a.kind === 'sibling' && a.modelled && a.road === 'Chambersburg Pike' && a.leaves.length === 5));
-  for (const p of R.places) { const c = claims[p.claim]; assert.equal(c.unit, p.unit); assert.equal(c.tier, 'documented'); assert.equal(c.verified, true); assert.deepEqual([p.lng, p.lat, p.sigma_m], [c.lng, c.lat, c.sigma_m]); }
+  assert.equal(R.decision, 'DEC-CIN12-1'); assert.equal(R.register, 'EG-0071'); // round 17 (DEC-RECON-ARRIVALS-2): 16 stops (6 of Pickett's division and 10 more: Semmes 1, Wofford 3, the two Second Corps reserve battalions 4, Farnsworth 1, Merritt 1) and 18 places (9 of Pickett's, 4 labels of McLaws's brigades, 2 of the cavalry and 3 named in a report's words); tests/recon-arrivals2.test.mjs holds the rest. Before: 6 stops, 9 places.
+  assert.equal(R.positions.length, 16); assert.equal(R.places.length, 18); assert.deepEqual(R.approach.map(a => a.unit), ['cs-1c-pickett-garnett', 'cs-1c-pickett-kemper', 'cs-1c-pickett-armistead', 'cs-1c-mclaws-semmes', 'cs-1c-mclaws-wofford']); assert.ok(R.approach.every(a => a.kind === 'sibling' && a.modelled && a.road === 'Chambersburg Pike'));
+  assert.deepEqual(R.approach.map(a => a.leaves.length), [5, 5, 5, 4, 6]);
+  for (const p of R.places.filter(p => !p.named)) { const c = claims[p.claim]; assert.equal(c.unit, p.unit); assert.equal(c.tier, 'documented'); assert.equal(c.verified, true); assert.deepEqual([p.lng, p.lat, p.sigma_m], [c.lng, c.lat, c.sigma_m]); }
   for (const e of R.positions) { assert.ok(['plausible-procedural', 'inferred'].includes(e.tier)); assert.ok(isoToMin(e.window.from) <= isoToMin(e.t) && isoToMin(e.t) <= isoToMin(e.window.to)); assert.ok(e.basis.length >= 2); }
 });
 
@@ -73,7 +75,8 @@ test('the loader refuses a stop that breaks a rule (red first)', () => {
 test('the fifteen regiments are drawn; Dearing\'s battalion and every earlier unit still are; none appears before its gate', () => {
   const by = new Map(L.units.map(u => [u.id, u]));
   for (const id of PICKETT) { const u = by.get(id); assert.equal(u.drawn, true, id); assert.equal(u.render.status, 'moving', id); assert.ok(u.strength.drawn > 0); assert.equal(u.tier, 'plausible-procedural'); assert.match(u.render.reason, /MODELLED APPROACH/); }
-  assert.equal(L.counts.drawn, 502); assert.equal(L.counts.not_drawn, 45);   // round 17 (DEC-RECON-ARRIVALS-1): 472 and 75 before the Eleventh Corps' Third Division (10), Devin's and Gamble's brigades (8) and the Second Division of the Third Corps (12) took their roads (10 + 8 + 12 = 30). Round 16 (freeze): 454 and 93 before Johnson's division (17 units) was drawn by the nearest-formation rule and Jones' battalion by its road conflict (CF-ROAD-2C-JONES, DEC-CIN16-ENGINE-1)
+  assert.equal(L.counts.drawn, 545); assert.equal(L.counts.not_drawn, 4);   // DEC-RECON-ROSTER-1: +2 drawn (543 before: Purnell's company and the Minnesota company were merged into the roster); round 17 (DEC-RECON-ARRIVALS-2): 502 and 45 before Semmes's and Wofford's regiments (10), the two reserve battalions (2), Farnsworth's four, Merritt's five, the Stuart units (16), Custer's four, the cavalry artillery and three batteries and Dilger's (4) took roads and places (41 more drawn; four headquarters, persons and groups with no figure stay open)
+    // round 17 (DEC-RECON-ARRIVALS-1): 472 and 75 before the Eleventh Corps' Third Division (10), Devin's and Gamble's brigades (8) and the Second Division of the Third Corps (12) took their roads (10 + 8 + 12 = 30). Round 16 (freeze): 454 and 93 before Johnson's division (17 units) was drawn by the nearest-formation rule and Jones' battalion by its road conflict (CF-ROAD-2C-JONES, DEC-CIN16-ENGINE-1)
   const gate = T(3, 4, 36); for (const id of PICKETT) { const en = ev.find(e => e.unit === id && e.type === 'enter'); assert.ok(en.t >= gate - 1e-6, `${id} enters at ${en.t}, not before its gate ${gate}`); const first = ev.filter(e => e.unit === id).reduce((a, e) => Math.min(a, e.t), Infinity); assert.ok(first >= gate - 1e-6); }
   assert.equal(by.get('cs-1c-pickett-dearing').drawn, true);
 });
@@ -110,7 +113,7 @@ test('the card says what is documented and what is reconstructed, names the regi
 });
 
 test('the other open gaps are unchanged: 45 leaf units still have no place, each with its reason; the 15 left the list (and, in round 16, Johnson\'s 17; in round 17 another 30)', () => {
-  const nd = L.units.filter(u => u.render.status === 'not_drawn'); assert.equal(nd.length, 45);
+  const nd = L.units.filter(u => u.render.status === 'not_drawn'); assert.equal(nd.length, 4);      // round 17: 45 before (see the test above)
   for (const u of nd) assert.match(u.render.reason, /Open gap/, u.id); assert.ok(!nd.some(u => PICKETT.includes(u.id)));
 });
 

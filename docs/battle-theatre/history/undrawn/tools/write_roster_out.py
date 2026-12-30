@@ -7,7 +7,12 @@ CU, J, UND, BT = G.CU, G.J, G.UND, G.BT
 # battalions that the placement data (app/data/placement.json: road conflicts CF-ROAD-2C-RESERVE and CF-ROAD-2C-JONES) names as leaf units: the loader refuses a conflict on a unit that has children. The
 # road data belongs to the arrivals lane; the batteries under these battalions are confirmed by unit records and not merged until the conflicts name leaves.
 _DEF = 'placement.json holds a road conflict (CF-ROAD-2C-RESERVE or CF-ROAD-2C-JONES) on the battalion as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane\'s: merge when the conflict names the batteries'
-DEFER = {'cs-2c-res-art-1vaartbn': _DEF, 'cs-2c-res-art-nelson': _DEF, 'cs-2c-early-jones': _DEF}
+_DEF2 = 'app/data/reconstructions.json (app/tools/build-reconstructions.mjs, DEC-RECON-ARRIVALS-2) holds a road conflict (CF-ROAD-STUART-FLEE or CF-ROAD-CAV-ART) on the horse artillery formation as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane\'s: merge when the conflict names the batteries'
+_DEF3 = 'the gun lane\'s data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane\'s: merge when the windows and counts are keyed by the batteries'
+DEFER = {'cs-2c-res-art-1vaartbn': _DEF, 'cs-2c-res-art-nelson': _DEF, 'cs-2c-early-jones': _DEF, 'cs-cav-horse-art': _DEF2, 'us-cav-art': _DEF2}
+_DEF4 = 'app/data/infantry-fire-record.json (tools/bt/infantry_fire_extract.py; test infantry-fire-record) must list every infantry unit of the roster that is on the field as a window or a registered gap, and the record is the infantry-fire lane\'s generated data: a unit merged before it is rebuilt turns that test red; merge when the record is rebuilt (the unit has a report of its own, R527, for the window)'
+DEFER['cs-2c-rodes'] = _DEF4
+DEFER.update({p: _DEF3 for p in ('cs-1c-hood-henry', 'cs-1c-mclaws-cabell', 'cs-1c-pickett-dearing', 'cs-1c-res-art-washington', 'cs-2c-johnson-andrews', 'cs-2c-rodes-carter', 'cs-3c-heth-garnett', 'cs-3c-res-art-mcintosh', 'cs-3c-res-art-pegram')})
 
 
 def dump_jsonl(path, rows):
@@ -84,10 +89,17 @@ def write_reports(writers):
                 L.append('- `%s` `%s` (**gap**): %s' % (r['claim_id'], r['unit_id'], r['statement']))
         L += ['', '## 3. What the roster merge took from this file', '']
         mine = [lk for lk in LINKS if lk['group'] == gid]
+        held = [lk for lk in DEFERRED if lk['group'] == gid]
+        merged_ids = {lk['roster'] for lk in mine} | {lk['roster'] for lk in held}
+        rest = [r['unit_id'] for r in w.rows if r['kind'] == 'unit' and r['unit']['action'] == 'add' and r['unit_id'] not in merged_ids]
         if mine:
             L.append('Merged into the order-of-battle tree by `tools/bt/roster_merge.py` and `tools/bt/build_arrivals.py` (kit-links.json): ' + ', '.join('`%s` (kit record %s)' % (lk['roster'], lk['kit']) for lk in mine) + '.')
-        else:
-            L.append('Nothing of this file is merged into the roster in this pass: the units it confirms have no row in the verified table (the table is built from the kit evidence plan), so a roster unit for them would stand in the layer without a table row. They stay confirmed here, ready for the merge when the evidence plan holds them.')
+        if held:
+            L.append('Confirmed by the unit records above and **held back** (kit-links.json `deferred`): ' + ', '.join('`%s`' % lk['roster'] for lk in held) + '. Reason: ' + held[0]['deferred'] + '.')
+        if rest:
+            L.append('Confirmed by the unit records above and not merged: ' + ', '.join('`%s`' % x for x in rest) + '. The verified table (built from the kit evidence plan) holds no row of its own for them (the Signal Corps stands in it as a support-class row and the two Richmond Howitzers as one record: classes that Q01.2 judges separately), so a roster unit for them would stand in the layer without a table row.')
+        if not (mine or held or rest):
+            L.append('The file holds no unit to add (gap records and status records only): nothing of it enters the roster.')
         L += ['', '## 4. Owed (nothing is dropped)', '',
               '- Arrival, road of approach, positions on 1 to 3 July, strength and departure of every unit of the group: not started in this pass (the checker\'s `--complete` list above).',
               '- Each gap record above stands until a text that prints the missing word is read; the register entry of each is in `GOVERNANCE/horde/ws-units/proposed-register/`.', '']
@@ -153,8 +165,9 @@ def run(main):
                                    ('links', allv), ('deferred', deferred)])
     json.dump(doc, open(os.path.join(UND, 'kit-links.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
     open(os.path.join(UND, 'kit-links.json'), 'a').write('\n')
-    global LINKS
+    global LINKS, DEFERRED
     LINKS = doc['links']
+    DEFERRED = doc['deferred']
     write_reports(writers)
     print('groups written: %s' % ', '.join('%s=%d' % (g, len(w.rows)) for g, w in sorted(writers.items())))
     print('kit links: %d (+%d placeholders)' % (len(links), len(recs)))

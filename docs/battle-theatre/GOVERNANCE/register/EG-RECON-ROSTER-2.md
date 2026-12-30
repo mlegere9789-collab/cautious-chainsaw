@@ -5,7 +5,7 @@
 | ID | EG-RECON-ROSTER-2 |
 | Requirement IDs | R01, R03, R04, R07 |
 | Category | evidence missing (split of a joint record) |
-| Description | The table prints the 2d Richmond (Virginia) Howitzers (Capt. David Watson) and the 3d (Capt. B. H. Smith, jr.) as two lines; the kit holds one battery record whose roster, guns and casualties lines state the two together (cs-art-2c:0062, 0063, 0064, 0080, 0116). The group file carries one joint unit, cs-2c-res-art-1vaartbn-2and3rh; its merge is deferred with the ten other batteries under the three battalions named in EG-RECON-ROSTER-4 item 7, so the roster does not hold it yet. |
+| Description | The table prints the 2d Richmond (Virginia) Howitzers (Capt. David Watson) and the 3d (Capt. B. H. Smith, jr.) as two lines; the kit holds one battery record whose roster, guns and casualties lines state the two together (cs-art-2c:0062, 0063, 0064, 0080, 0116). The group file carries one joint unit, cs-2c-res-art-1vaartbn-2and3rh; its merge is deferred with the other batteries of EG-RECON-ROSTER-4 item 7 (the road conflict on the First Virginia Artillery), so the roster does not hold it yet. |
 | Why literal 100% is not possible or blocked | The evidence format holds one unit per line; splitting a joint line needs new lines per battery, written from the page, and none is written in this pass. |
 | Evidence searched | history/undrawn/cs-2c-rodes-resart.jsonl records for the two entries and the joint unit; kit/evidence/cs-art-2c.jsonl lines named above. |
 | Autonomous substitute applied | One roster unit, marked in its note; the drawn figure is the builder's marked reconstruction for one battery (EG-RECON-STR-1), so the layer under-draws the pair by one battery. |

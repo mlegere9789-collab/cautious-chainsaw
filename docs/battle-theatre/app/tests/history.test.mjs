@@ -27,8 +27,9 @@ const SCENARIOS = [
   { choices: { 'C-023': 'v1', 'C-021': 'range' }, optionText: { 'C-023': 'mid-afternoon', 'C-021': 'night of Jul 2 (W-D2, PHIF); Jul 3 (SS2)' } },
 ];
 
-test('contract: the real layer validates (units, arrivals, events, kit) in every scenario; 726 units, ids unique', () => {
-  assert.deepEqual(validateLayer(L), []); assert.equal(L.units.length, 726); assert.equal(ids.size, 726); assert.deepEqual(validateUnits(L.units), []);
+test('contract: the real layer validates (units, arrivals, events, kit) in every scenario; 740 units, ids unique', () => {
+  assert.deepEqual(validateLayer(L), []); assert.equal(L.units.length, 740); assert.equal(ids.size, 740);   // DEC-RECON-ROSTER-1: 14 units merged from the group files (history/undrawn/roster-additions.json) on top of the 726 of the plan
+  assert.deepEqual(validateUnits(L.units), []);
   for (const sc of SCENARIOS) { const { arrivals, events } = L.both(sc); assert.deepEqual(validateArrivals(arrivals, ids), []); assert.deepEqual(validateEvents(events, ids), []); }
   for (const u of L.units) assert.deepEqual(validateKit(L.kit(u.id, 0)), [], u.id);
   assert.equal(L.meta.stub, false); assert.ok(L.meta.scenarioAware);
@@ -293,7 +294,7 @@ test('ledger time versus the edge of the loaded ground is a reported data proper
 test('approaches: every drawn unit takes the nearest printed road of its own line of command; the tier is inferred below the corps and plausible-procedural under a corps-level road; the card says so; no unit without a printed road in its chain is drawn', () => {
   const P = { approach: L.placement.ap }, byAp = new Map(P.approach.map(a => [a.id, a])), U = new Map(raw.units.units.map(u => [u.id, u]));
   const chain = id => { const o = []; for (let u = U.get(id); u; u = U.get(u.parent)) o.push(u.id); return o; };
-  let inf = 0, proc = 0, mod = 0, conf = 0;
+  let inf = 0, proc = 0, mod = 0, conf = 0, recon = 0;
   for (const u of L.units) {
     const own = chain(u.id).map(x => P.approach.find(a => a.unit === x)).find(Boolean);
     if (!u.drawn) { if (u.render.status === 'not_drawn') assert.ok(!own || !L.plans.get(u.id) || L.plans.get(u.id).status === 'unresolved', `${u.id}: not drawn although a road is printed in its chain`); continue; }
@@ -303,12 +304,16 @@ test('approaches: every drawn unit takes the nearest printed road of its own lin
       assert.match(u.notes, new RegExp(`Approach ${own.id}: the sources do not settle the road of this unit`)); assert.match(u.notes, /Default chosen under delegated authority, reversible by the owner/); assert.match(u.notes, new RegExp(`the starting view is ${own.road}`));
       const a = L.arrivals({}).find(x => x.unit === u.id); assert.ok(a.entry && a.entry_status.includes(own.id)); assert.ok(['inferred', 'plausible-procedural'].includes(a.tier)); conf++; continue;
     }
+    if (own.kind === 'reconstructed') {                              // round 17 (DEC-RECON-ARRIVALS-2): a RECONSTRUCTED road: the words of the reports, marked, never printed for the unit
+      assert.equal(u.approach.kind, 'reconstructed'); assert.equal(u.approach.tier, own.tier); assert.equal(u.approach.label, 'RECONSTRUCTED, not documented'); assert.equal(u.approach.inherited, own.unit !== u.id); assert.equal(u.approach.owner, own.unit); assert.match(u.notes, new RegExp(`Approach ${own.id}: ${own.road}`)); assert.match(u.notes, /RECONSTRUCTED, NOT DOCUMENTED/);
+      const a = L.arrivals({}).find(x => x.unit === u.id); assert.ok(a.entry && a.entry_status.includes(own.id)); recon++; continue;
+    }
     const modelled = own.kind === 'sibling'; assert.equal(u.approach.tier, corps || modelled ? 'plausible-procedural' : own.tier); assert.equal(u.approach.modelled, modelled); assert.equal(u.approach.inherited, own.unit !== u.id); assert.equal(u.approach.owner, own.unit); if (modelled) mod++; else if (corps) proc++; else inf++;
     assert.match(u.notes, new RegExp(`Approach ${own.id}: ${own.road}`)); assert.match(u.notes, /order of march within a column is an open gap/); assert.match(u.notes, modelled ? /MODELLED APPROACH \(plausible-procedural; evidence gap EG-0070/ : corps ? /only the corps-level road is printed/ : /Approach tier inferred/); assert.match(u.notes, /EG-0005/);
     assert.ok(u.approach.column.index >= 1 && u.approach.column.index <= u.approach.column.size);
     const a = L.arrivals({}).find(x => x.unit === u.id); assert.ok(a.entry && a.entry_status.includes(own.id)); if (corps) assert.equal(a.tier, 'plausible-procedural'); assert.ok(['inferred', 'plausible-procedural'].includes(a.tier));
   }
-  assert.ok(inf >= 30 && proc >= 30 && mod >= 30, `${inf} inferred, ${proc} plausible-procedural (corps-level road), ${mod} modelled`); assert.equal(conf, 1, 'Jones\' battalion is the one drawn unit whose road is a road conflict (the two reserve battalions have no place)');
+  assert.ok(inf >= 30 && proc >= 30 && mod >= 30, `${inf} inferred, ${proc} plausible-procedural (corps-level road), ${mod} modelled`); assert.equal(conf, 27, 'the starting views of road conflicts: Jones\' battalion 1, the two reserve battalions 2 (they have places since round 17), the 16 Stuart units, Custer\'s four, the cavalry artillery and three Eleventh Corps batteries (round 17, DEC-RECON-ARRIVALS-2)'); assert.equal(recon, 5, 'Farnsworth\'s four regiments and Dilger\'s battery have a reconstructed road');
   // an approach whose road never enters the loaded ground gives no entry and says why on the card (AP-07)
   // round 17 (DEC-RECON-ARRIVALS-1): the Second Division's own report prints the road it finally reached (POS-B-us-3c-2d-carr-R17-01 and -brewster-R17-01, nearer than the division's AP-07), so Carr's regiments are drawn on the Emmitsburg Road;
   // AP-07 itself (the PDF ledger's Black Horse Tavern Road for the division) stays in the data, outside the loaded ground, and is not used by any unit
@@ -355,7 +360,8 @@ test('activities and departures exist only where a clause prints them: every bui
 });
 
 test('what is drawn: only units with a printed road of approach; every drawn unit has an entry, every other leaf says why not; counts add up', () => {
-  const c = L.counts; assert.equal(c.total, 726); assert.equal(c.moving + c.edge_only + c.not_drawn + c.aggregate + c.not_on_field, 726); assert.ok(c.moving > 0 && c.edge_only > 0 && c.not_drawn > 40);   // round 17: 45 (76 after round 16's reconstructions, 93 before Johnson's division was drawn): the Eleventh Corps' Third Division, Devin's and Gamble's brigades and the Third Corps' Second Division have roads (DEC-RECON-ARRIVALS-1)
+  const c = L.counts; assert.equal(c.total, 740); assert.equal(c.moving + c.edge_only + c.not_drawn + c.aggregate + c.not_on_field, 740); assert.ok(c.moving > 0 && c.edge_only > 0 && c.not_drawn >= 4);   // round 17 (DEC-RECON-ARRIVALS-2): 4 left (two headquarters, a person, an artillery group: no strength figure)
+    // round 17: 45 (76 after round 16's reconstructions, 93 before Johnson's division was drawn): the Eleventh Corps' Third Division, Devin's and Gamble's brigades and the Third Corps' Second Division have roads (DEC-RECON-ARRIVALS-1)
   const { arrivals } = L.both({}), A = new Map(arrivals.map(a => [a.unit, a]));
   for (const u of L.units) {
     if (u.drawn) { assert.ok(A.get(u.id).entry, `${u.id}: drawn without an entry`); assert.ok(u.strength.drawn > 0); assert.equal(u.tier, 'plausible-procedural'); }
@@ -367,7 +373,7 @@ test('what is drawn: only units with a printed road of approach; every drawn uni
 });
 
 test('world from units: one world unit per layer unit, one soldier per figure (no cap), undrawn units have none', () => {
-  const w = worldFromUnits(T, geo, L), G0 = L.units.filter(u => u.guns.status === 'drawn').reduce((a, u) => a + u.guns.count, 0); assert.equal(w.units.length, 726 + G0, 'one world unit per layer unit, then one per drawn gun piece (its detachment)');
+  const w = worldFromUnits(T, geo, L), G0 = L.units.filter(u => u.guns.status === 'drawn').reduce((a, u) => a + u.guns.count, 0); assert.equal(w.units.length, 740 + G0, 'one world unit per layer unit, then one per drawn gun piece (its detachment)');
   const want = L.units.reduce((a, u) => a + (u.drawn ? u.strength.drawn : 0), 0); assert.equal(w.count, want); assert.ok(want > 5000);
   L.units.forEach((u, i) => { assert.equal(w.units[i].count, u.drawn ? u.strength.drawn - (u.guns.status === 'drawn' ? 9 * u.guns.count : 0) : 0, u.id); assert.equal(w.unitF[i * 12 + 11], w.units[i].count); });
   for (let i = 0; i < w.count; i++) { const ui = w.sold[i * 4 + 3]; assert.ok(i >= w.units[ui].first && i < w.units[ui].first + w.units[ui].count); }
@@ -408,7 +414,7 @@ test('works and structures follow tools/bt/check_structures.py state_at: a pre-e
 });
 
 test('report: counts, lists and defects are computable and consistent with the layer', () => {
-  const r = report(raw); assert.equal(r.counts.total, 726); assert.equal(r.moving.length + r.edge_only.length, r.counts.drawn); assert.equal(r.units_without_position.length, r.counts.not_drawn);
+  const r = report(raw); assert.equal(r.counts.total, 740); assert.equal(r.moving.length + r.edge_only.length, r.counts.drawn); assert.equal(r.units_without_position.length, r.counts.not_drawn);
   const reasons = Object.values(r.unresolved_reasons).reduce((a, b) => a + b, 0); assert.ok(reasons <= r.counts.not_drawn && r.counts.not_drawn - reasons <= 10, 'every open-gap leaf has a stated reason except headquarters and staff entries');
   console.log(`# ${r.counts.moving} units placed, ${r.counts.edge_only} at the arrival edge only, ${r.counts.not_drawn} open gap, ${r.counts.aggregate} formations, ${r.counts.not_on_field} not on the field; ${r.figures_drawn} figures drawn; ${r.late_arrivals.length} late arrivals; ${r.place_candidates.unresolved.length + r.place_candidates.loose_unresolved.length} printed place names unresolved`);
 });

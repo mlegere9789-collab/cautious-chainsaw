@@ -7,34 +7,34 @@
   "shared_entries": "a figure that a report prints ONCE for a consolidated battery (Ricketts' Batteries F and G: \"six 3-inch\") is held once per roster unit by the evidence; here it is the ENTRY's: every line and every range_by_date bucket of it carries shared_with (the other units of the entry), and `shared_entries` lists each such entry once. A comparison sums the figure over the members: it is never the count of each (tools/bt/kit_shared_entries.py)"
  },
  "inputs": {
-  "groups_json_sha256_16": "c11d1deb645c4851",
+  "groups_json_sha256_16": "0f8769adf9294086",
   "evidence_files": {
    "us-1c": "88e68fcbb3e09037",
    "us-2c-1d": "36000e34b6cf746d",
-   "us-2c-2d3d": "d7ee62c590dd7280",
+   "us-2c-2d3d": "a61f54a4b13ee853",
    "us-3c-1d": "eaa8fd4538dd555d",
    "us-3c-2d": "f19d7192e5c116c6",
-   "us-5c": "f96d22411e4777aa",
+   "us-5c": "0afb30d0d10115ee",
    "us-6c": "3a3f9bfac59bf951",
-   "us-11c": "7e63537d9aa897ca",
+   "us-11c": "03a14c64b110afb3",
    "us-12c": "88b51b136735ccb7",
    "us-art-corps": "8fbee33c156d3691",
-   "us-art-reserve-horse": "b9e838e28ca0b2eb",
-   "us-cav": "335e7627d869c892",
-   "army-hq": "4cd1ee0074fb3154",
+   "us-art-reserve-horse": "406e03cae40b88cb",
+   "us-cav": "e9372af66cd9e7c0",
+   "army-hq": "b708655390b8ef6d",
    "cs-mclaws": "90e57ff5a9ba4945",
-   "cs-pickett": "5e3d04aecaee18de",
-   "cs-hood": "2bd33b44c7f9783b",
+   "cs-pickett": "3f36b4fc2095898e",
+   "cs-hood": "dfdeaf2db014e477",
    "cs-early": "5372362fffc4cdc8",
    "cs-johnson": "729eec00ef04c594",
-   "cs-rodes": "d48b873cb2b625db",
+   "cs-rodes": "d84df0a4211c85b5",
    "cs-anderson": "4f7318ed68d21ad2",
    "cs-heth": "b2f25dad922e3892",
    "cs-pender": "ae18a5c689a5cf3b",
-   "cs-art-1c": "40b2d5d2f5414903",
-   "cs-art-2c": "47c19de1df281920",
-   "cs-art-3c": "b59741c8a4fc1708",
-   "cs-cav": "656d4921337d5eb0"
+   "cs-art-1c": "afc098231a565377",
+   "cs-art-2c": "78ad343a21fdc2b6",
+   "cs-art-3c": "f80e211385e689e5",
+   "cs-cav": "262e8e24a64e0ff1"
   }
  },
  "totals": {
@@ -2348,10 +2348,13 @@
       "report_id": "NY3-S025",
       "printed_page": 1284,
       "offset": 1215888
-     }
+     },
+     "outside_scene": true
     }
    ],
-   "range_by_date": {
+   "range_by_date": {},
+   "unverified": true,
+   "range_outside_scene": {
     "1863-05-03": {
      "present": {
       "low": 6,
@@ -2360,7 +2363,17 @@
      }
     }
    },
-   "unverified": false
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PRESCENE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "dates_outside": [
+      "1863-05-03"
+     ]
+    }
+   ]
   },
   "us-6c-art-1ric": {
    "name": "1st RI C",
@@ -2385,6 +2398,33 @@
    ],
    "status": "inferred",
    "guns": [
+    {
+     "as_of": "1863-06-30/1863-07-09",
+     "state": "present",
+     "scope": "battery",
+     "pieces": [
+      {
+       "printed": "Four pieces",
+       "count": 4,
+       "type_id": null,
+       "type_candidates": []
+      }
+     ],
+     "total": 4,
+     "tier": "inferred",
+     "evidence_ids": [
+      "us-art-corps:0317"
+     ],
+     "cite": {
+      "id": "us-art-corps:0317",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R241",
+      "printed_page": 694,
+      "offset": 2427189
+     },
+     "reconstruction_rule": "RQ-GUN-SECTION"
+    },
     {
      "as_of": "1863-07-10",
      "state": "present",
@@ -2419,6 +2459,13 @@
     }
    ],
    "range_by_date": {
+    "1863-06-30/1863-07-09": {
+     "present": {
+      "low": 4,
+      "high": 4,
+      "lines": 1
+     }
+    },
     "1863-07-10": {
      "present": {
       "low": 6,
@@ -2427,7 +2474,18 @@
      }
     }
    },
-   "unverified": false
+   "unverified": false,
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-SECTION",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: the battery proper is counted apart from its detached section: Waterman (OR27-1-R241, p. 694) prints \"Section under command of Lieutenant Rich attached to General Torbert's brigade\" on 30 June and \"Two pieces, under command of Lieutenant Rich, joined the battery\" on 10 July; on 9 July \"Four pieces moved at 3 a. m.\": the battery proper had four pieces from 30 June to 9 July, six after the section rejoined. The report does not print the battery's establishment (rule RQ-GUN-SECTION, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "evidence_ids": [
+      "us-art-corps:0317"
+     ]
+    }
+   ]
   },
   "us-6c-art-1rig": {
    "name": "1st RI G",
@@ -5651,7 +5709,265 @@
    "range_by_date": {},
    "unverified": true
   },
-  "us-cav-art-1useg": {
+  "US.ART.9th_Mich": {
+   "name": "9th Mich.",
+   "army": "US",
+   "level": "battery",
+   "parent": "us-cav-art",
+   "group": "us-art-reserve-horse",
+   "kit_ids": [
+    "US.ART.9th_Mich"
+   ],
+   "kit_card": [
+    {
+     "id": "US.ART.9th_Mich",
+     "guns_printed": "gap",
+     "guns_status": "gap",
+     "tier": "inferred",
+     "weak_source": true,
+     "source_keys": [
+      "Wiki-OOB-Union"
+     ]
+    }
+   ],
+   "status": "gap",
+   "guns": [],
+   "range_by_date": {},
+   "unverified": true
+  },
+  "US.ART.6th_NY": {
+   "name": "6th NY",
+   "army": "US",
+   "level": "battery",
+   "parent": "us-cav-art",
+   "group": "us-art-reserve-horse",
+   "kit_ids": [
+    "US.ART.6th_NY"
+   ],
+   "kit_card": [
+    {
+     "id": "US.ART.6th_NY",
+     "guns_printed": "gap",
+     "guns_status": "gap",
+     "tier": "inferred",
+     "weak_source": true,
+     "source_keys": [
+      "Wiki-OOB-Union"
+     ]
+    }
+   ],
+   "status": "conflict",
+   "guns": [
+    {
+     "as_of": "1863-06-09",
+     "state": "lost",
+     "scope": "battery",
+     "pieces": [
+      {
+       "printed": "Three 3-inch rifled guns",
+       "count": 3,
+       "type_id": null,
+       "type_candidates": [
+        "3inch_ordnance_rifle",
+        "3inch_navy_rifle"
+       ]
+      }
+     ],
+     "total": 3,
+     "tier": "inferred",
+     "evidence_ids": [
+      "us-art-reserve-horse:0263"
+     ],
+     "cite": {
+      "id": "us-art-reserve-horse:0263",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R370",
+      "printed_page": 1026,
+      "offset": 3615554
+     },
+     "alt": "A",
+     "outside_scene": true
+    },
+    {
+     "as_of": "1863-06-09",
+     "state": "lost",
+     "scope": "battery",
+     "pieces": [
+      {
+       "printed": "two guns of the Sixth New York Battery",
+       "count": 2,
+       "type_id": null,
+       "type_candidates": []
+      }
+     ],
+     "total": 2,
+     "tier": "documented",
+     "evidence_ids": [
+      "us-art-reserve-horse:0264"
+     ],
+     "cite": {
+      "id": "us-art-reserve-horse:0264",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R378",
+      "printed_page": 1045,
+      "offset": 3683959
+     },
+     "alt": "B",
+     "outside_scene": true
+    }
+   ],
+   "range_by_date": {},
+   "unverified": true,
+   "range_outside_scene": {
+    "1863-06-09": {
+     "lost": {
+      "low": 2,
+      "high": 3,
+      "lines": 2
+     }
+    }
+   },
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PRESCENE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "dates_outside": [
+      "1863-06-09"
+     ]
+    }
+   ]
+  },
+  "US.ART.2nd_US_B_L": {
+   "name": "2nd US B & L",
+   "army": "US",
+   "level": "battery",
+   "parent": "us-cav-art",
+   "group": "us-art-reserve-horse",
+   "kit_ids": [
+    "US.ART.2nd_US_B_L"
+   ],
+   "kit_card": [
+    {
+     "id": "US.ART.2nd_US_B_L",
+     "guns_printed": "gap",
+     "guns_status": "gap",
+     "tier": "inferred",
+     "weak_source": true,
+     "source_keys": [
+      "Wiki-OOB-Union"
+     ]
+    }
+   ],
+   "status": "gap",
+   "guns": [],
+   "range_by_date": {},
+   "unverified": true
+  },
+  "US.ART.2nd_US_M": {
+   "name": "2nd US M",
+   "army": "US",
+   "level": "battery",
+   "parent": "us-cav-art",
+   "group": "us-art-reserve-horse",
+   "kit_ids": [
+    "US.ART.2nd_US_M"
+   ],
+   "kit_card": [
+    {
+     "id": "US.ART.2nd_US_M",
+     "guns_printed": "gap",
+     "guns_status": "gap",
+     "tier": "inferred",
+     "weak_source": true,
+     "source_keys": [
+      "Wiki-OOB-Union"
+     ]
+    }
+   ],
+   "status": "inferred",
+   "guns": [
+    {
+     "as_of": "1863-06-09",
+     "state": "engaged",
+     "scope": "battery",
+     "pieces": [
+      {
+       "printed": "six guns",
+       "count": 6,
+       "type_id": null,
+       "type_candidates": []
+      }
+     ],
+     "total": 6,
+     "tier": "inferred",
+     "evidence_ids": [
+      "us-art-reserve-horse:0268"
+     ],
+     "cite": {
+      "id": "us-art-reserve-horse:0268",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R345",
+      "printed_page": 962,
+      "offset": 3389128
+     },
+     "outside_scene": true
+    }
+   ],
+   "range_by_date": {},
+   "unverified": true,
+   "range_outside_scene": {
+    "1863-06-09": {
+     "engaged": {
+      "low": 6,
+      "high": 6,
+      "lines": 1
+     }
+    }
+   },
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PRESCENE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "dates_outside": [
+      "1863-06-09"
+     ]
+    }
+   ]
+  },
+  "US.ART.4th_US_E": {
+   "name": "4th US E",
+   "army": "US",
+   "level": "battery",
+   "parent": "us-cav-art",
+   "group": "us-art-reserve-horse",
+   "kit_ids": [
+    "US.ART.4th_US_E"
+   ],
+   "kit_card": [
+    {
+     "id": "US.ART.4th_US_E",
+     "guns_printed": "gap",
+     "guns_status": "gap",
+     "tier": "inferred",
+     "weak_source": true,
+     "source_keys": [
+      "Wiki-OOB-Union"
+     ]
+    }
+   ],
+   "status": "gap",
+   "guns": [],
+   "range_by_date": {},
+   "unverified": true
+  },
+  "US.ART.1st_US_E_G": {
    "name": "1st US E & G",
    "army": "US",
    "level": "battery",
@@ -5677,7 +5993,7 @@
    "range_by_date": {},
    "unverified": true
   },
-  "us-cav-art-1usk": {
+  "US.ART.1st_US_K": {
    "name": "1st US K",
    "army": "US",
    "level": "battery",
@@ -5725,10 +6041,13 @@
       "report_id": "OR27-1-R373",
       "printed_page": 1029,
       "offset": 3627252
-     }
+     },
+     "outside_scene": true
     }
    ],
-   "range_by_date": {
+   "range_by_date": {},
+   "unverified": true,
+   "range_outside_scene": {
     "1863-06-21": {
      "engaged": {
       "low": 4,
@@ -5737,9 +6056,19 @@
      }
     }
    },
-   "unverified": false
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PRESCENE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "dates_outside": [
+      "1863-06-21"
+     ]
+    }
+   ]
   },
-  "us-cav-art-2usa": {
+  "US.ART.2nd_US_A": {
    "name": "2nd US A",
    "army": "US",
    "level": "battery",
@@ -5803,237 +6132,6 @@
     }
    },
    "unverified": false
-  },
-  "us-cav-art-2usbl": {
-   "name": "2nd US B & L",
-   "army": "US",
-   "level": "battery",
-   "parent": "us-cav-art",
-   "group": "us-art-reserve-horse",
-   "kit_ids": [
-    "US.ART.2nd_US_B_L"
-   ],
-   "kit_card": [
-    {
-     "id": "US.ART.2nd_US_B_L",
-     "guns_printed": "gap",
-     "guns_status": "gap",
-     "tier": "inferred",
-     "weak_source": true,
-     "source_keys": [
-      "Wiki-OOB-Union"
-     ]
-    }
-   ],
-   "status": "gap",
-   "guns": [],
-   "range_by_date": {},
-   "unverified": true
-  },
-  "us-cav-art-2usm": {
-   "name": "2nd US M",
-   "army": "US",
-   "level": "battery",
-   "parent": "us-cav-art",
-   "group": "us-art-reserve-horse",
-   "kit_ids": [
-    "US.ART.2nd_US_M"
-   ],
-   "kit_card": [
-    {
-     "id": "US.ART.2nd_US_M",
-     "guns_printed": "gap",
-     "guns_status": "gap",
-     "tier": "inferred",
-     "weak_source": true,
-     "source_keys": [
-      "Wiki-OOB-Union"
-     ]
-    }
-   ],
-   "status": "inferred",
-   "guns": [
-    {
-     "as_of": "1863-06-09",
-     "state": "engaged",
-     "scope": "battery",
-     "pieces": [
-      {
-       "printed": "six guns",
-       "count": 6,
-       "type_id": null,
-       "type_candidates": []
-      }
-     ],
-     "total": 6,
-     "tier": "inferred",
-     "evidence_ids": [
-      "us-art-reserve-horse:0268"
-     ],
-     "cite": {
-      "id": "us-art-reserve-horse:0268",
-      "source_id": "OR27-1",
-      "part": 1,
-      "report_id": "OR27-1-R345",
-      "printed_page": 962,
-      "offset": 3389128
-     }
-    }
-   ],
-   "range_by_date": {
-    "1863-06-09": {
-     "engaged": {
-      "low": 6,
-      "high": 6,
-      "lines": 1
-     }
-    }
-   },
-   "unverified": false
-  },
-  "us-cav-art-4use": {
-   "name": "4th US E",
-   "army": "US",
-   "level": "battery",
-   "parent": "us-cav-art",
-   "group": "us-art-reserve-horse",
-   "kit_ids": [
-    "US.ART.4th_US_E"
-   ],
-   "kit_card": [
-    {
-     "id": "US.ART.4th_US_E",
-     "guns_printed": "gap",
-     "guns_status": "gap",
-     "tier": "inferred",
-     "weak_source": true,
-     "source_keys": [
-      "Wiki-OOB-Union"
-     ]
-    }
-   ],
-   "status": "gap",
-   "guns": [],
-   "range_by_date": {},
-   "unverified": true
-  },
-  "us-cav-art-6ny": {
-   "name": "6th NY",
-   "army": "US",
-   "level": "battery",
-   "parent": "us-cav-art",
-   "group": "us-art-reserve-horse",
-   "kit_ids": [
-    "US.ART.6th_NY"
-   ],
-   "kit_card": [
-    {
-     "id": "US.ART.6th_NY",
-     "guns_printed": "gap",
-     "guns_status": "gap",
-     "tier": "inferred",
-     "weak_source": true,
-     "source_keys": [
-      "Wiki-OOB-Union"
-     ]
-    }
-   ],
-   "status": "conflict",
-   "guns": [
-    {
-     "as_of": "1863-06-09",
-     "state": "lost",
-     "scope": "battery",
-     "pieces": [
-      {
-       "printed": "Three 3-inch rifled guns",
-       "count": 3,
-       "type_id": null,
-       "type_candidates": [
-        "3inch_ordnance_rifle",
-        "3inch_navy_rifle"
-       ]
-      }
-     ],
-     "total": 3,
-     "tier": "inferred",
-     "evidence_ids": [
-      "us-art-reserve-horse:0263"
-     ],
-     "cite": {
-      "id": "us-art-reserve-horse:0263",
-      "source_id": "OR27-1",
-      "part": 1,
-      "report_id": "OR27-1-R370",
-      "printed_page": 1026,
-      "offset": 3615554
-     },
-     "alt": "A"
-    },
-    {
-     "as_of": "1863-06-09",
-     "state": "lost",
-     "scope": "battery",
-     "pieces": [
-      {
-       "printed": "two guns of the Sixth New York Battery",
-       "count": 2,
-       "type_id": null,
-       "type_candidates": []
-      }
-     ],
-     "total": 2,
-     "tier": "documented",
-     "evidence_ids": [
-      "us-art-reserve-horse:0264"
-     ],
-     "cite": {
-      "id": "us-art-reserve-horse:0264",
-      "source_id": "OR27-1",
-      "part": 1,
-      "report_id": "OR27-1-R378",
-      "printed_page": 1045,
-      "offset": 3683959
-     },
-     "alt": "B"
-    }
-   ],
-   "range_by_date": {
-    "1863-06-09": {
-     "lost": {
-      "low": 2,
-      "high": 3,
-      "lines": 2
-     }
-    }
-   },
-   "unverified": false
-  },
-  "us-cav-art-9mi": {
-   "name": "9th Mich.",
-   "army": "US",
-   "level": "battery",
-   "parent": "us-cav-art",
-   "group": "us-art-reserve-horse",
-   "kit_ids": [
-    "US.ART.9th_Mich"
-   ],
-   "kit_card": [
-    {
-     "id": "US.ART.9th_Mich",
-     "guns_printed": "gap",
-     "guns_status": "gap",
-     "tier": "inferred",
-     "weak_source": true,
-     "source_keys": [
-      "Wiki-OOB-Union"
-     ]
-    }
-   ],
-   "status": "gap",
-   "guns": [],
-   "range_by_date": {},
-   "unverified": true
   },
   "cs-1c-res-art-alexander-ashland": {
    "name": "Ashland",
@@ -6298,18 +6396,18 @@
    },
    "unverified": false
   },
-  "cs-1c-hood-henry-branchnc": {
-   "name": "Branch NC battery",
+  "CS.ART.Squires": {
+   "name": "Squires battery",
    "army": "CS",
    "level": "battery",
-   "parent": "cs-1c-hood-henry",
+   "parent": "cs-1c-res-art-washington",
    "group": "cs-art-1c",
    "kit_ids": [
-    "CS.ART.Branch_NC"
+    "CS.ART.Squires"
    ],
    "kit_card": [
     {
-     "id": "CS.ART.Branch_NC",
+     "id": "CS.ART.Squires",
      "guns_printed": "gap",
      "guns_status": "gap",
      "tier": "documented",
@@ -6323,12 +6421,73 @@
    "status": "inferred",
    "guns": [
     {
-     "as_of": "1863-02-20",
-     "state": "present",
-     "scope": "battery",
+     "as_of": "1863-07-03",
+     "state": "engaged",
+     "scope": "section",
      "pieces": [
       {
-       "printed": "two Napoleons",
+       "printed": "one Napoleon (First Company)",
+       "count": 1,
+       "type_id": "napoleon_12pdr_m1857"
+      }
+     ],
+     "total": 1,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-1c:0104"
+     ],
+     "cite": {
+      "id": "cs-art-1c:0104",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R466",
+      "printed_page": 434,
+      "offset": 1607843
+     }
+    }
+   ],
+   "range_by_date": {
+    "1863-07-03": {
+     "engaged": {
+      "low": 1,
+      "high": 1,
+      "lines": 1
+     }
+    }
+   },
+   "unverified": false
+  },
+  "CS.ART.Richardson": {
+   "name": "Richardson battery",
+   "army": "CS",
+   "level": "battery",
+   "parent": "cs-1c-res-art-washington",
+   "group": "cs-art-1c",
+   "kit_ids": [
+    "CS.ART.Richardson"
+   ],
+   "kit_card": [
+    {
+     "id": "CS.ART.Richardson",
+     "guns_printed": "gap",
+     "guns_status": "gap",
+     "tier": "documented",
+     "weak_source": false,
+     "source_keys": [
+      "SS-ConfArt-96",
+      "Wiki-OOB-Confed"
+     ]
+    }
+   ],
+   "status": "inferred",
+   "guns": [
+    {
+     "as_of": "1863-07-03",
+     "state": "engaged",
+     "scope": "section",
+     "pieces": [
+      {
+       "printed": "two Napoleons (Second Company)",
        "count": 2,
        "type_id": "napoleon_12pdr_m1857"
       }
@@ -6336,19 +6495,21 @@
      "total": 2,
      "tier": "inferred",
      "evidence_ids": [
-      "cs-art-1c:0125"
+      "cs-art-1c:0107"
      ],
      "cite": {
-      "id": "cs-art-1c:0125",
-      "source_id": "OR-25-1",
-      "printed_page": 635,
-      "offset": 1683122
+      "id": "cs-art-1c:0107",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R466",
+      "printed_page": 434,
+      "offset": 1608258
      }
     }
    ],
    "range_by_date": {
-    "1863-02-20": {
-     "present": {
+    "1863-07-03": {
+     "engaged": {
       "low": 2,
       "high": 2,
       "lines": 1
@@ -6357,72 +6518,18 @@
    },
    "unverified": false
   },
-  "cs-1c-hood-henry-germansc": {
-   "name": "Charleston German SC battery",
+  "CS.ART.Miller": {
+   "name": "Miller battery",
    "army": "CS",
    "level": "battery",
-   "parent": "cs-1c-hood-henry",
+   "parent": "cs-1c-res-art-washington",
    "group": "cs-art-1c",
    "kit_ids": [
-    "CS.ART.Charleston_German_SC"
+    "CS.ART.Miller"
    ],
    "kit_card": [
     {
-     "id": "CS.ART.Charleston_German_SC",
-     "guns_printed": "gap",
-     "guns_status": "gap",
-     "tier": "documented",
-     "weak_source": false,
-     "source_keys": [
-      "SS-ConfArt-96",
-      "Wiki-OOB-Confed"
-     ]
-    }
-   ],
-   "status": "gap",
-   "guns": [],
-   "range_by_date": {},
-   "unverified": true
-  },
-  "cs-1c-hood-henry-palmettosc": {
-   "name": "Palmetto SC battery",
-   "army": "CS",
-   "level": "battery",
-   "parent": "cs-1c-hood-henry",
-   "group": "cs-art-1c",
-   "kit_ids": [
-    "CS.ART.Palmetto_SC"
-   ],
-   "kit_card": [
-    {
-     "id": "CS.ART.Palmetto_SC",
-     "guns_printed": "gap",
-     "guns_status": "gap",
-     "tier": "documented",
-     "weak_source": false,
-     "source_keys": [
-      "SS-ConfArt-96",
-      "Wiki-OOB-Confed"
-     ]
-    }
-   ],
-   "status": "gap",
-   "guns": [],
-   "range_by_date": {},
-   "unverified": true
-  },
-  "cs-1c-hood-henry-rowannc": {
-   "name": "Rowan NC battery",
-   "army": "CS",
-   "level": "battery",
-   "parent": "cs-1c-hood-henry",
-   "group": "cs-art-1c",
-   "kit_ids": [
-    "CS.ART.Rowan_NC"
-   ],
-   "kit_card": [
-    {
-     "id": "CS.ART.Rowan_NC",
+     "id": "CS.ART.Miller",
      "guns_printed": "gap",
      "guns_status": "gap",
      "tier": "documented",
@@ -6436,39 +6543,104 @@
    "status": "inferred",
    "guns": [
     {
-     "as_of": "1863-07-02",
-     "state": "disabled",
-     "scope": "battery",
+     "as_of": "1863-07-03",
+     "state": "engaged",
+     "scope": "section",
      "pieces": [
       {
-       "printed": "one 3-inch rifle",
-       "count": 1,
-       "type_id": null,
-       "type_candidates": [
-        "3inch_ordnance_rifle",
-        "3inch_navy_rifle"
-       ]
+       "printed": "Three Napoleons (Third Company)",
+       "count": 3,
+       "type_id": "napoleon_12pdr_m1857"
       }
      ],
-     "total": null,
+     "total": 3,
      "tier": "inferred",
      "evidence_ids": [
-      "cs-art-1c:0129"
+      "cs-art-1c:0103"
      ],
      "cite": {
-      "id": "cs-art-1c:0129",
+      "id": "cs-art-1c:0103",
       "source_id": "OR27-2",
       "part": 2,
-      "report_id": "OR27-2-R463",
-      "printed_page": 428,
-      "offset": 1586895
+      "report_id": "OR27-2-R466",
+      "printed_page": 434,
+      "offset": 1607740
      }
     }
    ],
-   "range_by_date": {},
+   "range_by_date": {
+    "1863-07-03": {
+     "engaged": {
+      "low": 3,
+      "high": 3,
+      "lines": 1
+     }
+    }
+   },
    "unverified": false
   },
-  "cs-1c-mclaws-cabell-1ncarta": {
+  "CS.ART.Norcom": {
+   "name": "Norcom battery",
+   "army": "CS",
+   "level": "battery",
+   "parent": "cs-1c-res-art-washington",
+   "group": "cs-art-1c",
+   "kit_ids": [
+    "CS.ART.Norcom"
+   ],
+   "kit_card": [
+    {
+     "id": "CS.ART.Norcom",
+     "guns_printed": "gap",
+     "guns_status": "gap",
+     "tier": "documented",
+     "weak_source": false,
+     "source_keys": [
+      "SS-ConfArt-96",
+      "Wiki-OOB-Confed"
+     ]
+    }
+   ],
+   "status": "inferred",
+   "guns": [
+    {
+     "as_of": "1863-07-03",
+     "state": "engaged",
+     "scope": "section",
+     "pieces": [
+      {
+       "printed": "two Napoleons (Fourth Company)",
+       "count": 2,
+       "type_id": "napoleon_12pdr_m1857"
+      }
+     ],
+     "total": 2,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-1c:0108"
+     ],
+     "cite": {
+      "id": "cs-art-1c:0108",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R466",
+      "printed_page": 434,
+      "offset": 1608141
+     }
+    }
+   ],
+   "range_by_date": {
+    "1863-07-03": {
+     "engaged": {
+      "low": 2,
+      "high": 2,
+      "lines": 1
+     }
+    }
+   },
+   "unverified": false
+  },
+  "CS.ART.1st_NC_A": {
    "name": "1st NC A battery",
    "army": "CS",
    "level": "battery",
@@ -6529,7 +6701,77 @@
    },
    "unverified": false
   },
-  "cs-1c-mclaws-cabell-1richmondhowitzers": {
+  "CS.ART.Pulaski_GA": {
+   "name": "Pulaski GA battery",
+   "army": "CS",
+   "level": "battery",
+   "parent": "cs-1c-mclaws-cabell",
+   "group": "cs-art-1c",
+   "kit_ids": [
+    "CS.ART.Pulaski_GA"
+   ],
+   "kit_card": [
+    {
+     "id": "CS.ART.Pulaski_GA",
+     "guns_printed": "gap",
+     "guns_status": "gap",
+     "tier": "documented",
+     "weak_source": false,
+     "source_keys": [
+      "SS-ConfArt-96",
+      "Wiki-OOB-Confed"
+     ]
+    }
+   ],
+   "status": "verified",
+   "guns": [
+    {
+     "as_of": "1863-07-02",
+     "state": "engaged",
+     "scope": "battery",
+     "pieces": [
+      {
+       "printed": "two 10-pounder Parrotts",
+       "count": 2,
+       "type_id": "10pdr_parrott"
+      },
+      {
+       "printed": "two 3-inch rifled guns",
+       "count": 2,
+       "type_id": null,
+       "type_candidates": [
+        "3inch_ordnance_rifle",
+        "3inch_navy_rifle"
+       ]
+      }
+     ],
+     "total": 4,
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-art-1c:0095"
+     ],
+     "cite": {
+      "id": "cs-art-1c:0095",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R438",
+      "printed_page": 382,
+      "offset": 1411524
+     }
+    }
+   ],
+   "range_by_date": {
+    "1863-07-02": {
+     "engaged": {
+      "low": 4,
+      "high": 4,
+      "lines": 1
+     }
+    }
+   },
+   "unverified": false
+  },
+  "CS.ART.1st_Richmond_Howitzers": {
    "name": "1st Richmond Howitzers",
    "army": "CS",
    "level": "battery",
@@ -6648,77 +6890,7 @@
    },
    "unverified": false
   },
-  "cs-1c-mclaws-cabell-pulaskiga": {
-   "name": "Pulaski GA battery",
-   "army": "CS",
-   "level": "battery",
-   "parent": "cs-1c-mclaws-cabell",
-   "group": "cs-art-1c",
-   "kit_ids": [
-    "CS.ART.Pulaski_GA"
-   ],
-   "kit_card": [
-    {
-     "id": "CS.ART.Pulaski_GA",
-     "guns_printed": "gap",
-     "guns_status": "gap",
-     "tier": "documented",
-     "weak_source": false,
-     "source_keys": [
-      "SS-ConfArt-96",
-      "Wiki-OOB-Confed"
-     ]
-    }
-   ],
-   "status": "verified",
-   "guns": [
-    {
-     "as_of": "1863-07-02",
-     "state": "engaged",
-     "scope": "battery",
-     "pieces": [
-      {
-       "printed": "two 10-pounder Parrotts",
-       "count": 2,
-       "type_id": "10pdr_parrott"
-      },
-      {
-       "printed": "two 3-inch rifled guns",
-       "count": 2,
-       "type_id": null,
-       "type_candidates": [
-        "3inch_ordnance_rifle",
-        "3inch_navy_rifle"
-       ]
-      }
-     ],
-     "total": 4,
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-art-1c:0095"
-     ],
-     "cite": {
-      "id": "cs-art-1c:0095",
-      "source_id": "OR27-2",
-      "part": 2,
-      "report_id": "OR27-2-R438",
-      "printed_page": 382,
-      "offset": 1411524
-     }
-    }
-   ],
-   "range_by_date": {
-    "1863-07-02": {
-     "engaged": {
-      "low": 4,
-      "high": 4,
-      "lines": 1
-     }
-    }
-   },
-   "unverified": false
-  },
-  "cs-1c-mclaws-cabell-troupga": {
+  "CS.ART.Troup_GA": {
    "name": "Troup GA battery",
    "army": "CS",
    "level": "battery",
@@ -6784,34 +6956,7 @@
    },
    "unverified": false
   },
-  "cs-1c-pickett-dearing-blount": {
-   "name": "Blount's battery",
-   "army": "CS",
-   "level": "battery",
-   "parent": "cs-1c-pickett-dearing",
-   "group": "cs-art-1c",
-   "kit_ids": [
-    "CS.ART.Blount_s"
-   ],
-   "kit_card": [
-    {
-     "id": "CS.ART.Blount_s",
-     "guns_printed": "gap",
-     "guns_status": "gap",
-     "tier": "documented",
-     "weak_source": false,
-     "source_keys": [
-      "SS-ConfArt-96",
-      "Wiki-OOB-Confed"
-     ]
-    }
-   ],
-   "status": "gap",
-   "guns": [],
-   "range_by_date": {},
-   "unverified": true
-  },
-  "cs-1c-pickett-dearing-fauquier": {
+  "CS.ART.Fauquier": {
    "name": "Fauquier battery",
    "army": "CS",
    "level": "battery",
@@ -6838,7 +6983,7 @@
    "range_by_date": {},
    "unverified": true
   },
-  "cs-1c-pickett-dearing-hampden": {
+  "CS.ART.Hampden": {
    "name": "Hampden battery",
    "army": "CS",
    "level": "battery",
@@ -6884,10 +7029,13 @@
       "source_id": "OR-25-1",
       "printed_page": 635,
       "offset": 1681535
-     }
+     },
+     "outside_scene": true
     }
    ],
-   "range_by_date": {
+   "range_by_date": {},
+   "unverified": true,
+   "range_outside_scene": {
     "1863-02-20": {
      "present": {
       "low": 1,
@@ -6896,9 +7044,19 @@
      }
     }
    },
-   "unverified": false
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PRESCENE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "dates_outside": [
+      "1863-02-20"
+     ]
+    }
+   ]
   },
-  "cs-1c-pickett-dearing-richmondfayette": {
+  "CS.ART.Richmond_Fayette": {
    "name": "Richmond Fayette battery",
    "army": "CS",
    "level": "battery",
@@ -6925,18 +7083,45 @@
    "range_by_date": {},
    "unverified": true
   },
-  "cs-1c-res-art-washington-1co": {
-   "name": "Squires battery",
+  "CS.ART.Blount_s": {
+   "name": "Blount's battery",
    "army": "CS",
    "level": "battery",
-   "parent": "cs-1c-res-art-washington",
+   "parent": "cs-1c-pickett-dearing",
    "group": "cs-art-1c",
    "kit_ids": [
-    "CS.ART.Squires"
+    "CS.ART.Blount_s"
    ],
    "kit_card": [
     {
-     "id": "CS.ART.Squires",
+     "id": "CS.ART.Blount_s",
+     "guns_printed": "gap",
+     "guns_status": "gap",
+     "tier": "documented",
+     "weak_source": false,
+     "source_keys": [
+      "SS-ConfArt-96",
+      "Wiki-OOB-Confed"
+     ]
+    }
+   ],
+   "status": "gap",
+   "guns": [],
+   "range_by_date": {},
+   "unverified": true
+  },
+  "CS.ART.Branch_NC": {
+   "name": "Branch NC battery",
+   "army": "CS",
+   "level": "battery",
+   "parent": "cs-1c-hood-henry",
+   "group": "cs-art-1c",
+   "kit_ids": [
+    "CS.ART.Branch_NC"
+   ],
+   "kit_card": [
+    {
+     "id": "CS.ART.Branch_NC",
      "guns_printed": "gap",
      "guns_status": "gap",
      "tier": "documented",
@@ -6950,408 +7135,119 @@
    "status": "inferred",
    "guns": [
     {
-     "as_of": "1863-07-03",
-     "state": "engaged",
-     "scope": "section",
-     "pieces": [
-      {
-       "printed": "one Napoleon (First Company)",
-       "count": 1,
-       "type_id": "napoleon_12pdr_m1857"
-      }
-     ],
-     "total": 1,
-     "tier": "inferred",
-     "evidence_ids": [
-      "cs-art-1c:0104"
-     ],
-     "cite": {
-      "id": "cs-art-1c:0104",
-      "source_id": "OR27-2",
-      "part": 2,
-      "report_id": "OR27-2-R466",
-      "printed_page": 434,
-      "offset": 1607843
-     }
-    }
-   ],
-   "range_by_date": {
-    "1863-07-03": {
-     "engaged": {
-      "low": 1,
-      "high": 1,
-      "lines": 1
-     }
-    }
-   },
-   "unverified": false
-  },
-  "cs-1c-res-art-washington-2co": {
-   "name": "Richardson battery",
-   "army": "CS",
-   "level": "battery",
-   "parent": "cs-1c-res-art-washington",
-   "group": "cs-art-1c",
-   "kit_ids": [
-    "CS.ART.Richardson"
-   ],
-   "kit_card": [
-    {
-     "id": "CS.ART.Richardson",
-     "guns_printed": "gap",
-     "guns_status": "gap",
-     "tier": "documented",
-     "weak_source": false,
-     "source_keys": [
-      "SS-ConfArt-96",
-      "Wiki-OOB-Confed"
-     ]
-    }
-   ],
-   "status": "inferred",
-   "guns": [
-    {
-     "as_of": "1863-07-03",
-     "state": "engaged",
-     "scope": "section",
-     "pieces": [
-      {
-       "printed": "two Napoleons (Second Company)",
-       "count": 2,
-       "type_id": "napoleon_12pdr_m1857"
-      }
-     ],
-     "total": 2,
-     "tier": "inferred",
-     "evidence_ids": [
-      "cs-art-1c:0107"
-     ],
-     "cite": {
-      "id": "cs-art-1c:0107",
-      "source_id": "OR27-2",
-      "part": 2,
-      "report_id": "OR27-2-R466",
-      "printed_page": 434,
-      "offset": 1608258
-     }
-    }
-   ],
-   "range_by_date": {
-    "1863-07-03": {
-     "engaged": {
-      "low": 2,
-      "high": 2,
-      "lines": 1
-     }
-    }
-   },
-   "unverified": false
-  },
-  "cs-1c-res-art-washington-3co": {
-   "name": "Miller battery",
-   "army": "CS",
-   "level": "battery",
-   "parent": "cs-1c-res-art-washington",
-   "group": "cs-art-1c",
-   "kit_ids": [
-    "CS.ART.Miller"
-   ],
-   "kit_card": [
-    {
-     "id": "CS.ART.Miller",
-     "guns_printed": "gap",
-     "guns_status": "gap",
-     "tier": "documented",
-     "weak_source": false,
-     "source_keys": [
-      "SS-ConfArt-96",
-      "Wiki-OOB-Confed"
-     ]
-    }
-   ],
-   "status": "inferred",
-   "guns": [
-    {
-     "as_of": "1863-07-03",
-     "state": "engaged",
-     "scope": "section",
-     "pieces": [
-      {
-       "printed": "Three Napoleons (Third Company)",
-       "count": 3,
-       "type_id": "napoleon_12pdr_m1857"
-      }
-     ],
-     "total": 3,
-     "tier": "inferred",
-     "evidence_ids": [
-      "cs-art-1c:0103"
-     ],
-     "cite": {
-      "id": "cs-art-1c:0103",
-      "source_id": "OR27-2",
-      "part": 2,
-      "report_id": "OR27-2-R466",
-      "printed_page": 434,
-      "offset": 1607740
-     }
-    }
-   ],
-   "range_by_date": {
-    "1863-07-03": {
-     "engaged": {
-      "low": 3,
-      "high": 3,
-      "lines": 1
-     }
-    }
-   },
-   "unverified": false
-  },
-  "cs-1c-res-art-washington-4co": {
-   "name": "Norcom battery",
-   "army": "CS",
-   "level": "battery",
-   "parent": "cs-1c-res-art-washington",
-   "group": "cs-art-1c",
-   "kit_ids": [
-    "CS.ART.Norcom"
-   ],
-   "kit_card": [
-    {
-     "id": "CS.ART.Norcom",
-     "guns_printed": "gap",
-     "guns_status": "gap",
-     "tier": "documented",
-     "weak_source": false,
-     "source_keys": [
-      "SS-ConfArt-96",
-      "Wiki-OOB-Confed"
-     ]
-    }
-   ],
-   "status": "inferred",
-   "guns": [
-    {
-     "as_of": "1863-07-03",
-     "state": "engaged",
-     "scope": "section",
-     "pieces": [
-      {
-       "printed": "two Napoleons (Fourth Company)",
-       "count": 2,
-       "type_id": "napoleon_12pdr_m1857"
-      }
-     ],
-     "total": 2,
-     "tier": "inferred",
-     "evidence_ids": [
-      "cs-art-1c:0108"
-     ],
-     "cite": {
-      "id": "cs-art-1c:0108",
-      "source_id": "OR27-2",
-      "part": 2,
-      "report_id": "OR27-2-R466",
-      "printed_page": 434,
-      "offset": 1608141
-     }
-    }
-   ],
-   "range_by_date": {
-    "1863-07-03": {
-     "engaged": {
-      "low": 2,
-      "high": 2,
-      "lines": 1
-     }
-    }
-   },
-   "unverified": false
-  },
-  "cs-2c-johnson-andrews-1mdbattery": {
-   "name": "1st Md battery",
-   "army": "CS",
-   "level": "battery",
-   "parent": "cs-2c-johnson-andrews",
-   "group": "cs-art-2c",
-   "kit_ids": [
-    "CS.ART.1st_Md"
-   ],
-   "kit_card": [
-    {
-     "id": "CS.ART.1st_Md",
-     "guns_printed": "gap",
-     "guns_status": "gap",
-     "tier": "documented",
-     "weak_source": false,
-     "source_keys": [
-      "SS-ConfArt-96",
-      "Wiki-OOB-Confed"
-     ]
-    }
-   ],
-   "status": "verified",
-   "guns": [
-    {
-     "as_of": "1863-06-14",
+     "as_of": "1863-02-20",
      "state": "present",
      "scope": "battery",
      "pieces": [
       {
-       "printed": "four Napoleons",
-       "count": 4,
+       "printed": "two Napoleons",
+       "count": 2,
        "type_id": "napoleon_12pdr_m1857"
       }
      ],
-     "total": 4,
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-art-2c:0082"
-     ],
-     "cite": {
-      "id": "cs-art-2c:0082",
-      "source_id": "OR27-2",
-      "part": 2,
-      "report_id": "OR27-2-R504",
-      "printed_page": 540,
-      "offset": 2007670
-     }
-    },
-    {
-     "as_of": "1863-07-01/1863-07-03",
-     "state": "engaged",
-     "scope": "battery",
-     "pieces": [
-      {
-       "printed": "light 12-pounders",
-       "count": 4,
-       "type_id": null,
-       "type_candidates": [
-        "napoleon_12pdr_m1857",
-        "12pdr_howitzer"
-       ]
-      }
-     ],
-     "total": 4,
+     "total": 2,
      "tier": "inferred",
      "evidence_ids": [
-      "cs-art-2c:0079"
+      "cs-art-1c:0125"
      ],
      "cite": {
-      "id": "cs-art-2c:0079",
-      "source_id": "OR27-2",
-      "part": 2,
-      "report_id": "OR27-2-R469",
-      "printed_page": 458,
-      "offset": 1701371
-     }
+      "id": "cs-art-1c:0125",
+      "source_id": "OR-25-1",
+      "printed_page": 635,
+      "offset": 1683122
+     },
+     "outside_scene": true
     }
    ],
-   "range_by_date": {
-    "1863-06-14": {
+   "range_by_date": {},
+   "unverified": true,
+   "range_outside_scene": {
+    "1863-02-20": {
      "present": {
-      "low": 4,
-      "high": 4,
-      "lines": 1
-     }
-    },
-    "1863-07-01/1863-07-03": {
-     "engaged": {
-      "low": 4,
-      "high": 4,
+      "low": 2,
+      "high": 2,
       "lines": 1
      }
     }
    },
-   "unverified": false
-  },
-  "cs-2c-johnson-andrews-alleghany": {
-   "name": "Alleghany battery",
-   "army": "CS",
-   "level": "battery",
-   "parent": "cs-2c-johnson-andrews",
-   "group": "cs-art-2c",
-   "kit_ids": [
-    "CS.ART.Alleghany"
-   ],
-   "kit_card": [
+   "reconstructions": [
     {
-     "id": "CS.ART.Alleghany",
-     "guns_printed": "gap",
-     "guns_status": "gap",
-     "tier": "documented",
-     "weak_source": false,
-     "source_keys": [
-      "SS-ConfArt-96",
-      "Wiki-OOB-Confed"
-     ]
-    }
-   ],
-   "status": "inferred",
-   "guns": [
-    {
-     "as_of": "1863-07-01/1863-07-03",
-     "state": "engaged",
-     "scope": "battery",
-     "pieces": [
-      {
-       "printed": "3-inch rifles",
-       "count": 2,
-       "type_id": null,
-       "type_candidates": [
-        "3inch_ordnance_rifle",
-        "3inch_navy_rifle"
-       ]
-      },
-      {
-       "printed": "light 12-pounders",
-       "count": 2,
-       "type_id": null,
-       "type_candidates": [
-        "napoleon_12pdr_m1857",
-        "12pdr_howitzer"
-       ]
-      }
-     ],
-     "total": 4,
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PRESCENE",
      "tier": "inferred",
-     "evidence_ids": [
-      "cs-art-2c:0076"
-     ],
-     "cite": {
-      "id": "cs-art-2c:0076",
-      "source_id": "OR27-2",
-      "part": 2,
-      "report_id": "OR27-2-R469",
-      "printed_page": 458,
-      "offset": 1701371
-     }
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "dates_outside": [
+      "1863-02-20"
+     ]
     }
-   ],
-   "range_by_date": {
-    "1863-07-01/1863-07-03": {
-     "engaged": {
-      "low": 4,
-      "high": 4,
-      "lines": 1
-     }
-    }
-   },
-   "unverified": false
+   ]
   },
-  "cs-2c-johnson-andrews-chesapeake": {
-   "name": "Chesapeake battery",
+  "CS.ART.Charleston_German_SC": {
+   "name": "Charleston German SC battery",
    "army": "CS",
    "level": "battery",
-   "parent": "cs-2c-johnson-andrews",
-   "group": "cs-art-2c",
+   "parent": "cs-1c-hood-henry",
+   "group": "cs-art-1c",
    "kit_ids": [
-    "CS.ART.Chesapeake"
+    "CS.ART.Charleston_German_SC"
    ],
    "kit_card": [
     {
-     "id": "CS.ART.Chesapeake",
+     "id": "CS.ART.Charleston_German_SC",
+     "guns_printed": "gap",
+     "guns_status": "gap",
+     "tier": "documented",
+     "weak_source": false,
+     "source_keys": [
+      "SS-ConfArt-96",
+      "Wiki-OOB-Confed"
+     ]
+    }
+   ],
+   "status": "gap",
+   "guns": [],
+   "range_by_date": {},
+   "unverified": true
+  },
+  "CS.ART.Palmetto_SC": {
+   "name": "Palmetto SC battery",
+   "army": "CS",
+   "level": "battery",
+   "parent": "cs-1c-hood-henry",
+   "group": "cs-art-1c",
+   "kit_ids": [
+    "CS.ART.Palmetto_SC"
+   ],
+   "kit_card": [
+    {
+     "id": "CS.ART.Palmetto_SC",
+     "guns_printed": "gap",
+     "guns_status": "gap",
+     "tier": "documented",
+     "weak_source": false,
+     "source_keys": [
+      "SS-ConfArt-96",
+      "Wiki-OOB-Confed"
+     ]
+    }
+   ],
+   "status": "gap",
+   "guns": [],
+   "range_by_date": {},
+   "unverified": true
+  },
+  "CS.ART.Rowan_NC": {
+   "name": "Rowan NC battery",
+   "army": "CS",
+   "level": "battery",
+   "parent": "cs-1c-hood-henry",
+   "group": "cs-art-1c",
+   "kit_ids": [
+    "CS.ART.Rowan_NC"
+   ],
+   "kit_card": [
+    {
+     "id": "CS.ART.Rowan_NC",
      "guns_printed": "gap",
      "guns_status": "gap",
      "tier": "documented",
@@ -7365,83 +7261,12 @@
    "status": "inferred",
    "guns": [
     {
-     "as_of": "1863-07-01/1863-07-03",
-     "state": "engaged",
+     "as_of": "1863-07-02",
+     "state": "disabled",
      "scope": "battery",
      "pieces": [
       {
-       "printed": "10-pounder Parrotts",
-       "count": 4,
-       "type_id": "10pdr_parrott"
-      }
-     ],
-     "total": 4,
-     "tier": "inferred",
-     "evidence_ids": [
-      "cs-art-2c:0078"
-     ],
-     "cite": {
-      "id": "cs-art-2c:0078",
-      "source_id": "OR27-2",
-      "part": 2,
-      "report_id": "OR27-2-R469",
-      "printed_page": 458,
-      "offset": 1701371
-     }
-    }
-   ],
-   "range_by_date": {
-    "1863-07-01/1863-07-03": {
-     "engaged": {
-      "low": 4,
-      "high": 4,
-      "lines": 1
-     }
-    }
-   },
-   "unverified": false
-  },
-  "cs-2c-johnson-andrews-lee": {
-   "name": "Lee battery",
-   "army": "CS",
-   "level": "battery",
-   "parent": "cs-2c-johnson-andrews",
-   "group": "cs-art-2c",
-   "kit_ids": [
-    "CS.ART.Lee"
-   ],
-   "kit_card": [
-    {
-     "id": "CS.ART.Lee",
-     "guns_printed": "gap",
-     "guns_status": "gap",
-     "tier": "documented",
-     "weak_source": false,
-     "source_keys": [
-      "SS-ConfArt-96",
-      "Wiki-OOB-Confed"
-     ]
-    }
-   ],
-   "status": "inferred",
-   "guns": [
-    {
-     "as_of": "1863-07-01/1863-07-03",
-     "state": "engaged",
-     "scope": "battery",
-     "pieces": [
-      {
-       "printed": "20-pounder Parrotts",
-       "count": 2,
-       "type_id": "20pdr_parrott"
-      },
-      {
-       "printed": "10-pounder Parrott",
-       "count": 1,
-       "type_id": "10pdr_parrott"
-      },
-      {
-       "printed": "3-inch rifle",
+       "printed": "one 3-inch rifle",
        "count": 1,
        "type_id": null,
        "type_candidates": [
@@ -7450,300 +7275,22 @@
        ]
       }
      ],
-     "total": 4,
+     "total": null,
      "tier": "inferred",
      "evidence_ids": [
-      "cs-art-2c:0077"
+      "cs-art-1c:0129"
      ],
      "cite": {
-      "id": "cs-art-2c:0077",
+      "id": "cs-art-1c:0129",
       "source_id": "OR27-2",
       "part": 2,
-      "report_id": "OR27-2-R469",
-      "printed_page": 458,
-      "offset": 1701371
+      "report_id": "OR27-2-R463",
+      "printed_page": 428,
+      "offset": 1586895
      }
     }
    ],
-   "range_by_date": {
-    "1863-07-01/1863-07-03": {
-     "engaged": {
-      "low": 4,
-      "high": 4,
-      "lines": 1
-     }
-    }
-   },
-   "unverified": false
-  },
-  "cs-2c-rodes-carter-jeffdavisal": {
-   "name": "Jefferson Davis AL battery",
-   "army": "CS",
-   "level": "battery",
-   "parent": "cs-2c-rodes-carter",
-   "group": "cs-art-2c",
-   "kit_ids": [
-    "CS.ART.Jefferson_Davis_AL"
-   ],
-   "kit_card": [
-    {
-     "id": "CS.ART.Jefferson_Davis_AL",
-     "guns_printed": "gap",
-     "guns_status": "gap",
-     "tier": "documented",
-     "weak_source": false,
-     "source_keys": [
-      "SS-ConfArt-96",
-      "Wiki-OOB-Confed"
-     ]
-    }
-   ],
-   "status": "inferred",
-   "guns": [
-    {
-     "as_of": "1863-07-01/1863-07-03",
-     "state": "engaged",
-     "scope": "battery",
-     "pieces": [
-      {
-       "printed": "3-inch rifles",
-       "count": 4,
-       "type_id": null,
-       "type_candidates": [
-        "3inch_ordnance_rifle",
-        "3inch_navy_rifle"
-       ]
-      }
-     ],
-     "total": 4,
-     "tier": "inferred",
-     "evidence_ids": [
-      "cs-art-2c:0068"
-     ],
-     "cite": {
-      "id": "cs-art-2c:0068",
-      "source_id": "OR27-2",
-      "part": 2,
-      "report_id": "OR27-2-R469",
-      "printed_page": 458,
-      "offset": 1701371
-     }
-    }
-   ],
-   "range_by_date": {
-    "1863-07-01/1863-07-03": {
-     "engaged": {
-      "low": 4,
-      "high": 4,
-      "lines": 1
-     }
-    }
-   },
-   "unverified": false
-  },
-  "cs-2c-rodes-carter-kingwilliam": {
-   "name": "King William battery",
-   "army": "CS",
-   "level": "battery",
-   "parent": "cs-2c-rodes-carter",
-   "group": "cs-art-2c",
-   "kit_ids": [
-    "CS.ART.King_William"
-   ],
-   "kit_card": [
-    {
-     "id": "CS.ART.King_William",
-     "guns_printed": "gap",
-     "guns_status": "gap",
-     "tier": "documented",
-     "weak_source": false,
-     "source_keys": [
-      "SS-ConfArt-96",
-      "Wiki-OOB-Confed"
-     ]
-    }
-   ],
-   "status": "inferred",
-   "guns": [
-    {
-     "as_of": "1863-07-01/1863-07-03",
-     "state": "engaged",
-     "scope": "battery",
-     "pieces": [
-      {
-       "printed": "10-pounder Parrotts",
-       "count": 2,
-       "type_id": "10pdr_parrott"
-      },
-      {
-       "printed": "light 12-pounders",
-       "count": 2,
-       "type_id": null,
-       "type_candidates": [
-        "napoleon_12pdr_m1857",
-        "12pdr_howitzer"
-       ]
-      }
-     ],
-     "total": 4,
-     "tier": "inferred",
-     "evidence_ids": [
-      "cs-art-2c:0067"
-     ],
-     "cite": {
-      "id": "cs-art-2c:0067",
-      "source_id": "OR27-2",
-      "part": 2,
-      "report_id": "OR27-2-R469",
-      "printed_page": 458,
-      "offset": 1701371
-     }
-    }
-   ],
-   "range_by_date": {
-    "1863-07-01/1863-07-03": {
-     "engaged": {
-      "low": 4,
-      "high": 4,
-      "lines": 1
-     }
-    }
-   },
-   "unverified": false
-  },
-  "cs-2c-rodes-carter-morris": {
-   "name": "Morris battery",
-   "army": "CS",
-   "level": "battery",
-   "parent": "cs-2c-rodes-carter",
-   "group": "cs-art-2c",
-   "kit_ids": [
-    "CS.ART.Morris"
-   ],
-   "kit_card": [
-    {
-     "id": "CS.ART.Morris",
-     "guns_printed": "gap",
-     "guns_status": "gap",
-     "tier": "documented",
-     "weak_source": false,
-     "source_keys": [
-      "SS-ConfArt-96",
-      "Wiki-OOB-Confed"
-     ]
-    }
-   ],
-   "status": "inferred",
-   "guns": [
-    {
-     "as_of": "1863-07-01/1863-07-03",
-     "state": "engaged",
-     "scope": "battery",
-     "pieces": [
-      {
-       "printed": "light 12-pounders",
-       "count": 4,
-       "type_id": null,
-       "type_candidates": [
-        "napoleon_12pdr_m1857",
-        "12pdr_howitzer"
-       ]
-      }
-     ],
-     "total": 4,
-     "tier": "inferred",
-     "evidence_ids": [
-      "cs-art-2c:0065"
-     ],
-     "cite": {
-      "id": "cs-art-2c:0065",
-      "source_id": "OR27-2",
-      "part": 2,
-      "report_id": "OR27-2-R469",
-      "printed_page": 458,
-      "offset": 1701371
-     }
-    }
-   ],
-   "range_by_date": {
-    "1863-07-01/1863-07-03": {
-     "engaged": {
-      "low": 4,
-      "high": 4,
-      "lines": 1
-     }
-    }
-   },
-   "unverified": false
-  },
-  "cs-2c-rodes-carter-orange": {
-   "name": "Orange battery",
-   "army": "CS",
-   "level": "battery",
-   "parent": "cs-2c-rodes-carter",
-   "group": "cs-art-2c",
-   "kit_ids": [
-    "CS.ART.Orange"
-   ],
-   "kit_card": [
-    {
-     "id": "CS.ART.Orange",
-     "guns_printed": "gap",
-     "guns_status": "gap",
-     "tier": "documented",
-     "weak_source": false,
-     "source_keys": [
-      "SS-ConfArt-96",
-      "Wiki-OOB-Confed"
-     ]
-    }
-   ],
-   "status": "inferred",
-   "guns": [
-    {
-     "as_of": "1863-07-01/1863-07-03",
-     "state": "engaged",
-     "scope": "battery",
-     "pieces": [
-      {
-       "printed": "10-pounder Parrotts",
-       "count": 2,
-       "type_id": "10pdr_parrott"
-      },
-      {
-       "printed": "3-inch rifles",
-       "count": 2,
-       "type_id": null,
-       "type_candidates": [
-        "3inch_ordnance_rifle",
-        "3inch_navy_rifle"
-       ]
-      }
-     ],
-     "total": 4,
-     "tier": "inferred",
-     "evidence_ids": [
-      "cs-art-2c:0066"
-     ],
-     "cite": {
-      "id": "cs-art-2c:0066",
-      "source_id": "OR27-2",
-      "part": 2,
-      "report_id": "OR27-2-R469",
-      "printed_page": 458,
-      "offset": 1701371
-     }
-    }
-   ],
-   "range_by_date": {
-    "1863-07-01/1863-07-03": {
-     "engaged": {
-      "low": 4,
-      "high": 4,
-      "lines": 1
-     }
-    }
-   },
+   "range_by_date": {},
    "unverified": false
   },
   "CS.ART.Charlottesville": {
@@ -7996,6 +7543,597 @@
      ],
      "cite": {
       "id": "cs-art-2c:0072",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R469",
+      "printed_page": 458,
+      "offset": 1701371
+     }
+    }
+   ],
+   "range_by_date": {
+    "1863-07-01/1863-07-03": {
+     "engaged": {
+      "low": 4,
+      "high": 4,
+      "lines": 1
+     }
+    }
+   },
+   "unverified": false
+  },
+  "CS.ART.1st_Md": {
+   "name": "1st Md battery",
+   "army": "CS",
+   "level": "battery",
+   "parent": "cs-2c-johnson-andrews",
+   "group": "cs-art-2c",
+   "kit_ids": [
+    "CS.ART.1st_Md"
+   ],
+   "kit_card": [
+    {
+     "id": "CS.ART.1st_Md",
+     "guns_printed": "gap",
+     "guns_status": "gap",
+     "tier": "documented",
+     "weak_source": false,
+     "source_keys": [
+      "SS-ConfArt-96",
+      "Wiki-OOB-Confed"
+     ]
+    }
+   ],
+   "status": "verified",
+   "guns": [
+    {
+     "as_of": "1863-06-14",
+     "state": "present",
+     "scope": "battery",
+     "pieces": [
+      {
+       "printed": "four Napoleons",
+       "count": 4,
+       "type_id": "napoleon_12pdr_m1857"
+      }
+     ],
+     "total": 4,
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-art-2c:0082"
+     ],
+     "cite": {
+      "id": "cs-art-2c:0082",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R504",
+      "printed_page": 540,
+      "offset": 2007670
+     },
+     "outside_scene": true
+    },
+    {
+     "as_of": "1863-07-01/1863-07-03",
+     "state": "engaged",
+     "scope": "battery",
+     "pieces": [
+      {
+       "printed": "light 12-pounders",
+       "count": 4,
+       "type_id": null,
+       "type_candidates": [
+        "napoleon_12pdr_m1857",
+        "12pdr_howitzer"
+       ]
+      }
+     ],
+     "total": 4,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-2c:0079"
+     ],
+     "cite": {
+      "id": "cs-art-2c:0079",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R469",
+      "printed_page": 458,
+      "offset": 1701371
+     }
+    }
+   ],
+   "range_by_date": {
+    "1863-07-01/1863-07-03": {
+     "engaged": {
+      "low": 4,
+      "high": 4,
+      "lines": 1
+     }
+    }
+   },
+   "unverified": false,
+   "range_outside_scene": {
+    "1863-06-14": {
+     "present": {
+      "low": 4,
+      "high": 4,
+      "lines": 1
+     }
+    }
+   },
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PRESCENE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "dates_outside": [
+      "1863-06-14"
+     ]
+    }
+   ]
+  },
+  "CS.ART.Alleghany": {
+   "name": "Alleghany battery",
+   "army": "CS",
+   "level": "battery",
+   "parent": "cs-2c-johnson-andrews",
+   "group": "cs-art-2c",
+   "kit_ids": [
+    "CS.ART.Alleghany"
+   ],
+   "kit_card": [
+    {
+     "id": "CS.ART.Alleghany",
+     "guns_printed": "gap",
+     "guns_status": "gap",
+     "tier": "documented",
+     "weak_source": false,
+     "source_keys": [
+      "SS-ConfArt-96",
+      "Wiki-OOB-Confed"
+     ]
+    }
+   ],
+   "status": "inferred",
+   "guns": [
+    {
+     "as_of": "1863-07-01/1863-07-03",
+     "state": "engaged",
+     "scope": "battery",
+     "pieces": [
+      {
+       "printed": "3-inch rifles",
+       "count": 2,
+       "type_id": null,
+       "type_candidates": [
+        "3inch_ordnance_rifle",
+        "3inch_navy_rifle"
+       ]
+      },
+      {
+       "printed": "light 12-pounders",
+       "count": 2,
+       "type_id": null,
+       "type_candidates": [
+        "napoleon_12pdr_m1857",
+        "12pdr_howitzer"
+       ]
+      }
+     ],
+     "total": 4,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-2c:0076"
+     ],
+     "cite": {
+      "id": "cs-art-2c:0076",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R469",
+      "printed_page": 458,
+      "offset": 1701371
+     }
+    }
+   ],
+   "range_by_date": {
+    "1863-07-01/1863-07-03": {
+     "engaged": {
+      "low": 4,
+      "high": 4,
+      "lines": 1
+     }
+    }
+   },
+   "unverified": false
+  },
+  "CS.ART.Chesapeake": {
+   "name": "Chesapeake battery",
+   "army": "CS",
+   "level": "battery",
+   "parent": "cs-2c-johnson-andrews",
+   "group": "cs-art-2c",
+   "kit_ids": [
+    "CS.ART.Chesapeake"
+   ],
+   "kit_card": [
+    {
+     "id": "CS.ART.Chesapeake",
+     "guns_printed": "gap",
+     "guns_status": "gap",
+     "tier": "documented",
+     "weak_source": false,
+     "source_keys": [
+      "SS-ConfArt-96",
+      "Wiki-OOB-Confed"
+     ]
+    }
+   ],
+   "status": "inferred",
+   "guns": [
+    {
+     "as_of": "1863-07-01/1863-07-03",
+     "state": "engaged",
+     "scope": "battery",
+     "pieces": [
+      {
+       "printed": "10-pounder Parrotts",
+       "count": 4,
+       "type_id": "10pdr_parrott"
+      }
+     ],
+     "total": 4,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-2c:0078"
+     ],
+     "cite": {
+      "id": "cs-art-2c:0078",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R469",
+      "printed_page": 458,
+      "offset": 1701371
+     }
+    }
+   ],
+   "range_by_date": {
+    "1863-07-01/1863-07-03": {
+     "engaged": {
+      "low": 4,
+      "high": 4,
+      "lines": 1
+     }
+    }
+   },
+   "unverified": false
+  },
+  "CS.ART.Lee": {
+   "name": "Lee battery",
+   "army": "CS",
+   "level": "battery",
+   "parent": "cs-2c-johnson-andrews",
+   "group": "cs-art-2c",
+   "kit_ids": [
+    "CS.ART.Lee"
+   ],
+   "kit_card": [
+    {
+     "id": "CS.ART.Lee",
+     "guns_printed": "gap",
+     "guns_status": "gap",
+     "tier": "documented",
+     "weak_source": false,
+     "source_keys": [
+      "SS-ConfArt-96",
+      "Wiki-OOB-Confed"
+     ]
+    }
+   ],
+   "status": "inferred",
+   "guns": [
+    {
+     "as_of": "1863-07-01/1863-07-03",
+     "state": "engaged",
+     "scope": "battery",
+     "pieces": [
+      {
+       "printed": "20-pounder Parrotts",
+       "count": 2,
+       "type_id": "20pdr_parrott"
+      },
+      {
+       "printed": "10-pounder Parrott",
+       "count": 1,
+       "type_id": "10pdr_parrott"
+      },
+      {
+       "printed": "3-inch rifle",
+       "count": 1,
+       "type_id": null,
+       "type_candidates": [
+        "3inch_ordnance_rifle",
+        "3inch_navy_rifle"
+       ]
+      }
+     ],
+     "total": 4,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-2c:0077"
+     ],
+     "cite": {
+      "id": "cs-art-2c:0077",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R469",
+      "printed_page": 458,
+      "offset": 1701371
+     }
+    }
+   ],
+   "range_by_date": {
+    "1863-07-01/1863-07-03": {
+     "engaged": {
+      "low": 4,
+      "high": 4,
+      "lines": 1
+     }
+    }
+   },
+   "unverified": false
+  },
+  "CS.ART.Jefferson_Davis_AL": {
+   "name": "Jefferson Davis AL battery",
+   "army": "CS",
+   "level": "battery",
+   "parent": "cs-2c-rodes-carter",
+   "group": "cs-art-2c",
+   "kit_ids": [
+    "CS.ART.Jefferson_Davis_AL"
+   ],
+   "kit_card": [
+    {
+     "id": "CS.ART.Jefferson_Davis_AL",
+     "guns_printed": "gap",
+     "guns_status": "gap",
+     "tier": "documented",
+     "weak_source": false,
+     "source_keys": [
+      "SS-ConfArt-96",
+      "Wiki-OOB-Confed"
+     ]
+    }
+   ],
+   "status": "inferred",
+   "guns": [
+    {
+     "as_of": "1863-07-01/1863-07-03",
+     "state": "engaged",
+     "scope": "battery",
+     "pieces": [
+      {
+       "printed": "3-inch rifles",
+       "count": 4,
+       "type_id": null,
+       "type_candidates": [
+        "3inch_ordnance_rifle",
+        "3inch_navy_rifle"
+       ]
+      }
+     ],
+     "total": 4,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-2c:0068"
+     ],
+     "cite": {
+      "id": "cs-art-2c:0068",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R469",
+      "printed_page": 458,
+      "offset": 1701371
+     }
+    }
+   ],
+   "range_by_date": {
+    "1863-07-01/1863-07-03": {
+     "engaged": {
+      "low": 4,
+      "high": 4,
+      "lines": 1
+     }
+    }
+   },
+   "unverified": false
+  },
+  "CS.ART.King_William": {
+   "name": "King William battery",
+   "army": "CS",
+   "level": "battery",
+   "parent": "cs-2c-rodes-carter",
+   "group": "cs-art-2c",
+   "kit_ids": [
+    "CS.ART.King_William"
+   ],
+   "kit_card": [
+    {
+     "id": "CS.ART.King_William",
+     "guns_printed": "gap",
+     "guns_status": "gap",
+     "tier": "documented",
+     "weak_source": false,
+     "source_keys": [
+      "SS-ConfArt-96",
+      "Wiki-OOB-Confed"
+     ]
+    }
+   ],
+   "status": "inferred",
+   "guns": [
+    {
+     "as_of": "1863-07-01/1863-07-03",
+     "state": "engaged",
+     "scope": "battery",
+     "pieces": [
+      {
+       "printed": "10-pounder Parrotts",
+       "count": 2,
+       "type_id": "10pdr_parrott"
+      },
+      {
+       "printed": "light 12-pounders",
+       "count": 2,
+       "type_id": null,
+       "type_candidates": [
+        "napoleon_12pdr_m1857",
+        "12pdr_howitzer"
+       ]
+      }
+     ],
+     "total": 4,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-2c:0067"
+     ],
+     "cite": {
+      "id": "cs-art-2c:0067",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R469",
+      "printed_page": 458,
+      "offset": 1701371
+     }
+    }
+   ],
+   "range_by_date": {
+    "1863-07-01/1863-07-03": {
+     "engaged": {
+      "low": 4,
+      "high": 4,
+      "lines": 1
+     }
+    }
+   },
+   "unverified": false
+  },
+  "CS.ART.Morris": {
+   "name": "Morris battery",
+   "army": "CS",
+   "level": "battery",
+   "parent": "cs-2c-rodes-carter",
+   "group": "cs-art-2c",
+   "kit_ids": [
+    "CS.ART.Morris"
+   ],
+   "kit_card": [
+    {
+     "id": "CS.ART.Morris",
+     "guns_printed": "gap",
+     "guns_status": "gap",
+     "tier": "documented",
+     "weak_source": false,
+     "source_keys": [
+      "SS-ConfArt-96",
+      "Wiki-OOB-Confed"
+     ]
+    }
+   ],
+   "status": "inferred",
+   "guns": [
+    {
+     "as_of": "1863-07-01/1863-07-03",
+     "state": "engaged",
+     "scope": "battery",
+     "pieces": [
+      {
+       "printed": "light 12-pounders",
+       "count": 4,
+       "type_id": null,
+       "type_candidates": [
+        "napoleon_12pdr_m1857",
+        "12pdr_howitzer"
+       ]
+      }
+     ],
+     "total": 4,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-2c:0065"
+     ],
+     "cite": {
+      "id": "cs-art-2c:0065",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R469",
+      "printed_page": 458,
+      "offset": 1701371
+     }
+    }
+   ],
+   "range_by_date": {
+    "1863-07-01/1863-07-03": {
+     "engaged": {
+      "low": 4,
+      "high": 4,
+      "lines": 1
+     }
+    }
+   },
+   "unverified": false
+  },
+  "CS.ART.Orange": {
+   "name": "Orange battery",
+   "army": "CS",
+   "level": "battery",
+   "parent": "cs-2c-rodes-carter",
+   "group": "cs-art-2c",
+   "kit_ids": [
+    "CS.ART.Orange"
+   ],
+   "kit_card": [
+    {
+     "id": "CS.ART.Orange",
+     "guns_printed": "gap",
+     "guns_status": "gap",
+     "tier": "documented",
+     "weak_source": false,
+     "source_keys": [
+      "SS-ConfArt-96",
+      "Wiki-OOB-Confed"
+     ]
+    }
+   ],
+   "status": "inferred",
+   "guns": [
+    {
+     "as_of": "1863-07-01/1863-07-03",
+     "state": "engaged",
+     "scope": "battery",
+     "pieces": [
+      {
+       "printed": "10-pounder Parrotts",
+       "count": 2,
+       "type_id": "10pdr_parrott"
+      },
+      {
+       "printed": "3-inch rifles",
+       "count": 2,
+       "type_id": null,
+       "type_candidates": [
+        "3inch_ordnance_rifle",
+        "3inch_navy_rifle"
+       ]
+      }
+     ],
+     "total": 4,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-2c:0066"
+     ],
+     "cite": {
+      "id": "cs-art-2c:0066",
       "source_id": "OR27-2",
       "part": 2,
       "report_id": "OR27-2-R469",
@@ -8464,7 +8602,7 @@
    },
    "unverified": false
   },
-  "cs-3c-heth-garnett-donaldsonville": {
+  "CS.ART.Donaldsonville": {
    "name": "Donaldsonville battery",
    "army": "CS",
    "level": "battery",
@@ -8566,7 +8704,7 @@
    },
    "unverified": false
   },
-  "cs-3c-heth-garnett-huger": {
+  "CS.ART.Huger": {
    "name": "Huger battery",
    "army": "CS",
    "level": "battery",
@@ -8636,7 +8774,7 @@
    },
    "unverified": false
   },
-  "cs-3c-heth-garnett-lewis": {
+  "CS.ART.Lewis": {
    "name": "Lewis battery",
    "army": "CS",
    "level": "battery",
@@ -8697,7 +8835,7 @@
    },
    "unverified": false
   },
-  "cs-3c-heth-garnett-norfolkblues": {
+  "CS.ART.Norfolk_Blues": {
    "name": "Norfolk Blues battery",
    "army": "CS",
    "level": "battery",
@@ -8724,7 +8862,124 @@
    "range_by_date": {},
    "unverified": true
   },
-  "cs-3c-res-art-mcintosh-2rockbridge": {
+  "CS.ART.Danville": {
+   "name": "Danville battery",
+   "army": "CS",
+   "level": "battery",
+   "parent": "cs-3c-res-art-mcintosh",
+   "group": "cs-art-3c",
+   "kit_ids": [
+    "CS.ART.Danville"
+   ],
+   "kit_card": [
+    {
+     "id": "CS.ART.Danville",
+     "guns_printed": "gap",
+     "guns_status": "gap",
+     "tier": "documented",
+     "weak_source": false,
+     "source_keys": [
+      "SS-ConfArt-96",
+      "Wiki-OOB-Confed"
+     ]
+    }
+   ],
+   "status": "inferred",
+   "guns": [
+    {
+     "as_of": "1863-07-01",
+     "state": "engaged",
+     "scope": "battery",
+     "pieces": [
+      {
+       "printed": "one battery of Napoleons",
+       "count": null,
+       "type_id": "napoleon_12pdr_m1857"
+      }
+     ],
+     "total": null,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-3c:0072"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0072",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R563",
+      "printed_page": 674,
+      "offset": 2513548
+     }
+    }
+   ],
+   "range_by_date": {},
+   "unverified": false
+  },
+  "CS.ART.HURT": {
+   "name": "Hardaway AL battery",
+   "army": "CS",
+   "level": "battery",
+   "parent": "cs-3c-res-art-mcintosh",
+   "group": "cs-art-3c",
+   "kit_ids": [
+    "CS.ART.HURT"
+   ],
+   "kit_card": [
+    {
+     "id": "CS.ART.HURT",
+     "guns_printed": "Two Whitworths and two 3-inch rifles; July 3 on Oak Hill per the marker (forum quote)",
+     "guns_status": "stated (weak: forum transcription of a marker)",
+     "tier": "inferred",
+     "weak_source": true,
+     "source_keys": [
+      "CWTalk-Whitworths",
+      "SS-ConfArt-96"
+     ]
+    }
+   ],
+   "status": "inferred",
+   "guns": [
+    {
+     "as_of": "1863-07-03",
+     "state": "present",
+     "scope": "section",
+     "pieces": [
+      {
+       "printed": "two Whitworth guns",
+       "count": 2,
+       "type_id": null,
+       "type_candidates": [
+        "12pdr_whitworth"
+       ]
+      }
+     ],
+     "total": 2,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-3c:0073"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0073",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R563",
+      "printed_page": 675,
+      "offset": 2516908
+     }
+    }
+   ],
+   "range_by_date": {
+    "1863-07-03": {
+     "present": {
+      "low": 2,
+      "high": 2,
+      "lines": 1
+     }
+    }
+   },
+   "unverified": false
+  },
+  "CS.ART.2nd_Rockbridge": {
    "name": "2nd Rockbridge battery",
    "army": "CS",
    "level": "battery",
@@ -8789,124 +9044,7 @@
    },
    "unverified": false
   },
-  "cs-3c-res-art-mcintosh-danville": {
-   "name": "Danville battery",
-   "army": "CS",
-   "level": "battery",
-   "parent": "cs-3c-res-art-mcintosh",
-   "group": "cs-art-3c",
-   "kit_ids": [
-    "CS.ART.Danville"
-   ],
-   "kit_card": [
-    {
-     "id": "CS.ART.Danville",
-     "guns_printed": "gap",
-     "guns_status": "gap",
-     "tier": "documented",
-     "weak_source": false,
-     "source_keys": [
-      "SS-ConfArt-96",
-      "Wiki-OOB-Confed"
-     ]
-    }
-   ],
-   "status": "inferred",
-   "guns": [
-    {
-     "as_of": "1863-07-01",
-     "state": "engaged",
-     "scope": "battery",
-     "pieces": [
-      {
-       "printed": "one battery of Napoleons",
-       "count": null,
-       "type_id": "napoleon_12pdr_m1857"
-      }
-     ],
-     "total": null,
-     "tier": "inferred",
-     "evidence_ids": [
-      "cs-art-3c:0072"
-     ],
-     "cite": {
-      "id": "cs-art-3c:0072",
-      "source_id": "OR27-2",
-      "part": 2,
-      "report_id": "OR27-2-R563",
-      "printed_page": 674,
-      "offset": 2513548
-     }
-    }
-   ],
-   "range_by_date": {},
-   "unverified": false
-  },
-  "cs-3c-res-art-mcintosh-hardawayal": {
-   "name": "Hardaway AL battery",
-   "army": "CS",
-   "level": "battery",
-   "parent": "cs-3c-res-art-mcintosh",
-   "group": "cs-art-3c",
-   "kit_ids": [
-    "CS.ART.HURT"
-   ],
-   "kit_card": [
-    {
-     "id": "CS.ART.HURT",
-     "guns_printed": "Two Whitworths and two 3-inch rifles; July 3 on Oak Hill per the marker (forum quote)",
-     "guns_status": "stated (weak: forum transcription of a marker)",
-     "tier": "inferred",
-     "weak_source": true,
-     "source_keys": [
-      "CWTalk-Whitworths",
-      "SS-ConfArt-96"
-     ]
-    }
-   ],
-   "status": "inferred",
-   "guns": [
-    {
-     "as_of": "1863-07-03",
-     "state": "present",
-     "scope": "section",
-     "pieces": [
-      {
-       "printed": "two Whitworth guns",
-       "count": 2,
-       "type_id": null,
-       "type_candidates": [
-        "12pdr_whitworth"
-       ]
-      }
-     ],
-     "total": 2,
-     "tier": "inferred",
-     "evidence_ids": [
-      "cs-art-3c:0073"
-     ],
-     "cite": {
-      "id": "cs-art-3c:0073",
-      "source_id": "OR27-2",
-      "part": 2,
-      "report_id": "OR27-2-R563",
-      "printed_page": 675,
-      "offset": 2516908
-     }
-    }
-   ],
-   "range_by_date": {
-    "1863-07-03": {
-     "present": {
-      "low": 2,
-      "high": 2,
-      "lines": 1
-     }
-    }
-   },
-   "unverified": false
-  },
-  "cs-3c-res-art-mcintosh-johnson": {
+  "CS.ART.Johnson_s": {
    "name": "Johnson's battery",
    "army": "CS",
    "level": "battery",
@@ -8933,7 +9071,7 @@
    "range_by_date": {},
    "unverified": true
   },
-  "cs-3c-res-art-pegram-crenshaw": {
+  "CS.ART.Crenshaw": {
    "name": "Crenshaw battery",
    "army": "CS",
    "level": "battery",
@@ -8960,7 +9098,7 @@
    "range_by_date": {},
    "unverified": true
   },
-  "cs-3c-res-art-pegram-fredericksburg": {
+  "CS.ART.Fredericksburg": {
    "name": "Fredericksburg battery",
    "army": "CS",
    "level": "battery",
@@ -9013,7 +9151,7 @@
    "range_by_date": {},
    "unverified": false
   },
-  "cs-3c-res-art-pegram-letcher": {
+  "CS.ART.Letcher": {
    "name": "Letcher battery",
    "army": "CS",
    "level": "battery",
@@ -9040,7 +9178,7 @@
    "range_by_date": {},
    "unverified": true
   },
-  "cs-3c-res-art-pegram-peedeesc": {
+  "CS.ART.Pee_Dee": {
    "name": "Pee Dee battery",
    "army": "CS",
    "level": "battery",
@@ -9101,7 +9239,7 @@
    },
    "unverified": false
   },
-  "cs-3c-res-art-pegram-purcell": {
+  "CS.ART.Purcell": {
    "name": "Purcell battery",
    "army": "CS",
    "level": "battery",
@@ -9162,7 +9300,7 @@
    },
    "unverified": false
   },
-  "cs-cav-horse-art-breathed": {
+  "CS.ART.Breathed": {
    "name": "Breathed battery",
    "army": "CS",
    "level": "battery",
@@ -9210,13 +9348,26 @@
       "report_id": "OR27-2-R574",
       "printed_page": 738,
       "offset": 2737192
-     }
+     },
+     "outside_scene": true
     }
    ],
    "range_by_date": {},
-   "unverified": false
+   "unverified": true,
+   "range_outside_scene": {},
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PRESCENE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "dates_outside": [
+      "1863-06-09"
+     ]
+    }
+   ]
   },
-  "cs-cav-horse-art-chew": {
+  "CS.ART.Chew": {
    "name": "Chew battery",
    "army": "CS",
    "level": "battery",
@@ -9273,7 +9424,7 @@
    "range_by_date": {},
    "unverified": false
   },
-  "cs-cav-horse-art-griffin": {
+  "CS.ART.Griffin": {
    "name": "Griffin battery",
    "army": "CS",
    "level": "battery",
@@ -9329,7 +9480,7 @@
    "range_by_date": {},
    "unverified": false
   },
-  "cs-cav-horse-art-hart": {
+  "CS.ART.Hart": {
    "name": "Hart battery",
    "army": "CS",
    "level": "battery",
@@ -9416,7 +9567,7 @@
    "range_by_date": {},
    "unverified": false
   },
-  "cs-cav-horse-art-mcgregor": {
+  "CS.ART.McGregor": {
    "name": "McGregor battery",
    "army": "CS",
    "level": "battery",
@@ -9473,7 +9624,7 @@
    "range_by_date": {},
    "unverified": false
   },
-  "cs-cav-horse-art-moorman": {
+  "CS.ART.Moorman": {
    "name": "Moorman battery",
    "army": "CS",
    "level": "battery",
@@ -9870,7 +10021,51 @@
      }
     }
    },
-   "unverified": false
+   "unverified": false,
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-FORMATION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 44 guns is drawn at the formation; its division among 8 batteries is stated beside it, not drawn: the table prints one total for the Horse Artillery (\"44 3-inch guns\") and the roster holds no battery under it; the eight batteries are those the kit names for it (the batteries of the formation's strength reconstruction, EG-RECON-STR-1) (rule RQ-GUN-FORMATION, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "total": 44,
+     "split_by_battery": [
+      {
+       "kit_id": "US.ART.1st_US_E_G",
+       "guns": 6
+      },
+      {
+       "kit_id": "US.ART.1st_US_K",
+       "guns": 6
+      },
+      {
+       "kit_id": "US.ART.2nd_US_A",
+       "guns": 6
+      },
+      {
+       "kit_id": "US.ART.2nd_US_B_L",
+       "guns": 6
+      },
+      {
+       "kit_id": "US.ART.2nd_US_M",
+       "guns": 5
+      },
+      {
+       "kit_id": "US.ART.4th_US_E",
+       "guns": 5
+      },
+      {
+       "kit_id": "US.ART.6th_NY",
+       "guns": 5
+      },
+      {
+       "kit_id": "US.ART.9th_Mich",
+       "guns": 5
+      }
+     ],
+     "split_rule": "even, the remainder to the first (order of the kit ids)"
+    }
+   ]
   },
   "us-art-reserve-ransom": {
    "name": "1st Regular Brigade",
@@ -10722,7 +10917,8 @@
       "report_id": "OR27-2-R478",
       "printed_page": 493,
       "offset": 1837239
-     }
+     },
+     "outside_scene": true
     },
     {
      "as_of": "1863-07-01/1863-07-03",
@@ -10771,13 +10967,6 @@
       "lines": 1
      }
     },
-    "1863-06-05": {
-     "present": {
-      "low": 13,
-      "high": 13,
-      "lines": 1
-     }
-    },
     "1863-07-01/1863-07-03": {
      "engaged": {
       "low": 12,
@@ -10786,7 +10975,27 @@
      }
     }
    },
-   "unverified": false
+   "unverified": false,
+   "range_outside_scene": {
+    "1863-06-05": {
+     "present": {
+      "low": 13,
+      "high": 13,
+      "lines": 1
+     }
+    }
+   },
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PRESCENE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "dates_outside": [
+      "1863-06-05"
+     ]
+    }
+   ]
   },
   "cs-2c-johnson-andrews": {
    "name": "Andrews's battalion",
@@ -11470,50 +11679,6 @@
    "status": "verified",
    "guns": [
     {
-     "as_of": null,
-     "state": "present",
-     "scope": "battalion",
-     "pieces": [
-      {
-       "printed": "10-pounder Parrotts",
-       "count": 2,
-       "type_id": "10pdr_parrott"
-      },
-      {
-       "printed": "3-inch rifles",
-       "count": 4,
-       "type_id": null,
-       "type_candidates": [
-        "3inch_ordnance_rifle",
-        "3inch_navy_rifle"
-       ]
-      },
-      {
-       "printed": "Napoleons",
-       "count": 3,
-       "type_id": "napoleon_12pdr_m1857"
-      },
-      {
-       "printed": "12-pounder howitzers",
-       "count": 2,
-       "type_id": "12pdr_howitzer"
-      }
-     ],
-     "total": 11,
-     "tier": "documented",
-     "evidence_ids": [
-      "cs-art-3c:0057"
-     ],
-     "cite": {
-      "id": "cs-art-3c:0057",
-      "source_id": "OR27-2",
-      "part": 2,
-      "report_id": "OR27-2-R428",
-      "printed_page": 356,
-      "offset": 1318961
-     }
-    },
-    {
      "as_of": "1863-07-02",
      "state": "engaged",
      "scope": "other",
@@ -11569,7 +11734,8 @@
       "report_id": "OR27-2-R554",
       "printed_page": 653,
       "offset": 2429641
-     }
+     },
+     "part_of_total": true
     },
     {
      "as_of": "1863-07-02/1863-07-03",
@@ -11595,16 +11761,55 @@
      "cite": {
       "id": "cs-art-3c:0065"
      }
+    },
+    {
+     "as_of": "1863-07-04/1864-01-19",
+     "state": "present",
+     "scope": "battalion",
+     "pieces": [
+      {
+       "printed": "10-pounder Parrotts",
+       "count": 2,
+       "type_id": "10pdr_parrott"
+      },
+      {
+       "printed": "3-inch rifles",
+       "count": 4,
+       "type_id": null,
+       "type_candidates": [
+        "3inch_ordnance_rifle",
+        "3inch_navy_rifle"
+       ]
+      },
+      {
+       "printed": "Napoleons",
+       "count": 3,
+       "type_id": "napoleon_12pdr_m1857"
+      },
+      {
+       "printed": "12-pounder howitzers",
+       "count": 2,
+       "type_id": "12pdr_howitzer"
+      }
+     ],
+     "total": 11,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-3c:0057"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0057",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R428",
+      "printed_page": 356,
+      "offset": 1318961
+     },
+     "as_of_origin": "undated",
+     "as_of_basis": "OR27-2 p. 355-356, \"Artillery in the Army of Northern Virginia, after Gettysburg\": \"From a statement in General William N. Pendleton's handwriting, but undated\"; the table is \"after Gettysburg\" and stands after the indorsement of 19 January 1864 in the held volume; the row's own losses (guns captured near Falling Waters, guns turned over) are of 4 July and after"
     }
    ],
    "range_by_date": {
-    "undated": {
-     "present": {
-      "low": 11,
-      "high": 11,
-      "lines": 1
-     }
-    },
     "1863-07-02": {
      "engaged": {
       "low": 9,
@@ -11614,13 +11819,40 @@
     },
     "1863-07-02/1863-07-03": {
      "present": {
-      "low": 6,
+      "low": 15,
       "high": 15,
-      "lines": 2
+      "lines": 1
+     }
+    },
+    "1863-07-04/1864-01-19": {
+     "present": {
+      "low": 11,
+      "high": 11,
+      "lines": 1
      }
     }
    },
-   "unverified": false
+   "unverified": false,
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-AFTER",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: the undated figure of the table \"after Gettysburg\" is placed after the battle (4 July 1863 to 19 January 1864), where the held text puts it (rule RQ-GUN-AFTER, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "evidence_ids": [
+      "cs-art-3c:0057"
+     ]
+    },
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PART",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: the six guns that \"bore no part in these actions\" are a part of the battalion's fifteen of 2 and 3 July (nine rifled pieces and the remaining six), not a second count of the guns present (rule RQ-GUN-PART, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "evidence_ids": [
+      "cs-art-3c:0064"
+     ]
+    }
+   ]
   },
   "cs-3c-pender-poague": {
    "name": "Poague's battalion",
@@ -11993,10 +12225,13 @@
       "report_id": "OR27-2-R565",
       "printed_page": 692,
       "offset": 2577832
-     }
+     },
+     "outside_scene": true
     }
    ],
-   "range_by_date": {
+   "range_by_date": {},
+   "unverified": true,
+   "range_outside_scene": {
     "1863-06-24": {
      "present": {
       "low": 6,
@@ -12005,7 +12240,17 @@
      }
     }
    },
-   "unverified": false
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PRESCENE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "dates_outside": [
+      "1863-06-24"
+     ]
+    }
+   ]
   }
  }
 }

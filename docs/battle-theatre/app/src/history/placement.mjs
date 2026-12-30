@@ -40,6 +40,11 @@ const clockPrinted = (hhmm, text) => text.includes(hhmm) || (hhmm === '12:00' &&
 // reading's evidence (a claim the loader may use, a phrase found in it; or the documented approach records of the formations the reading is taken from).
 export const ROAD_CONFLICT_LABEL = 'Default chosen under delegated authority, reversible by the owner';
 export const ROAD_TIERS = ['inferred', 'plausible-procedural'];
+// round 17 (DEC-RECON-ARRIVALS-2): the RECONSTRUCTED road of approach (kind 'reconstructed') and the reconstructed place named in a report's words (rule 2 of reconstructions.json, amended by DEC-ARRIVALS-RULE2-1).
+// The product marking of both is RECON_LABEL; NAMED_PLACE_SIGMA_M is a TUNING value of this layer (not historical): the least uncertainty given to a place that a report names in words without a distance.
+export const RECON_LABEL = 'RECONSTRUCTED, not documented';
+export const NAMED_PLACE_SIGMA_M = 200;
+const wordsBad = (me, ws, bad, what = 'report words') => { if (!Array.isArray(ws) || !ws.length) { bad.push(`${me}: ${what} are required (report, page, a phrase of at most 15 words, what it says)`); return; } for (const w of ws) if (!w || !w.report || !w.page || !w.phrase || w.phrase.trim().split(/\s+/).length > 15 || !w.says) bad.push(`${me}: a report-words item names its report, its page, a phrase of at most 15 words and what it says`); };
 export function roadConflictEntry(r, st, unit, k) {
   const ev = ((st && st.evidence) || []).filter(e => !e.unit || e.unit === unit), road = ev.find(e => e.role === 'road') || ev[0] || null;
   return { id: `ARC-${String(k).padStart(2, '0')}`, kind: 'conflict', conflict: r.id, unit, road: st ? st.road : null, reading: r.start, start: r.start, tier: st ? st.tier : null, modelled: !!st && st.basis !== 'claims', register: r.register, decision: r.decision,
@@ -56,7 +61,7 @@ export class Placement {
     // round 16 (DEC-CIN16-ENGINE-1): ROAD CONFLICTS (placement-claims.json `road_conflicts`): a source conflict about the road of approach of a unit (the reports name different roads, or a report names the formation the unit
     // went with and not the road). Each unit of a conflict gets one approach entry of kind 'conflict' on the STARTING reading (a delegated choice, labelled as one); every other reading is selectable and draws the unit's path on its road.
     // A unit with such an entry is not blocked by `approach_block` (the block is what the conflict carries as readings: `supersedes_block`) and is never a "documented sibling" of the sibling rule.
-    this.rc = c.road_conflicts || []; this.rcBy = new Map(this.rc.map(r => [r.id, r]));
+    this.rc = [...(c.road_conflicts || []), ...((reconDoc && reconDoc.road_conflicts) || [])]; this.rcBy = new Map(this.rc.map(r => [r.id, r]));
     const rcUnits = new Set(this.rc.filter(r => r.supersedes_block).flatMap(r => r.units));
     this.block = (c.approach_block || []).filter(b => !rcUnits.has(b.unit));                // units that take no approach from a formation above (the reports disagree: DEC-014); listed, never resolved
     this.blockSuperseded = (c.approach_block || []).filter(b => rcUnits.has(b.unit));
@@ -68,8 +73,9 @@ export class Placement {
     // reports bound; plausible-procedural, marked on the card, registered (EG-0071). The stops join the ledger stops (`po`) as entries with `recon: true`; their places are Bachelder day labels registered as places of the gazetteer.
     this.recon = reconDoc || null; this.dayClaims = dayClaims || {}; this.reconPlaces = new Map();
     if (this.recon) {
-      for (const p of this.recon.places || []) { const c = this.dayClaims[p.claim]; if (!c) throw new Error(`reconstructions.json: place ${p.id}: claim ${p.claim} is not in daypositions.json`); const pl = { id: p.id, name: p.name, center: { lng: c.lng, lat: c.lat }, sigma_m: c.sigma_m, line: null, kind: p.kind || 'reconstructed position', reconstructed: true, claim: p.claim, unit: c.unit }; this.reconPlaces.set(p.id, pl); gaz.addPlace(pl); }
-      this.po = [...this.po, ...(this.recon.positions || []).map(e => ({ ...e, recon: true }))]; this.ap = [...this.ap, ...(this.recon.approach || [])];      // the modelled roads of the reconstructed units (kind sibling, the rule of DEC-015)
+      for (const p of this.recon.places || []) { if (p.named) { const pl = { id: p.id, name: p.name, center: { lng: p.lng, lat: p.lat }, sigma_m: p.sigma_m, line: null, kind: p.kind || 'reconstructed position', reconstructed: true, named: true, claim: null, unit: p.unit }; this.reconPlaces.set(p.id, pl); gaz.addPlace(pl); continue; }
+        const c = this.dayClaims[p.claim]; if (!c) throw new Error(`reconstructions.json: place ${p.id}: claim ${p.claim} is not in daypositions.json`); const pl = { id: p.id, name: p.name, center: { lng: c.lng, lat: c.lat }, sigma_m: c.sigma_m, line: null, kind: p.kind || 'reconstructed position', reconstructed: true, claim: p.claim, unit: c.unit }; this.reconPlaces.set(p.id, pl); gaz.addPlace(pl); }
+      this.po = [...this.po, ...(this.recon.positions || []).map(e => ({ ...e, recon: true }))]; this.ap = [...this.ap, ...(this.recon.approach || []), ...(this.recon.roads || [])];      // the modelled roads of the reconstructed units (kind sibling, the rule of DEC-015)
     }
   }
   // ---- an entry read from a ledger claim: every field is re-checked against the claim's own digest (id, unit, verified, fidelity, tier, quote, printed words, printed clock)
@@ -102,7 +108,7 @@ export class Placement {
   // ---- a MODELLED road of approach (v6, DEC-015, kind 'sibling'): the road is the one every documented sibling formation of the corps names. Nothing here reads a claim: the record names the approach
   // records it rests on, and the loader recomputes the set of documented siblings and refuses the record unless it is complete, unanimous and crosses the loaded ground.
   validateSibling(e) {
-    const bad = [], me = e.id, own = this.ap.filter(a => a.kind !== 'sibling' && a.kind !== 'conflict');      // a modelled or conflicted road is never a documented sibling (round 16)
+    const bad = [], me = e.id, own = this.ap.filter(a => a.kind !== 'sibling' && a.kind !== 'conflict' && a.kind !== 'reconstructed');      // a modelled or conflicted road is never a documented sibling (round 16)
     if (e.modelled !== true || e.tier !== 'plausible-procedural') bad.push(`${me}: a sibling road is modelled and plausible-procedural`);
     if (!this.by.has(e.unit)) { bad.push(`${me}: unknown unit ${e.unit}`); return bad; }
     const road = this.gaz.resolve(e.road); if (!road || !road.line) { bad.push(`${me}: road "${e.road}" is not a gazetteer line`); return bad; }
@@ -134,7 +140,7 @@ export class Placement {
   }
   // ---- the own (documented, non-modelled) approach records at or below the formations a road reading is taken from: { ap, unit, unit_name, road, tier, source, claim/row, page, phrase ... } (the card lists them with page and words)
   roadDocs(rc, rd) {
-    const own = this.ap.filter(a => a.kind !== 'sibling' && a.kind !== 'conflict' && this.by.has(a.unit)), cu = new Set(rc.units.flatMap(u => this.chain(u).slice(1)));
+    const own = this.ap.filter(a => a.kind !== 'sibling' && a.kind !== 'conflict' && a.kind !== 'reconstructed' && this.by.has(a.unit)), cu = new Set(rc.units.flatMap(u => this.chain(u).slice(1)));
     const out = [];
     for (const f of rd.from || []) for (const a of own) {
       const ac = this.chain(a.unit); if (!ac.includes(f)) continue;
@@ -152,6 +158,7 @@ export class Placement {
     for (const r of this.rc) {
       const me = r.id || '(road conflict)'; if (!CODE.test(r.id || '')) bad.push(`${me}: the id of a road conflict is CF-ROAD-...`); if (ids.has(r.id)) bad.push(`${me}: duplicate`); ids.add(r.id);
       if (!r.topic || r.topic.length < 20 || !r.register || !r.decision) bad.push(`${me}: a topic, the register entry and the decision are named`);
+      if (r.edge_only_ok !== undefined && (r.edge_only_ok !== true || !(r.readings || []).every(x => x.basis === 'reconstructed'))) bad.push(`${me}: edge_only_ok is true only for a conflict all of whose readings rest on the words of reports (basis reconstructed)`);
       if (!['weighted', 'irreducible'].includes(r.class) || !r.class_why || r.class_why.length < 30) bad.push(`${me}: the class of the conflict (weighted or irreducible: a road is drawn, so never settled or gap) and the reason for it are required (CF-9)`);
       if (!(r.units || []).length) bad.push(`${me}: no unit`);
       for (const u of r.units || []) { const un = this.by.get(u); if (!un) bad.push(`${me}: unknown unit ${u}`); else if (un.children.length) bad.push(`${me}: ${u} is not a leaf unit`); if (usedUnits.has(u)) bad.push(`${me}: ${u} is also in ${usedUnits.get(u)}`); usedUnits.set(u, me);
@@ -167,7 +174,8 @@ export class Placement {
         if (!road || !road.line) { bad.push(`${rm}: road "${rd.road}" is not a gazetteer line`); continue; }
         if (!boxCrossings(road.line, this.box).some(c => c.inward) && !boxCrossings(road.line.slice().reverse(), this.box).some(c => c.inward)) bad.push(`${rm}: road "${rd.road}" does not cross into the loaded ground`);
         if (!ROAD_TIERS.includes(rd.tier)) bad.push(`${rm}: tier ${rd.tier} (a road reading is inferred or plausible-procedural: the tier of a claim is on the claim)`);
-        if (!['claims', 'formations'].includes(rd.basis)) bad.push(`${rm}: basis ${rd.basis}`);
+        if (!['claims', 'formations', 'reconstructed'].includes(rd.basis)) bad.push(`${rm}: basis ${rd.basis}`);
+        if (rd.basis === 'reconstructed') wordsBad(rm, rd.words, bad);                       // round 17 (DEC-RECON-ARRIVALS-2): a reading whose road is a division-level statement of a report (no claim of the unit's own): the words, never a claim
         if (!rd.label || !rd.why || rd.why.length < 30) bad.push(`${rm}: a label and a why are required`);
         if (rd.key !== r.start && (!rd.why_not_default || rd.why_not_default.length < 30)) bad.push(`${rm}: why this reading is not the starting view is required`);
         // evidence: ledger claims the reading reads (a claim the loader may use and a phrase of at most 15 words found in it). A reading 'claims' is carried by evidence of role road for every unit; a reading 'formations' may add
@@ -207,13 +215,43 @@ export class Placement {
     const bad = [], R = this.recon; if (!R) return bad;
     if (R.decision !== 'DEC-CIN12-1' || !R.register) bad.push('reconstructions.json: the decision and the register entry are named');
     for (const p of R.places || []) {
+      if (p.named) {                                                                  // rule 2, amended (DEC-ARRIVALS-RULE2-1): a place a report names in words; the centre is a gazetteer place's own or a structure the repository holds (checked against the file by tests), the uncertainty is never less than the stated distance or the tuning minimum
+        const me = `place ${p.id}`; if (!this.by.has(p.unit)) bad.push(`${me}: unknown unit ${p.unit}`);
+        if (!p.anchor || !['gazetteer', 'structure'].includes(p.anchor.kind) || !p.anchor.name) bad.push(`${me}: a named place names its anchor (a gazetteer place or a structure of the repository)`);
+        else if (p.anchor.kind === 'gazetteer') { const g = this.gaz.resolve(p.anchor.name); if (!g || !g.center || g.kind === 'line' || g.stream) bad.push(`${me}: anchor "${p.anchor.name}" is not a point or area of the gazetteer`); else { if (p.lng !== g.center.lng || p.lat !== g.center.lat) bad.push(`${me}: the centre is the anchor's own (${g.center.lng}, ${g.center.lat})`); if (p.sigma_m !== Math.max(NAMED_PLACE_SIGMA_M, g.sigma_m || 0, p.distance_m || 0)) bad.push(`${me}: the uncertainty is the greatest of the tuning minimum, the anchor's and the stated distance`); } }
+        else if (!p.anchor.file || !p.anchor.id) bad.push(`${me}: a structure anchor names its file and id`); else if (p.sigma_m !== Math.max(NAMED_PLACE_SIGMA_M, p.distance_m || 0)) bad.push(`${me}: the uncertainty is the greater of the tuning minimum and the stated distance`);
+        if (p.distance_m != null && !(p.distance_m > 0)) bad.push(`${me}: distance_m`);
+        wordsBad(me, p.words, bad); if (!p.identification || p.identification.length < 30) bad.push(`${me}: the identification of the words with the anchor is stated`);
+        if (p.tier !== 'plausible-procedural' || !p.register || !p.decision) bad.push(`${me}: a named place is plausible-procedural and names its register entry and decision`);
+        if (!(p.lng >= this.box.lng0 && p.lng <= this.box.lng1 && p.lat >= this.box.lat0 && p.lat <= this.box.lat1)) bad.push(`${me}: the place lies outside the loaded ground`);
+        continue;
+      }
       const c = this.dayClaims[p.claim], me = `place ${p.id}`; if (!c) { bad.push(`${me}: claim ${p.claim} is not in daypositions.json`); continue; }
       if (c.tier !== 'documented' || c.verified !== true || c.ocr_uncertain) bad.push(`${me}: claim ${p.claim} may not be used (tier ${c.tier}, verified ${c.verified})`);
       if (p.lng !== c.lng || p.lat !== c.lat || p.sigma_m !== c.sigma_m) bad.push(`${me}: the coordinates and the sigma are the claim's own (${c.lng}, ${c.lat}, ${c.sigma_m})`);
       if (!this.by.has(p.unit) || c.unit !== p.unit) bad.push(`${me}: unit ${p.unit} is not the unit of claim ${p.claim} (${c.unit})`);
-      if (p.role && !['start', 'end', 'arrow'].includes(p.role)) bad.push(`${me}: role ${p.role}`);
+      if (p.role && !['start', 'end', 'arrow', 'intermediate', 'evening', 'day'].includes(p.role)) bad.push(`${me}: role ${p.role}`);
     }
     for (const a of R.approach || []) { if (a.kind !== 'sibling' || a.modelled !== true) bad.push(`${a.id}: a road of a reconstructed unit is a modelled sibling road`); const us = new Set((R.positions || []).flatMap(e => e.units)); if (!us.has(a.unit)) bad.push(`${a.id}: ${a.unit} has no reconstructed stop`); }
+    for (const r of R.roads || []) {                                              // round 17 (DEC-RECON-ARRIVALS-2): a RECONSTRUCTED road of approach: the road a division-level statement of a report supports, for a unit whose own line of command prints none
+      const me = r.id || '(reconstructed road)', un = this.by.get(r.unit);
+      if (r.kind !== 'reconstructed' || r.modelled !== true || !ROAD_TIERS.includes(r.tier)) bad.push(`${me}: a reconstructed road is modelled, inferred or plausible-procedural`);
+      if (r.label !== RECON_LABEL) bad.push(`${me}: the product marking is "${RECON_LABEL}"`);
+      if (!r.decision || !r.register || !r.why || r.why.length < 40) bad.push(`${me}: the decision, the register entry and a why are named`);
+      wordsBad(me, r.words, bad);
+      if (!un) { bad.push(`${me}: unknown unit ${r.unit}`); continue; }
+      const road = this.gaz.resolve(r.road); if (!road || !road.line) bad.push(`${me}: road "${r.road}" is not a gazetteer line`); else { const en = this.entryOf(r); if (en.error) bad.push(`${me}: ${en.error}`); }
+      if (['corps', 'army'].includes(un.level) && !r.allow_corps_level) bad.push(`${me}: a reconstructed road is attached below the corps unless the record says why not (allow_corps_level)`);
+      const cu = this.chain(r.unit), printed = this.ap.filter(a => a.kind !== 'sibling' && a.kind !== 'conflict' && a.kind !== 'reconstructed' && this.by.has(a.unit));
+      if (cu.some(x => printed.some(a => a.unit === x))) bad.push(`${me}: a road is printed for a formation on the line of command of ${r.unit}; no road is reconstructed`);
+      if ([...cu, ...(r.leaves || [])].some(x => this.rc.some(c => (c.units || []).includes(x)))) bad.push(`${me}: a road conflict already carries ${r.unit}`);
+      if (cu.slice(1).some(x => (R.roads || []).some(o => o !== r && o.unit === x))) bad.push(`${me}: a reconstructed road is already attached above ${r.unit}`);
+      if (!(r.leaves || []).length) bad.push(`${me}: no leaf unit`); for (const l of r.leaves || []) if (!this.by.has(l) || !this.chain(l).includes(r.unit)) bad.push(`${me}: leaf ${l} is not under ${r.unit}`);
+      if (r.attached_to) {                                                           // the single-reading ATTACHMENT record (round 17): the road is the one the documented approach records of the formation the reports attach the unit to name; the loader re-reads them
+        if (!this.by.has(r.attached_to)) bad.push(`${me}: unknown formation ${r.attached_to}`);
+        else { const docs = this.roadDocs({ units: r.leaves || [r.unit] }, { from: [r.attached_to] }), rd = road && road.line ? road : null; if (!docs.length) bad.push(`${me}: no documented approach record at or below ${r.attached_to}`); for (const d of docs) if (rd && this.gaz.resolve(d.road).id !== rd.id) bad.push(`${me}: ${d.ap} (${d.unit}) names ${d.road}, not ${r.road}: the formation's records disagree`); }
+      }
+    }
     const ids = new Set(), placeIds = new Set((R.places || []).map(p => p.name));
     for (const e of R.positions || []) {
       const me = e.id; if (ids.has(me)) bad.push(`${me}: duplicate`); ids.add(me);
@@ -236,9 +274,10 @@ export class Placement {
       }
       if (!Array.isArray(e.basis) || !e.basis.length) bad.push(`${me}: a basis is required`);
       for (const b of e.basis || []) {
-        if (!['ledger_claim', 'bachelder', 'conflict'].includes(b.kind)) bad.push(`${me}: basis kind ${b.kind}`);
+        if (!['ledger_claim', 'bachelder', 'conflict', 'report_words', 'convention'].includes(b.kind)) bad.push(`${me}: basis kind ${b.kind}`);
         if (b.kind === 'ledger_claim' && (!b.claim || !b.phrase || b.phrase.trim().split(/\s+/).length > 15 || !b.report || !b.page)) bad.push(`${me}: a ledger basis names the claim, the report, the page and a phrase of at most 15 words`);
         if (b.kind === 'bachelder' && !this.dayClaims[b.claim]) bad.push(`${me}: basis claim ${b.claim} is not in daypositions.json`);
+        if (b.kind === 'report_words') wordsBad(me, [b], bad);
       }
       if (!e.note || e.note.length < 40) bad.push(`${me}: a note is required`);
     }
@@ -269,6 +308,7 @@ export class Placement {
     };
     for (const e of this.ap) {
       if (e.kind === 'sibling') { bad.push(...this.validateSibling(e)); continue; }
+      if (e.kind === 'reconstructed') continue;                                          // checked with the reconstructions (validateRecon)
       if (e.kind === 'conflict') continue;                                             // checked with its conflict (validateRoadConflicts)
       if (e.claim) { bad.push(...this.validateClaimEntry(e, 'approach')); continue; }
       if (!this.by.has(e.unit)) bad.push(`${e.id}: unknown unit ${e.unit}`);
@@ -565,6 +605,7 @@ export function planTracks({ leaves, placement, gaz, box, unitById, dayPos = nul
   // place that no source gives it ("what has no place cannot be drawn on the map without inventing one"); it stays an open gap, with the road conflict named
   for (const L of leaves) {
     const plan = plans.get(L.id), info = plan && plan.status === 'edge_only' ? placement.approachInfo(L.id) : null; if (!info || info.e.kind !== 'conflict') continue;
+    if ((placement.rcBy.get(info.e.conflict) || {}).edge_only_ok === true) continue;               // round 17 (DEC-RECON-ARRIVALS-2): a RECONSTRUCTED conflict (readings that rest on the words of reports) states that its units are shown at the edge of the ground on the chosen reading's road: the place is a marked gap, not a coordinate
     plans.set(L.id, { unit: L.id, status: 'unresolved', reason: `a road of approach is carried as a conflict of sources (${info.e.conflict}), but the record gives this unit no place on the loaded ground that it can reach: nothing is drawn where no place exists`, approach: info.e.id, stops: [], road_conflict: info.e.conflict, no_place: true });
   }
   // departures: from where the unit last stood, along the named road to the place where it leaves the loaded ground. A unit with no stop and no entry into the ground just ends (it never was on the ground).

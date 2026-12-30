@@ -9,6 +9,7 @@ WEAK_PATTERNS = [
     (r'^CWT', 'forum (CivilWarTalk)'), (r'^WHB', 'blog (Women History Blog, flagged unreliable by the PDF)'),
     (r'^GC-COMP$', 'blog (Gettysburg Compiler student post)'),
     (r'^SS-', 'Stone Sentinels'), (r'^SStone-', 'Stone Sentinels'),
+    (r'^ECW-', 'blog (Emerging Civil War; the kit source table classes it a blog)'),   # DEC-STRUCT-WEAK-1
 ]
 
 def weak_kind(key):

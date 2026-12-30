@@ -692,7 +692,7 @@ class RealData(unittest.TestCase):
 
     def test_the_real_layer_is_checked_unit_by_unit(self):
         ids = {i['id'].split('/')[2] for i in self.rec['items'] if i['check'] == 'Q01.5'}
-        self.assertEqual(len(ids), 726)
+        self.assertEqual(len(ids), 740)      # DEC-RECON-ROSTER-1: 726 + 14 units merged into the roster
         self.assertEqual(len([i for i in self.rec['items'] if i['check'] == 'Q01.2']) >= 726, True)
 
     def test_without_the_verified_table_the_gate_is_incomplete_and_nothing_is_a_table_pass(self):

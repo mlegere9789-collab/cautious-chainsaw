@@ -1,9 +1,9 @@
 {
 "_doc": "Crosswalk of the history units to the kit specifications. kit: the kit unit id whose spec the unit’s figures use, or null (then the default of the unit’s army and arm, tier plausible-procedural). Never guessed: aliases carry their evidence.",
 "counts": {
-"alias": 76,
+"alias": 24,
 "brigade": 118,
-"default": 235,
+"default": 246,
 "kit_presence": 92,
 "name": 47,
 "rule": 42
@@ -64,25 +64,10 @@
 "how": "brigade",
 "note": "the record of its brigade cs-1c-hood-benning"
 },
-"cs-1c-hood-henry-branchnc": {
-"kit": "CS.ART.Branch_NC",
-"how": "alias",
-"note": "the kit record CS.ART.Branch_NC (Branch NC battery, parent cs-1c-hood-henry) and the unit record U-cs-1c-hood-resart-0001 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-1c-hood-henry-germansc": {
-"kit": "CS.ART.Charleston_German_SC",
-"how": "alias",
-"note": "the kit record CS.ART.Charleston_German_SC (Charleston German SC battery, parent cs-1c-hood-henry) and the unit record U-cs-1c-hood-resart-0002 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-1c-hood-henry-palmettosc": {
-"kit": "CS.ART.Palmetto_SC",
-"how": "alias",
-"note": "the kit record CS.ART.Palmetto_SC (Palmetto SC battery, parent cs-1c-hood-henry) and the unit record U-cs-1c-hood-resart-0003 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-1c-hood-henry-rowannc": {
-"kit": "CS.ART.Rowan_NC",
-"how": "alias",
-"note": "the kit record CS.ART.Rowan_NC (Rowan NC battery, parent cs-1c-hood-henry) and the unit record U-cs-1c-hood-resart-0004 of the group file say the same battery or regiment: the same printed name and the same parent"
+"cs-1c-hood-henry": {
+"kit": null,
+"how": "default",
+"note": "no kit battery of that name"
 },
 "cs-1c-hood-law-15al": {
 "kit": "CS.LAW",
@@ -149,25 +134,10 @@
 "how": "brigade",
 "note": "the record of its brigade cs-1c-mclaws-barksdale"
 },
-"cs-1c-mclaws-cabell-1ncarta": {
-"kit": "CS.ART.1st_NC_A",
-"how": "alias",
-"note": "the kit record CS.ART.1st_NC_A (1st NC A battery, parent cs-1c-mclaws-cabell) and the unit record U-cs-1c-mclaws-0001 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-1c-mclaws-cabell-1richmondhowitzers": {
-"kit": "CS.ART.1st_Richmond_Howitzers",
-"how": "alias",
-"note": "the kit record CS.ART.1st_Richmond_Howitzers (1st Richmond Howitzers, parent cs-1c-mclaws-cabell) and the unit record U-cs-1c-mclaws-0003 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-1c-mclaws-cabell-pulaskiga": {
-"kit": "CS.ART.Pulaski_GA",
-"how": "alias",
-"note": "the kit record CS.ART.Pulaski_GA (Pulaski GA battery, parent cs-1c-mclaws-cabell) and the unit record U-cs-1c-mclaws-0002 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-1c-mclaws-cabell-troupga": {
-"kit": "CS.ART.Troup_GA",
-"how": "alias",
-"note": "the kit record CS.ART.Troup_GA (Troup GA battery, parent cs-1c-mclaws-cabell) and the unit record U-cs-1c-mclaws-0004 of the group file say the same battery or regiment: the same printed name and the same parent"
+"cs-1c-mclaws-cabell": {
+"kit": null,
+"how": "default",
+"note": "no kit battery of that name"
 },
 "cs-1c-mclaws-kershaw-15sc": {
 "kit": "CS.KERSHAW",
@@ -274,25 +244,10 @@
 "how": "brigade",
 "note": "the record of its brigade cs-1c-pickett-armistead"
 },
-"cs-1c-pickett-dearing-blount": {
-"kit": "CS.ART.Blount_s",
-"how": "alias",
-"note": "the kit record CS.ART.Blount_s (Blount's battery, parent cs-1c-pickett-dearing) and the unit record U-cs-1c-pickett-0004 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-1c-pickett-dearing-fauquier": {
-"kit": "CS.ART.Fauquier",
-"how": "alias",
-"note": "the kit record CS.ART.Fauquier (Fauquier battery, parent cs-1c-pickett-dearing) and the unit record U-cs-1c-pickett-0001 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-1c-pickett-dearing-hampden": {
-"kit": "CS.ART.Hampden",
-"how": "alias",
-"note": "the kit record CS.ART.Hampden (Hampden battery, parent cs-1c-pickett-dearing) and the unit record U-cs-1c-pickett-0002 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-1c-pickett-dearing-richmondfayette": {
-"kit": "CS.ART.Richmond_Fayette",
-"how": "alias",
-"note": "the kit record CS.ART.Richmond_Fayette (Richmond Fayette battery, parent cs-1c-pickett-dearing) and the unit record U-cs-1c-pickett-0003 of the group file say the same battery or regiment: the same printed name and the same parent"
+"cs-1c-pickett-dearing": {
+"kit": null,
+"how": "default",
+"note": "no kit battery of that name"
 },
 "cs-1c-pickett-garnett-18va": {
 "kit": "CS.GARNETT",
@@ -374,25 +329,10 @@
 "how": "default",
 "note": "no kit battery of that name"
 },
-"cs-1c-res-art-washington-1co": {
-"kit": "CS.ART.Squires",
-"how": "alias",
-"note": "the kit record CS.ART.Squires (Squires battery, parent cs-1c-res-art-washington) and the unit record U-cs-1c-hood-resart-0005 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-1c-res-art-washington-2co": {
-"kit": "CS.ART.Richardson",
-"how": "alias",
-"note": "the kit record CS.ART.Richardson (Richardson battery, parent cs-1c-res-art-washington) and the unit record U-cs-1c-hood-resart-0006 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-1c-res-art-washington-3co": {
-"kit": "CS.ART.Miller",
-"how": "alias",
-"note": "the kit record CS.ART.Miller (Miller battery, parent cs-1c-res-art-washington) and the unit record U-cs-1c-hood-resart-0007 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-1c-res-art-washington-4co": {
-"kit": "CS.ART.Norcom",
-"how": "alias",
-"note": "the kit record CS.ART.Norcom (Norcom battery, parent cs-1c-res-art-washington) and the unit record U-cs-1c-hood-resart-0008 of the group file say the same battery or regiment: the same printed name and the same parent"
+"cs-1c-res-art-washington": {
+"kit": null,
+"how": "default",
+"note": "no kit battery of that name"
 },
 "cs-2c-early-35vacavalrybn": {
 "kit": "CS.CAV.35VABN",
@@ -489,25 +429,10 @@
 "how": "default",
 "note": "no kit record for this unit or its brigade"
 },
-"cs-2c-johnson-andrews-1mdbattery": {
-"kit": "CS.ART.1st_Md",
-"how": "alias",
-"note": "the kit record CS.ART.1st_Md (1st Md battery, parent cs-2c-johnson-andrews) and the unit record U-cs-2c-johnson-0001 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-2c-johnson-andrews-alleghany": {
-"kit": "CS.ART.Alleghany",
-"how": "alias",
-"note": "the kit record CS.ART.Alleghany (Alleghany battery, parent cs-2c-johnson-andrews) and the unit record U-cs-2c-johnson-0002 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-2c-johnson-andrews-chesapeake": {
-"kit": "CS.ART.Chesapeake",
-"how": "alias",
-"note": "the kit record CS.ART.Chesapeake (Chesapeake battery, parent cs-2c-johnson-andrews) and the unit record U-cs-2c-johnson-0003 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-2c-johnson-andrews-lee": {
-"kit": "CS.ART.Lee",
-"how": "alias",
-"note": "the kit record CS.ART.Lee (Lee battery, parent cs-2c-johnson-andrews) and the unit record U-cs-2c-johnson-0004 of the group file say the same battery or regiment: the same printed name and the same parent"
+"cs-2c-johnson-andrews": {
+"kit": null,
+"how": "default",
+"note": "no kit battery of that name"
 },
 "cs-2c-johnson-jones-21va": {
 "kit": null,
@@ -629,30 +554,10 @@
 "how": "default",
 "note": "no kit battery of that name"
 },
-"cs-2c-rodes-blackford": {
-"kit": "CS.5ALBN",
-"how": "alias",
-"note": "the kit record CS.5ALBN (5th Alabama Battalion (Blackford's sharpshooters)) is the unit of the unit record U-cs-2c-rodes-resart-0014: Blackford's corps of sharpshooters of Rodes' division (R527); the roster's 5th Alabama Battalion of Archer's brigade is another unit"
-},
-"cs-2c-rodes-carter-jeffdavisal": {
-"kit": "CS.ART.Jefferson_Davis_AL",
-"how": "alias",
-"note": "the kit record CS.ART.Jefferson_Davis_AL (Jefferson Davis AL battery, parent cs-2c-rodes-carter) and the unit record U-cs-2c-rodes-resart-0001 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-2c-rodes-carter-kingwilliam": {
-"kit": "CS.ART.King_William",
-"how": "alias",
-"note": "the kit record CS.ART.King_William (King William battery, parent cs-2c-rodes-carter) and the unit record U-cs-2c-rodes-resart-0002 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-2c-rodes-carter-morris": {
-"kit": "CS.ART.Morris",
-"how": "alias",
-"note": "the kit record CS.ART.Morris (Morris battery, parent cs-2c-rodes-carter) and the unit record U-cs-2c-rodes-resart-0003 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-2c-rodes-carter-orange": {
-"kit": "CS.ART.Orange",
-"how": "alias",
-"note": "the kit record CS.ART.Orange (Orange battery, parent cs-2c-rodes-carter) and the unit record U-cs-2c-rodes-resart-0004 of the group file say the same battery or regiment: the same printed name and the same parent"
+"cs-2c-rodes-carter": {
+"kit": null,
+"how": "default",
+"note": "no kit battery of that name"
 },
 "cs-2c-rodes-daniel-2ncbn": {
 "kit": "CS.DANIEL",
@@ -939,25 +844,10 @@
 "how": "brigade",
 "note": "the record of its brigade cs-3c-heth-davis"
 },
-"cs-3c-heth-garnett-donaldsonville": {
-"kit": "CS.ART.Donaldsonville",
-"how": "alias",
-"note": "the kit record CS.ART.Donaldsonville (Donaldsonville battery, parent cs-3c-heth-garnett) and the unit record U-cs-3c-heth-0001 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-3c-heth-garnett-huger": {
-"kit": "CS.ART.Huger",
-"how": "alias",
-"note": "the kit record CS.ART.Huger (Huger battery, parent cs-3c-heth-garnett) and the unit record U-cs-3c-heth-0002 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-3c-heth-garnett-lewis": {
-"kit": "CS.ART.Lewis",
-"how": "alias",
-"note": "the kit record CS.ART.Lewis (Lewis battery, parent cs-3c-heth-garnett) and the unit record U-cs-3c-heth-0003 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-3c-heth-garnett-norfolkblues": {
-"kit": "CS.ART.Norfolk_Blues",
-"how": "alias",
-"note": "the kit record CS.ART.Norfolk_Blues (Norfolk Blues battery, parent cs-3c-heth-garnett) and the unit record U-cs-3c-heth-0004 of the group file say the same battery or regiment: the same printed name and the same parent"
+"cs-3c-heth-garnett": {
+"kit": null,
+"how": "default",
+"note": "no kit battery of that name"
 },
 "cs-3c-heth-pettigrew-11nc": {
 "kit": "CS.PETTIGREW",
@@ -1079,50 +969,15 @@
 "how": "default",
 "note": "no kit record for this unit or its brigade"
 },
-"cs-3c-res-art-mcintosh-2rockbridge": {
-"kit": "CS.ART.2nd_Rockbridge",
-"how": "alias",
-"note": "the kit record CS.ART.2nd_Rockbridge (2nd Rockbridge battery, parent cs-3c-res-art-mcintosh) and the unit record U-cs-3c-pender-resart-0007 of the group file say the same battery or regiment: the same printed name and the same parent"
+"cs-3c-res-art-mcintosh": {
+"kit": null,
+"how": "default",
+"note": "no kit battery of that name"
 },
-"cs-3c-res-art-mcintosh-danville": {
-"kit": "CS.ART.Danville",
-"how": "alias",
-"note": "the kit record CS.ART.Danville (Danville battery, parent cs-3c-res-art-mcintosh) and the unit record U-cs-3c-pender-resart-0005 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-3c-res-art-mcintosh-hardawayal": {
-"kit": "CS.ART.HURT",
-"how": "alias",
-"note": "the kit record CS.ART.HURT (Hardaway AL battery, parent cs-3c-res-art-mcintosh) and the unit record U-cs-3c-pender-resart-0006 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-3c-res-art-mcintosh-johnson": {
-"kit": "CS.ART.Johnson_s",
-"how": "alias",
-"note": "the kit record CS.ART.Johnson_s (Johnson's battery, parent cs-3c-res-art-mcintosh) and the unit record U-cs-3c-pender-resart-0008 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-3c-res-art-pegram-crenshaw": {
-"kit": "CS.ART.Crenshaw",
-"how": "alias",
-"note": "the kit record CS.ART.Crenshaw (Crenshaw battery, parent cs-3c-res-art-pegram) and the unit record U-cs-3c-pender-resart-0009 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-3c-res-art-pegram-fredericksburg": {
-"kit": "CS.ART.Fredericksburg",
-"how": "alias",
-"note": "the kit record CS.ART.Fredericksburg (Fredericksburg battery, parent cs-3c-res-art-pegram) and the unit record U-cs-3c-pender-resart-0010 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-3c-res-art-pegram-letcher": {
-"kit": "CS.ART.Letcher",
-"how": "alias",
-"note": "the kit record CS.ART.Letcher (Letcher battery, parent cs-3c-res-art-pegram) and the unit record U-cs-3c-pender-resart-0011 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-3c-res-art-pegram-peedeesc": {
-"kit": "CS.ART.Pee_Dee",
-"how": "alias",
-"note": "the kit record CS.ART.Pee_Dee (Pee Dee battery, parent cs-3c-res-art-pegram) and the unit record U-cs-3c-pender-resart-0012 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-3c-res-art-pegram-purcell": {
-"kit": "CS.ART.Purcell",
-"how": "alias",
-"note": "the kit record CS.ART.Purcell (Purcell battery, parent cs-3c-res-art-pegram) and the unit record U-cs-3c-pender-resart-0013 of the group file say the same battery or regiment: the same printed name and the same parent"
+"cs-3c-res-art-pegram": {
+"kit": null,
+"how": "default",
+"note": "no kit battery of that name"
 },
 "cs-44nc-hanover-junction": {
 "kit": null,
@@ -1224,35 +1079,10 @@
 "how": "alias",
 "note": "Phillips Legion"
 },
-"cs-cav-horse-art-breathed": {
-"kit": "CS.ART.Breathed",
-"how": "alias",
-"note": "the kit record CS.ART.Breathed (Breathed battery, parent cs-cav-horse-art) and the unit record U-cs-cav-hq-0001 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-cav-horse-art-chew": {
-"kit": "CS.ART.Chew",
-"how": "alias",
-"note": "the kit record CS.ART.Chew (Chew battery, parent cs-cav-horse-art) and the unit record U-cs-cav-hq-0002 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-cav-horse-art-griffin": {
-"kit": "CS.ART.Griffin",
-"how": "alias",
-"note": "the kit record CS.ART.Griffin (Griffin battery, parent cs-cav-horse-art) and the unit record U-cs-cav-hq-0003 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-cav-horse-art-hart": {
-"kit": "CS.ART.Hart",
-"how": "alias",
-"note": "the kit record CS.ART.Hart (Hart battery, parent cs-cav-horse-art) and the unit record U-cs-cav-hq-0004 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-cav-horse-art-mcgregor": {
-"kit": "CS.ART.McGregor",
-"how": "alias",
-"note": "the kit record CS.ART.McGregor (McGregor battery, parent cs-cav-horse-art) and the unit record U-cs-cav-hq-0005 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"cs-cav-horse-art-moorman": {
-"kit": "CS.ART.Moorman",
-"how": "alias",
-"note": "the kit record CS.ART.Moorman (Moorman battery, parent cs-cav-horse-art) and the unit record U-cs-cav-hq-0006 of the group file say the same battery or regiment: the same printed name and the same parent"
+"cs-cav-horse-art": {
+"kit": null,
+"how": "default",
+"note": "no kit battery of that name"
 },
 "cs-cav-imboden-18va": {
 "kit": "CS.CAV.18VA",
@@ -3019,45 +2849,10 @@
 "how": "rule",
 "note": "suffix of the history id"
 },
-"us-cav-art-1useg": {
-"kit": "US.ART.1st_US_E_G",
-"how": "alias",
-"note": "the kit record US.ART.1st_US_E_G (1st US E & G, parent us-cav-art) and the unit record U-us-cav-2d-3d-art-0012 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"us-cav-art-1usk": {
-"kit": "US.ART.1st_US_K",
-"how": "alias",
-"note": "the kit record US.ART.1st_US_K (1st US K, parent us-cav-art) and the unit record U-us-cav-2d-3d-art-0013 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"us-cav-art-2usa": {
-"kit": "US.ART.2nd_US_A",
-"how": "alias",
-"note": "the kit record US.ART.2nd_US_A (2nd US A, parent us-cav-art) and the unit record U-us-cav-2d-3d-art-0014 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"us-cav-art-2usbl": {
-"kit": "US.ART.2nd_US_B_L",
-"how": "alias",
-"note": "the kit record US.ART.2nd_US_B_L (2nd US B & L, parent us-cav-art) and the unit record U-us-cav-2d-3d-art-0009 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"us-cav-art-2usm": {
-"kit": "US.ART.2nd_US_M",
-"how": "alias",
-"note": "the kit record US.ART.2nd_US_M (2nd US M, parent us-cav-art) and the unit record U-us-cav-2d-3d-art-0010 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"us-cav-art-4use": {
-"kit": "US.ART.4th_US_E",
-"how": "alias",
-"note": "the kit record US.ART.4th_US_E (4th US E, parent us-cav-art) and the unit record U-us-cav-2d-3d-art-0011 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"us-cav-art-6ny": {
-"kit": "US.ART.6th_NY",
-"how": "alias",
-"note": "the kit record US.ART.6th_NY (6th NY, parent us-cav-art) and the unit record U-us-cav-2d-3d-art-0008 of the group file say the same battery or regiment: the same printed name and the same parent"
-},
-"us-cav-art-9mi": {
-"kit": "US.ART.9th_Mich",
-"how": "alias",
-"note": "the kit record US.ART.9th_Mich (9th Mich., parent us-cav-art) and the unit record U-us-cav-2d-3d-art-0007 of the group file say the same battery or regiment: the same printed name and the same parent"
+"us-cav-art": {
+"kit": null,
+"how": "default",
+"note": "no kit battery of that name"
 }
 }
 }

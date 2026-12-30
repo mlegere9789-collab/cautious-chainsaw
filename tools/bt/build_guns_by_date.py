@@ -23,11 +23,12 @@ FIRING = ('present', 'engaged')
 def entry(g):
     return dict({'as_of': g.get('as_of'), 'state': g.get('state'), 'scope': g.get('scope'), 'total': g.get('total'), 'tier': g.get('tier'),
                  'evidence_ids': list(g.get('evidence_ids') or []), 'cite': g.get('cite')},
-                **({'shared_with': list(g['shared_with'])} if g.get('shared_with') else {}))        # a line of a consolidated entry (Ricketts' F and G) is the entry's figure, not the unit's own
+                **({'shared_with': list(g['shared_with'])} if g.get('shared_with') else {}),
+                **{k: True for k in ('outside_scene', 'part_of_total') if g.get(k)})        # DEC-RECON-Q14-2: a line placed outside the scene's dates, or printed as a part of another figure, keeps its flag        # a line of a consolidated entry (Ricketts' F and G) is the entry's figure, not the unit's own
 
 
 def varies(row):
-    lines = [g for g in (row.get('guns') or []) if g.get('total') is not None]
+    lines = [g for g in (row.get('guns') or []) if g.get('total') is not None and not g.get('outside_scene') and not g.get('part_of_total')]
     totals = {g['total'] for g in lines if g.get('state') in FIRING}
     other = any(g.get('state') not in FIRING for g in lines)
     return row.get('status') == 'conflict' or len(totals) > 1 or other

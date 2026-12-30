@@ -92,7 +92,8 @@ export async function loadConflicts() {
   applyDelegatedDefaults(out, defaults);          // the 47 delegated defaults (data/conflict-defaults.json); every other value stays selectable
   // the conflicts about the road of approach of a unit (round 16, data/placement-claims.json `road_conflicts`): the starting view is a delegated choice, every other road is selectable (scenario-defaults.mjs roadConflictsToConflicts)
   const pcl = await getJSON(URLS.data + 'placement-claims.json').catch(() => null);
-  out.push(...roadConflictsToConflicts((pcl && pcl.road_conflicts) || []));
+  const rcn = await getJSON(URLS.data + 'reconstructions.json').catch(() => null);        // round 17 (DEC-RECON-ARRIVALS-2): the road conflicts of the reconstructed roads (reconstructions.json `road_conflicts`): the same mechanism, readings that rest on the words of reports
+  out.push(...roadConflictsToConflicts([...((pcl && pcl.road_conflicts) || []), ...((rcn && rcn.road_conflicts) || [])]));
   return out;
 }
 // the scenario the theatre opens on: every conflict on its delegated default (the plan's values when the defaults file is not there)

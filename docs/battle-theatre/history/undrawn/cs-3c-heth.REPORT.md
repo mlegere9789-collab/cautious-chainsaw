@@ -16,7 +16,7 @@ The checker's `--complete` list for the group: 18 of 18 units and 72 of 76 items
 
 ## 3. What the roster merge took from this file
 
-Merged into the order-of-battle tree by `tools/bt/roster_merge.py` and `tools/bt/build_arrivals.py` (kit-links.json): `cs-3c-heth-garnett-donaldsonville` (kit record CS.ART.Donaldsonville), `cs-3c-heth-garnett-huger` (kit record CS.ART.Huger), `cs-3c-heth-garnett-lewis` (kit record CS.ART.Lewis), `cs-3c-heth-garnett-norfolkblues` (kit record CS.ART.Norfolk_Blues).
+Confirmed by the unit records above and **held back** (kit-links.json `deferred`): `cs-3c-heth-garnett-donaldsonville`, `cs-3c-heth-garnett-huger`, `cs-3c-heth-garnett-lewis`, `cs-3c-heth-garnett-norfolkblues`. Reason: the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries.
 
 ## 4. Owed (nothing is dropped)
 
