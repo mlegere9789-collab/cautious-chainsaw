@@ -666,3 +666,5 @@ Audit (FIDELITY_AUDIT_E*.md/jsonl, 48 claims read in full): documented sample 22
 - Checker --strict and check_governance fail on baseline in this sandbox (held tmp texts absent); touched ids show no new errors.
 
 - DEC-RECON-STRENGTHS-1 (2026-12-30, reconstruction lane): 296 leaf-unit strengths reconstructed by `tools/bt/oob_reconstruct.py` (plausible-procedural, EG-RECON-STR-1; 3 aggregate proxies inferred, EG-RECON-STR-2; 21 left open, EG-RECON-STR-3), every conflict set carries one choice per alternative, Q01 PASS 3002 to 3005 and FAIL 292 to 289, the table-gap items stay BLOCKED-INPUT by the gate's own rule; Q20 unchanged (141) with the officer obstacle recorded in EG-CAV-09. Search log: register/search_logs/EG-RECON-STR-1.json.
+
+- DEC-RECON-OPEN-1 (2026-12-30): cs-rodes:0044 now declarable (kinds notename and mark of DEC-OCR-NAME, 5 tests); the 5 NPS lines re-anchored (cs-pickett:0144/0150/0151/0173, cs-hood:0208); R16-5 registered as EG-RECON-R16-5-1 (specified, NOT built: rule 2 of reconstructions.json and the roads); Q05.5 entries EG-Q055-{LIMBER,CAISSON,WAGON-FORGE,GUN-PIECE} with dated logs (gate and Q05_5_ENTRIES untouched).

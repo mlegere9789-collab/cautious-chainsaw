@@ -21,6 +21,8 @@ and the rules are these (code IMAGE_READ; none can be waived):
 DEC-OCR-NAME extends the same mechanism to NAME tokens and to spelled numbers, with the same safeguards. A change may carry `"kind"`: absent or "digit" (the rule above), "name", or "numberword":
   kind "name"        the printed side is made of name tokens (a capitalized word, an initial, a rank word) and each of them is a token the line itself states: a word of value.name, value.rank / rank_printed,
                      value.company, or a designation word (a state, an arm, 'Regiment', 'Legion', 'Battery' ...), so the scan can restore a damaged name but cannot introduce one the value does not carry;
+  kind "notename"    (DEC-OCR-NAME-NOTE) one damaged name token -> one printed name token that is a whole word of the line's own note (near-miss ratio >= 0.75, same punctuation): 'Cliristie.' -> 'Christie.';
+  kind "mark"        (DEC-OCR-NAME-NOTE) a garbled footnote mark -> one dagger or double dagger with punctuation only, the line's note naming 'dagger': ': :j:' -> ':\u2021';
   kind "numberword"  the printed side is made of number words ('seventy-five', 'three hundred', 'twenty-first'); the figure that the words spell is read by NUMBERS against the value, as for any spelled quote.
   Limits for a quote with name or number-word changes: at most 8 changes, and at least 1 token of the quote that stands unchanged in the text layer at the stated offset (the line stays anchored in the text it quotes).
   A word that is neither a name nor a number word (e.g. 'dvity' for 'duty') still cannot be changed: cut the quote short of it, or keep the text layer's own words.
@@ -39,7 +41,9 @@ MIN_DPI = 300
 _PUNCT = ".,;:()[]'\"!?"
 _PRINTED_TOKEN = re.compile(r'^\d+(?:,\d{3})*(?:\.\d+)?(?:st|nd|rd|th|d)?(?:-(?:inch|pounder|pdr))?$', re.I)
 KEYS = {'pdf_page', 'dpi', 'pdf', 'pdf_sha256', 'crop', 'ocr_reading', 'printed_reading', 'changes'}
-CHANGE_KINDS = ('digit', 'name', 'numberword')
+CHANGE_KINDS = ('digit', 'name', 'numberword', 'notename', 'mark')
+FOOTNOTE_MARKS = {'\u2020': 'dagger', '\u2021': 'dagger'}
+NOTENAME_MIN_RATIO = 0.75
 MAX_NAME_CHANGES = 8
 MIN_UNCHANGED = 1
 _NAME_TOKEN = re.compile(r"^(?:[A-Z]|[A-Z][A-Za-z'\u2019\-]*[a-z][A-Za-z'\u2019\-]*)$")
@@ -106,6 +110,36 @@ def change_name_ok(a, b, pool):
     if bt and all(name_token_ok(t, pool) or printed_token_ok(t) for t in bt):
         return True
     return len(at) == len(bt) and all(name_token_ok(y, pool) or printed_token_ok(y) or punct_only(x, y) for x, y in zip(at, bt))
+
+
+def _note_words(o):
+    n = o.get('note')
+    return {w.lower().strip("'") for w in _words(n)} if isinstance(n, str) else set()
+
+
+def change_notename_ok(a, b, o):
+    """DEC-OCR-NAME-NOTE, kind notename: ONE damaged name token becomes ONE printed name token (same case-folded letters apart from a near-miss: difflib ratio >= 0.75, e.g. Cliristie -> Christie) and the
+    printed token is a whole word of the line's own note, which says what the page prints. It adds no word the line does not already write down; the rest of DEC-OCR-NAME (crop, record, hash, 8 changes) stands."""
+    at, bt = a.split(), b.split()
+    if len(at) != 1 or len(bt) != 1:
+        return False
+    x, y = at[0].strip(_PUNCT), bt[0].strip(_PUNCT)
+    if not (x and y and len(y) > 1 and _NAME_TOKEN.match(y) and y.lower().strip("'") in _note_words(o)) or x.lower() == y.lower():
+        return False
+    if re.sub(r'\w', '', at[0]) != re.sub(r'\w', '', bt[0]):                       # the same punctuation round the word
+        return False
+    return difflib.SequenceMatcher(None, x.lower(), y.lower()).ratio() >= NOTENAME_MIN_RATIO
+
+
+def change_mark_ok(a, b, o):
+    """DEC-OCR-NAME-NOTE, kind mark: a footnote mark (dagger, double dagger) the text layer garbles ('j:' for the double dagger). The printed side holds exactly one mark character and punctuation only; the
+    OCR side holds no digit and no word longer than 3 characters; the line's note must name the mark (the word 'dagger'). Nothing else may change this way."""
+    marks = [c for c in b if c in FOOTNOTE_MARKS]
+    if len(marks) != 1 or re.sub(r'[\u2020\u2021\s.,;:]', '', b) or re.search(r'\d', a):
+        return False
+    if any(len(re.sub(r'[\W_]', '', t)) > 3 for t in a.split()):
+        return False
+    return FOOTNOTE_MARKS[marks[0]] in _note_words(o) or FOOTNOTE_MARKS[marks[0]] in (o.get('note') or '').lower()
 
 
 def numberword_token_ok(tok):
@@ -190,6 +224,12 @@ def verify(o, src, lid, off, entry=None):
             if kd == 'name':
                 if not change_name_ok(a, b, pool):
                     err.append('the change %r -> %r (kind name) is not made of name tokens (a capitalized word or an initial) that the line itself states: a word of value.name, the rank, the company, a state or a designation word' % (a, b))
+            elif kd == 'notename':
+                if not change_notename_ok(a, b, o):
+                    err.append('the change %r -> %r (kind notename) is not one near-miss name token (ratio >= %.2f) whose printed word stands in the line\'s own note' % (a, b, NOTENAME_MIN_RATIO))
+            elif kd == 'mark':
+                if not change_mark_ok(a, b, o):
+                    err.append('the change %r -> %r (kind mark) is not one footnote mark (dagger, double dagger) with punctuation only, named in the line\'s note' % (a, b))
             elif kd == 'numberword':
                 if not change_numberword_ok(a, b):
                     err.append('the change %r -> %r (kind numberword) is not made of number words (seventy-five, three hundred, twenty-first)' % (a, b))
