@@ -81,7 +81,7 @@ function shareRecord(rec, members, id, hi, lo) {
   const one = rec.guns.length === 1 ? [{ ...rec.guns[0], count: sh(rec.guns[0].count) }] : [];                 // a single named type keeps its type at the member's count; several types cannot be divided without a choice: the type stays open
   const what = `${rec.guns_printed} (${hi === lo ? hi : `${lo} to ${hi}`} for the entry)`;
   return { ...rec, composition: null, total: sh(hi), range: [sh(lo), sh(hi)], guns: one, type_open: !one.length, tier: 'plausible-procedural', ...(schedule ? { schedule } : {}),
-    shared_entry: { members, entry_total: hi, entry_range: [lo, hi], entry_tier: 'documented', share: sh(hi), split: 'even, the remainder to the first member (order of the unit ids)', split_tier: 'plausible-procedural',
+    shared_entry: { members, entry_total: hi, entry_range: [lo, hi], entry_tier: rec.count_tier, share: sh(hi), split: 'even, the remainder to the first member (order of the unit ids)', split_tier: 'plausible-procedural',
       basis: `the report prints ${what} ONCE for the consolidated battery of ${members.join(' and ')} (the evidence holds the line once for each); the members together draw the entry's figure, never a copy each. How the guns divide between the members is not stated in the record: this member's share of it is a plausible-procedural split, marked as such` },
     basis: `${rec.basis}. One figure for ${members.length} roster units (${members.join(', ')}): ${sh(hi)} of the entry's ${hi} are drawn for this unit (an even split, plausible-procedural; the entry's figure is documented)` };
 }
@@ -110,7 +110,7 @@ export function verifiedGuns(vb, hist, kitMatched = [], gbd = null, report = nul
     const b = (vb.batteries || {})[u.id] || (u.level === 'artillery_battalion' ? (vb.formations || {})[u.id] : null);       // a battalion of the roster that has no batteries of its own is a leaf: its row is in the table's `formations` block
     const alt = b && b.status === 'conflict' && rows[u.id] ? alternativesOf(b) : null;
     const isShared = !!b && (b.guns || []).some(g => g.shared_with && g.shared_with.length), members = isShared ? sharedMembers(b, u.id).filter(m => ids.has(m)) : [u.id];
-    if (!b || (b.status !== 'verified' && !alt) || b.unverified || !Object.keys(b.range_by_date || {}).length) { if (b && rows[u.id]) skip(u.id, `the verified table gives status ${b.status}${b.unverified ? ' (unverified)' : ''} with no verified count`); continue; }
+    if (!b || (b.status !== 'verified' && b.status !== 'inferred' && !alt) || b.unverified || !Object.keys(b.range_by_date || {}).length) { if (b && rows[u.id]) skip(u.id, `the verified table gives status ${b.status}${b.unverified ? ' (unverified)' : ''} with no verified count`); continue; }
     const pd = !alt && rows[u.id] ? presentDisagreement(b) : null;
     if (pd) {                                           // the undated present figure and a dated battalion figure of the battle days disagree: both stay, selectable, no default; the layer draws no guns until one is selected
       rep.alternatives.push({ id: u.id, name: u.name, default: null, selectable: true, alternatives: pd.alternatives, common: [], firing_totals: pd.totals, agree_on_count: false, basis: 'an undated figure of the guns present (a count after the campaign) disagrees with a dated battalion figure of the battle days' });
@@ -136,8 +136,16 @@ export function verifiedGuns(vb, hist, kitMatched = [], gbd = null, report = nul
       if (!sched || sched.gap) { skip(u.id, sched ? sched.gap : 'no figure in the states present or engaged'); continue; }
       hi = sched.peak; lo = sched.least; scheduled = true;
     }
-    const lines = (b.guns || []).filter(f => GUN_STATES.includes(f.state) && f.tier === 'documented' && (alt || !f.alt));
-    if (!lines.length || (!alt && (b.guns || []).some(f => f.alt && GUN_STATES.includes(f.state)))) { skip(u.id, 'no documented line in the states present or engaged states the count'); continue; }
+    // THE TIER OF THE COUNT (DEC-GUNS-INFERRED-1): the count drawn is the top of the common range of the figures of the states present (or engaged), so it is as strong as the WEAKEST of those lines. All of them documented, and the row
+    // `verified` (or a conflict set): the count is documented, as before. Any of them inferred (the unit, the day or the figure is read from the page's context, not printed in the quoted words) or the row's own status `inferred`: the
+    // count is still drawn (Law cl. 3: the strongest evidence-based reconstruction, marked), but it is tier inferred end to end and never documented. The figure is the one the report prints; no number is added or chosen.
+    const fireAll = (b.guns || []).filter(f => GUN_STATES.includes(f.state) && (alt || !f.alt)), contrib = fireAll.filter(f => !hasP || f.state === 'present');
+    // documented where the DOCUMENTED figures alone give the count drawn (an inferred line that agrees adds nothing and takes nothing away); inferred where the count depends on an inferred figure (the documented figures alone state another count, or none)
+    const docBy = {}; for (const f of contrib) if (f.tier === 'documented' && Number.isInteger(f.total)) { const k = f.as_of || 'undated', r = docBy[k] || (docBy[k] = [f.total, f.total]); r[0] = Math.min(r[0], f.total); r[1] = Math.max(r[1], f.total); }
+    const dRanges = Object.values(docBy), docHi = dRanges.length ? Math.min(...dRanges.map(r => r[1])) : null, docLo = dRanges.length ? Math.max(...dRanges.map(r => r[0])) : null;
+    const countTier = (b.status === 'verified' || alt) && (scheduled ? sched.tier === 'documented' : dRanges.length && docLo <= docHi && docHi === hi) ? 'documented' : 'inferred';
+    const lines = countTier === 'documented' ? fireAll.filter(f => f.tier === 'documented') : fireAll.filter(f => Number.isInteger(f.total));
+    if (!lines.length || (!alt && (b.guns || []).some(f => f.alt && GUN_STATES.includes(f.state)))) { skip(u.id, 'no line in the states present or engaged states the count'); continue; }
     if (scheduled && !lines.some(f => f.total === hi)) { skip(u.id, `the peak count ${hi} of the schedule is stated by no documented line`); continue; }
     const last = [...lines].reverse().find(f => f.total === hi) || lines[lines.length - 1];          // the latest documented line that states the count drawn: its pieces name the types
     const cand = [...new Set((b.guns || []).flatMap(f => (f.pieces || []).flatMap(p => p.type_candidates || [])))].sort();
@@ -146,18 +154,22 @@ export function verifiedGuns(vb, hist, kitMatched = [], gbd = null, report = nul
       const k = kitBy.get(u.id);                       // the kit's stated types stand where the verified figures allow them and agree with the count; otherwise the type stays open
       guns = k && k.total === hi && k.guns.length && k.guns.every(g => g.type_id && cand.includes(g.type_id) && Number.isInteger(g.count)) ? k.guns.map(g => ({ ...g })) : [];
     }
+    const inferredIds = countTier === 'inferred' ? [...new Set(contrib.filter(f => f.tier !== 'documented').flatMap(f => f.evidence_ids || []))] : [];
+    if (countTier === 'inferred' && !contrib.some(f => { const sp = f.as_of && spanOf(f.as_of); return !f.as_of || (sp && sp.from <= BATTLE_DAYS[1] && sp.to >= BATTLE_DAYS[0]); })) { skip(u.id, `the inferred figures are all dated outside 1 to 3 July (${contrib.map(f => f.as_of).join(', ')}): no count of the battle days, nothing is drawn`); continue; }
     const pieces = last.pieces, schedule = sched && !sched.gap && sched.steps.length ? { steps: sched.steps, transitions: sched.transitions, peak: sched.peak, least: sched.least, documented_days: sched.documented_days, tier: sched.tier,
       held_basis: 'between two documented days the count is held unchanged (inferred); before the first documented day the first count holds' } : null;
     if (sched && !sched.gap) rep.scheduled.push({ id: u.id, name: u.name, steps: sched.steps.map(s => [s.from_day, s.count]), transitions: sched.transitions.length, per_date: scheduled });
     else if (rows[u.id] && !alt) (rep.single_count = rep.single_count || []).push({ id: u.id, name: u.name, count: hi, reason: `kit/guns_by_date.json lists the battery, but its present figures agree on one count (${hi}) once the guns engaged are read as a part of the guns present${sched && sched.gap ? ' (the day-level schedule has no dated present figure: ' + sched.gap + ')' : ''}: it is drawn with that count for the whole battle, no schedule is needed` });
+    const basisOf = what => scheduled ? `${what} by date: the count changes on the dates of the figures (${sched.steps.map(s => `${s.count} from day ${s.from_day}`).join(', ')}; days since 1863-06-01); the most drawn at once is ${hi}`
+      : `${what}: one count (${lo === hi ? hi : `${lo} to ${hi}, the top is drawn`}) lies inside the figures of all ${used} date(s) in the states ${hasP ? 'present (the guns engaged, at least ' + floor + ', are a part of them)' : 'present or engaged'}${alt ? '; the sources conflict on the wording of the figure (' + alt.alternatives.map(a => a.id).join(', ') + ') but every alternative states this count' : ''}`;
     const rec = { history: u.id, history_name: u.name, total: hi, range: [lo, hi], guns, type_open: !guns.length, type_candidates: cand,
-      guns_printed: pieces.map(p => p.printed).join(' + '), tier: 'documented', weak_source: false, dates,
+      guns_printed: pieces.map(p => p.printed).join(' + '), tier: countTier, count_tier: countTier, ...(inferredIds.length ? { inferred_lines: inferredIds } : {}), weak_source: false, dates,
       source_keys: [...new Set(lines.map(f => (f.cite || {}).source_id).filter(Boolean))].sort(), evidence_ids: lines.map(f => f.evidence_ids[0]).filter(Boolean),
       ...(schedule ? { schedule } : {}), ...(alt ? { conflict_alternatives: { default: null, selectable: true, agree_on_count: true, alternatives: alt.alternatives } } : {}),
       ...(floor ? { engaged_floor: floor } : {}),
       composition: compositionOf(pieces, hi),
-      basis: scheduled ? `documented in the verified battery table by date: the count changes on documented dates (${sched.steps.map(s => `${s.count} from day ${s.from_day}`).join(', ')}; days since 1863-06-01); the most drawn at once is ${hi}`
-        : `documented in the verified battery table: one count (${lo === hi ? hi : `${lo} to ${hi}, the top is drawn`}) lies inside the documented figures of all ${used} date(s) in the states ${hasP ? 'present (the guns engaged, at least ' + floor + ', are a part of them)' : 'present or engaged'}${alt ? '; the sources conflict on the wording of the figure (' + alt.alternatives.map(a => a.id).join(', ') + ') but every alternative states this count' : ''}` };
+      basis: countTier === 'inferred' ? `INFERRED, not documented: ${basisOf('in the verified battery table')}. The figure is the one the report prints; the evidence line(s) ${inferredIds.join(', ') || '(the row status is inferred)'} are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen`
+        : basisOf('documented in the verified battery table') };
     out.push(members.length > 1 ? shareRecord(rec, members, u.id, hi, lo) : rec);
   }
   return out;
@@ -205,12 +217,14 @@ export function build() {
     if (hit && hit.length === 1) matched.push({ history: hit[0].id, history_name: hit[0].name, status: counted ? 'stated' : 'type_only', ...rec });
     else unmatched.push({ ...rec, reason: hit ? `${hit.length} batteries of the roster carry that name` : 'no battery of that name in history/units.json (the order of battle has no such unit or the name differs)' });
   }
+  const counts = verifiedGuns(vbDoc, [...hist, ...leafBattalions], matched, gbd, gbdRep).sort((a, b) => a.history.localeCompare(b.history));
   return {
     version: 1,
     _doc: 'Gun counts as STATED in the kit data (PDF B.6.14), keyed to the batteries of the order of battle. A battery not listed here has no stated gun count and is drawn without guns (its card says so); no default count (the 4-gun Confederate default of the PDF is a total check only) is ever applied.',
     kit_counts: { batteries_in_kit: Object.keys(ab.batteries).length, with_stated_guns: stated.length },
     matched: matched.sort((a, b) => a.history.localeCompare(b.history)), combined, unmatched,
-    verified: verifiedGuns(vbDoc, [...hist, ...leafBattalions], matched, gbd, gbdRep).sort((a, b) => a.history.localeCompare(b.history)),
+    verified: counts.filter(r => r.count_tier === 'documented'),
+    inferred: counts.filter(r => r.count_tier === 'inferred'),
     guns_by_date: gbdReport(gbd, gbdRep, units),
     expenditure: expenditureOf(),
     detachment: { crew_per_piece: 9, basis: 'the printed manuals’ detachment: gunner and Nos. 1-7, chief of caisson ninth (kit/KIT-NOTES.md section 4 item 11; drill/drill_artillery.json); the PDF’s “eight at the piece” leaves the chief of caisson with the caisson', tier: 'documented', source_keys: ['FIELDART-1863'], limbers_behind_m: [10, 15], limbers_note: 'PDF B.6.14.9 inferred 10-15 yd behind; the manual puts the limber end-of-pole 6 yd from the trail handspike when unlimbered (inferred, weak)', teams: { teams_per_gun: 2, horses_per_team: 6, drivers_per_team: 3 } },
@@ -220,11 +234,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const out = process.env.BATTERY_GUNS_OUT || path.join(BT, 'app/data/battery-guns.json'), doc = build();
   if (process.argv.includes('--check')) {            // exit 1 when the checked-in data is not what the builder gives from the kit tables
     const same = fs.existsSync(out) && fs.readFileSync(out, 'utf8') === JSON.stringify(doc, null, 1) + '\n';
-    console.log(same ? `battery-guns.json is current (${doc.verified.length} batteries adopt a verified count)` : 'battery-guns.json is stale: run node docs/battle-theatre/app/tools/build-guns.mjs');
+    console.log(same ? `battery-guns.json is current (${doc.verified.length} batteries adopt a documented count, ${doc.inferred.length} an inferred one)` : 'battery-guns.json is stale: run node docs/battle-theatre/app/tools/build-guns.mjs');
     process.exit(same ? 0 : 1);
   }
   fs.writeFileSync(out, JSON.stringify(doc, null, 1) + '\n');
-  console.log(`${doc.verified.length} batteries adopt a verified count; stated ${doc.kit_counts.with_stated_guns} of ${doc.kit_counts.batteries_in_kit} kit batteries: ${doc.matched.length} matched to one battery of the roster, ${doc.combined.length} combined entries, ${doc.unmatched.length} unmatched -> ${out}`);
+  console.log(`${doc.verified.length} batteries adopt a documented count and ${doc.inferred.length} an inferred one; stated ${doc.kit_counts.with_stated_guns} of ${doc.kit_counts.batteries_in_kit} kit batteries: ${doc.matched.length} matched to one battery of the roster, ${doc.combined.length} combined entries, ${doc.unmatched.length} unmatched -> ${out}`);
   for (const u of doc.unmatched) console.log('  unmatched:', u.kit, '|', u.reason);
   for (const c of doc.combined) console.log('  combined:', c.kit, '->', c.history.join(', ') || '(none found)');
 }
