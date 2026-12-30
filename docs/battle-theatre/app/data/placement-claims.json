@@ -6,8 +6,8 @@
   "ledger_B": {
    "included": true,
    "file": "history/positions/positions_B.jsonl",
-   "claims": 1864,
-   "sha256": "79cb30609c5dc67a636a64ccb829e08e7f8a83330a0acf3d958ebba24b688278"
+   "claims": 1866,
+   "sha256": "806406908d1f9364af60cc8581f71c77b1b7cad040957180e484747c803d6701"
   },
   "time": "a printed clock (t_iso confirmed by the words of the claim) or a printed named period (night, evening, dusk) with the labelled convention of placement.mjs",
   "conflict": "two claims of one unit at the same place at different hours within 90 minutes, or two roads of approach for one unit (or a road that differs from the PDF ledger row): neither is placed, both are listed; two different places are a march, judged by the reachability check",
@@ -23,8 +23,8 @@
   "B": {
    "included": true,
    "file": "history/positions/positions_B.jsonl",
-   "claims": 1864,
-   "sha256": "79cb30609c5dc67a636a64ccb829e08e7f8a83330a0acf3d958ebba24b688278"
+   "claims": 1866,
+   "sha256": "806406908d1f9364af60cc8581f71c77b1b7cad040957180e484747c803d6701"
   },
   "C": {
    "included": true,
@@ -41,8 +41,8 @@
   "E": {
    "included": true,
    "file": "history/positions/positions_E.jsonl",
-   "claims": 200,
-   "sha256": "7712b2f8bf5f13db528baa1852e2a802baf1044f3dafecea484e9739273e1aad"
+   "claims": 202,
+   "sha256": "5b53d7d1c2d94a66785b671fa15b02fcdf8092321062833c3a51ff08877dd0ec"
   }
  },
  "approach": [
@@ -737,6 +737,74 @@
    "claim_tier": "inferred",
    "note": "Wiedrich's battery (1st NY Light Artillery, the unsigned narrative that follows the Battery I address, NY3 p. 1246): in the morning of 1 July it left its camp at Emmitsburg by the Emmitsburg Road, and at about noon went at the gallop toward the smoke and shell three or four miles off.",
    "added_in": "v8"
+  },
+  {
+   "id": "AP-44",
+   "unit": "us-11c-3d",
+   "claim": "POS-E-US-11C-3D-R16-001",
+   "claims": [
+    "POS-E-US-11C-3D-R16-001"
+   ],
+   "ledger": "E",
+   "road": "Taneytown Road",
+   "phrase": "entering the route from Taneytown",
+   "phrase_in": "place.printed",
+   "identification": "printed as the route from Taneytown (Howard, 1907, p. 408: \"passing Horner's Mill and entering the route from Taneytown\"); the gazetteer road is the Taneytown Road (the road between Taneytown and Gettysburg); Horner's mill stood on the Taneytown road at Rock Creek (History of Cumberland and Adams Counties, 1886, p. 312). The 1863 reports print only the route by Horner's Mill",
+   "tier": "inferred",
+   "claim_tier": "documented",
+   "note": "The Third Division of the Eleventh Corps (Schurz) followed the road by Horner's Mill that enters the route from Taneytown (Howard 1907): a route ending in a road the gazetteer holds. Approach tier inferred; the hour of departure is a conflict carried (Schurz 7 a. m., Howard 1863 8 a. m., Howard 1907 8.30 a. m.), none chosen.",
+   "added_in": "round 17"
+  },
+  {
+   "id": "AP-45",
+   "unit": "us-cav-1d",
+   "claim": "POS-E-US-CAV-1D-R16-001",
+   "claims": [
+    "POS-E-US-CAV-1D-R16-001"
+   ],
+   "ledger": "E",
+   "road": "Emmitsburg Road",
+   "phrase": "Emmettsburg road",
+   "phrase_in": "quote",
+   "identification": "printed as the Emmettsburg road (Bachelder, 1904, p. 9, counted: \"Buford's cavalry advanced by the Emmettsburg road\"); the gazetteer road is the Emmitsburg Road (GZ-041); the Official Records print the march \"via Emmitsburg\" (R007 p. 144; R339 p. 938)",
+   "tier": "inferred",
+   "claim_tier": "inferred",
+   "note": "Buford's cavalry came up from the south by the Emmitsburg road on 30 June (a statement about the division, no brigade named; tier inferred: a compiler of 1904). Merritt's reserve brigade has its own record (AP-05).",
+   "added_in": "round 17"
+  },
+  {
+   "id": "AP-46",
+   "unit": "us-3c-2d-brewster",
+   "claim": "POS-B-us-3c-2d-brewster-R17-01",
+   "claims": [
+    "POS-B-us-3c-2d-brewster-R17-01"
+   ],
+   "ledger": "B",
+   "road": "Emmitsburg Road",
+   "phrase": "Ernmitsburg road",
+   "phrase_in": "place.printed",
+   "identification": "printed (OCR) as the Ernmitsburg road: the Emmitsburg road of the same report (POS-B-us-3c-2d-12, \"facing the Emmitsburg road\"; POS-B-us-3c-2d-burling-02, \"the main road from Emmitsburg to Gettysburg\"), the gazetteer's Emmitsburg Road (GZ-041); the OCR damage is in the letters of the name only",
+   "tier": "inferred",
+   "claim_tier": "documented",
+   "note": "The Second Division of the Third Corps came onto the field by the main road to Gettysburg after turning back from the Black Horse Tavern (Humphreys): the road is the division's entry, the one the Third Brigade also took on 2 July; the PDF ledger's Black Horse Tavern road (AP-07) lies outside the loaded ground.",
+   "added_in": "round 17"
+  },
+  {
+   "id": "AP-47",
+   "unit": "us-3c-2d-carr",
+   "claim": "POS-B-us-3c-2d-carr-R17-01",
+   "claims": [
+    "POS-B-us-3c-2d-carr-R17-01"
+   ],
+   "ledger": "B",
+   "road": "Emmitsburg Road",
+   "phrase": "Ernmitsburg road",
+   "phrase_in": "place.printed",
+   "identification": "printed (OCR) as the Ernmitsburg road: the Emmitsburg road of the same report (POS-B-us-3c-2d-12, \"facing the Emmitsburg road\"; POS-B-us-3c-2d-burling-02, \"the main road from Emmitsburg to Gettysburg\"), the gazetteer's Emmitsburg Road (GZ-041); the OCR damage is in the letters of the name only",
+   "tier": "inferred",
+   "claim_tier": "documented",
+   "note": "The Second Division of the Third Corps came onto the field by the main road to Gettysburg after turning back from the Black Horse Tavern (Humphreys): the road is the division's entry, the one the Third Brigade also took on 2 July; the PDF ledger's Black Horse Tavern road (AP-07) lies outside the loaded ground.",
+   "added_in": "round 17"
   }
  ],
  "approach_block": [
@@ -1601,6 +1669,30 @@
    "values": [
     "Hanover Road (own report, claim POS-B-us-12c-1d-colgrove-05)",
     "Baltimore Pike (claim POS-B-us-12c-12, for us-12c)"
+   ]
+  },
+  {
+   "kind": "approach_refines_formation_above",
+   "unit": "us-3c-2d-brewster",
+   "claims": [
+    "POS-B-us-3c-2d-brewster-R17-01",
+    "AP-07"
+   ],
+   "values": [
+    "Emmitsburg Road (own report, claim POS-B-us-3c-2d-brewster-R17-01)",
+    "Black Horse Tavern Road (PDF ledger row us-3c-2d, AP-07, for us-3c-2d)"
+   ]
+  },
+  {
+   "kind": "approach_refines_formation_above",
+   "unit": "us-3c-2d-carr",
+   "claims": [
+    "POS-B-us-3c-2d-carr-R17-01",
+    "AP-07"
+   ],
+   "values": [
+    "Emmitsburg Road (own report, claim POS-B-us-3c-2d-carr-R17-01)",
+    "Black Horse Tavern Road (PDF ledger row us-3c-2d, AP-07, for us-3c-2d)"
    ]
   },
   {
@@ -7218,6 +7310,35 @@
    "ocr_uncertain": false,
    "activity": "Hancock: after Slocum arrived between 5 and 6 o'clock and he transferred command to him, the head of the Third Corps appeared in sight shortly afterward on the Emmitsburg road (July 1)"
   },
+  "POS-B-us-3c-2d-brewster-R17-01": {
+   "id": "POS-B-us-3c-2d-brewster-R17-01",
+   "ledger": "B",
+   "unit": "us-3c-2d-brewster",
+   "kind": "arrival_road",
+   "tier": "documented",
+   "fidelity": "passed_full_read",
+   "verified": true,
+   "report": "OR27-1-R158",
+   "author": "Brig. Gen. Andrew A. Hmnphreys",
+   "page": "531",
+   "interpolated": false,
+   "quote": "bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg",
+   "quote_words": 13,
+   "when": {
+    "printed": "1 a. m. on July 2",
+    "date": "1863-07-02",
+    "t_iso": "1863-07-02T01:00",
+    "approx": false
+   },
+   "place": {
+    "printed": "eastward of the Ernmitsburg road",
+    "gazetteer_ref": null,
+    "direction_or_road": null
+   },
+   "conflicts_with": [],
+   "ocr_uncertain": true,
+   "activity": "Humphreys, commanding the Second Division of the Third Corps: after turning back from the Black Horse Tavern (\"I accordingly retraced my steps\") the division marched by the route he had indicated (the road leading into the main road to Gettysburg, reached about 2 miles from the town) and bivouacked at 1 a. m. on July 2 about 1 mile from Gettysburg and east of the Emmitsburg road (OCR \"Ernmitsburg\"). A statement about the division, no brigade named; carried to Brewster's (the Second) brigade as the Third Brigade's row POS-B-us-3c-2d-burling-02 carries the same report's statement of the main road to it."
+  },
   "POS-B-us-3c-2d-burling-02": {
    "id": "POS-B-us-3c-2d-burling-02",
    "ledger": "B",
@@ -7455,6 +7576,35 @@
    "conflicts_with": [],
    "ocr_uncertain": true,
    "activity": "Organization of the Army of the Potomac at Gettysburg: footnote marker on the 84th Pennsylvania (Lt.-Col. Opp) in Carr's brigade: guarding corps trains and not engaged in the battle"
+  },
+  "POS-B-us-3c-2d-carr-R17-01": {
+   "id": "POS-B-us-3c-2d-carr-R17-01",
+   "ledger": "B",
+   "unit": "us-3c-2d-carr",
+   "kind": "arrival_road",
+   "tier": "documented",
+   "fidelity": "passed_full_read",
+   "verified": true,
+   "report": "OR27-1-R158",
+   "author": "Brig. Gen. Andrew A. Hmnphreys",
+   "page": "531",
+   "interpolated": false,
+   "quote": "bivouacking at 1 a. m. on July 2 about 1 mile from Gettysburg",
+   "quote_words": 13,
+   "when": {
+    "printed": "1 a. m. on July 2",
+    "date": "1863-07-02",
+    "t_iso": "1863-07-02T01:00",
+    "approx": false
+   },
+   "place": {
+    "printed": "eastward of the Ernmitsburg road",
+    "gazetteer_ref": null,
+    "direction_or_road": null
+   },
+   "conflicts_with": [],
+   "ocr_uncertain": true,
+   "activity": "Humphreys, commanding the Second Division of the Third Corps: after turning back from the Black Horse Tavern (\"I accordingly retraced my steps\") the division marched by the route he had indicated (the road leading into the main road to Gettysburg, reached about 2 miles from the town) and bivouacked at 1 a. m. on July 2 about 1 mile from Gettysburg and east of the Emmitsburg road (OCR \"Ernmitsburg\"). A statement about the division, no brigade named; carried to Carr's (the First) brigade as the Third Brigade's row POS-B-us-3c-2d-burling-02 carries the same report's statement of the main road to it."
   },
   "POS-C-0081": {
    "id": "POS-C-0081",
@@ -8516,6 +8666,39 @@
    "ocr_uncertain": false,
    "activity": "The Second Division was the last of the Eleventh Corps to reach Cemetery Hill, by the Emmitsburg Pike (154th NY sketch)."
   },
+  "POS-E-US-11C-3D-R16-001": {
+   "id": "POS-E-US-11C-3D-R16-001",
+   "ledger": "E",
+   "unit": "us-11c-3d",
+   "kind": "arrival_road",
+   "tier": "documented",
+   "fidelity": "corrected",
+   "verified": true,
+   "report": "HOWARD-1907",
+   "source_kind": "book",
+   "volume": null,
+   "work": "Autobiography of Oliver Otis Howard, Major General, United States Army, vol. 1 (New York: The Baker & Taylor Company, 1907)",
+   "cite": "Howard, Autobiography vol. 1 (1907), p. 408",
+   "author": "Oliver Otis Howard",
+   "page": "408",
+   "interpolated": false,
+   "quote": "Steinwehr's and Schurz's were to follow a road",
+   "quote_words": 8,
+   "when": {
+    "printed": "July 1st (the columns did not start till 8.30 A.M.)",
+    "date": "1863-07-01",
+    "t_iso": null,
+    "approx": false
+   },
+   "place": {
+    "printed": "a road, clearer and better, a little farther to the eastward, passing Horner's Mill and entering the route from Taneytown",
+    "gazetteer_ref": null,
+    "direction_or_road": "the route from Taneytown"
+   },
+   "conflicts_with": [],
+   "ocr_uncertain": false,
+   "activity": "Howard, commanding the Eleventh Corps at Emmitsburg on the morning of 1 July: he resolved to send Barlow's division by the direct road to Gettysburg; Steinwehr's and Schurz's divisions were to follow a road, clearer and better, a little farther to the eastward, passing Horner's Mill and entering the route from Taneytown (Schurz's is the Third Division)."
+  },
   "POS-E-US-11C-3D-SCHIMMELFENNIG-45NY-003": {
    "id": "POS-E-US-11C-3D-SCHIMMELFENNIG-45NY-003",
    "ledger": "E",
@@ -8716,6 +8899,41 @@
    "ocr_uncertain": false,
    "activity": "Carr's letter, printed in the 84th Pennsylvania's address: on the morning of July 1 the regiment was detailed by an order from headquarters to guard the supply train then located between Emmitsburg and Gettysburg; it remained on duty with the train until relieved by another regiment on July 6, when it reported to Carr for duty at Williamsport. Carr adds that he would suggest the monument be erected near where his headquarters had been before the second day's engagement, near the Emmitsburg road directly in front of the Roger's House (a suggestion for the monument's site, not a statement that the regiment or its monument stood there)."
   },
+  "POS-E-US-CAV-1D-003": {
+   "id": "POS-E-US-CAV-1D-003",
+   "ledger": "E",
+   "unit": "us-cav-1d",
+   "kind": "arrival_road",
+   "tier": "inferred",
+   "fidelity": "passed_full_read",
+   "verified": true,
+   "report": "BL3-S028",
+   "source_kind": "statevol",
+   "volume": "BL3",
+   "work": "Battles and Leaders vol. 3",
+   "cite": "Battles and Leaders vol. 3, BUFORD-S CAVALRY OPPOSING THE, p. 272",
+   "author": "Brevet Maj. Gen. Henry J. Hunt (chief of artillery, Army of the Potomac; \"The First Day at Gettysburg\", Battles and Leaders vol. 3)",
+   "page": "272",
+   "interpolated": false,
+   "quote": "had early on the morning of the 29th crossed into and moved up the",
+   "quote_words": 14,
+   "when": {
+    "printed": "early on the morning of the 29th (June); on the afternoon of Tuesday, June 30th",
+    "date": "1863-06-30",
+    "t_iso": null,
+    "approx": true
+   },
+   "place": {
+    "printed": "via Boonsboro and Fairfield up the Cumberland valley (Gamble and Devin); Merritt's brigade sent to Mechanicstown to guard the trains",
+    "gazetteer_ref": null,
+    "direction_or_road": "via Boonsboro and Fairfield (the Fairfield road)"
+   },
+   "conflicts_with": [
+    "POS-E-US-CAV-1D-DEVIN-6NY-001"
+   ],
+   "ocr_uncertain": false,
+   "activity": "Hunt: Buford, sending Merritt's brigade to Mechanicstown as guard to his trains, crossed early on the morning of June 29 into the Cumberland valley via Boonsboro and Fairfield with Gamble's and Devin's brigades and on the afternoon of Tuesday, June 30, entered Gettysburg, Pettigrew's brigade withdrawing on his approach."
+  },
   "POS-E-US-CAV-1D-DEVIN-6NY-003": {
    "id": "POS-E-US-CAV-1D-DEVIN-6NY-003",
    "ledger": "E",
@@ -8748,6 +8966,41 @@
    "conflicts_with": [],
    "ocr_uncertain": false,
    "activity": "Inscription: the regiment bivouacked in the Peach Orchard the night of July 1 and engaged the enemy's skirmishers on the morning of July 2 until relieved by troops of the Third Corps."
+  },
+  "POS-E-US-CAV-1D-R16-001": {
+   "id": "POS-E-US-CAV-1D-R16-001",
+   "ledger": "E",
+   "unit": "us-cav-1d",
+   "kind": "arrival_road",
+   "tier": "inferred",
+   "fidelity": "corrected",
+   "verified": true,
+   "report": "BACH-STORY-1904",
+   "source_kind": "book",
+   "volume": null,
+   "work": "J. B. Bachelder, The story of the battle of Gettysburg and description of the painting of the repulse of Longstreet's assault by James Walker (1904)",
+   "cite": "Bachelder, The story of the battle of Gettysburg (1904), p. 9 (folio not printed, counted), section 'The First Day of the Battle'",
+   "author": "John B. Bachelder",
+   "page": "9",
+   "interpolated": false,
+   "quote": "Buford's cavalry advanced by the Emmettsburg road",
+   "quote_words": 7,
+   "when": {
+    "printed": "on June 30th",
+    "date": "1863-06-30",
+    "t_iso": null,
+    "approx": false
+   },
+   "place": {
+    "printed": "Up from the south",
+    "gazetteer_ref": null,
+    "direction_or_road": "the Emmettsburg road"
+   },
+   "conflicts_with": [
+    "POS-E-US-CAV-1D-003"
+   ],
+   "ocr_uncertain": false,
+   "activity": "Bachelder: 'Up from the south, at break of day,' on June 30th, Buford's cavalry advanced by the Emmettsburg road and, passing through Gettysburg, at noon moved out on the Chambersburg turnpike and bivouacked for the night beyond the western slope of Seminary Ridge (a statement about the division; no brigade is named)."
   }
  },
  "units": {
@@ -9245,14 +9498,13 @@
    }
   },
   "us-11c-3d": {
-   "read": 10,
-   "used": 0,
+   "read": 11,
+   "used": 1,
    "codes": {
     "no_printed_time": 6,
-    "reviewed_not_used": 1,
+    "gazetteer_name_not_printed": 2,
     "departure_no_resolvable_road": 1,
-    "no_gazetteer_place": 1,
-    "gazetteer_name_not_printed": 1
+    "no_gazetteer_place": 1
    }
   },
   "us-11c-2d": {
@@ -9387,9 +9639,9 @@
    "read": 15,
    "used": 0,
    "codes": {
-    "no_printed_time": 3,
+    "no_printed_time": 5,
     "no_gazetteer_place": 2,
-    "reviewed_not_used": 7,
+    "reviewed_not_used": 5,
     "gazetteer_name_not_printed": 2,
     "departure_no_resolvable_road": 1
    }
@@ -9427,18 +9679,17 @@
    "read": 8,
    "used": 1,
    "codes": {
-    "reviewed_not_used": 2,
+    "no_printed_time": 3,
     "gazetteer_name_not_printed": 2,
     "no_gazetteer_place": 1,
-    "no_printed_time": 2
+    "reviewed_not_used": 1
    }
   },
   "us-11c-3d-krzyzanowski-82oh": {
    "read": 2,
    "used": 0,
    "codes": {
-    "no_printed_time": 1,
-    "reviewed_not_used": 1
+    "no_printed_time": 2
    }
   },
   "us-11c-3d-krzyzanowski-75pa": {
@@ -9514,21 +9765,20 @@
    }
   },
   "us-cav-1d": {
-   "read": 14,
-   "used": 1,
+   "read": 15,
+   "used": 2,
    "codes": {
-    "no_printed_time": 6,
-    "place_is_a_road": 2,
+    "no_printed_time": 7,
+    "place_is_a_road": 3,
     "no_gazetteer_place": 2,
-    "reviewed_not_used": 3
+    "reviewed_not_used": 1
    }
   },
   "us-cav-1d-devin": {
    "read": 9,
    "used": 0,
    "codes": {
-    "no_printed_time": 6,
-    "reviewed_not_used": 3
+    "no_printed_time": 9
    }
   },
   "us-cav-1d-merritt-6us": {
@@ -9692,8 +9942,7 @@
    "read": 5,
    "used": 0,
    "codes": {
-    "no_printed_time": 4,
-    "reviewed_not_used": 1
+    "no_printed_time": 5
    }
   },
   "us-11c-3d-schimmelfennig-74pa": {
@@ -9718,7 +9967,7 @@
    "used": 0,
    "codes": {
     "no_printed_time": 2,
-    "reviewed_not_used": 1,
+    "place_is_a_road": 1,
     "printed_clock_unconfirmed": 1
    }
   },
@@ -9726,8 +9975,7 @@
    "read": 5,
    "used": 1,
    "codes": {
-    "reviewed_not_used": 2,
-    "no_printed_time": 1,
+    "no_printed_time": 3,
     "departure_no_resolvable_road": 1
    }
   },
@@ -9824,8 +10072,7 @@
    "used": 0,
    "codes": {
     "not_usable": 1,
-    "no_printed_time": 3,
-    "reviewed_not_used": 1
+    "no_printed_time": 4
    }
   },
   "us-cav-1d-devin-3wvaandc": {
@@ -10196,8 +10443,8 @@
    }
   },
   "us-3c-2d-carr": {
-   "read": 22,
-   "used": 0,
+   "read": 23,
+   "used": 1,
    "codes": {
     "no_printed_time": 9,
     "no_gazetteer_place": 9,
@@ -10214,8 +10461,8 @@
    }
   },
   "us-3c-2d-brewster": {
-   "read": 17,
-   "used": 0,
+   "read": 18,
+   "used": 1,
    "codes": {
     "no_printed_time": 9,
     "no_gazetteer_place": 5,

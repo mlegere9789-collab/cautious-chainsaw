@@ -73,7 +73,7 @@ export function validateProvenance(p, at = 'provenance') {
     if (a.tier !== 'documented' || !isStr(a.summary) || !isStr(a.register) || !isStr(a.decision) || !Array.isArray(a.claims) || a.claims.length < 2) err.push(`${at}: an absence is documented, has a summary, a register entry, a decision and at least two claims`);
     else for (const id of a.claims) if (!p.claims[id]) err.push(`${at}: absence claim ${id} is not carried`);
   }
-  for (const [id, c] of Object.entries(p.claims)) if (c.source_kind !== undefined && (c.source_kind !== 'statevol' || !isStr(c.work || c.volume))) err.push(`${at}: claim ${id} names a source kind it cannot describe (a state regimental volume needs its work)`);
+  for (const [id, c] of Object.entries(p.claims)) if (c.source_kind !== undefined && (!['statevol', 'book'].includes(c.source_kind) || !isStr(c.work || c.volume))) err.push(`${at}: claim ${id} names a source kind it cannot describe (a state regimental volume needs its work)`);
   for (const c of p.conflicts) if (!Array.isArray(c.claims) || c.claims.length < 2 || !Array.isArray(c.values) || c.values.length < 2) err.push(`${at}: a conflict lists both values`);
   return err;
 }
