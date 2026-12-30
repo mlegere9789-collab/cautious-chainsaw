@@ -5,7 +5,7 @@
   "status": "seeded_unverified: transcribed from the PDF text; no primary source read",
   "pdf_defaults_status": "PENDING OWNER (Law cl.6): no default view of a conflicting source has been chosen here",
   "time_convention": "naive ISO-8601 local mean time as printed (Union and Confederate clocks differed by about 20 minutes; no correction applied)",
-  "tier_rule": "tier = printed PDF tier AND >=1 cited key outside the weak set; weak set = Wikipedia (Wiki-*, W-CONS), forums (CWT*), blogs the PDF flags (WHB*, GC-COMP), Stone Sentinels (SS-*, SStone-*). Mechanical only: no source opened to confirm it supports the exact claim.",
+  "tier_rule": "tier = printed PDF tier AND >=1 cited key outside the weak set; weak set = Wikipedia (Wiki-*, W-CONS), forums (CWT*), blogs the PDF flags (WHB*, GC-COMP), Stone Sentinels (SS-*, SStone-*), Emerging Civil War blog posts (ECW-*, DEC-STRUCT-WEAK-1). Mechanical only: no source opened to confirm it supports the exact claim.",
   "weak_patterns": [
    "^Wiki-",
    "^W-CONS$",
@@ -13,7 +13,8 @@
    "^WHB",
    "^GC-COMP$",
    "^SS-",
-   "^SStone-"
+   "^SStone-",
+   "^ECW-"
   ],
   "generator": "tools/bt/build_structures.py",
   "section": "B.8.5.1, B.8.5.2, B.8.5.3, B.8.5.4, B.8.6",
@@ -189,7 +190,7 @@
     "bld-mcpherson-farm"
    ],
    "section": "B.8.5.2",
-   "weak_source": false,
+   "weak_source": true,
    "claim_support_verified": false,
    "parse_status": "parsed",
    "setup_window": {
@@ -504,7 +505,7 @@
     "bld-trostle-farm"
    ],
    "section": "B.8.5.2",
-   "weak_source": false,
+   "weak_source": true,
    "claim_support_verified": false,
    "parse_status": "parsed",
    "setup_window": {
@@ -615,7 +616,7 @@
     "bld-leister-house"
    ],
    "section": "B.8.5.2",
-   "weak_source": false,
+   "weak_source": true,
    "claim_support_verified": false,
    "parse_status": "parsed",
    "setup_window": {

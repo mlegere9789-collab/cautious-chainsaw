@@ -360,6 +360,7 @@ def iso_min(s):
 # ---------------------------------------------------------------------------------------------------------------- claims, anchors
 sys.path.insert(0, HERE)
 import veg_tables as TB  # noqa: E402
+import veg_procedural as VP  # noqa: E402   (per-member procedural statements, Q02.5)
 
 # anchors and structured readings for generated NPS claims and the hand claims that need one (claim id -> dict). An anchor is a RULE for where to look, never a coordinate
 # taken from a map: bearing (degrees clockwise from north) and dist_m from a named farmstead or gazetteer place, r_m the search radius, class the kind of unit, k how many units.
@@ -1223,6 +1224,7 @@ def write_all(args):
     }
     doc = {'schema': SCHEMA, 'meta': meta, 'calendar': calendar_json(), 'species': TB.SPECIES, 'woods_classes': TB.WOODS, 'orchard_classes': TB.ORCHARD, 'scenarios': sc, 'farms': farm_out, 'witness_trees': wts, 'events': events,
            'gaps': [{'id': g[0], 'title': g[1], 'what': g[2].replace('__ALT__', alt_words).replace('__MIX__', 'wheat %.0f%%, oats %.0f%%, hay %.0f%% (the report\'s: %.0f%%, %.0f%%, %.0f%%)' % tuple(100 * x for x in (mix_alt.get('wheat', 0), mix_alt.get('oats', 0), mix_alt.get('hay', 0), mix.get('wheat', 0), mix.get('oats', 0), mix.get('hay', 0)))), 'why': g[3], 'tier': g[4], 'register': 'EG-VEG-' + g[0]} for g in TB.GAPS], 'claims': cl_out, 'units': uo}
+    VP.add_procedural(doc)
     text = json.dumps(doc, ensure_ascii=False, separators=(',', ':'))
     return text, doc
 

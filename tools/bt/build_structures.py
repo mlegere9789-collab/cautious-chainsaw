@@ -212,7 +212,7 @@ meta_common = dict(source=PDF, sections='B.7.2, B.7.3, B.7.5, B.8.2, B.8.3, B.8.
                    status='seeded_unverified: transcribed from the PDF text; no primary source read',
                    pdf_defaults_status='PENDING OWNER (Law cl.6): no default view of a conflicting source has been chosen here',
                    time_convention='naive ISO-8601 local mean time as printed (Union and Confederate clocks differed by about 20 minutes; no correction applied)',
-                   tier_rule='tier = printed PDF tier AND >=1 cited key outside the weak set; weak set = Wikipedia (Wiki-*, W-CONS), forums (CWT*), blogs the PDF flags (WHB*, GC-COMP), Stone Sentinels (SS-*, SStone-*). Mechanical only: no source opened to confirm it supports the exact claim.',
+                   tier_rule='tier = printed PDF tier AND >=1 cited key outside the weak set; weak set = Wikipedia (Wiki-*, W-CONS), forums (CWT*), blogs the PDF flags (WHB*, GC-COMP), Stone Sentinels (SS-*, SStone-*), Emerging Civil War blog posts (ECW-*, DEC-STRUCT-WEAK-1). Mechanical only: no source opened to confirm it supports the exact claim.',
                    weak_patterns=[p for p, _ in WEAK_PATTERNS])
 
 # R16-2 (Q23.8): the open register entries of the records whose tier is an open gap (E-17, E-18: EG-0078, EG-0079, which name them; the two building records: EG-D16-11, written for them)
