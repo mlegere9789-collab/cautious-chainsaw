@@ -1,0 +1,219 @@
+{
+ "schema": "bt-source-relations/1",
+ "_doc": "The relation of the Source Manifest that Q19.3 reads (`independent_of`: the roots a source does not copy, [] for a root; `derived_from`: the sources it cites), for the sources of the schedule rows S-089..S-112 and the CIN16 records of structures.json (cinema round 16). Read by lib/datum_scan.py Manifests like source_aliases.json: a relation applies to a source that already resolves in the manifests and has none recorded; nothing else. Written by tools/bt/source_relations_scan.py from the held texts (the rule is in its docstring): a report that cites a source of the set is recorded as derived from it, so two sources are shown independent only when neither cites the other and they share no cited source. The relation is the report's, not the passage's. Never used to make a lead or weak source pass.",
+ "rule": "derived_from = every other source of the set the held text cites (notes, endnotes, quotations, bibliography), the first citation stored with its offset; independent_of [] = no citation found by the scan of the whole text",
+ "relations": {
+  "OR27-1": {
+   "independent_of": [],
+   "basis": "a collection of the reports of July 1863 and later (Series I vol. 27 part 1, 1889): a root of this set; it cites no source of the set",
+   "work": "Official Records, Series I vol. 27 part 1 (reports of the Union army, July 1863; Washington 1889)"
+  },
+  "NPS-CLR-1STDAY": {
+   "derived_from": [
+    "HISTORY-ADAMS-1886",
+    "OR27-1",
+    "OR27-2"
+   ],
+   "basis": "Endnotes cite the Official Records vol. 27 parts 1 and 2 and the 1886 county history (Part 2 pp. 51, 53; Part III p. 401).",
+   "work": "Cultural Landscape Report for First Day - Union 1st Corps Battlefield, Gettysburg NMP (Auwaerter et al., NPS Olmsted Center, 2021)",
+   "held_text": "tmp/library/web/nps/NPS-CLR-1STDAY/NPS-CLR-1STDAY.txt",
+   "sha256": "747f0837aee05eb9461fc3f80159e7a72cbbbf2b0cd3bc5569a8e531623adae6",
+   "cites_read": {
+    "HISTORY-ADAMS-1886": {
+     "offset": 179292,
+     "context": "e latter was pressed into service as a field hospital. In 2 History of Cumberland and Adams Counties, contrast, the Harman and Spangler farms to the east of Pennsylvania...Part 2 (Chicago: Warner, Beers & Co., the ridge were at or near the front lines of the battle, 1886), 51, "
+    },
+    "OR27-1": {
+     "offset": 198024,
+     "context": "anscript in 1863 property research, GETT Historian’s files; Official Records, vol. 27, 64 Carol Reardon and Tom Vossler, A Field Guide to part 1, 355, transcript in 1863 property research, GETT Gettysburg: Experiencing the Battlefield through its Hi"
+    },
+    "OR27-2": {
+     "offset": 184918,
+     "context": " Bloom, 125; 1868–1869 Warren map; William A. referenced in Official Records, vol. 27, part 2, 642–643. Frassanito, Early Photography at Gettysburg (Gettysburg: Thomas Publications, 1995), 72; “Map "
+    }
+   },
+   "scan": {
+    "official_records_pattern_hits": 5,
+    "mentions_of_other_reports_of_the_set": {
+     "NPS-CLR-ROT-V1": 49,
+     "HISTORY-ADAMS-1886": 5
+    }
+   }
+  },
+  "NPS-CLR-CEMETERY": {
+   "derived_from": [
+    "HISTORY-ADAMS-1886"
+   ],
+   "basis": "Endnotes cite the 1886 county history (Part 2 pp. 51, 53, 237) and other works; no citation of the Official Records was found.",
+   "work": "Cultural Landscape Report for Gettysburg National Cemetery (NPS Olmsted Center)",
+   "held_text": "tmp/library/web/nps/NPS-CLR-CEMETERY/NPS-CLR-CEMETERY.txt",
+   "sha256": "aaf37fde962d2afbd051d943570eb268fd05da60ad1320742c68e30d131e1f64",
+   "cites_read": {
+    "HISTORY-ADAMS-1886": {
+     "offset": 131256,
+     "context": "ils may have been used to reinforce breastworks. ENDNOTES 1 History of Cumberland and Adams Counties, Pennsylvania, Part 2 (Chicago: Warner, Beers & Co., 1886), 53. 7 Lee Sultzman, “Susequehannock History,” http://www. dic"
+    }
+   },
+   "scan": {
+    "official_records_pattern_hits": 0,
+    "mentions_of_other_reports_of_the_set": {
+     "HISTORY-ADAMS-1886": 4
+    }
+   }
+  },
+  "NPS-DESIGN-GUIDE": {
+   "independent_of": [],
+   "basis": "A design guide with a list of references (Bloom 1992 and others, not sources of the set); it prints no note at the passage used (the Dobbin house, 1776, 89 Steinwehr Avenue).",
+   "work": "Gettysburg Design Guide (Borough of Gettysburg with the NPS Historic Preservation Training Center)",
+   "held_text": "tmp/library/web/nps/NPS-DESIGN-GUIDE/NPS-DESIGN-GUIDE.txt",
+   "sha256": "c88d5ff112c980741c189fcdad64e6100604758ca0982fca52b54e4ce155a10b",
+   "cites_read": {},
+   "scan": {
+    "official_records_pattern_hits": 0,
+    "mentions_of_other_reports_of_the_set": {}
+   }
+  },
+  "NPS-CLR-ROT-V1": {
+   "derived_from": [
+    "OR27-1",
+    "OR27-2"
+   ],
+   "basis": "Endnotes cite the Official Records vol. 27 part 1 (pp. 280, 313, 356, 934) and part 2 (pp. 566, 628, 650, 652, 665), among many other works.",
+   "work": "Cultural Landscape Report for Gettysburg NMP, Record of Treatment, Volume I (NPS Olmsted Center, 2018)",
+   "held_text": "tmp/library/web/nps/NPS-CLR-ROT-V1/NPS-CLR-ROT-V1.txt",
+   "sha256": "8415ed0173022850269dcef970b26a201dafeb4328ad00c3773bd354c3555c80",
+   "cites_read": {
+    "OR27-1": {
+     "offset": 250325,
+     "context": "National Archives. 28 Campbell, Treatment Philosophy, 6. 29 Ofcial Records, vol. 27, part 1, 313. 30 Abdel Ross Wentz, History of the Gettysburg Theological Seminary. 1826-1926 (Philadelphia: The "
+    },
+    "OR27-2": {
+     "offset": 608729,
+     "context": "s Files, Folder #612. Gettysburg National Military Park. 22 Ofcial Records, vol. 27, part 2, 628. 23 Janet B. Hewett, Noah Andre Trudeau, and Bryce A. Suderow, eds., Supplement to the Ofcial Recor"
+    }
+   },
+   "scan": {
+    "official_records_pattern_hits": 18,
+    "mentions_of_other_reports_of_the_set": {
+     "NPS-CLR-CEMETERY": 1,
+     "NPS-CLR-LRT": 1
+    }
+   }
+  },
+  "NPS-ROCK-CREEK": {
+   "derived_from": [
+    "OR27-1",
+    "OR27-2"
+   ],
+   "basis": "Quotes the Official Records vol. 27 part 1 (e.g. pp. 773-774) and part 2 (e.g. p. 504) as \"O.R.\" for the troop movements of 2 and 3 July (the OCR of the page numbers is partly garbled).",
+   "work": "Tilberg, Historical Importance of Rock Creek, Gettysburg NMP (NPS, 1939)",
+   "held_text": "tmp/library/web/nps/NPS-ROCK-CREEK/NPS-ROCK-CREEK.txt",
+   "sha256": "606171ea31db5504c15a03e557b8182629c8451c89f05fb74b8ac9115748d297",
+   "cites_read": {
+    "OR27-1": {
+     "offset": 7038,
+     "context": "rks *along the entire crest of the ridge,” (O.R., Series I, Volume 27, Part I, 773-774). General Ruger, commanding Williams' Division, in his report states that \"about 9 A,M,, ¿\"July"
+    },
+    "OR27-2": {
+     "offset": 17848,
+     "context": " up a heavy fire until late in the night,\" (O.R., Series I, Volume 27, Part II, f>04). Troop Movements, July 3 The attack and defense of Meade's right continued to its conclusion in th"
+    }
+   },
+   "scan": {
+    "official_records_pattern_hits": 14,
+    "mentions_of_other_reports_of_the_set": {}
+   }
+  },
+  "NPS-COMMON-PRIDE-3": {
+   "derived_from": [
+    "OR27-1",
+    "OR27-2",
+    "OR27-3"
+   ],
+   "basis": "The bibliography lists the Official Records of the War of the Rebellion, Series I, vol. 27, 3 parts, Washington 1889, among the works the study used.",
+   "work": "\"A Common Pride and Fame\": the Attack and Repulse of Pickett's Division, July 3, 1863, Part III (NPS, Gettysburg NMP)",
+   "held_text": "tmp/library/web/nps/NPS-COMMON-PRIDE-3/NPS-COMMON-PRIDE-3.txt",
+   "sha256": "0d1a2aa5ffd8be0e8ac616047df22e058776ef487ae9f1089f9efb57197c705f",
+   "cites_read": {
+    "OR27-1": {
+     "offset": 175740,
+     "context": "emoriam Alexander Stewart Webb 1835-1911. Albany, NY, 1916. Official Records of the War of the Rebellion. Series I, XXVII, 3 }>arts. Washington, 1889. Peck, Iheodore S., e d . Revised Roster of Vermont Volunteers. Montpelier, 1892."
+    },
+    "OR27-2": {
+     "offset": 175740,
+     "context": "emoriam Alexander Stewart Webb 1835-1911. Albany, NY, 1916. Official Records of the War of the Rebellion. Series I, XXVII, 3 }>arts. Washington, 1889. Peck, Iheodore S., e d . Revised Roster of Vermont Volunteers. Montpelier, 1892."
+    },
+    "OR27-3": {
+     "offset": 175740,
+     "context": "emoriam Alexander Stewart Webb 1835-1911. Albany, NY, 1916. Official Records of the War of the Rebellion. Series I, XXVII, 3 }>arts. Washington, 1889. Peck, Iheodore S., e d . Revised Roster of Vermont Volunteers. Montpelier, 1892."
+    }
+   },
+   "scan": {
+    "official_records_pattern_hits": 1,
+    "mentions_of_other_reports_of_the_set": {}
+   }
+  },
+  "NPS-CLI-PCB": {
+   "derived_from": [
+    "NPS-CLR-1STDAY",
+    "NPS-CLR-ROT-V1"
+   ],
+   "basis": "Cites the CLR Record of Treatment 2018 for its narrative (\"CLR RoT 2018: 137, 317\") and lists the CLR for the First Day (2021) in its bibliography; no citation of the Official Records was found.",
+   "work": "Cultural Landscapes Inventory: Pickett's Charge Battlefield, Gettysburg NMP (NPS, 2024)",
+   "held_text": "tmp/library/web/nps/NPS-CLI-PCB/NPS-CLI-PCB.txt",
+   "sha256": "9e933e0a73ebc617a76ef7d758d318b8f3ef434874da6587a5845b6798d237bd",
+   "cites_read": {
+    "NPS-CLR-1STDAY": {
+     "offset": 274415,
+     "context": "huai Wang, Anna Tiburzi, and Nathaniel Bauder Cultural 2021 Landscape Report for First Day – Union 1st Corps Battlefield, Gettysburg National Military Park Boston, MA: Olmsted Center for Landscape Preservation Campbell, Eric Gettysburg 2004 National Military Par"
+    },
+    "NPS-CLR-ROT-V1": {
+     "offset": 66964,
+     "context": " Landscape Report for Emmitsburg Road Ridge,” and the 2018 “Cultural Landscape Report, Record of Treatment: Volume I.” Cultural Landscapes Inventory Page 42 of 131 === PAGE 48 === Pickett's Charge Battlefield Gettysb"
+    }
+   },
+   "scan": {
+    "official_records_pattern_hits": 0,
+    "mentions_of_other_reports_of_the_set": {
+     "NPS-CLR-ROT-V1": 4
+    }
+   }
+  },
+  "NPS-CLR-LRT": {
+   "derived_from": [
+    "OR27-1",
+    "OR27-2"
+   ],
+   "basis": "Notes cite the Official Records vol. 27 part 2 (p. 399, Hillyer; Benning) and \"vol 27, p. 358\" (the part is not printed); the text names the Official Records as a principal source of its terrain descriptions.",
+   "work": "Little Round Top Cultural Landscape Report, Treatment & Management Plan (NPS)",
+   "held_text": "tmp/library/web/nps/NPS-CLR-LRT/NPS-CLR-LRT.txt",
+   "sha256": "5f7fb77301c24019e3b2943e040d52169725825eca429f8b5f24b7c5da2a726c",
+   "cites_read": {
+    "OR27-1": {
+     "offset": 18453,
+     "context": "-source materials describing the ba le terrain of 1863. The principal sources of this informa on are the Oﬃcial Records of the Union and Confederate Armies, the Bachelder Papers and the GNMP Historians’ Ver cal Files. W"
+    },
+    "OR27-2": {
+     "offset": 54379,
+     "context": "f Ofﬁcial Records of the Union and Confederate Armies (OR), Series I, Volume 27, Part 2 (Capt. George Hillyer, Ninth Georgia), p. 399. 16. OR (Brig. Gen. Henry L. Benning, Benning’s Georgia Brigade), p. 415. 1"
+    }
+   },
+   "scan": {
+    "official_records_pattern_hits": 7,
+    "mentions_of_other_reports_of_the_set": {}
+   }
+  },
+  "HISTORY-ADAMS-1886": {
+   "independent_of": [],
+   "basis": "Printed 1886: it cannot cite the Official Records vol. 27 (1889) nor a report of the National Park Service; its text has no citation of either.",
+   "work": "History of Cumberland and Adams Counties, Pennsylvania (Chicago: Warner, Beers & Co., 1886)",
+   "held_text": "tmp/library/town/HISTORY-ADAMS-1886/cu31924028852619_djvu.txt",
+   "sha256": "76c101c0575eab9d7d4a45ca46787244b97d848deef8449509eb835cd9289ab1",
+   "cites_read": {},
+   "scan": {
+    "official_records_pattern_hits": 0,
+    "mentions_of_other_reports_of_the_set": {}
+   }
+  }
+ }
+}
