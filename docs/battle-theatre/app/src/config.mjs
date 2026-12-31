@@ -23,7 +23,7 @@ export const TIER_STYLE = {                       // colour + shape + outline pa
 };
 export const SPEEDS = [0.25, 0.5, 1, 2, 4, 8, 15, 30, 60];
 export const DEFAULTS = { nightFloor: 0.38, nightAdapt: true, renderScale: 1, nearR: 40, midR: 300 };
-export const GROUND_NOTE = 'The ground is the modern landscape (2022 aerial photograph and 3D Elevation Program terrain), not the 1863 landscape.';
+export const GROUND_NOTE = 'The ground is the modern landscape (2022 aerial photograph and 3D Elevation Program terrain), not the 1863 landscape. The strips added to the east and north (about 2.8 km each, for the East Cavalry Field and the north of the town) carry the same aerial photograph where it is held, but their heights are the height of the edge of the elevation data continued flat, not measured, and a corner of the aerial is filled from its neighbours; the structure records cover the old ground only, so no building or marker stands on them and only the roads and fences that run on from the old ground continue into them: plausible-procedural.';
 // The renderer API the shell asks for. The weather and the effects are drawn on WebGL2 only (the WebGPU path computes their state but draws nothing, and it has not been seen),
 // so WebGL2 is the default. WebGPU is used only when the address says ?api=webgpu; ?api=auto asks for WebGPU first with a WebGL2 fallback; ?api=webgl2 is the default spelled out.
 export function chooseApi(search = '') {

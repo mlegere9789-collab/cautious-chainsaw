@@ -35,7 +35,11 @@ const REC = new Map(SJ.structures.map(s => [s.id, s])), STRBY = new Map(STR.map(
 const XL = rd(INPUTS['structures/existence_links.json']).links;
 for (const [id, l] of Object.entries(XL)) { if (!REC.has(l.rec)) throw new Error(`existence link ${id}: record ${l.rec} missing`); if (l.part && !(REC.get(l.rec).parts || []).some(p => p.id === `${l.rec}#${l.part}`)) throw new Error(`existence link ${id}: part ${l.part} missing`); }
 const exOf = l => (l ? { level: l.tier, rule: l.rule || null, row: l.row, text: l.text, evidence: l.evidence || [] } : null);   // `level`, not `tier`: a dict with a `tier` key is a datum of the Q23 scan, and a second one inside an object would make its other sub-objects count as untiered members
-const xz = c => T.xz(c[0], c[1]), inGround = ([x, z]) => Math.abs(x) <= T.W / 2 && Math.abs(z) <= T.H / 2;
+// DEC-GROUND-EXTEND-1: the structure records, the existence rules and the state schedule were made for the ground as it was (6.2 x 6.1 km); the strips added east and north carry no structure layer (an object there has no
+// record, no existence statement and no schedule, so Q03.3 could not pass it). `inGround` is therefore the old ground, cut out of the extended frame: a point of the old coordinates (xo, zo) is (xn - ex, zn + ny) in the new ones.
+const EXT = T.meta.extension, EX = EXT ? (T.W - EXT.old_widthM) / 2 : 0, NY = EXT ? (T.H - EXT.old_heightM) / 2 : 0, W0 = EXT ? EXT.old_widthM : T.W, H0 = EXT ? EXT.old_heightM : T.H;
+const xz = c => T.xz(c[0], c[1]), inGround = ([x, z]) => Math.abs(x + EX) <= W0 / 2 && Math.abs(z - NY) <= H0 / 2;
+const OUTSIDE = EXT ? 'outside the area that the structure records cover (the loaded ground as it was, 6.2 x 6.1 km; the strips added east and north carry no structure layer, DEC-GROUND-EXTEND-1)' : 'outside the loaded ground (6.2 x 6.1 km)';
 
 // ---- source table (deduplicated; every feature points at keys)
 const SRC = {};
@@ -130,14 +134,14 @@ for (const f of STR) {
   }
   if (g.type === 'Polygon') {
     const ring = g.coordinates[0], w = ring.map(xz), n = w.filter(inGround).length;
-    if (n === 0) { row.decision = 'not drawn'; row.reason = 'outside the loaded ground (6.2 x 6.1 km)'; row.group = 'outside'; inv.push(row); continue; }
+    if (n === 0) { row.decision = 'not drawn'; row.reason = OUTSIDE; row.group = 'outside'; inv.push(row); continue; }
     const st = STOREY.get(p.id);
     buildings.push({ ...base, kind: gk === 'map_ink_mass' ? 'mass' : 'footprint', ring: ring.map(c => [r6(c[0]), r6(c[1])]), storeys: st || null });
     row.decision = 'drawn'; row.reason = gk === 'map_ink_mass' ? 'extruded as a schematic mass (extent of the drawn building symbols, not a building)' : 'extruded footprint'; row.group = gk === 'map_ink_mass' ? 'mass' : 'footprint'; row.class = 'buildings'; inv.push(row); continue;
   }
   // points
   const q = xz(g.coordinates);
-  if (!inGround(q)) { row.decision = 'not drawn'; row.reason = 'outside the loaded ground (6.2 x 6.1 km)'; row.group = 'outside'; inv.push(row); continue; }
+  if (!inGround(q)) { row.decision = 'not drawn'; row.reason = OUTSIDE; row.group = 'outside'; inv.push(row); continue; }
   if (p.status === 'unreviewed_machine_detection') { row.decision = 'not drawn'; row.reason = 'machine-detected plate symbol, not reviewed by hand (the basemap lists it as undrawn)'; row.group = 'unreviewed'; inv.push(row); continue; }
   points.push({ ...base, kind: gk === 'named_point' ? 'named_point' : 'building_point', pt: [r6(g.coordinates[0]), r6(g.coordinates[1])] });
   row.decision = 'marker'; row.reason = 'a point only (' + gk + '): a labelled marker, not a building'; row.group = 'point'; row.class = 'markers'; inv.push(row);
@@ -156,7 +160,7 @@ for (const f of FEN) {
   const p = f.properties, line = f.geometry.coordinates, w = line.map(xz), nIn = w.filter(inGround).length;
   const row = { layer: 'basemap fences', id: p.id, name: p.name || `OSM way ${p.osm_way_id}`, kind: p.subtype, geometry_kind: 'line (modern OSM line)', err_m: p.positional_error_m, conf: p.confidence, record: null };
   if (p.present_1863 !== true || p.draw !== true) { row.decision = 'not drawn'; row.group = 'fence not confirmed'; row.reason = (p.period_map_check && p.period_map_check.verdict === 'too_short') || /Shorter than 40 m/.test(p.notes || '') ? 'shorter than 40 m: not checked against the period sheet' : 'no continuous drawn line along it on the period sheet (a modern fence, or beyond the registration accuracy)'; inv.push(row); continue; }
-  if (nIn === 0) { row.decision = 'not drawn'; row.group = 'outside'; row.reason = 'outside the loaded ground (6.2 x 6.1 km)'; inv.push(row); continue; }
+  if (nIn === 0) { row.decision = 'not drawn'; row.group = 'outside'; row.reason = OUTSIDE; inv.push(row); continue; }
   const style = styleOf(p), sm = sample(w);
   let rec = null;
   const xl = XL[p.id] || null;
@@ -180,7 +184,7 @@ const road = (f, cls) => {
   const p = f.properties, row = { layer: 'basemap ' + (cls === 'lane' ? 'lanes' : cls.startsWith('rail') ? 'railways' : 'roads'), id: p.id, name: p.name, kind: p.subtype, geometry_kind: 'line', err_m: p.positional_error_m ?? null, conf: p.confidence, record: null };
   if (p.present_1863 !== true || p.confidence === 'Unknown') { row.decision = 'not drawn'; row.group = p.present_1863 === false ? 'post-1863' : 'unknown'; row.reason = p.present_1863 === false ? 'not in 1863 (post-1863 railway)' : 'extent unknown / confidence Unknown: the basemap does not draw it'; inv.push(row); return; }
   const lines = linesOf(f.geometry).map(l => l.map(c => [r6(c[0]), r6(c[1])])), inside = lines.filter(l => l.map(xz).some(inGround));
-  if (!inside.length) { row.decision = 'not drawn'; row.group = 'outside'; row.reason = 'outside the loaded ground (6.2 x 6.1 km)'; inv.push(row); return; }
+  if (!inside.length) { row.decision = 'not drawn'; row.group = 'outside'; row.reason = OUTSIDE; inv.push(row); return; }
   const surf = cls === 'rail_track' ? { surface: 'rail', basis: 'the line is the railway; track gauge and ballast are not in the record (generic bed)', tier: 'plausible-procedural' } : cls === 'rail_grade' ? { surface: 'grade', basis: 'graded, no track laid (p.subtype); bed colour generic', tier: 'plausible-procedural' } : cls === 'lane' ? { surface: 'cart', basis: 'NPS-TREAT-2004 p27-28: the woodlot section is a cart path, the outer sections improved; generic', tier: 'plausible-procedural' } : SURFACE(f);
   roads.push({ id: p.id, cls, name: p.name, subtype: p.subtype, surface: surf.surface, surface_basis: surf.basis, surface_tier: surf.tier, width_m: cls === 'rail_track' ? 4 : cls === 'rail_grade' ? 5 : widthOf(p), width_basis: 'generic (the width the basemap draws, BUILD.md 4.3), not measured', err: p.positional_error_m, conf: p.confidence, lines: inside, src: srcKeys(p), rec: ROAD_REC[p.id] || (XL[p.id] ? XL[p.id].rec : null), part: XL[p.id] && !ROAD_REC[p.id] ? XL[p.id].part || null : null, state_id: ROAD_REC[p.id] || (XL[p.id] ? stateIdOf(XL[p.id].rec, XL[p.id].part) : null), period_note: p.period_note || null, tier: XL[p.id] ? weaker(TIER_OF_CONF[p.confidence], XL[p.id].tier) : TIER_OF_CONF[p.confidence], existence: exOf(XL[p.id]) });
   row.decision = 'drawn'; row.group = cls; row.class = 'roads'; row.reason = `ground ribbon, ${surf.surface} surface (${surf.tier})`; inv.push(row);
@@ -203,7 +207,7 @@ for (const f of RAIL_NOGEO) inv.push({ layer: 'basemap railways (no geometry fil
 for (const l of LANE_INV) { if (LANES.some(f => f.properties.id.startsWith(l.id))) continue; inv.push({ layer: 'basemap lanes (inventory without geometry)', id: l.id, name: l.name, kind: 'lane', geometry_kind: 'none', err_m: null, conf: null, record: null, decision: 'not drawn', group: 'no geometry', reason: 'named lane with no traced line in the repository' }); }
 for (const f of BRIDGES) {
   const p = f.properties, q = xz(f.geometry.coordinates), row = { layer: 'basemap bridges', id: p.id, name: p.name, kind: p.subtype, geometry_kind: 'point (road centreline x stream)', err_m: p.positional_error_m, conf: p.confidence, record: null };
-  if (!inGround(q)) { row.decision = 'not drawn'; row.group = 'outside'; row.reason = 'outside the loaded ground (6.2 x 6.1 km)'; inv.push(row); continue; }
+  if (!inGround(q)) { row.decision = 'not drawn'; row.group = 'outside'; row.reason = OUTSIDE; inv.push(row); continue; }
   const kind = /^ford/.test(p.subtype) ? 'ford' : /^crossing/.test(p.subtype) ? 'crossing' : 'bridge';
   points.push({ id: p.id, name: p.name, subtype: p.subtype, kind, err: p.positional_error_m, conf: p.confidence, gk: 'crossing point', represents: 'the crossing of the catalogued road centreline with the stream, not a structure outline', src: srcKeys(p), rec: XL[p.id] ? XL[p.id].rec : null, part: null, state_id: XL[p.id] ? XL[p.id].rec : null, pt: f.geometry.coordinates.map(r6), tier: XL[p.id] ? weaker(TIER_OF_CONF[p.confidence], XL[p.id].tier) : TIER_OF_CONF[p.confidence], existence: exOf(XL[p.id]), present: true, notes: p.period_note || null, ...(TIER_OF_CONF[p.confidence] === 'open gap' ? { register: [REG_CROSSING_TYPE] } : {}) });
   row.decision = 'marker'; row.group = 'point'; row.class = 'markers'; row.reason = `a ${kind} at a point only: a labelled marker`; inv.push(row);

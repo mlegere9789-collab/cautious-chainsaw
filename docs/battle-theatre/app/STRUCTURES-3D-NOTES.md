@@ -9,7 +9,7 @@ Written by `app/tools/structures3d-notes.mjs` from `app/data/structures3d.json`,
 | Class | Drawn | How | Not drawn |
 |---|---|---|---|
 | Fences and walls | 30 lines, 6276 m, 1885 panels (1784 rail, 101 stone, 0 worm) | instanced panels (posts and rails, or stone courses) along the confirmed lines; line impostors mid-range; nothing beyond 1.6 km | 362 of 392 fence candidates (356 not confirmed on the period sheet, 6 outside the ground) |
-| Buildings | 40 footprints (extruded: walls, gable roof), 229 borough masses (flat tops, schematic) | one static mesh, per-object state; shadows cast | 16 of the 41 building records have no footprint (marker or nothing) |
+| Buildings | 38 footprints (extruded: walls, gable roof), 228 borough masses (flat tops, schematic) | one static mesh, per-object state; shadows cast | 18 of the 47 building records have no footprint (marker or nothing) |
 | Markers | 117 points (106 building symbols, 8 bridges/fords/crossings, trestle and depot) | a labelled pole with a diamond head, instanced; never a building | 73 machine-detected plate symbols not reviewed by hand; 13 rejected; the rest outside the ground |
 | Roads, lanes, railway | 30 lines (24 roads, 4 lanes, 2 railway lines) | ground ribbons on the terrain, blended, under the units | post-1863 railways, unknown extents, 18 named lanes with no traced line, 7 roads outside the ground |
 | Works and pre-existing walls | 17 rings at named places (no mapped line exists for any) | labelled rings of the place's own uncertainty (2D, as before); selectable | works with no finish time in the record (listed as open gaps) |
@@ -64,7 +64,7 @@ GPU memory of the structures: 2603.1 KB; draw calls per frame 3 to 7; triangles 
 | G-01 | Calef, Battery A, 2nd US (six 3-inch rifles) | gun_emplacement | none | — | inferred | not drawn: no emplacement geometry; the guns of a battery with a stated count are drawn by the unit layer, not as an emplacement |
 | G-02 | I Corps batteries (Wainwright, 20-22 guns; four batteri… | gun_emplacement | none | — | documented | not drawn: no emplacement geometry; the guns of a battery with a stated count are drawn by the unit layer, not as an emplacement |
 | G-03 | Wiedrich (1st NY I), Ricketts (Pa. F&G); Stewart (Batte… | gun_emplacement | none | — | documented | not drawn: no emplacement geometry; the guns of a battery with a stated count are drawn by the unit layer, not as an emplacement |
-| G-04 | Latimer's battalion, about 20 guns in five batteries (C… | gun_emplacement | none | — | documented | not drawn: no emplacement geometry; the guns of a battery with a stated count are drawn by the unit layer, not as an emplacement |
+| G-04 | Latimer's battalion, about 20 guns in five batteries (C… | gun_emplacement | none | — | inferred | not drawn: no emplacement geometry; the guns of a battery with a stated count are drawn by the unit layer, not as an emplacement |
 | G-05 | Smith's 4th NY (six 10-pdr Parrotts) | gun_emplacement | none | — | documented | not drawn: no emplacement geometry; the guns of a battery with a stated count are drawn by the unit layer, not as an emplacement |
 | G-06 | Hazlett's Battery D, 5th US | gun_emplacement | none | — | documented | not drawn: no emplacement geometry; the guns of a battery with a stated count are drawn by the unit layer, not as an emplacement |
 | G-07 | Hart's 15th NY (four Napoleons) | gun_emplacement | none | — | inferred | not drawn: no emplacement geometry; the guns of a battery with a stated count are drawn by the unit layer, not as an emplacement |
@@ -82,7 +82,7 @@ GPU memory of the structures: 2603.1 KB; draw calls per frame 3 to 7; triangles 
 | bld-schmucker-hall | Lutheran Seminary "Schmucker Hall" (Old Dorm) | building | STR-TOWN-SCHMUCKER_HALL (footprint_2023_outline, 4 m) | 4 | documented | drawn (extruded footprint): 1 footprint; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
 | bld-pennsylvania-hall | Pennsylvania Hall (Pennsylvania College) | building | STR-TOWN-PENN_HALL (footprint_2023_outline, 4 m) | 4 | inferred | drawn (extruded footprint): 1 footprint; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
 | bld-courthouse | Adams County Courthouse | building | STR-TOWN-COURTHOUSE (footprint_2023_outline, 8 m) | 8 | inferred | drawn (extruded footprint): 1 footprint; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
-| bld-rr-station | Railroad station (Carlisle Street) | building | STR-TOWN-DEPOT (footprint_2023_outline, 6 m) | 6 | inferred | drawn (extruded footprint): 1 footprint; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
+| bld-rr-station | Railroad station (Carlisle Street) | building | STR-TOWN-DEPOT (footprint_2023_outline, 6 m) | 6 | inferred | drawn (extruded footprint): 1 footprint and 1 marker; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
 | bld-rock-creek-rr-bridge | Rock Creek railroad trestle / bridge | bridge | none | — | documented | marker only: only a map-symbol point (1 marker); no footprint is invented |
 | bld-evergreen-gatehouse | Evergreen Cemetery gatehouse | building | STR-TOWN-GATEHOUSE (footprint_2023_outline, 4 m) | 4 | documented | drawn (extruded footprint): 1 footprint; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
 | bld-wade-house | Jennie (Ginnie) Wade house | building | STR-TOWN-WADE_HOUSE (footprint_2023_outline, 6 m) | 6 | inferred | drawn (extruded footprint): 1 footprint; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
@@ -91,10 +91,10 @@ GPU memory of the structures: 2603.1 KB; draw calls per frame 3 to 7; triangles 
 | bld-sweney-rupp-mccreary | Sweney House (now Farnsworth) and Rupp house | building | none | — | documented | not drawn: no entry in the basemap structures catalogue (named place only) |
 | bld-town-belfry | Town church belfry | building | none | — | inferred | not drawn: no entry in the basemap structures catalogue (named place only) |
 | bld-st-francis-xavier | St. Francis Xavier Catholic church | building | none | — | documented | not drawn: no entry in the basemap structures catalogue (named place only) |
-| bld-presbyterian-church | Presbyterian Church (208 Baltimore St) | building | STR-TOWN-PRESBYTERIAN_CHURCH (footprint_2023_outline, 40 m) | 40 | documented | drawn (extruded footprint): 1 footprint; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
+| bld-presbyterian-church | Presbyterian Church (208 Baltimore St) | building | STR-TOWN-PRESBYTERIAN_CHURCH (footprint_2023_outline, 40 m) | 40 | documented | not drawn: its catalogue entries have no georeferenced geometry (UNKNOWN position) |
 | bld-mcpherson-farm | McPherson farm (Edward McPherson owner, tenant John Sle… | building | STR-MCPHERSON-BARN1 (footprint_2023_outline, 4 m) | 4 | documented | drawn (extruded footprint): 1 footprint; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
 | bld-thompson-house | Thompson house (Lee's HQ) | building | STR-TOWN-THOMPSON_HOUSE (footprint_2023_outline, 4 m) | 4 | inferred | drawn (extruded footprint): 1 footprint; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
-| bld-mcmillan-farm | McMillan farm | building | STR-MCMILLAN-HOUSE1 (footprint_2023_outline, 4 m); STR-MCMILLAN-BARN1 (map_symbol_point, … | 25 | documented | drawn (extruded footprint): 1 footprint and 2 markers; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
+| bld-mcmillan-farm | McMillan farm | building | STR-MCMILLAN-HOUSE1 (footprint_2023_outline, 4 m); STR-MCMILLAN-BARN1 (map_symbol_point, … | 25 | inferred | drawn (extruded footprint): 1 footprint and 2 markers; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
 | bld-herbst | Herbst (McPherson) Woods and house/barn | building | none | — | inferred | not drawn: no entry in the basemap structures catalogue (named place only) |
 | bld-codori-farm | Codori farm | building | STR-CODORI-HOUSE1 (footprint_2023_outline, 4 m); STR-CODORI-OUTBUILDING1 (map_symbol_poin… | 11 | documented | drawn (extruded footprint): 1 footprint and 2 markers; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
 | bld-klingle-farm | Klingle (Klingel) farm | building | STR-KLINGEL-HOUSE1 (footprint_2023_outline, 4 m); STR-KLINGEL-OUTBUILDING1 (map_symbol_po… | 10 | inferred | drawn (extruded footprint): 1 footprint and 1 marker; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
@@ -102,7 +102,7 @@ GPU memory of the structures: 2603.1 KB; draw calls per frame 3 to 7; triangles 
 | bld-bliss-farm | Bliss farm | building | STR-BLISS-HOUSE1 (map_symbol_point, 20 m); STR-BLISS-BARN1 (map_symbol_point, 20 m) | 20 | documented | marker only: only a map-symbol point (2 markers); no footprint is invented |
 | bld-sherfy-farm | Sherfy farm | building | STR-SHERFY-OUTBUILDING1 (map_symbol_point, 11 m); STR-SHERFY-HOUSE1 (footprint_2023_outli… | 11 | documented | drawn (extruded footprint): 1 footprint and 2 markers; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
 | bld-wentz-farm | Wentz farm | building | STR-WENTZ-HOUSE1 (map_symbol_point, 20 m); STR-WENTZ-OUTBUILDING1 (map_symbol_point, 25 m… | 25 | inferred | marker only: only a map-symbol point (3 markers); no footprint is invented |
-| bld-trostle-farm | Trostle farm | building | STR-TROSTLE-SUMMER_KITCHEN1 (footprint_2023_outline, 15 m); STR-TROSTLE-HOG_PEN1 (photo_p… | 25 | documented | drawn (extruded footprint): 3 footprints and 1 marker; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
+| bld-trostle-farm | Trostle farm | building | STR-TROSTLE-SUMMER_KITCHEN1 (footprint_2023_outline, 15 m); STR-TROSTLE-HOG_PEN1 (photo_p… | 25 | inferred | drawn (extruded footprint): 3 footprints and 1 marker; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
 | bld-rose-farm | Rose farm | building | STR-ROSE-OUTBUILDING2 (map_symbol_point, 10 m); STR-ROSE-HOUSE1 (footprint_2023_outline, … | 10 | documented | drawn (extruded footprint): 1 footprint and 2 markers; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
 | bld-bushman-farm | Bushman farm | building | STR-BUSHMAN-HOUSE1 (footprint_2023_outline, 4 m); STR-BUSHMAN-BARN1 (footprint_2023_outli… | 4 | documented | drawn (extruded footprint): 2 footprints; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
 | bld-warfield-house | Warfield (James) house | building | STR-WARFIELD_SNYDER-HOUSE1 (footprint_2023_outline, 4 m); STR-WARFIELD_SNYDER-OUTBUILDING… | 10 | inferred | drawn (extruded footprint): 1 footprint and 3 markers; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
@@ -113,7 +113,7 @@ GPU memory of the structures: 2603.1 KB; draw calls per frame 3 to 7; triangles 
 | bld-hummelbaugh-farm | Hummelbaugh farm | building | STR-HUMMELBAUGH-HOUSE1 (footprint_2023_outline, 4 m); STR-HUMMELBAUGH-OUTBUILDING1 (footp… | 4 | inferred | drawn (extruded footprint): 2 footprints; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
 | bld-brian-farm | Brian (Bryan) farm | building | STR-BRYAN-HOUSE1 (footprint_2023_outline, 4 m); STR-BRYAN-BARN1 (footprint_2023_outline, … | 4 | inferred | drawn (extruded footprint): 2 footprints; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
 | bld-biggs-house | Biggs house | building | none | — | documented | not drawn: its catalogue entries have no georeferenced geometry (UNKNOWN position) |
-| bld-spangler-farm | Spangler farm | building | STR-SPANGLER_H-HOUSE1 (footprint_2023_outline, 4 m); STR-SPANGLER_H-OUTBUILDING3 (map_sym… | 10 | documented | drawn (extruded footprint): 2 footprints and 3 markers; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
+| bld-spangler-farm | Spangler farm | building | STR-SPANGLER_H-HOUSE1 (footprint_2023_outline, 4 m); STR-SPANGLER_H-OUTBUILDING3 (map_sym… | 10 | documented | drawn (extruded footprint): 1 footprint and 3 markers; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
 | bld-granite-schoolhouse | Granite Schoolhouse | building | none | — | documented | not drawn: its catalogue entries have no georeferenced geometry (UNKNOWN position) |
 | bld-taney-farm | Taney farm | building | none | — | inferred | not drawn: no entry in the basemap structures catalogue (named place only) |
 | bld-rummel-farm | Rummel farm | building | none | — | inferred | not drawn: no entry in the basemap structures catalogue (named place only) |
@@ -128,7 +128,7 @@ GPU memory of the structures: 2603.1 KB; draw calls per frame 3 to 7; triangles 
 | FEN-warfield | Warfield fences | fence | none | — | inferred | not drawn: fence of a named farm or place; no fence line in the repository is named for it (the 36 confirmed lines are unnamed), so none is attributed |
 | FEN-rummel | Rummel fences | fence | none | — | inferred | not drawn: fence of a named farm or place; no fence line in the repository is named for it (the 36 confirmed lines are unnamed), so none is attributed |
 | FEN-sherfy-orchard | Sherfy orchard and fences | fence_and_orchard | none | — | inferred | not drawn: fence of a named farm or place; no fence line in the repository is named for it (the 36 confirmed lines are unnamed), so none is attributed |
-| FEN-mcmillan | McMillan fences | fence | none | — | documented | not drawn: fence of a named farm or place; no fence line in the repository is named for it (the 36 confirmed lines are unnamed), so none is attributed |
+| FEN-mcmillan | McMillan fences | fence | none | — | inferred | not drawn: fence of a named farm or place; no fence line in the repository is named for it (the 36 confirmed lines are unnamed), so none is attributed |
 | FEN-seminary-ridge | Seminary Ridge fences | fence | none | — | documented | not drawn: fence of a named farm or place; no fence line in the repository is named for it (the 36 confirmed lines are unnamed), so none is attributed |
 | FEN-gamble-cavalry | Gamble's cavalry fence | fence | none | — | inferred | not drawn: fence of a named farm or place; no fence line in the repository is named for it (the 36 confirmed lines are unnamed), so none is attributed |
 | FEN-mcpherson-railroad-grade | McPherson / railroad-grade fences | fence_virginia_worm | none | — | documented | not drawn: fence of a named farm or place; no fence line in the repository is named for it (the 36 confirmed lines are unnamed), so none is attributed |
@@ -136,29 +136,47 @@ GPU memory of the structures: 2603.1 KB; draw calls per frame 3 to 7; triangles 
 | FEN-evergreen-cemetery | Evergreen Cemetery fences | fence_iron_other | none | — | inferred | not drawn: fence of a named farm or place; no fence line in the repository is named for it (the 36 confirmed lines are unnamed), so none is attributed |
 | FEN-mccreary-house | McCreary house fence | fence | none | — | documented | not drawn: fence of a named farm or place; no fence line in the repository is named for it (the 36 confirmed lines are unnamed), so none is attributed |
 | FEN-cemetery-ridge-walls | Cemetery Ridge walls | stone_wall | none | — | documented | not drawn: fence of a named farm or place; no fence line in the repository is named for it (the 36 confirmed lines are unnamed), so none is attributed |
-| RD-turnpikes | Turnpikes to Chambersburg, York, Baltimore | road | RD-001, RD-002, RD-006 | 32 | — | drawn (ground ribbon): by name: RD-001, RD-002, RD-006; surface from the record, generic where not printed |
-| RD-baltimore-pike | Baltimore Pike | road | RD-001 | 22 | — | drawn (ground ribbon): by name: RD-001; surface from the record, generic where not printed |
-| RD-taneytown-road | Taneytown Road | road | RD-004 | 20 | — | drawn (ground ribbon): by name: RD-004; surface from the record, generic where not printed |
-| RD-wheatfield-road | Wheatfield Road / Peach Orchard Road | road | RD-014 | 27 | — | drawn (ground ribbon): by name: RD-014; surface from the record, generic where not printed |
-| RD-chambersburg-pike | Chambersburg Pike | road | RD-002 | 28 | — | drawn (ground ribbon): by name: RD-002; surface from the record, generic where not printed |
-| RD-avenues | Hancock Avenue, Pleasonton Avenue and other avenues | avenue_not_in_1863 | none | — | — | never drawn: the avenues are not in 1863 (rule RULE-04, B.8.4) |
-| RD-other-roads | Other roads (Hagerstown, Fairfield, Emmitsburg, Hanover… | road | RD-003, RD-005, RD-010, RD-015 | 37 | — | drawn (ground ribbon): by name: RD-003, RD-005, RD-010, RD-015; surface from the record, generic where not printed |
-| ENV-wheatfield-wheat | Wheatfield wheat | crop | none | — | — | not drawn: an environment, group or person state, not a structure |
-| ENV-evergreen-cemetery | Evergreen Cemetery | cemetery | none | — | — | not drawn: an environment, group or person state, not a structure |
-| ENV-confederate-position | Confederate position | world_state | none | — | — | not drawn: an environment, group or person state, not a structure |
-| ENV-plum-run | Plum Run and low ground | terrain | none | — | — | not drawn: an environment, group or person state, not a structure |
-| GROUP-hospital-sites | Hospital sites (all) | group | none | — | — | not drawn: an environment, group or person state, not a structure |
-| PERSON-armistead | Armistead | person_state | none | — | — | not drawn: an environment, group or person state, not a structure |
-| RD-gettysburg-railroad | Railroad | railroad | RL-001 | 25 | — | drawn (ground ribbon): by name: RL-001; surface from the record, generic where not printed |
-| WS-080-land | Land | epilogue_state | none | — | — | not drawn: an epilogue state of the ground, people or sky, not a structure |
-| WS-081-reburials | Reburials | epilogue_state | none | — | — | not drawn: an epilogue state of the ground, people or sky, not a structure |
-| WS-082-layout | Layout | epilogue_state | none | — | — | not drawn: an epilogue state of the ground, people or sky, not a structure |
-| WS-083-platform | Platform | epilogue_state | none | — | — | not drawn: an epilogue state of the ground, people or sky, not a structure |
-| WS-084-surrounding-ground | Surrounding ground | epilogue_state | none | — | — | not drawn: an epilogue state of the ground, people or sky, not a structure |
-| WS-085-season | Season | epilogue_state | none | — | — | not drawn: an epilogue state of the ground, people or sky, not a structure |
-| WS-086-sun-sky | Sun and sky | epilogue_state | none | — | — | not drawn: an epilogue state of the ground, people or sky, not a structure |
-| WS-087-crowd | Crowd | epilogue_state | none | — | — | not drawn: an epilogue state of the ground, people or sky, not a structure |
-| WS-088-torch-lit-evening | Torch-lit evening before | epilogue_state | none | — | — | not drawn: an epilogue state of the ground, people or sky, not a structure |
+| RD-turnpikes | Turnpikes to Chambersburg, York, Baltimore | road | RD-001, RD-002, RD-006 | 32 | plausible-procedural | drawn (ground ribbon): by name: RD-001, RD-002, RD-006; surface from the record, generic where not printed |
+| RD-baltimore-pike | Baltimore Pike | road | RD-001 | 22 | plausible-procedural | drawn (ground ribbon): by name: RD-001; surface from the record, generic where not printed |
+| RD-taneytown-road | Taneytown Road | road | RD-004 | 20 | plausible-procedural | drawn (ground ribbon): by name: RD-004; surface from the record, generic where not printed |
+| RD-wheatfield-road | Wheatfield Road / Peach Orchard Road | road | RD-014 | 27 | plausible-procedural | drawn (ground ribbon): by name: RD-014; surface from the record, generic where not printed |
+| RD-chambersburg-pike | Chambersburg Pike | road | RD-002 | 28 | plausible-procedural | drawn (ground ribbon): by name: RD-002; surface from the record, generic where not printed |
+| RD-avenues | Hancock Avenue, Pleasonton Avenue and other avenues | avenue_not_in_1863 | none | — | plausible-procedural | never drawn: the avenues are not in 1863 (rule RULE-04, B.8.4) |
+| RD-other-roads | Other roads (Hagerstown, Fairfield, Emmitsburg, Hanover… | road | RD-003, RD-005, RD-010, RD-015 | 37 | plausible-procedural | drawn (ground ribbon): by name: RD-003, RD-005, RD-010, RD-015; surface from the record, generic where not printed |
+| ENV-wheatfield-wheat | Wheatfield wheat | crop | none | — | inferred | not drawn: an environment, group or person state, not a structure |
+| ENV-evergreen-cemetery | Evergreen Cemetery | cemetery | none | — | inferred | not drawn: an environment, group or person state, not a structure |
+| ENV-confederate-position | Confederate position | world_state | none | — | inferred | not drawn: an environment, group or person state, not a structure |
+| ENV-plum-run | Plum Run and low ground | terrain | none | — | inferred | not drawn: an environment, group or person state, not a structure |
+| GROUP-hospital-sites | Hospital sites (all) | group | none | — | inferred | not drawn: an environment, group or person state, not a structure |
+| PERSON-armistead | Armistead | person_state | none | — | inferred | not drawn: an environment, group or person state, not a structure |
+| RD-gettysburg-railroad | Railroad | railroad | RL-001 | 25 | inferred | drawn (ground ribbon): by name: RL-001; surface from the record, generic where not printed |
+| WS-080-land | Land | epilogue_state | none | — | inferred | not drawn: an epilogue state of the ground, people or sky, not a structure |
+| WS-081-reburials | Reburials | epilogue_state | none | — | inferred | not drawn: an epilogue state of the ground, people or sky, not a structure |
+| WS-082-layout | Layout | epilogue_state | none | — | inferred | not drawn: an epilogue state of the ground, people or sky, not a structure |
+| WS-083-platform | Platform | epilogue_state | none | — | inferred | not drawn: an epilogue state of the ground, people or sky, not a structure |
+| WS-084-surrounding-ground | Surrounding ground | epilogue_state | none | — | inferred | not drawn: an epilogue state of the ground, people or sky, not a structure |
+| WS-085-season | Season | epilogue_state | none | — | inferred | not drawn: an epilogue state of the ground, people or sky, not a structure |
+| WS-086-sun-sky | Sun and sky | epilogue_state | none | — | inferred | not drawn: an epilogue state of the ground, people or sky, not a structure |
+| WS-087-crowd | Crowd | epilogue_state | none | — | inferred | not drawn: an epilogue state of the ground, people or sky, not a structure |
+| WS-088-torch-lit-evening | Torch-lit evening before | epilogue_state | none | — | inferred | not drawn: an epilogue state of the ground, people or sky, not a structure |
+| bld-dobbin-house | Dobbin House | building | STR-TOWN-DOBBIN_HOUSE (footprint_traced, 6 m) | 6 | inferred | drawn (extruded footprint): 1 footprint; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
+| bld-garlach-house | Garlach house | building | STR-TOWN-GARLACH_HOUSE (footprint_2023_outline, 6 m) | 6 | inferred | drawn (extruded footprint): 1 footprint; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
+| bld-sheads-house | Sheads house | building | STR-TOWN-SHEADS_HOUSE (footprint_traced, 6 m) | 6 | inferred | drawn (extruded footprint): 1 footprint; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
+| bld-mcallister-mill | McAllister's Mill complex | building | STR-SITE-MCALLISTER_MILL (named_point, 150 m) | 150 | inferred | marker only: only a map-symbol point (1 marker); no footprint is invented |
+| RD-emmitsburg-road | Emmitsburg Road | road | none | — | inferred | not drawn: no road geometry for this record |
+| RD-harrisburg-road | Harrisburg Road | road | none | — | inferred | not drawn: no road geometry for this record |
+| RD-york-pike | York Pike | road | none | — | inferred | not drawn: no road geometry for this record |
+| bld-rx-borough-masses | Gettysburg borough building masses of the 1868-69 plate… | building | none | — | plausible-procedural | drawn (extruded footprint): 228 footprints; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
+| bld-rx-plate-symbols | Building symbols of the 1868-69 plate at labelled farms… | building | none | — | plausible-procedural | drawn (extruded footprint): 2 footprints and 75 markers; footprint is the 2023 outline of the surviving building (the 1863 form may be smaller); height and roof generic |
+| RD-hanover-road | Hanover Road | road | none | — | inferred | not drawn: no road geometry for this record |
+| RD-carlisle-road | Carlisle Road | road | none | — | inferred | not drawn: no road geometry for this record |
+| RD-mummasburg-road | Mummasburg Road | road | none | — | inferred | not drawn: no road geometry for this record |
+| RD-hagerstown-road | Hagerstown Road (Fairfield Road of the ten-road list) | road | none | — | inferred | not drawn: no road geometry for this record |
+| RD-black-horse-tavern-road | Black Horse Tavern Road | road | none | — | inferred | not drawn: no road geometry for this record |
+| RD-millerstown-road | Fairfield road at the Peach Orchard (the Millerstown ro… | road | none | — | inferred | not drawn: no road geometry for this record |
+| RD-trostle-lane | Trostle lane (Emmitsburg Road to the Codori-Trostle woo… | road | none | — | inferred | not drawn: no road geometry for this record |
+| RD-unfinished-railroad-grade | Unfinished Gettysburg Railroad grade west of the boroug… | road | none | — | inferred | not drawn: no road geometry for this record |
+| FEN-rx-nps-rot-lines | Fence lines of the 1868-69 sheet that the NPS rebuilt (… | fence | FN-0014 (OSM line, 25 m); FN-0018 (OSM line, 25 m); FN-0043 (OSM line, 25 m); FN-0046 (OS… | 25 | plausible-procedural | drawn (27 attributed lines): attributed by proximity to the named road (inferred); the record's state rows drive these lines |
 
 ## 4. Inventory B: every feature of the basemap1863 layers
 
@@ -167,12 +185,11 @@ One decision for each of the 1,078 features is in `app/data/structures3d-invento
 | Layer | Decision | Group | Features | Reason |
 |---|---|---|---|---|
 | basemap bridges | marker | point | 8 | a bridge at a point only: a labelled marker |
-| basemap bridges | not drawn | outside | 11 | outside the loaded ground (6.2 x 6.1 km) |
-| basemap fences | drawn | fence | 27 | rail fence line confirmed on the period sheet |
-| basemap fences | drawn | fence attributed | 3 | rail fence line confirmed on the period sheet |
+| basemap bridges | not drawn | outside | 11 | outside the area that the structure records cover (the loaded ground as it was, 6.2 x 6.1 km; the strips added east and north carry no structure layer, DEC-GROUND-EXTEND-1) |
+| basemap fences | drawn | fence attributed | 30 | rail fence line confirmed on the period sheet |
 | basemap fences | not drawn | fence not confirmed | 271 | no continuous drawn line along it on the period sheet (a modern fence, or beyond the registration accuracy) |
 | basemap fences | not drawn | fence not confirmed | 85 | shorter than 40 m: not checked against the period sheet |
-| basemap fences | not drawn | outside | 6 | outside the loaded ground (6.2 x 6.1 km) |
+| basemap fences | not drawn | outside | 6 | outside the area that the structure records cover (the loaded ground as it was, 6.2 x 6.1 km; the strips added east and north carry no structure layer, DEC-GROUND-EXTEND-1) |
 | basemap lanes | drawn | lane | 4 | ground ribbon, cart surface |
 | basemap lanes (inventory without geometry) | not drawn | no geometry | 18 | named lane with no traced line in the repository |
 | basemap railways | drawn | rail_track | 1 | ground ribbon, rail surface |
@@ -182,65 +199,67 @@ One decision for each of the 1,078 features is in `app/data/structures3d-invento
 | basemap railways | not drawn | unknown | 1 | extent unknown / confidence Unknown: the basemap does not draw it |
 | basemap railways (no geometry file) | not drawn | post-1863 | 1 | not in 1863 (no geometry) |
 | basemap roads | drawn | road | 24 | ground ribbon, macadam surface |
-| basemap roads | not drawn | outside | 7 | outside the loaded ground (6.2 x 6.1 km) |
+| basemap roads | not drawn | outside | 7 | outside the area that the structure records cover (the loaded ground as it was, 6.2 x 6.1 km; the strips added east and north carry no structure layer, DEC-GROUND-EXTEND-1) |
 | basemap roads | not drawn | unknown | 1 | extent unknown / confidence Unknown: the basemap does not draw it |
-| basemap structures | drawn | mass | 229 | extruded as a schematic mass |
-| basemap structures | drawn | footprint | 40 | extruded footprint |
+| basemap structures | drawn | mass | 228 | extruded as a schematic mass |
+| basemap structures | drawn | footprint | 38 | extruded footprint |
 | basemap structures | marker | point | 107 | a point only |
-| basemap structures | not drawn | outside | 129 | outside the loaded ground (6.2 x 6.1 km) |
+| basemap structures | not drawn | outside | 129 | outside the area that the structure records cover (the loaded ground as it was, 6.2 x 6.1 km; the strips added east and north carry no structure layer, DEC-GROUND-EXTEND-1) |
 | basemap structures | not drawn | unreviewed | 73 | machine-detected plate symbol, not reviewed by hand (the basemap lists it as undrawn) |
 | basemap structures | not drawn | no geometry | 14 | no georeferenced geometry in the repository (UNKNOWN position) |
 | basemap structures | not drawn | rejected | 13 | rejected: not a building symbol (the review found no building at the point) |
+| basemap structures | not drawn | later building | 1 | the only geometry is the outline of a later building (later building on the 1863 site/foundation (not the 1863 structure itself)); the 1863 footprint is not documented, so nothing is drawn for the 1863 structure (an open gap, the record and its state schedule are kept) |
+| basemap structures | not drawn | later building | 1 | the only geometry is the outline of a later building (present building outline; 1863 form may have been smaller); the 1863 footprint is not documented, so nothing is drawn for the 1863 structure (an open gap, the record and its state schedule are kept) |
+| basemap structures | not drawn | registry: not drawn | 1 | the registry says it is not drawn (status not_drawn_duplicate_of_penn_hall): this Warren building mass is Pennsylvania College (Penn Hall); the plate georeference puts it 69 m from the surviving building. Not drawn twice: Penn Hall is dr |
 
 ### 4.1 Fences and walls drawn (30 lines)
 
 | Line | OSM way | Style drawn | Length (m) | Error (m) | Sheet check (continuity) | Attributed to | Sources |
 |---|---|---|---|---|---|---|---|
-| FN-0014 | 579072108 | rail fence (generic 1.52 m) | 273 | 25 | 1 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
-| FN-0018 | 597550954 | rail fence (generic 1.52 m) | 127 | 25 | 0.91 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
-| FN-0043 | 710894168 | rail fence (generic 1.52 m) | 154 | 25 | 0.81 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
-| FN-0046 | 710973190 | rail fence (generic 1.52 m) | 203 | 25 | 1 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
-| FN-0127 | 762915470 | stone wall (generic 0.76 m) | 302 | 25 | 1 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0014 | 579072108 | rail fence (generic 1.52 m) | 273 | 25 | 1 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0018 | 597550954 | rail fence (generic 1.52 m) | 127 | 25 | 0.91 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0043 | 710894168 | rail fence (generic 1.52 m) | 154 | 25 | 0.81 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0046 | 710973190 | rail fence (generic 1.52 m) | 203 | 25 | 1 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0127 | 762915470 | stone wall (generic 0.76 m) | 302 | 25 | 1 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
 | FN-0134 | 762932618 | rail fence (generic 1.52 m) | 136 | 25 | 1 | FEN-emmitsburg-road (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
 | FN-0139 | 762935620 | rail fence (generic 1.52 m) | 140 | 25 | 0.92 | FEN-emmitsburg-road (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
-| FN-0159 | 776469182 | rail fence (generic 1.52 m) | 137 | 25 | 0.96 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
-| FN-0161 | 776469184 | rail fence (generic 1.52 m) | 109 | 25 | 0.95 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
-| FN-0170 | 776469196 | rail fence (generic 1.52 m) | 108 | 25 | 1 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
-| FN-0180 | 776469206 | rail fence (generic 1.52 m) | 138 | 25 | 1 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
-| FN-0182 | 776469208 | rail fence (generic 1.52 m) | 112 | 25 | 1 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
-| FN-0184 | 776469210 | rail fence (generic 1.52 m) | 152 | 25 | 1 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
-| FN-0185 | 776469211 | rail fence (generic 1.52 m) | 158 | 25 | 1 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
-| FN-0193 | 776469222 | rail fence (generic 1.52 m) | 448 | 25 | 1 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
-| FN-0198 | 776492884 | rail fence (generic 1.52 m) | 203 | 25 | 1 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
-| FN-0199 | 776492885 | rail fence (generic 1.52 m) | 177 | 25 | 0.97 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
-| FN-0200 | 776492886 | rail fence (generic 1.52 m) | 181 | 25 | 1 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
-| FN-0202 | 776492888 | rail fence (generic 1.52 m) | 172 | 25 | 1 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
-| FN-0203 | 776492889 | rail fence (generic 1.52 m) | 538 | 25 | 1 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
-| FN-0205 | 776492891 | rail fence (generic 1.52 m) | 290 | 25 | 0.94 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
-| FN-0215 | 776492901 | rail fence (generic 1.52 m) | 192 | 25 | 1 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
-| FN-0239 | 776821037 | rail fence (generic 1.52 m) | 668 | 25 | 0.97 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
-| FN-0267 | 777380130 | rail fence (generic 1.52 m) | 178 | 25 | 1 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
-| FN-0268 | 777380131 | rail fence (generic 1.52 m) | 138 | 25 | 1 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
-| FN-0272 | 777380135 | rail fence (generic 1.52 m) | 271 | 25 | 1 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
-| FN-0275 | 777380138 | rail fence (generic 1.52 m) | 213 | 25 | 0.97 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
-| FN-0276 | 777380139 | rail fence (generic 1.52 m) | 207 | 25 | 0.94 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0159 | 776469182 | rail fence (generic 1.52 m) | 137 | 25 | 0.96 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0161 | 776469184 | rail fence (generic 1.52 m) | 109 | 25 | 0.95 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0170 | 776469196 | rail fence (generic 1.52 m) | 108 | 25 | 1 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0180 | 776469206 | rail fence (generic 1.52 m) | 138 | 25 | 1 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0182 | 776469208 | rail fence (generic 1.52 m) | 112 | 25 | 1 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0184 | 776469210 | rail fence (generic 1.52 m) | 152 | 25 | 1 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0185 | 776469211 | rail fence (generic 1.52 m) | 158 | 25 | 1 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0193 | 776469222 | rail fence (generic 1.52 m) | 448 | 25 | 1 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0198 | 776492884 | rail fence (generic 1.52 m) | 203 | 25 | 1 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0199 | 776492885 | rail fence (generic 1.52 m) | 177 | 25 | 0.97 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0200 | 776492886 | rail fence (generic 1.52 m) | 181 | 25 | 1 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0202 | 776492888 | rail fence (generic 1.52 m) | 172 | 25 | 1 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0203 | 776492889 | rail fence (generic 1.52 m) | 538 | 25 | 1 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0205 | 776492891 | rail fence (generic 1.52 m) | 290 | 25 | 0.94 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0215 | 776492901 | rail fence (generic 1.52 m) | 192 | 25 | 1 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0239 | 776821037 | rail fence (generic 1.52 m) | 668 | 25 | 0.97 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0267 | 777380130 | rail fence (generic 1.52 m) | 178 | 25 | 1 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0268 | 777380131 | rail fence (generic 1.52 m) | 138 | 25 | 1 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0272 | 777380135 | rail fence (generic 1.52 m) | 271 | 25 | 1 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0275 | 777380138 | rail fence (generic 1.52 m) | 213 | 25 | 0.97 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0276 | 777380139 | rail fence (generic 1.52 m) | 207 | 25 | 0.94 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
 | FN-0285 | 777387203 | rail fence (generic 1.52 m) | 56 | 25 | 1 | FEN-emmitsburg-road (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
-| FN-0329 | 779833689 | rail fence (generic 1.52 m) | 95 | 25 | 0.94 | — (no record names it) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
+| FN-0329 | 779833689 | rail fence (generic 1.52 m) | 95 | 25 | 0.94 | FEN-rx-nps-rot-lines (inferred) | OSM, NPS-TREAT-2004, LOC-BACH-1876 |
 
 The 1863 style of a line is not read from the period sheet. Lines along the Emmitsburg Road (at least 70 percent of the line within 45 m of the road centreline, a rail style, as the record) take that record's state rows; every other line has no state row and stays as it is.
 
-### 4.2 Buildings drawn as footprints (40)
+### 4.2 Buildings drawn as footprints (38)
 
 | Id | Name | Geometry | Error (m) | Tier | Record | Height / form basis |
 |---|---|---|---|---|---|---|
 | STR-KLINGEL-HOUSE1 | Klingel farm house | footprint_2023_outline | 4 | inferred | bld-klingle-farm | 8.3 m to the ridge; 2 storeys documented (NPS-CLI-EMM quotation on STR-KLINGEL-HOUSE1 ("Two-story log house 26 x 21 ft"… |
 | STR-TROSTLE-HOUSE1 | Trostle farm house | footprint_2023_outline | 4 | inferred | bld-trostle-farm#house | 9.6 m to the ridge; generic farmhouse: 2 storeys of 3 m (plausible-procedural class default) |
 | STR-TROSTLE-BARN1 | Trostle barn | footprint_2023_outline | 4 | inferred | bld-trostle-farm#barn | 8.8 m to the ridge; generic bank_barn eave height 5.2 m (plausible-procedural class default) |
-| STR-TROSTLE-SUMMER_KITCHEN1 | Trostle summer kitchen (under construction) | footprint_2023_outline | 15 | inferred | bld-trostle-farm | 4.4 m to the ridge; generic outbuilding: 1 storeys of 3 m (plausible-procedural class default) |
+| STR-TROSTLE-SUMMER_KITCHEN1 | Trostle summer kitchen (under construction) | footprint_2023_outline | 15 | plausible-procedural | bld-trostle-farm#plate-symbols | 4.4 m to the ridge; generic outbuilding: 1 storeys of 3 m (plausible-procedural class default) |
 | STR-SHERFY-HOUSE1 | Sherfy farm house | footprint_2023_outline | 4 | inferred | bld-sherfy-farm#house | 8.9 m to the ridge; 2 storeys documented (dims_documented of STR-SHERFY-HOUSE1 ("brick Georgian, 2 stories")); storey h… |
 | STR-CODORI-HOUSE1 | Codori farm house (1834 section) | footprint_2023_outline | 4 | inferred | bld-codori-farm | 8.9 m to the ridge; generic farmhouse: 2 storeys of 3 m (plausible-procedural class default) |
 | STR-SPANGLER_H-HOUSE1 | Henry Spangler farm house | footprint_2023_outline | 4 | inferred | bld-spangler-farm | 8.8 m to the ridge; generic farmhouse: 2 storeys of 3 m (plausible-procedural class default) |
-| STR-SPANGLER_H-BARN1 | Henry Spangler barn (burned in the battle; 1935 rec… | footprint_2023_outline | 4 | inferred | bld-spangler-farm#barn_forebay | 8.8 m to the ridge; generic bank_barn eave height 5.2 m (plausible-procedural class default) |
 | STR-BRYAN-HOUSE1 | Brien (Bryan) house | footprint_2023_outline | 4 | inferred | bld-brian-farm | 6.2 m to the ridge; 1.5 storeys documented (dims_documented of STR-BRYAN-HOUSE1 ("1.5-story small frame house in 1863")… |
 | STR-BRYAN-BARN1 | Brien (Bryan) barn | footprint_2023_outline | 4 | inferred | bld-brian-farm | 7.3 m to the ridge; generic barn eave height 4.8 m (plausible-procedural class default) |
 | STR-LEISTER-HOUSE1 | Leister house | footprint_2023_outline | 4 | inferred | bld-leister-house | 8.0 m to the ridge; generic farmhouse: 2 storeys of 3 m (plausible-procedural class default) |
@@ -250,7 +269,7 @@ The 1863 style of a line is not read from the period sheet. Lines along the Emmi
 | STR-GWEIKERT-HOUSE1 | George Weikert house | footprint_2023_outline | 4 | inferred | bld-weikert-farm | 8.5 m to the ridge; generic farmhouse: 2 storeys of 3 m (plausible-procedural class default) |
 | STR-GWEIKERT-BARN1 | George Weikert barn | footprint_2023_outline | 4 | inferred | bld-weikert-farm | 7.8 m to the ridge; generic barn eave height 4.8 m (plausible-procedural class default) |
 | STR-GWEIKERT-SUMMER_KITCHEN1 | George Weikert summer kitchen | footprint_2023_outline | 4 | inferred | bld-weikert-farm | 4.6 m to the ridge; generic outbuilding: 1 storeys of 3 m (plausible-procedural class default) |
-| STR-JWEIKERT-HOUSE1 | John Weikert farm house | footprint_2023_outline | 4 | inferred | — | 8.3 m to the ridge; generic farmhouse: 2 storeys of 3 m (plausible-procedural class default) |
+| STR-JWEIKERT-HOUSE1 | John Weikert farm house | footprint_2023_outline | 4 | plausible-procedural | bld-rx-plate-symbols#registry-dated | 8.3 m to the ridge; generic farmhouse: 2 storeys of 3 m (plausible-procedural class default) |
 | STR-ROSE-HOUSE1 | Rose farm house (stone) | footprint_2023_outline | 4 | inferred | bld-rose-farm#house | 9.1 m to the ridge; generic farmhouse: 2 storeys of 3 m (plausible-procedural class default) |
 | STR-SLYDER-HOUSE1 | Slyder house (granite) | footprint_2023_outline | 4 | inferred | bld-slyder-farm#house | 7.6 m to the ridge; generic farmhouse: 2 storeys of 3 m (plausible-procedural class default) |
 | STR-SLYDER-BARN1 | Slyder barn | footprint_2023_outline | 4 | inferred | bld-slyder-farm | 8.1 m to the ridge; generic barn eave height 4.8 m (plausible-procedural class default) |
@@ -259,49 +278,48 @@ The 1863 style of a line is not read from the period sheet. Lines along the Emmi
 | STR-WARFIELD_SNYDER-HOUSE1 | Warfield house | footprint_2023_outline | 4 | inferred | bld-warfield-house | 8.4 m to the ridge; generic farmhouse: 2 storeys of 3 m (plausible-procedural class default) |
 | STR-MCMILLAN-HOUSE1 | McMillan house | footprint_2023_outline | 4 | inferred | bld-mcmillan-farm | 10.0 m to the ridge; generic farmhouse: 2 storeys of 3 m (plausible-procedural class default) |
 | STR-MCPHERSON-BARN1 | McPherson barn | footprint_2023_outline | 4 | inferred | bld-mcpherson-farm#barn | 8.8 m to the ridge; generic bank_barn eave height 5.2 m (plausible-procedural class default) |
-| STR-CULP-HOUSE1 | Culp farm house (brick) | footprint_2023_outline | 4 | inferred | bld-henry-culp-farm | 10.2 m to the ridge; generic farmhouse: 2 storeys of 3 m (plausible-procedural class default) |
+| STR-CULP-HOUSE1 | Culp farm house (brick) | footprint_2023_outline | 4 | plausible-procedural | bld-henry-culp-farm#plate-symbols | 10.2 m to the ridge; generic farmhouse: 2 storeys of 3 m (plausible-procedural class default) |
 | STR-TOWN-COURTHOUSE | Adams County Courthouse (Baltimore Street) | footprint_2023_outline | 8 | inferred | bld-courthouse | 10.2 m to the ridge; 2 storeys documented (structures.json bld-courthouse dimensions ("about 70 ft clock tower; two stor… |
 | STR-TOWN-DEPOT | Gettysburg Railroad station (Carlisle Street; "Linc… | footprint_2023_outline | 6 | inferred | bld-rr-station | 7.7 m to the ridge; generic railroad_station: 1.5 storeys of 3 m (plausible-procedural class default) |
 | STR-TOWN-CHRIST_LUTHERAN | Christ Lutheran Church (44 Chambersburg Street) | footprint_2023_outline | 18 | inferred | bld-poorhouse-christ-lutheran-wills#christ_lutheran_church | 12.8 m to the ridge; generic church: 2.5 storeys of 3 m (plausible-procedural class default) |
 | STR-TOWN-PENN_HALL | Pennsylvania Hall ("Old Dorm"), Pennsylvania College | footprint_2023_outline | 4 | inferred | bld-pennsylvania-hall | 20.0 m to the ridge; 4 storeys documented (structures.json bld-pennsylvania-hall dimensions ("150 x 45 ft, 4 stories"));… |
 | STR-TOWN-SCHMUCKER_HALL | Schmucker Hall, Lutheran Theological Seminary | footprint_2023_outline | 4 | inferred | bld-schmucker-hall | 15.3 m to the ridge; generic seminary_building: 3 storeys of 3 m (plausible-procedural class default) |
 | STR-TOWN-THOMPSON_HOUSE | Thompson House (Lee's headquarters), Chambersburg P… | footprint_2023_outline | 4 | inferred | bld-thompson-house | 9.3 m to the ridge; generic house: 2 storeys of 3 m (plausible-procedural class default) |
-| STR-TOWN-SCHULTZ_HOUSE | Schultz House (Oak Ridge Academy building) | footprint_2023_outline | 4 | inferred | — | 10.2 m to the ridge; generic house: 2 storeys of 3 m (plausible-procedural class default) |
+| STR-TOWN-SCHULTZ_HOUSE | Schultz House (Oak Ridge Academy building) | footprint_2023_outline | 4 | plausible-procedural | bld-rx-plate-symbols#registry-dated | 10.2 m to the ridge; generic house: 2 storeys of 3 m (plausible-procedural class default) |
 | STR-TOWN-GATEHOUSE | Evergreen Cemetery gatehouse (Cemetery Hill) | footprint_2023_outline | 4 | inferred | bld-evergreen-gatehouse | 7.6 m to the ridge; generic gatehouse: 1.5 storeys of 3 m (plausible-procedural class default) |
 | STR-TOWN-WADE_HOUSE | McClellan house, 548 Baltimore Street (Jennie Wade … | footprint_2023_outline | 6 | inferred | bld-wade-house | 8.5 m to the ridge; generic house: 2 storeys of 3 m (plausible-procedural class default) |
-| STR-TOWN-GARLACH_HOUSE | Garlach house, Baltimore Street (Henry Garlach, cab… | footprint_2023_outline | 6 | inferred | — | 10.2 m to the ridge; generic house: 2 storeys of 3 m (plausible-procedural class default) |
-| STR-TOWN-PRESBYTERIAN_CHURCH | Presbyterian Church, Baltimore Street (hospital 186… | footprint_2023_outline | 40 | inferred | bld-presbyterian-church | 12.8 m to the ridge; generic church: 2.5 storeys of 3 m (plausible-procedural class default) |
-| STR-TOWN-DOBBIN_HOUSE | Dobbin House (89 Steinwehr Avenue) | footprint_traced | 6 | inferred | — | 8.5 m to the ridge; generic house: 2 storeys of 3 m (plausible-procedural class default) |
-| STR-TOWN-SHEADS_HOUSE | Sheads House (331 Buford Avenue) | footprint_traced | 6 | inferred | — | 9.3 m to the ridge; generic house: 2 storeys of 3 m (plausible-procedural class default) |
+| STR-TOWN-GARLACH_HOUSE | Garlach house, Baltimore Street (Henry Garlach, cab… | footprint_2023_outline | 6 | inferred | bld-garlach-house | 10.2 m to the ridge; generic house: 2 storeys of 3 m (plausible-procedural class default) |
+| STR-TOWN-DOBBIN_HOUSE | Dobbin House (89 Steinwehr Avenue) | footprint_traced | 6 | inferred | bld-dobbin-house | 8.5 m to the ridge; generic house: 2 storeys of 3 m (plausible-procedural class default) |
+| STR-TOWN-SHEADS_HOUSE | Sheads House (331 Buford Avenue) | footprint_traced | 6 | inferred | bld-sheads-house | 9.3 m to the ridge; generic house: 2 storeys of 3 m (plausible-procedural class default) |
 
-The 229 borough masses (`STR-BORO-MASS-nnn`) are the inked extent of the building symbols of the Warren plate, error 20 m; they merge neighbouring buildings and may include buildings put up between July 1863 and 1869. They are drawn two storeys high with flat tops, labelled schematic.
+The 228 borough masses (`STR-BORO-MASS-nnn`) are the inked extent of the building symbols of the Warren plate, error 20 m; they merge neighbouring buildings and may include buildings put up between July 1863 and 1869. They are drawn two storeys high with flat tops, labelled schematic.
 
 ### 4.3 Markers drawn (117)
 
 | Id | Name | Kind | Error (m) | Tier | Record |
 |---|---|---|---|---|---|
 | STR-KLINGEL-OUTBUILDING1 | Klingel farmstead: wood building NE of the house (Warren plate) | building_point | 10 | inferred | bld-klingle-farm |
-| STR-TROSTLE-HOG_PEN1 | Trostle log hog pen (seen in O'Sullivan photograph) | building_point | 25 | inferred | bld-trostle-farm |
+| STR-TROSTLE-HOG_PEN1 | Trostle log hog pen (seen in O'Sullivan photograph) | building_point | 25 | plausible-procedural | bld-trostle-farm#plate-symbols |
 | STR-SHERFY-BARN1 | Sherfy barn of 1863 (burned 3 July 1863) | building_point | 10 | inferred | bld-sherfy-farm#barn |
-| STR-SHERFY-OUTBUILDING1 | Sherfy farmstead: wood building W of the house (Warren plate) | building_point | 11 | inferred | bld-sherfy-farm |
+| STR-SHERFY-OUTBUILDING1 | Sherfy farmstead: wood building W of the house (Warren plate) | building_point | 11 | plausible-procedural | bld-sherfy-farm#plate-symbols |
 | STR-CODORI-BARN1 | Codori barn standing in 1868-69 (Warren plate) | building_point | 10 | inferred | bld-codori-farm#barn |
 | STR-CODORI-OUTBUILDING1 | Codori farmstead: wood building E of the barn (Warren plate) | building_point | 11 | inferred | bld-codori-farm |
 | STR-SPANGLER_H-OUTBUILDING3 | Spangler farmstead: wood building W of the house (Warren plate) | building_point | 10 | inferred | bld-spangler-farm |
 | STR-SPANGLER_H-OUTBUILDING4 | Spangler farmstead: stone-lettered symbol E of the house (Warren plat… | building_point | 10 | inferred | bld-spangler-farm |
 | STR-SPANGLER_H-OUTBUILDING5 | Spangler farmstead: building N of the house (Warren plate) | building_point | 10 | inferred | bld-spangler-farm |
-| STR-JWEIKERT-OUTBUILDING1 | John Weikert farmstead: other symbols on the Warren plate | building_point | 25 | inferred | — |
-| STR-JWEIKERT-OUTBUILDING2 | John Weikert farmstead: second symbol | building_point | 25 | inferred | — |
+| STR-JWEIKERT-OUTBUILDING1 | John Weikert farmstead: other symbols on the Warren plate | building_point | 25 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-JWEIKERT-OUTBUILDING2 | John Weikert farmstead: second symbol | building_point | 25 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
 | STR-ROSE-BARN1 | Rose barn (granite walls; ruin) | building_point | 10 | inferred | bld-rose-farm#barn |
-| STR-ROSE-OUTBUILDING2 | Rose farmstead: wood building on the Warren plate | building_point | 10 | inferred | bld-rose-farm |
+| STR-ROSE-OUTBUILDING2 | Rose farmstead: wood building on the Warren plate | building_point | 10 | plausible-procedural | bld-rose-farm#plate-symbols |
 | STR-SLYDER-OUTBUILDING1 | Slyder farmstead: wood building W of the house (Warren plate) | building_point | 11 | inferred | bld-slyder-farm |
 | STR-WARFIELD_SNYDER-OUTBUILDING1 | Warfield farmstead: other symbols (3) | building_point | 10 | inferred | bld-warfield-house |
 | STR-WARFIELD_SNYDER-OUTBUILDING2 | Warfield farmstead: other symbol 2 | building_point | 10 | inferred | bld-warfield-house |
 | STR-WARFIELD_SNYDER-OUTBUILDING3 | Warfield farmstead: other symbol 3 | building_point | 10 | inferred | bld-warfield-house |
 | STR-WARFIELD_SNYDER-OUTBUILDING4 | Snyder farmstead: building 1 (Warren plate) | building_point | 25 | inferred | bld-snyder-farm |
 | STR-WARFIELD_SNYDER-OUTBUILDING5 | Snyder farmstead: building 2 (Warren plate) | building_point | 25 | inferred | bld-snyder-farm |
-| STR-WENTZ-HOUSE1 | Wentz log house (site and ruin) | building_point | 20 | inferred | bld-wentz-farm |
-| STR-WENTZ-OUTBUILDING1 | Wentz farmstead: building 2 (Warren plate) | building_point | 25 | inferred | bld-wentz-farm |
-| STR-WENTZ-OUTBUILDING2 | Wentz farmstead: building 3 (Warren plate) | building_point | 25 | inferred | bld-wentz-farm |
+| STR-WENTZ-HOUSE1 | Wentz log house (site and ruin) | building_point | 20 | inferred | bld-wentz-farm#house |
+| STR-WENTZ-OUTBUILDING1 | Wentz farmstead: building 2 (Warren plate) | building_point | 25 | plausible-procedural | bld-wentz-farm#plate-symbols |
+| STR-WENTZ-OUTBUILDING2 | Wentz farmstead: building 3 (Warren plate) | building_point | 25 | plausible-procedural | bld-wentz-farm#plate-symbols |
 | STR-ROGERS-HOUSE1 | Rogers farm buildings (3 Warren-plate symbols) | building_point | 20 | inferred | bld-rogers-house |
 | STR-ROGERS-OUTBUILDING1 | Rogers farmstead: symbol 1 | building_point | 25 | inferred | bld-rogers-house |
 | STR-ROGERS-OUTBUILDING2 | Rogers farmstead: symbol 3 | building_point | 25 | inferred | bld-rogers-house |
@@ -309,94 +327,94 @@ The 229 borough masses (`STR-BORO-MASS-nnn`) are the inked extent of the buildin
 | STR-BLISS-BARN1 | Bliss barn (large stone barn, burned 3 July 1863) | building_point | 20 | inferred | bld-bliss-farm#barn |
 | STR-MCMILLAN-BARN1 | McMillan barn (lost) | building_point | 25 | inferred | bld-mcmillan-farm |
 | STR-MCMILLAN-OUTBUILDING1 | McMillan log building 18 x 20 ft (lost) | building_point | 25 | inferred | bld-mcmillan-farm |
-| STR-CULP-OUTBUILDING1 | Culp farmstead: symbol 2 (Warren plate) | building_point | 45 | inferred | bld-henry-culp-farm |
-| STR-CULP-OUTBUILDING2 | Culp farmstead: symbol 3 (stone-lettered) | building_point | 45 | inferred | bld-henry-culp-farm |
-| STR-CULP-OUTBUILDING3 | Culp farmstead: symbol 4 | building_point | 45 | inferred | bld-henry-culp-farm |
-| STR-CULP-OUTBUILDING4 | Culp farmstead: symbol 5 | building_point | 45 | inferred | bld-henry-culp-farm |
-| STR-FRY-OUTBUILDING1 | Frey farmstead: building 1 (Warren plate) | building_point | 25 | inferred | — |
-| STR-FRY-OUTBUILDING2 | Frey farmstead: building 2 (Warren plate) | building_point | 25 | inferred | — |
-| STR-FRY-OUTBUILDING3 | Frey farmstead: building 3 (Warren plate) | building_point | 25 | inferred | — |
-| STR-PATTERSON-HOUSE1 | Patterson farmstead: building 1 (Warren plate) | building_point | 25 | inferred | — |
-| STR-PATTERSON-OUTBUILDING1 | Patterson farmstead: building 2 (Warren plate) | building_point | 25 | inferred | — |
-| STR-PATTERSON-OUTBUILDING2 | Patterson farmstead: building 3 (Warren plate) | building_point | 25 | inferred | — |
-| STR-SITE-MCALLISTER_MILL | McAllister's Mill complex (grist and saw mills with two dams), Rock C… | named_point | 150 | inferred | — |
-| STR-MAPSYM-0059 | Building symbol near owner label "KITSMAN." (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0060 | Building symbol near owner label "KITSMAN." (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0064 | Building symbol near owner label "J.CRAWFORD" (unreviewed) | building_point | 45 | inferred | — |
-| STR-MAPSYM-0080 | Building symbol near owner label "H.DUSTMAN." (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0081 | Building symbol near owner label "H.DUSTMAN." (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0087 | Building symbol near owner label "SHEADS." (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0088 | Building symbol near owner label "H.DUSTMAN." (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0089 | Building symbol near owner label "SHEADS." (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0090 | Building symbol near owner label "Y.U.TATE" (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0092 | Building symbol near owner label "J.J.KIRK." (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0094 | Building symbol near owner label "J.J.KIRK." (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0095 | Building symbol near owner label "E,HARMAN" (unreviewed) | building_point | 60 | inferred | — |
-| STR-MAPSYM-0096 | Building symbol near owner label "HOFFMAN" (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0097 | Building symbol near owner label "HOFFMAN" (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0098 | Building symbol near owner label "E,HARMAN" (unreviewed) | building_point | 60 | inferred | — |
-| STR-MAPSYM-0099 | Building symbol near owner label "HOFFMAN" (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0102 | Building symbol near owner label "J.HERBST." (unreviewed) | building_point | 60 | inferred | — |
-| STR-MAPSYM-0103 | Building symbol near owner label "J.HERBST." (unreviewed) | building_point | 60 | inferred | — |
-| STR-MAPSYM-0105 | Building symbol near owner label "D.BENNER." (unreviewed) | building_point | 45 | inferred | — |
-| STR-MAPSYM-0106 | Building symbol near owner label "D.BENNER." (unreviewed) | building_point | 45 | inferred | — |
-| STR-MAPSYM-0107 | Building symbol near owner label "BENNE" (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0115 | Building symbol near owner label "BENNE" (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0131 | Building symbol near owner label "SAM.DICKON," (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0132 | Building symbol near owner label "SAM.DICKON," (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0133 | Building symbol near owner label "WOUSE." (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0134 | Building symbol near owner label "WOUSE." (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0146 | Building symbol near owner label "GEO.CULP" (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0148 | Building symbol near owner label "GEO.CULP" (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0151 | Building symbol near owner label "PROSTLE." (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0152 | Building symbol near owner label "PROSTLE." (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0163 | Building symbol near owner label "HENRY SPANGLER" (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0164 | Building symbol near owner label "HENRY SPANGLER" (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0165 | Building symbol near owner label "HENRY SPANGLER" (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0166 | Building symbol near owner label "HENRY SPANGLER" (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0167 | Building symbol near owner label "HENRY SPANGLER" (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0168 | Building symbol near owner label "LEYSTERIO" (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0169 | Building symbol near owner label "LEYSTERIO" (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0170 | Building symbol near owner label "LEYSTERIO" (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0171 | Building symbol near owner label "LEYSTERIO" (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0173 | Building symbol near owner label "ED.PLANK." (unreviewed) | building_point | 44 | inferred | — |
-| STR-MAPSYM-0179 | Building symbol near owner label "D.LIGHTNER." (unreviewed) | building_point | 34 | inferred | — |
-| STR-MAPSYM-0180 | Building symbol near owner label "D.LIGHTNER." (unreviewed) | building_point | 34 | inferred | — |
-| STR-MAPSYM-0181 | Building symbol near owner label "S.CASSALT.." (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0182 | Building symbol near owner label "S.CASSALT.." (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0187 | Building symbol near owner label "W.PATERSON." (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0188 | Building symbol near owner label "W.PATERSON." (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0189 | Building symbol near owner label "SLAUB." (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0192 | Building symbol near owner label "SLAUB." (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0196 | Building symbol near owner label "G.SPAN" (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0197 | Building symbol near owner label "I.M.DIEHLO" (unreviewed) | building_point | 51 | inferred | — |
-| STR-MAPSYM-0202 | Building symbol near owner label "I.M.DIEHLO" (unreviewed) | building_point | 50 | inferred | — |
-| STR-MAPSYM-0227 | Building symbol near owner label "RICKER." (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0229 | Building symbol near owner label "PSNYOER" (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0232 | Building symbol near owner label "PSNYOER" (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0233 | Building symbol near owner label "FRASK SHER" (unreviewed) | building_point | 46 | inferred | — |
-| STR-MAPSYM-0238 | Building symbol near owner label "J.WEIRERT." (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0239 | Building symbol near owner label "J.WEIRERT." (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0242 | Building symbol near owner label "IKART" (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0244 | Building symbol near owner label "IKART" (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0249 | Building symbol near owner label "A.KERN" (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0250 | Building symbol near owner label "A.KERN" (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0251 | Building symbol near owner label "A.KERN" (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0253 | Building symbol near owner label "A.KERN" (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0255 | Building symbol near owner label "LEWIS PLANK." (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0258 | Building symbol near owner label "LEWIS PLANK." (unreviewed) | building_point | 30 | inferred | — |
-| STR-MAPSYM-0259 | Building symbol near owner label "LEWIS PLANK." (unreviewed) | building_point | 30 | inferred | — |
-| STR-TOWN-GATEHOUSE_PAVILION | Pavilion beside the Evergreen Cemetery gatehouse | building_point | 15 | inferred | — |
-| RL-006 | Gettysburg Railroad passenger depot (Lincoln Railroad Station), Carli… | depot | 15 | inferred | — |
+| STR-CULP-OUTBUILDING1 | Culp farmstead: symbol 2 (Warren plate) | building_point | 45 | plausible-procedural | bld-henry-culp-farm#plate-symbols |
+| STR-CULP-OUTBUILDING2 | Culp farmstead: symbol 3 (stone-lettered) | building_point | 45 | plausible-procedural | bld-henry-culp-farm#plate-symbols |
+| STR-CULP-OUTBUILDING3 | Culp farmstead: symbol 4 | building_point | 45 | plausible-procedural | bld-henry-culp-farm#plate-symbols |
+| STR-CULP-OUTBUILDING4 | Culp farmstead: symbol 5 | building_point | 45 | plausible-procedural | bld-henry-culp-farm#plate-symbols |
+| STR-FRY-OUTBUILDING1 | Frey farmstead: building 1 (Warren plate) | building_point | 25 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-FRY-OUTBUILDING2 | Frey farmstead: building 2 (Warren plate) | building_point | 25 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-FRY-OUTBUILDING3 | Frey farmstead: building 3 (Warren plate) | building_point | 25 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-PATTERSON-HOUSE1 | Patterson farmstead: building 1 (Warren plate) | building_point | 25 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-PATTERSON-OUTBUILDING1 | Patterson farmstead: building 2 (Warren plate) | building_point | 25 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-PATTERSON-OUTBUILDING2 | Patterson farmstead: building 3 (Warren plate) | building_point | 25 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-SITE-MCALLISTER_MILL | McAllister's Mill complex (grist and saw mills with two dams), Rock C… | named_point | 150 | inferred | bld-mcallister-mill |
+| STR-MAPSYM-0059 | Building symbol near owner label "KITSMAN." (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0060 | Building symbol near owner label "KITSMAN." (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0064 | Building symbol near owner label "J.CRAWFORD" (unreviewed) | building_point | 45 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0080 | Building symbol near owner label "H.DUSTMAN." (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0081 | Building symbol near owner label "H.DUSTMAN." (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0087 | Building symbol near owner label "SHEADS." (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0088 | Building symbol near owner label "H.DUSTMAN." (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0089 | Building symbol near owner label "SHEADS." (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0090 | Building symbol near owner label "Y.U.TATE" (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0092 | Building symbol near owner label "J.J.KIRK." (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0094 | Building symbol near owner label "J.J.KIRK." (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0095 | Building symbol near owner label "E,HARMAN" (unreviewed) | building_point | 60 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0096 | Building symbol near owner label "HOFFMAN" (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0097 | Building symbol near owner label "HOFFMAN" (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0098 | Building symbol near owner label "E,HARMAN" (unreviewed) | building_point | 60 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0099 | Building symbol near owner label "HOFFMAN" (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0102 | Building symbol near owner label "J.HERBST." (unreviewed) | building_point | 60 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0103 | Building symbol near owner label "J.HERBST." (unreviewed) | building_point | 60 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0105 | Building symbol near owner label "D.BENNER." (unreviewed) | building_point | 45 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0106 | Building symbol near owner label "D.BENNER." (unreviewed) | building_point | 45 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0107 | Building symbol near owner label "BENNE" (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0115 | Building symbol near owner label "BENNE" (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0131 | Building symbol near owner label "SAM.DICKON," (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0132 | Building symbol near owner label "SAM.DICKON," (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0133 | Building symbol near owner label "WOUSE." (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0134 | Building symbol near owner label "WOUSE." (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0146 | Building symbol near owner label "GEO.CULP" (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0148 | Building symbol near owner label "GEO.CULP" (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0151 | Building symbol near owner label "PROSTLE." (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0152 | Building symbol near owner label "PROSTLE." (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0163 | Building symbol near owner label "HENRY SPANGLER" (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0164 | Building symbol near owner label "HENRY SPANGLER" (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0165 | Building symbol near owner label "HENRY SPANGLER" (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0166 | Building symbol near owner label "HENRY SPANGLER" (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0167 | Building symbol near owner label "HENRY SPANGLER" (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0168 | Building symbol near owner label "LEYSTERIO" (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#photo-lead |
+| STR-MAPSYM-0169 | Building symbol near owner label "LEYSTERIO" (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#photo-lead |
+| STR-MAPSYM-0170 | Building symbol near owner label "LEYSTERIO" (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#photo-lead |
+| STR-MAPSYM-0171 | Building symbol near owner label "LEYSTERIO" (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#photo-lead |
+| STR-MAPSYM-0173 | Building symbol near owner label "ED.PLANK." (unreviewed) | building_point | 44 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0179 | Building symbol near owner label "D.LIGHTNER." (unreviewed) | building_point | 34 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0180 | Building symbol near owner label "D.LIGHTNER." (unreviewed) | building_point | 34 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0181 | Building symbol near owner label "S.CASSALT.." (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0182 | Building symbol near owner label "S.CASSALT.." (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0187 | Building symbol near owner label "W.PATERSON." (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0188 | Building symbol near owner label "W.PATERSON." (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0189 | Building symbol near owner label "SLAUB." (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0192 | Building symbol near owner label "SLAUB." (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0196 | Building symbol near owner label "G.SPAN" (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0197 | Building symbol near owner label "I.M.DIEHLO" (unreviewed) | building_point | 51 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0202 | Building symbol near owner label "I.M.DIEHLO" (unreviewed) | building_point | 50 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0227 | Building symbol near owner label "RICKER." (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0229 | Building symbol near owner label "PSNYOER" (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0232 | Building symbol near owner label "PSNYOER" (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0233 | Building symbol near owner label "FRASK SHER" (unreviewed) | building_point | 46 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0238 | Building symbol near owner label "J.WEIRERT." (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0239 | Building symbol near owner label "J.WEIRERT." (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0242 | Building symbol near owner label "IKART" (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0244 | Building symbol near owner label "IKART" (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0249 | Building symbol near owner label "A.KERN" (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0250 | Building symbol near owner label "A.KERN" (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0251 | Building symbol near owner label "A.KERN" (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0253 | Building symbol near owner label "A.KERN" (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0255 | Building symbol near owner label "LEWIS PLANK." (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0258 | Building symbol near owner label "LEWIS PLANK." (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-MAPSYM-0259 | Building symbol near owner label "LEWIS PLANK." (unreviewed) | building_point | 30 | plausible-procedural | bld-rx-plate-symbols#farm-symbols |
+| STR-TOWN-GATEHOUSE_PAVILION | Pavilion beside the Evergreen Cemetery gatehouse | building_point | 15 | plausible-procedural | bld-rx-plate-symbols#photo-lead |
+| RL-006 | Gettysburg Railroad passenger depot (Lincoln Railroad Station), Carli… | depot | 15 | inferred | bld-rr-station |
 | RL-007 | Rock Creek trestle of the Gettysburg Railroad (burned 27 June 1863) | trestle | 40 | inferred | bld-rock-creek-rr-bridge |
-| BR-002 | Baltimore Pike over Rock Creek | bridge | 70 | documented | — |
-| BR-004 | Chambersburg Pike over Stevens Run | crossing | 30 | open gap | — |
-| BR-006 | Hanover Road over Rock Creek | bridge | 30 | documented | — |
-| BR-007 | York Pike over Rock Creek | bridge | 30 | documented | — |
-| BR-009 | Carlisle Road over Stevens Run | crossing | 30 | open gap | — |
-| BR-011 | Hagerstown Road over Willoughby Run | bridge | 30 | inferred | — |
-| BR-013 | Hagerstown Road over Stevens Run | crossing | 30 | open gap | — |
-| BR-015 | Black Horse Tavern Road over Willoughby Run | ford | 30 | inferred | — |
+| BR-002 | Baltimore Pike over Rock Creek | bridge | 70 | plausible-procedural | RD-baltimore-pike |
+| BR-004 | Chambersburg Pike over Stevens Run | crossing | 30 | open gap | RD-chambersburg-pike |
+| BR-006 | Hanover Road over Rock Creek | bridge | 30 | inferred | RD-hanover-road |
+| BR-007 | York Pike over Rock Creek | bridge | 30 | inferred | RD-york-pike |
+| BR-009 | Carlisle Road over Stevens Run | crossing | 30 | open gap | RD-carlisle-road |
+| BR-011 | Hagerstown Road over Willoughby Run | bridge | 30 | inferred | RD-hagerstown-road |
+| BR-013 | Hagerstown Road over Stevens Run | crossing | 30 | open gap | RD-hagerstown-road |
+| BR-015 | Black Horse Tavern Road over Willoughby Run | ford | 30 | inferred | RD-black-horse-tavern-road |
 
 ### 4.4 Roads, lanes and railway drawn (30)
 
@@ -438,27 +456,30 @@ The 229 borough masses (`STR-BORO-MASS-nnn`) are the inked extent of the buildin
 | Layer | Reason | Features | Examples |
 |---|---|---|---|
 | basemap structures | no georeferenced geometry in the repository (UNKNOWN position) | 14 | STR-KLINGEL-BAKE_OVEN1, STR-SPANGLER_H-OUTBUILDING1, STR-SPANGLER_H-OUTBUILDING2, STR-GWEIKERT-SPRING_HOUSE1, STR-ROSE-SUMMER_KITCHEN1 |
-| basemap structures | outside the loaded ground (6.2 x 6.1 km) | 129 | STR-MCLEAN-BARN1, STR-MCLEAN-HOUSE1, STR-HAGY_BEAMS-HOUSE1, STR-HAGY_BEAMS-OUTBUILDING1, STR-HAGY_BEAMS-OUTBUILDING2 |
+| basemap structures | the only geometry is the outline of a later building (later building on the 1863 site/foundation (not the 1863 structure itself)); the 1863 footprint is not documented, so nothing is drawn for the 1863 structure (an open gap, the record and its state schedule are kept) | 1 | STR-SPANGLER_H-BARN1 |
+| basemap structures | outside the area that the structure records cover (the loaded ground as it was, 6.2 x 6.1 km; the strips added east and north carry no structure layer, DEC-GROUND-EXTEND-1) | 129 | STR-MCLEAN-BARN1, STR-MCLEAN-HOUSE1, STR-HAGY_BEAMS-HOUSE1, STR-HAGY_BEAMS-OUTBUILDING1, STR-HAGY_BEAMS-OUTBUILDING2 |
+| basemap structures | the only geometry is the outline of a later building (present building outline; 1863 form may have been smaller); the 1863 footprint is not documented, so nothing is drawn for the 1863 structure (an open gap, the record and its state schedule are kept) | 1 | STR-TOWN-PRESBYTERIAN_CHURCH |
+| basemap structures | the registry says it is not drawn (status not_drawn_duplicate_of_penn_hall): this Warren building mass is Pennsylvania College (Penn Hall); the plate georeference puts it 69 m from the surviving building. Not drawn twice: Penn Hall is dr | 1 | STR-BORO-MASS-003 |
 | basemap structures | rejected: not a building symbol (the review found no building at the point) | 13 | STR-MAPSYM-0017, STR-MAPSYM-0058, STR-MAPSYM-0076, STR-MAPSYM-0085, STR-MAPSYM-0091 |
 | basemap structures | machine-detected plate symbol, not reviewed by hand (the basemap lists it as undrawn) | 73 | STR-MAPSYM-0062, STR-MAPSYM-0063, STR-MAPSYM-0065, STR-MAPSYM-0071, STR-MAPSYM-0074 |
 | basemap fences | no continuous drawn line along it on the period sheet (a modern fence, or beyond the registration accuracy) | 271 | FN-0001, FN-0002, FN-0003, FN-0004, FN-0006 |
 | basemap fences | shorter than 40 m: not checked against the period sheet | 85 | FN-0005, FN-0019, FN-0021, FN-0023, FN-0024 |
-| basemap fences | outside the loaded ground (6.2 x 6.1 km) | 6 | FN-0060, FN-0072, FN-0073, FN-0080, FN-0081 |
+| basemap fences | outside the area that the structure records cover (the loaded ground as it was, 6.2 x 6.1 km; the strips added east and north carry no structure layer, DEC-GROUND-EXTEND-1) | 6 | FN-0060, FN-0072, FN-0073, FN-0080, FN-0081 |
 | basemap roads | extent unknown / confidence Unknown: the basemap does not draw it | 1 | RD-017 |
-| basemap roads | outside the loaded ground (6.2 x 6.1 km) | 7 | RD-020, RD-021, RD-023, RD-025, RD-026 |
+| basemap roads | outside the area that the structure records cover (the loaded ground as it was, 6.2 x 6.1 km; the strips added east and north carry no structure layer, DEC-GROUND-EXTEND-1) | 7 | RD-020, RD-021, RD-023, RD-025, RD-026 |
 | basemap railways | extent unknown / confidence Unknown: the basemap does not draw it | 1 | RL-002W |
 | basemap railways | not in 1863 (post-1863 railway) | 2 | RL-003, RL-005 |
 | basemap railways (no geometry file) | not in 1863 (no geometry) | 1 | RL-004 |
 | basemap lanes (inventory without geometry) | named lane with no traced line in the repository | 18 | LN-002, LN-003, LN-005, LN-006, LN-007 |
-| basemap bridges | outside the loaded ground (6.2 x 6.1 km) | 11 | BR-001, BR-003, BR-005, BR-008, BR-010 |
+| basemap bridges | outside the area that the structure records cover (the loaded ground as it was, 6.2 x 6.1 km; the strips added east and north carry no structure layer, DEC-GROUND-EXTEND-1) | 11 | BR-001, BR-003, BR-005, BR-008, BR-010 |
 
 ## 5. Hospitals
 
-11 of the 23 hospitals of `structures/hospitals.json` name a building that is drawn or marked (`structure_ids`, the record's own link). A badge ("H") is shown on the building while the hospital is open: hollow inside the printed date window of its setup or closing, solid after it, gone after the closing window. A hospital with no printed setup time gets no timed badge (its card says so). The others have no building geometry or name no building:
+10 of the 23 hospitals of `structures/hospitals.json` name a building that is drawn or marked (`structure_ids`, the record's own link). A badge ("H") is shown on the building while the hospital is open: hollow inside the printed date window of its setup or closing, solid after it, gone after the closing window. A hospital with no printed setup time gets no timed badge (its card says so). The others have no building geometry or name no building:
 
 | Hospital | Name | Host building | Decision |
 |---|---|---|---|
-| H-01 | Presbyterian Church and nearby buildings | bld-presbyterian-church | marked on its host building: hospitals.json names bld-presbyterian-church; drawn or marked: bld-presbyterian-church |
+| H-01 | Presbyterian Church and nearby buildings | bld-presbyterian-church | not drawn: its host (bld-presbyterian-church) has no geometry in the repository |
 | H-02 | St. Francis Xavier church | bld-st-francis-xavier | not drawn: its host (bld-st-francis-xavier) has no geometry in the repository |
 | H-03 | Seminary, Pennsylvania College, courthouse, churc… | bld-schmucker-hall, bld-pennsylvania-hall, bld-courthouse | marked on its host building: hospitals.json names bld-schmucker-hall, bld-pennsylvania-hall, bld-courthouse; drawn or marked: bld-schmucker-hall, bld… |
 | H-04 | I Corps July 2 site | — | not drawn: hospitals.json names no building for it, and it has no geometry |
@@ -538,20 +559,12 @@ Logged in `GOVERNANCE/decision_log.md` as DEC-016, each reversible, none a scope
 
 ## 10. Not done, and known limits
 
-- 11 building records have no geometry in the repository (pierce-house, burns-house, sweney-rupp-mccreary, town-belfry, st-francis-xavier, herbst, biggs-house, granite-schoolhouse, taney-farm, rummel-farm, daniel-lady-farm): listed, not drawn. 5 have only a point (rock-creek-rr-bridge, rogers-house, bliss-farm, wentz-farm, snyder-farm); the Sherfy and Codori barns and the Bliss house and barn are poles, not buildings. The McPherson farmhouse (burned 1895) has no geometry either.
+- 12 building records have no geometry in the repository (pierce-house, burns-house, sweney-rupp-mccreary, town-belfry, st-francis-xavier, presbyterian-church, herbst, biggs-house, granite-schoolhouse, taney-farm, rummel-farm, daniel-lady-farm): listed, not drawn. 6 have only a point (rock-creek-rr-bridge, rogers-house, bliss-farm, wentz-farm, snyder-farm, mcallister-mill); the Sherfy and Codori barns and the Bliss house and barn are poles, not buildings. The McPherson farmhouse (burned 1895) has no geometry either.
 - Towers, cupolas and porches are not drawn: the 70 ft clock tower of the courthouse and the cupolas of Schmucker Hall and Pennsylvania Hall (S-002 marks one as a signal post) are documented but have no mapped footprint, and a role change of a cupola is not a pixel change.
 - Footprints of surviving buildings are today's outlines; the 1863 form may be smaller (the basemap says so per feature and the card repeats it). Where a later building stands on an 1863 site (the Spangler barn of 1935) the card says what the outline represents.
 - 1863 fence styles (worm, board, picket, iron) are recorded by name only: no line in the repository carries them, so none is drawn; the worm panel mesh exists and is used for any line the record styles `worm`.
-- No work has a mapped line (the rings stay 2D marks). Workstream 6 (section 11) adds procedural, tier-marked 3D construction states for the works of the record; none is derived from modern rebuilt profiles.
+- No work has a mapped line (the rings stay 2D marks); no earthwork, gun pit or traverse is drawn in 3D, and none is derived from modern rebuilt profiles.
 - The ground is the modern ground (roads and cuts of today). Road ribbons are laid on it; the modern road below can show through where the 1863 centreline is off by its error (15 to 37 m).
 - Smoke, fire and damage are marks on surfaces, not simulated: a burned building loses its roof and darkens; no flames are drawn.
 - Features outside the loaded 6.2 x 6.1 km are listed as outside: 129 of structures, 6 of fences, 7 of roads, 11 of bridges.
 
-
-## 11. Workstream 6: the artillery train and the construction states of the works (draw lists)
-
-Nothing here draws by itself: `Structures.drawLists(tMin)` (src/structures/index.mjs) returns the lists for the host to upload; `gpu.mjs`, the shaders, `render-host.mjs`, `stage.mjs` and `world-from-units.mjs` are not touched. Both lists are pure functions of (time, the stage's unit events, the viewer's choices); the arrays are views valid until the next call. Tests: `tests/structures-ws6.test.mjs` (20). Open items: `GOVERNANCE/horde/ws6-structures/proposed-register/ws6-EG-01..10`.
-
-**Artillery** (`src/structures/artillery.mjs`, `data/artillery-train.json`). `result.artillery` = `{ guns, limbers, caissons, wagons, horses, drivers }`, each a Float32Array of stride 8 `[x, z, heading, kind, battery (layer unit index), serial, flags, tier]` (kind: gun 0, limber 1, caisson 2, wagon 3, forge 4, horse 5, driver 6; horse flag bit 0 = ridden by a driver; tier 0 documented, 1 inferred, 2 plausible-procedural). `guns` holds only the pieces the stage does NOT draw (the 124 stated pieces are the stage's); limbers, caissons and teams are listed for every gun. A battery's pieces: the stated count, else the four Official Records counts (inferred), a joined kit entry's printed total divided evenly, a battalion's kit battery count x 4, or the PDF default (Union 6, Confederate 4): plausible-procedural, never documented. Three battalions with no kit battery list get nothing (gap). Nothing exists before the battery's earliest arrival (the pose is the stage's own reducer, read at the asked time by `stagePoseAt`, and the lists are gated again by the arrival). Choices (state.trainChoice): `gun_policy` plausible_fill (default, PENDING OWNER) | stated_only; `caisson_rule` teams_row (default, PDF row: one caisson per gun, 12 horses, 6 drivers) | war_establishment (two caissons per gun). The train hangs on the battery's slot in the stage's gun frame (limber 11.3 m behind the axle: documented 6 yd pole end + procedural lengths; caissons 35 m; wagon and forge 75 m); its heading eases over 240 s because a rigid train swept by the stage's 25 s block turn moved at up to 30 m/s (Q05; measured). Drivers and the nine-man detachment of an extra gun are men of the battery's own strength figure (`ArtilleryTrain.compose(...).figures` says how many; every drawn battery's strength covers them at v8). `summary().ws6.artillery` gives the totals against the printed inventory (Union 310 of 366-372, Confederate 156 of 281-282: a total check, never a target).
-
-**Works** (`src/structures/works3d.mjs`, `data/works3d.json`). `result.works` = `{ segs, crew, counts, status }`: `segs` stride 12 `[work index, segment, ax, az, bx, bz, height m, stage (-1 not resolved), flags, tier, height fraction, stand-in crew per segment]` (flags: 1 uncertain, 2 crewing, 4 damaged, 8 ghost (layout marks only), 16 unfinished: no finish printed); `crew` stride 8 `[x, z, heading, work, segment, clip (0 stand, 1 chop_axe, 2 dig_shovel, 3 march_carry_rail), flags (1 stand-in), tier]`; `W.mesh(list)` gives a draped trapezoid mesh (stride 10). Times come only from the state engine; stage shares and segment offsets are the seeded procedures of PDF B.7.4; a window with no clock is not turned into a build (ghost / half-built, uncertain, no stand-in crew; a work with no finish stays unfinished). Footprints are procedural contour lines at the gazetteer place (plausible-procedural, with the place's sigma); the only inferred profile is the sourced Culp's Hill log close-fence of about 5 ft; no profile is read from the modern works. Pre-existing walls and fences (`result.preexisting`) have progress 1 and no construction state. Defaults follow the delegated decisions DD-02, DD-03, DD-04, DD-05 (E-17 built, E-03 morning of 2 July, per-gun small earthworks the evening of 1 July, Stevens' Knoll battery works, Round Top walls built); the PDF reading of each is a selectable scenario and the card carries 'Default chosen under delegated authority, reversible by the owner'. Not drawn, each with its reason in `coverage`: E-10, E-11, E-13, E-15, E-16, E-18, G-12, G-11b, the XII Corps batteries of G-18, the two P-14 walls, and every improvised gun position.

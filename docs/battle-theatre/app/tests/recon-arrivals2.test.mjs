@@ -28,7 +28,7 @@ test('the data file is what the builder gives now; every report-words phrase is 
   assert.ok(words.length >= 40, `${words.length} report-words items`);
   for (const w of words) { assert.ok(w.report && w.page && w.says, JSON.stringify(w)); assert.ok(w.phrase.trim().split(/\s+/).length <= 15, w.phrase); }
   const gaz = new Map(raw.gazetteer.places.map(g => [g.name, g])), struct = JSON.parse(fs.readFileSync(path.join(BT, 'app/data/structures3d.json'), 'utf8'));
-  const named = R.places.filter(p => p.named); assert.equal(named.length, 3);
+  const named = R.places.filter(p => p.named && /^RP-(NELSON|1VAART)/.test(p.id)); assert.equal(named.length, 3);       // the named places of DEC-GROUND-EXTEND-1 (RP-ECF-*, RP-NEILL-*) are checked by tests/ground-extend.test.mjs and the same rules below
   for (const p of named) {
     assert.ok(p.sigma_m >= NAMED_PLACE_SIGMA_M); assert.equal(p.tier, 'plausible-procedural'); assert.equal(p.decision, 'DEC-ARRIVALS-RULE2-1');
     if (p.anchor.kind === 'gazetteer') { const g = gaz.get(p.anchor.name); assert.deepEqual([p.lng, p.lat], [g.center.lng, g.center.lat]); assert.equal(p.sigma_m, Math.max(NAMED_PLACE_SIGMA_M, g.sigma_m || 0, p.distance_m || 0)); }
@@ -77,7 +77,7 @@ test('the loader refuses what breaks a rule (negative controls, red first)', () 
 test('Semmes and Wofford (10 regiments), the reserve battalions, Farnsworth, Merritt, the Stuart units, Custer, the batteries and the cavalry artillery are drawn; none before its gate; the marking is on the card', () => {
   for (const id of NEW_UNITS) { const u = by.get(id); assert.equal(u.drawn, true, id); assert.ok(u.strength.drawn > 0, id); }
   for (const id of [...SEMMES, ...WOFFORD, ...FARNSWORTH, ...MERRITT, ...RESERVE]) assert.equal(by.get(id).render.status, 'moving', id);
-  for (const id of [...CUSTER, 'us-cav-art', ...STUART_W.filter(x => /jenkins/.test(x)), 'cs-cav-horse-art']) assert.equal(by.get(id).render.status, 'edge_only', id);     // a place beyond the ground: the edge only (Q06.3 stays FAIL, said in the register)
+  for (const id of [...CUSTER, 'us-cav-art', ...STUART_W.filter(x => /jenkins/.test(x)), 'cs-cav-horse-art']) assert.equal(by.get(id).render.status, 'moving', id);     // DEC-GROUND-EXTEND-1: the ground now holds the East Cavalry Field, so they stand at a place (before it, the edge only)
   const both = L.both({}), ev = both.events;
   for (const id of NEW_UNITS) { const g = L.model.effective(id, {}, helpers).earliest, first = ev.filter(e => e.unit === id).reduce((a, e) => Math.min(a, e.t), Infinity); assert.ok(first >= g - 1e-6, `${id} appears at ${first}, before its gate ${g}`); }
   const card = id => by.get(id).approach;
@@ -99,7 +99,8 @@ test('a road conflict of reconstructed readings: every reading selectable, the u
     assert.equal(L.plansFor({ choices: { [c]: k } }).get(own[0]).road, rd.road, `${c}/${k} draws ${own[0]} on ${rd.road}`);
     assert.notDeepEqual(enter(o, own[0]), enter(base, own[0]), `${c}/${k}: the entry moves`);
     const roads = new Set([L.plansFor({}).get(own[0]).road, rd.road]), plans = L.plansFor({});                              // a unit on the same road may queue behind the conflict's columns (placement.mjs planTracks): every unit on another road is unchanged
-    for (const x of L.units) if (!own.includes(x.id) && plans.get(x.id) && !roads.has(plans.get(x.id).road)) assert.equal(key(o, x.id), key(base, x.id), `${x.id} must not move with ${c}/${k}`);
+    const centres = id => ((plans.get(id) || {}).stops || []).map(st => st.placeObj && st.placeObj.center).filter(Boolean), near = (p, q) => Math.hypot((p.lng - q.lng) * 85500, (p.lat - q.lat) * 111200) < 2500, ownC = own.flatMap(centres), placesOf = id => centres(id).filter(p => ownC.some(q => near(p, q))), ownPlaces = { has: pl => !!pl };       // DEC-GROUND-EXTEND-1: units that stand at the same place (the East Cavalry Field) are packed together, so a unit that shares a place with the conflict's units may move inside it
+    for (const x of L.units) if (!own.includes(x.id) && plans.get(x.id) && !roads.has(plans.get(x.id).road) && ![...placesOf(x.id)].some(pl => ownPlaces.has(pl))) assert.equal(key(o, x.id), key(base, x.id), `${x.id} must not move with ${c}/${k}`);
   }
   const conf = roadConflictsToConflicts(R.road_conflicts); assert.equal(conf.length, 5);
   for (const c of conf) { assert.equal(c.kind, 'road'); assert.equal(c.noPdfDefault, true); assert.ok(c.options.length >= 1); assert.match(c.printed.values, /p\. \d/); assert.ok(c.printed.recommended.includes('no PDF recommended value')); }

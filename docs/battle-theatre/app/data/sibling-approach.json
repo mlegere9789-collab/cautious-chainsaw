@@ -85,6 +85,7 @@
     "us-5c-1d-tilton-1mi",
     "us-5c-1d-tilton-118pa",
     "us-5c-1d-sweitzer-9ma",
+    "us-5c-1d-sweitzer-32ma",
     "us-5c-1d-sweitzer-4mi",
     "us-5c-1d-sweitzer-62pa",
     "us-5c-1d-vincent-16mi",
@@ -871,6 +872,13 @@
    "code": "sibling",
    "why": "drawn by the road of the sibling formations of us-5c: Hanover Road"
   },
+  "us-5c-1d-sweitzer-32ma": {
+   "status": "drawn",
+   "approach": "AP-48",
+   "road": "Hanover Road",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of us-5c: Hanover Road"
+  },
   "us-5c-1d-sweitzer-4mi": {
    "status": "drawn",
    "approach": "AP-48",
@@ -1620,13 +1628,6 @@
    "v5_code": "movement_order",
    "day_position": false
   },
-  "cs-2c-res-art-nelson": {
-   "status": "open",
-   "code": "road_conflict_no_place",
-   "why": "the road of the unit is carried as a conflict of sources (every reading selectable), but the record gives the unit no place on the loaded ground that it can reach: nothing is drawn where no place exists (no sibling road is taken for it) (CF-ROAD-2C-RESERVE)",
-   "v5_code": "movement_order",
-   "day_position": true
-  },
   "cs-cav-flee-1mdbn": {
    "status": "open",
    "code": "cavalry_own_road_only",
@@ -1820,7 +1821,7 @@
  ],
  "counts": {
   "open_leaves_v5": 133,
-  "drawn": 73,
+  "drawn": 74,
   "records": 11
  }
 }

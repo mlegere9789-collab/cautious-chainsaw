@@ -1,6 +1,7 @@
 // Kit manifests from kit/kit_specs.json (PDF B.6): the unit's own record when the regiment is in it, else the default for its army and arm. Items are copied as printed
 // with their own tier and source keys. The B.6.12 kit validator is not part of this layer: `validator.passed` is null with a note, never true.
 // Matching is by army and the unit key in the history id (for example us-1c-1d-meredith-19in -> US.19IN); a key that two history units share is not matched.
+import { presentPart } from './strength.mjs';
 const FIELD_LABEL = { headgear: 'Headgear', coat: 'Coat or jacket', shirt: 'Shirt', trousers: 'Trousers', shoes: 'Footwear', accoutrements: 'Accoutrements', bayonet: 'Bayonet', sidearm_sword: 'Sidearm or sword', pack_state: 'Pack', flag_or_instrument: 'Colours or instrument', weapon: 'Shoulder arm', badge: 'Corps badge' };
 const nice = s => String(s).replace(/_/g, ' ');
 const TIERS = ['documented', 'inferred', 'plausible-procedural', 'open gap'];
@@ -18,7 +19,7 @@ export function buildKit({ raw, units }) {
   const fn = (id) => {
     if (cache.has(id)) return cache.get(id);
     const u = by.get(id); let m;
-    if (!u || u.children.length) m = NA(id, 'no kit record for a formation above the regiment', u && u.children.length ? REG_FORMATION : null);
+    if (!u || (u.children.length && !presentPart(u, by))) m = NA(id, 'no kit record for a formation above the regiment', u && u.children.length ? REG_FORMATION : null);
     else {
       const rec = idToKit.get(id), arm = u.arm === 'cavalry' ? 'cavalry' : u.arm === 'artillery' ? 'artillery' : 'infantry', side = u.army === 'US' ? 'union' : 'confederate';
       const def = K.defaults[`default.${side}.${arm}`], fields = { ...(def ? def.fields : {}), ...(rec ? rec.fields : {}) }, items = [];

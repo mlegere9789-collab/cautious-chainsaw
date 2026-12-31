@@ -37,11 +37,12 @@ def entries():
     links = doc['links']
     dfr = doc.get('deferred', [])
     ngun = sum(1 for x in dfr if 'gun lane' in x['deferred'])
-    ITEM7 = ("%s" % '''  (7) %d batteries are confirmed by unit records and not merged: %d under nine battalions whose fire windows, gun counts and cannonade scenes (the gun lane\'s files: gun-fire-record.json, battery-guns.json) are keyed by the battalion as a leaf unit (merged, they turn red cannonade-play, gun-detachment, guns-by-date and guns-inferred and move gate Q14), and %d whose formation a road conflict of the arrivals lane names as a leaf unit (CF-ROAD-2C-RESERVE and CF-ROAD-2C-JONES in placement.json, CF-ROAD-STUART-FLEE and CF-ROAD-CAV-ART in reconstructions.json: the loader refuses a conflict on a unit with children). Both sets are the other lanes\' data; `kit-links.json` `deferred` lists them. ''').strip() % (len(dfr), ngun, len(dfr) - ngun)
+    ninf = sum(1 for x in dfr if 'infantry-fire' in x['deferred'])
+    ITEM7 = ("%s" % '''  (7) %d units are confirmed by unit records and not merged: %d batteries under nine battalions whose fire windows, gun counts and cannonade scenes (the gun lane\'s files: gun-fire-record.json, battery-guns.json) are keyed by the battalion as a leaf unit (merged, they turn red cannonade-play, gun-detachment, guns-by-date and guns-inferred and move gate Q14), and %d batteries whose formation a road conflict of the arrivals lane names as a leaf unit (CF-ROAD-2C-RESERVE and CF-ROAD-2C-JONES in placement.json, CF-ROAD-STUART-FLEE and CF-ROAD-CAV-ART in reconstructions.json: the loader refuses a conflict on a unit with children). and %d unit, Blackford\'s sharpshooter battalion, because app/data/infantry-fire-record.json (the infantry-fire lane\'s generated data) must list every infantry unit on the field and is not rebuilt. All three sets are the other lanes\' data; `kit-links.json` `deferred` lists them. ''').strip() % (len(dfr), ngun, len(dfr) - ngun - ninf, ninf)
     ph = sorted(l['roster'] for l in links if l.get('reconstruction'))
     five = [l['roster'] for l in links if l['kit'] == 'US.5NY_INF']
     joint = [l['roster'] for l in links + doc.get('deferred', []) if l['kit'] == 'CS.ART.2nd_and_3rd_Richmond_Howitzers']
-    blk = [l['roster'] for l in links if l['kit'] == 'CS.5ALBN']
+    blk = [l['roster'] for l in links + doc.get('deferred', []) if l['kit'] == 'CS.5ALBN']
     out = []
     out.append((dict(
         id='EG-RECON-ROSTER-1', title='Three kit records that the Official Records tables do not print as units are carried by the roster as marked placeholders that are not drawn', rids=['R01', 'R03', 'R04', 'R07'], cat='evidence missing (unit of the roster)',

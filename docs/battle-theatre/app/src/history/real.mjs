@@ -11,7 +11,7 @@
 //    unit arrives later and the difference is a reported data property (report().offsets, the card), never hidden and never closed by moving the gate;
 //  * a departure, an activity or a formation exists only where a clause prints it.
 import { ArrivalModel } from './arrivals.mjs';
-import { allocateStrengths, isLeafLevel, onField, entryShare } from './strength.mjs';
+import { allocateStrengths, isLeafLevel, onField, entryShare, presentPart } from './strength.mjs';
 import { Gazetteer, bearingDegLL, polylineLength, distM, nearestOnLine, simplify } from './gazetteer.mjs';
 import { Placement, planTracks, legRoute, PLAN, ROAD_CONFLICT_LABEL, RECON_LABEL } from './placement.mjs';
 import { DayPositions, itemsOf, STATE_RULE, EVENING_BASIS, eveningOf } from './daypos.mjs';
@@ -48,6 +48,8 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
   // not drawn and its strength is not counted in the field totals. The source files (history/units.json, not_on_field.json) are not edited: the unit is read here with the status 'documented_absent' (the ledger status is kept).
   const absentBy = new Map((((raw.placementClaims || {}).documented_absent) || []).map(a => [a.unit, a]));
   const U = raw.units.units.map(u => (absentBy.has(u.id) ? { ...u, status: 'documented_absent', status_ledger: u.status } : u)), by = new Map(U.map(u => [u.id, u]));
+  // DEC-GROUND-EXTEND-1 (EG-RECON-ARRIVALS-2-08): the present part of a unit partly on the field (all its sub-units off the field) is a leaf of the layer: it is drawn, carries a pool share and has no children in the layer's records (the absent sub-units keep their own records and register)
+  const PP = new Set(U.filter(u => presentPart(u, by)).map(u => u.id)), agg = u => u.children.length > 0 && !PP.has(u.id);
   const box = { lng0: T.meta.lng0, lng1: T.meta.lng1, lat0: T.meta.lat0, lat1: T.meta.lat1 };
   const am = new ArrivalModel({ units: U, arrivals: raw.arrivals, notOnField: raw.notOnField });
   const gaz = new Gazetteer(raw.gazetteer);
@@ -57,7 +59,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
   const adoptedIds = new Set(), priorDrawn = new Map([...strengths].map(([k, v]) => [k, v.drawn]));
   for (const u of U) {
     const sv = u.strength_verified, prior = strengths.get(u.id);
-    if (!sv || !prior || !onField(u) || u.children.length) continue;
+    if (!sv || !prior || !onField(u) || agg(u)) continue;
     // a figure that is the ENTRY's (the printed entry of several roster units: sv.shared_with) is drawn once between the members on the field: each takes an even share, the remainder to the first member
     // (plausible-procedural split; the entry's own figure stays documented and is named on the record), so the members together draw exactly the entry's figure and never a copy each
     const mem = sv.shared_with ? [...new Set([u.id, ...sv.shared_with])].sort().filter(id => by.has(id) && onField(by.get(id))) : null, k = mem && mem.length > 1 ? mem.length : 1, at = k > 1 ? mem.indexOf(u.id) : 0, sh = n => (k > 1 ? entryShare(n, k, at) : n);
@@ -86,7 +88,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
     if (!ch || !prior) return null;
     const w = ch.if_chosen;
     if (!w || w.eligible === false) return { ...prior, chosen_alternative: altId, alternative_tier: ch.tier, chosen_effect: `alternative ${altId} holds no figure that is the fighting strength at the battle (${w ? w.why : 'none'}): the figure drawn does not change` };
-    const leaf = !u.children.length;
+    const leaf = !agg(u);
     return { ...prior, min: w.min, max: w.max, drawn: leaf ? w.max : 0, kind: 'chosen_alternative', tier: w.tier, basis_key: w.key, as_of: w.as_of, evidence_ids: w.evidence_ids, chosen_alternative: altId, alternative_tier: ch.tier,
       chosen_effect: `the range of alternative ${altId} (${w.min === w.max ? w.max : `${w.min} to ${w.max}`}, ${w.key} on ${w.as_of}; tier ${w.tier})` };
   }
@@ -101,7 +103,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
 
   // ---- formation defaults (plausible-procedural: the ledger prints no formation) and what is drawn
   const arm = u => u.arm || (u.level === 'person' ? 'staff' : 'headquarters');
-  const formationOf = u => (u.children.length ? { kind: 'column_mass', ranks: 1, facing_default_deg: null, tier: 'plausible-procedural', note: 'aggregate; not drawn' }
+  const formationOf = u => (agg(u) ? { kind: 'column_mass', ranks: 1, facing_default_deg: null, tier: 'plausible-procedural', note: 'aggregate; not drawn' }
     : arm(u) === 'cavalry' ? { kind: 'mounted_column', ranks: 1, facing_default_deg: null, tier: 'plausible-procedural', note: 'a column of eights; the ledger prints no formation' }
     : arm(u) === 'artillery' ? { kind: 'battery', ranks: 1, facing_default_deg: null, tier: 'plausible-procedural', note: 'drawn as a block of crew figures; gun counts are an open gap (kit/artillery_batteries.json) and no guns are drawn' }
     : { kind: 'column_fours', ranks: 1, facing_default_deg: null, tier: 'plausible-procedural', note: 'a column of fours; the ledger prints no formation (a printed “deploys” gives a second layout, drawn as a change of formation: formation.changes)' });
@@ -152,7 +154,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
     else if (share != null) {
       const own = strengths.get(u.id).pool_owner, pl = poolOf.get(own); kind = 'procedural'; L = share; owner = own;
       basis = `${BASIS_LOSS_PROCEDURAL}. Share ${fmtN(L)} = ${fmtN(pl.pool_lost)} (${tidyName(by.get(own).name_printed || by.get(own).name)} printed loss${pl.sub_lost ? ` less ${fmtN(pl.sub_lost)} printed for its sub-units` : ''}) / ${pl.leaves_on_field} leaf units on the field.`;
-    } else return none(u.children.length ? 'aggregate: its leaf units carry the shares; no loss is printed for this unit' : (!onField(u) || am.notOnField(u.id)) ? 'not on the field (PDF B.2.4 gating rule 2): no loss is assigned' : 'no printed loss figure for this unit or any formation above it', u.children.length || !onField(u) ? 'inferred' : 'open gap');
+    } else return none(agg(u) ? 'aggregate: its leaf units carry the shares; no loss is printed for this unit' : (!onField(u) || am.notOnField(u.id)) ? 'not on the field (PDF B.2.4 gating rule 2): no loss is assigned' : 'no printed loss figure for this unit or any formation above it', agg(u) || !onField(u) ? 'inferred' : 'open gap');
     const d = describeLoss(L, fm[armyKey(u)]), w = windowsOf(u.id, by, widx);
     return { kind, ...d, basis, fate_basis: FATE_BASIS, tier: CAS_TIER, printed_tier: kind === 'printed' ? 'inferred' : null, weak_source: true, sources: ['PDF-B3', 'SS-B3', 'PDF-B1', 'OR27-CAS', ...(w.windows.length ? ['PDF-TL'] : [])], pool_owner: owner, windows: w.windows, engagement_clauses: w.clauses, engaged: w.windows.length > 0 };
   }
@@ -178,7 +180,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
     return a && !r.alternatives ? { ...r, alternatives: { default: null, selectable: true, agree_on_count: a.agree_on_count, firing_totals: a.firing_totals, alternatives: a.alternatives, reason: 'the sources conflict on the count of this battery: every alternative is carried and selectable, no default is chosen (Law cl. 6)' } } : r;
   }
   function gunsOf0(u, drawn) {
-    if (u.children.length || arm(u) !== 'artillery') return { status: 'not_applicable', count: null, reason: u.children.length ? 'a formation above the batteries: its batteries carry the guns' : 'not an artillery unit', tier: 'inferred', sources: [] };
+    if (u.children.length || arm(u) !== 'artillery') return { status: 'not_applicable', count: null, reason: agg(u) ? 'a formation above the batteries: its batteries carry the guns' : PP.has(u.id) ? 'the present part of a unit partly on the field: which of its batteries were present, and so their guns, is not stated (EG-RECON-ARRIVALS-2-08); no gun is drawn' : 'not an artillery unit', tier: 'inferred', sources: [] };
     const m = gunsMatched.get(u.id), c = gunsCombined.get(u.id), det = bg.detachment;
     if (m && m.total) {
       const piece = ((raw.kitWeapons && raw.kitWeapons.artillery && raw.kitWeapons.artillery.pieces) || {})[(m.guns[0] || {}).type_id], r5 = piece && piece.table && piece.table.range_5deg_yd ? Math.round(piece.table.range_5deg_yd * 0.9144) : null;
@@ -295,14 +297,14 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
     let render, tier, why, approach = null;
     if (drawn) { approach = approachCard(u, plan); render = plan.status; tier = 'plausible-procedural'; why = plan.status === 'moving' ? (plan.stops.length ? `Placed by a printed approach road and dated place(s); slot inside the place, strength share and formation are plausible-procedural. ${approach.text} ${offsetNote(plan)}` : `Placed by a printed approach road and a day-level position of the troop maps (documented for the day; the time it got there is modelled, the card says between when and when); slot inside the position, strength share and formation are plausible-procedural. ${approach.text}`) + dayWhy(plan) : `Shown only where its approach road leaves the loaded ground: ${plan.reason}. ${approach.text}${dayWhy(plan)}`; }
     else if (absentBy.has(u.id)) { render = 'not_on_field'; tier = 'documented'; why = absenceText(absentBy.get(u.id)); }
-    else if (u.children.length) { render = 'aggregate'; tier = 'inferred'; why = 'A formation above the regiments; its leaf units carry the figures and are drawn when they have a place.'; }
+    else if (agg(u)) { render = 'aggregate'; tier = 'inferred'; why = 'A formation above the regiments; its leaf units carry the figures and are drawn when they have a place.'; }
     else if (!onField(u) || am.notOnField(u.id)) { render = 'not_on_field'; tier = 'inferred'; why = 'Listed as never or only partly on the field (PDF B.2.4 gating rule 2): not drawn.'; }
     else { render = 'not_drawn'; tier = 'open gap'; const sv = raw.siblingApproach && raw.siblingApproach.leaves && raw.siblingApproach.leaves[u.id]; why = plan ? `Open gap: ${plan.reason}.${sv && sv.status === 'open' && sv.code !== 'no_figure' ? ` Sibling-road rule (DEC-015, a modelled road taken from the other formations of the corps): not applied, because ${sv.why}.` : ''}` : `Open gap: the record gives no figure for this ${u.level.replace(/_/g, ' ')}, so none is drawn.`; }
     const cas = casualtiesOf(u), guns = gunsOf(u, drawn);
     return {
-      id: u.id, name: u.children.length || !parent ? nm : `${nm} (${parent})`, short: nm.replace(/(\d+)(?:st|nd|rd|th)\b/, '$1').slice(0, 14), side: SIDE[u.army], arm: arm(u), parent: u.parent, level: u.level,
+      id: u.id, name: agg(u) || !parent ? nm : `${nm} (${parent})`, short: nm.replace(/(\d+)(?:st|nd|rd|th)\b/, '$1').slice(0, 14), side: SIDE[u.army], arm: arm(u), parent: u.parent, level: u.level,
       strength, formation: { ...formationOf(u), changes: drawn ? placement.formationsOf(u.id).map(f => ({ id: f.id, to: f.formation, t: f.t, phrase: f.phrase, stop: f.stop })) : [] }, casualties: cas, guns, kit: 'KIT-' + u.id, tier, sources: ['PDF-B3', 'PDF-B24', ...(drawn ? ['PLACEMENT', 'GAZETTEER'] : []), ...(s.kind === 'printed' || s.kind === 'procedural' ? ['SS-B3'] : []), ...(adoptedIds.has(u.id) ? s.sources : []), ...cas.sources, ...(guns.sources || []), ...rowSources(u).slice(0, 12), ...(absentBy.has(u.id) ? ['OR27-POS', 'STATEVOL-POS', absentBy.get(u.id).register] : tier === 'plausible-procedural' ? ['EG-0001'] : ['EG-0005'])].filter((k, j, a) => a.indexOf(k) === j && sources[k]),
-      register: absentBy.has(u.id) ? absentBy.get(u.id).register : tier === 'plausible-procedural' ? 'EG-0001' : 'EG-0005', drawn, approach, render: { status: render, reason: why }, status: u.status, children: u.children.slice(), commanders: commandersOf(u), ...(u.commanders_verified ? { commanders_record: u.commanders_verified } : {}),
+      register: absentBy.has(u.id) ? absentBy.get(u.id).register : tier === 'plausible-procedural' ? 'EG-0001' : 'EG-0005', drawn, approach, render: { status: render, reason: why }, status: u.status, children: PP.has(u.id) ? [] : u.children.slice(), ...(PP.has(u.id) ? { present_part: { absent_children: u.children.slice(), register: 'EG-RECON-ARRIVALS-2-08', decision: 'DEC-GROUND-EXTEND-1', tier: 'plausible-procedural' } } : {}), commanders: commandersOf(u), ...(u.commanders_verified ? { commanders_record: u.commanders_verified } : {}),
       notes: `${why}${u.commanders_verified ? ' Commander(s) in order of succession (verified table, Official Records and state volumes): ' + u.commanders_verified.map(c => `${tidyName([c.rank, c.name].filter(Boolean).join(' '))} (${c.tier})`).join('; ') + '.' + (u.commanders_verified.some(c => c.tier !== 'documented') ? ' The commander line(s) marked inferred are INFERRED, not documented: the table reads them from the page rather than from the quoted words.' : '') : (u.commanders_printed || []).length ? ' Commander(s) as printed: ' + u.commanders_printed.map(tidyName).join('; ') + '.' : ''}${strength_note(u, s)}${drawn && plan && plan.status === 'moving' ? ` Movement: where a leg's documented time needs a speed between quick time and the double quick it is drawn as a march and then a double quick (order and join point plausible-procedural, ${REG_GAIT_SPLIT}); a heading change turns the block over the time its far end can move (a turn longer than a drill wheel is plausible-procedural, EG-0981).` : ''}${u.status !== 'on_field' ? ` Ledger status: ${u.status.replace(/_/g, ' ')}.` : ''}`,
     };
   });
@@ -318,7 +320,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
     for (const [kind, e] of claimRows) {
       const us = e.units || [e.unit], hit = us.find(x => inChain.has(x)); if (!hit) continue;
       let ok, why = null;
-      if (!u.drawn) { ok = false; why = u.children.length ? 'a formation above the regiments: its leaf units carry the entries' : 'the unit has no road of approach, so it is not drawn and no entry applies to it'; }
+      if (!u.drawn) { ok = false; why = agg(u) ? 'a formation above the regiments: its leaf units carry the entries' : 'the unit has no road of approach, so it is not drawn and no entry applies to it'; }
       else if (kind === 'approach') { ok = !!u.approach && u.approach.id === e.id; if (!ok) why = u.approach ? 'a nearer road on the unit’s line of command (' + u.approach.id + ') is the one used' : 'not used'; }
       else if (kind === 'stop') { ok = applied.has(e.id); if (!ok) why = skipped.get(e.id) ? skipped.get(e.id) : !keptByRules.has(e.id) ? (isoToMin(e.t) + 1e-6 < gateOf(u.id) ? 'the claim falls before the unit’s own ledger gate (Q04): kept in the data, not applied' : 'a nearer entry within 90 minutes replaces it') : 'not applied'; }
       else { ok = deps.has(e.id); if (!ok) why = 'not applied'; }
@@ -354,7 +356,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
     const drawnAs = (c, d, hour, res) => {
       let drawn_as = null, why_not = null;
       if (c && (!hour || res.eligible)) {
-        if (u.children.length) { drawn_as = 'aggregate'; why_not = 'a formation above the regiments or batteries: they are laid out inside this position where they are drawn (their cards say when and how)'; }
+        if (agg(u)) { drawn_as = 'aggregate'; why_not = 'a formation above the regiments or batteries: they are laid out inside this position where they are drawn (their cards say when and how)'; }
         else if (absentBy.has(u.id)) { drawn_as = 'not_drawn'; why_not = `this unit is documented absent from the field (${absentBy.get(u.id).register}, ${absentBy.get(u.id).decision}); the label belongs to a formation above it and says nothing of this regiment, so the position is recorded here and nowhere in the picture`; }
         else if (!u.drawn) { drawn_as = 'not_drawn'; why_not = 'this unit has no road of approach (an open gap), so it is not drawn: the position is recorded here and nowhere in the picture'; }
         else if (!d) { drawn_as = 'not_applied'; why_not = (plan.day_notes.find(x => x.claim === c.id) || {}).why || 'not applied'; }

@@ -8,9 +8,9 @@ import * as P from '../src/ext/site-places.mjs';
 import * as Tour from '../src/ext/tour.mjs';
 import { Scope } from '../src/scope.mjs';
 import { tierMark } from '../src/ui/extensions.mjs';
-import { APP, readJSON, realTerrain, overrideData, installFakeDocument, standIn, camAt, frameOf, markupProblems, FakeEl } from './ext-site-places-lib.mjs';
+import { APP, readJSON, realTerrain, oldGround, overrideData, installFakeDocument, standIn, camAt, frameOf, markupProblems, FakeEl } from './ext-site-places-lib.mjs';
 
-const tour = readJSON('site-tour-stops.json'), T = await realTerrain();
+const tour = readJSON('site-tour-stops.json'), T = await oldGround(), TNEW = await realTerrain();   // DEC-GROUND-EXTEND-1: the tests below were written for the ground as it was (stops 2 and 3 lay beyond its north edge); T is that ground cut out of the real terrain, TNEW the extended one (the first test at the end)
 
 // ---------------------------------------------------------------- the data
 test('the tour file is fit: 16 stops numbered 1 to 16 in order, each with a name, a label, the site\'s day and a place; each with a viewpoint of the site\'s own', () => {
@@ -68,7 +68,7 @@ test('the words: a stop beyond the ground says how far beyond which edge; the pi
 
 // ---------------------------------------------------------------- the module in a stand-in page
 const log0 = (th, tr) => tr.stops().find(x => x.id === tr.active()).pose;      // the pose the camera was sent to for the stop that is chosen
-async function visit(fn, o = {}) { const doc = installFakeDocument(), env = await standIn(o); overrideData(o.override); try { return await fn(env, doc); } finally { overrideData(null); doc.restore(); } }
+async function visit(fn, o = {}) { const doc = installFakeDocument(), env = await standIn({ T, ...o }); overrideData(o.override); try { return await fn(env, doc); } finally { overrideData(null); doc.restore(); } }
 test('module: at entry no pin shows and nothing is registered but the panel: no switch, no scene hook, no clock call', () => visit(async ({ th, ctx, log, stage }, doc) => {
   await Tour.init(ctx); assert.equal(log.toggles.length, 0, 'no layer switch: the stops are camera bookmarks'); assert.equal(log.panels.length, 1); assert.equal(log.panels[0].id, 'tour-stops'); assert.equal(log.panels[0].title, 'Tour stops');
   const pin = stage.querySelector('#xt-pin'); assert.ok(pin); assert.equal(pin.hidden, true); assert.equal(log.hooks, 0); assert.equal(log.timeCalls.length, 0); assert.equal(th.sitePlaces.tour.count, 16); assert.equal(th.sitePlaces.tour.active(), -1); assert.equal(th.sitePlaces.tour.integrity().ok, true);
@@ -137,12 +137,20 @@ test('module: the panel lists the 16 stops, flies to the one that is picked, mar
 test('module: Back leaves nothing and a second visit starts with no stop chosen; data that fails its checks is not offered; a visit that ended while the list was read starts nothing', () => visit(async ({ th, ctx, log, stage }, doc) => {
   await Tour.init(ctx); th.sitePlaces.tour.flyTo(8); const pin = doc.made.find(n => n.id === 'xt-pin'); assert.ok(pin);
   Tour.dispose(); assert.equal(pin.removed, true); assert.equal(stage.querySelector('#xt-pin'), null); assert.equal(th.sitePlaces, undefined); assert.equal(pin.live('click').length, 0, 'the pin\'s listener is gone'); assert.equal(Tour.update(frameOf(th.cam)), undefined); Tour.dispose();
-  const second = await standIn(); await Tour.init(second.ctx); assert.equal(second.th.sitePlaces.tour.active(), -1); assert.equal(second.stage.children.filter(c => c.id === 'xt-pin').length, 1); Tour.dispose();
-  const bad = JSON.parse(JSON.stringify(tour)); bad.tour[3].lat += 0.0001; overrideData({ 'site-tour-stops.json': JSON.stringify(bad) }); const third = await standIn(); await assert.rejects(Tour.init(third.ctx), /no longer match the hash recorded with them; they are not offered/); assert.equal(third.log.panels.length, 0);
-  const unfit = JSON.parse(JSON.stringify(tour)); unfit.tour.pop(); overrideData({ 'site-tour-stops.json': JSON.stringify(unfit) }); const fourth = await standIn(); await assert.rejects(Tour.init(fourth.ctx), /not fit to use: .*holds 15 stops/); overrideData(null);
-  const dead = await standIn(); dead.th.dead = true; await Tour.init(dead.ctx); assert.equal(dead.log.panels.length, 0); assert.equal(dead.th.sitePlaces, undefined); Tour.dispose();
+  const second = await standIn({ T }); await Tour.init(second.ctx); assert.equal(second.th.sitePlaces.tour.active(), -1); assert.equal(second.stage.children.filter(c => c.id === 'xt-pin').length, 1); Tour.dispose();
+  const bad = JSON.parse(JSON.stringify(tour)); bad.tour[3].lat += 0.0001; overrideData({ 'site-tour-stops.json': JSON.stringify(bad) }); const third = await standIn({ T }); await assert.rejects(Tour.init(third.ctx), /no longer match the hash recorded with them; they are not offered/); assert.equal(third.log.panels.length, 0);
+  const unfit = JSON.parse(JSON.stringify(tour)); unfit.tour.pop(); overrideData({ 'site-tour-stops.json': JSON.stringify(unfit) }); const fourth = await standIn({ T }); await assert.rejects(Tour.init(fourth.ctx), /not fit to use: .*holds 15 stops/); overrideData(null);
+  const dead = await standIn({ T }); dead.th.dead = true; await Tour.init(dead.ctx); assert.equal(dead.log.panels.length, 0); assert.equal(dead.th.sitePlaces, undefined); Tour.dispose();
 }));
 test('module: the file asks for nothing it must not: no scene hook, no clock, no document listener, no random numbers, no wall clock, nothing kept between visits', () => {
   const src = fs.readFileSync(path.join(APP, 'src/ext/tour.mjs'), 'utf8').replace(/\/\/.*$/gm, '');
   assert.doesNotMatch(src, /addSceneHook|\.R\.ext\s*=|setTime\(|setPlaying\(|setSpeed\(|jumpEvent\(/); assert.doesNotMatch(src, /document\.addEventListener|window\.addEventListener/); assert.doesNotMatch(src, /Math\.random|Date\.now|new Date\(/); assert.doesNotMatch(src, /\b(localStorage|sessionStorage|indexedDB)\b/);
+});
+
+// ---------------------------------------------------------------- the extended ground (DEC-GROUND-EXTEND-1)
+test('on the extended ground all 16 stops are on the ground and seen from the site\'s own viewpoint; the old ground (the control) leaves stops 2 and 3 beyond its north edge', () => {
+  const Bn = P.tourBookmarks(tour, TNEW), Bo = P.tourBookmarks(tour, T);
+  assert.deepEqual(Bn.filter(b => !b.inside).map(b => b.id), [], 'no stop lies beyond the extended ground'); assert.equal(Bn.filter(b => b.kind === 'viewpoint').length, 16); assert.deepEqual(Bo.filter(b => !b.inside).map(b => b.id), [2, 3], 'the control: the old ground');
+  const r = P.checkTourBookmarks(tour, TNEW); assert.deepEqual(r.problems, []); assert.deepEqual(r.facts, { stops: 16, onLoadedGround: 16, beyondLoadedGround: 0, fromTheSitesViewpoint: 16 });
+  const d = JSON.parse(JSON.stringify(tour)); d.tour[5].lng = -76.5; d.tour[5].view = null; assert.equal(P.checkTourBookmarks(d, TNEW).facts.beyondLoadedGround, 1, 'a stop moved far beyond the extended ground is still reachable, from the edge');
 });

@@ -5,7 +5,7 @@
 | ID | EG-RECON-ROSTER-3 |
 | Requirement IDs | R01, R03, R10 |
 | Category | modelling limit (double count of men) |
-| Description |  is Blackford's corps of sharpshooters of Rodes' division (R527) and the select battalion of Haskell in McGowan's brigade (R557; not merged in this pass, see EG-RECON-ROSTER-4) is the other. If their men were detailed from the regiments of the division or brigade (no held text says how either body was made up), those regiments are drawn at their full figures and a unit drawn for the body would draw the same men twice. |
+| Description | cs-2c-rodes-blackford is Blackford's corps of sharpshooters of Rodes' division (R527) and the select battalion of Haskell in McGowan's brigade (R557; not merged in this pass, see EG-RECON-ROSTER-4) is the other. If their men were detailed from the regiments of the division or brigade (no held text says how either body was made up), those regiments are drawn at their full figures and a unit drawn for the body would draw the same men twice. |
 | Why literal 100% is not possible or blocked | No held text gives the strength of the corps of sharpshooters or says whether the regiments' figures are net of it. |
 | Evidence searched | OR27-2 R527 (Blackford) read in full for the corps and its size: no figure; R557 (Perrin) for the battalion: no figure. |
 | Autonomous substitute applied | The unit is drawn with the builder's marked reconstruction of its strength (EG-RECON-STR-1) like every unit with no printed figure; the double count is flagged here, not corrected. |

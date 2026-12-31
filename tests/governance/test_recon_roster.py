@@ -90,8 +90,8 @@ def test_q01_roster_missing_left():
     miss = [i['subjects'][0] for i in q['items'] if i['check'] == 'Q01.2' and i['result'] == 'FAIL' and 'is missing from the layer' in (i['reason'] or '')]
     non_sup = [m for m in miss if '.SUP.' not in m]
     deferred = sorted(l['kit'] for l in J(os.path.join(UND, 'kit-links.json'))['deferred'])
-    assert len(deferred) == 62, len(deferred)
-    assert sorted(non_sup) == sorted(deferred + ['CS.SCSSBN']), non_sup      # the 62 batteries held back (the gun lane's keying, the road conflicts) and the one kit record that is not linked (EG-RECON-ROSTER-4 items 1 and 7)
+    assert len(deferred) == 63, len(deferred)
+    assert sorted(non_sup) == sorted(deferred + ['CS.SCSSBN']), non_sup      # the 63 units held back (the gun lane keying, the road conflicts, the infantry fire record) and the one kit record that is not linked (EG-RECON-ROSTER-4 items 1 and 7)
     assert not ({l['kit'] for l in LINKS} & set(non_sup)), 'a linked kit record is still missing from the layer'
 
 

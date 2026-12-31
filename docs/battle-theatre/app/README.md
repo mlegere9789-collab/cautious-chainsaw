@@ -198,7 +198,7 @@ WebGL2 tier at 1280 x 720: frame p95 16.8 ms, CPU p95 1.1 ms (`webgl2.spec.mjs`)
 - **Per-figure kit:** the renderer can show only the coat's brightness class of a manifest.
 - **Works and pre-existing walls are still 2D rings** at the place their location text names (no work or wall has a mapped line in the repository), with their build windows; there is no 3D work or earthwork, and none is derived from a modern rebuilt profile. Fences, buildings, markers and roads are drawn in 3D (see STRUCTURES-3D-NOTES.md for what is not).
 - **Weather is shown (chips, rain streaks) but not rendered in 3D**: the prototype has no clouds, wet ground, wind or fog. Night is exposure, light direction (the moon's, from the table) and a cool grade; the sky cannot show stars.
-- **Outside the loaded ground** (6.2 x 6.1 km): 2 of the 16 tour stops (2 Eternal Light Peace Memorial, 3 Oak Ridge) and 77 of the 512 monuments are listed but disabled.
+- **Outside the loaded ground** (9.0 x 9.0 km since DEC-GROUND-EXTEND-1, which added strips to the east and north; 6.2 x 6.1 km before): none of the 16 tour stops (all lie on the ground now; stops 2 and 3 were beyond its north edge) and 12 of the 512 monuments are listed but disabled.
 - **Entry** takes about 0.5 s warm and 0.8 s cold, with one long task of about 300 ms inside the prototype's renderer init, and sometimes another of 40-55 ms inside it. After the theatre is ready no long task over 50 ms was seen in any test.
 - Timeline row text is the printed row split at its column markers; rows whose location or actors wrap oddly may start with a few words of them.
 - Audio is not part of this shell (nothing to leak).

@@ -103,11 +103,11 @@ test('NEGATIVE CONTROLS of the loader: every defect in a road conflict is refuse
 });
 
 test('NO PLACE, NO MARKER: a unit with a road conflict but no place on the ground is not drawn (no invented place); with a place it is (the negative control)', () => {
-  const NOPLACE = 'us-cav-3d-custer-1mi';      // round 17: the reserve battalions have places now (named in their reports' words); Custer's regiment has none inside the ground
+  const NOPLACE = 'us-cav-3d-custer-1mi';      // round 17: the reserve battalions have places now (named in their reports' words); round 18: so has Custer's regiment (the fixture below removes its stop)
   const rc = { id: 'CF-ROAD-TEST-NOPLACE', topic: 'Road of approach of a battalion that has no place on the loaded ground (test fixture)', units: [NOPLACE], start: 'chambersburg-pike', register: 'EG-0947', decision: 'DEC-TEST-FIXTURE', class: 'weighted', class_why: 'the best-supported reading is the starting view and every other stays selectable (fixture)', note: 'fixture',
     readings: [{ key: 'chambersburg-pike', road: 'Chambersburg Pike', label: 'the road of Johnson’s division', basis: 'formations', from: ['cs-2c-johnson'], tier: 'plausible-procedural', why: 'Nicholls’ brigade and Andrews’ battalion are documented on it.' },
       { key: 'harrisburg-road', road: 'Harrisburg Road', label: 'the road of Early’s division', basis: 'formations', from: ['cs-2c-early'], tier: 'plausible-procedural', why: 'Early’s division is documented on it.', why_not_default: 'No report attaches the battalion to Early’s division (fixture).' }] };
-  const L2 = layerOf(rawWith([rc])), u = L2.units.find(x => x.id === NOPLACE), p = L2.plans.get(NOPLACE);
+  const L2 = layerOf(rawWith([rc], raw => { raw.reconstructions = { ...raw.reconstructions, positions: raw.reconstructions.positions.filter(e => !e.units.includes('us-cav-3d-custer')) }; })), u = L2.units.find(x => x.id === NOPLACE), p = L2.plans.get(NOPLACE);   // DEC-GROUND-EXTEND-1: the ground now holds the East Cavalry Field and Custer's stop (RC-CUSTER-1); the fixture removes that stop so that the regiment has no place again
   assert.equal(u.drawn, false); assert.equal(p.status, 'unresolved'); assert.equal(p.no_place, true); assert.equal(p.road_conflict, rc.id); assert.match(u.render.reason, /nothing is drawn where no place exists/); assert.equal(u.render.status, 'not_drawn');
   for (const k of ['harrisburg-road', 'chambersburg-pike']) { const P = L2.plansFor({ choices: { [rc.id]: k } }); assert.equal(P.get(NOPLACE).status, 'unresolved', k); }
   assert.ok(!L2.both({}).arrivals.some(a => a.unit === NOPLACE && a.entry), 'no entry (no marker) in any scenario'); assert.equal(L2.drawnIds.has(NOPLACE), false);

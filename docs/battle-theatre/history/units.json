@@ -52,7 +52,7 @@
    "table_sha256": "4509fdfd5370485e764eb31b7506b0857a660d0b1b3184dcdb7409010dffbd1f",
    "counts": {
     "commanders": 732,
-    "strength_adopted": 185,
+    "strength_adopted": 186,
     "strength_conflict": 36,
     "strength_bound_only": 6,
     "strength_no_eligible_figure": 11,
@@ -18741,7 +18741,59 @@
       "us-5c:0040"
      ]
     }
-   ]
+   ],
+   "strength_verified": {
+    "status": "adopted",
+    "basis_key": "present_for_duty|officers_and_men",
+    "min": 242,
+    "max": 242,
+    "tier": "documented",
+    "basis": "documented: present for duty on the date of a return; officers and men; as of 1863-07-02 to 1863-07-04; 2 lines (OR27-1-R193); range 242 to 242 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "sources": [
+     "OR27-1"
+    ],
+    "cites": [
+     {
+      "report_id": "OR27-1-R193",
+      "printed_page": 613,
+      "evidence_id": "us-5c:0173"
+     }
+    ],
+    "evidence_ids": [
+     "us-5c:0173"
+    ],
+    "alternatives": [
+     {
+      "key": "present_for_duty|officers_and_men",
+      "low": 174,
+      "high": 242,
+      "tier": "documented",
+      "spans_dates": true,
+      "by_as_of": {
+       "1863-07-02": [
+        242,
+        242
+       ],
+       "1863-07-04": [
+        174,
+        174
+       ]
+      },
+      "by_as_of_status": {
+       "1863-07-02": {
+        "eligible": true
+       },
+       "1863-07-04": {
+        "eligible": false,
+        "why_not": "dated after the battle"
+       }
+      }
+     }
+    ],
+    "figure_kind": "officers_and_men",
+    "exact": true,
+    "as_of": "1863-07-02"
+   }
   },
   {
    "army": "US",

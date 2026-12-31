@@ -1,0 +1,30 @@
+[
+ {
+  "source_id": "TERRAIN-OLD",
+  "locator": "render/prototype/data/height.bin (git blob at origin/main-2hmypf), terrain.json",
+  "date_searched": "2026-12-30",
+  "result": "found",
+  "note": "N 1536, box lng -77.272..-77.2, lat 39.783..39.838, sampleM 4.0128 x 3.9889, hmin 72, hmax 240; sha256 of the grid a0a00ba5..."
+ },
+ {
+  "source_id": "DEM-CACHE",
+  "locator": "tmp/look-dev/basemap/cache/dem (the cached 3DEP float32 blocks that build-terrain.py reads)",
+  "date_searched": "2026-12-30",
+  "result": "negative",
+  "note": "Absent in this checkout; fetch-dem.py needs the 3DEP image service (network): not run. The extension therefore carries no measured height."
+ },
+ {
+  "source_id": "NAIP-TILES",
+  "locator": "docs/pitch/anim2/basemap/assets/aerial/15 and manifest.json",
+  "date_searched": "2026-12-30",
+  "result": "found",
+  "note": "92 of the 110 z15 tiles of the extended box are held (the 18 missing are the north-east corner and the south-east strip): 10.0 percent of the box is filled."
+ },
+ {
+  "source_id": "ROAD-DATA",
+  "locator": "docs/basemap1863/features/roads-rail-water/roads.geojson",
+  "date_searched": "2026-12-30",
+  "result": "found",
+  "note": "Baltimore Pike, Hanover Road, York Pike and Low Dutch Road end at lng -77.166; Hunterstown Road, Harrisburg Road and the Chambersburg Pike end at lat 39.8702: the extended box (lng -77.16652, lat 39.86354) stays inside them so that every approach road still crosses the edge (Q06.5)."
+ }
+]

@@ -193,6 +193,8 @@ def patches():
     out.append(('app/data/artillery-train.json', train))
 
     def terrain(d):
+        if d.get('extension'):          # DEC-GROUND-EXTEND-1: the extended ground states its own procedural block (render/prototype/tools/extend-terrain.py writes it: the old grid kept, the strips continued); this tool keeps it
+            return
         d['procedural'] = blk('resampling of the USGS 3DEP bare-earth DEM and the USDA NAIP 2022 aerial to the model grid (N=%s, sampleM about %.1f m)' % (d['N'], d['sampleM'][0]), NO_DRAW,
                               'none applies: one height per grid cell; no per-run variation', d['sources'], 'the modern ground stands in for the ground of 1863, which is not recorded as a raster (EG-0956, EG-0027)')
     out.append(('render/prototype/data/terrain.json', terrain))

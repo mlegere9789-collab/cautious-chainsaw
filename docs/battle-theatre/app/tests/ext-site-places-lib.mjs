@@ -2,6 +2,7 @@
 // the app's data folder, a small stand-in page (elements, events, a recording 2D context) and a stand-in theatre that follows the contract of docs/EXT-CONTRACT.md. Nothing here
 // opens a browser; the page itself is tests/ext-site-places-browser.mjs.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
+import { oldGroundOf } from './node-world.mjs';
 import { Bus, Scope } from '../src/scope.mjs';
 import { tierMark } from '../src/ui/extensions.mjs';
 
@@ -26,6 +27,9 @@ export async function realTerrain() {
   if (T0) return T0; const { loadTerrain } = await import(pathToFileURL(path.join(BT, 'render/prototype/src/world.mjs')).href);
   T0 = await loadTerrain(pathToFileURL(path.join(BT, 'render/prototype/')).href); return T0;
 }
+
+/** DEC-GROUND-EXTEND-1: the ground as it was before it was extended east and north, cut out of the real terrain (node-world.mjs oldGroundOf): the rules that say "beyond the loaded ground" can still be tested against stops that really lay beyond it. */
+export async function oldGround() { return oldGroundOf(await realTerrain()); }
 
 // ---- a recording 2D context: every call is kept, nothing is drawn
 export function recordingContext() {
@@ -82,7 +86,7 @@ export function installFakeDocument() {
 
 // ---- a stand-in theatre and ctx with the shape of docs/EXT-CONTRACT.md. Anything a later memorial must never do throws.
 export async function standIn(o = {}) {
-  const T = await realTerrain(), bus = new Bus(), scope = new Scope();
+  const T = o.T || await realTerrain(), bus = new Bus(), scope = new Scope();
   const mk = (id, cls) => { const n = new FakeEl(); n.id = id || ''; n.className = cls || ''; return n; };
   const root = mk('theatre'), left = mk('bt-left', 'leftcol'), clock = mk('', 'clockface'), shellCard = mk('bt-card', 'card'), stage = mk('bt-stage', 'stage'), glCanvas = new FakeEl('canvas'), overlay = new FakeEl('canvas');
   glCanvas.id = 'bt-canvas'; overlay.id = 'bt-overlay'; overlay.className = 'overlay'; left.append(clock, shellCard); stage.append(glCanvas, overlay); root.append(stage, left);
