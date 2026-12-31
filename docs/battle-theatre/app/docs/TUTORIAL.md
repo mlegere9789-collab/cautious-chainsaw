@@ -71,6 +71,20 @@ Use a desktop browser, Chrome preferred. The page works on a phone (a touch pad 
 
 The strip behind the scrubber shades day and night, draws the moon, and marks each timeline event with a tick in its tier colour. Selecting an event shows its window as a pale band.
 
+### Cinema view and the director's film
+
+Press **C**, or the film button in the top bar, to hide the panels and close the frame in (letterbox, vignette). The film is a short list of shots; each caption names the timeline row it is anchored to, that row's own tier, and says the camera is the director's choice (nothing about where the camera stood is in the record). A screen reader announces each shot as "Shot n of N".
+
+| Key | In the cinema view |
+|---|---|
+| C | enter or leave |
+| [ and ] | previous or next shot |
+| P | pause or resume the film |
+| M | the mark on each man: light or full strength (it stays on every man) |
+| Esc | leave |
+
+Touching the camera, the keyboard or the mouse stops the film at once. Every camera effect (blur, depth of field, handheld drift, flare, fringe, blast jolt) has its own switch in Settings, is marked there as a director's effect, and is off under Reduce motion. None adds or hides a unit, mark or gap.
+
 ### Events (drawer)
 
 Lists all timeline rows. Search by words or id, filter by tier, pick a day, or show timed rows only. Click a row to jump to its time. A row with no clock time shows "Time not recorded" with the printed phrase, and is not placed on the minute scale. The selected event shows its text, the time as printed, its window, other times given, the plan page, and a link to its evidence-gap entry if it has one. Every row is marked "Seeded, unverified" until checked against a primary source.
@@ -98,6 +112,11 @@ Explains what you are seeing, how a unit comes to be placed, the tier definition
 | Close-up and mid detail distance | how far from the camera the detailed and middle-detail soldier drawings reach |
 | Show works | fences and earthworks on or off |
 | Reduce motion | no flights, no rain streaks; follows your system setting until you change it |
+| Cinema view: depth of field, motion blur | a soft distance behind the subject, and blur from the camera's own moves. Cinema view only; off under Reduce motion |
+| Cinema view: handheld drift | a very slight sway of the camera, as if held. Repeats exactly when you scrub back to the same minute. Off at faster than real time and under Reduce motion. A director's effect, not a measurement |
+| Cinema view: sun lens flare | a soft glare and a few ghosts when the sun is in the picture and not hidden by the ground; weaker under cloud. Off under Reduce motion. A director's effect, not a measurement |
+| Cinema view: colour fringe | a faint red and blue-green tint at the edge of the frame, like a lens. Off under Reduce motion. A director's effect, not a measurement |
+| Cinema view: gun blast jolt | a nearby gun jolts the camera when its sound arrives (distance divided by the speed of sound). Needs sound on; off above 8x. A director's effect, not a measurement |
 | Sound | the whole sound panel is repeated at the foot of Settings (section 6) |
 
 ## 5. Where the sources disagree (47 conflicts)

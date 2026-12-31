@@ -15,6 +15,9 @@ import { WORD_PHONES } from './synth-voice.mjs';
 import { woodsEffect } from './woods.mjs';
 import { unit, hash3 } from './rng.mjs';
 
+/** Shared reverb send (0..1) of a source at distance d metres: 0.05 at the muzzle, rising towards 0.55 with a 700 m scale, capped at 0.6 (a mix decision, plausible-procedural; the same formula the planner has always used). */
+export const REVERB_SEND = Object.freeze({ floor: 0.05, span: 0.5, scaleM: 700, cap: 0.6 });
+export const reverbSendFor = (d) => Math.min(REVERB_SEND.cap, REVERB_SEND.floor + REVERB_SEND.span * (1 - Math.exp(-Math.max(0, d) / REVERB_SEND.scaleM)));
 export const DEFAULT_BUDGET = Object.freeze({
   maxVoices: 160,          // individually sounded voices alive at once (Web Audio graph); the worklet path in audio/mixer-bench handles ~1,700
   hrtfVoices: 40,          // of those, how many get the (costly) HRTF panner; the others use equal-power + ITD
@@ -89,7 +92,7 @@ export function createPlanner({ atmosphere = makeAtmosphere(), terrain = null, l
     // echoes and reverb
     let echoes = [];
     if (terrain && d > 150 && (snd.kind === 'shot' || snd.kind === 'burst') && levelDb > ambient + 6) echoes = terrain.echoes(src, lp, atm.c).map((t) => ({ delay: t.delay, gainLin: t.gain, azimuthRad: t.azimuthRad - (L.yaw || 0), fc: Math.max(300, filt.fc * 0.6), tier: t.tier, kind: t.kind }));
-    let reverbSend = Math.min(0.6, 0.05 + 0.5 * (1 - Math.exp(-d / 700)));
+    let reverbSend = reverbSendFor(d);
     // woods (documented qualitatively: the woods echoed and increased the roar): a reverb-send boost when source, listener or the path is in woods. No attenuation is applied (no source).
     let woods = null;
     if (terrain && terrain.woodsAt && B.woodsReverbBoost > 0 && d > 30) {

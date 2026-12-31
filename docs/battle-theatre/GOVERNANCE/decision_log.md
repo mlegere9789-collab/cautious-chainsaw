@@ -5074,3 +5074,22 @@ Lines army-hq:0136, us-2c-2d3d:0354 (reader findings) and army-hq:0135, us-2c-1d
 - Not changed: no data, history, gate or threshold; the camera the director and controls hold is never altered. Test: `app/tests/blast-shake.test.mjs`.
 - Reversible: yes (delete the module, the three call sites and the Settings line).
 - Basis: Law cl. 3, 7 (marked reconstruction), cl. 8.
+
+## DEC-CIN-FX (2026-12-31): handheld drift, sun lens flare, colour fringe, distance mix function, cinema accessibility; delegated decisions, reversible; NOT owner decisions
+
+### DEC-CIN-FX-1. Three director's effects of the cinema view: handheld drift, sun lens flare, edge colour fringe. DELEGATED DECISION, reversible.
+- Context: the cinema gap list (app/docs/CINEMA-GAP-LIST-2026-12-31.md) names no handheld drift, flare or fringe; Part F asks for cinematic quality.
+- Position taken: `app/src/cinema-fx.mjs`, plausible-procedural (EG-CIN-HANDHELD, EG-CIN-FLARE, EG-CIN-FRINGE). Each is a labelled Settings switch ("director's effect, not a measurement"), on by default (the default is a taste the owner may reverse), off under reduced motion, outside the cinema view, and (drift) at faster than real time. Drift and flare are pure functions of battle time, camera and sun (Q12: a seek gives the same frame); the flare is hidden by terrain along the sun ray and by cloud. The fringe is a CSS edge tint, not a per-pixel shader pass.
+- Not changed: no data, history, gate or threshold; the camera the director and controls hold is never altered. Tests: `app/tests/cinema-fx.test.mjs`.
+- Open (needs a real display or GPU, not faked): judge strength of all three; a shader-based channel offset (fringeOffsetPx gives the figure).
+- Reversible: yes (delete the module, the call sites and the three Settings lines).
+- Basis: Law cl. 3, 7, 8.
+
+### DEC-CIN-FX-2. The shared reverb send is exported as `reverbSendFor(d)`; behaviour unchanged. DELEGATED DECISION, reversible.
+- Position taken: the planner's inline formula (0.05 + 0.5 (1 - exp(-d / 700)), cap 0.6) became an exported constant table and function so it is testable; the masking duck's arrival rule (a far gun ducks nothing until distance / c) is now also pinned by test. No sound changes. Whether the mix sounds right needs a human ear and stays an open item (handoff 3.4: three third-party recordings still fail the audio audit).
+- Tests: `app/tests/audio-mix-distance.test.mjs`. Reversible: yes.
+
+### DEC-CIN-FX-3. Cinema accessibility and tutorial. DELEGATED DECISION, reversible.
+- Position taken: the cinema layer is `aria-hidden` only while off (it was hidden from assistive technology while holding focusable chapter buttons); each shot is announced as "Shot n of N" through the existing polite live region; the keys list names C, [ ], P; the tutorial gains a cinema section and Settings rows for every cinema switch (tutorial PDF regeneration stays a release step). Tests: `app/tests/cinema-polish.test.mjs`.
+- Not changed: smoke, dust and muzzle-flash parameters (fx3d). They are read from sourced class data and pinned by `fx3d-golden.json`; a change would be a look judged on a real GPU, so none was made (open item: real-GPU run of `tools/accept/real_gpu_kit.*` for D4, D6, D7).
+- Reversible: yes.
