@@ -7785,16 +7785,28 @@
    "unit": "us-11c-1d-ames-17ct",
    "name": "17th CT",
    "army": "US",
-   "kind": "no_own_report",
-   "why": "no report of the regiment is among the reports read; the report(s) of its brigade were read and print no clocked fire event of the brigade",
+   "kind": "no_clocked_fire_event",
+   "why": "the regiment's own report was read: no sentence holds a fire verb, a clock, a day and the regiment as subject (counts of the search below)",
    "reports_read": [
+    "OR27-1-R247",
     "OR27-1-R244"
    ],
-   "own_reports": [],
+   "own_reports": [
+    "OR27-1-R247"
+   ],
    "brigade_reports": [
     "OR27-1-R244"
    ],
    "search": [
+    {
+     "report": "OR27-1-R247",
+     "author": "Maj. Allen G. Brady",
+     "sentences": 60,
+     "sentences_with_fire_verb": 10,
+     "sentences_with_fire_verb_and_clock": 1,
+     "candidates": 1,
+     "rejected": {}
+    },
     {
      "report": "OR27-1-R244",
      "author": "Brig. Gen. Adelbert Ames",
@@ -12168,10 +12180,12 @@
    "kind": "no_clocked_fire_event",
    "why": "the regiment's own report was read: no sentence holds a fire verb, a clock, a day and the regiment as subject (counts of the search below)",
    "reports_read": [
-    "OR27-2-R524"
+    "OR27-2-R524",
+    "OR27-2-R525"
    ],
    "own_reports": [
-    "OR27-2-R524"
+    "OR27-2-R524",
+    "OR27-2-R525"
    ],
    "brigade_reports": [],
    "search": [
@@ -12182,6 +12196,15 @@
      "sentences_with_fire_verb": 1,
      "sentences_with_fire_verb_and_clock": 0,
      "candidates": 0,
+     "rejected": {}
+    },
+    {
+     "report": "OR27-2-R525",
+     "author": "Col. C. A. Battle",
+     "sentences": 17,
+     "sentences_with_fire_verb": 1,
+     "sentences_with_fire_verb_and_clock": 1,
+     "candidates": 1,
      "rejected": {}
     }
    ],
@@ -13339,6 +13362,104 @@
    "brigade_reports": [],
    "search": [],
    "events": []
+  },
+  {
+   "unit": "cs-2c-rodes-blackford",
+   "name": "5th Alabama Battalion (Blackford's sharpshooters)",
+   "army": "CS",
+   "kind": "no_own_report",
+   "why": "the report of Maj. Eugene Blackford (OR27-2-R527, held) is printed under the heading \"Fifth Alabama Infantry\"; the heading rule of this builder gives it to the 5th Alabama Infantry of O'Neal's brigade (cs-2c-rodes-oneal-5al), and the report is not re-attributed to this sharpshooter battalion without a rule, so no window is built for the battalion (the link of the battalion to that report is in history/undrawn/kit-links.json)",
+   "reports_read": [
+    "OR27-2-R527"
+   ],
+   "own_reports": [],
+   "brigade_reports": [],
+   "search": [
+    {
+     "report": "OR27-2-R527",
+     "author": "Maj. Eugene Blackford",
+     "sentences": 39,
+     "sentences_with_fire_verb": 4,
+     "sentences_with_fire_verb_and_clock": 3,
+     "candidates": 3,
+     "rejected": {
+      "no day 1-3 fixed by the report": 2
+     }
+    }
+   ],
+   "events": []
+  },
+  {
+   "unit": "cs-3c-pender-mcgowan-haskell",
+   "name": "South Carolina sharpshooter battalion",
+   "army": "CS",
+   "kind": "no_report_held",
+   "why": "no report of the regiment and none of its brigade is among the reports read (Official Records vol. 27 parts 1 and 2, series main): nothing to read a fire clock from",
+   "reports_read": [],
+   "own_reports": [],
+   "brigade_reports": [],
+   "search": [],
+   "events": []
+  },
+  {
+   "unit": "us-11c-hq-8ny-co",
+   "name": "8th New York Infantry, one company (XI Corps headquarters)",
+   "army": "US",
+   "kind": "no_report_held",
+   "why": "no report of the regiment and none of its brigade is among the reports read (Official Records vol. 27 parts 1 and 2, series main): nothing to read a fire clock from",
+   "reports_read": [],
+   "own_reports": [],
+   "brigade_reports": [],
+   "search": [],
+   "events": []
+  },
+  {
+   "unit": "us-12c-provost-10me",
+   "name": "10th Maine, four companies (provost guard, XII Corps)",
+   "army": "US",
+   "kind": "no_report_held",
+   "why": "no report of the regiment and none of its brigade is among the reports read (Official Records vol. 27 parts 1 and 2, series main): nothing to read a fire clock from",
+   "reports_read": [],
+   "own_reports": [],
+   "brigade_reports": [],
+   "search": [],
+   "events": []
+  },
+  {
+   "unit": "us-2c-2d-harrow-mnss-co",
+   "name": "Minnesota Company L (sharpshooter detachment attached to the 1st Minnesota)",
+   "army": "US",
+   "kind": "no_report_held",
+   "why": "no report of the regiment and none of its brigade is among the reports read (Official Records vol. 27 parts 1 and 2, series main): nothing to read a fire clock from",
+   "reports_read": [],
+   "own_reports": [],
+   "brigade_reports": [],
+   "search": [],
+   "events": []
+  },
+  {
+   "unit": "us-5c-hq-12ny-d-e",
+   "name": "12th New York Infantry, Companies D and E (V Corps headquarters)",
+   "army": "US",
+   "kind": "no_report_held",
+   "why": "no report of the regiment and none of its brigade is among the reports read (Official Records vol. 27 parts 1 and 2, series main): nothing to read a fire clock from",
+   "reports_read": [],
+   "own_reports": [],
+   "brigade_reports": [],
+   "search": [],
+   "events": []
+  },
+  {
+   "unit": "us-6c-1d-provost-4nj",
+   "name": "4th New Jersey, three companies (provost guard, First Division)",
+   "army": "US",
+   "kind": "no_report_held",
+   "why": "no report of the regiment and none of its brigade is among the reports read (Official Records vol. 27 parts 1 and 2, series main): nothing to read a fire clock from",
+   "reports_read": [],
+   "own_reports": [],
+   "brigade_reports": [],
+   "search": [],
+   "events": []
   }
  ],
  "not_on_field_skipped": [
@@ -13346,7 +13467,8 @@
   "us-5c-1d-sweitzer-32ma-co-c",
   "cs-13va-winchester",
   "cs-58va-winchester",
-  "cs-44nc-hanover-junction"
+  "cs-44nc-hanover-junction",
+  "us-5c-5ny"
  ],
  "read_not_used": [
   {
@@ -13395,13 +13517,13 @@
    "division": 2
   },
   "events": 46,
-  "candidates_not_accepted": 46,
+  "candidates_not_accepted": 48,
   "rejected_by_reason": {
    "subject not clear (neither the author's unit nor a named regiment)": 76,
    "subject is the enemy or artillery": 64,
    "no day 1-3 fixed by the report": 64,
    "brigade report with no roster brigade (fewer than two regiments of one roster brigade named)": 23,
-   "a subject that this report cannot name (a regiment in a brigade report, the brigade in a regiment report, an elided subject outside a regiment report)": 18,
+   "a subject that this report cannot name (a regiment in a brigade report, the brigade in a regiment report, an elided subject outside a regiment report)": 16,
    "regiment report with no unique roster unit: the heading names no unique roster regiment (18 CT)": 2,
    "regiment report with no unique roster unit: the heading names no unique roster regiment (4 NY)": 1,
    "clock of the next day": 1,
@@ -13410,7 +13532,6 @@
    "regiment report with no unique roster unit: the heading names no unique roster regiment (5 PA)": 1,
    "regiment report with no unique roster unit: the heading names no unique roster regiment (55 NY)": 1,
    "regiment report with no unique roster unit: author surname sweitzer: 0 roster regiments match": 1,
-   "regiment report with no unique roster unit: author surname brady: 0 roster regiments match": 1,
    "regiment report with no unique roster unit: author surname hecker: 0 roster regiments match": 1,
    "regiment report with no unique roster unit: the heading names no unique roster regiment (143 NY)": 1,
    "regiment report with no unique roster unit: the heading names no unique roster regiment (106 NY)": 1,
@@ -13427,7 +13548,6 @@
    "regiment report with no unique roster unit: the heading names no unique roster regiment (27 PA)": 1,
    "regiment report with no unique roster unit: the heading names no unique roster regiment (54 NC)": 1,
    "regiment report with no unique roster unit: author surname sniers: 0 roster regiments match": 1,
-   "regiment report with no unique roster unit: author surname battle: 0 roster regiments match": 1,
    "regiment report with no unique roster unit: the heading names no unique roster regiment (12 AL, 26 AL)": 1,
    "regiment report with no unique roster unit: author surname young: 0 roster regiments match": 1,
    "regiment report with no unique roster unit: author surname waring: 0 roster regiments match": 1,

@@ -15,6 +15,16 @@ DEFER['cs-2c-rodes'] = _DEF4
 DEFER['us-2c-2d-harrow'] = _DEF4
 DEFER.update({p: _DEF3 for p in ('cs-1c-hood-henry', 'cs-1c-mclaws-cabell', 'cs-1c-pickett-dearing', 'cs-1c-res-art-washington', 'cs-2c-johnson-andrews', 'cs-2c-rodes-carter', 'cs-3c-heth-garnett', 'cs-3c-res-art-mcintosh', 'cs-3c-res-art-pegram')})
 
+# DEC-RECON-ROSTER-2: the three reasons above were lifted (the gun lane keys by battery, the road conflicts accept a formation with children, the infantry fire record was rebuilt); the switch stays and is empty. The texts above are kept as the record of what was held back and why.
+DEFER = {}
+# DEC-RECON-ROSTER-2: confirmed `add` records with no kit record that stay held back (key: the parent of the unit, or the unit id), each with its reason. The batteries under Cutts' and Poague's battalions would make those leaf battalions formations:
+# their fire windows carry a marked stand-in of ten pieces of seventeen and sixteen (`play_pieces` count_first, tests/cannonade-play.test.mjs) that is keyed by the battalion's own count; the two Richmond Howitzers are the halves of the joint record already merged as one unit.
+_GUNLANE = 'the battalion is a leaf unit whose fire window plays a marked stand-in of its pieces (play_pieces count_first, keyed by the battalion\'s own count) and whose gun count the table prints once; its batteries would make it a formation and need that window re-read for each battery (the lane of DEC-RECON-ROSTER-2 re-keyed the battalions whose windows play every piece): merge when that is done'
+_CAVCARD = 'gate Q20 judges every cavalry unit of the layer by a cavalry kit card (kit/cavalry_units.json: arms, horses, dress with their sources) or by a record that puts it off the field; no held text reads the arms, horses or dress of this company, so a card would be invented and the unit, merged without one, adds about five Q20 items that FAIL (13 such companies: 70 items, Q20 FAIL 63 to 133, measured on a scratch tree) and, with no road and no place, one Q06 item; merge when a card is written from a source'
+ADDED_DEFER = {'cs-3c-anderson-cutts': _GUNLANE, 'cs-3c-pender-poague': _GUNLANE,
+               'cs-2c-res-art-1vaartbn-2richmondhowitzers': 'the kit holds the 2d and 3d Richmond Howitzers as ONE record and the roster carries it as one unit (cs-2c-res-art-1vaartbn-2and3rh, 8 guns, EG-RECON-ROSTER-2): adding the two separate batteries as well would draw them twice; merge when the joint record is split',
+               'cs-2c-res-art-1vaartbn-3richmondhowitzers': 'the kit holds the 2d and 3d Richmond Howitzers as ONE record and the roster carries it as one unit (cs-2c-res-art-1vaartbn-2and3rh, 8 guns, EG-RECON-ROSTER-2): adding the two separate batteries as well would draw them twice; merge when the joint record is split'}
+
 
 def dump_jsonl(path, rows):
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
@@ -137,7 +147,7 @@ def run(main):
             links.append({'kit': kid, 'roster': rid, 'group': gid, 'claims': [x['claim_id'] for _g, x in gs], 'kit_name': t['name'], 'roster_name': u['name'], 'parent': u['parent'], 'level': u['level'], 'arm': u['arm'], 'status': u.get('status', 'on_field'),
                           'basis': 'the kit record %s (%s, parent %s) and the unit record %s of the group file say the same battery or regiment: the same printed name and the same parent' % (kid, t['name'], t['parent'], r['claim_id'])})
     extra_links = [('CS.CAV.4NC', 'cs-cav-robertson-4nc'), ('CS.CAV.5NC', 'cs-cav-robertson-5nc'), ('CS.CAV.6VA', 'cs-cav-jones-6va'), ('CS.CAV.7VA', 'cs-cav-jones-7va'), ('CS.CAV.11VA', 'cs-cav-jones-11va'), ('CS.CAV.12VA', 'cs-cav-jones-12va'),
-                   ('CS.CAV.18VA', 'cs-cav-imboden-18va'), ('CS.CAV.62VA', 'cs-cav-imboden-62va'), ('CS.CAV.MCNEILL', 'cs-cav-imboden-mcneill'), ('CS.5ALBN', 'cs-2c-rodes-blackford'), ('US.5NY_INF', 'us-5c-5ny')]      # CS.SCSSBN is not linked: its evidence line (army-hq:0151) stands in a group that does not hold McGowan's brigade (see the unit record of cs-3c-pender-mcgowan-haskell)
+                   ('CS.CAV.18VA', 'cs-cav-imboden-18va'), ('CS.CAV.62VA', 'cs-cav-imboden-62va'), ('CS.CAV.MCNEILL', 'cs-cav-imboden-mcneill'), ('CS.5ALBN', 'cs-2c-rodes-blackford'), ('US.5NY_INF', 'us-5c-5ny'), ('CS.SCSSBN', 'cs-3c-pender-mcgowan-haskell')]      # CS.SCSSBN: its evidence line stood in army-hq, a group that does not hold McGowan's brigade; tools/bt/roster_relink_scssbn.py moved it to cs-pender (DEC-RECON-ROSTER-2)
     for kid, rid in extra_links:
         t = T[kid]
         gid, r = rec_of[rid][0]
@@ -153,6 +163,31 @@ def run(main):
         g = [x for x in gw.rows if x['kind'] == 'gap' and x['gap']['register'].endswith('-' + gapid.replace('cs-anv-', '').replace('-generic', '') + '.md') or (x['kind'] == 'gap' and x['gap']['register'].endswith('generic-' + gapid.split('-')[2] + '.md'))][0]
         recs.append({'kit': kid, 'roster': rid, 'group': 'cs-cav-hq', 'claims': [g['claim_id']], 'kit_name': T[kid]['name'], 'roster_name': name, 'parent': 'cs-anv', 'level': 'group', 'arm': 'infantry', 'status': 'never_on_field',
                      'reconstruction': True, 'basis': 'the kit record %s is a generic record, not a unit (gap record %s); the roster carries it as a placeholder marked RECONSTRUCTED, not documented, that is not drawn' % (kid, g['claim_id'])})
+    # DEC-RECON-ROSTER-2: the confirmed `add` unit records that are no kit record (headquarters escorts and guards, provost, signal, the second row of batteries of three battalions, Jackson's battery): carried as roster units whose row of the verified table is a
+    # MARKED RECONSTRUCTION ("RECONSTRUCTED, not documented": the unit is documented by the unit record, whose quote is in the group file; no evidence line of the kit pass reads its commander, strength or arms), register EG-RECON-ROSTER-6.
+    linked = {x['roster'] for x in links} | {x['roster'] for x in recs}
+    added, added_deferred = [], []
+    rec_all = collections.defaultdict(list, {k: list(v) for k, v in rec_of.items()})
+    for gid in sorted(G.DONE):                                            # the groups written by earlier lanes: their unit records are read from their files
+        pth = os.path.join(UND, gid + '.jsonl')
+        if os.path.exists(pth):
+            for ln in open(pth, encoding='utf-8'):
+                if ln.strip():
+                    rr = json.loads(ln)
+                    if rr.get('kind') == 'unit' and isinstance(rr.get('unit'), dict):
+                        rec_all[rr['unit_id']].append((gid, rr))
+    for rid, gs in sorted(rec_all.items()):
+        gid, r = gs[0]
+        u = r['unit']
+        if u.get('action') != 'add' or rid in linked:
+            continue
+        ent_ = {'roster': rid, 'group': gid, 'claims': [x['claim_id'] for _g, x in gs], 'roster_name': u['name'], 'parent': u['parent'], 'level': u['level'], 'arm': u['arm'], 'status': u.get('status', 'on_field'), 'tier': r['tier'], 'register': 'EG-RECON-ROSTER-6'}
+        if u['arm'] == 'cavalry' and u['parent'] not in ADDED_DEFER and rid not in ADDED_DEFER:
+            added_deferred.append(dict(ent_, deferred=_CAVCARD))
+        elif u['parent'] in ADDED_DEFER or rid in ADDED_DEFER:
+            added_deferred.append(dict(ent_, deferred=ADDED_DEFER.get(rid) or ADDED_DEFER[u['parent']]))
+        else:
+            added.append(ent_)
     if problems:
         raise SystemExit('PROBLEMS:\n' + '\n'.join(problems))
     # files
@@ -163,7 +198,7 @@ def run(main):
     deferred = [dict(x, deferred=DEFER[x['parent']]) for x in allv if x['parent'] in DEFER]
     allv = [x for x in allv if x['parent'] not in DEFER]
     doc = collections.OrderedDict([('_doc', 'Which kit record (kit/verified_oob.json, the unit ids of the Official Records tables as the kit plan holds them) is which unit of the roster, written by tools/write_roster_groups.py with the evidence of each link (same printed name, same parent), and the unit record(s) of the group file that carry the roster unit. Read by tools/bt/roster_merge.py (the integrator) and by tools/bt/kit_crosswalk.py (the alias that links a kit record to its roster unit). A link with `reconstruction` true is a kit record that is no unit: the roster carries a placeholder, marked RECONSTRUCTED, not documented, and does not draw it (register EG-RECON-ROSTER-n).'),
-                                   ('links', allv), ('deferred', deferred)])
+                                   ('links', allv), ('deferred', deferred), ('added', added), ('added_deferred', added_deferred)])
     json.dump(doc, open(os.path.join(UND, 'kit-links.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
     open(os.path.join(UND, 'kit-links.json'), 'a').write('\n')
     global LINKS, DEFERRED

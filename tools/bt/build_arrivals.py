@@ -520,7 +520,14 @@ def main():
     roster_nof = []
     ra = os.path.join(OUT, 'undrawn', 'roster-additions.json')
     if os.path.exists(ra):
-        for ru in json.load(open(ra, encoding='utf-8'))['units']:
+        ras = json.load(open(ra, encoding='utf-8'))['units']
+        _by = {x['id']: x for x in ras}
+        def _depth(x):                                     # DEC-RECON-ROSTER-2: an addition may stand under another addition (the Provost Marshal General's command): parents are added first
+            d = 0
+            while x['parent'] in _by:
+                x, d = _by[x['parent']], d + 1
+            return d
+        for ru in sorted(ras, key=lambda x: (_depth(x), x['id'])):
             need(ru['parent'] in tree.units, 'roster addition %s: parent %s is not in the tree' % (ru['id'], ru['parent']))
             tree.add(id=ru['id'], army=ru['army'], level=ru['level'], arm=ru['arm'], parent=ru['parent'], name_printed=ru['name_printed'], name=ru['name'], commanders_printed=list(ru['commanders_printed']),
                      status=ru['status'], source=ru['source'], flags=list(ru['flags']), notes=list(ru['notes']))

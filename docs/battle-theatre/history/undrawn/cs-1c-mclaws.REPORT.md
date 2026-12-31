@@ -18,7 +18,7 @@ The checker's `--complete` list for the group: 22 of 22 units and 98 of 104 item
 
 ## 3. What the roster merge took from this file
 
-Confirmed by the unit records above and **held back** (kit-links.json `deferred`): `cs-1c-mclaws-cabell-1ncarta`, `cs-1c-mclaws-cabell-1richmondhowitzers`, `cs-1c-mclaws-cabell-pulaskiga`, `cs-1c-mclaws-cabell-troupga`. Reason: the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries.
+Merged into the order-of-battle tree by `tools/bt/roster_merge.py` and `tools/bt/build_arrivals.py` (kit-links.json): `cs-1c-mclaws-cabell-1ncarta` (kit record CS.ART.1st_NC_A), `cs-1c-mclaws-cabell-1richmondhowitzers` (kit record CS.ART.1st_Richmond_Howitzers), `cs-1c-mclaws-cabell-pulaskiga` (kit record CS.ART.Pulaski_GA), `cs-1c-mclaws-cabell-troupga` (kit record CS.ART.Troup_GA).
 
 ## 4. Owed (nothing is dropped)
 

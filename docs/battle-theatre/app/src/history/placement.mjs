@@ -46,7 +46,7 @@ export const RECON_LABEL = 'RECONSTRUCTED, not documented';
 export const NAMED_PLACE_SIGMA_M = 200;
 const wordsBad = (me, ws, bad, what = 'report words') => { if (!Array.isArray(ws) || !ws.length) { bad.push(`${me}: ${what} are required (report, page, a phrase of at most 15 words, what it says)`); return; } for (const w of ws) if (!w || !w.report || !w.page || !w.phrase || w.phrase.trim().split(/\s+/).length > 15 || !w.says) bad.push(`${me}: a report-words item names its report, its page, a phrase of at most 15 words and what it says`); };
 export function roadConflictEntry(r, st, unit, k) {
-  const ev = ((st && st.evidence) || []).filter(e => !e.unit || e.unit === unit), road = ev.find(e => e.role === 'road') || ev[0] || null;
+  const ev = ((st && st.evidence) || []).filter(e => !e.unit || e.unit === unit || (r.formation_of || {})[unit] === e.unit), road = ev.find(e => e.role === 'road') || ev[0] || null;
   return { id: `ARC-${String(k).padStart(2, '0')}`, kind: 'conflict', conflict: r.id, unit, road: st ? st.road : null, reading: r.start, start: r.start, tier: st ? st.tier : null, modelled: !!st && st.basis !== 'claims', register: r.register, decision: r.decision,
     phrase: road ? road.phrase : '', phrase_in: road ? road.phrase_in : null, claim: road ? road.claim : null, claims: ev.map(e => e.claim) };
 }
@@ -61,8 +61,10 @@ export class Placement {
     // round 16 (DEC-CIN16-ENGINE-1): ROAD CONFLICTS (placement-claims.json `road_conflicts`): a source conflict about the road of approach of a unit (the reports name different roads, or a report names the formation the unit
     // went with and not the road). Each unit of a conflict gets one approach entry of kind 'conflict' on the STARTING reading (a delegated choice, labelled as one); every other reading is selectable and draws the unit's path on its road.
     // A unit with such an entry is not blocked by `approach_block` (the block is what the conflict carries as readings: `supersedes_block`) and is never a "documented sibling" of the sibling rule.
-    this.rc = [...(c.road_conflicts || []), ...((reconDoc && reconDoc.road_conflicts) || [])]; this.rcBy = new Map(this.rc.map(r => [r.id, r]));
-    const rcUnits = new Set(this.rc.filter(r => r.supersedes_block).flatMap(r => r.units));
+    // DEC-RECON-ROSTER-2: a conflict may name a FORMATION whose batteries or regiments the roster holds as children (`formation_units`: an explicit, per-conflict opt-in list, each id also in `units`); the conflict then applies to the
+    // LEAVES of that formation (expandRoadConflict). A conflict that names a formation without that opt-in is still refused (validateRoadConflicts: "is not a leaf unit"), as is an opt-in for an id that is a leaf, is not in `units`, or is unknown.
+    this.rc = [...(c.road_conflicts || []), ...((reconDoc && reconDoc.road_conflicts) || [])].map(r => this.expandRoadConflict(r)); this.rcBy = new Map(this.rc.map(r => [r.id, r]));
+    const rcUnits = new Set(this.rc.filter(r => r.supersedes_block).flatMap(r => r.units_authored || r.units));
     this.block = (c.approach_block || []).filter(b => !rcUnits.has(b.unit));                // units that take no approach from a formation above (the reports disagree: DEC-014); listed, never resolved
     this.blockSuperseded = (c.approach_block || []).filter(b => rcUnits.has(b.unit));
     this.sib = siblingDoc || null;                                                          // data/sibling-approach.json (v6, DEC-015): MODELLED roads of approach taken from the sibling formations of a corps
@@ -152,6 +154,19 @@ export class Placement {
     }
     return out;
   }
+  // DEC-RECON-ROSTER-2. The leaves under the formations a conflict opts in (`formation_units`). Returns the conflict itself when it opts in nothing; otherwise a COPY (the loaded document is never mutated) whose `units` are the authored
+  // units with each opted-in formation replaced by its leaf descendants, `units_authored` the list as the data wrote it and `formation_of` the map leaf -> formation. An id that cannot be expanded (unknown, a leaf, not in `units`) is left
+  // in `units` as authored so that validateRoadConflicts refuses it with its own words: nothing is silently dropped or widened here.
+  expandRoadConflict(r) {
+    const F = Array.isArray(r.formation_units) ? r.formation_units : null; if (!F || !F.length) return r;
+    const leavesOf = id => { const u = this.by.get(id); return !u ? [] : u.children.length ? u.children.flatMap(leavesOf) : [id]; };
+    const ok = f => (r.units || []).includes(f) && this.by.has(f) && this.by.get(f).children.length > 0 && leavesOf(f).length > 0;
+    const units = []; for (const u of r.units || []) for (const x of (F.includes(u) && ok(u) ? leavesOf(u) : [u])) if (!units.includes(x)) units.push(x);
+    const formation_of = {}; for (const f of F) if (ok(f)) for (const l of leavesOf(f)) formation_of[l] = f;
+    return { ...r, units, units_authored: r.units, formation_of };
+  }
+  // does the evidence item of a reading speak for this unit? (the unit's own, one that names no unit, or the one of the formation the conflict applies to the unit through)
+  static evidenceFor(r, e, unit) { return !e.unit || e.unit === unit || (r.formation_of || {})[unit] === e.unit; }
   // checks of the road conflicts (the data's own words are never trusted): units, readings, starting view, every claim and phrase, every formation reading
   validateRoadConflicts() {
     const bad = [], ids = new Set(), usedUnits = new Map(), CODE = /^CF-ROAD-[A-Z0-9-]+$/;
@@ -161,11 +176,17 @@ export class Placement {
       if (r.edge_only_ok !== undefined && (r.edge_only_ok !== true || !(r.readings || []).every(x => x.basis === 'reconstructed'))) bad.push(`${me}: edge_only_ok is true only for a conflict all of whose readings rest on the words of reports (basis reconstructed)`);
       if (!['weighted', 'irreducible'].includes(r.class) || !r.class_why || r.class_why.length < 30) bad.push(`${me}: the class of the conflict (weighted or irreducible: a road is drawn, so never settled or gap) and the reason for it are required (CF-9)`);
       if (!(r.units || []).length) bad.push(`${me}: no unit`);
+      if (r.formation_units !== undefined) {                                                  // DEC-RECON-ROSTER-2: the opt-in is checked on the data as authored
+        const au = r.units_authored || r.units || [];
+        if (!Array.isArray(r.formation_units) || !r.formation_units.length) bad.push(`${me}: formation_units is a non-empty list of unit ids`);
+        else for (const f of r.formation_units) { const fu = this.by.get(f); if (!fu) bad.push(`${me}: formation_units names unknown unit ${f}`); else if (!fu.children.length) bad.push(`${me}: formation_units names ${f}, which is a leaf unit (a leaf needs no opt-in)`); if (!au.includes(f)) bad.push(`${me}: formation_units names ${f}, which is not one of the units of the conflict`); }
+      }
       for (const u of r.units || []) { const un = this.by.get(u); if (!un) bad.push(`${me}: unknown unit ${u}`); else if (un.children.length) bad.push(`${me}: ${u} is not a leaf unit`); if (usedUnits.has(u)) bad.push(`${me}: ${u} is also in ${usedUnits.get(u)}`); usedUnits.set(u, me);
         if (un && this.ap.some(a => a.unit === u && a.kind !== 'conflict' && a.kind !== 'sibling')) bad.push(`${me}: ${u} has an approach record of its own: a road conflict is for a unit with none`);
         if (this.block.some(b => b.unit === u)) bad.push(`${me}: ${u} has an approach_block that this conflict does not supersede`); }
-      for (const b of this.blockSuperseded) if (r.units.includes(b.unit) && !r.supersedes_block) bad.push(`${me}: ${b.unit}: supersedes_block is required`);
-      if (r.supersedes_block && !(r.units || []).some(u => this.blockSuperseded.some(b => b.unit === u))) bad.push(`${me}: supersedes_block names no approach_block`);
+      const au = r.units_authored || r.units || [];                                           // the approach_block names the unit as the data wrote it (a formation, DEC-RECON-ROSTER-2)
+      for (const b of this.blockSuperseded) if (au.includes(b.unit) && !r.supersedes_block) bad.push(`${me}: ${b.unit}: supersedes_block is required`);
+      if (r.supersedes_block && !au.some(u => this.blockSuperseded.some(b => b.unit === u))) bad.push(`${me}: supersedes_block names no approach_block`);
       const rs = r.readings || [], keys = rs.map(x => x.key);
       if (rs.length < 2 || new Set(keys).size !== keys.length) bad.push(`${me}: at least two readings with distinct keys`);
       if (!keys.includes(r.start)) bad.push(`${me}: the starting reading ${r.start} is not one of the readings`);
@@ -181,11 +202,11 @@ export class Placement {
         // evidence: ledger claims the reading reads (a claim the loader may use and a phrase of at most 15 words found in it). A reading 'claims' is carried by evidence of role road for every unit; a reading 'formations' may add
         // evidence of the attachment (never a road: its road is the documented records of the formations)
         if (rd.basis === 'claims' && !(rd.evidence || []).length) bad.push(`${rm}: no evidence`);
-        if (rd.basis === 'claims') for (const u of r.units || []) if (!(rd.evidence || []).some(e => e.role === 'road' && (!e.unit || e.unit === u))) bad.push(`${rm}: ${u} has no evidence of role road`);
+        if (rd.basis === 'claims') for (const u of r.units || []) if (!(rd.evidence || []).some(e => e.role === 'road' && Placement.evidenceFor(r, e, u))) bad.push(`${rm}: ${u} has no evidence of role road`);
         for (const e of rd.evidence || []) {
           if (!['road', 'attachment', 'position'].includes(e.role)) bad.push(`${rm}: evidence role ${e.role}`);
           if (rd.basis === 'formations' && e.role === 'road') bad.push(`${rm}: a reading taken from formations has no evidence of role road of its own`);
-          if (e.unit && !r.units.includes(e.unit)) bad.push(`${rm}: evidence unit ${e.unit} is not a unit of the conflict`);
+          if (e.unit && !(r.units_authored || r.units).includes(e.unit)) bad.push(`${rm}: evidence unit ${e.unit} is not a unit of the conflict`);
           if (e.role === 'road' && (!e.identification || e.identification.length < 30)) bad.push(`${rm}: ${e.claim}: a road evidence names its identification (what the printed words say about the road)`);
           bad.push(...this.validateClaimEntry({ id: `${rm}:${e.claim}`, claim: e.claim, unit: e.unit || (this.claims[e.claim] || {}).unit, phrase: e.phrase, phrase_in: e.phrase_in, record: e.record, tier: 'inferred' }, 'attachment'));
         }
@@ -244,7 +265,7 @@ export class Placement {
       if (['corps', 'army'].includes(un.level) && !r.allow_corps_level) bad.push(`${me}: a reconstructed road is attached below the corps unless the record says why not (allow_corps_level)`);
       const cu = this.chain(r.unit), printed = this.ap.filter(a => a.kind !== 'sibling' && a.kind !== 'conflict' && a.kind !== 'reconstructed' && this.by.has(a.unit));
       if (cu.some(x => printed.some(a => a.unit === x))) bad.push(`${me}: a road is printed for a formation on the line of command of ${r.unit}; no road is reconstructed`);
-      if ([...cu, ...(r.leaves || [])].some(x => this.rc.some(c => (c.units || []).includes(x)))) bad.push(`${me}: a road conflict already carries ${r.unit}`);
+      if ([...cu, ...(r.leaves || [])].some(x => this.rc.some(c => (c.units || []).includes(x) || (c.units_authored || []).includes(x)))) bad.push(`${me}: a road conflict already carries ${r.unit}`);
       if (cu.slice(1).some(x => (R.roads || []).some(o => o !== r && o.unit === x))) bad.push(`${me}: a reconstructed road is already attached above ${r.unit}`);
       if (!(r.leaves || []).length) bad.push(`${me}: no leaf unit`); for (const l of r.leaves || []) if (!this.by.has(l) || !this.chain(l).includes(r.unit)) bad.push(`${me}: leaf ${l} is not under ${r.unit}`);
       if (r.attached_to) {                                                           // the single-reading ATTACHMENT record (round 17): the road is the one the documented approach records of the formation the reports attach the unit to name; the loader re-reads them

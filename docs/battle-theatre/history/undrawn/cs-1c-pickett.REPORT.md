@@ -16,7 +16,7 @@ The checker's `--complete` list for the group: 16 of 16 units and 92 of 96 items
 
 ## 3. What the roster merge took from this file
 
-Confirmed by the unit records above and **held back** (kit-links.json `deferred`): `cs-1c-pickett-dearing-blount`, `cs-1c-pickett-dearing-fauquier`, `cs-1c-pickett-dearing-hampden`, `cs-1c-pickett-dearing-richmondfayette`. Reason: the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries.
+Merged into the order-of-battle tree by `tools/bt/roster_merge.py` and `tools/bt/build_arrivals.py` (kit-links.json): `cs-1c-pickett-dearing-blount` (kit record CS.ART.Blount_s), `cs-1c-pickett-dearing-fauquier` (kit record CS.ART.Fauquier), `cs-1c-pickett-dearing-hampden` (kit record CS.ART.Hampden), `cs-1c-pickett-dearing-richmondfayette` (kit record CS.ART.Richmond_Fayette).
 
 ## 4. Owed (nothing is dropped)
 

@@ -355,7 +355,10 @@
     "PD-1c-mclaws-kershaw-02"
    ],
    "leaves": [
-    "cs-1c-mclaws-cabell"
+    "cs-1c-mclaws-cabell-1ncarta",
+    "cs-1c-mclaws-cabell-1richmondhowitzers",
+    "cs-1c-mclaws-cabell-pulaskiga",
+    "cs-1c-mclaws-cabell-troupga"
    ],
    "reviewed": [
     "PD-1c-02",
@@ -418,7 +421,10 @@
     "PD-1c-mclaws-kershaw-02"
    ],
    "leaves": [
-    "cs-1c-pickett-dearing"
+    "cs-1c-pickett-dearing-blount",
+    "cs-1c-pickett-dearing-fauquier",
+    "cs-1c-pickett-dearing-hampden",
+    "cs-1c-pickett-dearing-richmondfayette"
    ],
    "reviewed": [
     "PD-1c-02",
@@ -495,7 +501,10 @@
     "cs-1c-hood-benning-15ga",
     "cs-1c-hood-benning-17ga",
     "cs-1c-hood-benning-20ga",
-    "cs-1c-hood-henry"
+    "cs-1c-hood-henry-branchnc",
+    "cs-1c-hood-henry-germansc",
+    "cs-1c-hood-henry-palmettosc",
+    "cs-1c-hood-henry-rowannc"
    ],
    "reviewed": [
     "PD-1c-02",
@@ -567,7 +576,10 @@
     "cs-1c-res-art-alexander-madisonla",
     "cs-1c-res-art-alexander-richmond",
     "cs-1c-res-art-alexander-bath",
-    "cs-1c-res-art-washington"
+    "cs-1c-res-art-washington-1co",
+    "cs-1c-res-art-washington-2co",
+    "cs-1c-res-art-washington-3co",
+    "cs-1c-res-art-washington-4co"
    ],
    "reviewed": [
     "PD-1c-02",
@@ -621,7 +633,7 @@
     {
      "ap": "AP-20",
      "unit": "cs-2c-johnson-andrews",
-     "unit_name": "Andrews's battalion (Johnson)",
+     "unit_name": "Andrews's battalion",
      "road": "Chambersburg Pike",
      "tier": "inferred",
      "source": "claim",
@@ -664,7 +676,7 @@
     "generator": "docs/battle-theatre/app/data/sibling-approach.json: the sibling rule (DEC-015, DEC-015: sibling-rule.mjs), written by the builder the file names (built_by)",
     "seed": "no random draw: the rule is deterministic (the road every documented sibling formation names)",
     "distribution": "a single named road (Chambersburg Pike) taken from 2 documented sibling record(s); no distribution",
-    "documented_context": "the sibling records of this approach (each names its own report, page and claim in its own entry): Nicholls/Williams: Chambersburg Pike; Andrews's battalion (Johnson): Chambersburg Pike",
+    "documented_context": "the sibling records of this approach (each names its own report, page and claim in its own entry): Nicholls/Williams: Chambersburg Pike; Andrews's battalion: Chambersburg Pike",
     "substitute": "the road is MODELLED, not documented for the unit (register EG-0070)",
     "recorded_by": "DEC-RECON-Q02Q19-1"
    }
@@ -703,7 +715,7 @@
     {
      "ap": "AP-20",
      "unit": "cs-2c-johnson-andrews",
-     "unit_name": "Andrews's battalion (Johnson)",
+     "unit_name": "Andrews's battalion",
      "road": "Chambersburg Pike",
      "tier": "inferred",
      "source": "claim",
@@ -747,7 +759,7 @@
     "generator": "docs/battle-theatre/app/data/sibling-approach.json: the sibling rule (DEC-015, DEC-015: sibling-rule.mjs), written by the builder the file names (built_by)",
     "seed": "no random draw: the rule is deterministic (the road every documented sibling formation names)",
     "distribution": "a single named road (Chambersburg Pike) taken from 2 documented sibling record(s); no distribution",
-    "documented_context": "the sibling records of this approach (each names its own report, page and claim in its own entry): Nicholls/Williams: Chambersburg Pike; Andrews's battalion (Johnson): Chambersburg Pike",
+    "documented_context": "the sibling records of this approach (each names its own report, page and claim in its own entry): Nicholls/Williams: Chambersburg Pike; Andrews's battalion: Chambersburg Pike",
     "substitute": "the road is MODELLED, not documented for the unit (register EG-0070)",
     "recorded_by": "DEC-RECON-Q02Q19-1"
    }
@@ -786,7 +798,7 @@
     {
      "ap": "AP-20",
      "unit": "cs-2c-johnson-andrews",
-     "unit_name": "Andrews's battalion (Johnson)",
+     "unit_name": "Andrews's battalion",
      "road": "Chambersburg Pike",
      "tier": "inferred",
      "source": "claim",
@@ -830,7 +842,7 @@
     "generator": "docs/battle-theatre/app/data/sibling-approach.json: the sibling rule (DEC-015, DEC-015: sibling-rule.mjs), written by the builder the file names (built_by)",
     "seed": "no random draw: the rule is deterministic (the road every documented sibling formation names)",
     "distribution": "a single named road (Chambersburg Pike) taken from 2 documented sibling record(s); no distribution",
-    "documented_context": "the sibling records of this approach (each names its own report, page and claim in its own entry): Nicholls/Williams: Chambersburg Pike; Andrews's battalion (Johnson): Chambersburg Pike",
+    "documented_context": "the sibling records of this approach (each names its own report, page and claim in its own entry): Nicholls/Williams: Chambersburg Pike; Andrews's battalion: Chambersburg Pike",
     "substitute": "the road is MODELLED, not documented for the unit (register EG-0070)",
     "recorded_by": "DEC-RECON-Q02Q19-1"
    }
@@ -1096,13 +1108,6 @@
    "v5_code": "earlier_march",
    "day_position": false
   },
-  "us-cav-art": {
-   "status": "open",
-   "code": "siblings_disagree",
-   "why": "the documented sibling formations of the corps name different roads (for example the Second Corps: Early the Harrisburg Road, Rodes the Carlisle Road): none is chosen (Emmitsburg Road (AP-05, us-cav-1d-merritt); Hanover Road (AP-13, us-cav-2d-gregg); Hanover Road (AP-35, us-cav-2d); Emmitsburg Road (AP-45, us-cav-1d))",
-   "v5_code": "movement_in_field",
-   "day_position": false
-  },
   "cs-1c-mclaws-barksdale-13ms": {
    "status": "drawn",
    "approach": "AP-51",
@@ -1200,13 +1205,6 @@
    "why": "the sibling road is available, but the unit has no single-label day position (a Bachelder sheet), so a drawn unit would only stand in a column at the edge of the ground: not drawn",
    "v5_code": "no_road_named",
    "day_position": false
-  },
-  "cs-1c-mclaws-cabell": {
-   "status": "drawn",
-   "approach": "AP-52",
-   "road": "Chambersburg Pike",
-   "code": "sibling",
-   "why": "drawn by the road of the sibling formations of cs-1c: Chambersburg Pike"
   },
   "cs-1c-pickett-garnett-8va": {
    "status": "open",
@@ -1312,13 +1310,6 @@
    "why": "the sibling road is available, but the unit has no single-label day position (a Bachelder sheet), so a drawn unit would only stand in a column at the edge of the ground: not drawn",
    "v5_code": "no_quote",
    "day_position": false
-  },
-  "cs-1c-pickett-dearing": {
-   "status": "drawn",
-   "approach": "AP-53",
-   "road": "Chambersburg Pike",
-   "code": "sibling",
-   "why": "drawn by the road of the sibling formations of cs-1c: Chambersburg Pike"
   },
   "cs-1c-hood-law-4al": {
    "status": "drawn",
@@ -1446,13 +1437,6 @@
    "code": "sibling",
    "why": "drawn by the road of the sibling formations of cs-1c: Chambersburg Pike"
   },
-  "cs-1c-hood-henry": {
-   "status": "drawn",
-   "approach": "AP-54",
-   "road": "Chambersburg Pike",
-   "code": "sibling",
-   "why": "drawn by the road of the sibling formations of cs-1c: Chambersburg Pike"
-  },
   "cs-1c-res-art-alexander-ashland": {
    "status": "drawn",
    "approach": "AP-55",
@@ -1489,13 +1473,6 @@
    "why": "drawn by the road of the sibling formations of cs-1c: Chambersburg Pike"
   },
   "cs-1c-res-art-alexander-bath": {
-   "status": "drawn",
-   "approach": "AP-55",
-   "road": "Chambersburg Pike",
-   "code": "sibling",
-   "why": "drawn by the road of the sibling formations of cs-1c: Chambersburg Pike"
-  },
-  "cs-1c-res-art-washington": {
    "status": "drawn",
    "approach": "AP-55",
    "road": "Chambersburg Pike",
@@ -1621,13 +1598,6 @@
    "code": "sibling",
    "why": "drawn by the road of the sibling formations of cs-2c-johnson: Chambersburg Pike"
   },
-  "cs-2c-res-art-1vaartbn": {
-   "status": "open",
-   "code": "road_conflict_no_place",
-   "why": "the road of the unit is carried as a conflict of sources (every reading selectable), but the record gives the unit no place on the loaded ground that it can reach: nothing is drawn where no place exists (no sibling road is taken for it) (CF-ROAD-2C-RESERVE)",
-   "v5_code": "movement_order",
-   "day_position": false
-  },
   "cs-cav-flee-1mdbn": {
    "status": "open",
    "code": "cavalry_own_road_only",
@@ -1733,20 +1703,6 @@
    "v5_code": "earlier_march",
    "day_position": false
   },
-  "cs-cav-horse-art": {
-   "status": "open",
-   "code": "cavalry_own_road_only",
-   "why": "Stuart’s cavalry: drawn only by a road documented for its own brigade or division, and only earlier marches are printed (no day position either)",
-   "v5_code": "earlier_march",
-   "day_position": false
-  },
-  "us-aop-hq": {
-   "status": "open",
-   "code": "no_figure",
-   "why": "a headquarters, staff or grouping entry: the record gives it no figure",
-   "v5_code": "no_figure",
-   "day_position": false
-  },
   "us-hancock-acting": {
    "status": "open",
    "code": "no_figure",
@@ -1766,6 +1722,279 @@
    "code": "no_figure",
    "why": "a headquarters, staff or grouping entry: the record gives it no figure",
    "v5_code": "no_figure",
+   "day_position": false
+  },
+  "cs-1c-hood-henry-branchnc": {
+   "status": "drawn",
+   "approach": "AP-54",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-1c: Chambersburg Pike"
+  },
+  "cs-1c-hood-henry-germansc": {
+   "status": "drawn",
+   "approach": "AP-54",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-1c: Chambersburg Pike"
+  },
+  "cs-1c-hood-henry-palmettosc": {
+   "status": "drawn",
+   "approach": "AP-54",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-1c: Chambersburg Pike"
+  },
+  "cs-1c-hood-henry-rowannc": {
+   "status": "drawn",
+   "approach": "AP-54",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-1c: Chambersburg Pike"
+  },
+  "cs-1c-mclaws-cabell-1ncarta": {
+   "status": "drawn",
+   "approach": "AP-52",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-1c: Chambersburg Pike"
+  },
+  "cs-1c-mclaws-cabell-1richmondhowitzers": {
+   "status": "drawn",
+   "approach": "AP-52",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-1c: Chambersburg Pike"
+  },
+  "cs-1c-mclaws-cabell-pulaskiga": {
+   "status": "drawn",
+   "approach": "AP-52",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-1c: Chambersburg Pike"
+  },
+  "cs-1c-mclaws-cabell-troupga": {
+   "status": "drawn",
+   "approach": "AP-52",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-1c: Chambersburg Pike"
+  },
+  "cs-1c-pickett-dearing-blount": {
+   "status": "drawn",
+   "approach": "AP-53",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-1c: Chambersburg Pike"
+  },
+  "cs-1c-pickett-dearing-fauquier": {
+   "status": "drawn",
+   "approach": "AP-53",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-1c: Chambersburg Pike"
+  },
+  "cs-1c-pickett-dearing-hampden": {
+   "status": "drawn",
+   "approach": "AP-53",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-1c: Chambersburg Pike"
+  },
+  "cs-1c-pickett-dearing-richmondfayette": {
+   "status": "drawn",
+   "approach": "AP-53",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-1c: Chambersburg Pike"
+  },
+  "cs-1c-res-art-washington-1co": {
+   "status": "drawn",
+   "approach": "AP-55",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-1c: Chambersburg Pike"
+  },
+  "cs-1c-res-art-washington-2co": {
+   "status": "drawn",
+   "approach": "AP-55",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-1c: Chambersburg Pike"
+  },
+  "cs-1c-res-art-washington-3co": {
+   "status": "drawn",
+   "approach": "AP-55",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-1c: Chambersburg Pike"
+  },
+  "cs-1c-res-art-washington-4co": {
+   "status": "drawn",
+   "approach": "AP-55",
+   "road": "Chambersburg Pike",
+   "code": "sibling",
+   "why": "drawn by the road of the sibling formations of cs-1c: Chambersburg Pike"
+  },
+  "cs-2c-res-art-1vaartbn-2and3rh": {
+   "status": "open",
+   "code": "road_conflict_no_place",
+   "why": "the road of the unit is carried as a conflict of sources (every reading selectable), but the record gives the unit no place on the loaded ground that it can reach: nothing is drawn where no place exists (no sibling road is taken for it) (CF-ROAD-2C-RESERVE)",
+   "v5_code": "movement_order",
+   "day_position": false
+  },
+  "cs-2c-res-art-1vaartbn-powhatan": {
+   "status": "open",
+   "code": "road_conflict_no_place",
+   "why": "the road of the unit is carried as a conflict of sources (every reading selectable), but the record gives the unit no place on the loaded ground that it can reach: nothing is drawn where no place exists (no sibling road is taken for it) (CF-ROAD-2C-RESERVE)",
+   "v5_code": "movement_order",
+   "day_position": false
+  },
+  "cs-2c-res-art-1vaartbn-rockbridge": {
+   "status": "open",
+   "code": "road_conflict_no_place",
+   "why": "the road of the unit is carried as a conflict of sources (every reading selectable), but the record gives the unit no place on the loaded ground that it can reach: nothing is drawn where no place exists (no sibling road is taken for it) (CF-ROAD-2C-RESERVE)",
+   "v5_code": "movement_order",
+   "day_position": false
+  },
+  "cs-2c-res-art-1vaartbn-salem": {
+   "status": "open",
+   "code": "road_conflict_no_place",
+   "why": "the road of the unit is carried as a conflict of sources (every reading selectable), but the record gives the unit no place on the loaded ground that it can reach: nothing is drawn where no place exists (no sibling road is taken for it) (CF-ROAD-2C-RESERVE)",
+   "v5_code": "movement_order",
+   "day_position": false
+  },
+  "cs-cav-horse-art-breathed": {
+   "status": "open",
+   "code": "cavalry_own_road_only",
+   "why": "Stuart’s cavalry: drawn only by a road documented for its own brigade or division, and only earlier marches are printed (no day position either)",
+   "v5_code": "earlier_march",
+   "day_position": false
+  },
+  "cs-cav-horse-art-chew": {
+   "status": "open",
+   "code": "cavalry_own_road_only",
+   "why": "Stuart’s cavalry: drawn only by a road documented for its own brigade or division, and only earlier marches are printed (no day position either)",
+   "v5_code": "earlier_march",
+   "day_position": false
+  },
+  "cs-cav-horse-art-griffin": {
+   "status": "open",
+   "code": "cavalry_own_road_only",
+   "why": "Stuart’s cavalry: drawn only by a road documented for its own brigade or division, and only earlier marches are printed (no day position either)",
+   "v5_code": "earlier_march",
+   "day_position": false
+  },
+  "cs-cav-horse-art-hart": {
+   "status": "open",
+   "code": "cavalry_own_road_only",
+   "why": "Stuart’s cavalry: drawn only by a road documented for its own brigade or division, and only earlier marches are printed (no day position either)",
+   "v5_code": "earlier_march",
+   "day_position": false
+  },
+  "cs-cav-horse-art-mcgregor": {
+   "status": "open",
+   "code": "cavalry_own_road_only",
+   "why": "Stuart’s cavalry: drawn only by a road documented for its own brigade or division, and only earlier marches are printed (no day position either)",
+   "v5_code": "earlier_march",
+   "day_position": false
+  },
+  "cs-cav-horse-art-moorman": {
+   "status": "open",
+   "code": "cavalry_own_road_only",
+   "why": "Stuart’s cavalry: drawn only by a road documented for its own brigade or division, and only earlier marches are printed (no day position either)",
+   "v5_code": "earlier_march",
+   "day_position": false
+  },
+  "cs-cav-jenkins-jacksonbattery": {
+   "status": "open",
+   "code": "cavalry_own_road_only",
+   "why": "Stuart’s cavalry: drawn only by a road documented for its own brigade or division, and only earlier marches are printed (no day position either)",
+   "v5_code": "earlier_march",
+   "day_position": false
+  },
+  "us-11c-hq-8ny-co": {
+   "status": "open",
+   "code": "route_not_a_road",
+   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (POS-A-CV1-038: “the balance of the corps on the road past Horner's Mills”)",
+   "v5_code": "no_road_named",
+   "day_position": false
+  },
+  "us-5c-hq-12ny-d-e": {
+   "status": "open",
+   "code": "sibling_road_no_day_position",
+   "why": "the sibling road is available, but the unit has no single-label day position (a Bachelder sheet), so a drawn unit would only stand in a column at the edge of the ground: not drawn",
+   "v5_code": "movement_in_field",
+   "day_position": false
+  },
+  "us-aop-hq-provost": {
+   "status": "open",
+   "code": "no_figure",
+   "why": "a headquarters, staff or grouping entry: the record gives it no figure",
+   "v5_code": "no_figure",
+   "day_position": false
+  },
+  "us-aop-hq-signal": {
+   "status": "open",
+   "code": "no_figure",
+   "why": "a headquarters, staff or grouping entry: the record gives it no figure",
+   "v5_code": "no_figure",
+   "day_position": false
+  },
+  "us-cav-art-1useg": {
+   "status": "open",
+   "code": "siblings_disagree",
+   "why": "the documented sibling formations of the corps name different roads (for example the Second Corps: Early the Harrisburg Road, Rodes the Carlisle Road): none is chosen (Emmitsburg Road (AP-05, us-cav-1d-merritt); Hanover Road (AP-13, us-cav-2d-gregg); Hanover Road (AP-35, us-cav-2d); Emmitsburg Road (AP-45, us-cav-1d))",
+   "v5_code": "movement_in_field",
+   "day_position": false
+  },
+  "us-cav-art-1usk": {
+   "status": "open",
+   "code": "siblings_disagree",
+   "why": "the documented sibling formations of the corps name different roads (for example the Second Corps: Early the Harrisburg Road, Rodes the Carlisle Road): none is chosen (Emmitsburg Road (AP-05, us-cav-1d-merritt); Hanover Road (AP-13, us-cav-2d-gregg); Hanover Road (AP-35, us-cav-2d); Emmitsburg Road (AP-45, us-cav-1d))",
+   "v5_code": "movement_in_field",
+   "day_position": false
+  },
+  "us-cav-art-2usa": {
+   "status": "open",
+   "code": "siblings_disagree",
+   "why": "the documented sibling formations of the corps name different roads (for example the Second Corps: Early the Harrisburg Road, Rodes the Carlisle Road): none is chosen (Emmitsburg Road (AP-05, us-cav-1d-merritt); Hanover Road (AP-13, us-cav-2d-gregg); Hanover Road (AP-35, us-cav-2d); Emmitsburg Road (AP-45, us-cav-1d))",
+   "v5_code": "movement_in_field",
+   "day_position": false
+  },
+  "us-cav-art-2usbl": {
+   "status": "open",
+   "code": "siblings_disagree",
+   "why": "the documented sibling formations of the corps name different roads (for example the Second Corps: Early the Harrisburg Road, Rodes the Carlisle Road): none is chosen (Emmitsburg Road (AP-05, us-cav-1d-merritt); Hanover Road (AP-13, us-cav-2d-gregg); Hanover Road (AP-35, us-cav-2d); Emmitsburg Road (AP-45, us-cav-1d))",
+   "v5_code": "movement_in_field",
+   "day_position": false
+  },
+  "us-cav-art-2usm": {
+   "status": "open",
+   "code": "siblings_disagree",
+   "why": "the documented sibling formations of the corps name different roads (for example the Second Corps: Early the Harrisburg Road, Rodes the Carlisle Road): none is chosen (Emmitsburg Road (AP-05, us-cav-1d-merritt); Hanover Road (AP-13, us-cav-2d-gregg); Hanover Road (AP-35, us-cav-2d); Emmitsburg Road (AP-45, us-cav-1d))",
+   "v5_code": "movement_in_field",
+   "day_position": false
+  },
+  "us-cav-art-4use": {
+   "status": "open",
+   "code": "siblings_disagree",
+   "why": "the documented sibling formations of the corps name different roads (for example the Second Corps: Early the Harrisburg Road, Rodes the Carlisle Road): none is chosen (Emmitsburg Road (AP-05, us-cav-1d-merritt); Hanover Road (AP-13, us-cav-2d-gregg); Hanover Road (AP-35, us-cav-2d); Emmitsburg Road (AP-45, us-cav-1d))",
+   "v5_code": "movement_in_field",
+   "day_position": false
+  },
+  "us-cav-art-6ny": {
+   "status": "open",
+   "code": "siblings_disagree",
+   "why": "the documented sibling formations of the corps name different roads (for example the Second Corps: Early the Harrisburg Road, Rodes the Carlisle Road): none is chosen (Emmitsburg Road (AP-05, us-cav-1d-merritt); Hanover Road (AP-13, us-cav-2d-gregg); Hanover Road (AP-35, us-cav-2d); Emmitsburg Road (AP-45, us-cav-1d))",
+   "v5_code": "movement_in_field",
+   "day_position": false
+  },
+  "us-cav-art-9mi": {
+   "status": "open",
+   "code": "siblings_disagree",
+   "why": "the documented sibling formations of the corps name different roads (for example the Second Corps: Early the Harrisburg Road, Rodes the Carlisle Road): none is chosen (Emmitsburg Road (AP-05, us-cav-1d-merritt); Hanover Road (AP-13, us-cav-2d-gregg); Hanover Road (AP-35, us-cav-2d); Emmitsburg Road (AP-45, us-cav-1d))",
+   "v5_code": "movement_in_field",
    "day_position": false
   }
  },
@@ -1820,8 +2049,8 @@
   "POS-E-CS-1C-PICKETT-002"
  ],
  "counts": {
-  "open_leaves_v5": 133,
-  "drawn": 74,
+  "open_leaves_v5": 164,
+  "drawn": 86,
   "records": 11
  }
 }

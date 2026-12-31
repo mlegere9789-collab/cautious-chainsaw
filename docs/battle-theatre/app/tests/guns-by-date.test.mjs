@@ -131,10 +131,13 @@ test('composition by class: kept only where the pieces of the documented line ad
   assert.equal(compositionOf(ps, 15), null, 'the pieces do not add up to the count drawn'); assert.equal(compositionOf([{ printed: 'guns of Page', count: 4 }], 4), null, 'a piece with no type and no candidates');
   const vb = vbOf('c', [{ ...gline(null, 'present', 16), pieces: ps }], { undated: { present: r(16) } }); const rec = verifiedGuns(vb, [bunit('c')], [])[0]; assert.equal(rec.composition.length, 3); assert.equal(rec.guns.length, 0, 'the world still draws from the resolved types only (the three-inch type is open)');
 });
-test('the data: Carter\'s battalion draws 16 guns of which 10 are rifled (4 Parrotts and 6 three-inch rifles), the plan\'s "ten rifled guns"', () => {
-  // Carter's Pendleton line is tier inferred since FP7P (the row's label stands for the battalion): the 16 guns and their composition are drawn from `inferred`
-  const v = bgFile.inferred.find(x => x.history === 'cs-2c-rodes-carter'); assert.equal(v.total, 16); assert.equal(v.tier, 'inferred'); assert.ok(v.composition); const rifled = new Set(['10pdr_parrott', '3inch_ordnance_rifle', '3inch_navy_rifle']);
-  assert.equal(v.composition.filter(c => (c.type_id ? [c.type_id] : c.type_candidates).every(t => rifled.has(t))).reduce((n, c) => n + c.count, 0), 10);
+// DEC-RECON-ROSTER-2: a battalion that the roster merge made a formation draws its guns through its batteries. The total of the battalion is the SUM of its batteries' counts: each battery keeps the figure the table prints for it (engaged or present on the
+// battle days, tier inferred) and the guns that the battalion's printed total leaves over are shared evenly among the batteries with no figure (tools/bt/recon_q14_guns.py RQ-GUN-BATTALION, plausible-procedural, marked RECONSTRUCTED, not documented).
+const KIDS_OF = id => J('history/units.json').units.find(u => u.id === id).children, drawnOf = id => KIDS_OF(id).map(k => bgFile.inferred.find(x => x.history === k) || bgFile.verified.find(x => x.history === k)), sumOf = id => drawnOf(id).reduce((n, x) => n + (x ? x.total : 0), 0);
+test('the data: Carter\'s four batteries draw 16 guns (4 each, the table\'s engaged figure of 1 to 3 July) and the battalion\'s composition (ten rifled) is not split among them: no battery states its types', () => {
+  const d = drawnOf('cs-2c-rodes-carter'); assert.equal(d.length, 4); assert.ok(d.every(x => x && x.total === 4 && x.tier === 'inferred' && x.count_tier === 'inferred'), 'four inferred batteries of four'); assert.equal(sumOf('cs-2c-rodes-carter'), 16);
+  assert.ok(d.every(x => x.type_open), 'no battery prints the types of its guns, so none is given one (the battalion\'s "ten rifled guns" is a statement about the battalion)');
+  assert.ok(!bgFile.inferred.some(x => x.history === 'cs-2c-rodes-carter'), 'the battalion is a formation now and draws nothing of its own');
 });
 
 // Review of the second Q14 triage (f573c7bc): a figure the record states WITHOUT a date (Pendleton's "Artillery ... after Gettysburg": the guns a battalion HAS after the campaign, its losses subtracted) is not a count
@@ -159,11 +162,13 @@ test('verifiedGuns: a battalion whose undated present figure (11) disagrees with
   assert.equal(out.length, 0, 'no count is drawn'); assert.equal(rep.alternatives.length, 1); const a = rep.alternatives[0];
   assert.equal(a.default, null); assert.equal(a.selectable, true); assert.equal(a.agree_on_count, false); assert.deepEqual(a.firing_totals, [11, 15]); assert.match(rep.unscheduled[0].reason, /disagree|conflict/);
 });
-test('the data: Garnett\'s battalion draws 15 on 2-3 July and 11 after (the table "after Gettysburg" is dated after the battle by the held text, DEC-RECON-Q14-2); Carter\'s 16 and Nelson\'s 13 are drawn', () => {
-  assert.ok(!bgFile.verified.find(x => x.history === 'cs-3c-heth-garnett'), 'inferred, never documented');
-  const g = bgFile.inferred.find(x => x.history === 'cs-3c-heth-garnett'); assert.ok(g); assert.deepEqual(g.schedule.steps.map(s => [s.from_day, s.count]), [[31, 15], [33, 11]]); assert.match(g.basis, /^RECONSTRUCTED, not documented/);
-  assert.ok(!bgFile.guns_by_date.alternatives.find(x => x.id === 'cs-3c-heth-garnett'), 'no conflict is left: 15 = nine rifled pieces + the remaining six; 11 = after two guns captured near Falling Waters and two turned over');
-  // both are inferred counts since FP7P/FP10 (Carter's row is read by its label; Nelson's 13 has no day printed): drawn, marked inferred (DEC-GUNS-INFERRED-1)
-  assert.equal(bgFile.inferred.find(x => x.history === 'cs-2c-rodes-carter').total, 16); assert.equal(bgFile.inferred.find(x => x.history === 'cs-2c-res-art-nelson').total, 13);
-  assert.ok(!bgFile.verified.some(x => ['cs-2c-rodes-carter', 'cs-2c-res-art-nelson'].includes(x.history)), 'inferred counts are never listed as verified (documented)');
+test('the data: Garnett\'s four batteries draw 15 (Donaldsonville 6 engaged on 1 July; Huger, Lewis and the Norfolk Blues 3 each: the 15 of 2-3 July less the printed figure, shared evenly, marked reconstructed); Nelson\'s three draw 13 (Milledge 3 engaged, 5 each for the two with no figure)', () => {
+  assert.ok(!bgFile.verified.some(x => KIDS_OF('cs-3c-heth-garnett').includes(x.history)), 'inferred, never documented');
+  const g = drawnOf('cs-3c-heth-garnett'); assert.equal(g.length, 4); assert.equal(sumOf('cs-3c-heth-garnett'), 15); assert.deepEqual(g.map(x => x.total).sort((a, b) => a - b), [3, 3, 3, 6]);
+  const alloc = g.filter(x => (x.reconstructions || []).some(r => r.rule === 'RQ-GUN-BATTALION')); assert.equal(alloc.length, 3, 'three batteries carry the marked even share (Huger, Lewis and the Norfolk Blues: no figure of the battle days; Lewis\'s two guns lost on 13-14 July and Huger\'s detached on 4 July are transitions, marked RQ-GUN-STATE)'); assert.ok(alloc.every(x => x.tier === 'plausible-procedural' && x.reconstructions.some(r => r.rule === 'RQ-GUN-BATTALION')));
+  assert.ok(!bgFile.guns_by_date.alternatives.find(x => KIDS_OF('cs-3c-heth-garnett').includes(x.id)), 'no conflict is left');
+  // the 11 of the table "after Gettysburg" (DEC-RECON-Q14-2) is a figure of the battalion after the battle: it stays in the table's formation row and gives no per-battery schedule
+  assert.ok(!g.some(x => x.schedule && x.schedule.steps.some(s => s.from_day >= 33)), 'no battery is given a share of the 11');
+  assert.equal(sumOf('cs-2c-res-art-nelson'), 13); assert.deepEqual(drawnOf('cs-2c-res-art-nelson').map(x => x.total).sort((a, b) => a - b), [3, 5, 5]);
+  assert.ok(!bgFile.verified.some(x => KIDS_OF('cs-2c-rodes-carter').concat(['cs-2c-res-art-nelson-amherst', 'cs-2c-res-art-nelson-fluvanna']).includes(x.history)), 'inferred and reconstructed counts are never listed as verified (documented); Milledge\'s own engaged 3 is documented');
 });

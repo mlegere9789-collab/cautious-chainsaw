@@ -413,6 +413,14 @@ def build():
     return recs, roster, by_id, idx, children, reg_ids, ev_out, docs, conflicts, lefts, rejects, rep_info, rep_stats, rej_by, review_excluded
 
 
+# DEC-RECON-ROSTER-2: a roster unit whose report IS held but is attributed by the heading rule (report_regiment) to another roster unit. The record carries the unit as a registered gap saying so; the report is not re-attributed
+# (that would move a window between two units without a rule), and no window is built for the unit. Nothing here is a source: the sentence names the report and the unit the builder gave it to.
+ATTRIBUTION_GAPS = {
+    'cs-2c-rodes-blackford': ('no_own_report', 'the report of Maj. Eugene Blackford (OR27-2-R527, held) is printed under the heading "Fifth Alabama Infantry"; the heading rule of this builder gives it to the 5th Alabama Infantry of O\'Neal\'s brigade '
+                              '(cs-2c-rodes-oneal-5al), and the report is not re-attributed to this sharpshooter battalion without a rule, so no window is built for the battalion (the link of the battalion to that report is in history/undrawn/kit-links.json)', ['OR27-2-R527']),
+}
+
+
 def gaps_of(by_id, reg_ids, ev_out, docs, rep_info, rep_stats, rej_by):
     covered = collections.defaultdict(list)
     for d in docs:
@@ -437,8 +445,10 @@ def gaps_of(by_id, reg_ids, ev_out, docs, rep_info, rep_stats, rej_by):
             kind = 'start_only' if 'start' in roles and 'end' not in roles else ('end_only' if 'end' in roles and 'start' not in roles else 'unpaired')
             why = {'start_only': 'the report prints a clocked start of the fire (opened fire / engaged) and no end of it, so no window is built (no time is invented)', 'end_only': 'the report prints a clocked end (fell back / ceased / relieved / continued until) and no start of the fire, so no window is built',
                    'unpaired': 'the report prints clocked events that do not close into one window (an end before the start, a start on another day than its end, or an unplaced clock)'}[kind]
-        stats = [{'report': r, 'author': rep_info[r]['author'], **rep_stats.get(r, {}), 'rejected': dict(rej_by.get(r, {}))} for r in own + br]
-        gaps.append({'unit': uid, 'name': u['name'], 'army': u['army'], 'kind': kind, 'why': why, 'reports_read': own + br, 'own_reports': own, 'brigade_reports': br, 'search': stats,
+        held_other = list(ATTRIBUTION_GAPS[uid][2]) if uid in ATTRIBUTION_GAPS else []
+        if held_other: kind, why = ATTRIBUTION_GAPS[uid][0], ATTRIBUTION_GAPS[uid][1]
+        stats = [{'report': r, 'author': rep_info[r]['author'], **rep_stats.get(r, {}), 'rejected': dict(rej_by.get(r, {}))} for r in own + br + held_other]
+        gaps.append({'unit': uid, 'name': u['name'], 'army': u['army'], 'kind': kind, 'why': why, 'reports_read': own + br + held_other, 'own_reports': own, 'brigade_reports': br, 'search': stats,
                      'events': [{'event': e['id'], 'day': e['day'], 'class': e['class'], 'clock_text': e['clock_text'], 'report_id': e['report_id']} for e in mine]})
     return gaps, not_on
 

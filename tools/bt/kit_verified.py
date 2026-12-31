@@ -100,6 +100,19 @@ def range_sw(sh, lines, uid, field='figure'):
     return list(next(iter(sw))) or None
 
 
+def _recon_rows():
+    """unit id -> the marked reconstruction of its row, for the units the roster merge added with no kit record (history/undrawn/roster-additions.json, flag reconstructed_roster_row; DEC-RECON-ROSTER-2, register EG-RECON-ROSTER-6)"""
+    p = os.path.join(os.path.dirname(KIT), 'history', 'undrawn', 'roster-additions.json')
+    if not os.path.exists(p):
+        return {}
+    out = {}
+    for u in json.load(open(p, encoding='utf-8')).get('units', []):
+        if 'reconstructed_roster_row' in (u.get('flags') or []):
+            out[u['id']] = collections.OrderedDict([('id', 'EG-RECON-ROSTER-6'), ('rule', 'RQ-ROSTER-ROW'), ('tier', 'plausible-procedural' if u.get('tier') not in ('documented', 'inferred') else 'inferred'),
+                ('statement', 'RECONSTRUCTED, not documented: the unit is carried from the unit record %s of the group file %s (tier %s, an Official Records quote); no evidence line of the kit pass names it, so no commander, strength, arms or dress is verified for it, and its row of this table says so (register EG-RECON-ROSTER-6)' % (', '.join(u.get('claims') or []), u.get('group'), u.get('tier')))])
+    return out
+
+
 def build(ev_dir=K.EV, out_dir=KIT, write=True):
     gdoc = K.groups_doc()
     lines_by_unit = collections.defaultdict(list)
@@ -152,6 +165,7 @@ def build(ev_dir=K.EV, out_dir=KIT, write=True):
     oob_shared = [dict(e, evidence_ids=dict(sorted(e['evidence_ids'].items()))) for _, e in sorted(oob_shared.items(), key=lambda kv: (kv[0][0], kv[0][1], str(kv[1]['as_of']), kv[1]['evidence_ids'][kv[0][0][0]]))]
 
 
+    RECON_ROWS = _recon_rows()
     roster_ids = {e['unit_id'] for g in gdoc['groups'] for e in g['units'] if e['in_roster']}
     aliases = crosswalk_aliases(roster_ids)
     kit_art = json.load(open(os.path.join(KIT, 'artillery_batteries.json'), encoding='utf-8'))['batteries']
@@ -242,6 +256,8 @@ def build(ev_dir=K.EV, out_dir=KIT, write=True):
             gl = [dict(x, field=f) for (u, f), xs in sorted(gaps_by.items()) if u == uid for x in xs]
             if gl:
                 rec['gaps'] = gl
+            if uid in RECON_ROWS:                                   # DEC-RECON-ROSTER-2: a unit the roster merge added with no kit record: its row is a marked reconstruction (register EG-RECON-ROSTER-6), never a verified one
+                rec['reconstruction'] = RECON_ROWS[uid]
             units[uid] = rec
             gl_lines = by.get('guns', [])
             if e.get('arm') == 'artillery' and (e['level'] in ('battery', 'artillery_battalion', 'artillery_brigade', 'artillery_group') or uid.startswith(('US.ART.', 'CS.ART.'))):

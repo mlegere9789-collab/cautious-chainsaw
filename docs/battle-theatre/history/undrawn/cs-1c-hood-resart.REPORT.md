@@ -20,7 +20,7 @@ The checker's `--complete` list for the group: 26 of 26 units and 85 of 93 items
 
 ## 3. What the roster merge took from this file
 
-Confirmed by the unit records above and **held back** (kit-links.json `deferred`): `cs-1c-hood-henry-branchnc`, `cs-1c-hood-henry-germansc`, `cs-1c-res-art-washington-3co`, `cs-1c-res-art-washington-4co`, `cs-1c-hood-henry-palmettosc`, `cs-1c-res-art-washington-2co`, `cs-1c-hood-henry-rowannc`, `cs-1c-res-art-washington-1co`. Reason: the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries.
+Merged into the order-of-battle tree by `tools/bt/roster_merge.py` and `tools/bt/build_arrivals.py` (kit-links.json): `cs-1c-hood-henry-branchnc` (kit record CS.ART.Branch_NC), `cs-1c-hood-henry-germansc` (kit record CS.ART.Charleston_German_SC), `cs-1c-res-art-washington-3co` (kit record CS.ART.Miller), `cs-1c-res-art-washington-4co` (kit record CS.ART.Norcom), `cs-1c-hood-henry-palmettosc` (kit record CS.ART.Palmetto_SC), `cs-1c-res-art-washington-2co` (kit record CS.ART.Richardson), `cs-1c-hood-henry-rowannc` (kit record CS.ART.Rowan_NC), `cs-1c-res-art-washington-1co` (kit record CS.ART.Squires).
 
 ## 4. Owed (nothing is dropped)
 

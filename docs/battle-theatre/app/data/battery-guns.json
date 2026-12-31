@@ -7,6 +7,35 @@
  },
  "matched": [
   {
+   "history": "cs-3c-res-art-mcintosh-hardawayal",
+   "history_name": "Hardaway AL battery",
+   "status": "stated",
+   "kit": "CS.ART.HURT",
+   "kit_name": "Hardaway AL battery",
+   "guns": [
+    {
+     "count": 2,
+     "type_id": "12pdr_whitworth",
+     "printed_type": "Two Whitworths"
+    },
+    {
+     "count": 2,
+     "type_id": "3inch_ordnance_rifle",
+     "printed_type": "two 3-inch rifles"
+    }
+   ],
+   "guns_printed": "Two Whitworths and two 3-inch rifles; July 3 on Oak Hill per the marker (forum quote)",
+   "total": 4,
+   "tier": "inferred",
+   "weak_source": true,
+   "source_keys": [
+    "CWTalk-Whitworths",
+    "SS-ConfArt-96"
+   ],
+   "conflicts": [],
+   "notes": "PDF B.6.10 names this battery 'Hardaway's battery' (UA-HARDAWAY); B.6.14.6/.7 name it 'Hardaway AL (Hurt)' in McIntosh's battalion"
+  },
+  {
    "history": "us-11c-art-13ny",
    "history_name": "13th NY",
    "status": "type_only",
@@ -548,6 +577,30 @@
    ],
    "conflicts": [],
    "notes": null
+  },
+  {
+   "history": "us-cav-art-2usa",
+   "history_name": "2nd US A",
+   "status": "stated",
+   "kit": "US.ART.2nd_US_A",
+   "kit_name": "2nd US A",
+   "guns": [
+    {
+     "count": 6,
+     "type_id": "3inch_ordnance_rifle",
+     "printed_type": "six 3-inch rifles"
+    }
+   ],
+   "guns_printed": "six 3-inch rifles",
+   "total": 6,
+   "tier": "documented",
+   "weak_source": false,
+   "source_keys": [
+    "Wiki-OOB-Union",
+    "SS-Calef-7820"
+   ],
+   "conflicts": [],
+   "notes": "Horse artillery: cannoneers mounted (RegCav-HorseArt); visual references for Union horse vs foot artillery dress: gap."
   }
  ],
  "combined": [
@@ -651,58 +704,136 @@
    "reason": "the kit entry “1st NY K with 11th NY attached” joins or attaches more than one battery; the printed count belongs to the entry and is not split between batteries"
   }
  ],
- "unmatched": [
+ "unmatched": [],
+ "verified": [
   {
-   "kit": "US.ART.2nd_US_A",
-   "kit_name": "2nd US A",
-   "guns": [
-    {
-     "count": 6,
-     "type_id": "3inch_ordnance_rifle",
-     "printed_type": "six 3-inch rifles"
-    }
+   "history": "cs-1c-mclaws-cabell-pulaskiga",
+   "history_name": "Pulaski GA battery",
+   "total": 4,
+   "range": [
+    4,
+    4
    ],
-   "guns_printed": "six 3-inch rifles",
-   "total": 6,
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "two 10-pounder Parrotts + two 3-inch rifled guns",
    "tier": "documented",
+   "count_tier": "documented",
    "weak_source": false,
+   "dates": {
+    "1863-07-02": [
+     4,
+     4
+    ]
+   },
    "source_keys": [
-    "Wiki-OOB-Union",
-    "SS-Calef-7820"
+    "OR27-2"
    ],
-   "conflicts": [],
-   "notes": "Horse artillery: cannoneers mounted (RegCav-HorseArt); visual references for Union horse vs foot artillery dress: gap.",
-   "reason": "no battery of that name in history/units.json (the order of battle has no such unit or the name differs)"
-  },
-  {
-   "kit": "CS.ART.HURT",
-   "kit_name": "Hardaway AL battery",
-   "guns": [
+   "evidence_ids": [
+    "cs-art-1c:0095"
+   ],
+   "composition": [
     {
      "count": 2,
-     "type_id": "12pdr_whitworth",
-     "printed_type": "Two Whitworths"
+     "type_id": "10pdr_parrott",
+     "type_candidates": [],
+     "printed": "two 10-pounder Parrotts"
     },
     {
      "count": 2,
-     "type_id": "3inch_ordnance_rifle",
-     "printed_type": "two 3-inch rifles"
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "two 3-inch rifled guns"
     }
    ],
-   "guns_printed": "Two Whitworths and two 3-inch rifles; July 3 on Oak Hill per the marker (forum quote)",
+   "basis": "documented in the verified battery table: one count (4) lies inside the figures of all 1 date(s) in the states present or engaged"
+  },
+  {
+   "history": "cs-1c-mclaws-cabell-troupga",
+   "history_name": "Troup GA battery",
    "total": 4,
-   "tier": "inferred",
-   "weak_source": true,
-   "source_keys": [
-    "CWTalk-Whitworths",
-    "SS-ConfArt-96"
+   "range": [
+    4,
+    4
    ],
-   "conflicts": [],
-   "notes": "PDF B.6.10 names this battery 'Hardaway's battery' (UA-HARDAWAY); B.6.14.6/.7 name it 'Hardaway AL (Hurt)' in McIntosh's battalion",
-   "reason": "no battery of that name in history/units.json (the order of battle has no such unit or the name differs)"
-  }
- ],
- "verified": [
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [],
+   "guns_printed": "a section of Parrott guns + a section of 12-pounder howitzers",
+   "tier": "documented",
+   "count_tier": "documented",
+   "weak_source": false,
+   "dates": {
+    "1863-07-03": [
+     4,
+     4
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-1c:0100"
+   ],
+   "composition": null,
+   "basis": "documented in the verified battery table: one count (4) lies inside the figures of all 1 date(s) in the states present or engaged"
+  },
+  {
+   "history": "cs-2c-res-art-nelson-milledge",
+   "history_name": "Milledge GA battery",
+   "total": 3,
+   "range": [
+    3,
+    3
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "10-pounder Parrott + 3-inch rifles",
+   "tier": "documented",
+   "count_tier": "documented",
+   "weak_source": false,
+   "dates": {
+    "1863-07-01/1863-07-03": [
+     3,
+     3
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-2c:0075"
+   ],
+   "composition": [
+    {
+     "count": 1,
+     "type_id": "10pdr_parrott",
+     "type_candidates": [],
+     "printed": "10-pounder Parrott"
+    },
+    {
+     "count": 2,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "3-inch rifles"
+    }
+   ],
+   "basis": "documented in the verified battery table: one count (3) lies inside the figures of all 1 date(s) in the states present or engaged"
+  },
   {
    "history": "cs-3c-anderson-cutts",
    "history_name": "Cutts's battalion",
@@ -812,126 +943,6 @@
    ],
    "composition": null,
    "basis": "documented in the verified battery table: one count (16) lies inside the figures of all 2 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
-  },
-  {
-   "history": "cs-3c-res-art-mcintosh",
-   "history_name": "McIntosh's battalion",
-   "total": 15,
-   "range": [
-    15,
-    15
-   ],
-   "guns": [],
-   "type_open": true,
-   "type_candidates": [
-    "12pdr_whitworth",
-    "3inch_navy_rifle",
-    "3inch_ordnance_rifle"
-   ],
-   "guns_printed": "3-inch rifles + Whitworths + Napoleons",
-   "tier": "documented",
-   "count_tier": "documented",
-   "weak_source": false,
-   "dates": {
-    "undated": [
-     15,
-     15
-    ]
-   },
-   "source_keys": [
-    "OR27-2"
-   ],
-   "evidence_ids": [
-    "cs-art-3c:0054"
-   ],
-   "composition": [
-    {
-     "count": 7,
-     "type_id": null,
-     "type_candidates": [
-      "3inch_ordnance_rifle",
-      "3inch_navy_rifle"
-     ],
-     "printed": "3-inch rifles"
-    },
-    {
-     "count": 2,
-     "type_id": null,
-     "type_candidates": [
-      "12pdr_whitworth"
-     ],
-     "printed": "Whitworths"
-    },
-    {
-     "count": 6,
-     "type_id": "napoleon_12pdr_m1857",
-     "type_candidates": [],
-     "printed": "Napoleons"
-    }
-   ],
-   "basis": "documented in the verified battery table: one count (15) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them)"
-  },
-  {
-   "history": "cs-3c-res-art-pegram",
-   "history_name": "Pegram's battalion",
-   "total": 18,
-   "range": [
-    18,
-    18
-   ],
-   "guns": [],
-   "type_open": true,
-   "type_candidates": [
-    "3inch_navy_rifle",
-    "3inch_ordnance_rifle"
-   ],
-   "guns_printed": "10-pounder Parrotts + 3-inch rifles + Napoleons + 12-pounder howitzers",
-   "tier": "documented",
-   "count_tier": "documented",
-   "weak_source": false,
-   "dates": {
-    "undated": [
-     18,
-     18
-    ]
-   },
-   "source_keys": [
-    "OR27-2"
-   ],
-   "evidence_ids": [
-    "cs-art-3c:0056"
-   ],
-   "engaged_floor": 17,
-   "composition": [
-    {
-     "count": 3,
-     "type_id": "10pdr_parrott",
-     "type_candidates": [],
-     "printed": "10-pounder Parrotts"
-    },
-    {
-     "count": 4,
-     "type_id": null,
-     "type_candidates": [
-      "3inch_ordnance_rifle",
-      "3inch_navy_rifle"
-     ],
-     "printed": "3-inch rifles"
-    },
-    {
-     "count": 9,
-     "type_id": "napoleon_12pdr_m1857",
-     "type_candidates": [],
-     "printed": "Napoleons"
-    },
-    {
-     "count": 2,
-     "type_id": "12pdr_howitzer",
-     "type_candidates": [],
-     "printed": "12-pounder howitzers"
-    }
-   ],
-   "basis": "documented in the verified battery table: one count (18) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 17, are a part of them)"
   },
   {
    "history": "us-11c-art-1ohi",
@@ -2698,12 +2709,12 @@
  ],
  "inferred": [
   {
-   "history": "cs-1c-hood-henry",
-   "history_name": "Henry's battalion",
-   "total": 18,
+   "history": "cs-1c-hood-henry-branchnc",
+   "history_name": "Branch NC battery",
+   "total": 5,
    "range": [
-    18,
-    18
+    5,
+    5
    ],
    "guns": [],
    "type_open": true,
@@ -2711,8 +2722,8 @@
     "3inch_navy_rifle",
     "3inch_ordnance_rifle"
    ],
-   "guns_printed": "10-pounder Parrotts + 3-inch rifle + Napoleons",
-   "tier": "inferred",
+   "guns_printed": "a share of the 18 guns that Henry's battalion prints once for the formation",
+   "tier": "plausible-procedural",
    "count_tier": "inferred",
    "inferred_lines": [
     "cs-art-1c:0088"
@@ -2720,8 +2731,8 @@
    "weak_source": false,
    "dates": {
     "undated": [
-     18,
-     18
+     5,
+     5
     ]
    },
    "source_keys": [
@@ -2732,36 +2743,38 @@
    ],
    "composition": [
     {
-     "count": 6,
-     "type_id": "10pdr_parrott",
-     "type_candidates": [],
-     "printed": "10-pounder Parrotts"
-    },
-    {
-     "count": 1,
+     "count": 5,
      "type_id": null,
      "type_candidates": [
-      "3inch_ordnance_rifle",
-      "3inch_navy_rifle"
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
      ],
-     "printed": "3-inch rifle"
-    },
-    {
-     "count": 11,
-     "type_id": "napoleon_12pdr_m1857",
-     "type_candidates": [],
-     "printed": "Napoleons"
+     "printed": "a share of the 18 guns that Henry's battalion prints once for the formation"
     }
    ],
-   "basis": "INFERRED, not documented: in the verified battery table: one count (18) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-1c:0088 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
+   "basis": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. RECONSTRUCTED, not documented: the printed total of 18 guns of Henry's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 18 guns left over are shared evenly among the 4 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 5 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (5) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-1c:0088 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PRESCENE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    },
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 18 guns of Henry's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 18 guns left over are shared evenly among the 4 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 5 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
   },
   {
-   "history": "cs-1c-mclaws-cabell",
-   "history_name": "Cabell's battalion",
-   "total": 15,
+   "history": "cs-1c-hood-henry-germansc",
+   "history_name": "Charleston German SC battery",
+   "total": 5,
    "range": [
-    15,
-    15
+    5,
+    5
    ],
    "guns": [],
    "type_open": true,
@@ -2769,8 +2782,170 @@
     "3inch_navy_rifle",
     "3inch_ordnance_rifle"
    ],
-   "guns_printed": "10-pounder Parrotts + 3-inch rifles + Napoleons + 24-pounder howitzer + 12-pounder howitzers",
-   "tier": "inferred",
+   "guns_printed": "a share of the 18 guns that Henry's battalion prints once for the formation",
+   "tier": "plausible-procedural",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-1c:0088"
+   ],
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     5,
+     5
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-1c:0088"
+   ],
+   "composition": [
+    {
+     "count": 5,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
+     ],
+     "printed": "a share of the 18 guns that Henry's battalion prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: the printed total of 18 guns of Henry's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 18 guns left over are shared evenly among the 4 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 5 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (5) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-1c:0088 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 18 guns of Henry's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 18 guns left over are shared evenly among the 4 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 5 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "cs-1c-hood-henry-palmettosc",
+   "history_name": "Palmetto SC battery",
+   "total": 4,
+   "range": [
+    4,
+    4
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "a share of the 18 guns that Henry's battalion prints once for the formation",
+   "tier": "plausible-procedural",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-1c:0088"
+   ],
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     4,
+     4
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-1c:0088"
+   ],
+   "composition": [
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
+     ],
+     "printed": "a share of the 18 guns that Henry's battalion prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: the printed total of 18 guns of Henry's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 18 guns left over are shared evenly among the 4 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 4 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (4) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-1c:0088 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 18 guns of Henry's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 18 guns left over are shared evenly among the 4 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 4 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "cs-1c-hood-henry-rowannc",
+   "history_name": "Rowan NC battery",
+   "total": 4,
+   "range": [
+    4,
+    4
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "a share of the 18 guns that Henry's battalion prints once for the formation",
+   "tier": "plausible-procedural",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-1c:0088"
+   ],
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     4,
+     4
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-1c:0088"
+   ],
+   "composition": [
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
+     ],
+     "printed": "a share of the 18 guns that Henry's battalion prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: the printed total of 18 guns of Henry's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 18 guns left over are shared evenly among the 4 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 4 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (4) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-1c:0088 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 18 guns of Henry's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 18 guns left over are shared evenly among the 4 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 4 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "cs-1c-mclaws-cabell-1ncarta",
+   "history_name": "1st NC A battery",
+   "total": 3,
+   "range": [
+    3,
+    3
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "a share of the 15 guns that Cabell's battalion prints once for the formation",
+   "tier": "plausible-procedural",
    "count_tier": "inferred",
    "inferred_lines": [
     "cs-art-1c:0087"
@@ -2778,8 +2953,8 @@
    "weak_source": false,
    "dates": {
     "undated": [
-     15,
-     15
+     3,
+     3
     ]
    },
    "source_keys": [
@@ -2790,48 +2965,38 @@
    ],
    "composition": [
     {
-     "count": 4,
-     "type_id": "10pdr_parrott",
-     "type_candidates": [],
-     "printed": "10-pounder Parrotts"
-    },
-    {
-     "count": 4,
+     "count": 3,
      "type_id": null,
      "type_candidates": [
-      "3inch_ordnance_rifle",
-      "3inch_navy_rifle"
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
      ],
-     "printed": "3-inch rifles"
-    },
-    {
-     "count": 3,
-     "type_id": "napoleon_12pdr_m1857",
-     "type_candidates": [],
-     "printed": "Napoleons"
-    },
-    {
-     "count": 1,
-     "type_id": "24pdr_howitzer",
-     "type_candidates": [],
-     "printed": "24-pounder howitzer"
-    },
-    {
-     "count": 3,
-     "type_id": "12pdr_howitzer",
-     "type_candidates": [],
-     "printed": "12-pounder howitzers"
+     "printed": "a share of the 15 guns that Cabell's battalion prints once for the formation"
     }
    ],
-   "basis": "INFERRED, not documented: in the verified battery table: one count (15) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-1c:0087 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
+   "basis": "RECONSTRUCTED, not documented: a figure dated before the earliest documented gate of the battery's line of command (1863-07-02T16:00) is a count of a day on which the unit is not on the field (arrival is a march); it is kept, marked, outside the dates compared (rule RQ-GUN-ARRIVAL, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. RECONSTRUCTED, not documented: the printed total of 15 guns of Cabell's battalion is drawn by its batteries: the 3 printed figures (cs-1c-mclaws-cabell-1richmondhowitzers 4, cs-1c-mclaws-cabell-pulaskiga 4, cs-1c-mclaws-cabell-troupga 4) are kept and the 3 guns left over are shared evenly among the 1 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 3 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (3) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-1c:0087 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-ARRIVAL",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the earliest documented gate of the battery's line of command (1863-07-02T16:00) is a count of a day on which the unit is not on the field (arrival is a march); it is kept, marked, outside the dates compared (rule RQ-GUN-ARRIVAL, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    },
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 15 guns of Cabell's battalion is drawn by its batteries: the 3 printed figures (cs-1c-mclaws-cabell-1richmondhowitzers 4, cs-1c-mclaws-cabell-pulaskiga 4, cs-1c-mclaws-cabell-troupga 4) are kept and the 3 guns left over are shared evenly among the 1 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 3 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
   },
   {
-   "history": "cs-1c-pickett-dearing",
-   "history_name": "Dearing's battalion",
-   "total": 18,
+   "history": "cs-1c-mclaws-cabell-1richmondhowitzers",
+   "history_name": "1st Richmond Howitzers",
+   "total": 4,
    "range": [
-    18,
-    18
+    2,
+    4
    ],
    "guns": [],
    "type_open": true,
@@ -2839,55 +3004,297 @@
     "3inch_navy_rifle",
     "3inch_ordnance_rifle"
    ],
-   "guns_printed": "20-pounder Parrotts + 10-pounder Parrotts + 3-inch rifle + Napoleons",
+   "guns_printed": "two 3-inch rifles + two Napoleons",
    "tier": "inferred",
    "count_tier": "inferred",
    "inferred_lines": [
-    "cs-art-1c:0089"
+    "cs-art-1c:0096",
+    "cs-art-1c:0097",
+    "cs-art-1c:0098"
    ],
    "weak_source": false,
    "dates": {
-    "undated": [
-     18,
-     18
+    "1863-07-03": [
+     2,
+     4
     ]
    },
    "source_keys": [
     "OR27-2"
    ],
    "evidence_ids": [
-    "cs-art-1c:0089"
+    "cs-art-1c:0096",
+    "cs-art-1c:0097",
+    "cs-art-1c:0098"
    ],
+   "schedule": {
+    "steps": [
+     {
+      "from_day": 32,
+      "to_day": 32,
+      "count": 4,
+      "keys": [
+       "1863-07-03"
+      ],
+      "evidence_ids": [
+       "cs-art-1c:0096",
+       "cs-art-1c:0097",
+       "cs-art-1c:0098"
+      ],
+      "tier": "inferred",
+      "from_min": 46080,
+      "basis": "the documented figures of day 32 (days since 1863-06-01) allow 4 (the top of their common range); held unchanged until the next documented day (inferred)"
+     }
+    ],
+    "transitions": [],
+    "peak": 4,
+    "least": 4,
+    "documented_days": [
+     32
+    ],
+    "tier": "inferred",
+    "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
+   },
    "composition": [
     {
      "count": 2,
-     "type_id": "20pdr_parrott",
-     "type_candidates": [],
-     "printed": "20-pounder Parrotts"
-    },
-    {
-     "count": 3,
-     "type_id": "10pdr_parrott",
-     "type_candidates": [],
-     "printed": "10-pounder Parrotts"
-    },
-    {
-     "count": 1,
      "type_id": null,
      "type_candidates": [
       "3inch_ordnance_rifle",
       "3inch_navy_rifle"
      ],
-     "printed": "3-inch rifle"
+     "printed": "two 3-inch rifles"
     },
     {
-     "count": 12,
+     "count": 2,
      "type_id": "napoleon_12pdr_m1857",
      "type_candidates": [],
-     "printed": "Napoleons"
+     "printed": "two Napoleons"
     }
    ],
-   "basis": "INFERRED, not documented: in the verified battery table: one count (18) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-1c:0089 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
+   "basis": "INFERRED, not documented: in the verified battery table: one count (2 to 4, the top is drawn) lies inside the figures of all 1 date(s) in the states present or engaged. The figure is the one the report prints; the evidence line(s) cs-art-1c:0096, cs-art-1c:0097, cs-art-1c:0098 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
+  },
+  {
+   "history": "cs-1c-pickett-dearing-blount",
+   "history_name": "Blount's battery",
+   "total": 5,
+   "range": [
+    5,
+    5
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "a share of the 18 guns that Dearing's battalion prints once for the formation",
+   "tier": "plausible-procedural",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-1c:0089"
+   ],
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     5,
+     5
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-1c:0089"
+   ],
+   "composition": [
+    {
+     "count": 5,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
+     ],
+     "printed": "a share of the 18 guns that Dearing's battalion prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: the printed total of 18 guns of Dearing's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 18 guns left over are shared evenly among the 4 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 5 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (5) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-1c:0089 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 18 guns of Dearing's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 18 guns left over are shared evenly among the 4 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 5 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "cs-1c-pickett-dearing-fauquier",
+   "history_name": "Fauquier battery",
+   "total": 5,
+   "range": [
+    5,
+    5
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "a share of the 18 guns that Dearing's battalion prints once for the formation",
+   "tier": "plausible-procedural",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-1c:0089"
+   ],
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     5,
+     5
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-1c:0089"
+   ],
+   "composition": [
+    {
+     "count": 5,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
+     ],
+     "printed": "a share of the 18 guns that Dearing's battalion prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: the printed total of 18 guns of Dearing's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 18 guns left over are shared evenly among the 4 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 5 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (5) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-1c:0089 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 18 guns of Dearing's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 18 guns left over are shared evenly among the 4 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 5 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "cs-1c-pickett-dearing-hampden",
+   "history_name": "Hampden battery",
+   "total": 4,
+   "range": [
+    4,
+    4
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "a share of the 18 guns that Dearing's battalion prints once for the formation",
+   "tier": "plausible-procedural",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-1c:0089"
+   ],
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     4,
+     4
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-1c:0089"
+   ],
+   "composition": [
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
+     ],
+     "printed": "a share of the 18 guns that Dearing's battalion prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. RECONSTRUCTED, not documented: the printed total of 18 guns of Dearing's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 18 guns left over are shared evenly among the 4 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 4 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (4) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-1c:0089 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PRESCENE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    },
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 18 guns of Dearing's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 18 guns left over are shared evenly among the 4 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 4 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "cs-1c-pickett-dearing-richmondfayette",
+   "history_name": "Richmond Fayette battery",
+   "total": 4,
+   "range": [
+    4,
+    4
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "a share of the 18 guns that Dearing's battalion prints once for the formation",
+   "tier": "plausible-procedural",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-1c:0089"
+   ],
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     4,
+     4
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-1c:0089"
+   ],
+   "composition": [
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
+     ],
+     "printed": "a share of the 18 guns that Dearing's battalion prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: the printed total of 18 guns of Dearing's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 18 guns left over are shared evenly among the 4 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 4 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (4) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-1c:0089 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 18 guns of Dearing's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 18 guns left over are shared evenly among the 4 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 4 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
   },
   {
    "history": "cs-1c-res-art-alexander-bath",
@@ -3028,78 +3435,196 @@
    "basis": "INFERRED, not documented: in the verified battery table: one count (4) lies inside the figures of all 1 date(s) in the states present or engaged. The figure is the one the report prints; the evidence line(s) cs-art-1c:0102 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
   },
   {
-   "history": "cs-1c-res-art-washington",
-   "history_name": "Washington (LA) Artillery",
-   "total": 10,
+   "history": "cs-1c-res-art-washington-1co",
+   "history_name": "Squires battery",
+   "total": 1,
    "range": [
-    10,
-    10
+    1,
+    1
    ],
    "guns": [
     {
-     "count": 8,
+     "count": 1,
      "type_id": "napoleon_12pdr_m1857",
-     "printed_type": "eight Napoleon guns"
-    },
-    {
-     "count": 2,
-     "type_id": "12pdr_howitzer",
-     "printed_type": "two 12-pounder howitzers"
+     "printed_type": "one Napoleon (First Company)"
     }
    ],
    "type_open": false,
-   "type_candidates": [
-    "3inch_navy_rifle",
-    "3inch_ordnance_rifle"
-   ],
-   "guns_printed": "eight Napoleon guns + two 12-pounder howitzers",
+   "type_candidates": [],
+   "guns_printed": "one Napoleon (First Company)",
    "tier": "inferred",
    "count_tier": "inferred",
    "inferred_lines": [
-    "cs-art-1c:0091",
-    "cs-art-1c:0094"
+    "cs-art-1c:0104"
    ],
    "weak_source": false,
    "dates": {
-    "undated": [
-     10,
-     10
-    ],
     "1863-07-03": [
-     10,
-     10
+     1,
+     1
     ]
    },
    "source_keys": [
     "OR27-2"
    ],
    "evidence_ids": [
-    "cs-art-1c:0091",
-    "cs-art-1c:0094"
+    "cs-art-1c:0104"
    ],
    "composition": [
     {
-     "count": 8,
+     "count": 1,
      "type_id": "napoleon_12pdr_m1857",
      "type_candidates": [],
-     "printed": "eight Napoleon guns"
-    },
-    {
-     "count": 2,
-     "type_id": "12pdr_howitzer",
-     "type_candidates": [],
-     "printed": "two 12-pounder howitzers"
+     "printed": "one Napoleon (First Company)"
     }
    ],
-   "basis": "INFERRED, not documented: in the verified battery table: one count (10) lies inside the figures of all 2 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-1c:0091, cs-art-1c:0094 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
+   "basis": "INFERRED, not documented: in the verified battery table: one count (1) lies inside the figures of all 1 date(s) in the states present or engaged. The figure is the one the report prints; the evidence line(s) cs-art-1c:0104 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
   },
   {
-   "history": "cs-2c-early-jones",
-   "history_name": "Jones's battalion",
-   "total": 16,
+   "history": "cs-1c-res-art-washington-2co",
+   "history_name": "Richardson battery",
+   "total": 2,
    "range": [
-    16,
-    16
+    2,
+    2
+   ],
+   "guns": [
+    {
+     "count": 2,
+     "type_id": "napoleon_12pdr_m1857",
+     "printed_type": "two Napoleons (Second Company)"
+    }
+   ],
+   "type_open": false,
+   "type_candidates": [],
+   "guns_printed": "two Napoleons (Second Company)",
+   "tier": "inferred",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-1c:0107"
+   ],
+   "weak_source": false,
+   "dates": {
+    "1863-07-03": [
+     2,
+     2
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-1c:0107"
+   ],
+   "composition": [
+    {
+     "count": 2,
+     "type_id": "napoleon_12pdr_m1857",
+     "type_candidates": [],
+     "printed": "two Napoleons (Second Company)"
+    }
+   ],
+   "basis": "INFERRED, not documented: in the verified battery table: one count (2) lies inside the figures of all 1 date(s) in the states present or engaged. The figure is the one the report prints; the evidence line(s) cs-art-1c:0107 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
+  },
+  {
+   "history": "cs-1c-res-art-washington-3co",
+   "history_name": "Miller battery",
+   "total": 3,
+   "range": [
+    3,
+    3
+   ],
+   "guns": [
+    {
+     "count": 3,
+     "type_id": "napoleon_12pdr_m1857",
+     "printed_type": "Three Napoleons (Third Company)"
+    }
+   ],
+   "type_open": false,
+   "type_candidates": [],
+   "guns_printed": "Three Napoleons (Third Company)",
+   "tier": "inferred",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-1c:0103"
+   ],
+   "weak_source": false,
+   "dates": {
+    "1863-07-03": [
+     3,
+     3
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-1c:0103"
+   ],
+   "composition": [
+    {
+     "count": 3,
+     "type_id": "napoleon_12pdr_m1857",
+     "type_candidates": [],
+     "printed": "Three Napoleons (Third Company)"
+    }
+   ],
+   "basis": "INFERRED, not documented: in the verified battery table: one count (3) lies inside the figures of all 1 date(s) in the states present or engaged. The figure is the one the report prints; the evidence line(s) cs-art-1c:0103 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
+  },
+  {
+   "history": "cs-1c-res-art-washington-4co",
+   "history_name": "Norcom battery",
+   "total": 2,
+   "range": [
+    2,
+    2
+   ],
+   "guns": [
+    {
+     "count": 2,
+     "type_id": "napoleon_12pdr_m1857",
+     "printed_type": "two Napoleons (Fourth Company)"
+    }
+   ],
+   "type_open": false,
+   "type_candidates": [],
+   "guns_printed": "two Napoleons (Fourth Company)",
+   "tier": "inferred",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-1c:0108"
+   ],
+   "weak_source": false,
+   "dates": {
+    "1863-07-03": [
+     2,
+     2
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-1c:0108"
+   ],
+   "composition": [
+    {
+     "count": 2,
+     "type_id": "napoleon_12pdr_m1857",
+     "type_candidates": [],
+     "printed": "two Napoleons (Fourth Company)"
+    }
+   ],
+   "basis": "INFERRED, not documented: in the verified battery table: one count (2) lies inside the figures of all 1 date(s) in the states present or engaged. The figure is the one the report prints; the evidence line(s) cs-art-1c:0108 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
+  },
+  {
+   "history": "cs-2c-early-jones-charlottesville",
+   "history_name": "Charlottesville battery",
+   "total": 4,
+   "range": [
+    4,
+    4
    ],
    "guns": [],
    "type_open": true,
@@ -3109,8 +3634,8 @@
     "3inch_ordnance_rifle",
     "napoleon_12pdr_m1857"
    ],
-   "guns_printed": "10-pounder Parrotts + 3-inch rifles + Napoleons",
-   "tier": "inferred",
+   "guns_printed": "a share of the 16 guns that Jones's battalion prints once for the formation",
+   "tier": "plausible-procedural",
    "count_tier": "inferred",
    "inferred_lines": [
     "cs-art-2c:0087"
@@ -3118,18 +3643,124 @@
    "weak_source": false,
    "dates": {
     "undated": [
-     16,
-     16
+     4,
+     4
     ]
    },
    "source_keys": [
     "OR27-2"
    ],
    "evidence_ids": [
-    "cs-art-2c:0087",
-    "cs-art-2c:0094"
+    "cs-art-2c:0087"
    ],
-   "engaged_floor": 12,
+   "composition": [
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "12pdr_howitzer",
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle",
+      "napoleon_12pdr_m1857"
+     ],
+     "printed": "a share of the 16 guns that Jones's battalion prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: the printed total of 16 guns of Jones's battalion is drawn by its batteries: the 3 printed figures (cs-2c-early-jones-courtney 4, cs-2c-early-jones-louisianaguard 4, cs-2c-early-jones-staunton 4) are kept and the 4 guns left over are shared evenly among the 1 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 4 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (4) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-2c:0087 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 16 guns of Jones's battalion is drawn by its batteries: the 3 printed figures (cs-2c-early-jones-courtney 4, cs-2c-early-jones-louisianaguard 4, cs-2c-early-jones-staunton 4) are kept and the 4 guns left over are shared evenly among the 1 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 4 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "cs-2c-early-jones-courtney",
+   "history_name": "Courtney battery",
+   "total": 4,
+   "range": [
+    4,
+    4
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "3-inch rifles",
+   "tier": "inferred",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-2c:0073"
+   ],
+   "weak_source": false,
+   "dates": {
+    "1863-07-01/1863-07-03": [
+     4,
+     4
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-2c:0073"
+   ],
+   "composition": [
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "3-inch rifles"
+    }
+   ],
+   "basis": "INFERRED, not documented: in the verified battery table: one count (4) lies inside the figures of all 1 date(s) in the states present or engaged. The figure is the one the report prints; the evidence line(s) cs-art-2c:0073 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
+  },
+  {
+   "history": "cs-2c-early-jones-louisianaguard",
+   "history_name": "Louisiana Guard battery",
+   "total": 4,
+   "range": [
+    4,
+    4
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "10-pounder Parrotts + 3-inch rifles",
+   "tier": "inferred",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-2c:0081",
+    "cs-art-2c:0074"
+   ],
+   "weak_source": false,
+   "dates": {
+    "1863-07-01": [
+     4,
+     4
+    ],
+    "1863-07-01/1863-07-03": [
+     4,
+     4
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-2c:0081",
+    "cs-art-2c:0074"
+   ],
    "composition": [
     {
      "count": 2,
@@ -3138,22 +3769,108 @@
      "printed": "10-pounder Parrotts"
     },
     {
-     "count": 6,
+     "count": 2,
      "type_id": null,
      "type_candidates": [
       "3inch_ordnance_rifle",
       "3inch_navy_rifle"
      ],
      "printed": "3-inch rifles"
-    },
-    {
-     "count": 8,
-     "type_id": "napoleon_12pdr_m1857",
-     "type_candidates": [],
-     "printed": "Napoleons"
     }
    ],
-   "basis": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (16) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 12, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-2c:0087 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "basis": "INFERRED, not documented: in the verified battery table: one count (4) lies inside the figures of all 2 date(s) in the states present or engaged. The figure is the one the report prints; the evidence line(s) cs-art-2c:0081, cs-art-2c:0074 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
+  },
+  {
+   "history": "cs-2c-early-jones-staunton",
+   "history_name": "Staunton battery",
+   "total": 4,
+   "range": [
+    4,
+    4
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "12pdr_howitzer",
+    "napoleon_12pdr_m1857"
+   ],
+   "guns_printed": "light 12-pounders",
+   "tier": "inferred",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-2c:0072"
+   ],
+   "weak_source": false,
+   "dates": {
+    "1863-07-01/1863-07-03": [
+     4,
+     4
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-2c:0072"
+   ],
+   "composition": [
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "napoleon_12pdr_m1857",
+      "12pdr_howitzer"
+     ],
+     "printed": "light 12-pounders"
+    }
+   ],
+   "basis": "INFERRED, not documented: in the verified battery table: one count (4) lies inside the figures of all 1 date(s) in the states present or engaged. The figure is the one the report prints; the evidence line(s) cs-art-2c:0072 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
+  },
+  {
+   "history": "cs-2c-johnson-andrews-1mdbattery",
+   "history_name": "1st Md battery",
+   "total": 4,
+   "range": [
+    4,
+    4
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "12pdr_howitzer",
+    "napoleon_12pdr_m1857"
+   ],
+   "guns_printed": "light 12-pounders",
+   "tier": "inferred",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-2c:0079"
+   ],
+   "weak_source": false,
+   "dates": {
+    "1863-07-01/1863-07-03": [
+     4,
+     4
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-2c:0079"
+   ],
+   "composition": [
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "napoleon_12pdr_m1857",
+      "12pdr_howitzer"
+     ],
+     "printed": "light 12-pounders"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (4) lies inside the figures of all 1 date(s) in the states present or engaged. The figure is the one the report prints; the evidence line(s) cs-art-2c:0079 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
    "reconstructions": [
     {
      "id": "EG-RECON-Q14-2",
@@ -3164,12 +3881,12 @@
    ]
   },
   {
-   "history": "cs-2c-johnson-andrews",
-   "history_name": "Andrews's battalion",
-   "total": 16,
+   "history": "cs-2c-johnson-andrews-alleghany",
+   "history_name": "Alleghany battery",
+   "total": 4,
    "range": [
-    16,
-    16
+    4,
+    4
    ],
    "guns": [],
    "type_open": true,
@@ -3179,81 +3896,28 @@
     "3inch_ordnance_rifle",
     "napoleon_12pdr_m1857"
    ],
-   "guns_printed": "fourteen guns + two 20-pounder Parrotts",
+   "guns_printed": "3-inch rifles + light 12-pounders",
    "tier": "inferred",
    "count_tier": "inferred",
    "inferred_lines": [
-    "cs-art-2c:0085"
+    "cs-art-2c:0076"
    ],
    "weak_source": false,
    "dates": {
-    "undated": [
-     16,
-     16
+    "1863-07-01/1863-07-03": [
+     4,
+     4
     ]
    },
    "source_keys": [
     "OR27-2"
    ],
    "evidence_ids": [
-    "cs-art-2c:0085",
-    "cs-art-2c:0095",
-    "cs-art-2c:0091"
+    "cs-art-2c:0076"
    ],
-   "engaged_floor": 16,
-   "composition": null,
-   "basis": "INFERRED, not documented: in the verified battery table: one count (16) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 16, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-2c:0085 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
-  },
-  {
-   "history": "cs-2c-res-art-1vaartbn",
-   "history_name": "1st VA Artillery Bn",
-   "total": 20,
-   "range": [
-    20,
-    20
-   ],
-   "guns": [],
-   "type_open": true,
-   "type_candidates": [
-    "3inch_navy_rifle",
-    "3inch_ordnance_rifle"
-   ],
-   "guns_printed": "20-pounder Parrotts + 10-pounder Parrotts + 3-inch rifles + Napoleons",
-   "tier": "inferred",
-   "count_tier": "inferred",
-   "inferred_lines": [
-    "cs-art-2c:0088"
-   ],
-   "weak_source": false,
-   "dates": {
-    "undated": [
-     20,
-     20
-    ]
-   },
-   "source_keys": [
-    "OR27-2"
-   ],
-   "evidence_ids": [
-    "cs-art-2c:0088",
-    "cs-art-2c:0097"
-   ],
-   "engaged_floor": 18,
    "composition": [
     {
-     "count": 4,
-     "type_id": "20pdr_parrott",
-     "type_candidates": [],
-     "printed": "20-pounder Parrotts"
-    },
-    {
-     "count": 4,
-     "type_id": "10pdr_parrott",
-     "type_candidates": [],
-     "printed": "10-pounder Parrotts"
-    },
-    {
-     "count": 10,
+     "count": 2,
      "type_id": null,
      "type_candidates": [
       "3inch_ordnance_rifle",
@@ -3263,20 +3927,69 @@
     },
     {
      "count": 2,
-     "type_id": "napoleon_12pdr_m1857",
-     "type_candidates": [],
-     "printed": "Napoleons"
+     "type_id": null,
+     "type_candidates": [
+      "napoleon_12pdr_m1857",
+      "12pdr_howitzer"
+     ],
+     "printed": "light 12-pounders"
     }
    ],
-   "basis": "INFERRED, not documented: in the verified battery table: one count (20) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 18, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-2c:0088 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
+   "basis": "INFERRED, not documented: in the verified battery table: one count (4) lies inside the figures of all 1 date(s) in the states present or engaged. The figure is the one the report prints; the evidence line(s) cs-art-2c:0076 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
   },
   {
-   "history": "cs-2c-res-art-nelson",
-   "history_name": "Nelson's battalion",
-   "total": 13,
+   "history": "cs-2c-johnson-andrews-chesapeake",
+   "history_name": "Chesapeake battery",
+   "total": 4,
    "range": [
-    13,
-    13
+    4,
+    4
+   ],
+   "guns": [
+    {
+     "count": 4,
+     "type_id": "10pdr_parrott",
+     "printed_type": "10-pounder Parrotts"
+    }
+   ],
+   "type_open": false,
+   "type_candidates": [],
+   "guns_printed": "10-pounder Parrotts",
+   "tier": "inferred",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-2c:0078"
+   ],
+   "weak_source": false,
+   "dates": {
+    "1863-07-01/1863-07-03": [
+     4,
+     4
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-2c:0078"
+   ],
+   "composition": [
+    {
+     "count": 4,
+     "type_id": "10pdr_parrott",
+     "type_candidates": [],
+     "printed": "10-pounder Parrotts"
+    }
+   ],
+   "basis": "INFERRED, not documented: in the verified battery table: one count (4) lies inside the figures of all 1 date(s) in the states present or engaged. The figure is the one the report prints; the evidence line(s) cs-art-2c:0078 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
+  },
+  {
+   "history": "cs-2c-johnson-andrews-lee",
+   "history_name": "Lee battery",
+   "total": 4,
+   "range": [
+    4,
+    4
    ],
    "guns": [],
    "type_open": true,
@@ -3284,124 +3997,138 @@
     "3inch_navy_rifle",
     "3inch_ordnance_rifle"
    ],
-   "guns_printed": "13 guns in three batteries",
+   "guns_printed": "20-pounder Parrotts + 10-pounder Parrott + 3-inch rifle",
    "tier": "inferred",
    "count_tier": "inferred",
    "inferred_lines": [
-    "cs-art-2c:0089",
-    "cs-art-2c:0093"
+    "cs-art-2c:0077"
    ],
    "weak_source": false,
    "dates": {
-    "undated": [
-     13,
-     13
-    ],
     "1863-07-01/1863-07-03": [
-     13,
-     13
+     4,
+     4
     ]
    },
    "source_keys": [
-    "ALEXANDER-1907",
     "OR27-2"
    ],
    "evidence_ids": [
-    "cs-art-2c:0089",
-    "cs-art-2c:0098",
-    "cs-art-2c:0093"
+    "cs-art-2c:0077"
    ],
-   "schedule": {
-    "steps": [
-     {
-      "from_day": 30,
-      "to_day": 32,
-      "count": 13,
-      "keys": [
-       "undated",
-       "1863-07-01/1863-07-03"
-      ],
-      "evidence_ids": [
-       "cs-art-2c:0089",
-       "cs-art-2c:0098",
-       "cs-art-2c:0093"
-      ],
-      "tier": "inferred",
-      "from_min": 43200,
-      "basis": "the documented figures of days 30 to 32 (days since 1863-06-01) allow 13 (the top of their common range); held unchanged until the next documented day (inferred)"
-     }
-    ],
-    "transitions": [],
-    "peak": 13,
-    "least": 13,
-    "documented_days": [
-     30,
-     31,
-     32
-    ],
-    "tier": "inferred",
-    "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
-   },
-   "engaged_floor": 3,
-   "composition": null,
-   "basis": "INFERRED, not documented: in the verified battery table: one count (13) lies inside the figures of all 2 date(s) in the states present (the guns engaged, at least 3, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-2c:0089, cs-art-2c:0093 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
+   "composition": [
+    {
+     "count": 2,
+     "type_id": "20pdr_parrott",
+     "type_candidates": [],
+     "printed": "20-pounder Parrotts"
+    },
+    {
+     "count": 1,
+     "type_id": "10pdr_parrott",
+     "type_candidates": [],
+     "printed": "10-pounder Parrott"
+    },
+    {
+     "count": 1,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "3-inch rifle"
+    }
+   ],
+   "basis": "INFERRED, not documented: in the verified battery table: one count (4) lies inside the figures of all 1 date(s) in the states present or engaged. The figure is the one the report prints; the evidence line(s) cs-art-2c:0077 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
   },
   {
-   "history": "cs-2c-rodes-carter",
-   "history_name": "Carter's battalion",
-   "total": 16,
+   "history": "cs-2c-res-art-1vaartbn-2and3rh",
+   "history_name": "2nd and 3rd Richmond Howitzers",
+   "total": 8,
    "range": [
-    16,
-    16
+    8,
+    8
    ],
    "guns": [],
    "type_open": true,
    "type_candidates": [
-    "12pdr_howitzer",
     "3inch_navy_rifle",
-    "3inch_ordnance_rifle",
-    "napoleon_12pdr_m1857"
+    "3inch_ordnance_rifle"
    ],
-   "guns_printed": "light 12-pounders + 10-pounder Parrotts + 3-inch rifles",
+   "guns_printed": "10-pounder Parrotts (Watson, 2d Richmond Howitzers) + 3-inch rifles (Smith, 3d Richmond Howitzers)",
    "tier": "inferred",
    "count_tier": "inferred",
    "inferred_lines": [
-    "cs-art-2c:0086"
+    "cs-art-2c:0080"
    ],
    "weak_source": false,
    "dates": {
-    "undated": [
-     16,
-     16
+    "1863-07-01/1863-07-03": [
+     8,
+     8
     ]
    },
    "source_keys": [
     "OR27-2"
    ],
    "evidence_ids": [
-    "cs-art-2c:0086",
-    "cs-art-2c:0096",
-    "cs-art-2c:0092"
+    "cs-art-2c:0080"
    ],
-   "engaged_floor": 16,
    "composition": [
-    {
-     "count": 6,
-     "type_id": null,
-     "type_candidates": [
-      "napoleon_12pdr_m1857",
-      "12pdr_howitzer"
-     ],
-     "printed": "light 12-pounders"
-    },
     {
      "count": 4,
      "type_id": "10pdr_parrott",
      "type_candidates": [],
-     "printed": "10-pounder Parrotts"
+     "printed": "10-pounder Parrotts (Watson, 2d Richmond Howitzers)"
     },
     {
-     "count": 6,
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "3-inch rifles (Smith, 3d Richmond Howitzers)"
+    }
+   ],
+   "basis": "INFERRED, not documented: in the verified battery table: one count (8) lies inside the figures of all 1 date(s) in the states present or engaged. The figure is the one the report prints; the evidence line(s) cs-art-2c:0080 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
+  },
+  {
+   "history": "cs-2c-res-art-1vaartbn-powhatan",
+   "history_name": "Powhatan battery",
+   "total": 4,
+   "range": [
+    4,
+    4
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "3-inch rifles",
+   "tier": "inferred",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-2c:0069"
+   ],
+   "weak_source": false,
+   "dates": {
+    "1863-07-01/1863-07-03": [
+     4,
+     4
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-2c:0069"
+   ],
+   "composition": [
+    {
+     "count": 4,
      "type_id": null,
      "type_candidates": [
       "3inch_ordnance_rifle",
@@ -3410,15 +4137,498 @@
      "printed": "3-inch rifles"
     }
    ],
-   "basis": "INFERRED, not documented: in the verified battery table: one count (16) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 16, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-2c:0086 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
+   "basis": "INFERRED, not documented: in the verified battery table: one count (4) lies inside the figures of all 1 date(s) in the states present or engaged. The figure is the one the report prints; the evidence line(s) cs-art-2c:0069 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
   },
   {
-   "history": "cs-3c-heth-garnett",
-   "history_name": "Garnett's battalion",
-   "total": 15,
+   "history": "cs-2c-res-art-1vaartbn-rockbridge",
+   "history_name": "Rockbridge battery",
+   "total": 4,
    "range": [
-    11,
-    15
+    4,
+    4
+   ],
+   "guns": [
+    {
+     "count": 4,
+     "type_id": "20pdr_parrott",
+     "printed_type": "20-pounder Parrotts"
+    }
+   ],
+   "type_open": false,
+   "type_candidates": [],
+   "guns_printed": "20-pounder Parrotts",
+   "tier": "inferred",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-2c:0071"
+   ],
+   "weak_source": false,
+   "dates": {
+    "1863-07-01/1863-07-03": [
+     4,
+     4
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-2c:0071"
+   ],
+   "composition": [
+    {
+     "count": 4,
+     "type_id": "20pdr_parrott",
+     "type_candidates": [],
+     "printed": "20-pounder Parrotts"
+    }
+   ],
+   "basis": "INFERRED, not documented: in the verified battery table: one count (4) lies inside the figures of all 1 date(s) in the states present or engaged. The figure is the one the report prints; the evidence line(s) cs-art-2c:0071 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
+  },
+  {
+   "history": "cs-2c-res-art-1vaartbn-salem",
+   "history_name": "Salem battery",
+   "total": 2,
+   "range": [
+    2,
+    2
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "two rifled guns",
+   "tier": "inferred",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-2c:0070",
+    "cs-art-2c:0083"
+   ],
+   "weak_source": false,
+   "dates": {
+    "1863-07-01/1863-07-03": [
+     2,
+     2
+    ],
+    "1863-07-03": [
+     2,
+     2
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-2c:0070",
+    "cs-art-2c:0083"
+   ],
+   "composition": null,
+   "basis": "RECONSTRUCTED, not documented: a figure of the guns present dated after the battle days (1863-07-04) is a count of another day; the guns engaged on the battle days are the count of the scene; the later figure is kept, marked, outside the dates compared (rule RQ-GUN-LATER, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (2) lies inside the figures of all 2 date(s) in the states present or engaged. The figure is the one the report prints; the evidence line(s) cs-art-2c:0070, cs-art-2c:0083 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-LATER",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure of the guns present dated after the battle days (1863-07-04) is a count of another day; the guns engaged on the battle days are the count of the scene; the later figure is kept, marked, outside the dates compared (rule RQ-GUN-LATER, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "cs-2c-res-art-nelson-amherst",
+   "history_name": "Amherst battery",
+   "total": 5,
+   "range": [
+    5,
+    5
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "a share of the 13 guns that Nelson's battalion prints once for the formation",
+   "tier": "plausible-procedural",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-2c:0089"
+   ],
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     5,
+     5
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-2c:0089"
+   ],
+   "composition": [
+    {
+     "count": 5,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
+     ],
+     "printed": "a share of the 13 guns that Nelson's battalion prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: the printed total of 13 guns of Nelson's battalion is drawn by its batteries: the 1 printed figures (cs-2c-res-art-nelson-milledge 3) are kept and the 10 guns left over are shared evenly among the 2 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 5 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (5) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-2c:0089 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 13 guns of Nelson's battalion is drawn by its batteries: the 1 printed figures (cs-2c-res-art-nelson-milledge 3) are kept and the 10 guns left over are shared evenly among the 2 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 5 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "cs-2c-res-art-nelson-fluvanna",
+   "history_name": "Fluvanna battery",
+   "total": 5,
+   "range": [
+    5,
+    5
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "a share of the 13 guns that Nelson's battalion prints once for the formation",
+   "tier": "plausible-procedural",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-2c:0089"
+   ],
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     5,
+     5
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-2c:0089"
+   ],
+   "composition": [
+    {
+     "count": 5,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
+     ],
+     "printed": "a share of the 13 guns that Nelson's battalion prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: the printed total of 13 guns of Nelson's battalion is drawn by its batteries: the 1 printed figures (cs-2c-res-art-nelson-milledge 3) are kept and the 10 guns left over are shared evenly among the 2 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 5 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (5) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-2c:0089 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 13 guns of Nelson's battalion is drawn by its batteries: the 1 printed figures (cs-2c-res-art-nelson-milledge 3) are kept and the 10 guns left over are shared evenly among the 2 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 5 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "cs-2c-rodes-carter-jeffdavisal",
+   "history_name": "Jefferson Davis AL battery",
+   "total": 4,
+   "range": [
+    4,
+    4
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "3-inch rifles",
+   "tier": "inferred",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-2c:0068"
+   ],
+   "weak_source": false,
+   "dates": {
+    "1863-07-01/1863-07-03": [
+     4,
+     4
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-2c:0068"
+   ],
+   "composition": [
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "3-inch rifles"
+    }
+   ],
+   "basis": "INFERRED, not documented: in the verified battery table: one count (4) lies inside the figures of all 1 date(s) in the states present or engaged. The figure is the one the report prints; the evidence line(s) cs-art-2c:0068 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
+  },
+  {
+   "history": "cs-2c-rodes-carter-kingwilliam",
+   "history_name": "King William battery",
+   "total": 4,
+   "range": [
+    4,
+    4
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "12pdr_howitzer",
+    "napoleon_12pdr_m1857"
+   ],
+   "guns_printed": "10-pounder Parrotts + light 12-pounders",
+   "tier": "inferred",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-2c:0067"
+   ],
+   "weak_source": false,
+   "dates": {
+    "1863-07-01/1863-07-03": [
+     4,
+     4
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-2c:0067"
+   ],
+   "composition": [
+    {
+     "count": 2,
+     "type_id": "10pdr_parrott",
+     "type_candidates": [],
+     "printed": "10-pounder Parrotts"
+    },
+    {
+     "count": 2,
+     "type_id": null,
+     "type_candidates": [
+      "napoleon_12pdr_m1857",
+      "12pdr_howitzer"
+     ],
+     "printed": "light 12-pounders"
+    }
+   ],
+   "basis": "INFERRED, not documented: in the verified battery table: one count (4) lies inside the figures of all 1 date(s) in the states present or engaged. The figure is the one the report prints; the evidence line(s) cs-art-2c:0067 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
+  },
+  {
+   "history": "cs-2c-rodes-carter-morris",
+   "history_name": "Morris battery",
+   "total": 4,
+   "range": [
+    4,
+    4
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "12pdr_howitzer",
+    "napoleon_12pdr_m1857"
+   ],
+   "guns_printed": "light 12-pounders",
+   "tier": "inferred",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-2c:0065"
+   ],
+   "weak_source": false,
+   "dates": {
+    "1863-07-01/1863-07-03": [
+     4,
+     4
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-2c:0065"
+   ],
+   "composition": [
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "napoleon_12pdr_m1857",
+      "12pdr_howitzer"
+     ],
+     "printed": "light 12-pounders"
+    }
+   ],
+   "basis": "INFERRED, not documented: in the verified battery table: one count (4) lies inside the figures of all 1 date(s) in the states present or engaged. The figure is the one the report prints; the evidence line(s) cs-art-2c:0065 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
+  },
+  {
+   "history": "cs-2c-rodes-carter-orange",
+   "history_name": "Orange battery",
+   "total": 4,
+   "range": [
+    4,
+    4
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "10-pounder Parrotts + 3-inch rifles",
+   "tier": "inferred",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-2c:0066"
+   ],
+   "weak_source": false,
+   "dates": {
+    "1863-07-01/1863-07-03": [
+     4,
+     4
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-2c:0066"
+   ],
+   "composition": [
+    {
+     "count": 2,
+     "type_id": "10pdr_parrott",
+     "type_candidates": [],
+     "printed": "10-pounder Parrotts"
+    },
+    {
+     "count": 2,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_ordnance_rifle",
+      "3inch_navy_rifle"
+     ],
+     "printed": "3-inch rifles"
+    }
+   ],
+   "basis": "INFERRED, not documented: in the verified battery table: one count (4) lies inside the figures of all 1 date(s) in the states present or engaged. The figure is the one the report prints; the evidence line(s) cs-art-2c:0066 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
+  },
+  {
+   "history": "cs-3c-heth-garnett-donaldsonville",
+   "history_name": "Donaldsonville battery",
+   "total": 6,
+   "range": [
+    6,
+    6
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "six of my rifled pieces",
+   "tier": "inferred",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-3c:0068"
+   ],
+   "weak_source": false,
+   "dates": {
+    "1863-07-01": [
+     6,
+     6
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-3c:0068"
+   ],
+   "schedule": {
+    "steps": [
+     {
+      "from_day": 30,
+      "to_day": 30,
+      "count": 6,
+      "keys": [
+       "1863-07-01"
+      ],
+      "evidence_ids": [
+       "cs-art-3c:0068"
+      ],
+      "tier": "inferred",
+      "from_min": 43200,
+      "basis": "the documented figures of day 30 (days since 1863-06-01) allow 6 (the top of their common range); held unchanged until the next documented day (inferred)"
+     }
+    ],
+    "transitions": [
+     {
+      "as_of": "1863-07-04",
+      "from_min": 47520,
+      "state": "detached",
+      "guns": 3,
+      "scope": "section",
+      "tier": "inferred",
+      "alt": null,
+      "evidence_ids": [
+       "cs-art-3c:0069"
+      ]
+     }
+    ],
+    "peak": 6,
+    "least": 6,
+    "documented_days": [
+     30
+    ],
+    "tier": "inferred",
+    "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
+   },
+   "composition": null,
+   "basis": "RECONSTRUCTED, not documented: a date on which the report prints only guns lost, disabled, detached or captured (detached) states how many guns changed state, not how many were on the field; the line is kept (the layer reads it as a transition), marked, outside the dates compared (rule RQ-GUN-STATE, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (6) lies inside the figures of all 1 date(s) in the states present or engaged. The figure is the one the report prints; the evidence line(s) cs-art-3c:0068 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-STATE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a date on which the report prints only guns lost, disabled, detached or captured (detached) states how many guns changed state, not how many were on the field; the line is kept (the layer reads it as a transition), marked, outside the dates compared (rule RQ-GUN-STATE, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "cs-3c-heth-garnett-huger",
+   "history_name": "Huger battery",
+   "total": 3,
+   "range": [
+    3,
+    3
    ],
    "guns": [],
    "type_open": true,
@@ -3427,288 +4637,664 @@
     "3inch_navy_rifle",
     "3inch_ordnance_rifle"
    ],
-   "guns_printed": "rifled pieces + Napoleons and howitzers",
-   "tier": "inferred",
+   "guns_printed": "a share of the 15 guns that Garnett's battalion prints once for the formation",
+   "tier": "plausible-procedural",
    "count_tier": "inferred",
    "inferred_lines": [
-    "cs-art-3c:0065",
-    "cs-art-3c:0057"
+    "cs-art-3c:0065"
    ],
    "weak_source": false,
    "dates": {
-    "1863-07-02/1863-07-03": [
-     15,
-     15
-    ],
-    "1863-07-04/1864-01-19": [
-     11,
-     11
+    "undated": [
+     3,
+     3
+    ]
+   },
+   "source_keys": [],
+   "evidence_ids": [
+    "cs-art-3c:0065"
+   ],
+   "composition": [
+    {
+     "count": 3,
+     "type_id": null,
+     "type_candidates": [
+      "12pdr_howitzer",
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
+     ],
+     "printed": "a share of the 15 guns that Garnett's battalion prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: a date on which the report prints only guns lost, disabled, detached or captured (detached) states how many guns changed state, not how many were on the field; the line is kept (the layer reads it as a transition), marked, outside the dates compared (rule RQ-GUN-STATE, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. RECONSTRUCTED, not documented: the printed total of 15 guns of Garnett's battalion is drawn by its batteries: the 1 printed figures (cs-3c-heth-garnett-donaldsonville 6) are kept and the 9 guns left over are shared evenly among the 3 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 3 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (3) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-3c:0065 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-STATE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a date on which the report prints only guns lost, disabled, detached or captured (detached) states how many guns changed state, not how many were on the field; the line is kept (the layer reads it as a transition), marked, outside the dates compared (rule RQ-GUN-STATE, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    },
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 15 guns of Garnett's battalion is drawn by its batteries: the 1 printed figures (cs-3c-heth-garnett-donaldsonville 6) are kept and the 9 guns left over are shared evenly among the 3 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 3 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "cs-3c-heth-garnett-lewis",
+   "history_name": "Lewis battery",
+   "total": 3,
+   "range": [
+    3,
+    3
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "12pdr_howitzer",
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "a share of the 15 guns that Garnett's battalion prints once for the formation",
+   "tier": "plausible-procedural",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-3c:0065"
+   ],
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     3,
+     3
+    ]
+   },
+   "source_keys": [],
+   "evidence_ids": [
+    "cs-art-3c:0065"
+   ],
+   "composition": [
+    {
+     "count": 3,
+     "type_id": null,
+     "type_candidates": [
+      "12pdr_howitzer",
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
+     ],
+     "printed": "a share of the 15 guns that Garnett's battalion prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: a date on which the report prints only guns lost, disabled, detached or captured (lost) states how many guns changed state, not how many were on the field; the line is kept (the layer reads it as a transition), marked, outside the dates compared (rule RQ-GUN-STATE, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. RECONSTRUCTED, not documented: the printed total of 15 guns of Garnett's battalion is drawn by its batteries: the 1 printed figures (cs-3c-heth-garnett-donaldsonville 6) are kept and the 9 guns left over are shared evenly among the 3 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 3 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (3) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-3c:0065 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-STATE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a date on which the report prints only guns lost, disabled, detached or captured (lost) states how many guns changed state, not how many were on the field; the line is kept (the layer reads it as a transition), marked, outside the dates compared (rule RQ-GUN-STATE, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    },
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 15 guns of Garnett's battalion is drawn by its batteries: the 1 printed figures (cs-3c-heth-garnett-donaldsonville 6) are kept and the 9 guns left over are shared evenly among the 3 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 3 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "cs-3c-heth-garnett-norfolkblues",
+   "history_name": "Norfolk Blues battery",
+   "total": 3,
+   "range": [
+    3,
+    3
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "12pdr_howitzer",
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "a share of the 15 guns that Garnett's battalion prints once for the formation",
+   "tier": "plausible-procedural",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-3c:0065"
+   ],
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     3,
+     3
+    ]
+   },
+   "source_keys": [],
+   "evidence_ids": [
+    "cs-art-3c:0065"
+   ],
+   "composition": [
+    {
+     "count": 3,
+     "type_id": null,
+     "type_candidates": [
+      "12pdr_howitzer",
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
+     ],
+     "printed": "a share of the 15 guns that Garnett's battalion prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: the printed total of 15 guns of Garnett's battalion is drawn by its batteries: the 1 printed figures (cs-3c-heth-garnett-donaldsonville 6) are kept and the 9 guns left over are shared evenly among the 3 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 3 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (3) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-3c:0065 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 15 guns of Garnett's battalion is drawn by its batteries: the 1 printed figures (cs-3c-heth-garnett-donaldsonville 6) are kept and the 9 guns left over are shared evenly among the 3 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 3 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "cs-3c-res-art-mcintosh-2rockbridge",
+   "history_name": "2nd Rockbridge battery",
+   "total": 5,
+   "range": [
+    5,
+    5
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "12pdr_whitworth",
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "a share of the 15 guns that McIntosh's battalion prints once for the formation",
+   "tier": "plausible-procedural",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-3c:0054"
+   ],
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     5,
+     5
     ]
    },
    "source_keys": [
     "OR27-2"
    ],
    "evidence_ids": [
-    "cs-art-3c:0063",
-    "cs-art-3c:0065",
-    "cs-art-3c:0057"
+    "cs-art-3c:0054"
    ],
-   "schedule": {
-    "steps": [
-     {
-      "from_day": 31,
-      "to_day": 32,
-      "count": 15,
-      "keys": [
-       "1863-07-02/1863-07-03"
-      ],
-      "evidence_ids": [
-       "cs-art-3c:0065"
-      ],
-      "tier": "inferred",
-      "from_min": 44640,
-      "basis": "the documented figures of days 31 to 32 (days since 1863-06-01) allow 15 (the top of their common range); held unchanged until the next documented day (inferred)"
-     },
-     {
-      "from_day": 33,
-      "to_day": 232,
-      "count": 11,
-      "keys": [
-       "1863-07-04/1864-01-19"
-      ],
-      "evidence_ids": [
-       "cs-art-3c:0057"
-      ],
-      "tier": "inferred",
-      "from_min": 47520,
-      "basis": "the documented figures of days 33 to 232 (days since 1863-06-01) allow 11 (the top of their common range); held unchanged until the next documented day (inferred)"
-     }
-    ],
-    "transitions": [],
-    "peak": 15,
-    "least": 11,
-    "documented_days": [
-     31,
-     32,
-     33,
-     34,
-     35,
-     36,
-     37,
-     38,
-     39,
-     40,
-     41,
-     42,
-     43,
-     44,
-     45,
-     46,
-     47,
-     48,
-     49,
-     50,
-     51,
-     52,
-     53,
-     54,
-     55,
-     56,
-     57,
-     58,
-     59,
-     60,
-     61,
-     62,
-     63,
-     64,
-     65,
-     66,
-     67,
-     68,
-     69,
-     70,
-     71,
-     72,
-     73,
-     74,
-     75,
-     76,
-     77,
-     78,
-     79,
-     80,
-     81,
-     82,
-     83,
-     84,
-     85,
-     86,
-     87,
-     88,
-     89,
-     90,
-     91,
-     92,
-     93,
-     94,
-     95,
-     96,
-     97,
-     98,
-     99,
-     100,
-     101,
-     102,
-     103,
-     104,
-     105,
-     106,
-     107,
-     108,
-     109,
-     110,
-     111,
-     112,
-     113,
-     114,
-     115,
-     116,
-     117,
-     118,
-     119,
-     120,
-     121,
-     122,
-     123,
-     124,
-     125,
-     126,
-     127,
-     128,
-     129,
-     130,
-     131,
-     132,
-     133,
-     134,
-     135,
-     136,
-     137,
-     138,
-     139,
-     140,
-     141,
-     142,
-     143,
-     144,
-     145,
-     146,
-     147,
-     148,
-     149,
-     150,
-     151,
-     152,
-     153,
-     154,
-     155,
-     156,
-     157,
-     158,
-     159,
-     160,
-     161,
-     162,
-     163,
-     164,
-     165,
-     166,
-     167,
-     168,
-     169,
-     170,
-     171,
-     172,
-     173,
-     174,
-     175,
-     176,
-     177,
-     178,
-     179,
-     180,
-     181,
-     182,
-     183,
-     184,
-     185,
-     186,
-     187,
-     188,
-     189,
-     190,
-     191,
-     192,
-     193,
-     194,
-     195,
-     196,
-     197,
-     198,
-     199,
-     200,
-     201,
-     202,
-     203,
-     204,
-     205,
-     206,
-     207,
-     208,
-     209,
-     210,
-     211,
-     212,
-     213,
-     214,
-     215,
-     216,
-     217,
-     218,
-     219,
-     220,
-     221,
-     222,
-     223,
-     224,
-     225,
-     226,
-     227,
-     228,
-     229,
-     230,
-     231,
-     232
-    ],
-    "tier": "inferred",
-    "held_basis": "between two documented days the count is held unchanged (inferred); before the first documented day the first count holds"
-   },
-   "engaged_floor": 9,
-   "composition": null,
-   "basis": "RECONSTRUCTED, not documented: the undated figure of the table \"after Gettysburg\" is placed after the battle (4 July 1863 to 19 January 1864), where the held text puts it (rule RQ-GUN-AFTER, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. RECONSTRUCTED, not documented: the six guns that \"bore no part in these actions\" are a part of the battalion's fifteen of 2 and 3 July (nine rifled pieces and the remaining six), not a second count of the guns present (rule RQ-GUN-PART, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table by date: the count changes on the dates of the figures (15 from day 31, 11 from day 33; days since 1863-06-01); the most drawn at once is 15. The figure is the one the report prints; the evidence line(s) cs-art-3c:0065, cs-art-3c:0057 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "composition": [
+    {
+     "count": 5,
+     "type_id": null,
+     "type_candidates": [
+      "12pdr_whitworth",
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
+     ],
+     "printed": "a share of the 15 guns that McIntosh's battalion prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: a date on which the report prints only guns lost, disabled, detached or captured (disabled) states how many guns changed state, not how many were on the field; the line is kept (the layer reads it as a transition), marked, outside the dates compared (rule RQ-GUN-STATE, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. RECONSTRUCTED, not documented: the printed total of 15 guns of McIntosh's battalion is drawn by its batteries: the 1 printed figures (cs-3c-res-art-mcintosh-hardawayal 2) are kept and the 13 guns left over are shared evenly among the 3 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 5 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (5) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-3c:0054 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
    "reconstructions": [
     {
-     "id": "EG-RECON-Q14-2",
-     "rule": "RQ-GUN-AFTER",
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-STATE",
      "tier": "inferred",
-     "statement": "RECONSTRUCTED, not documented: the undated figure of the table \"after Gettysburg\" is placed after the battle (4 July 1863 to 19 January 1864), where the held text puts it (rule RQ-GUN-AFTER, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+     "statement": "RECONSTRUCTED, not documented: a date on which the report prints only guns lost, disabled, detached or captured (disabled) states how many guns changed state, not how many were on the field; the line is kept (the layer reads it as a transition), marked, outside the dates compared (rule RQ-GUN-STATE, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
     },
     {
-     "id": "EG-RECON-Q14-2",
-     "rule": "RQ-GUN-PART",
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 15 guns of McIntosh's battalion is drawn by its batteries: the 1 printed figures (cs-3c-res-art-mcintosh-hardawayal 2) are kept and the 13 guns left over are shared evenly among the 3 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 5 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "cs-3c-res-art-mcintosh-danville",
+   "history_name": "Danville battery",
+   "total": 4,
+   "range": [
+    4,
+    4
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "12pdr_whitworth",
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "a share of the 15 guns that McIntosh's battalion prints once for the formation",
+   "tier": "plausible-procedural",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-3c:0054"
+   ],
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     4,
+     4
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-3c:0054"
+   ],
+   "composition": [
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "12pdr_whitworth",
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
+     ],
+     "printed": "a share of the 15 guns that McIntosh's battalion prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: the printed total of 15 guns of McIntosh's battalion is drawn by its batteries: the 1 printed figures (cs-3c-res-art-mcintosh-hardawayal 2) are kept and the 13 guns left over are shared evenly among the 3 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 4 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (4) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-3c:0054 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 15 guns of McIntosh's battalion is drawn by its batteries: the 1 printed figures (cs-3c-res-art-mcintosh-hardawayal 2) are kept and the 13 guns left over are shared evenly among the 3 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 4 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "cs-3c-res-art-mcintosh-hardawayal",
+   "history_name": "Hardaway AL battery",
+   "total": 2,
+   "range": [
+    2,
+    2
+   ],
+   "guns": [
+    {
+     "count": 2,
+     "type_id": "12pdr_whitworth",
+     "printed_type": "two Whitworth guns"
+    }
+   ],
+   "type_open": false,
+   "type_candidates": [
+    "12pdr_whitworth"
+   ],
+   "guns_printed": "two Whitworth guns",
+   "tier": "inferred",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-3c:0073"
+   ],
+   "weak_source": false,
+   "dates": {
+    "1863-07-03": [
+     2,
+     2
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-3c:0073"
+   ],
+   "composition": [
+    {
+     "count": 2,
+     "type_id": null,
+     "type_candidates": [
+      "12pdr_whitworth"
+     ],
+     "printed": "two Whitworth guns"
+    }
+   ],
+   "basis": "INFERRED, not documented: in the verified battery table: one count (2) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-3c:0073 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
+  },
+  {
+   "history": "cs-3c-res-art-mcintosh-johnson",
+   "history_name": "Johnson's battery",
+   "total": 4,
+   "range": [
+    4,
+    4
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "12pdr_whitworth",
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "a share of the 15 guns that McIntosh's battalion prints once for the formation",
+   "tier": "plausible-procedural",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-3c:0054"
+   ],
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     4,
+     4
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-3c:0054"
+   ],
+   "composition": [
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "12pdr_whitworth",
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
+     ],
+     "printed": "a share of the 15 guns that McIntosh's battalion prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: the printed total of 15 guns of McIntosh's battalion is drawn by its batteries: the 1 printed figures (cs-3c-res-art-mcintosh-hardawayal 2) are kept and the 13 guns left over are shared evenly among the 3 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 4 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (4) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-3c:0054 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 15 guns of McIntosh's battalion is drawn by its batteries: the 1 printed figures (cs-3c-res-art-mcintosh-hardawayal 2) are kept and the 13 guns left over are shared evenly among the 3 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 4 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "cs-3c-res-art-pegram-crenshaw",
+   "history_name": "Crenshaw battery",
+   "total": 4,
+   "range": [
+    4,
+    4
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "a share of the 18 guns that Pegram's battalion prints once for the formation",
+   "tier": "plausible-procedural",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-3c:0056"
+   ],
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     4,
+     4
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-3c:0056"
+   ],
+   "composition": [
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
+     ],
+     "printed": "a share of the 18 guns that Pegram's battalion prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: the printed total of 18 guns of Pegram's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 18 guns left over are shared evenly among the 5 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 4 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (4) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-3c:0056 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 18 guns of Pegram's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 18 guns left over are shared evenly among the 5 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 4 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "cs-3c-res-art-pegram-fredericksburg",
+   "history_name": "Fredericksburg battery",
+   "total": 4,
+   "range": [
+    4,
+    4
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "a share of the 18 guns that Pegram's battalion prints once for the formation",
+   "tier": "plausible-procedural",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-3c:0056"
+   ],
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     4,
+     4
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-3c:0056"
+   ],
+   "composition": [
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
+     ],
+     "printed": "a share of the 18 guns that Pegram's battalion prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: the printed total of 18 guns of Pegram's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 18 guns left over are shared evenly among the 5 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 4 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (4) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-3c:0056 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 18 guns of Pegram's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 18 guns left over are shared evenly among the 5 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 4 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "cs-3c-res-art-pegram-letcher",
+   "history_name": "Letcher battery",
+   "total": 4,
+   "range": [
+    4,
+    4
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "a share of the 18 guns that Pegram's battalion prints once for the formation",
+   "tier": "plausible-procedural",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-3c:0056"
+   ],
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     4,
+     4
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-3c:0056"
+   ],
+   "composition": [
+    {
+     "count": 4,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
+     ],
+     "printed": "a share of the 18 guns that Pegram's battalion prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: the printed total of 18 guns of Pegram's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 18 guns left over are shared evenly among the 5 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 4 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (4) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-3c:0056 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 18 guns of Pegram's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 18 guns left over are shared evenly among the 5 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 4 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "cs-3c-res-art-pegram-peedeesc",
+   "history_name": "Pee Dee battery",
+   "total": 3,
+   "range": [
+    3,
+    3
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "a share of the 18 guns that Pegram's battalion prints once for the formation",
+   "tier": "plausible-procedural",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-3c:0056"
+   ],
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     3,
+     3
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-3c:0056"
+   ],
+   "composition": [
+    {
+     "count": 3,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
+     ],
+     "printed": "a share of the 18 guns that Pegram's battalion prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: a date on which the report prints only guns lost, disabled, detached or captured (disabled) states how many guns changed state, not how many were on the field; the line is kept (the layer reads it as a transition), marked, outside the dates compared (rule RQ-GUN-STATE, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. RECONSTRUCTED, not documented: the printed total of 18 guns of Pegram's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 18 guns left over are shared evenly among the 5 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 3 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (3) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-3c:0056 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-STATE",
      "tier": "inferred",
-     "statement": "RECONSTRUCTED, not documented: the six guns that \"bore no part in these actions\" are a part of the battalion's fifteen of 2 and 3 July (nine rifled pieces and the remaining six), not a second count of the guns present (rule RQ-GUN-PART, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+     "statement": "RECONSTRUCTED, not documented: a date on which the report prints only guns lost, disabled, detached or captured (disabled) states how many guns changed state, not how many were on the field; the line is kept (the layer reads it as a transition), marked, outside the dates compared (rule RQ-GUN-STATE, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    },
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 18 guns of Pegram's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 18 guns left over are shared evenly among the 5 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 3 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "cs-3c-res-art-pegram-purcell",
+   "history_name": "Purcell battery",
+   "total": 3,
+   "range": [
+    3,
+    3
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "a share of the 18 guns that Pegram's battalion prints once for the formation",
+   "tier": "plausible-procedural",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "cs-art-3c:0056"
+   ],
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     3,
+     3
+    ]
+   },
+   "source_keys": [
+    "OR27-2"
+   ],
+   "evidence_ids": [
+    "cs-art-3c:0056",
+    "cs-art-3c:0077"
+   ],
+   "engaged_floor": 2,
+   "composition": [
+    {
+     "count": 3,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
+     ],
+     "printed": "a share of the 18 guns that Pegram's battalion prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: the printed total of 18 guns of Pegram's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 18 guns left over are shared evenly among the 5 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 3 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (3) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 2, are a part of them). The figure is the one the report prints; the evidence line(s) cs-art-3c:0056 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 18 guns of Pegram's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 18 guns left over are shared evenly among the 5 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 3 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
     }
    ]
   },
@@ -5190,12 +6776,12 @@
    "basis": "INFERRED, not documented: in the verified battery table: one count (6) lies inside the figures of all 2 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) us-art-reserve-horse:0166, us-art-reserve-horse:0167 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
   },
   {
-   "history": "us-cav-art",
-   "history_name": "Horse Artillery",
-   "total": 44,
+   "history": "us-cav-art-1useg",
+   "history_name": "1st US E & G",
+   "total": 6,
    "range": [
-    44,
-    44
+    6,
+    6
    ],
    "guns": [],
    "type_open": true,
@@ -5203,7 +6789,7 @@
     "3inch_navy_rifle",
     "3inch_ordnance_rifle"
    ],
-   "guns_printed": "44 3-inch guns",
+   "guns_printed": "a share of the 44 guns that Horse Artillery prints once for the formation",
    "tier": "plausible-procedural",
    "count_tier": "inferred",
    "inferred_lines": [
@@ -5211,9 +6797,9 @@
    ],
    "weak_source": false,
    "dates": {
-    "1863-07-01/1863-07-03": [
-     44,
-     44
+    "undated": [
+     6,
+     6
     ]
    },
    "source_keys": [
@@ -5224,93 +6810,478 @@
    ],
    "composition": [
     {
-     "count": 44,
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
+     ],
+     "printed": "a share of the 44 guns that Horse Artillery prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: the printed total of 44 guns of Horse Artillery is drawn by its batteries: the 1 printed figures (us-cav-art-2usa 6) are kept and the 38 guns left over are shared evenly among the 7 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 6 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (6) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) us-art-reserve-horse:0186 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 44 guns of Horse Artillery is drawn by its batteries: the 1 printed figures (us-cav-art-2usa 6) are kept and the 38 guns left over are shared evenly among the 7 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 6 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "us-cav-art-1usk",
+   "history_name": "1st US K",
+   "total": 6,
+   "range": [
+    6,
+    6
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "a share of the 44 guns that Horse Artillery prints once for the formation",
+   "tier": "plausible-procedural",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "us-art-reserve-horse:0186"
+   ],
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     6,
+     6
+    ]
+   },
+   "source_keys": [
+    "OR27-1"
+   ],
+   "evidence_ids": [
+    "us-art-reserve-horse:0186"
+   ],
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
+     ],
+     "printed": "a share of the 44 guns that Horse Artillery prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. RECONSTRUCTED, not documented: the printed total of 44 guns of Horse Artillery is drawn by its batteries: the 1 printed figures (us-cav-art-2usa 6) are kept and the 38 guns left over are shared evenly among the 7 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 6 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (6) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) us-art-reserve-horse:0186 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PRESCENE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    },
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 44 guns of Horse Artillery is drawn by its batteries: the 1 printed figures (us-cav-art-2usa 6) are kept and the 38 guns left over are shared evenly among the 7 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 6 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "us-cav-art-2usa",
+   "history_name": "2nd US A",
+   "total": 6,
+   "range": [
+    6,
+    6
+   ],
+   "guns": [
+    {
+     "count": 6,
+     "type_id": "3inch_ordnance_rifle",
+     "printed_type": "six 3-inch rifles"
+    }
+   ],
+   "type_open": false,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "six 3-inch",
+   "tier": "inferred",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "us-art-reserve-horse:0185"
+   ],
+   "weak_source": false,
+   "dates": {
+    "1863-07-01": [
+     6,
+     6
+    ]
+   },
+   "source_keys": [
+    "OR27-1"
+   ],
+   "evidence_ids": [
+    "us-art-reserve-horse:0185"
+   ],
+   "composition": [
+    {
+     "count": 6,
      "type_id": null,
      "type_candidates": [
       "3inch_ordnance_rifle",
       "3inch_navy_rifle"
      ],
-     "printed": "44 3-inch guns"
+     "printed": "six 3-inch"
     }
    ],
-   "basis": "RECONSTRUCTED, not documented: the printed total of 44 guns is drawn at the formation; its division among 8 batteries is stated beside it, not drawn: the table prints one total for the Horse Artillery (\"44 3-inch guns\") and the roster holds no battery under it; the eight batteries are those the kit names for it (the batteries of the formation's strength reconstruction, EG-RECON-STR-1) (rule RQ-GUN-FORMATION, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (44) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) us-art-reserve-horse:0186 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "basis": "INFERRED, not documented: in the verified battery table: one count (6) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) us-art-reserve-horse:0185 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen"
+  },
+  {
+   "history": "us-cav-art-2usbl",
+   "history_name": "2nd US B & L",
+   "total": 6,
+   "range": [
+    6,
+    6
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "a share of the 44 guns that Horse Artillery prints once for the formation",
+   "tier": "plausible-procedural",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "us-art-reserve-horse:0186"
+   ],
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     6,
+     6
+    ]
+   },
+   "source_keys": [
+    "OR27-1"
+   ],
+   "evidence_ids": [
+    "us-art-reserve-horse:0186"
+   ],
+   "composition": [
+    {
+     "count": 6,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
+     ],
+     "printed": "a share of the 44 guns that Horse Artillery prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: the printed total of 44 guns of Horse Artillery is drawn by its batteries: the 1 printed figures (us-cav-art-2usa 6) are kept and the 38 guns left over are shared evenly among the 7 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 6 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (6) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) us-art-reserve-horse:0186 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 44 guns of Horse Artillery is drawn by its batteries: the 1 printed figures (us-cav-art-2usa 6) are kept and the 38 guns left over are shared evenly among the 7 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 6 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "us-cav-art-2usm",
+   "history_name": "2nd US M",
+   "total": 5,
+   "range": [
+    5,
+    5
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "a share of the 44 guns that Horse Artillery prints once for the formation",
+   "tier": "plausible-procedural",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "us-art-reserve-horse:0186"
+   ],
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     5,
+     5
+    ]
+   },
+   "source_keys": [
+    "OR27-1"
+   ],
+   "evidence_ids": [
+    "us-art-reserve-horse:0186"
+   ],
+   "composition": [
+    {
+     "count": 5,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
+     ],
+     "printed": "a share of the 44 guns that Horse Artillery prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. RECONSTRUCTED, not documented: the printed total of 44 guns of Horse Artillery is drawn by its batteries: the 1 printed figures (us-cav-art-2usa 6) are kept and the 38 guns left over are shared evenly among the 7 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 5 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (5) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) us-art-reserve-horse:0186 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
    "reconstructions": [
     {
      "id": "EG-RECON-Q14-2",
-     "rule": "RQ-GUN-FORMATION",
+     "rule": "RQ-GUN-PRESCENE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    },
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
      "tier": "plausible-procedural",
-     "statement": "RECONSTRUCTED, not documented: the printed total of 44 guns is drawn at the formation; its division among 8 batteries is stated beside it, not drawn: the table prints one total for the Horse Artillery (\"44 3-inch guns\") and the roster holds no battery under it; the eight batteries are those the kit names for it (the batteries of the formation's strength reconstruction, EG-RECON-STR-1) (rule RQ-GUN-FORMATION, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
-     "total": 44,
-     "split_by_battery": [
-      {
-       "kit_id": "US.ART.1st_US_E_G",
-       "guns": 6
-      },
-      {
-       "kit_id": "US.ART.1st_US_K",
-       "guns": 6
-      },
-      {
-       "kit_id": "US.ART.2nd_US_A",
-       "guns": 6
-      },
-      {
-       "kit_id": "US.ART.2nd_US_B_L",
-       "guns": 6
-      },
-      {
-       "kit_id": "US.ART.2nd_US_M",
-       "guns": 5
-      },
-      {
-       "kit_id": "US.ART.4th_US_E",
-       "guns": 5
-      },
-      {
-       "kit_id": "US.ART.6th_NY",
-       "guns": 5
-      },
-      {
-       "kit_id": "US.ART.9th_Mich",
-       "guns": 5
-      }
+     "statement": "RECONSTRUCTED, not documented: the printed total of 44 guns of Horse Artillery is drawn by its batteries: the 1 printed figures (us-cav-art-2usa 6) are kept and the 38 guns left over are shared evenly among the 7 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 5 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "us-cav-art-4use",
+   "history_name": "4th US E",
+   "total": 5,
+   "range": [
+    5,
+    5
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "a share of the 44 guns that Horse Artillery prints once for the formation",
+   "tier": "plausible-procedural",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "us-art-reserve-horse:0186"
+   ],
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     5,
+     5
+    ]
+   },
+   "source_keys": [
+    "OR27-1"
+   ],
+   "evidence_ids": [
+    "us-art-reserve-horse:0186"
+   ],
+   "composition": [
+    {
+     "count": 5,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
      ],
-     "split_rule": "even, the remainder to the first (order of the kit ids)"
+     "printed": "a share of the 44 guns that Horse Artillery prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: the printed total of 44 guns of Horse Artillery is drawn by its batteries: the 1 printed figures (us-cav-art-2usa 6) are kept and the 38 guns left over are shared evenly among the 7 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 5 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (5) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) us-art-reserve-horse:0186 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 44 guns of Horse Artillery is drawn by its batteries: the 1 printed figures (us-cav-art-2usa 6) are kept and the 38 guns left over are shared evenly among the 7 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 5 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "us-cav-art-6ny",
+   "history_name": "6th NY",
+   "total": 5,
+   "range": [
+    5,
+    5
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "a share of the 44 guns that Horse Artillery prints once for the formation",
+   "tier": "plausible-procedural",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "us-art-reserve-horse:0186"
+   ],
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     5,
+     5
+    ]
+   },
+   "source_keys": [
+    "OR27-1"
+   ],
+   "evidence_ids": [
+    "us-art-reserve-horse:0186"
+   ],
+   "conflict_alternatives": {
+    "default": null,
+    "selectable": true,
+    "agree_on_count": true,
+    "alternatives": [
+     {
+      "id": "A",
+      "as_of": "1863-06-09",
+      "state": "lost",
+      "total": 3,
+      "scope": "battery",
+      "tier": "inferred",
+      "printed": "Three 3-inch rifled guns",
+      "evidence_ids": [
+       "us-art-reserve-horse:0263"
+      ]
+     },
+     {
+      "id": "B",
+      "as_of": "1863-06-09",
+      "state": "lost",
+      "total": 2,
+      "scope": "battery",
+      "tier": "documented",
+      "printed": "two guns of the Sixth New York Battery",
+      "evidence_ids": [
+       "us-art-reserve-horse:0264"
+      ]
+     }
+    ]
+   },
+   "composition": [
+    {
+     "count": 5,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
+     ],
+     "printed": "a share of the 44 guns that Horse Artillery prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. RECONSTRUCTED, not documented: the printed total of 44 guns of Horse Artillery is drawn by its batteries: the 1 printed figures (us-cav-art-2usa 6) are kept and the 38 guns left over are shared evenly among the 7 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 5 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (5) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them); the sources conflict on the wording of the figure (A, B) but every alternative states this count. The figure is the one the report prints; the evidence line(s) us-art-reserve-horse:0186 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-Q14-2",
+     "rule": "RQ-GUN-PRESCENE",
+     "tier": "inferred",
+     "statement": "RECONSTRUCTED, not documented: a figure dated before the first day of the scene (1863-06-26) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared (rule RQ-GUN-PRESCENE, register EG-RECON-Q14-2). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    },
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 44 guns of Horse Artillery is drawn by its batteries: the 1 printed figures (us-cav-art-2usa 6) are kept and the 38 guns left over are shared evenly among the 7 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 5 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
+    }
+   ]
+  },
+  {
+   "history": "us-cav-art-9mi",
+   "history_name": "9th Mich.",
+   "total": 5,
+   "range": [
+    5,
+    5
+   ],
+   "guns": [],
+   "type_open": true,
+   "type_candidates": [
+    "3inch_navy_rifle",
+    "3inch_ordnance_rifle"
+   ],
+   "guns_printed": "a share of the 44 guns that Horse Artillery prints once for the formation",
+   "tier": "plausible-procedural",
+   "count_tier": "inferred",
+   "inferred_lines": [
+    "us-art-reserve-horse:0186"
+   ],
+   "weak_source": false,
+   "dates": {
+    "undated": [
+     5,
+     5
+    ]
+   },
+   "source_keys": [
+    "OR27-1"
+   ],
+   "evidence_ids": [
+    "us-art-reserve-horse:0186"
+   ],
+   "composition": [
+    {
+     "count": 5,
+     "type_id": null,
+     "type_candidates": [
+      "3inch_navy_rifle",
+      "3inch_ordnance_rifle"
+     ],
+     "printed": "a share of the 44 guns that Horse Artillery prints once for the formation"
+    }
+   ],
+   "basis": "RECONSTRUCTED, not documented: the printed total of 44 guns of Horse Artillery is drawn by its batteries: the 1 printed figures (us-cav-art-2usa 6) are kept and the 38 guns left over are shared evenly among the 7 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 5 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units. INFERRED, not documented: in the verified battery table: one count (5) lies inside the figures of all 1 date(s) in the states present (the guns engaged, at least 0, are a part of them). The figure is the one the report prints; the evidence line(s) us-art-reserve-horse:0186 are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 44 guns of Horse Artillery is drawn by its batteries: the 1 printed figures (us-cav-art-2usa 6) are kept and the 38 guns left over are shared evenly among the 7 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 5 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units."
     }
    ]
   }
  ],
  "guns_by_date": {
-  "rows": 35,
+  "rows": 36,
   "basis": "kit/guns_by_date.json (DEC-DELEG-K K7)",
   "scheduled": [
    {
-    "id": "cs-2c-res-art-nelson",
-    "name": "Nelson's battalion",
+    "id": "cs-1c-mclaws-cabell-1richmondhowitzers",
+    "name": "1st Richmond Howitzers",
     "steps": [
      [
-      30,
-      13
+      32,
+      4
      ]
     ],
     "transitions": 0,
     "per_date": false
    },
    {
-    "id": "cs-3c-heth-garnett",
-    "name": "Garnett's battalion",
+    "id": "cs-3c-heth-garnett-donaldsonville",
+    "name": "Donaldsonville battery",
     "steps": [
      [
-      31,
-      15
-     ],
-     [
-      33,
-      11
+      30,
+      6
      ]
     ],
-    "transitions": 0,
-    "per_date": true
+    "transitions": 1,
+    "per_date": false
    },
    {
     "id": "us-11c-art-13ny",
@@ -5547,28 +7518,34 @@
   ],
   "single_count": [
    {
-    "id": "cs-2c-early-jones",
-    "name": "Jones's battalion",
-    "count": 16,
-    "reason": "kit/guns_by_date.json lists the battery, but its present figures agree on one count (16) once the guns engaged are read as a part of the guns present (the day-level schedule has no dated present figure: no dated figure in the states present): it is drawn with that count for the whole battle, no schedule is needed"
+    "id": "cs-3c-heth-garnett-huger",
+    "name": "Huger battery",
+    "count": 3,
+    "reason": "kit/guns_by_date.json lists the battery, but its present figures agree on one count (3) once the guns engaged are read as a part of the guns present (the day-level schedule has no dated present figure: no dated figure in the states present): it is drawn with that count for the whole battle, no schedule is needed"
    },
    {
-    "id": "cs-2c-res-art-1vaartbn",
-    "name": "1st VA Artillery Bn",
-    "count": 20,
-    "reason": "kit/guns_by_date.json lists the battery, but its present figures agree on one count (20) once the guns engaged are read as a part of the guns present (the day-level schedule has no dated present figure: no dated figure in the states present): it is drawn with that count for the whole battle, no schedule is needed"
+    "id": "cs-3c-heth-garnett-lewis",
+    "name": "Lewis battery",
+    "count": 3,
+    "reason": "kit/guns_by_date.json lists the battery, but its present figures agree on one count (3) once the guns engaged are read as a part of the guns present (the day-level schedule has no dated present figure: no dated figure in the states present): it is drawn with that count for the whole battle, no schedule is needed"
    },
    {
-    "id": "cs-2c-rodes-carter",
-    "name": "Carter's battalion",
-    "count": 16,
-    "reason": "kit/guns_by_date.json lists the battery, but its present figures agree on one count (16) once the guns engaged are read as a part of the guns present (the day-level schedule has no dated present figure: no dated figure in the states present): it is drawn with that count for the whole battle, no schedule is needed"
+    "id": "cs-3c-res-art-mcintosh-2rockbridge",
+    "name": "2nd Rockbridge battery",
+    "count": 5,
+    "reason": "kit/guns_by_date.json lists the battery, but its present figures agree on one count (5) once the guns engaged are read as a part of the guns present (the day-level schedule has no dated present figure: no dated figure in the states present): it is drawn with that count for the whole battle, no schedule is needed"
    },
    {
-    "id": "cs-3c-res-art-pegram",
-    "name": "Pegram's battalion",
-    "count": 18,
-    "reason": "kit/guns_by_date.json lists the battery, but its present figures agree on one count (18) once the guns engaged are read as a part of the guns present (the day-level schedule has no dated present figure: no dated figure in the states present): it is drawn with that count for the whole battle, no schedule is needed"
+    "id": "cs-3c-res-art-pegram-peedeesc",
+    "name": "Pee Dee battery",
+    "count": 3,
+    "reason": "kit/guns_by_date.json lists the battery, but its present figures agree on one count (3) once the guns engaged are read as a part of the guns present (the day-level schedule has no dated present figure: no dated figure in the states present): it is drawn with that count for the whole battle, no schedule is needed"
+   },
+   {
+    "id": "cs-3c-res-art-pegram-purcell",
+    "name": "Purcell battery",
+    "count": 3,
+    "reason": "kit/guns_by_date.json lists the battery, but its present figures agree on one count (3) once the guns engaged are read as a part of the guns present (the day-level schedule has no dated present figure: no dated figure in the states present): it is drawn with that count for the whole battle, no schedule is needed"
    }
   ],
   "alternatives": [
@@ -5815,6 +7792,42 @@
       ]
      }
     ]
+   },
+   {
+    "id": "us-cav-art-6ny",
+    "name": "6th NY",
+    "default": null,
+    "selectable": true,
+    "agree_on_count": true,
+    "firing_totals": [
+     5
+    ],
+    "alternatives": [
+     {
+      "id": "A",
+      "as_of": "1863-06-09",
+      "state": "lost",
+      "total": 3,
+      "scope": "battery",
+      "tier": "inferred",
+      "printed": "Three 3-inch rifled guns",
+      "evidence_ids": [
+       "us-art-reserve-horse:0263"
+      ]
+     },
+     {
+      "id": "B",
+      "as_of": "1863-06-09",
+      "state": "lost",
+      "total": 2,
+      "scope": "battery",
+      "tier": "documented",
+      "printed": "two guns of the Sixth New York Battery",
+      "evidence_ids": [
+       "us-art-reserve-horse:0264"
+      ]
+     }
+    ]
    }
   ],
   "unscheduled": [
@@ -5823,28 +7836,28 @@
     "reason": "a formation or battery of the roster that the layer does not draw guns for (not a leaf battery)"
    },
    {
-    "id": "CS.ART.1st_Richmond_Howitzers",
-    "reason": "not a unit of the roster (history/units.json): the verified table holds the row but the order of battle has no such battery"
+    "id": "cs-2c-early-jones",
+    "reason": "a formation or battery of the roster that the layer does not draw guns for (not a leaf battery)"
    },
    {
-    "id": "CS.ART.2nd_Rockbridge",
-    "reason": "not a unit of the roster (history/units.json): the verified table holds the row but the order of battle has no such battery"
+    "id": "cs-2c-res-art-1vaartbn",
+    "reason": "a formation or battery of the roster that the layer does not draw guns for (not a leaf battery)"
    },
    {
-    "id": "CS.ART.Donaldsonville",
-    "reason": "not a unit of the roster (history/units.json): the verified table holds the row but the order of battle has no such battery"
+    "id": "cs-2c-res-art-nelson",
+    "reason": "a formation or battery of the roster that the layer does not draw guns for (not a leaf battery)"
    },
    {
-    "id": "CS.ART.Huger",
-    "reason": "not a unit of the roster (history/units.json): the verified table holds the row but the order of battle has no such battery"
+    "id": "cs-2c-rodes-carter",
+    "reason": "a formation or battery of the roster that the layer does not draw guns for (not a leaf battery)"
    },
    {
-    "id": "CS.ART.Lewis",
-    "reason": "not a unit of the roster (history/units.json): the verified table holds the row but the order of battle has no such battery"
+    "id": "cs-3c-heth-garnett",
+    "reason": "a formation or battery of the roster that the layer does not draw guns for (not a leaf battery)"
    },
    {
-    "id": "CS.ART.Pee_Dee",
-    "reason": "not a unit of the roster (history/units.json): the verified table holds the row but the order of battle has no such battery"
+    "id": "cs-3c-res-art-pegram",
+    "reason": "a formation or battery of the roster that the layer does not draw guns for (not a leaf battery)"
    },
    {
     "id": "us-11c-art-4usg",
@@ -5863,8 +7876,8 @@
     "reason": "the sources conflict on the count (alternatives state 4 or 6): every alternative is carried, selectable, with no default (the layer draws no guns until one is selected)"
    },
    {
-    "id": "US.ART.6th_NY",
-    "reason": "not a unit of the roster (history/units.json): the verified table holds the row but the order of battle has no such battery"
+    "id": "us-cav-art-6ny",
+    "reason": "a formation or battery of the roster that the layer does not draw guns for (not a leaf battery)"
    }
   ]
  },

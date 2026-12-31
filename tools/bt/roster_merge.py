@@ -80,6 +80,38 @@ def build():
         rows.append({'id': rid, 'army': army, 'level': lk['level'], 'arm': lk['arm'], 'parent': lk['parent'], 'name_printed': lk['kit_name'], 'name': lk['kit_name'], 'commanders_printed': [], 'status': lk['status'],
                      'source': 'UNDRAWN-ROSTER', 'flags': ['roster_addition'] + (['reconstructed_roster_unit'] if lk.get('reconstruction') else []), 'notes': notes, 'tier': tier, 'kit': sorted({x['kit'] for x in links if x['roster'] == rid}),
                      'group': g, 'claims': lk['claims']})
+    # DEC-RECON-ROSTER-2: `added` = unit records of action add that are no kit record; the roster carries each with a row of the verified table that is a MARKED RECONSTRUCTION (tools/bt/kit_verified.py reads the flag `reconstructed_roster_row`)
+    doc_links = json.load(open(os.path.join(UND, 'kit-links.json'), encoding='utf-8'))
+    for ad in sorted(doc_links.get('added', []), key=lambda x: x['roster']):
+        rid, g = ad['roster'], ad['group']
+        if rid in seen:
+            problems.append('%s: an added unit is also a link' % rid)
+            continue
+        seen.add(rid)
+        if g not in cache:
+            cache[g] = {r['claim_id']: r for r in load_rows(g)}
+        recs = [cache[g].get(c) for c in ad['claims']]
+        us = [r for r in recs if r] and [r for r in recs if r and r['kind'] == 'unit' and r['unit_id'] == rid and r['unit']['action'] == 'add']
+        if len(us) != 1 or not all(recs):
+            problems.append('%s: %d unit records of action add among its claims' % (rid, len(us)))
+            continue
+        r = us[0]
+        u = r['unit']
+        if r['tier'] not in TIERS_OK:
+            problems.append('%s: tier %s' % (rid, r['tier']))
+        for k_a, k_b in (('parent', 'parent'), ('name', 'roster_name'), ('level', 'level'), ('arm', 'arm')):
+            if u[k_a] != ad[k_b]:
+                problems.append('%s: %s %r in the record, %r in the entry' % (rid, k_a, u[k_a], ad[k_b]))
+        if u.get('status', 'on_field') != ad['status'] or ad['status'] not in STATUS_OK:
+            problems.append('%s: status' % rid)
+        cite = (r.get('source') or {}).get('cite')
+        notes = ['added by the roster merge (DEC-RECON-ROSTER-2) from %s of history/undrawn/%s.jsonl, tier %s: %s' % (', '.join(ad['claims']), g, r['tier'], r['statement'])]
+        if cite:
+            notes.append('source: ' + cite)
+        notes.append('designation in the unit record: %s' % ad['roster_name'])
+        notes.append('no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register %s): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress' % ad['register'])
+        rows.append({'id': rid, 'army': 'CS' if rid.startswith('cs-') else 'US', 'level': ad['level'], 'arm': ad['arm'], 'parent': ad['parent'], 'name_printed': ad['roster_name'], 'name': ad['roster_name'], 'commanders_printed': [], 'status': ad['status'],
+                     'source': 'UNDRAWN-ROSTER', 'flags': ['roster_addition', 'reconstructed_roster_row'], 'notes': notes, 'tier': r['tier'], 'kit': [], 'group': g, 'claims': ad['claims']})
     if problems:
         sys.stderr.write('roster_merge: %d problem(s):\n  %s\n' % (len(problems), '\n  '.join(problems)))
         raise SystemExit(1)

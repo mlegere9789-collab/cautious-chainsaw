@@ -1846,7 +1846,10 @@
   {
    "id": "GW-WASH-3JUL-signal-1pm",
    "units": [
-    "cs-1c-res-art-washington"
+    "cs-1c-res-art-washington-1co",
+    "cs-1c-res-art-washington-2co",
+    "cs-1c-res-art-washington-3co",
+    "cs-1c-res-art-washington-4co"
    ],
    "day": 3,
    "from_min": 46860,
@@ -1863,7 +1866,7 @@
    "end_tier": "plausible-procedural",
    "start_basis": "printed: \"Between 1 and 2 p. m. you ordered me to give the signal for opening along the entire line\": the printed RANGE; its earlier end (1 p. m.)",
    "end_basis": "LOWER BOUND (E4): \"About thirty minutes after the signal guns had been fired, our infantry moved forward\": the battalion was still firing then; the fire ran on (the advance, the guns that ran out of ammunition)",
-   "partial": "Eshleman prints eight Napoleons and two 12-pounder howitzers, the howitzers \"held in reserve\": eight of ten pieces opened at the signal",
+   "partial": null,
    "conflict": "CF-GUN-WASH-3JUL",
    "alt": "one_pm",
    "ocr_note": null,
@@ -1893,20 +1896,24 @@
      "part": 2
     }
    ],
-   "note": "Washington Artillery Battalion (Eshleman), the signal guns of the cannonade of 3 July. Played for the eight Napoleons the report names (DEC-CIN16-VISUAL-14); the two howitzers held in reserve do not serve.",
+   "note": "Washington Artillery Battalion (Eshleman), the signal guns of the cannonade of 3 July. Played for the eight Napoleons the report names (DEC-CIN16-VISUAL-14); the two howitzers held in reserve do not serve. Re-keyed by battery (DEC-RECON-ROSTER-2): the report states this for the battalion (cs-1c-res-art-washington); its batteries are the roster's own children of it and each plays the window.",
    "play_pieces": {
-    "select": "type",
-    "type_id": "napoleon_12pdr_m1857",
-    "count": 8,
-    "of": 10,
-    "tier": "documented",
-    "basis": "Eshleman prints \"eight Napoleon guns and two 12-pounder howitzers\" and the two howitzers \"were held in reserve\": the pieces of the Napoleon type serve, the howitzers do not (the report names the type, not the position of each piece in the line)"
-   }
+    "select": "all_present",
+    "tier": "plausible-procedural",
+    "basis": "Eshleman prints eight Napoleons and two 12-pounder howitzers, the howitzers \"held in reserve\", so eight of the battalion's ten pieces served. The roster now holds the four companies as units, and the engaged figures of the table for them are 1, 2, 3 and 2 guns (eight): the pieces the layer shows present for the four companies are the eight that served, and the two howitzers are drawn by no company. That the eight figures of the companies are the eight Napoleons is an inference, not a printed statement"
+   },
+   "rekeyed_from": [
+    "cs-1c-res-art-washington"
+   ],
+   "rekeyed_partial": "Eshleman prints eight Napoleons and two 12-pounder howitzers, the howitzers \"held in reserve\": eight of ten pieces opened at the signal"
   },
   {
    "id": "GW-WASH-3JUL-signal-2pm",
    "units": [
-    "cs-1c-res-art-washington"
+    "cs-1c-res-art-washington-1co",
+    "cs-1c-res-art-washington-2co",
+    "cs-1c-res-art-washington-3co",
+    "cs-1c-res-art-washington-4co"
    ],
    "day": 3,
    "from_min": 46920,
@@ -1923,7 +1930,7 @@
    "end_tier": "plausible-procedural",
    "start_basis": "printed: \"Between 1 and 2 p. m. ...\": the printed RANGE; its later end (2 p. m.)",
    "end_basis": "LOWER BOUND (E4): thirty minutes after the signal the infantry moved forward",
-   "partial": "Eight of ten pieces (the two howitzers were held in reserve)",
+   "partial": null,
    "conflict": "CF-GUN-WASH-3JUL",
    "alt": "two_pm",
    "ocr_note": null,
@@ -1953,20 +1960,24 @@
      "part": 2
     }
    ],
-   "note": "The other end of the printed range. Played for the eight Napoleons the report names (DEC-CIN16-VISUAL-14).",
+   "note": "The other end of the printed range. Played for the eight Napoleons the report names (DEC-CIN16-VISUAL-14). Re-keyed by battery (DEC-RECON-ROSTER-2): the report states this for the battalion (cs-1c-res-art-washington); its batteries are the roster's own children of it and each plays the window.",
    "play_pieces": {
-    "select": "type",
-    "type_id": "napoleon_12pdr_m1857",
-    "count": 8,
-    "of": 10,
-    "tier": "documented",
-    "basis": "Eshleman prints \"eight Napoleon guns and two 12-pounder howitzers\" and the two howitzers \"were held in reserve\": the pieces of the Napoleon type serve, the howitzers do not (the report names the type, not the position of each piece in the line)"
-   }
+    "select": "all_present",
+    "tier": "plausible-procedural",
+    "basis": "Eshleman prints eight Napoleons and two 12-pounder howitzers, the howitzers \"held in reserve\", so eight of the battalion's ten pieces served. The roster now holds the four companies as units, and the engaged figures of the table for them are 1, 2, 3 and 2 guns (eight): the pieces the layer shows present for the four companies are the eight that served, and the two howitzers are drawn by no company. That the eight figures of the companies are the eight Napoleons is an inference, not a printed statement"
+   },
+   "rekeyed_from": [
+    "cs-1c-res-art-washington"
+   ],
+   "rekeyed_partial": "Eight of ten pieces (the two howitzers were held in reserve)"
   },
   {
    "id": "GW-ANDREWS-2JUL-1600-brown",
    "units": [
-    "cs-2c-johnson-andrews"
+    "cs-2c-johnson-andrews-1mdbattery",
+    "cs-2c-johnson-andrews-alleghany",
+    "cs-2c-johnson-andrews-chesapeake",
+    "cs-2c-johnson-andrews-lee"
    ],
    "day": 2,
    "from_min": 45600,
@@ -2025,12 +2036,18 @@
      "part": 2
     }
    ],
-   "note": "Andrews' battalion under Latimer (Benner's Hill). Most guns were withdrawn earlier; four were left (Andrews): the end is the last artillery fire."
+   "note": "Andrews' battalion under Latimer (Benner's Hill). Most guns were withdrawn earlier; four were left (Andrews): the end is the last artillery fire. Re-keyed by battery (DEC-RECON-ROSTER-2): the report states this for the battalion (cs-2c-johnson-andrews); its batteries are the roster's own children of it and each plays the window.",
+   "rekeyed_from": [
+    "cs-2c-johnson-andrews"
+   ]
   },
   {
    "id": "GW-ANDREWS-2JUL-1700-ewell",
    "units": [
-    "cs-2c-johnson-andrews"
+    "cs-2c-johnson-andrews-1mdbattery",
+    "cs-2c-johnson-andrews-alleghany",
+    "cs-2c-johnson-andrews-chesapeake",
+    "cs-2c-johnson-andrews-lee"
    ],
    "day": 2,
    "from_min": 45660,
@@ -2089,7 +2106,10 @@
      "part": 2
     }
    ],
-   "note": "Ewell (corps commander): about 5 p. m., an hour. Brown and Andrews print about 4 o'clock and until near night."
+   "note": "Ewell (corps commander): about 5 p. m., an hour. Brown and Andrews print about 4 o'clock and until near night. Re-keyed by battery (DEC-RECON-ROSTER-2): the report states this for the battalion (cs-2c-johnson-andrews); its batteries are the roster's own children of it and each plays the window.",
+   "rekeyed_from": [
+    "cs-2c-johnson-andrews"
+   ]
   },
   {
    "id": "GW-BATH-3JUL-signal-1pm",
@@ -2282,7 +2302,10 @@
   {
    "id": "GW-CABELL-3JUL-cannonade-1pm",
    "units": [
-    "cs-1c-mclaws-cabell"
+    "cs-1c-mclaws-cabell-1ncarta",
+    "cs-1c-mclaws-cabell-1richmondhowitzers",
+    "cs-1c-mclaws-cabell-pulaskiga",
+    "cs-1c-mclaws-cabell-troupga"
    ],
    "day": 3,
    "from_min": 46860,
@@ -2341,17 +2364,23 @@
      "part": 2
     }
    ],
-   "note": "Cabell's battalion (the layer draws 15 pieces, the types of the table open): the report names Carlton's battery and a section of McCarthy's (two Napoleons) in the line opposite the cemetery and the sections of Payne, Anderson and Furlong on the advanced line; it does not say which pieces fire at which minute. The layer plays its present pieces (stand-in selection, plausible-procedural). The placement clause of 2 July (AC-24, serve_guns from 16:00 with no end) no longer decides for this battalion: its windows decide (K9).",
+   "note": "Cabell's battalion (the layer draws 15 pieces, the types of the table open): the report names Carlton's battery and a section of McCarthy's (two Napoleons) in the line opposite the cemetery and the sections of Payne, Anderson and Furlong on the advanced line; it does not say which pieces fire at which minute. The layer plays its present pieces (stand-in selection, plausible-procedural). The placement clause of 2 July (AC-24, serve_guns from 16:00 with no end) no longer decides for this battalion: its windows decide (K9). Re-keyed by battery (DEC-RECON-ROSTER-2): the report states this for the battalion (cs-1c-mclaws-cabell); its batteries are the roster's own children of it and each plays the window.",
    "play_pieces": {
     "select": "all_present",
     "tier": "plausible-procedural",
     "basis": "Cabell names the batteries in action and the clock, not each piece (his battalion's pieces are drawn undated, types open): every piece the layer shows present serves; no piece is chosen."
-   }
+   },
+   "rekeyed_from": [
+    "cs-1c-mclaws-cabell"
+   ]
   },
   {
    "id": "GW-CABELL-3JUL-cannonade-2pm",
    "units": [
-    "cs-1c-mclaws-cabell"
+    "cs-1c-mclaws-cabell-1ncarta",
+    "cs-1c-mclaws-cabell-1richmondhowitzers",
+    "cs-1c-mclaws-cabell-pulaskiga",
+    "cs-1c-mclaws-cabell-troupga"
    ],
    "day": 3,
    "from_min": 46920,
@@ -2446,17 +2475,23 @@
      "part": 2
     }
    ],
-   "note": "Cabell's battalion (the layer draws 15 pieces, the types of the table open): the report names Carlton's battery and a section of McCarthy's (two Napoleons) in the line opposite the cemetery and the sections of Payne, Anderson and Furlong on the advanced line; it does not say which pieces fire at which minute. The layer plays its present pieces (stand-in selection, plausible-procedural). The placement clause of 2 July (AC-24, serve_guns from 16:00 with no end) no longer decides for this battalion: its windows decide (K9).",
+   "note": "Cabell's battalion (the layer draws 15 pieces, the types of the table open): the report names Carlton's battery and a section of McCarthy's (two Napoleons) in the line opposite the cemetery and the sections of Payne, Anderson and Furlong on the advanced line; it does not say which pieces fire at which minute. The layer plays its present pieces (stand-in selection, plausible-procedural). The placement clause of 2 July (AC-24, serve_guns from 16:00 with no end) no longer decides for this battalion: its windows decide (K9). Re-keyed by battery (DEC-RECON-ROSTER-2): the report states this for the battalion (cs-1c-mclaws-cabell); its batteries are the roster's own children of it and each plays the window.",
    "play_pieces": {
     "select": "all_present",
     "tier": "plausible-procedural",
     "basis": "Cabell names the batteries in action and the clock, not each piece (his battalion's pieces are drawn undated, types open): every piece the layer shows present serves; no piece is chosen."
-   }
+   },
+   "rekeyed_from": [
+    "cs-1c-mclaws-cabell"
+   ]
   },
   {
    "id": "GW-McINTOSH-3JUL-cannonade-1pm",
    "units": [
-    "cs-3c-res-art-mcintosh"
+    "cs-3c-res-art-mcintosh-2rockbridge",
+    "cs-3c-res-art-mcintosh-danville",
+    "cs-3c-res-art-mcintosh-hardawayal",
+    "cs-3c-res-art-mcintosh-johnson"
    ],
    "day": 3,
    "from_min": 46860,
@@ -2527,17 +2562,23 @@
      "part": 2
     }
    ],
-   "note": "McIntosh's battalion (15 pieces): his own report prints \"Previous to the charge of our men, a general fire of artillery commenced on the right, and extended along the left\" and no clock; Walker prints the clock for the battalions he names. The layer plays its present pieces.",
+   "note": "McIntosh's battalion (15 pieces): his own report prints \"Previous to the charge of our men, a general fire of artillery commenced on the right, and extended along the left\" and no clock; Walker prints the clock for the battalions he names. The layer plays its present pieces. Re-keyed by battery (DEC-RECON-ROSTER-2): the report states this for the battalion (cs-3c-res-art-mcintosh); its batteries are the roster's own children of it and each plays the window.",
    "play_pieces": {
     "select": "all_present",
     "tier": "plausible-procedural",
     "basis": "Walker and McIntosh name the battalion and the time, not each piece: every piece the layer shows present serves; no piece is chosen."
-   }
+   },
+   "rekeyed_from": [
+    "cs-3c-res-art-mcintosh"
+   ]
   },
   {
    "id": "GW-McINTOSH-3JUL-cannonade-2pm",
    "units": [
-    "cs-3c-res-art-mcintosh"
+    "cs-3c-res-art-mcintosh-2rockbridge",
+    "cs-3c-res-art-mcintosh-danville",
+    "cs-3c-res-art-mcintosh-hardawayal",
+    "cs-3c-res-art-mcintosh-johnson"
    ],
    "day": 3,
    "from_min": 46920,
@@ -2644,12 +2685,15 @@
      "part": 2
     }
    ],
-   "note": "McIntosh's battalion (15 pieces): his own report prints \"Previous to the charge of our men, a general fire of artillery commenced on the right, and extended along the left\" and no clock; Walker prints the clock for the battalions he names. The layer plays its present pieces.",
+   "note": "McIntosh's battalion (15 pieces): his own report prints \"Previous to the charge of our men, a general fire of artillery commenced on the right, and extended along the left\" and no clock; Walker prints the clock for the battalions he names. The layer plays its present pieces. Re-keyed by battery (DEC-RECON-ROSTER-2): the report states this for the battalion (cs-3c-res-art-mcintosh); its batteries are the roster's own children of it and each plays the window.",
    "play_pieces": {
     "select": "all_present",
     "tier": "plausible-procedural",
     "basis": "Walker and McIntosh name the battalion and the time, not each piece: every piece the layer shows present serves; no piece is chosen."
-   }
+   },
+   "rekeyed_from": [
+    "cs-3c-res-art-mcintosh"
+   ]
   },
   {
    "id": "GW-CUTTS-3JUL-cannonade-1pm",
@@ -5590,10 +5634,10 @@
    "sources": []
   },
   {
-   "unit": "cs-2c-rodes-carter",
-   "guns": 16,
+   "unit": "cs-2c-rodes-carter-jeffdavisal",
+   "guns": 4,
    "kind": "no_clock",
-   "why": "Carter: \"On Friday, July 3, ten rifled guns were posted on the high ridge on the right and left of the railroad cut, and their fires directed on the batteries planted on the Cemetery Hill ... to divert the fire of the enemy's guns from Hill's and Pickett's troops in their charge\"; Brown (R468): \"On the 3d, the First Virginia Artillery and a portion of Carter's and Nelson's battalions engaged the enemy's batteries, in order to divert their fire from our infantry advancing from the right\": the fire is tied to the charge, with no clock; ten of sixteen pieces would be the number printed, nothing else.",
+   "why": "Carter: \"On Friday, July 3, ten rifled guns were posted on the high ridge on the right and left of the railroad cut, and their fires directed on the batteries planted on the Cemetery Hill ... to divert the fire of the enemy's guns from Hill's and Pickett's troops in their charge\"; Brown (R468): \"On the 3d, the First Virginia Artillery and a portion of Carter's and Nelson's battalions engaged the enemy's batteries, in order to divert their fire from our infantry advancing from the right\": the fire is tied to the charge, with no clock; ten of sixteen pieces would be the number printed, nothing else. (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-2c-rodes-carter.)",
    "reports_read": [
     "OR27-2-R531",
     "OR27-2-R468",
@@ -5624,13 +5668,128 @@
      ],
      "part": 2
     }
-   ]
+   ],
+   "rekeyed_from": "cs-2c-rodes-carter"
   },
   {
-   "unit": "cs-1c-pickett-dearing",
-   "guns": null,
-   "kind": "no_guns_drawn",
-   "why": "Dearing: \"When the signal guns were fired, I at once brought my battalion in battery to the front, and commenced firing slowly and deliberately\": a start (the signal: 13:00 or 14:00 by the alternatives), and \"I had sent back my caissons an hour and a half before for a fresh supply\": the end has no clock. The layer draws no guns for the battalion (the count of the verified table is an inferred line, DEC-DELEG-K K7): there is nothing to play.",
+   "unit": "cs-2c-rodes-carter-kingwilliam",
+   "guns": 4,
+   "kind": "no_clock",
+   "why": "Carter: \"On Friday, July 3, ten rifled guns were posted on the high ridge on the right and left of the railroad cut, and their fires directed on the batteries planted on the Cemetery Hill ... to divert the fire of the enemy's guns from Hill's and Pickett's troops in their charge\"; Brown (R468): \"On the 3d, the First Virginia Artillery and a portion of Carter's and Nelson's battalions engaged the enemy's batteries, in order to divert their fire from our infantry advancing from the right\": the fire is tied to the charge, with no clock; ten of sixteen pieces would be the number printed, nothing else. (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-2c-rodes-carter.)",
+   "reports_read": [
+    "OR27-2-R531",
+    "OR27-2-R468",
+    "OR27-2-R532"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R531",
+     "author": "Lieut. Col. Thomas H. Carter, C. S. Artillery, commanding Artillery",
+     "printed_page": "603",
+     "quote": "On Friday, July 3, ten rifled guns were posted on the high ridge on the right and left of the railroad cut",
+     "role": "ten rifled guns, no clock",
+     "offset": [
+      2241434,
+      2241561
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R468",
+     "author": "Col. J. Thompson Brown, First Virginia Artillery, Chief of Artillery.",
+     "printed_page": "~456 (456-458)-~457 (456-458)",
+     "quote": "On the 3d, the First Virginia Artillery and a portion of Carter's and [William] Nelson's battalions engaged the enemy's batteries, in order to divert their fire from our infantry advancing from the right",
+     "role": "the fire is timed by the infantry's advance, no clock (Brown)",
+     "offset": [
+      1696863,
+      1697098
+     ],
+     "part": 2
+    }
+   ],
+   "rekeyed_from": "cs-2c-rodes-carter"
+  },
+  {
+   "unit": "cs-2c-rodes-carter-morris",
+   "guns": 4,
+   "kind": "no_clock",
+   "why": "Carter: \"On Friday, July 3, ten rifled guns were posted on the high ridge on the right and left of the railroad cut, and their fires directed on the batteries planted on the Cemetery Hill ... to divert the fire of the enemy's guns from Hill's and Pickett's troops in their charge\"; Brown (R468): \"On the 3d, the First Virginia Artillery and a portion of Carter's and Nelson's battalions engaged the enemy's batteries, in order to divert their fire from our infantry advancing from the right\": the fire is tied to the charge, with no clock; ten of sixteen pieces would be the number printed, nothing else. (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-2c-rodes-carter.)",
+   "reports_read": [
+    "OR27-2-R531",
+    "OR27-2-R468",
+    "OR27-2-R532"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R531",
+     "author": "Lieut. Col. Thomas H. Carter, C. S. Artillery, commanding Artillery",
+     "printed_page": "603",
+     "quote": "On Friday, July 3, ten rifled guns were posted on the high ridge on the right and left of the railroad cut",
+     "role": "ten rifled guns, no clock",
+     "offset": [
+      2241434,
+      2241561
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R468",
+     "author": "Col. J. Thompson Brown, First Virginia Artillery, Chief of Artillery.",
+     "printed_page": "~456 (456-458)-~457 (456-458)",
+     "quote": "On the 3d, the First Virginia Artillery and a portion of Carter's and [William] Nelson's battalions engaged the enemy's batteries, in order to divert their fire from our infantry advancing from the right",
+     "role": "the fire is timed by the infantry's advance, no clock (Brown)",
+     "offset": [
+      1696863,
+      1697098
+     ],
+     "part": 2
+    }
+   ],
+   "rekeyed_from": "cs-2c-rodes-carter"
+  },
+  {
+   "unit": "cs-2c-rodes-carter-orange",
+   "guns": 4,
+   "kind": "no_clock",
+   "why": "Carter: \"On Friday, July 3, ten rifled guns were posted on the high ridge on the right and left of the railroad cut, and their fires directed on the batteries planted on the Cemetery Hill ... to divert the fire of the enemy's guns from Hill's and Pickett's troops in their charge\"; Brown (R468): \"On the 3d, the First Virginia Artillery and a portion of Carter's and Nelson's battalions engaged the enemy's batteries, in order to divert their fire from our infantry advancing from the right\": the fire is tied to the charge, with no clock; ten of sixteen pieces would be the number printed, nothing else. (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-2c-rodes-carter.)",
+   "reports_read": [
+    "OR27-2-R531",
+    "OR27-2-R468",
+    "OR27-2-R532"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R531",
+     "author": "Lieut. Col. Thomas H. Carter, C. S. Artillery, commanding Artillery",
+     "printed_page": "603",
+     "quote": "On Friday, July 3, ten rifled guns were posted on the high ridge on the right and left of the railroad cut",
+     "role": "ten rifled guns, no clock",
+     "offset": [
+      2241434,
+      2241561
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R468",
+     "author": "Col. J. Thompson Brown, First Virginia Artillery, Chief of Artillery.",
+     "printed_page": "~456 (456-458)-~457 (456-458)",
+     "quote": "On the 3d, the First Virginia Artillery and a portion of Carter's and [William] Nelson's battalions engaged the enemy's batteries, in order to divert their fire from our infantry advancing from the right",
+     "role": "the fire is timed by the infantry's advance, no clock (Brown)",
+     "offset": [
+      1696863,
+      1697098
+     ],
+     "part": 2
+    }
+   ],
+   "rekeyed_from": "cs-2c-rodes-carter"
+  },
+  {
+   "unit": "cs-1c-pickett-dearing-blount",
+   "guns": 5,
+   "kind": "no_clock",
+   "why": "Dearing: \"When the signal guns were fired, I at once brought my battalion in battery to the front, and commenced firing slowly and deliberately\": a start (the signal: 13:00 or 14:00 by the alternatives), and \"I had sent back my caissons an hour and a half before for a fresh supply\": the end has no clock. The layer draws no guns for the battalion (the count of the verified table is an inferred line, DEC-DELEG-K K7): there is nothing to play. (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-1c-pickett-dearing.)",
    "reports_read": [
     "OR27-2-R442",
     "OR27-2-R466"
@@ -5660,13 +5819,125 @@
      ],
      "part": 2
     }
-   ]
+   ],
+   "rekeyed_from": "cs-1c-pickett-dearing"
   },
   {
-   "unit": "cs-1c-hood-henry",
-   "guns": null,
-   "kind": "no_guns_drawn",
-   "why": "Henry: \"July 3. - Engaged the enemy again in the same position with the whole battalion ... Expended about 1,500 rounds of ammunition\" (two days): no clock; Eshleman prints that one piece of Henry's battalion advanced with Miller. No guns drawn for the battalion (K7).",
+   "unit": "cs-1c-pickett-dearing-fauquier",
+   "guns": 5,
+   "kind": "no_clock",
+   "why": "Dearing: \"When the signal guns were fired, I at once brought my battalion in battery to the front, and commenced firing slowly and deliberately\": a start (the signal: 13:00 or 14:00 by the alternatives), and \"I had sent back my caissons an hour and a half before for a fresh supply\": the end has no clock. The layer draws no guns for the battalion (the count of the verified table is an inferred line, DEC-DELEG-K K7): there is nothing to play. (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-1c-pickett-dearing.)",
+   "reports_read": [
+    "OR27-2-R442",
+    "OR27-2-R466"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R442",
+     "author": "Maj. James Dearing, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "388",
+     "quote": "When the signal guns were fired, I at once brought my battalion in battery to the front, and commenced firing slowly and deliberately",
+     "role": "start: the signal",
+     "offset": [
+      1436992,
+      1437147
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R442",
+     "author": "Maj. James Dearing, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "389",
+     "quote": "I had sent back my caissons an hour and a half before for a fresh supply",
+     "role": "the ammunition ran out: no clock",
+     "offset": [
+      1438165,
+      1438252
+     ],
+     "part": 2
+    }
+   ],
+   "rekeyed_from": "cs-1c-pickett-dearing"
+  },
+  {
+   "unit": "cs-1c-pickett-dearing-hampden",
+   "guns": 4,
+   "kind": "no_clock",
+   "why": "Dearing: \"When the signal guns were fired, I at once brought my battalion in battery to the front, and commenced firing slowly and deliberately\": a start (the signal: 13:00 or 14:00 by the alternatives), and \"I had sent back my caissons an hour and a half before for a fresh supply\": the end has no clock. The layer draws no guns for the battalion (the count of the verified table is an inferred line, DEC-DELEG-K K7): there is nothing to play. (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-1c-pickett-dearing.)",
+   "reports_read": [
+    "OR27-2-R442",
+    "OR27-2-R466"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R442",
+     "author": "Maj. James Dearing, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "388",
+     "quote": "When the signal guns were fired, I at once brought my battalion in battery to the front, and commenced firing slowly and deliberately",
+     "role": "start: the signal",
+     "offset": [
+      1436992,
+      1437147
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R442",
+     "author": "Maj. James Dearing, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "389",
+     "quote": "I had sent back my caissons an hour and a half before for a fresh supply",
+     "role": "the ammunition ran out: no clock",
+     "offset": [
+      1438165,
+      1438252
+     ],
+     "part": 2
+    }
+   ],
+   "rekeyed_from": "cs-1c-pickett-dearing"
+  },
+  {
+   "unit": "cs-1c-pickett-dearing-richmondfayette",
+   "guns": 4,
+   "kind": "no_clock",
+   "why": "Dearing: \"When the signal guns were fired, I at once brought my battalion in battery to the front, and commenced firing slowly and deliberately\": a start (the signal: 13:00 or 14:00 by the alternatives), and \"I had sent back my caissons an hour and a half before for a fresh supply\": the end has no clock. The layer draws no guns for the battalion (the count of the verified table is an inferred line, DEC-DELEG-K K7): there is nothing to play. (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-1c-pickett-dearing.)",
+   "reports_read": [
+    "OR27-2-R442",
+    "OR27-2-R466"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R442",
+     "author": "Maj. James Dearing, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "388",
+     "quote": "When the signal guns were fired, I at once brought my battalion in battery to the front, and commenced firing slowly and deliberately",
+     "role": "start: the signal",
+     "offset": [
+      1436992,
+      1437147
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R442",
+     "author": "Maj. James Dearing, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "389",
+     "quote": "I had sent back my caissons an hour and a half before for a fresh supply",
+     "role": "the ammunition ran out: no clock",
+     "offset": [
+      1438165,
+      1438252
+     ],
+     "part": 2
+    }
+   ],
+   "rekeyed_from": "cs-1c-pickett-dearing"
+  },
+  {
+   "unit": "cs-1c-hood-henry-branchnc",
+   "guns": 5,
+   "kind": "no_clock",
+   "why": "Henry: \"July 3. - Engaged the enemy again in the same position with the whole battalion ... Expended about 1,500 rounds of ammunition\" (two days): no clock; Eshleman prints that one piece of Henry's battalion advanced with Miller. No guns drawn for the battalion (K7). (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-1c-hood-henry.)",
    "reports_read": [
     "OR27-2-R463",
     "OR27-2-R466"
@@ -5684,13 +5955,89 @@
      ],
      "part": 2
     }
-   ]
+   ],
+   "rekeyed_from": "cs-1c-hood-henry"
   },
   {
-   "unit": "cs-3c-res-art-pegram",
-   "guns": null,
-   "kind": "no_guns_drawn",
-   "why": "Walker prints the clock for Pegram's battalion with the others of the Third Corps (\"kept up an incessant fire from about 1 p. m. to the time of the advance of the infantry\"); Brunson (Pegram's battalion) prints \"3,800 rounds ... in the three days' fight\" and no clock. The layer draws no guns for the battalion (K7): the clock is Walker's and nothing is played.",
+   "unit": "cs-1c-hood-henry-germansc",
+   "guns": 5,
+   "kind": "no_clock",
+   "why": "Henry: \"July 3. - Engaged the enemy again in the same position with the whole battalion ... Expended about 1,500 rounds of ammunition\" (two days): no clock; Eshleman prints that one piece of Henry's battalion advanced with Miller. No guns drawn for the battalion (K7). (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-1c-hood-henry.)",
+   "reports_read": [
+    "OR27-2-R463",
+    "OR27-2-R466"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R463",
+     "author": "Maj. M. W. Henry, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "428",
+     "quote": "Engaged the enemy again in the same position",
+     "role": "the 3d: engaged, no clock",
+     "offset": [
+      1587069,
+      1587120
+     ],
+     "part": 2
+    }
+   ],
+   "rekeyed_from": "cs-1c-hood-henry"
+  },
+  {
+   "unit": "cs-1c-hood-henry-palmettosc",
+   "guns": 4,
+   "kind": "no_clock",
+   "why": "Henry: \"July 3. - Engaged the enemy again in the same position with the whole battalion ... Expended about 1,500 rounds of ammunition\" (two days): no clock; Eshleman prints that one piece of Henry's battalion advanced with Miller. No guns drawn for the battalion (K7). (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-1c-hood-henry.)",
+   "reports_read": [
+    "OR27-2-R463",
+    "OR27-2-R466"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R463",
+     "author": "Maj. M. W. Henry, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "428",
+     "quote": "Engaged the enemy again in the same position",
+     "role": "the 3d: engaged, no clock",
+     "offset": [
+      1587069,
+      1587120
+     ],
+     "part": 2
+    }
+   ],
+   "rekeyed_from": "cs-1c-hood-henry"
+  },
+  {
+   "unit": "cs-1c-hood-henry-rowannc",
+   "guns": 4,
+   "kind": "no_clock",
+   "why": "Henry: \"July 3. - Engaged the enemy again in the same position with the whole battalion ... Expended about 1,500 rounds of ammunition\" (two days): no clock; Eshleman prints that one piece of Henry's battalion advanced with Miller. No guns drawn for the battalion (K7). (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-1c-hood-henry.)",
+   "reports_read": [
+    "OR27-2-R463",
+    "OR27-2-R466"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R463",
+     "author": "Maj. M. W. Henry, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "428",
+     "quote": "Engaged the enemy again in the same position",
+     "role": "the 3d: engaged, no clock",
+     "offset": [
+      1587069,
+      1587120
+     ],
+     "part": 2
+    }
+   ],
+   "rekeyed_from": "cs-1c-hood-henry"
+  },
+  {
+   "unit": "cs-3c-res-art-pegram-crenshaw",
+   "guns": 4,
+   "kind": "no_clock",
+   "why": "Walker prints the clock for Pegram's battalion with the others of the Third Corps (\"kept up an incessant fire from about 1 p. m. to the time of the advance of the infantry\"); Brunson (Pegram's battalion) prints \"3,800 rounds ... in the three days' fight\" and no clock. The layer draws no guns for the battalion (K7): the clock is Walker's and nothing is played. (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-3c-res-art-pegram.)",
    "reports_read": [
     "OR27-2-R535",
     "OR27-2-R564"
@@ -5708,13 +6055,114 @@
      ],
      "part": 2
     }
-   ]
+   ],
+   "rekeyed_from": "cs-3c-res-art-pegram"
   },
   {
-   "unit": "cs-3c-heth-garnett",
-   "guns": null,
-   "kind": "no_guns_drawn",
-   "why": "Walker names \"a part of Garnett's battalion, under Major Richardson\" in the line on the 2d and 3d; Pendleton detailed two batteries of it to Imboden on the 4th; Garnett and Richardson print no clock for the 3d. No guns drawn (K7).",
+   "unit": "cs-3c-res-art-pegram-fredericksburg",
+   "guns": 4,
+   "kind": "no_clock",
+   "why": "Walker prints the clock for Pegram's battalion with the others of the Third Corps (\"kept up an incessant fire from about 1 p. m. to the time of the advance of the infantry\"); Brunson (Pegram's battalion) prints \"3,800 rounds ... in the three days' fight\" and no clock. The layer draws no guns for the battalion (K7): the clock is Walker's and nothing is played. (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-3c-res-art-pegram.)",
+   "reports_read": [
+    "OR27-2-R535",
+    "OR27-2-R564"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "kept up an incessant fire from about 1 j). m. to the time of the advance of the infantry",
+     "role": "the clock (Walker)",
+     "offset": [
+      2268123,
+      2268229
+     ],
+     "part": 2
+    }
+   ],
+   "rekeyed_from": "cs-3c-res-art-pegram"
+  },
+  {
+   "unit": "cs-3c-res-art-pegram-letcher",
+   "guns": 4,
+   "kind": "no_clock",
+   "why": "Walker prints the clock for Pegram's battalion with the others of the Third Corps (\"kept up an incessant fire from about 1 p. m. to the time of the advance of the infantry\"); Brunson (Pegram's battalion) prints \"3,800 rounds ... in the three days' fight\" and no clock. The layer draws no guns for the battalion (K7): the clock is Walker's and nothing is played. (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-3c-res-art-pegram.)",
+   "reports_read": [
+    "OR27-2-R535",
+    "OR27-2-R564"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "kept up an incessant fire from about 1 j). m. to the time of the advance of the infantry",
+     "role": "the clock (Walker)",
+     "offset": [
+      2268123,
+      2268229
+     ],
+     "part": 2
+    }
+   ],
+   "rekeyed_from": "cs-3c-res-art-pegram"
+  },
+  {
+   "unit": "cs-3c-res-art-pegram-peedeesc",
+   "guns": 3,
+   "kind": "no_clock",
+   "why": "Walker prints the clock for Pegram's battalion with the others of the Third Corps (\"kept up an incessant fire from about 1 p. m. to the time of the advance of the infantry\"); Brunson (Pegram's battalion) prints \"3,800 rounds ... in the three days' fight\" and no clock. The layer draws no guns for the battalion (K7): the clock is Walker's and nothing is played. (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-3c-res-art-pegram.)",
+   "reports_read": [
+    "OR27-2-R535",
+    "OR27-2-R564"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "kept up an incessant fire from about 1 j). m. to the time of the advance of the infantry",
+     "role": "the clock (Walker)",
+     "offset": [
+      2268123,
+      2268229
+     ],
+     "part": 2
+    }
+   ],
+   "rekeyed_from": "cs-3c-res-art-pegram"
+  },
+  {
+   "unit": "cs-3c-res-art-pegram-purcell",
+   "guns": 3,
+   "kind": "no_clock",
+   "why": "Walker prints the clock for Pegram's battalion with the others of the Third Corps (\"kept up an incessant fire from about 1 p. m. to the time of the advance of the infantry\"); Brunson (Pegram's battalion) prints \"3,800 rounds ... in the three days' fight\" and no clock. The layer draws no guns for the battalion (K7): the clock is Walker's and nothing is played. (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-3c-res-art-pegram.)",
+   "reports_read": [
+    "OR27-2-R535",
+    "OR27-2-R564"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "kept up an incessant fire from about 1 j). m. to the time of the advance of the infantry",
+     "role": "the clock (Walker)",
+     "offset": [
+      2268123,
+      2268229
+     ],
+     "part": 2
+    }
+   ],
+   "rekeyed_from": "cs-3c-res-art-pegram"
+  },
+  {
+   "unit": "cs-3c-heth-garnett-donaldsonville",
+   "guns": 6,
+   "kind": "no_clock",
+   "why": "Walker names \"a part of Garnett's battalion, under Major Richardson\" in the line on the 2d and 3d; Pendleton detailed two batteries of it to Imboden on the 4th; Garnett and Richardson print no clock for the 3d. No guns drawn (K7). (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-3c-heth-garnett.)",
    "reports_read": [
     "OR27-2-R535",
     "OR27-2-R554",
@@ -5733,7 +6181,86 @@
      ],
      "part": 2
     }
-   ]
+   ],
+   "rekeyed_from": "cs-3c-heth-garnett"
+  },
+  {
+   "unit": "cs-3c-heth-garnett-huger",
+   "guns": 3,
+   "kind": "no_clock",
+   "why": "Walker names \"a part of Garnett's battalion, under Major Richardson\" in the line on the 2d and 3d; Pendleton detailed two batteries of it to Imboden on the 4th; Garnett and Richardson print no clock for the 3d. No guns drawn (K7). (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-3c-heth-garnett.)",
+   "reports_read": [
+    "OR27-2-R535",
+    "OR27-2-R554",
+    "OR27-2-R555"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "the battalions f)f Pegram, ^Mcintosh, Lane, and a part of Garnett's battalion, under Major Richardson, were put in position",
+     "role": "in position (Walker; OCR kept)",
+     "offset": [
+      2267437,
+      2267578
+     ],
+     "part": 2
+    }
+   ],
+   "rekeyed_from": "cs-3c-heth-garnett"
+  },
+  {
+   "unit": "cs-3c-heth-garnett-lewis",
+   "guns": 3,
+   "kind": "no_clock",
+   "why": "Walker names \"a part of Garnett's battalion, under Major Richardson\" in the line on the 2d and 3d; Pendleton detailed two batteries of it to Imboden on the 4th; Garnett and Richardson print no clock for the 3d. No guns drawn (K7). (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-3c-heth-garnett.)",
+   "reports_read": [
+    "OR27-2-R535",
+    "OR27-2-R554",
+    "OR27-2-R555"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "the battalions f)f Pegram, ^Mcintosh, Lane, and a part of Garnett's battalion, under Major Richardson, were put in position",
+     "role": "in position (Walker; OCR kept)",
+     "offset": [
+      2267437,
+      2267578
+     ],
+     "part": 2
+    }
+   ],
+   "rekeyed_from": "cs-3c-heth-garnett"
+  },
+  {
+   "unit": "cs-3c-heth-garnett-norfolkblues",
+   "guns": 3,
+   "kind": "no_clock",
+   "why": "Walker names \"a part of Garnett's battalion, under Major Richardson\" in the line on the 2d and 3d; Pendleton detailed two batteries of it to Imboden on the 4th; Garnett and Richardson print no clock for the 3d. No guns drawn (K7). (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-3c-heth-garnett.)",
+   "reports_read": [
+    "OR27-2-R535",
+    "OR27-2-R554",
+    "OR27-2-R555"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "the battalions f)f Pegram, ^Mcintosh, Lane, and a part of Garnett's battalion, under Major Richardson, were put in position",
+     "role": "in position (Walker; OCR kept)",
+     "offset": [
+      2267437,
+      2267578
+     ],
+     "part": 2
+    }
+   ],
+   "rekeyed_from": "cs-3c-heth-garnett"
   },
   {
    "unit": "cs-1c-res-art-alexander-ashland",
@@ -5790,10 +6317,10 @@
    "sources": []
   },
   {
-   "unit": "cs-2c-res-art-1vaartbn",
-   "guns": null,
-   "kind": "no_guns_drawn",
-   "why": "Dance (1st Virginia Artillery): \"The firing commenced at this position about 2 o'clock, and was continued for several hours, until the assaults made by Generals A. P. Hill and Longstreet were abandoned\" (the batteries of Watson and Smith and two rifled guns of Hupp; \"we were ordered to fire only solid shot\"): a start (14:00, Longstreet's alternative) and an end with no clock. Carter: \"These three batteries had been ordered to fire, in conjunction with a large number of guns on their right, on a salient part of the enemy's line prior to the charge\". The battalion is not drawn (no count).",
+   "unit": "cs-2c-res-art-1vaartbn-2and3rh",
+   "guns": 8,
+   "kind": "no_clock",
+   "why": "Dance (1st Virginia Artillery): \"The firing commenced at this position about 2 o'clock, and was continued for several hours, until the assaults made by Generals A. P. Hill and Longstreet were abandoned\" (the batteries of Watson and Smith and two rifled guns of Hupp; \"we were ordered to fire only solid shot\"): a start (14:00, Longstreet's alternative) and an end with no clock. Carter: \"These three batteries had been ordered to fire, in conjunction with a large number of guns on their right, on a salient part of the enemy's line prior to the charge\". The battalion is not drawn (no count). (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-2c-res-art-1vaartbn.)",
    "reports_read": [
     "OR27-2-R532",
     "OR27-2-R531"
@@ -5811,13 +6338,89 @@
      ],
      "part": 2
     }
-   ]
+   ],
+   "rekeyed_from": "cs-2c-res-art-1vaartbn"
   },
   {
-   "unit": "cs-2c-res-art-nelson",
-   "guns": 13,
-   "kind": "no_guns_drawn",
-   "why": "Nelson: \"About 12 m. I was ordered to draw the attention of the enemy's batteries from our infantry ... and fired about 20 or 25 rounds from a point to the left and somewhat in advance of Captain Graham's position\": noon, 20 to 25 rounds, before every other report's opening; the battalion is not drawn (not on the field in the layer).",
+   "unit": "cs-2c-res-art-1vaartbn-powhatan",
+   "guns": 4,
+   "kind": "no_clock",
+   "why": "Dance (1st Virginia Artillery): \"The firing commenced at this position about 2 o'clock, and was continued for several hours, until the assaults made by Generals A. P. Hill and Longstreet were abandoned\" (the batteries of Watson and Smith and two rifled guns of Hupp; \"we were ordered to fire only solid shot\"): a start (14:00, Longstreet's alternative) and an end with no clock. Carter: \"These three batteries had been ordered to fire, in conjunction with a large number of guns on their right, on a salient part of the enemy's line prior to the charge\". The battalion is not drawn (no count). (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-2c-res-art-1vaartbn.)",
+   "reports_read": [
+    "OR27-2-R532",
+    "OR27-2-R531"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R532",
+     "author": "Capt. Willis J. Dance, First Virginia Artillery, commanding battalion",
+     "printed_page": "604",
+     "quote": "The firing commenced at this position about 2 o'clock, and was continued for several hours, until the assaults made by Generals A. P. Hill and Longstreet were abandoned",
+     "role": "start about 2 o'clock, end: the assaults abandoned (no clock)",
+     "offset": [
+      2246070,
+      2246267
+     ],
+     "part": 2
+    }
+   ],
+   "rekeyed_from": "cs-2c-res-art-1vaartbn"
+  },
+  {
+   "unit": "cs-2c-res-art-1vaartbn-rockbridge",
+   "guns": 4,
+   "kind": "no_clock",
+   "why": "Dance (1st Virginia Artillery): \"The firing commenced at this position about 2 o'clock, and was continued for several hours, until the assaults made by Generals A. P. Hill and Longstreet were abandoned\" (the batteries of Watson and Smith and two rifled guns of Hupp; \"we were ordered to fire only solid shot\"): a start (14:00, Longstreet's alternative) and an end with no clock. Carter: \"These three batteries had been ordered to fire, in conjunction with a large number of guns on their right, on a salient part of the enemy's line prior to the charge\". The battalion is not drawn (no count). (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-2c-res-art-1vaartbn.)",
+   "reports_read": [
+    "OR27-2-R532",
+    "OR27-2-R531"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R532",
+     "author": "Capt. Willis J. Dance, First Virginia Artillery, commanding battalion",
+     "printed_page": "604",
+     "quote": "The firing commenced at this position about 2 o'clock, and was continued for several hours, until the assaults made by Generals A. P. Hill and Longstreet were abandoned",
+     "role": "start about 2 o'clock, end: the assaults abandoned (no clock)",
+     "offset": [
+      2246070,
+      2246267
+     ],
+     "part": 2
+    }
+   ],
+   "rekeyed_from": "cs-2c-res-art-1vaartbn"
+  },
+  {
+   "unit": "cs-2c-res-art-1vaartbn-salem",
+   "guns": 2,
+   "kind": "no_clock",
+   "why": "Dance (1st Virginia Artillery): \"The firing commenced at this position about 2 o'clock, and was continued for several hours, until the assaults made by Generals A. P. Hill and Longstreet were abandoned\" (the batteries of Watson and Smith and two rifled guns of Hupp; \"we were ordered to fire only solid shot\"): a start (14:00, Longstreet's alternative) and an end with no clock. Carter: \"These three batteries had been ordered to fire, in conjunction with a large number of guns on their right, on a salient part of the enemy's line prior to the charge\". The battalion is not drawn (no count). (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-2c-res-art-1vaartbn.)",
+   "reports_read": [
+    "OR27-2-R532",
+    "OR27-2-R531"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R532",
+     "author": "Capt. Willis J. Dance, First Virginia Artillery, commanding battalion",
+     "printed_page": "604",
+     "quote": "The firing commenced at this position about 2 o'clock, and was continued for several hours, until the assaults made by Generals A. P. Hill and Longstreet were abandoned",
+     "role": "start about 2 o'clock, end: the assaults abandoned (no clock)",
+     "offset": [
+      2246070,
+      2246267
+     ],
+     "part": 2
+    }
+   ],
+   "rekeyed_from": "cs-2c-res-art-1vaartbn"
+  },
+  {
+   "unit": "cs-2c-res-art-nelson-amherst",
+   "guns": 5,
+   "kind": "no_clock",
+   "why": "Nelson: \"About 12 m. I was ordered to draw the attention of the enemy's batteries from our infantry ... and fired about 20 or 25 rounds from a point to the left and somewhat in advance of Captain Graham's position\": noon, 20 to 25 rounds, before every other report's opening; the battalion is not drawn (not on the field in the layer). (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-2c-res-art-nelson.)",
    "reports_read": [
     "OR27-2-R533"
    ],
@@ -5834,7 +6437,56 @@
      ],
      "part": 2
     }
-   ]
+   ],
+   "rekeyed_from": "cs-2c-res-art-nelson"
+  },
+  {
+   "unit": "cs-2c-res-art-nelson-fluvanna",
+   "guns": 5,
+   "kind": "no_clock",
+   "why": "Nelson: \"About 12 m. I was ordered to draw the attention of the enemy's batteries from our infantry ... and fired about 20 or 25 rounds from a point to the left and somewhat in advance of Captain Graham's position\": noon, 20 to 25 rounds, before every other report's opening; the battalion is not drawn (not on the field in the layer). (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-2c-res-art-nelson.)",
+   "reports_read": [
+    "OR27-2-R533"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R533",
+     "author": "Lieut. Col. WiUiam Nelson, C. S. ArtUlery, commanding battalion Re- serve Artillery.",
+     "printed_page": "605",
+     "quote": "About 12 m. I was ordered to draw the attention of the enemy's batteries from our infantry, in connection with Captain Graham, ",
+     "role": "noon: 20 or 25 rounds (Nelson)",
+     "offset": [
+      2249993,
+      2250140
+     ],
+     "part": 2
+    }
+   ],
+   "rekeyed_from": "cs-2c-res-art-nelson"
+  },
+  {
+   "unit": "cs-2c-res-art-nelson-milledge",
+   "guns": 3,
+   "kind": "no_clock",
+   "why": "Nelson: \"About 12 m. I was ordered to draw the attention of the enemy's batteries from our infantry ... and fired about 20 or 25 rounds from a point to the left and somewhat in advance of Captain Graham's position\": noon, 20 to 25 rounds, before every other report's opening; the battalion is not drawn (not on the field in the layer). (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion cs-2c-res-art-nelson.)",
+   "reports_read": [
+    "OR27-2-R533"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R533",
+     "author": "Lieut. Col. WiUiam Nelson, C. S. ArtUlery, commanding battalion Re- serve Artillery.",
+     "printed_page": "605",
+     "quote": "About 12 m. I was ordered to draw the attention of the enemy's batteries from our infantry, in connection with Captain Graham, ",
+     "role": "noon: 20 or 25 rounds (Nelson)",
+     "offset": [
+      2249993,
+      2250140
+     ],
+     "part": 2
+    }
+   ],
+   "rekeyed_from": "cs-2c-res-art-nelson"
   }
  ],
  "gaps_inside_windowed_batteries": [
@@ -5867,16 +6519,48 @@
    "why": "the 2 July fire (Lane: \"took part in the actions of the 2d and 3d\", no clock) and the seven pieces sent to Wilcox on 2 July (Patterson's, one of Ross's): the report does not say where they stood on the 3d; the 3 July fire is played from Walker's clock for ten pieces (GW-CUTTS-3JUL-cannonade-*)."
   },
   {
-   "unit": "cs-3c-res-art-mcintosh",
-   "why": "the fire of 1 and 2 July (\"The firing in the afternoon became extremely warm\"): no clock; the 3 July fire is played from Walker's clock (GW-McINTOSH-3JUL-cannonade-*), all present pieces."
+   "unit": "cs-3c-res-art-mcintosh-2rockbridge",
+   "why": "the fire of 1 and 2 July (\"The firing in the afternoon became extremely warm\"): no clock; the 3 July fire is played from Walker's clock (GW-McINTOSH-3JUL-cannonade-*), all present pieces.",
+   "rekeyed_from": "cs-3c-res-art-mcintosh"
+  },
+  {
+   "unit": "cs-3c-res-art-mcintosh-danville",
+   "why": "the fire of 1 and 2 July (\"The firing in the afternoon became extremely warm\"): no clock; the 3 July fire is played from Walker's clock (GW-McINTOSH-3JUL-cannonade-*), all present pieces.",
+   "rekeyed_from": "cs-3c-res-art-mcintosh"
+  },
+  {
+   "unit": "cs-3c-res-art-mcintosh-hardawayal",
+   "why": "the fire of 1 and 2 July (\"The firing in the afternoon became extremely warm\"): no clock; the 3 July fire is played from Walker's clock (GW-McINTOSH-3JUL-cannonade-*), all present pieces.",
+   "rekeyed_from": "cs-3c-res-art-mcintosh"
+  },
+  {
+   "unit": "cs-3c-res-art-mcintosh-johnson",
+   "why": "the fire of 1 and 2 July (\"The firing in the afternoon became extremely warm\"): no clock; the 3 July fire is played from Walker's clock (GW-McINTOSH-3JUL-cannonade-*), all present pieces.",
+   "rekeyed_from": "cs-3c-res-art-mcintosh"
   },
   {
    "unit": "us-art-reserve-taft-2ct",
    "why": "no report of the battery itself was found (Sterling made none): the 3 July fire is McGilvery's (GW-2CT-3JUL-1400-*), from about 14:00; 2 July none."
   },
   {
-   "unit": "cs-1c-mclaws-cabell",
-   "why": "the 2 July fire: the placement clause AC-24 (\"Jul 2 16:00 Huger's four batteries and Cabell open\", a printed start, no end) played from the unit's arrival at 18:51 until its 448-round ceiling was spent after midnight; now that the battalion has windows its windows decide and the clause does not (K9: \"a clause with no end does not\"). Cabell prints no clock for 2 July; Alexander prints \"a half hour\" for his four batteries \"assisted by Cabell's battalion\" (not a window of Cabell's own): the 2 July fire of this battalion has no window and is an open gap."
+   "unit": "cs-1c-mclaws-cabell-1ncarta",
+   "why": "the 2 July fire: the placement clause AC-24 (\"Jul 2 16:00 Huger's four batteries and Cabell open\", a printed start, no end) played from the unit's arrival at 18:51 until its 448-round ceiling was spent after midnight; now that the battalion has windows its windows decide and the clause does not (K9: \"a clause with no end does not\"). Cabell prints no clock for 2 July; Alexander prints \"a half hour\" for his four batteries \"assisted by Cabell's battalion\" (not a window of Cabell's own): the 2 July fire of this battalion has no window and is an open gap.",
+   "rekeyed_from": "cs-1c-mclaws-cabell"
+  },
+  {
+   "unit": "cs-1c-mclaws-cabell-1richmondhowitzers",
+   "why": "the 2 July fire: the placement clause AC-24 (\"Jul 2 16:00 Huger's four batteries and Cabell open\", a printed start, no end) played from the unit's arrival at 18:51 until its 448-round ceiling was spent after midnight; now that the battalion has windows its windows decide and the clause does not (K9: \"a clause with no end does not\"). Cabell prints no clock for 2 July; Alexander prints \"a half hour\" for his four batteries \"assisted by Cabell's battalion\" (not a window of Cabell's own): the 2 July fire of this battalion has no window and is an open gap.",
+   "rekeyed_from": "cs-1c-mclaws-cabell"
+  },
+  {
+   "unit": "cs-1c-mclaws-cabell-pulaskiga",
+   "why": "the 2 July fire: the placement clause AC-24 (\"Jul 2 16:00 Huger's four batteries and Cabell open\", a printed start, no end) played from the unit's arrival at 18:51 until its 448-round ceiling was spent after midnight; now that the battalion has windows its windows decide and the clause does not (K9: \"a clause with no end does not\"). Cabell prints no clock for 2 July; Alexander prints \"a half hour\" for his four batteries \"assisted by Cabell's battalion\" (not a window of Cabell's own): the 2 July fire of this battalion has no window and is an open gap.",
+   "rekeyed_from": "cs-1c-mclaws-cabell"
+  },
+  {
+   "unit": "cs-1c-mclaws-cabell-troupga",
+   "why": "the 2 July fire: the placement clause AC-24 (\"Jul 2 16:00 Huger's four batteries and Cabell open\", a printed start, no end) played from the unit's arrival at 18:51 until its 448-round ceiling was spent after midnight; now that the battalion has windows its windows decide and the clause does not (K9: \"a clause with no end does not\"). Cabell prints no clock for 2 July; Alexander prints \"a half hour\" for his four batteries \"assisted by Cabell's battalion\" (not a window of Cabell's own): the 2 July fire of this battalion has no window and is an open gap.",
+   "rekeyed_from": "cs-1c-mclaws-cabell"
   },
   {
    "unit": "cs-1c-res-art-alexander-madisonla",
@@ -5911,8 +6595,24 @@
    "why": "the 3 July fire: Martin: \"the battery opened upon the enemy at intervals during the day, whenever he made his appearance in force\": no clock."
   },
   {
-   "unit": "cs-2c-johnson-andrews",
-   "why": "the 3 July cannonade: Andrews (R505) prints that on 3 July the battalion was parked near the ordnance train \"and await further orders\" and went to the front \"the same evening\": documented not in the cannonade."
+   "unit": "cs-2c-johnson-andrews-1mdbattery",
+   "why": "the 3 July cannonade: Andrews (R505) prints that on 3 July the battalion was parked near the ordnance train \"and await further orders\" and went to the front \"the same evening\": documented not in the cannonade.",
+   "rekeyed_from": "cs-2c-johnson-andrews"
+  },
+  {
+   "unit": "cs-2c-johnson-andrews-alleghany",
+   "why": "the 3 July cannonade: Andrews (R505) prints that on 3 July the battalion was parked near the ordnance train \"and await further orders\" and went to the front \"the same evening\": documented not in the cannonade.",
+   "rekeyed_from": "cs-2c-johnson-andrews"
+  },
+  {
+   "unit": "cs-2c-johnson-andrews-chesapeake",
+   "why": "the 3 July cannonade: Andrews (R505) prints that on 3 July the battalion was parked near the ordnance train \"and await further orders\" and went to the front \"the same evening\": documented not in the cannonade.",
+   "rekeyed_from": "cs-2c-johnson-andrews"
+  },
+  {
+   "unit": "cs-2c-johnson-andrews-lee",
+   "why": "the 3 July cannonade: Andrews (R505) prints that on 3 July the battalion was parked near the ordnance train \"and await further orders\" and went to the front \"the same evening\": documented not in the cannonade.",
+   "rekeyed_from": "cs-2c-johnson-andrews"
   }
  ]
 }

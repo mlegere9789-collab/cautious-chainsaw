@@ -149,7 +149,62 @@ def build():
     for g in NEW_GAPS:
         out['gaps'].append({'unit': g['unit'], 'guns': g['guns'], 'kind': g['kind'], 'why': g['why'], 'reports_read': ['OR27-%s-%s' % (record_of(r)['part'], r) for r in g['reports_read']], 'sources': [source_of(s) for s in g['sources']]})
     out['gaps_inside_windowed_batteries'] = [{'unit': u, 'why': why} for u, why in GAPS_INSIDE]
+    rekey_by_battery(out)
     return out
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------- DEC-RECON-ROSTER-2: windows and gaps keyed by the battery
+def _battery_children():
+    """formation id -> its battery children, for every formation of history/units.json whose children are all batteries of the roster"""
+    units = json.load(open(os.path.join(BT, 'history', 'units.json'), encoding='utf-8'))['units']
+    by = {u['id']: u for u in units}
+    return {u['id']: list(u['children']) for u in units if u.get('children') and all(by[c].get('level') == 'battery' for c in u['children'])}, by
+
+
+def _battery_count(bid):
+    vb = json.load(open(os.path.join(BT, 'kit', 'verified_batteries.json'), encoding='utf-8'))
+    row = (vb.get('batteries') or {}).get(bid) or {}
+    from recon_q14_guns import firing_lines
+    t = [g['total'] for g in firing_lines(row)]
+    return max(t) if t else None
+
+
+WASH_PLAY = {'select': 'all_present', 'tier': 'plausible-procedural', 'basis': 'Eshleman prints eight Napoleons and two 12-pounder howitzers, the howitzers "held in reserve", so eight of the battalion\'s ten pieces served. The roster now holds the four companies as units, and the engaged figures of the table for them are 1, 2, 3 and 2 guns (eight): the pieces the layer shows present for the four companies are the eight that served, and the two howitzers are drawn by no company. That the eight figures of the companies are the eight Napoleons is an inference, not a printed statement'}
+
+
+def rekey_by_battery(out):
+    """A window or gap that the reports state for a battalion (a formation of batteries) is carried by each battery of it, as the roster holds them (the infantry fire record reads a brigade statement for its regiments in the same way): `units` lists the batteries and the
+    window keeps its quotes, tiers and bases unchanged; the battalion it was written for is named in `rekeyed_from`. The pieces of a window that the report fires only in part are re-read for the batteries (Washington Artillery: WASH_PLAY)."""
+    kids, by = _battery_children()
+    for w in out['windows']:
+        fs = [u for u in w['units'] if u in kids]
+        if not fs:
+            continue
+        w['units'] = [x for u in w['units'] for x in (kids[u] if u in kids else [u])]
+        w['rekeyed_from'] = fs
+        w['note'] = (w['note'] + ' ' if w.get('note') else '') + 'Re-keyed by battery (DEC-RECON-ROSTER-2): the report states this for the battalion (%s); its batteries are the roster\'s own children of it and each plays the window.' % ', '.join(fs)
+    gaps = []
+    for g in out['gaps']:
+        if g['unit'] not in kids:
+            gaps.append(g)
+            continue
+        for b in kids[g['unit']]:
+            n = _battery_count(b)
+            kind = 'no_guns_drawn' if n is None else ('no_clock' if g['kind'] == 'no_guns_drawn' else g['kind'])
+            gaps.append(dict(g, unit=b, guns=n, kind=kind, rekeyed_from=g['unit'], why=g['why'] + ' (Re-keyed by battery, DEC-RECON-ROSTER-2: the report states this for the battalion %s.)' % g['unit']))
+    out['gaps'] = gaps
+    inside = []
+    for g in out['gaps_inside_windowed_batteries']:
+        if g['unit'] in kids:
+            inside.extend(dict(g, unit=b, rekeyed_from=g['unit']) for b in kids[g['unit']])
+        else:
+            inside.append(g)
+    out['gaps_inside_windowed_batteries'] = inside
+    for w in out['windows']:                                              # Washington Artillery: the pieces of the partial window, re-read for the companies
+        if w.get('rekeyed_from') == ['cs-1c-res-art-washington'] and w.get('partial'):
+            w['rekeyed_partial'] = w['partial']
+            w['partial'] = None
+            w['play_pieces'] = dict(WASH_PLAY)
 
 
 if __name__ == '__main__':

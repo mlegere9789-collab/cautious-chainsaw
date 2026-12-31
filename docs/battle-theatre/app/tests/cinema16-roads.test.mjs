@@ -11,7 +11,8 @@ import { createRealHistory } from '../src/history/real.mjs';
 import { loadRawFromDisk, terrainMeta } from '../tools/history-report.mjs';
 
 const BT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), J = f => JSON.parse(fs.readFileSync(path.join(BT, f), 'utf8'));
-const CAVALRY_NOT_DRAWN = ['us-cav-3d-farnsworth-5ny', 'us-cav-3d-farnsworth-18pa', 'us-cav-3d-farnsworth-1vt', 'us-cav-3d-farnsworth-1wv', 'us-cav-3d-custer-1mi', 'us-cav-3d-custer-5mi', 'us-cav-3d-custer-6mi', 'us-cav-3d-custer-7mi', 'us-cav-art'];
+const CAV_ART = ['us-cav-art-1useg', 'us-cav-art-1usk', 'us-cav-art-2usa', 'us-cav-art-2usbl', 'us-cav-art-2usm', 'us-cav-art-4use', 'us-cav-art-6ny', 'us-cav-art-9mi'];      // DEC-RECON-ROSTER-2: the cavalry artillery is a formation of these eight batteries; the sibling rule judges the batteries
+const CAVALRY_NOT_DRAWN = ['us-cav-3d-farnsworth-5ny', 'us-cav-3d-farnsworth-18pa', 'us-cav-3d-farnsworth-1vt', 'us-cav-3d-farnsworth-1wv', 'us-cav-3d-custer-1mi', 'us-cav-3d-custer-5mi', 'us-cav-3d-custer-6mi', 'us-cav-3d-custer-7mi', ...CAV_ART];
 const FIRST_CAV = ['us-cav-1d-devin-6ny', 'us-cav-1d-devin-9ny', 'us-cav-1d-devin-17pa', 'us-cav-1d-devin-3wvaandc', 'us-cav-1d-gamble-8il', 'us-cav-1d-gamble-12il', 'us-cav-1d-gamble-3in', 'us-cav-1d-gamble-8ny'];
 const SA = J('app/data/sibling-approach.json'), REC = J('app/data/reconstructions.json'), REV = J('app/data/sibling-review.json');
 const helpers = { civilDawn: m => m + 4 * 60 + 3 };

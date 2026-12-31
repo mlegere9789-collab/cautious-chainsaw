@@ -78,7 +78,8 @@ test('the gaps: each names the report ids read and a reason; a battery with a wi
   // the 29 clocked + 19 unclocked + 2 unclaimed batteries of the task (the lists of tmp/gunfire/gap_lists.json, DEC-DELEG-K K8): each is a window or a registered gap, none silently dropped
   const TASK = ["us-1c-art-5me", "us-1c-art-1nyl", "us-1c-art-1pab", "us-2c-art-1rib", "us-2c-art-4usa", "us-3c-art-1njb", "us-3c-art-4ny", "us-3c-art-1rie", "us-3c-art-4usk", "us-5c-art-1ohl", "us-5c-art-5usd", "us-6c-art-1ny", "us-11c-art-1nyi", "us-art-reserve-ransom-5usc", "us-art-reserve-mcgilvery-5ma", "us-art-reserve-mcgilvery-9ma", "us-art-reserve-mcgilvery-15ny", "us-art-reserve-mcgilvery-pac", "us-art-reserve-taft-5ny", "us-art-reserve-huntington-1nh", "us-art-reserve-huntington-1ohh", "us-art-reserve-huntington-1paf", "us-art-reserve-huntington-1pag", "us-art-reserve-huntington-wvc", "us-art-reserve-fitzhugh-6me", "us-art-reserve-fitzhugh-1nj", "us-art-reserve-fitzhugh-1nyg", "us-art-reserve-fitzhugh-1nyk", "cs-3c-pender-poague", "us-1c-art-4usb", "us-2c-art-1nyb", "us-2c-art-1ria", "us-2c-art-1usi", "us-3c-art-1nyd", "us-5c-art-3ma", "us-5c-art-1nyc", "us-5c-art-5usi", "us-art-reserve-ransom-1ush", "us-art-reserve-ransom-3usf", "us-art-reserve-ransom-3usk", "us-art-reserve-ransom-4usc", "us-art-reserve-mcgilvery-paf", "us-art-reserve-taft-2ct", "us-art-reserve-fitzhugh-mda", "cs-1c-res-art-washington", "cs-2c-johnson-andrews", "cs-3c-anderson-cutts", "cs-3c-res-art-mcintosh", "cs-1c-res-art-alexander-madisonla", "cs-1c-res-art-alexander-bath"];
   assert.equal(TASK.length, 50);
-  for (const u of TASK) assert.ok(winUnits.has(u) || gapUnits.has(u) || (REC.gaps_inside_windowed_batteries || []).some(x => x.unit === u), u + ' is neither windowed nor a registered gap');
+  const KIDS_OF = id => ((JSON.parse(fs.readFileSync(path.join(BT, 'history/units.json'), 'utf8')).units.find(x => x.id === id) || {}).children || []);   // DEC-RECON-ROSTER-2: a battalion of the list is carried by its batteries
+  for (const u of TASK.flatMap(x => KIDS_OF(x).length ? KIDS_OF(x) : [x])) assert.ok(winUnits.has(u) || gapUnits.has(u) || (REC.gaps_inside_windowed_batteries || []).some(x => x.unit === u), u + ' is neither windowed nor a registered gap');
 });
 
 // ---------------------------------------------------------------------------------------------------------------------- the resolver (pure)
@@ -166,8 +167,10 @@ test('real layer: a partial window with no `play_pieces` is recorded and not pla
   const { L } = await mkLayer({ civilDawn: DAWN }), rep = L.report({ choices: {}, optionText: {} }), ev = L.events({ choices: {}, optionText: {} });
   assert.equal(ev.filter(e => e.unit === 'us-art-reserve-taft-5ny' && e.window === 'GW-5NY-3JUL-1330').length, 0, 'the whole-afternoon window of the 5th New York (three guns after 3 p. m.) is not played');
   assert.ok(rep.activity_notes.some(n => n.unit === 'us-art-reserve-taft-5ny' && n.activity === 'GW-5NY-3JUL-1330' && /partial/.test(n.skipped || '')), 'the note names the partial window');
-  const wash = ev.filter(e => e.unit === 'cs-1c-res-art-washington' && e.sources && e.sources.includes('OR27-GUNS')); assert.equal(wash.length, 2, 'serve and stand'); assert.deepEqual(wash[0].pieces.k, [0, 1, 2, 3, 4, 5, 6, 7], 'the eight Napoleons');
-  assert.ok(rep.activity_notes.some(n => n.unit === 'cs-1c-res-art-washington' && /8 of 10 pieces serve/.test(n.partly_played || '')), 'the note says the window is partly played');
+  // DEC-RECON-ROSTER-2: the Washington Artillery's windows are carried by its four companies, each serving every piece it shows present (1, 2, 3 and 2: the eight Napoleons); the window is no longer partial
+  const companies = JSON.parse(fs.readFileSync(path.join(BT, 'history/units.json'), 'utf8')).units.find(x => x.id === 'cs-1c-res-art-washington').children; assert.equal(companies.length, 4);
+  for (const c of companies) { const wash = ev.filter(e => e.unit === c && e.sources && e.sources.includes('OR27-GUNS')); assert.equal(wash.length, 2, c + ': serve and stand'); }
+  assert.ok(!rep.activity_notes.some(n => companies.includes(n.unit) && /partial/.test(n.skipped || '')), 'no company is skipped as partial');
 });
 
 test('real layer: every played window event names its window, carries the record\'s source key, and a window without a record unit is never played', async () => {

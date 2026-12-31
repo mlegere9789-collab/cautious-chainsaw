@@ -13,7 +13,7 @@ The checker's `--complete` list for the group: 27 of 27 units and 90 of 91 items
 
 ## 3. What the roster merge took from this file
 
-Confirmed by the unit records above and **held back** (kit-links.json `deferred`): `us-2c-2d-harrow-mnss-co`. Reason: app/data/infantry-fire-record.json (tools/bt/infantry_fire_extract.py; test infantry-fire-record) must list every infantry unit of the roster that is on the field (Blackford's sharpshooter battalion and the Minnesota company are such units) as a window or a registered gap, and the record is the infantry-fire lane's generated data: a unit merged before it is rebuilt turns that test red; merge when the record is rebuilt (Blackford's battalion has a report of its own, R527, for a window).
+Merged into the order-of-battle tree by `tools/bt/roster_merge.py` and `tools/bt/build_arrivals.py` (kit-links.json): `us-2c-2d-harrow-mnss-co` (kit record US.MN_CO_L).
 
 ## 4. Owed (nothing is dropped)
 

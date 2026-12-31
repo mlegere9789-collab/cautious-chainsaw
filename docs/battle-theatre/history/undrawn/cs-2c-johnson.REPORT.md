@@ -16,7 +16,7 @@ The checker's `--complete` list for the group: 23 of 23 units and 133 of 137 ite
 
 ## 3. What the roster merge took from this file
 
-Confirmed by the unit records above and **held back** (kit-links.json `deferred`): `cs-2c-johnson-andrews-1mdbattery`, `cs-2c-johnson-andrews-alleghany`, `cs-2c-johnson-andrews-chesapeake`, `cs-2c-johnson-andrews-lee`. Reason: the gun lane's data is keyed by the battalion as a leaf unit (data/gun-fire-record.json windows, battery-guns.json counts, the cannonade and gun-detachment scenes: cannonade-play, gun-detachment, guns-by-date and guns-inferred fail and gate Q14 moves from FAIL 13 to 43 when its batteries stand under it); the Q14 gun files are that lane's: merge when the windows and counts are keyed by the batteries.
+Merged into the order-of-battle tree by `tools/bt/roster_merge.py` and `tools/bt/build_arrivals.py` (kit-links.json): `cs-2c-johnson-andrews-1mdbattery` (kit record CS.ART.1st_Md), `cs-2c-johnson-andrews-alleghany` (kit record CS.ART.Alleghany), `cs-2c-johnson-andrews-chesapeake` (kit record CS.ART.Chesapeake), `cs-2c-johnson-andrews-lee` (kit record CS.ART.Lee).
 
 ## 4. Owed (nothing is dropped)
 
