@@ -223,6 +223,20 @@
    "sheet": "J3"
   },
   {
+   "id": "RP-9MA-FRONT",
+   "name": "The 9th Massachusetts Battery: the first position of the afternoon, at the label of McGilvery’s Reserve Artillery (Bachelder 1876, sheet 2)",
+   "unit": "us-art-reserve-mcgilvery",
+   "claim": "TM2-109",
+   "role": "day",
+   "kind": "reconstructed position",
+   "lng": -77.246295,
+   "lat": 39.800669,
+   "sigma_m": 118.5,
+   "printed": "COL. McGILVERY Reserve Arty.",
+   "line_state": "unreadable",
+   "sheet": "J2"
+  },
+  {
    "id": "RP-WHEATON-J2A",
    "name": "Wheaton: the brigade (label NEVIN WHEATON), 2 July (Bachelder 1876, sheet 2)",
    "unit": "us-6c-3d-wheaton",
@@ -846,6 +860,45 @@
    "identification": "Sykes prints that the corps was massed near the bridge over Rock Creek on the Baltimore and Gettysburg pike on the morning of 2 July. The gazetteer holds the bridge only as a structure of the basemap (BR-002) and Rock Creek as a stream, which a named place may not be anchored on; its derived point 1 mile east of the bridge on the same pike (GZ-078) is taken, with the whole mile (1,609 m) as the uncertainty so that the bridge lies inside it. The two companies are the corps’ headquarters guard in the table (OR27-1-R009), so they stand with the corps’ headquarters; the reading is the builder’s (plausible-procedural).",
    "tier": "plausible-procedural",
    "register": "EG-RECON-ROSTER-7",
+   "decision": "DEC-ARRIVALS-RULE2-1"
+  },
+  {
+   "id": "RP-9MA-TROSTLE",
+   "name": "The 9th Massachusetts Battery: the stand near the Trostle house, in the corner of the field where two stone walls met (named in words)",
+   "unit": "us-art-reserve-mcgilvery-9ma",
+   "named": true,
+   "kind": "reconstructed position (named in a report)",
+   "anchor": {
+    "kind": "gazetteer",
+    "name": "Trostle house",
+    "id": "GZ-029"
+   },
+   "lng": -77.24204,
+   "lat": 39.80162,
+   "sigma_m": 200,
+   "words": [
+    {
+     "report": "OR27-1-R320",
+     "page": "886",
+     "phrase": "retired 300 yards, until we reached a position near which two stone walls met",
+     "says": "Lieut. Milton: after the Third Corps fell back the battery fired by prolonge and retired 300 yards to a position near which two stone walls met at an obtuse angle (documented, own report; no named place)."
+    },
+    {
+     "report": "OR27-1-R318",
+     "page": "882",
+     "phrase": "I gave Captain Bigelow orders to hold his position as long as possible",
+     "says": "Lieut. Col. McGilvery: he ordered Captain Bigelow to hold his position as long as possible at all hazards, in order to give time to form a new line of artillery (documented, a report of the brigade commander)."
+    },
+    {
+     "report": "BL3-S030",
+     "page": "309~311",
+     "phrase": "made a stand close bv the Trostle house",
+     "says": "Brig. Gen. Hunt, Battles and Leaders vol. 3 (1888): Bigelow’s Ninth Massachusetts, retiring with prolonges fixed, made a stand close by the Trostle house (a post-war account by the chief of artillery, who was not with the battery; the OCR prints \"bv\" for \"by\"; inferred)."
+    }
+   ],
+   "identification": "Milton prints a position near which two stone walls met at an obtuse angle, 300 yards behind the first position, which the battery was ordered to hold at all hazards (McGilvery prints the order and 350 yards); neither names it. Hunt, writing in 1887, prints that the battery made its stand close by the Trostle house in the corner of the field, and that McGilvery told it to hold that point until a line of artillery was formed beyond Plum Run. That the two describe one place is the builder’s reading (plausible-procedural; the research record of the Artillery Reserve, claim U-us-hq-artres-0349, carries the same reading); the centre is the gazetteer’s Trostle house (GZ-029) and the uncertainty is the tuning minimum, not a historical figure.",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-Q06-9MA",
    "decision": "DEC-ARRIVALS-RULE2-1"
   }
  ],
@@ -2256,6 +2309,102 @@
     }
    ],
    "note": "RECONSTRUCTED, not documented. The two companies of the 12th New York that the table prints as the headquarters guard of the Fifth Corps stand with the corps’ headquarters, which on the morning of 2 July was massed near the Rock Creek bridge on the Baltimore pike (Sykes’ words); the place is the derived point a mile east of the bridge with the mile as its uncertainty. The road is the sibling road of the corps (modelled). The hour is an arbitrary pick inside the window between the corps’ arrival (8 a. m.) and its move to the left; the slot is the builder’s. Evidence gap EG-RECON-ROSTER-7."
+  },
+  {
+   "id": "RC-9MA-1",
+   "units": [
+    "us-art-reserve-mcgilvery-9ma"
+   ],
+   "place": "The 9th Massachusetts Battery: the first position of the afternoon, at the label of McGilvery’s Reserve Artillery (Bachelder 1876, sheet 2)",
+   "t": "1863-07-02T16:00",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-02T15:30",
+    "to": "1863-07-02T16:30"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-Q06-9MA",
+   "decision": "DEC-RECON-Q06-9MA-1",
+   "no_sibling_road": true,
+   "basis": [
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R318",
+     "page": "881",
+     "phrase": "at about 3.30 p. m. on July 2",
+     "says": "Lieut. Col. McGilvery: at about 3.30 p. m. on 2 July he received the order to report to General Sickles with a light 12-pounder battery and a rifled battery; the Fifth and Ninth Massachusetts were marched immediately (documented, a report of the brigade commander; the OCR prints \"1 received\" for \"I received\")."
+    },
+    {
+     "kind": "bachelder",
+     "claim": "TM2-109",
+     "says": "Bachelder 1876, sheet 2: the label of McGilvery’s Reserve Artillery on the day (COL. McGILVERY Reserve Arty.; the formation the 9th Massachusetts belongs to; ± its own sigma): the report prints no named place for the first position, so the formation’s label is the anchor."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R320",
+     "page": "886",
+     "phrase": "Remained in park until 4 p. m., when ordered by Lieutenant-Colonel McGilvery",
+     "says": "Lieut. Milton (9th Massachusetts): the battery stayed in park on the left of the Taneytown road until 4 p. m., when McGilvery ordered it to move to the left in support of Sickles’ corps (documented, own report)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R320",
+     "page": "886",
+     "phrase": "Went in battery in line with batteries of the Third Corps",
+     "says": "Lieut. Milton: the battery went in battery in line with the batteries of the Third Corps on the extreme left of the line, its left within 50 yards of a dense woods (documented, own report; no named place)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. The battery leaves the park on the left of the Taneytown road when McGilvery orders it left at 4 p. m. (Milton) and goes into battery on the extreme left of the Third Corps’ line. The place is the label of McGilvery’s artillery on the sheet of the day, not a label of the battery; the hour (16:00) is the clock at which the record’s windows of the battery open (Milton’s order); McGilvery prints his own order at about 3.30 p. m. and that the battery was marched immediately, Milton 4 p. m.: the two clocks are carried, none corrected, and the stop stands inside the window between them (the report prints no arrival clock) and the slot of each piece is the builder’s. The batteries of the layer’s record fire from here (gun-fire-record.json: GW-9MA-2JUL-1600-own and -mcgilvery). Evidence gap EG-RECON-Q06-9MA."
+  },
+  {
+   "id": "RC-9MA-2",
+   "units": [
+    "us-art-reserve-mcgilvery-9ma"
+   ],
+   "place": "The 9th Massachusetts Battery: the stand near the Trostle house, in the corner of the field where two stone walls met (named in words)",
+   "t": "1863-07-02T17:52",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-02T17:45",
+    "to": "1863-07-02T18:30"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-Q06-9MA",
+   "decision": "DEC-RECON-Q06-9MA-1",
+   "no_sibling_road": true,
+   "basis": [
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R318",
+     "page": "882",
+     "phrase": "whereupon I ordered them to retire 350 yards and renew their fire",
+     "says": "Lieut. Col. McGilvery: at about a quarter to 6 he ordered the batteries to retire 350 yards and renew their fire (documented, a report of the brigade commander)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R320",
+     "page": "886",
+     "phrase": "retired 300 yards, until we reached a position near which two stone walls met",
+     "says": "Lieut. Milton: after the Third Corps fell back the battery fired by prolonge and retired 300 yards to a position near which two stone walls met at an obtuse angle (documented, own report; no named place)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R318",
+     "page": "882",
+     "phrase": "I gave Captain Bigelow orders to hold his position as long as possible",
+     "says": "Lieut. Col. McGilvery: he ordered Captain Bigelow to hold his position as long as possible at all hazards, in order to give time to form a new line of artillery (documented, a report of the brigade commander)."
+    },
+    {
+     "kind": "report_words",
+     "report": "BL3-S030",
+     "page": "309~311",
+     "phrase": "made a stand close bv the Trostle house",
+     "says": "Brig. Gen. Hunt, Battles and Leaders vol. 3 (1888): Bigelow’s Ninth Massachusetts, retiring with prolonges fixed, made a stand close by the Trostle house (a post-war account by the chief of artillery, who was not with the battery; the OCR prints \"bv\" for \"by\"; inferred)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. At about a quarter to 6 (McGilvery) the battery is ordered to retire and renew its fire; it fixes its prolonges and retires to the position near the two stone walls, which Hunt places close by the Trostle house, where it is ordered to hold at all hazards. The place is the Trostle house of the gazetteer (identification stated on the place); the march between the two places is the retirement by prolonge and takes the time the layer’s march rate gives for the distance between them (about 380 m, where Milton prints 300 yards and McGilvery 350: the printed distances are carried, none is corrected to the other); it starts a minute after the order (the builder’s tuning, not a printed time). Evidence gap EG-RECON-Q06-9MA."
   }
  ],
  "roads": [

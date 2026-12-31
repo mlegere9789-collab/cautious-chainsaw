@@ -17,6 +17,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 BT = os.path.join(ROOT, 'docs', 'battle-theatre')
 DATA = os.path.join(BT, 'app', 'data', 'reconstructions.json')
 HOWARD = os.path.join(ROOT, 'tmp', 'library', 'conflicts', 'C-039', 'howard-1907_djvu.txt')
+BL3_TEXT = os.path.join(ROOT, 'tmp', 'src-txt', 'battlesleadersof03cent.txt')      # Battles and Leaders of the Civil War vol. 3 (1888), the held OCR text; the section id (BL3-S030) is the index's, the page is not re-derived here
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -63,6 +64,10 @@ def check(w):
         if not os.path.exists(HOWARD): return 'SKIP', 'held text absent'
         t = re.sub(r'\s+', ' ', re.sub(r'-\s*\n\s*', '', open(HOWARD, encoding='utf-8', errors='replace').read()))
         return ('OK' if re.sub(r'\s+', ' ', ph) in t else 'NOT FOUND'), 'Howard 1907 held text'
+    if re.match(r'BL3-S\d+$', rep):
+        if not os.path.exists(BL3_TEXT): return 'SKIP', 'held text absent'
+        t = re.sub(r'\s+', ' ', re.sub(r'-\s*\n\s*', '', open(BL3_TEXT, encoding='utf-8', errors='replace').read()))
+        return ('OK' if re.sub(r'\s+', ' ', ph) in t else 'NOT FOUND'), 'Battles and Leaders vol. 3 held text (page not re-derived)'
     return 'ERROR', f'unknown source {rep}'
 
 
@@ -72,7 +77,7 @@ def main():
     have_tmp = os.path.isdir(os.path.join(ROOT, 'tmp', 'library', 'or27'))
     rows = []
     for where, w in items(doc):
-        if not have_tmp and not w['report'].startswith('HOWARD'): rows.append((where, w['report'], w['page'], 'SKIP', 'the held texts (tmp/library) are absent')); continue
+        if not have_tmp and not w['report'].startswith(('HOWARD', 'BL3')): rows.append((where, w['report'], w['page'], 'SKIP', 'the held texts (tmp/library) are absent')); continue
         st, note = check(w); rows.append((where, w['report'], w['page'], st, note))
     bad = [r for r in rows if r[3] in ('NOT FOUND', 'MISMATCH', 'ERROR') or (r[3] == 'SKIP' and '--require' in ap)]
     if '--json' in ap: print(json.dumps([dict(zip(('where', 'report', 'page', 'status', 'note'), r)) for r in rows], indent=1))

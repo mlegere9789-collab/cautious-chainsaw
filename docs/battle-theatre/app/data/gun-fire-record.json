@@ -1038,7 +1038,7 @@
      "part": 1
     }
    ],
-   "note": "Ninth Massachusetts Battery (Milton; Bigelow commanded). The layer places the battery at the park (EG-GUN-03): the window plays only where the record places the guns."
+   "note": "Ninth Massachusetts Battery (Milton; Bigelow commanded). The layer stands the battery at the label of McGilvery's artillery for this window (reconstructed stop RC-9MA-1, DEC-RECON-Q06-9MA-1, EG-RECON-Q06-9MA): the window plays where the record places the guns."
   },
   {
    "id": "GW-9MA-2JUL-1600-mcgilvery",
@@ -1091,6 +1091,94 @@
     }
    ],
    "note": "McGilvery against Milton: after an hour's slow firing (17:00) or at about a quarter to 6."
+  },
+  {
+   "id": "GW-9MA-2JUL-1700-hold",
+   "units": [
+    "us-art-reserve-mcgilvery-9ma"
+   ],
+   "day": 2,
+   "from_min": 45660,
+   "to_min": 45812,
+   "from_iso": "1863-07-02T17:00",
+   "to_iso": "1863-07-02T19:32",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "plausible-procedural",
+   "start_tier": "inferred",
+   "end_tier": "plausible-procedural",
+   "start_basis": "derived: the order clock of the battery (16:00, Milton) plus Milton's \"After an hour's slow firing\": from there the battery \"covered the withdrawal of the batteries upon our right\" and fired \"at skirmishers on our left and the approaching line of battle on our right\": the report prints no clock for the stop of that fire",
+   "end_basis": "UPPER BOUND (E5): McGilvery prints that Bigelow \"did hold his position and execute his firing\" until forced to leave four guns, and that the Sixth Maine Battery reported \"just before sundown\", after the new line was formed: sunset 19:32 (history/placement.mjs PERIODS, a labelled convention); no clock is printed for the loss of the four guns",
+   "partial": null,
+   "conflict": null,
+   "alt": null,
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-1-R320",
+     "author": "Lieut. Richard S. Milton, Ninth Massachusetts Battery.",
+     "printed_page": "886",
+     "quote": "having covered the withdrawal of the batteries upon our right",
+     "role": "fire after the hour (Milton)",
+     "offset": [
+      3125356,
+      3125426
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R320",
+     "author": "Lieut. Richard S. Milton, Ninth Massachusetts Battery.",
+     "printed_page": "886",
+     "quote": "firing at skirmishers on our left and the approaching line of battle on our right",
+     "role": "fire while retiring (Milton)",
+     "offset": [
+      3125497,
+      3125594
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "882",
+     "quote": "I gave Captain Bigelow orders to hold his position as long as possible at all hazards",
+     "role": "the order to hold (McGilvery)",
+     "offset": [
+      3110747,
+      3110847
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "882",
+     "quote": "Captain Bigelow did hold his position and execute his firing",
+     "role": "the fire at the stand (McGilvery)",
+     "offset": [
+      3110968,
+      3111037
+     ],
+     "part": 1
+    },
+    {
+     "report_id": "OR27-1-R318",
+     "author": "Lieut. Col. Freeman McGilvery, First Maine Light Artillery, commanding- First Volimteer Brigade.",
+     "printed_page": "883",
+     "quote": "As soon as the Sixth Maine Battery reported, which was just before sundown",
+     "role": "UPPER BOUND of the stand (McGilvery)",
+     "offset": [
+      3112375,
+      3112461
+     ],
+     "part": 1
+    }
+   ],
+   "note": "Ninth Massachusetts Battery. The fire from the end of the hour of slow firing through the retirement by prolonge (GE-9MA-RETIRE) to the stand near the Trostle house (reconstructed stop RC-9MA-2, EG-RECON-Q06-9MA). It overlaps the end of the McGilvery alternative and continues the Milton alternative, so the choice of CF-GUN-PEACH-END does not change the stretch the battery serves; it changes the tier and the clock of the end of the FIRST window. The march of the retirement is placed at McGilvery's printed clock (the only clock printed for it). The four pieces silenced at the stand (Milton) have no clock: all pieces serve."
   },
   {
    "id": "GW-15NY-2JUL-1630-own",
@@ -5608,7 +5696,7 @@
      "part": 1
     }
    ],
-   "note": "Bigelow = the 9th Massachusetts battery (McGilvery R318: \"the two Massachusetts batteries\", Captains Bigelow and Phillips; Milton R320 took command of it). McGilvery orders the batteries to retire 350 yd; Milton prints 300 yd. The report places the battery at the Peach Orchard front (Trostle's); this layer places the battery at the Artillery Reserve park, so the retirement is NOT played (EG-GUN-03)."
+   "note": "Bigelow = the 9th Massachusetts battery (McGilvery R318: \"the two Massachusetts batteries\", Captains Bigelow and Phillips; Milton R320 took command of it). McGilvery orders the batteries to retire 350 yd; Milton prints 300 yd. The layer stands the battery at the first position (the label of McGilvery's artillery, RC-9MA-1) and marches it to the stand near the Trostle house (RC-9MA-2) from a minute after this clock (DEC-RECON-Q06-9MA-1, EG-RECON-Q06-9MA); the serving stretch continues across the clock (GW-9MA-2JUL-1700-hold), so the retirement is played (state 11)."
   }
  ],
  "aggregates": [
@@ -5632,7 +5720,7 @@
      "part": 1
     }
    ],
-   "note": "An aggregate of the stand after about a quarter to 6: no man, post or minute is printed. No gunner falls at the piece from this line (a fall needs its own time); state 12 (casualty) stays unplayed (EG-GUN-03)."
+   "note": "An aggregate of the stand after about a quarter to 6: no man, post or minute is printed. No gunner falls at the piece from this line (a fall needs its own time); state 12 (casualty) stays unplayed (EG-GUN-03: no minute of a fall is printed)."
   }
  ],
  "conflicts": [

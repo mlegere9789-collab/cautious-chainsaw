@@ -56,12 +56,12 @@ EVENTS = [
     {'id': 'GE-9MA-RETIRE', 'unit': 'us-art-reserve-mcgilvery-9ma', 'kind': 'prolonge_retire', 'at': (2, 17, 45), 'approx': True, 'distance_yd': [300, 350], 'tier': 'documented', 'time_basis': 'printed "about a quarter to 6 o\'clock"; the meridian is not printed in the passage (p. m. read from the context: the engagement of the afternoon)',
      'sources': [q('R318', 'At about a quarter to 6 o\'clock the enemy\'s infantry gained possession', 'time'), q('R318', 'Captain Bigelow retired by prolonge, firing canister', 'event'),
                  q('R320', 'prolonges were fixed, and, firing at skirmishers on our left', 'event (the battery\'s own report; 300 yd)')],
-     'note': 'Bigelow = the 9th Massachusetts battery (McGilvery R318: "the two Massachusetts batteries", Captains Bigelow and Phillips; Milton R320 took command of it). McGilvery orders the batteries to retire 350 yd; Milton prints 300 yd. The report places the battery at the Peach Orchard front (Trostle\'s); this layer places the battery at the Artillery Reserve park, so the retirement is NOT played (EG-GUN-03).'},
+     'note': 'Bigelow = the 9th Massachusetts battery (McGilvery R318: "the two Massachusetts batteries", Captains Bigelow and Phillips; Milton R320 took command of it). McGilvery orders the batteries to retire 350 yd; Milton prints 300 yd. The layer stands the battery at the first position (the label of McGilvery\'s artillery, RC-9MA-1) and marches it to the stand near the Trostle house (RC-9MA-2) from a minute after this clock (DEC-RECON-Q06-9MA-1, EG-RECON-Q06-9MA); the serving stretch continues across the clock (GW-9MA-2JUL-1700-hold), so the retirement is played (state 11).'},
 ]
 CASUALTIES = [
     {'id': 'GC-9MA-STAND', 'unit': 'us-art-reserve-mcgilvery-9ma', 'kind': 'aggregate', 'tier': 'documented', 'dated': False,
      'sources': [q('R318', 'one officer killed and the others wounded, and more than half his men', 'aggregate loss of the stand')],
-     'note': 'An aggregate of the stand after about a quarter to 6: no man, post or minute is printed. No gunner falls at the piece from this line (a fall needs its own time); state 12 (casualty) stays unplayed (EG-GUN-03).'},
+     'note': 'An aggregate of the stand after about a quarter to 6: no man, post or minute is printed. No gunner falls at the piece from this line (a fall needs its own time); state 12 (casualty) stays unplayed (EG-GUN-03: no minute of a fall is printed).'},
 ]
 
 
