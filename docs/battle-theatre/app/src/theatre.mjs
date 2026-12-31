@@ -16,6 +16,7 @@ import { worldFromUnits } from './world-from-units.mjs';
 import { validateLayer, validateUnits, validateArrivals, validateEvents, validateKit } from './history/contract.mjs';
 import { Stage } from './stage.mjs';
 import { Director, lensGain } from './director.mjs';
+import { blastOffset } from './blast-shake.mjs';
 import { flagWindOf } from './flag-wind.mjs';
 import { focusDistance, FOCUS_MIN_M } from './lens-focus.mjs';
 const LENS = { dof: 3, blur: 1 };       // circle-of-confusion gain (about 3 px at 1080p on the far ground and sky, capped at 14 px by the shader) and the shutter share of the camera's own motion
@@ -256,7 +257,11 @@ export class Theatre {
     if (this.audio) AudioHost.update({ t: st.t, playing: st.playing, speed: st.speed, rate: st.rate, dt, seeked: this._seekedForAudio === true, scrubbing: !!this.scrubbing, cam: this.cam, weather: this.wx, sun: this.sample }); this._seekedForAudio = false;
     let xMs = 0; if (this.ext) { const x0 = performance.now(); this.ext.update(st.t, dt * 1000, this.cam, !st.playing, st.speed); xMs = performance.now() - x0; }      // the added layers: update({tMin, dtMs, cam, paused, speed}) before the renderer's frame
     this.host.setFlagWind(flagWindOf(this, st.t, st.playing ? st.speed : 1, this.reduceMotion));       // round 9 (flag-shader.mjs): the wind of the weather timeline, the clock, the statutory star count of the date
-    const rs = this.host.frame(this.anim.t, this.cam); this.rs = rs; this.counters.frames++; const p5 = performance.now();
+    // muzzle-blast jolt (blast-shake.mjs): applied to the camera for this frame's draw only and taken off again, so the director's and the controls' own camera never carries it
+    const cam0 = this.cam, bs = this._blast || (this._blast = { yaw: 0, pitch: 0, y: 0, amp: 0 }), ah = this.audio && AudioHost.getCurrent && AudioHost.getCurrent();
+    blastOffset(ah && ah.blasts, ah ? ah.blastNow : 0, ah ? ah.blastWarp : 1, !!(ah && st.playing && st.cinema && !this.reduceMotion && S.camShake !== false), bs);
+    const sy = cam0.yaw, sp0 = cam0.pitch, sY = cam0.y; if (bs.amp > 0) { cam0.yaw += bs.yaw; cam0.pitch = Math.max(-1.55, Math.min(1.55, cam0.pitch + bs.pitch)); cam0.y += bs.y; }
+    const rs = this.host.frame(this.anim.t, this.cam); this.rs = rs; cam0.yaw = sy; cam0.pitch = sp0; cam0.y = sY; this.counters.frames++; const p5 = performance.now();
     this.inflight = (this.inflight || 0) + 1; this.host.done().then(() => { this.inflight--; }, () => { this.inflight = 0; });
     // overlay and rain
     const gp = this.gapPlaces || (this.gapPlaces = { units: this.layer.units.filter(isUnplaced).length, works: this.layer.objects.filter(o => !(o.line || o.at)).length, objs: this.layer.objects.filter(o => o.line || o.at) });
