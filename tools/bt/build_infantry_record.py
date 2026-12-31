@@ -131,6 +131,25 @@ def report_regiment(r, idx, roster=None):
     return None, 'the heading names no unique roster regiment (%s)' % ', '.join(sorted(set('%d %s' % (n, c) for _, _, n, c in regs)))
 
 
+# DEC-RECON-ROSTER-3, rule P0-SHARP: a report whose heading names a regiment (OR27-2-R527: "Reports of Maj. Eugene Blackford, Fifth Alabama Infantry") but whose body and signature are a battalion of
+# sharpshooters' own ("the corps of sharpshooters under my command", signed "Major Fifth Alabama, Comdg. Battalion of Sharpshooters") is the report of that battalion, not of the regiment the heading
+# names. Required, all of: the normalised text carries a signature "Comdg./Commanding (the) Battalion of Sharpshooters"; the army's roster holds exactly one infantry battalion or regiment whose name says
+# sharpshooter and whose verified commander has the author's surname. Otherwise the heading rule stands.
+SHARP_SIG = re.compile(r'(?i)\bcom(?:man)?d(?:g|ing|r)?\.?,?\s+(?:the\s+)?(?:a\s+)?battalion\s+of\s+sharp-?\s?shooters')
+
+
+def sharpshooter_report_unit(r, text, roster):
+    """the roster unit id of the sharpshooter battalion whose own report this is (rule P0-SHARP), or None"""
+    if not text or not SHARP_SIG.search(text) or not r.get('author'): return None
+    sur = re.sub(r'[^a-z]', '', r['author'].split()[-1].lower())
+    if len(sur) < 3: return None
+    army = army_of(r['part']); hits = []
+    for u in roster:
+        if u['arm'] != 'infantry' or u['level'] not in ('regiment', 'battalion') or u['army'] != army or not re.search(r'(?i)sharp-?\s?shooter', u['name']): continue
+        if any(re.sub(r'[^a-z]', '', (c.get('name') or '').split()[-1].lower()) == sur for c in (u.get('commanders_verified') or []) if c.get('name')): hits.append(u['id'])
+    return hits[0] if len(hits) == 1 else None
+
+
 def main_series(r):
     return r.get('series') == 'main'
 
@@ -152,6 +171,9 @@ def run():
         lvl = level_of(r); army = army_of(r['part'])
         P, text, a0 = rec_text(r)
         own, why = (report_regiment(r, idx, roster) if lvl == 'regiment' else (None, None))
+        if lvl == 'regiment':
+            sharp = sharpshooter_report_unit(r, text, roster)
+            if sharp: own, why = sharp, None                                  # P0-SHARP: the report of a sharpshooter battalion under a regiment's heading
         if lvl == 'regiment' and not own: rejects['regiment report with no unique roster unit: ' + (why or '')] += 1
         # a brigade report: the roster brigade whose regiments it names most (two at least)
         brig = None; votes = {}
@@ -413,12 +435,9 @@ def build():
     return recs, roster, by_id, idx, children, reg_ids, ev_out, docs, conflicts, lefts, rejects, rep_info, rep_stats, rej_by, review_excluded
 
 
-# DEC-RECON-ROSTER-2: a roster unit whose report IS held but is attributed by the heading rule (report_regiment) to another roster unit. The record carries the unit as a registered gap saying so; the report is not re-attributed
-# (that would move a window between two units without a rule), and no window is built for the unit. Nothing here is a source: the sentence names the report and the unit the builder gave it to.
-ATTRIBUTION_GAPS = {
-    'cs-2c-rodes-blackford': ('no_own_report', 'the report of Maj. Eugene Blackford (OR27-2-R527, held) is printed under the heading "Fifth Alabama Infantry"; the heading rule of this builder gives it to the 5th Alabama Infantry of O\'Neal\'s brigade '
-                              '(cs-2c-rodes-oneal-5al), and the report is not re-attributed to this sharpshooter battalion without a rule, so no window is built for the battalion (the link of the battalion to that report is in history/undrawn/kit-links.json)', ['OR27-2-R527']),
-}
+# DEC-RECON-ROSTER-3: the registered attribution gap of Blackford's battalion (DEC-RECON-ROSTER-2: the report OR27-2-R527 was given by the heading rule to the 5th Alabama Infantry) is closed by rule P0-SHARP
+# (sharpshooter_report_unit); the table stays for a unit whose report is held under another unit's heading and no rule yet gives it back (none now).
+ATTRIBUTION_GAPS = {}
 
 
 def gaps_of(by_id, reg_ids, ev_out, docs, rep_info, rep_stats, rej_by):

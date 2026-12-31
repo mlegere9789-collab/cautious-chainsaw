@@ -258,6 +258,11 @@ def build(ev_dir=K.EV, out_dir=KIT, write=True):
                 rec['gaps'] = gl
             if uid in RECON_ROWS:                                   # DEC-RECON-ROSTER-2: a unit the roster merge added with no kit record: its row is a marked reconstruction (register EG-RECON-ROSTER-6), never a verified one
                 rec['reconstruction'] = RECON_ROWS[uid]
+                read = sorted({o['field'] for o in ls if o['field'] not in ('strength_gap',)})
+                if read:                                            # DEC-RECON-ROSTER-3: the kit pass wrote lines for this unit before the roster held it (tools/bt/roster_attach_pending.py): the row says which fields they read and that no other field is verified
+                    rec['reconstruction'] = collections.OrderedDict(RECON_ROWS[uid], statement=RECON_ROWS[uid]['statement'].replace(
+                        'no evidence line of the kit pass names it, so no commander, strength, arms or dress is verified for it, and its row of this table says so',
+                        'the evidence lines that the kit pass wrote for it before the roster held it read only its %s; every other field of its row (strength, arms, dress and what the lines do not read) is not verified, and its row of this table says so' % ', '.join(read)))
             units[uid] = rec
             gl_lines = by.get('guns', [])
             if e.get('arm') == 'artillery' and (e['level'] in ('battery', 'artillery_battalion', 'artillery_brigade', 'artillery_group') or uid.startswith(('US.ART.', 'CS.ART.'))):

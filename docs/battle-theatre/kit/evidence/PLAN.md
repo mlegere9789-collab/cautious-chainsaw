@@ -31,13 +31,13 @@ Letters: **documented** = marked documented in the kit as built (its support was
 <!-- BEGIN GENERATED inventory -->
 | field | documented (as built) | inferred | plausible-procedural | gap | empty | units that carry the field |
 |---|---|---|---|---|---|---|
-| roster | 0 | 822 | 0 | 0 | 0 | 822 |
-| commander | 46 | 290 | 0 | 0 | 486 | 822 |
-| strength | 0 | 21 | 601 | 0 | 200 | 822 |
-| casualties | 0 | 21 | 0 | 0 | 801 | 822 |
-| arms | 14 | 20 | 468 | 0 | 1 | 503 |
-| guns | 27 | 5 | 0 | 98 | 4 | 134 |
-| dress (the twelve kit fields other than weapon, defaults included) | 15 | 1235 | 5464 | 0 | 918 | 7632 field cells |
+| roster | 0 | 831 | 0 | 0 | 0 | 831 |
+| commander | 46 | 290 | 0 | 0 | 495 | 831 |
+| strength | 0 | 21 | 608 | 0 | 202 | 831 |
+| casualties | 0 | 21 | 0 | 0 | 810 | 831 |
+| arms | 14 | 20 | 469 | 0 | 1 | 504 |
+| guns | 27 | 5 | 0 | 98 | 10 | 140 |
+| dress (the twelve kit fields other than weapon, defaults included) | 15 | 1261 | 5535 | 0 | 929 | 7740 field cells |
 <!-- END GENERATED inventory -->
 
 Reading the table: the roster's commanders, strengths and casualties are the PDF's (a lead), so even where a letter says inferred the pass re-checks them against the record. Most regiments have no kit record of their own: they inherit the default of their army and arm (the dress cells count those defaults once per unit). The nine defaults and the support-troop records are in group `army-hq`.
@@ -53,12 +53,12 @@ Reading the table: the roster's commanders, strengths and casualties are the PDF
 | `us-3c-1d` | US | 24 (24 + 0) | 19 | 134 | 25 (147k) | 0 | 14 | Army of the Potomac, III Corps: corps headquarters and the 1st Division (Birney and Ward: Graham, Ward, de Trobriand) |
 | `us-3c-2d` | US | 23 (23 + 0) | 19 | 130 | 24 (196k) | 0 | 14 | Army of the Potomac, III Corps: 2nd Division (Humphreys: Carr, Brewster, Burling) |
 | `us-5c` | US | 50 (50 + 0) | 37 | 268 | 34 (219k) | 0 | 14 | Army of the Potomac, V Corps: corps headquarters and the infantry of the three divisions (Barnes, Ayres, Crawford) |
-| `us-6c` | US | 49 (49 + 0) | 37 | 266 | 15 (77k) | 0 | 16 | Army of the Potomac, VI Corps: corps headquarters and the infantry of the three divisions (Wright, Howe, Newton and Wheaton) |
+| `us-6c` | US | 50 (50 + 0) | 38 | 272 | 15 (77k) | 0 | 16 | Army of the Potomac, VI Corps: corps headquarters and the infantry of the three divisions (Wright, Howe, Newton and Wheaton) |
 | `us-11c` | US | 37 (37 + 0) | 27 | 202 | 21 (169k) | 0 | 15 | Army of the Potomac, XI Corps: corps headquarters and the infantry of the three divisions (Barlow and Ames, von Steinwehr, Schurz) |
 | `us-12c` | US | 38 (38 + 0) | 29 | 210 | 43 (386k) | 0 | 14 | Army of the Potomac, XII Corps: corps headquarters and the infantry of the two divisions (Williams and Ruger, Geary) |
 | `us-art-corps` | US | 45 (45 + 0) | 38 | 294 | 28 (239k) | 0 | 35 | Army of the Potomac, the seven corps artillery brigades (Wainwright, Hazard, Randolph and Clark, Martin, Tompkins, Osborn, Muhlenberg) |
 | `us-art-reserve-horse` | US | 41 (41 + 0) | 33 | 251 | 30 (222k) | 0 | 14 | Army of the Potomac, Artillery Reserve (Tyler: five brigades and the train guard) and the two horse artillery brigades of the Cavalry Corps (Robertson, Tidball) |
-| `us-cav` | US | 44 (43 + 1) | 33 | 270 | 32 (392k) | 0 | 14 | Army of the Potomac, Cavalry Corps: corps headquarters and the three divisions (Buford, D. McM. Gregg, Kilpatrick) |
+| `us-cav` | US | 45 (44 + 1) | 34 | 277 | 32 (392k) | 0 | 14 | Army of the Potomac, Cavalry Corps: corps headquarters and the three divisions (Buford, D. McM. Gregg, Kilpatrick) |
 | `army-hq` | both | 28 (8 + 20) | 25 | 60 | 10 (91k) | 5 | 17 | Headquarters of both armies with their guards, escorts, engineers, signal and support troops, and the army-wide kit records and defaults |
 | `cs-mclaws` | CS | 26 (26 + 0) | 20 | 144 | 5 (59k) | 0 | 7 | Army of Northern Virginia, First Corps headquarters and McLaws' division (Kershaw, Barksdale, Semmes, Wofford) |
 | `cs-pickett` | CS | 20 (20 + 0) | 16 | 108 | 2 (35k) | 0 | 6 | Army of Northern Virginia, First Corps: Pickett's division (Garnett, Kemper, Armistead; Corse's brigade not on the field) |
@@ -71,9 +71,9 @@ Reading the table: the roster's commanders, strengths and casualties are the PDF
 | `cs-pender` | CS | 25 (25 + 0) | 20 | 140 | 7 (76k) | 0 | 7 | Army of Northern Virginia, Third Corps: Pender's division (McGowan and Perrin, Lane, Thomas, Scales) |
 | `cs-art-1c` | CS | 29 (29 + 0) | 23 | 182 | 13 (132k) | 0 | 11 | Army of Northern Virginia, First Corps artillery: the battalions of Cabell, Dearing and Henry and the corps reserve (Alexander, Washington Artillery) |
 | `cs-art-2c` | CS | 25 (25 + 0) | 19 | 157 | 12 (106k) | 0 | 13 | Army of Northern Virginia, Second Corps artillery: the battalions of Jones, Andrews (Latimer) and Carter and the corps reserve (Dance, Nelson) |
-| `cs-art-3c` | CS | 19 (19 + 0) | 15 | 115 | 9 (94k) | 0 | 11 | Army of Northern Virginia, Third Corps artillery: the battalions of Lane (Cutts), Garnett and Poague and the corps reserve (McIntosh, Pegram) |
+| `cs-art-3c` | CS | 26 (26 + 0) | 20 | 164 | 9 (94k) | 0 | 11 | Army of Northern Virginia, Third Corps artillery: the battalions of Lane (Cutts), Garnett and Poague and the corps reserve (McIntosh, Pegram) |
 | `cs-cav` | CS | 49 (49 + 0) | 38 | 257 | 24 (323k) | 0 | 8 | Army of Northern Virginia, Stuart's cavalry division (Hampton, Fitz Lee, W. H. F. Lee under Chambliss, Jenkins, Jones, Robertson), Imboden's command and the horse artillery |
-| **total** | | **831 (810 + 21)** | **648** | **4608** | | | | |
+| **total** | | **840 (819 + 21)** | **655** | **4670** | | | | |
 <!-- END GENERATED groups -->
 
 How the groups were formed. By formation: a corps or a division for infantry (one corps where it is small), the seven corps artillery brigades together, the Artillery Reserve with the two horse artillery brigades, each Confederate corps' artillery battalions together, the Union cavalry corps and Stuart's cavalry division; `army-hq` holds both army headquarters with their guards, escorts, engineers, signal and support troops, the nine army and arm defaults, and the kit records no formation claims. A unit belongs to exactly one group (the generator asserts it), so no fact has two writers. Kit batteries and cavalry regiments the roster does not break out are listed under their battalion or brigade; a few kit records the roster lacks or mislabels (`US.MN_CO_L`, `US.5NY_INF`, `CS.5ALBN`, `CS.SCSSBN`) are placed where the record says they belong, with the question stated in the unit's `kit[].note`. The workflow caps the pass at 26 groups; none of the 825 units is left out. Reading volume ranges from 35k characters of reports (Pickett's division, for which the record holds two reports) to about 400k. Every Union group also reads, for its own formations only, the abstracts and field returns of `OR27-1-R008` pp. 151-155 and the lists of officers killed and mortally wounded of `OR27-1-R013` pp. 188-192; every Confederate group the abstract `OR27-2-R425` pp. 291-293. Those tables are listed in each group's `reading_list.tables`, with the rule that a row belongs to the group that owns the unit.

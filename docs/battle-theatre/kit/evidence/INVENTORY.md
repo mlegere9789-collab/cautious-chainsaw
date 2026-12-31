@@ -3,17 +3,17 @@
 Built by `tools/bt/kit_evidence_plan.py` from the roster (`history/units.json`) and the kit tables; do not edit. One table per research group.
 Letters: **D** documented as built (its support was never re-read against the source), **I** inferred, **P** plausible-procedural, **G** registered open gap, **E** empty. `*` = the value sits on the unit's own record. Dress: count of the twelve dress fields by letter.
 
-## Totals over 831 units in 26 groups
+## Totals over 840 units in 26 groups
 
 | Field | D | I | P | G | E | units that carry the field |
 |---|---|---|---|---|---|---|
-| roster | 0 | 822 | 0 | 0 | 0 | 822 |
-| commander | 46 | 290 | 0 | 0 | 486 | 822 |
-| strength | 0 | 21 | 601 | 0 | 200 | 822 |
-| casualties | 0 | 21 | 0 | 0 | 801 | 822 |
-| arms | 14 | 20 | 468 | 0 | 1 | 503 |
-| guns | 27 | 5 | 0 | 98 | 4 | 134 |
-| dress (twelve kit fields per unit) | 15 | 1235 | 5464 | 0 | 918 | 7632 field cells |
+| roster | 0 | 831 | 0 | 0 | 0 | 831 |
+| commander | 46 | 290 | 0 | 0 | 495 | 831 |
+| strength | 0 | 21 | 608 | 0 | 202 | 831 |
+| casualties | 0 | 21 | 0 | 0 | 810 | 831 |
+| arms | 14 | 20 | 469 | 0 | 1 | 504 |
+| guns | 27 | 5 | 0 | 98 | 10 | 140 |
+| dress (twelve kit fields per unit) | 15 | 1261 | 5535 | 0 | 929 | 7740 field cells |
 
 ## us-1c
 
@@ -274,7 +274,7 @@ Army of the Potomac, V Corps: corps headquarters and the infantry of the three d
 
 Army of the Potomac, VI Corps: corps headquarters and the infantry of the three divisions (Wright, Howe, Newton and Wheaton)
 
-49 units (49 in the roster, 0 kit records with no roster unit).
+50 units (50 in the roster, 0 kit records with no roster unit).
 
 | unit id | name | level | on field | roster | commander | strength | casualties | arms or guns | dress | kit record |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -327,6 +327,7 @@ Army of the Potomac, VI Corps: corps headquarters and the infantry of the three 
 | `us-6c-3d-wheaton-98pa` | 98th PA | regiment | yes | I | E | P | E | P | I1P9E2 | - |
 | `us-6c-3d-wheaton-139pa` | 139th PA | regiment | yes | I | E | P | E | P | I1P9E2 | - |
 | `us-6c-2d-1brig` | 1st Brigade | brigade | no | I | E | E | E | - | - | - |
+| `us-6c-1d-provost-4nj` | 4th New Jersey, three companies (provost guard, First Division) | battalion | yes | I | E | P | E | P | I1P9E2 | - |
 
 ## us-11c
 
@@ -529,7 +530,7 @@ Army of the Potomac, Artillery Reserve (Tyler: five brigades and the train guard
 
 Army of the Potomac, Cavalry Corps: corps headquarters and the three divisions (Buford, D. McM. Gregg, Kilpatrick)
 
-44 units (43 in the roster, 1 kit records with no roster unit).
+45 units (44 in the roster, 1 kit records with no roster unit).
 
 | unit id | name | level | on field | roster | commander | strength | casualties | arms or guns | dress | kit record |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -575,6 +576,7 @@ Army of the Potomac, Cavalry Corps: corps headquarters and the three divisions (
 | `us-cav-3d-custer-6mi` | 6th MI | regiment | yes | I | I* | P | E | P* | I4P7E1 | `US.CAV.6MICH` |
 | `us-cav-3d-custer-7mi` | 7th MI | regiment | yes | I | I* | P | E | P* | I4P7E1 | `US.CAV.7MICH` |
 | `us-cav-2d-huey` | Huey's 2nd Brigade | brigade | no | I | I | E | E | - | - | - |
+| `us-cav-2d-mcintosh-3paheavy-h` | 3d Pennsylvania Heavy Artillery, section of Battery H, serving as light artillery (McIntosh) | battery | yes | I | E | P | E | E | I4P6E2 | - |
 | `us-cav-2d-mcintosh-purnell-a` | Purnell Legion Co A | company | yes | I | I* | P | E | P* | I4P7E1 | `US.CAV.PURNELL_A` |
 | `US.CAV.3WV` | 3rd West Virginia Cavalry (Cos A, C) | regiment | not in the roster | I | I* | E | E | I* | I4P7E1 | `US.CAV.3WV` |
 
@@ -998,20 +1000,27 @@ Army of Northern Virginia, Second Corps artillery: the battalions of Jones, Andr
 
 Army of Northern Virginia, Third Corps artillery: the battalions of Lane (Cutts), Garnett and Poague and the corps reserve (McIntosh, Pegram)
 
-19 units (19 in the roster, 0 kit records with no roster unit).
+26 units (26 in the roster, 0 kit records with no roster unit).
 
 | unit id | name | level | on field | roster | commander | strength | casualties | arms or guns | dress | kit record |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `cs-3c-anderson-cutts` | Cutts's battalion | artillery_battalion | yes | I | I | P | E | E | - | - |
+| `cs-3c-anderson-cutts` | Cutts's battalion | artillery_battalion | yes | I | I | E | E | - | - | - |
 | `cs-3c-heth-garnett` | Garnett's battalion | artillery_battalion | yes | I | I | E | E | - | - | - |
-| `cs-3c-pender-poague` | Poague's battalion | artillery_battalion | yes | I | I | P | E | E | - | - |
+| `cs-3c-pender-poague` | Poague's battalion | artillery_battalion | yes | I | I | E | E | - | - | - |
 | `cs-3c-res-art` | Reserve artillery R. L. Walker | artillery_group | yes | I | I | E | E | - | - | - |
 | `cs-3c-res-art-mcintosh` | McIntosh's battalion | artillery_battalion | yes | I | I | E | E | - | - | - |
 | `cs-3c-res-art-pegram` | Pegram's battalion | artillery_battalion | yes | I | I | E | E | - | - | - |
+| `cs-3c-anderson-cutts-coa` | Sumter Battalion, Company A (Ross) | battery | yes | I | E | P | E | E | I3P8E1 | - |
+| `cs-3c-anderson-cutts-cob` | Sumter Battalion, Company B (Patterson) | battery | yes | I | E | P | E | E | I3P8E1 | - |
+| `cs-3c-anderson-cutts-coc` | Sumter Battalion, Company C (Wingfield) | battery | yes | I | E | P | E | E | I3P8E1 | - |
 | `cs-3c-heth-garnett-donaldsonville` | Donaldsonville battery | battery | yes | I | E | P | E | G | I3P8E1 | `CS.ART.Donaldsonville` |
 | `cs-3c-heth-garnett-huger` | Huger battery | battery | yes | I | E | P | E | G | I3P8E1 | `CS.ART.Huger` |
 | `cs-3c-heth-garnett-lewis` | Lewis battery | battery | yes | I | E | P | E | G | I3P8E1 | `CS.ART.Lewis` |
 | `cs-3c-heth-garnett-norfolkblues` | Norfolk Blues battery | battery | yes | I | E | P | E | G | I3P8E1 | `CS.ART.Norfolk_Blues` |
+| `cs-3c-pender-poague-albemarle` | Albemarle (Virginia) Artillery (Wyatt) | battery | yes | I | E | P | E | E | I3P8E1 | - |
+| `cs-3c-pender-poague-brooke` | Virginia Battery (Brooke) | battery | yes | I | E | P | E | E | I3P8E1 | - |
+| `cs-3c-pender-poague-charlottenc` | Charlotte (North Carolina) Artillery (Graham) | battery | yes | I | E | P | E | E | I3P8E1 | - |
+| `cs-3c-pender-poague-madisonms` | Madison (Mississippi) Light Artillery (Ward) | battery | yes | I | E | P | E | E | I3P8E1 | - |
 | `cs-3c-res-art-mcintosh-2rockbridge` | 2nd Rockbridge battery | battery | yes | I | E | P | E | G | I3P8E1 | `CS.ART.2nd_Rockbridge` |
 | `cs-3c-res-art-mcintosh-danville` | Danville battery | battery | yes | I | E | P | E | G | I3P8E1 | `CS.ART.Danville` |
 | `cs-3c-res-art-mcintosh-hardawayal` | Hardaway AL battery | battery | yes | I | I* | P | E | I* | I3P8E1 | `CS.ART.HURT` |

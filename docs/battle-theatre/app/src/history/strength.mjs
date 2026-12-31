@@ -20,6 +20,9 @@ export const entryMembers = u => (u && u.entry && Array.isArray(u.entry.members)
 const isLeafLevel = u => ['regiment', 'battalion', 'battery', 'company', 'artillery_battalion'].includes(u.level) || (u.level === 'artillery_brigade' && u.children.length === 0 && u.arm === 'artillery') ||
   (u.children.length === 0 && ['brigade'].includes(u.level) && u.status !== 'on_field');
 const onField = u => u.status === 'on_field' || u.status === 'partly_on_field';
+// DEC-RECON-ROSTER-3 (EG-RECON-ROSTER-8): a person, a headquarters, a command or a group of artillery with nothing under it is not a leaf of the pools above (it takes no share of a formation's figure: a headquarters is not one of the units
+// that the corps total is divided among), but it can be DRAWN when the verified record gives it a figure of its own (a documented return, the persons the verified table names for it, or the one man of a person).
+export const isStaffLeaf = u => ['person', 'headquarters', 'command', 'artillery_group'].includes(u.level) && u.children.length === 0;
 // DEC-GROUND-EXTEND-1 (EG-RECON-ARRIVALS-2-08): the PRESENT PART of a unit. A regiment or battery that is on the field or partly on it and whose only sub-units (a company, a pair of batteries) are all NOT on the field
 // is itself a leaf of the pool: the sub-units carry no men on the field, so the men that are there are the unit's. Nothing is subtracted for the absent sub-units: the record prints no strength for them or for the present part, and a
 // subtraction would be an invented figure; the share is therefore the same as a sibling's and its basis says that it may include men of the absent part (an upper reading, plausible-procedural, never a count).

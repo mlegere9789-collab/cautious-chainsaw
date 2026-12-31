@@ -3,13 +3,13 @@
  "meta": {
   "source_text": "BIBLE/plan-clean.txt (the text of the plan, PDF B.2.4 and B.3)",
   "counts": {
-   "units_total": 810,
+   "units_total": 819,
    "by_army_level": {
     "CS/army": 1,
     "CS/artillery_battalion": 16,
     "CS/artillery_group": 4,
     "CS/battalion": 12,
-    "CS/battery": 61,
+    "CS/battery": 68,
     "CS/brigade": 44,
     "CS/command": 1,
     "CS/corps": 3,
@@ -19,8 +19,8 @@
     "CS/regiment": 195,
     "US/army": 1,
     "US/artillery_brigade": 13,
-    "US/battalion": 2,
-    "US/battery": 71,
+    "US/battalion": 3,
+    "US/battery": 72,
     "US/brigade": 60,
     "US/command": 1,
     "US/company": 7,
@@ -30,11 +30,11 @@
     "US/person": 1,
     "US/regiment": 270
    },
-   "US_regiments_incl_battalions_and_companies": 279,
-   "US_batteries": 71,
+   "US_regiments_incl_battalions_and_companies": 280,
+   "US_batteries": 72,
    "CS_regiments": 195,
    "CS_infantry_cavalry_regiments_and_battalions": 207,
-   "CS_batteries_named_in_PDF": 61,
+   "CS_batteries_named_in_PDF": 68,
    "CS_artillery_battalions": 16,
    "US_brigades": 60,
    "CS_brigades": 44,
@@ -50,21 +50,21 @@
   "regimental_commanders": "not in the PDF (stripped from the fetched order of battle, B.3); none supplied from the PDF. Commanders and strengths that the verified table (kit/verified_oob.json, Official Records and state volumes) documents are in commanders_verified and strength_verified (oob_adoption below)",
   "oob_adoption": {
    "applied": true,
-   "table_sha256": "0d05d7c21897f24aa069653f1d15b42a371b256c29b13326a91b06fec1bb9a08",
+   "table_sha256": "9533266ded3749743aeadb30aaf11f39cc3b04703da5e92425c1c7576e3c3aa3",
    "counts": {
-    "commanders": 795,
-    "strength_adopted": 186,
+    "commanders": 806,
+    "strength_adopted": 187,
     "strength_conflict": 36,
     "strength_bound_only": 6,
-    "strength_no_eligible_figure": 11,
-    "strength_no_documented_range": 33,
+    "strength_no_eligible_figure": 12,
+    "strength_no_documented_range": 34,
     "strength_adopted_inferred": 89,
     "strength_bound_only_inferred": 4,
-    "commanders_inferred_only": 119,
+    "commanders_inferred_only": 122,
     "strength_conflict_formation": 12,
-    "strength_reconstructed": 342,
-    "strength_aggregate_proxy": 3,
-    "strength_reconstruction_open": 29
+    "strength_reconstructed": 352,
+    "strength_aggregate_proxy": 4,
+    "strength_reconstruction_open": 24
    },
    "selection": "eligible: the fighting strength (taken_into_action, present_for_duty, effective_total, estimate_in_report; never an aggregate, roll or derived figure, never officers_only alone) whose date overlaps 1-3 July 1863, or, with no count inside the battle, a return (present_for_duty, effective_total) dated 1 to 7 days before it; ranked bounds last, then kind in that order, then date (inside the battle: the earliest; else the nearest before), then men kind, never by key order; a bound (less than / not more than / over / at least) is carried as a bound and never adopted as a count (status bound_only: the share stays, clamped to the bound); an approximate figure (about / nearly) is adopted as not exact; muskets (enlisted_only, rank_and_file) are not the total, officers are added only from a documented officers_only figure of the same basis, date and report; a conflict set is never resolved here",
    "sources": {
@@ -22356,7 +22356,8 @@
    "children": [
     "us-6c-1d-torbert",
     "us-6c-1d-bartlett",
-    "us-6c-1d-russell"
+    "us-6c-1d-russell",
+    "us-6c-1d-provost-4nj"
    ],
    "own_gate": false,
    "commanders_verified": [
@@ -34701,6 +34702,7 @@
     "us-cav-2d-mcintosh-1nj",
     "us-cav-2d-mcintosh-1pa",
     "us-cav-2d-mcintosh-3pa",
+    "us-cav-2d-mcintosh-3paheavy-h",
     "us-cav-2d-mcintosh-purnell-a"
    ],
    "own_gate": false,
@@ -55455,7 +55457,11 @@
    "flags": [],
    "notes": [],
    "id": "cs-3c-anderson-cutts",
-   "children": [],
+   "children": [
+    "cs-3c-anderson-cutts-coa",
+    "cs-3c-anderson-cutts-cob",
+    "cs-3c-anderson-cutts-coc"
+   ],
    "own_gate": false,
    "commanders_verified": [
     {
@@ -55468,11 +55474,7 @@
      ],
      "role": "listed as the commander of the Sumter Battalion in the table"
     }
-   ],
-   "strength_reconstruction_open": {
-    "why": "no_battery_count",
-    "detail": "no battery is listed under this unit in the verified table: the number of batteries is not in the record"
-   }
+   ]
   },
   {
    "army": "CS",
@@ -60166,7 +60168,12 @@
    "flags": [],
    "notes": [],
    "id": "cs-3c-pender-poague",
-   "children": [],
+   "children": [
+    "cs-3c-pender-poague-albemarle",
+    "cs-3c-pender-poague-brooke",
+    "cs-3c-pender-poague-charlottenc",
+    "cs-3c-pender-poague-madisonms"
+   ],
    "own_gate": false,
    "commanders_verified": [
     {
@@ -60178,11 +60185,7 @@
       "cs-art-3c:0020"
      ]
     }
-   ],
-   "strength_reconstruction_open": {
-    "why": "no_battery_count",
-    "detail": "no battery is listed under this unit in the verified table: the number of batteries is not in the record"
-   }
+   ]
   },
   {
    "army": "CS",
@@ -62991,9 +62994,25 @@
      "role": "commanding the army whose headquarters issued the report"
     }
    ],
-   "strength_reconstruction_open": {
-    "why": "no_peer_set",
-    "detail": "fewer than 3 peers of the same army, level and arm hold an adopted strength (sets tried: army 0, army 0, other_army 0)"
+   "strength_verified": {
+    "status": "reconstructed",
+    "method": "named_persons",
+    "tier": "plausible-procedural",
+    "min": 1,
+    "max": 1,
+    "sources": [
+     "KIT-OOB-RECON"
+    ],
+    "evidence_ids": [],
+    "register": "EG-RECON-ROSTER-8",
+    "inputs": {
+     "level": "headquarters",
+     "persons_named": [
+      "Robert E. Lee"
+     ]
+    },
+    "caps": [],
+    "basis": "RECONSTRUCTED, not documented: no held table or return prints a strength for this headquarters; the 1 person(s) the record names for it (Robert E. Lee) are drawn, a lower bound: the staff, orderlies and escort that it certainly had are not counted because no held text counts them for this unit. Register EG-RECON-ROSTER-8."
    }
   },
   {
@@ -63030,9 +63049,25 @@
      "role": "Chief of Artillery, First Army Corps"
     }
    ],
-   "strength_reconstruction_open": {
-    "why": "no_battery_count",
-    "detail": "no battery is listed under this unit in the verified table: the number of batteries is not in the record"
+   "strength_verified": {
+    "status": "reconstructed",
+    "method": "named_persons",
+    "tier": "plausible-procedural",
+    "min": 1,
+    "max": 1,
+    "sources": [
+     "KIT-OOB-RECON"
+    ],
+    "evidence_ids": [],
+    "register": "EG-RECON-ROSTER-8",
+    "inputs": {
+     "level": "artillery_group",
+     "persons_named": [
+      "J. B. Walton"
+     ]
+    },
+    "caps": [],
+    "basis": "RECONSTRUCTED, not documented: no held table or return prints a strength for this artillery group; the 1 person(s) the record names for it (J. B. Walton) are drawn, a lower bound: the staff, orderlies and escort that it certainly had are not counted because no held text counts them for this unit. Register EG-RECON-ROSTER-8."
    }
   },
   {
@@ -66575,6 +66610,246 @@
    "army": "CS",
    "level": "battery",
    "arm": "artillery",
+   "parent": "cs-3c-anderson-cutts",
+   "name_printed": "Sumter Battalion, Company A (Ross)",
+   "name": "Sumter Battalion, Company A (Ross)",
+   "commanders_printed": [],
+   "regs_printed": null,
+   "strength": null,
+   "status": "on_field",
+   "ledger_row": null,
+   "source": "UNDRAWN-ROSTER",
+   "flags": [
+    "roster_addition",
+    "reconstructed_roster_row"
+   ],
+   "notes": [
+    "added by the roster merge (DEC-RECON-ROSTER-2) from U-cs-3c-anderson-0001 of history/undrawn/cs-3c-anderson.jsonl, tier documented: The organization table prints the Sumter Battalion, Company A in the list of batteries under the Sumter Battalion, the artillery of Anderson's division (Maj. John Lane); the roster holds that formation as one unit and has no unit of this battery.",
+    "source: OR Ser. I vol. 27 pt. 2, OR27-2-R424 Organization of the Army of Northern Virginia at the battle of (xetti/sburg, July 1-3.*, p. 288",
+    "designation in the unit record: Sumter Battalion, Company A (Ross)",
+    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
+   ],
+   "id": "cs-3c-anderson-cutts-coa",
+   "children": [],
+   "own_gate": false,
+   "commanders_verified": [
+    {
+     "order": 1,
+     "name": "Hugh M. Ross",
+     "rank": "Capt.",
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-3c:0094"
+     ]
+    }
+   ],
+   "strength_verified": {
+    "status": "reconstructed",
+    "method": "peer_quartiles",
+    "tier": "plausible-procedural",
+    "min": 103,
+    "max": 114,
+    "sources": [
+     "KIT-OOB-RECON"
+    ],
+    "evidence_ids": [],
+    "register": "EG-RECON-STR-1",
+    "inputs": {
+     "peer_set": "other_army",
+     "peer_set_unit": null,
+     "cross_army": true,
+     "n_peers": 8,
+     "peer_ids": [
+      "us-1c-art-1pab",
+      "us-1c-art-5me",
+      "us-6c-art-3ny",
+      "us-art-reserve-fitzhugh-6me",
+      "us-art-reserve-fitzhugh-mda",
+      "us-art-reserve-mcgilvery-15ny",
+      "us-art-reserve-mcgilvery-5ma",
+      "us-art-reserve-mcgilvery-9ma"
+     ],
+     "peer_values": [
+      70,
+      103,
+      104,
+      104,
+      106,
+      114,
+      119,
+      136
+     ],
+     "p25": 103,
+     "p75": 114
+    },
+    "caps": [],
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 103 to 114 = the interquartile range of the strengths of its peers (8 cross-army units of the same army, level and arm in its other_army, strengths 70, 103, 104, 104, 106, 114, 119, 136; 25th and 75th percentile 103 and 114). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+   }
+  },
+  {
+   "army": "CS",
+   "level": "battery",
+   "arm": "artillery",
+   "parent": "cs-3c-anderson-cutts",
+   "name_printed": "Sumter Battalion, Company B (Patterson)",
+   "name": "Sumter Battalion, Company B (Patterson)",
+   "commanders_printed": [],
+   "regs_printed": null,
+   "strength": null,
+   "status": "on_field",
+   "ledger_row": null,
+   "source": "UNDRAWN-ROSTER",
+   "flags": [
+    "roster_addition",
+    "reconstructed_roster_row"
+   ],
+   "notes": [
+    "added by the roster merge (DEC-RECON-ROSTER-2) from U-cs-3c-anderson-0002 of history/undrawn/cs-3c-anderson.jsonl, tier documented: The organization table prints the Sumter Battalion, Company B, Capt. Patterson, in the list of batteries under the Sumter Battalion, the artillery of Anderson's division (Maj. John Lane); the roster holds that formation as one unit and has no unit of this battery.",
+    "source: OR Ser. I vol. 27 pt. 2, OR27-2-R424 Organization of the Army of Northern Virginia at the battle of (xetti/sburg, July 1-3.*, p. 288",
+    "designation in the unit record: Sumter Battalion, Company B (Patterson)",
+    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
+   ],
+   "id": "cs-3c-anderson-cutts-cob",
+   "children": [],
+   "own_gate": false,
+   "commanders_verified": [
+    {
+     "order": 1,
+     "name": "George M. Patterson",
+     "rank": "Capt.",
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-3c:0096"
+     ]
+    }
+   ],
+   "strength_verified": {
+    "status": "reconstructed",
+    "method": "peer_quartiles",
+    "tier": "plausible-procedural",
+    "min": 103,
+    "max": 114,
+    "sources": [
+     "KIT-OOB-RECON"
+    ],
+    "evidence_ids": [],
+    "register": "EG-RECON-STR-1",
+    "inputs": {
+     "peer_set": "other_army",
+     "peer_set_unit": null,
+     "cross_army": true,
+     "n_peers": 8,
+     "peer_ids": [
+      "us-1c-art-1pab",
+      "us-1c-art-5me",
+      "us-6c-art-3ny",
+      "us-art-reserve-fitzhugh-6me",
+      "us-art-reserve-fitzhugh-mda",
+      "us-art-reserve-mcgilvery-15ny",
+      "us-art-reserve-mcgilvery-5ma",
+      "us-art-reserve-mcgilvery-9ma"
+     ],
+     "peer_values": [
+      70,
+      103,
+      104,
+      104,
+      106,
+      114,
+      119,
+      136
+     ],
+     "p25": 103,
+     "p75": 114
+    },
+    "caps": [],
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 103 to 114 = the interquartile range of the strengths of its peers (8 cross-army units of the same army, level and arm in its other_army, strengths 70, 103, 104, 104, 106, 114, 119, 136; 25th and 75th percentile 103 and 114). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+   }
+  },
+  {
+   "army": "CS",
+   "level": "battery",
+   "arm": "artillery",
+   "parent": "cs-3c-anderson-cutts",
+   "name_printed": "Sumter Battalion, Company C (Wingfield)",
+   "name": "Sumter Battalion, Company C (Wingfield)",
+   "commanders_printed": [],
+   "regs_printed": null,
+   "strength": null,
+   "status": "on_field",
+   "ledger_row": null,
+   "source": "UNDRAWN-ROSTER",
+   "flags": [
+    "roster_addition",
+    "reconstructed_roster_row"
+   ],
+   "notes": [
+    "added by the roster merge (DEC-RECON-ROSTER-2) from U-cs-3c-anderson-0003 of history/undrawn/cs-3c-anderson.jsonl, tier documented: The organization table prints the Sumter Battalion, Company C in the list of batteries under the Sumter Battalion, the artillery of Anderson's division (Maj. John Lane); the roster holds that formation as one unit and has no unit of this battery.",
+    "source: OR Ser. I vol. 27 pt. 2, OR27-2-R424 Organization of the Army of Northern Virginia at the battle of (xetti/sburg, July 1-3.*, p. 288",
+    "designation in the unit record: Sumter Battalion, Company C (Wingfield)",
+    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
+   ],
+   "id": "cs-3c-anderson-cutts-coc",
+   "children": [],
+   "own_gate": false,
+   "commanders_verified": [
+    {
+     "order": 1,
+     "name": "John T. Wingfield",
+     "rank": "Capt.",
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-3c:0098"
+     ]
+    }
+   ],
+   "strength_verified": {
+    "status": "reconstructed",
+    "method": "peer_quartiles",
+    "tier": "plausible-procedural",
+    "min": 103,
+    "max": 114,
+    "sources": [
+     "KIT-OOB-RECON"
+    ],
+    "evidence_ids": [],
+    "register": "EG-RECON-STR-1",
+    "inputs": {
+     "peer_set": "other_army",
+     "peer_set_unit": null,
+     "cross_army": true,
+     "n_peers": 8,
+     "peer_ids": [
+      "us-1c-art-1pab",
+      "us-1c-art-5me",
+      "us-6c-art-3ny",
+      "us-art-reserve-fitzhugh-6me",
+      "us-art-reserve-fitzhugh-mda",
+      "us-art-reserve-mcgilvery-15ny",
+      "us-art-reserve-mcgilvery-5ma",
+      "us-art-reserve-mcgilvery-9ma"
+     ],
+     "peer_values": [
+      70,
+      103,
+      104,
+      104,
+      106,
+      114,
+      119,
+      136
+     ],
+     "p25": 103,
+     "p75": 114
+    },
+    "caps": [],
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 103 to 114 = the interquartile range of the strengths of its peers (8 cross-army units of the same army, level and arm in its other_army, strengths 70, 103, 104, 104, 106, 114, 119, 136; 25th and 75th percentile 103 and 114). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+   }
+  },
+  {
+   "army": "CS",
+   "level": "battery",
+   "arm": "artillery",
    "parent": "cs-3c-heth-garnett",
    "name_printed": "Donaldsonville battery",
    "name": "Donaldsonville battery",
@@ -66915,6 +67190,326 @@
    "strength_reconstruction_open": {
     "why": "no_peer_set",
     "detail": "fewer than 3 peers of the same army, level and arm hold an adopted strength (sets tried: brigade 0, army 2, army 2, other_army 0)"
+   }
+  },
+  {
+   "army": "CS",
+   "level": "battery",
+   "arm": "artillery",
+   "parent": "cs-3c-pender-poague",
+   "name_printed": "Albemarle (Virginia) Artillery (Wyatt)",
+   "name": "Albemarle (Virginia) Artillery (Wyatt)",
+   "commanders_printed": [],
+   "regs_printed": null,
+   "strength": null,
+   "status": "on_field",
+   "ledger_row": null,
+   "source": "UNDRAWN-ROSTER",
+   "flags": [
+    "roster_addition",
+    "reconstructed_roster_row"
+   ],
+   "notes": [
+    "added by the roster merge (DEC-RECON-ROSTER-2) from U-cs-3c-pender-resart-0001 of history/undrawn/cs-3c-pender-resart.jsonl, tier documented: The organization table prints the Albemarle (Virginia) Artillery, Capt. Wyatt, in the list of batteries under Maj. William T. Poague's artillery of Pender's division; the roster holds that formation as one unit and has no unit of this battery.",
+    "source: OR Ser. I vol. 27 pt. 2, OR27-2-R424 Organization of the Army of Northern Virginia at the battle of (xetti/sburg, July 1-3.*, p. 290",
+    "designation in the unit record: Albemarle (Virginia) Artillery (Wyatt)",
+    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
+   ],
+   "id": "cs-3c-pender-poague-albemarle",
+   "children": [],
+   "own_gate": false,
+   "commanders_verified": [
+    {
+     "order": 1,
+     "name": "James W. Wyatt",
+     "rank": "Capt.",
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-art-3c:0100"
+     ]
+    }
+   ],
+   "strength_verified": {
+    "status": "reconstructed",
+    "method": "peer_quartiles",
+    "tier": "plausible-procedural",
+    "min": 103,
+    "max": 114,
+    "sources": [
+     "KIT-OOB-RECON"
+    ],
+    "evidence_ids": [],
+    "register": "EG-RECON-STR-1",
+    "inputs": {
+     "peer_set": "other_army",
+     "peer_set_unit": null,
+     "cross_army": true,
+     "n_peers": 8,
+     "peer_ids": [
+      "us-1c-art-1pab",
+      "us-1c-art-5me",
+      "us-6c-art-3ny",
+      "us-art-reserve-fitzhugh-6me",
+      "us-art-reserve-fitzhugh-mda",
+      "us-art-reserve-mcgilvery-15ny",
+      "us-art-reserve-mcgilvery-5ma",
+      "us-art-reserve-mcgilvery-9ma"
+     ],
+     "peer_values": [
+      70,
+      103,
+      104,
+      104,
+      106,
+      114,
+      119,
+      136
+     ],
+     "p25": 103,
+     "p75": 114
+    },
+    "caps": [],
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 103 to 114 = the interquartile range of the strengths of its peers (8 cross-army units of the same army, level and arm in its other_army, strengths 70, 103, 104, 104, 106, 114, 119, 136; 25th and 75th percentile 103 and 114). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+   }
+  },
+  {
+   "army": "CS",
+   "level": "battery",
+   "arm": "artillery",
+   "parent": "cs-3c-pender-poague",
+   "name_printed": "Virginia Battery (Brooke)",
+   "name": "Virginia Battery (Brooke)",
+   "commanders_printed": [],
+   "regs_printed": null,
+   "strength": null,
+   "status": "on_field",
+   "ledger_row": null,
+   "source": "UNDRAWN-ROSTER",
+   "flags": [
+    "roster_addition",
+    "reconstructed_roster_row"
+   ],
+   "notes": [
+    "added by the roster merge (DEC-RECON-ROSTER-2) from U-cs-3c-pender-resart-0004 of history/undrawn/cs-3c-pender-resart.jsonl, tier documented: The organization table prints the Virginia Battery, Capt. Brooke, in the list of batteries under Maj. William T. Poague's artillery of Pender's division; the roster holds that formation as one unit and has no unit of this battery.",
+    "source: OR Ser. I vol. 27 pt. 2, OR27-2-R424 Organization of the Army of Northern Virginia at the battle of (xetti/sburg, July 1-3.*, p. 290",
+    "designation in the unit record: Virginia Battery (Brooke)",
+    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
+   ],
+   "id": "cs-3c-pender-poague-brooke",
+   "children": [],
+   "own_gate": false,
+   "commanders_verified": [
+    {
+     "order": 1,
+     "name": "J. V. Brooke",
+     "rank": "Capt.",
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-art-3c:0106"
+     ]
+    }
+   ],
+   "strength_verified": {
+    "status": "reconstructed",
+    "method": "peer_quartiles",
+    "tier": "plausible-procedural",
+    "min": 103,
+    "max": 114,
+    "sources": [
+     "KIT-OOB-RECON"
+    ],
+    "evidence_ids": [],
+    "register": "EG-RECON-STR-1",
+    "inputs": {
+     "peer_set": "other_army",
+     "peer_set_unit": null,
+     "cross_army": true,
+     "n_peers": 8,
+     "peer_ids": [
+      "us-1c-art-1pab",
+      "us-1c-art-5me",
+      "us-6c-art-3ny",
+      "us-art-reserve-fitzhugh-6me",
+      "us-art-reserve-fitzhugh-mda",
+      "us-art-reserve-mcgilvery-15ny",
+      "us-art-reserve-mcgilvery-5ma",
+      "us-art-reserve-mcgilvery-9ma"
+     ],
+     "peer_values": [
+      70,
+      103,
+      104,
+      104,
+      106,
+      114,
+      119,
+      136
+     ],
+     "p25": 103,
+     "p75": 114
+    },
+    "caps": [],
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 103 to 114 = the interquartile range of the strengths of its peers (8 cross-army units of the same army, level and arm in its other_army, strengths 70, 103, 104, 104, 106, 114, 119, 136; 25th and 75th percentile 103 and 114). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+   }
+  },
+  {
+   "army": "CS",
+   "level": "battery",
+   "arm": "artillery",
+   "parent": "cs-3c-pender-poague",
+   "name_printed": "Charlotte (North Carolina) Artillery (Graham)",
+   "name": "Charlotte (North Carolina) Artillery (Graham)",
+   "commanders_printed": [],
+   "regs_printed": null,
+   "strength": null,
+   "status": "on_field",
+   "ledger_row": null,
+   "source": "UNDRAWN-ROSTER",
+   "flags": [
+    "roster_addition",
+    "reconstructed_roster_row"
+   ],
+   "notes": [
+    "added by the roster merge (DEC-RECON-ROSTER-2) from U-cs-3c-pender-resart-0002 of history/undrawn/cs-3c-pender-resart.jsonl, tier documented: The organization table prints the Charlotte (North Carolina) Artillery, Capt. Graham, in the list of batteries under Maj. William T. Poague's artillery of Pender's division; the roster holds that formation as one unit and has no unit of this battery.",
+    "source: OR Ser. I vol. 27 pt. 2, OR27-2-R424 Organization of the Army of Northern Virginia at the battle of (xetti/sburg, July 1-3.*, p. 290",
+    "designation in the unit record: Charlotte (North Carolina) Artillery (Graham)",
+    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
+   ],
+   "id": "cs-3c-pender-poague-charlottenc",
+   "children": [],
+   "own_gate": false,
+   "commanders_verified": [
+    {
+     "order": 1,
+     "name": "Joseph Graham",
+     "rank": "Capt.",
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-art-3c:0102"
+     ]
+    }
+   ],
+   "strength_verified": {
+    "status": "reconstructed",
+    "method": "peer_quartiles",
+    "tier": "plausible-procedural",
+    "min": 103,
+    "max": 114,
+    "sources": [
+     "KIT-OOB-RECON"
+    ],
+    "evidence_ids": [],
+    "register": "EG-RECON-STR-1",
+    "inputs": {
+     "peer_set": "other_army",
+     "peer_set_unit": null,
+     "cross_army": true,
+     "n_peers": 8,
+     "peer_ids": [
+      "us-1c-art-1pab",
+      "us-1c-art-5me",
+      "us-6c-art-3ny",
+      "us-art-reserve-fitzhugh-6me",
+      "us-art-reserve-fitzhugh-mda",
+      "us-art-reserve-mcgilvery-15ny",
+      "us-art-reserve-mcgilvery-5ma",
+      "us-art-reserve-mcgilvery-9ma"
+     ],
+     "peer_values": [
+      70,
+      103,
+      104,
+      104,
+      106,
+      114,
+      119,
+      136
+     ],
+     "p25": 103,
+     "p75": 114
+    },
+    "caps": [],
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 103 to 114 = the interquartile range of the strengths of its peers (8 cross-army units of the same army, level and arm in its other_army, strengths 70, 103, 104, 104, 106, 114, 119, 136; 25th and 75th percentile 103 and 114). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+   }
+  },
+  {
+   "army": "CS",
+   "level": "battery",
+   "arm": "artillery",
+   "parent": "cs-3c-pender-poague",
+   "name_printed": "Madison (Mississippi) Light Artillery (Ward)",
+   "name": "Madison (Mississippi) Light Artillery (Ward)",
+   "commanders_printed": [],
+   "regs_printed": null,
+   "strength": null,
+   "status": "on_field",
+   "ledger_row": null,
+   "source": "UNDRAWN-ROSTER",
+   "flags": [
+    "roster_addition",
+    "reconstructed_roster_row"
+   ],
+   "notes": [
+    "added by the roster merge (DEC-RECON-ROSTER-2) from U-cs-3c-pender-resart-0003 of history/undrawn/cs-3c-pender-resart.jsonl, tier documented: The organization table prints the Madison (Mississippi) Light Artillery, Capt. Ward, in the list of batteries under Maj. William T. Poague's artillery of Pender's division; the roster holds that formation as one unit and has no unit of this battery.",
+    "source: OR Ser. I vol. 27 pt. 2, OR27-2-R424 Organization of the Army of Northern Virginia at the battle of (xetti/sburg, July 1-3.*, p. 290",
+    "designation in the unit record: Madison (Mississippi) Light Artillery (Ward)",
+    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
+   ],
+   "id": "cs-3c-pender-poague-madisonms",
+   "children": [],
+   "own_gate": false,
+   "commanders_verified": [
+    {
+     "order": 1,
+     "name": "George Ward",
+     "rank": "Capt.",
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-art-3c:0104"
+     ]
+    }
+   ],
+   "strength_verified": {
+    "status": "reconstructed",
+    "method": "peer_quartiles",
+    "tier": "plausible-procedural",
+    "min": 103,
+    "max": 114,
+    "sources": [
+     "KIT-OOB-RECON"
+    ],
+    "evidence_ids": [],
+    "register": "EG-RECON-STR-1",
+    "inputs": {
+     "peer_set": "other_army",
+     "peer_set_unit": null,
+     "cross_army": true,
+     "n_peers": 8,
+     "peer_ids": [
+      "us-1c-art-1pab",
+      "us-1c-art-5me",
+      "us-6c-art-3ny",
+      "us-art-reserve-fitzhugh-6me",
+      "us-art-reserve-fitzhugh-mda",
+      "us-art-reserve-mcgilvery-15ny",
+      "us-art-reserve-mcgilvery-5ma",
+      "us-art-reserve-mcgilvery-9ma"
+     ],
+     "peer_values": [
+      70,
+      103,
+      104,
+      104,
+      106,
+      114,
+      119,
+      136
+     ],
+     "p25": 103,
+     "p75": 114
+    },
+    "caps": [],
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 103 to 114 = the interquartile range of the strengths of its peers (8 cross-army units of the same army, level and arm in its other_army, strengths 70, 103, 104, 104, 106, 114, 119, 136; 25th and 75th percentile 103 and 114). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -68293,6 +68888,17 @@
    "id": "cs-cav-jenkins-jacksonbattery",
    "children": [],
    "own_gate": false,
+   "commanders_verified": [
+    {
+     "order": 1,
+     "name": "Thomas E. Jackson",
+     "rank": "Capt.",
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-cav:0098"
+     ]
+    }
+   ],
    "strength_verified": {
     "status": "reconstructed",
     "method": "peer_quartiles",
@@ -68724,6 +69330,37 @@
    "id": "us-12c-provost-10me",
    "children": [],
    "own_gate": false,
+   "commanders_verified": [
+    {
+     "order": 1,
+     "name": "John D. Beardsley",
+     "rank": "Capt",
+     "tier": "documented",
+     "evidence_ids": [
+      "us-12c:0005"
+     ]
+    }
+   ],
+   "strength_verified": {
+    "status": "no_documented_range",
+    "alternatives": [
+     {
+      "key": "effective_total|officers_and_men",
+      "low": 170,
+      "high": 170,
+      "tier": "inferred",
+      "spans_dates": false,
+      "by_as_of": {
+       "1863-07-04": [
+        170,
+        170
+       ]
+      }
+     }
+    ],
+    "default": null,
+    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
+   },
    "strength_reconstruction_open": {
     "why": "no_peer_set",
     "detail": "fewer than 3 peers of the same army, level and arm hold an adopted strength (sets tried: corps 0, army 0, other_army 2)"
@@ -68863,9 +69500,52 @@
    "id": "us-5c-hq-12ny-d-e",
    "children": [],
    "own_gate": false,
+   "commanders_verified": [
+    {
+     "order": 1,
+     "name": "Henry W. Rider",
+     "rank": "Capt.",
+     "tier": "documented",
+     "evidence_ids": [
+      "us-5c:0257"
+     ],
+     "role": "commanding the detachment"
+    }
+   ],
    "strength_reconstruction_open": {
     "why": "no_peer_set",
     "detail": "fewer than 3 peers of the same army, level and arm hold an adopted strength (sets tried: corps 0, army 0, other_army 0)"
+   }
+  },
+  {
+   "army": "US",
+   "level": "battalion",
+   "arm": "infantry",
+   "parent": "us-6c-1d",
+   "name_printed": "4th New Jersey, three companies (provost guard, First Division)",
+   "name": "4th New Jersey, three companies (provost guard, First Division)",
+   "commanders_printed": [],
+   "regs_printed": null,
+   "strength": null,
+   "status": "on_field",
+   "ledger_row": null,
+   "source": "UNDRAWN-ROSTER",
+   "flags": [
+    "roster_addition",
+    "reconstructed_roster_row"
+   ],
+   "notes": [
+    "added by the roster merge (DEC-RECON-ROSTER-2) from U-us-6c-1d-2d-0003 of history/undrawn/us-6c-1d-2d.jsonl, tier documented: The organization table prints the 4th New Jersey (three companies), Capt. William R. Maxwell, under a heading that the text layer damages (Provost Chmrd), between the heading of the First Division of the Sixth Army Corps and its First Brigade.",
+    "source: OR Ser. I vol. 27 pt. 1, OR27-1-R009 Organization of the Army of the Potomac, Maj. Oen. George G. Meade, U. S. Army, commanding, at the battle of Gettyshwrg, July 1—3, 1863., p. 162",
+    "designation in the unit record: 4th New Jersey, three companies (provost guard, First Division)",
+    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
+   ],
+   "id": "us-6c-1d-provost-4nj",
+   "children": [],
+   "own_gate": false,
+   "strength_reconstruction_open": {
+    "why": "no_peer_set",
+    "detail": "fewer than 3 peers of the same army, level and arm hold an adopted strength (sets tried: division 0, army 0, other_army 2)"
    }
   },
   {
@@ -68894,9 +69574,114 @@
    "id": "us-aop-hq-provost",
    "children": [],
    "own_gate": false,
-   "strength_reconstruction_open": {
-    "why": "no_peer_set",
-    "detail": "fewer than 3 peers of the same army, level and arm hold an adopted strength (sets tried: headquarters 0, army 0, other_army 0)"
+   "strength_verified": {
+    "status": "adopted",
+    "basis_key": "present_for_duty|enlisted_only",
+    "min": 1529,
+    "max": 1529,
+    "tier": "documented",
+    "basis": "documented: present for duty on the date of a return; enlisted only; as of 1863-06-30; 1 line (OR27-1-R008); range 1529 to 1529 on 1863-06-30. Total = enlisted_only 1445 + officers_only 84 (documented, same report and date). Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection). Other documented bases of this unit are carried as alternatives; the record does not rank them. PRE-BATTLE RETURN: this is the return of 1863-06-30, 1 day(s) before the battle, adopted because no count inside the battle is documented for this unit.",
+    "sources": [
+     "OR27-1"
+    ],
+    "cites": [
+     {
+      "report_id": "OR27-1-R008",
+      "printed_page": 151,
+      "evidence_id": "army-hq:0231"
+     },
+     {
+      "report_id": "OR27-1-R008",
+      "printed_page": 151,
+      "evidence_id": "army-hq:0232"
+     }
+    ],
+    "evidence_ids": [
+     "army-hq:0231",
+     "army-hq:0232"
+    ],
+    "alternatives": [
+     {
+      "key": "present_for_duty|enlisted_only",
+      "low": 1445,
+      "high": 1445,
+      "tier": "documented",
+      "spans_dates": false,
+      "by_as_of": {
+       "1863-06-30": [
+        1445,
+        1445
+       ]
+      },
+      "by_as_of_status": {
+       "1863-06-30": {
+        "eligible": true
+       }
+      }
+     },
+     {
+      "key": "present_for_duty|officers_only",
+      "low": 84,
+      "high": 84,
+      "tier": "documented",
+      "spans_dates": false,
+      "by_as_of": {
+       "1863-06-30": [
+        84,
+        84
+       ]
+      },
+      "by_as_of_status": {
+       "1863-06-30": {
+        "eligible": false,
+        "why_not": "men kind officers_only is not a total strength"
+       }
+      }
+     },
+     {
+      "key": "aggregate_present|aggregate",
+      "low": 1787,
+      "high": 1787,
+      "tier": "documented",
+      "spans_dates": false,
+      "by_as_of": {
+       "1863-06-30": [
+        1787,
+        1787
+       ]
+      },
+      "by_as_of_status": {
+       "1863-06-30": {
+        "eligible": false,
+        "why_not": "an engagement figure dated before the battle (1863-06-30): another engagement"
+       }
+      }
+     }
+    ],
+    "figure_kind": "officers_and_men",
+    "exact": true,
+    "as_of": "1863-06-30",
+    "composition": [
+     {
+      "key": "present_for_duty|enlisted_only",
+      "low": 1445,
+      "high": 1445,
+      "evidence_ids": [
+       "army-hq:0231"
+      ]
+     },
+     {
+      "key": "present_for_duty|officers_only",
+      "low": 84,
+      "high": 84,
+      "evidence_ids": [
+       "army-hq:0232"
+      ]
+     }
+    ],
+    "flag": "pre_battle_return",
+    "pre_battle_days": 1,
+    "officers_documented": true
    }
   },
   {
@@ -68925,9 +69710,154 @@
    "id": "us-aop-hq-signal",
    "children": [],
    "own_gate": false,
-   "strength_reconstruction_open": {
-    "why": "no_peer_set",
-    "detail": "fewer than 3 peers of the same army, level and arm hold an adopted strength (sets tried: headquarters 0, army 0, other_army 0)"
+   "strength_verified": {
+    "status": "adopted",
+    "basis_key": "aggregate_present|officers_and_men",
+    "min": 6,
+    "max": 6,
+    "tier": "inferred",
+    "flag": "aggregate_proxy",
+    "figure_kind": "officers_and_men",
+    "exact": true,
+    "as_of": "1863-06-30",
+    "sources": [
+     "OR27-1"
+    ],
+    "cites": [
+     {
+      "report_id": "OR27-1-R008",
+      "printed_page": 151,
+      "evidence_id": "army-hq:0235"
+     }
+    ],
+    "evidence_ids": [
+     "army-hq:0235"
+    ],
+    "inferred_lines": [
+     "army-hq:0235"
+    ],
+    "alternatives": [
+     {
+      "key": "present_for_duty|officers_only",
+      "low": 6,
+      "high": 6,
+      "tier": "documented",
+      "spans_dates": false,
+      "by_as_of": {
+       "1863-06-30": [
+        6,
+        6
+       ]
+      },
+      "by_as_of_status": {
+       "1863-06-30": {
+        "eligible": false,
+        "why_not": "men kind officers_only is not a total strength"
+       }
+      }
+     },
+     {
+      "key": "aggregate_present|officers_and_men",
+      "low": 6,
+      "high": 6,
+      "tier": "documented",
+      "spans_dates": false,
+      "by_as_of": {
+       "1863-06-30": [
+        6,
+        6
+       ]
+      },
+      "by_as_of_status": {
+       "1863-06-30": {
+        "eligible": false,
+        "why_not": "an engagement figure dated before the battle (1863-06-30): another engagement"
+       }
+      }
+     }
+    ],
+    "register": "EG-RECON-STR-2",
+    "basis": "INFERRED, not documented, RECONSTRUCTED from the unit's own printed figure of another kind: the report prints 6-6 for the men present (aggregate_present|officers_and_men on 1863-06-30), which counts every man present, detached and extra-duty men included, and is therefore an upper estimate of the men in the fight, not the fighting strength. It is drawn as the unit's range because it is the only figure of this unit dated in or just before the battle; drawn: the top of the range. Register EG-RECON-STR-2."
+   }
+  },
+  {
+   "army": "US",
+   "level": "battery",
+   "arm": "artillery",
+   "parent": "us-cav-2d-mcintosh",
+   "name_printed": "3d Pennsylvania Heavy Artillery, section of Battery H, serving as light artillery (McIntosh)",
+   "name": "3d Pennsylvania Heavy Artillery, section of Battery H, serving as light artillery (McIntosh)",
+   "commanders_printed": [],
+   "regs_printed": null,
+   "strength": null,
+   "status": "on_field",
+   "ledger_row": null,
+   "source": "UNDRAWN-ROSTER",
+   "flags": [
+    "roster_addition",
+    "reconstructed_roster_row"
+   ],
+   "notes": [
+    "added by the roster merge (DEC-RECON-ROSTER-2) from U-us-cav-2d-3d-art-0003 of history/undrawn/us-cav-2d-3d-art.jsonl, tier documented: The organization table prints a section of Battery H, 3d Pennsylvania Heavy Artillery, Capt. W. D. Rank, in the First Brigade of the Second Cavalry Division, with a footnote \"Serving as light artillery\".",
+    "source: OR Ser. I vol. 27 pt. 1, OR27-1-R009 Organization of the Army of the Potomac, Maj. Oen. George G. Meade, U. S. Army, commanding, at the battle of Gettyshwrg, July 1—3, 1863., p. 166",
+    "designation in the unit record: 3d Pennsylvania Heavy Artillery, section of Battery H, serving as light artillery (McIntosh)",
+    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
+   ],
+   "id": "us-cav-2d-mcintosh-3paheavy-h",
+   "children": [],
+   "own_gate": false,
+   "commanders_verified": [
+    {
+     "order": 1,
+     "name": "W. D. Rank",
+     "rank": "Capt.",
+     "tier": "documented",
+     "evidence_ids": [
+      "us-cav:0078"
+     ]
+    }
+   ],
+   "strength_verified": {
+    "status": "reconstructed",
+    "method": "peer_quartiles",
+    "tier": "plausible-procedural",
+    "min": 103,
+    "max": 114,
+    "sources": [
+     "KIT-OOB-RECON"
+    ],
+    "evidence_ids": [],
+    "register": "EG-RECON-STR-1",
+    "inputs": {
+     "peer_set": "army",
+     "peer_set_unit": "us-aop",
+     "cross_army": false,
+     "n_peers": 8,
+     "peer_ids": [
+      "us-1c-art-1pab",
+      "us-1c-art-5me",
+      "us-6c-art-3ny",
+      "us-art-reserve-fitzhugh-6me",
+      "us-art-reserve-fitzhugh-mda",
+      "us-art-reserve-mcgilvery-15ny",
+      "us-art-reserve-mcgilvery-5ma",
+      "us-art-reserve-mcgilvery-9ma"
+     ],
+     "peer_values": [
+      70,
+      103,
+      104,
+      104,
+      106,
+      114,
+      119,
+      136
+     ],
+     "p25": 103,
+     "p75": 114
+    },
+    "caps": [],
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 103 to 114 = the interquartile range of the strengths of its peers (8 units of the same army, level and arm in its army, strengths 70, 103, 104, 104, 106, 114, 119, 136; 25th and 75th percentile 103 and 114). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {

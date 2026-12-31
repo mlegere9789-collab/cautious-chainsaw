@@ -35,12 +35,12 @@ const grid = []; for (let t = t0(1, 0); t <= t0(4, 12); t += 97) grid.push(t);
 
 // ======================================================================================================== the artillery train
 test('Q14: every drawn battery has a gun count with a basis (stated, Official Records, joined entry, printed default) or is listed as a gap; a stated count is never overridden and the kit table is matched', () => {
-  const drawn = L.units.filter(u => u.arm === 'artillery' && !(u.children && u.children.length) && u.drawn);
+  const drawn = L.units.filter(u => u.arm === 'artillery' && !(u.children && u.children.length) && u.drawn && u.level !== 'artillery_group');      // DEC-RECON-ROSTER-3: the staff group of a corps' chief of artillery (drawn as the person the record names) has no guns and no train
   assert.equal(plan.batteries.length, drawn.length); assert.ok(drawn.length >= 70);
   const gapIds = new Set(plan.gaps.map(g => g.unit));
   for (const b of plan.batteries) {
     const u = L.units[b.unit]; assert.equal(u.id, b.id);
-    if (u.guns.status === 'drawn') { assert.equal(b.stated, u.guns.count); assert.equal(b.fill, null); const m = (bg.verified || []).find(x => x.history === b.id) || bg.matched.find(x => x.history === b.id); assert.ok(m && m.total === b.stated, `${b.id}: the kit table says ${m && m.total}`); }
+    if (u.guns.status === 'drawn') { assert.equal(b.stated, u.guns.count); assert.equal(b.fill, null); const m = (bg.verified || []).find(x => x.history === b.id) || (bg.inferred || []).find(x => x.history === b.id) || bg.matched.find(x => x.history === b.id);   /* DEC-RECON-ROSTER-3: a battery whose count the table holds as inferred (1st NJ B, Seeley) is in `inferred`, not in `verified`: the search missed it and failed at the tip */ assert.ok(m && m.total === b.stated, `${b.id}: the kit table says ${m && m.total}`); }
     else if (b.unresolved) assert.ok(gapIds.has(b.id), b.id + ' has no count and is not listed as a gap');
     else { assert.ok(b.fill && b.fill.basis && b.fill.tier && b.fill.count > 0, b.id); assert.notEqual(b.fill.tier, 'documented', b.id + ': a filled count is never documented'); assert.ok(['or_report', 'combined_entry_split', 'printed_total', 'battalion_fill', 'pdf_default_fill'].includes(b.fill.source)); }
   }
@@ -287,4 +287,21 @@ test('the register is complete: every ws6-EG id the data files cite has a propos
   const cited = new Set((JSON.stringify(train) + JSON.stringify(d3)).match(/ws6-EG-\d\d/g) || []); assert.ok(cited.size >= 4);
   for (const id of cited) assert.ok(files.some(f => f.startsWith(id)), `${id} has no proposed register entry`);
   for (const f of files) { const s = fs.readFileSync(path.join(dir, f), 'utf8'); assert.match(s, /\| Confidence tier \|/); assert.match(s, /\| Owner decision requested \|/); assert.ok(!/\| Confidence tier \| documented \|/.test(s), f + ' claims a documented tier'); }
+});
+
+// DEC-RECON-ROSTER-3: the printed inventory is a ceiling for the defaults that the structures lane gives out (never for a count a report prints): the section of Battery H, 3d Pennsylvania Heavy Artillery, is counted by McGilvery
+// (two 3-inch guns, us-cav:0310) and the Union batteries draw no more than the inventory; a fill that would pass the ceiling is cut to the room that is left, and a battery with no room is a listed gap.
+test('the ceiling: the section of Battery H draws its two printed guns; a default that would pass the printed inventory is cut to the room left (negative control: with no ceiling the same units pass it)', () => {
+  const sec = plan.batteries.find(b => b.id === 'us-cav-2d-mcintosh-3paheavy-h'); assert.ok(sec, 'the section is a drawn unit of the roster'); assert.equal(sec.stated, 2); assert.equal(sec.fill, null);
+  const t = AT.totals(null); assert.ok(t.union.guns <= t.union.inventory.high, `Union ${t.union.guns} of ${t.union.inventory.high}`);
+  const mk = (id, side) => ({ id, name: id, arm: 'artillery', level: 'battery', side, drawn: true, strength: { drawn: 10 }, children: [], guns: { status: 'none' } });
+  const trainOf = high => ({ gun_policies: { plausible_fill: { union_guns_per_battery: 6, confederate_guns_per_battery: 4 } }, battalions: {}, or_counts: {}, layout: {}, inventory_total_check: { union: { low: 0, high }, confederate: { low: 0, high: 99 } } });
+  const us = [mk('u1', 'union'), mk('u2', 'union'), mk('u3', 'union')], bgs = { matched: [], combined: [] };
+  const cut = planArtillery({ units: us, train: trainOf(10), batteryGuns: bgs });
+  assert.deepEqual(cut.batteries.map(b => b.fill ? b.fill.count : 0), [6, 4, 0]); assert.equal(cut.batteries[1].fill.capped_from, 6); assert.ok(/ceiling/.test(cut.batteries[1].fill.basis));
+  assert.equal(cut.batteries[2].unresolved, true); assert.deepEqual(cut.gaps.map(g => g.unit), ['u3']);
+  const free = planArtillery({ units: us, train: trainOf(99), batteryGuns: bgs });
+  assert.deepEqual(free.batteries.map(b => b.fill.count), [6, 6, 6], 'negative control: with room under the ceiling every default is given whole'); assert.deepEqual(free.gaps, []);
+  const stated = planArtillery({ units: [{ ...mk('s1', 'union'), guns: { status: 'drawn', count: 12, tier: 'documented', types: [] } }, ...us], train: trainOf(10), batteryGuns: bgs });
+  assert.equal(stated.batteries[0].stated, 12, 'a printed count is never cut by the ceiling');
 });

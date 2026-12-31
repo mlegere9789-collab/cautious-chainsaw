@@ -26,11 +26,14 @@ const scenario = (F, choices) => { F.stage.loadScenario({ id: 'x', choices, opti
 const crewUi = (F, id, k) => F.nL + F.world.extra.findIndex(e => e.parent === F.L.units.findIndex(u => u.id === id) && e.k === k);
 
 // what the reports print, as the window each of the 24 new windows plays (from, to in minutes of 3 July) and the pieces: the guard against a clock that was not printed
-const ONE = { 'cs-1c-res-art-alexander-bath': [[13, 0], [13, 30]], 'cs-1c-mclaws-cabell': [[13, 0], [15, 0]], 'cs-3c-res-art-mcintosh': [[13, 0], [15, 0]], 'cs-3c-anderson-cutts': [[13, 0], [15, 0]], 'cs-3c-pender-poague': [[13, 0], [15, 0]], 'cs-1c-res-art-washington': [[13, 0], [13, 30]] };
-const TWO = { 'cs-1c-res-art-alexander-bath': [[14, 0], [14, 30]], 'cs-1c-mclaws-cabell': [[14, 0], [15, 0]], 'cs-3c-res-art-mcintosh': [[14, 0], [15, 0]], 'cs-3c-anderson-cutts': [[14, 0], [15, 0]], 'cs-3c-pender-poague': [[14, 0], [15, 0]], 'cs-1c-res-art-washington': [[14, 0], [14, 30]] };
+// DEC-RECON-ROSTER-3: Cutts' and Poague's battalions are formations of batteries; the windows of the signal are re-read for each battery that has pieces at the position (Lane: Ross' five and Wingfield's five; Poague: three of Wyatt's, two of Graham's and five Napoleons of Ward's and Brooke's together). Patterson's battery has no window.
+const BATS = ['cs-3c-anderson-cutts-coa', 'cs-3c-anderson-cutts-coc', 'cs-3c-pender-poague-albemarle', 'cs-3c-pender-poague-charlottenc', 'cs-3c-pender-poague-madisonms', 'cs-3c-pender-poague-brooke'];
+const BAT13 = Object.fromEntries(BATS.map(u => [u, [[13, 0], [15, 0]]])), BAT14 = Object.fromEntries(BATS.map(u => [u, [[14, 0], [15, 0]]]));
+const ONE = { 'cs-1c-res-art-alexander-bath': [[13, 0], [13, 30]], 'cs-1c-mclaws-cabell': [[13, 0], [15, 0]], 'cs-3c-res-art-mcintosh': [[13, 0], [15, 0]], ...BAT13, 'cs-1c-res-art-washington': [[13, 0], [13, 30]] };
+const TWO = { 'cs-1c-res-art-alexander-bath': [[14, 0], [14, 30]], 'cs-1c-mclaws-cabell': [[14, 0], [15, 0]], 'cs-3c-res-art-mcintosh': [[14, 0], [15, 0]], ...BAT14, 'cs-1c-res-art-washington': [[14, 0], [14, 30]] };
 const MCG = ['us-art-reserve-mcgilvery-5ma', 'us-art-reserve-mcgilvery-15ny', 'us-art-reserve-taft-2ct', 'us-art-reserve-mcgilvery-pac', 'us-art-reserve-mcgilvery-paf', 'us-art-reserve-fitzhugh-6me'];
 const OWN = Object.fromEntries([...MCG.map(u => [u, [[14, 0], [15, 0]]]), ['us-art-reserve-taft-5ny', [[13, 30], [15, 0]]]]), HUNT = Object.fromEntries([...MCG.map(u => [u, [[14, 0], [14, 30]]]), ['us-art-reserve-taft-5ny', [[13, 30], [14, 30]]]]);
-const PIECES = { 'cs-1c-res-art-washington': { n: 8, of: 10, stand_in: false }, 'cs-3c-pender-poague': { n: 10, of: 16, stand_in: true }, 'cs-3c-anderson-cutts': { n: 10, of: 17, stand_in: true }, 'us-art-reserve-taft-5ny': { n: 5, of: 6, stand_in: true }, 'cs-1c-mclaws-cabell': { n: 15, of: 15, stand_in: false }, 'cs-3c-res-art-mcintosh': { n: 15, of: 15, stand_in: false } };
+const PIECES = { 'cs-1c-res-art-washington': { n: 8, of: 10, stand_in: false }, 'cs-3c-anderson-cutts-coa': { n: 5, of: 5, stand_in: false }, 'cs-3c-anderson-cutts-coc': { n: 5, of: 5, stand_in: false }, 'cs-3c-pender-poague-albemarle': { n: 3, of: 4, stand_in: true }, 'cs-3c-pender-poague-charlottenc': { n: 2, of: 4, stand_in: true }, 'cs-3c-pender-poague-brooke': { n: 3, of: 4, stand_in: true }, 'cs-3c-pender-poague-madisonms': { n: 2, of: 4, stand_in: true }, 'us-art-reserve-taft-5ny': { n: 5, of: 6, stand_in: true }, 'cs-1c-mclaws-cabell': { n: 15, of: 15, stand_in: false }, 'cs-3c-res-art-mcintosh': { n: 15, of: 15, stand_in: false } };
 const cannonWindows = rec => rec.windows.filter(w => w.day === 3 && w.from_min != null && w.from_min >= M(13, 0) && w.to_min <= M(15, 0) && w.sources.length);
 const alts = (ONEorTWO, UNION) => Object.entries({ ...ONEorTWO, ...UNION });
 
@@ -44,12 +47,12 @@ function checkWindow(w, conflicts) {
   if (w.end_tier === 'plausible-procedural' && !/BOUND|CONVENTION/.test(w.end_basis)) err.push('a plausible-procedural end names its bound');
   if (!(w.from_min >= M(13, 0) && w.to_min <= M(15, 0) && w.to_min > w.from_min)) err.push('outside 13:00 to 15:00 of 3 July');
   const c = conflicts.find(c => c.id === w.conflict); if (w.conflict && !(c && c.candidates.some(k => k.key === w.alt))) err.push('an alternative that is not selectable');
-  if (w.play_pieces) { const p = w.play_pieces; if (!['type', 'count_first', 'all_present'].includes(p.select) || !p.basis || !['documented', 'plausible-procedural'].includes(p.tier)) err.push('play_pieces incomplete'); if (p.select === 'count_first' && p.tier !== 'plausible-procedural') err.push('a stand-in is plausible-procedural'); }
+  if (w.play_pieces) { const p = w.play_pieces; if (!['type', 'type_not', 'count_first', 'all_present'].includes(p.select) || !p.basis || !['documented', 'plausible-procedural'].includes(p.tier)) err.push('play_pieces incomplete'); if (p.select === 'count_first' && p.tier !== 'plausible-procedural') err.push('a stand-in is plausible-procedural'); }
   return err;
 }
 
-test('the record: 26 windows of the cannonade, each with its quotes, tier marks and basis; the clocks are exactly the ones the reports print (no window is longer than its words)', () => {
-  const W = cannonWindows(REC); assert.equal(W.length, 26, 'the Washington pair, Bath, Cabell, McIntosh, Cutts, Poague (two alternatives each), Taft and McGilvery\'s six');
+test('the record: 34 windows of the cannonade, each with its quotes, tier marks and basis; the clocks are exactly the ones the reports print (no window is longer than its words)', () => {
+  const W = cannonWindows(REC); assert.equal(W.length, 34, 'the Washington pair, Bath, Cabell, McIntosh, the two Sumter companies that have pieces at the position and Poague\'s four batteries (two alternatives each: 26 windows before DEC-RECON-ROSTER-3, which re-read the two battalions\' windows for their batteries: +2 and +6), Taft and McGilvery\'s six');
   for (const w of W) assert.deepEqual(checkWindow(w, REC.conflicts), [], w.id);
   const got = {}; for (const w of W) got[w.alt + '|' + fm(w)] = [w.from_min - D3, w.to_min - D3];
   const want = {}; for (const [u, [a, b]] of Object.entries(ONE)) want['one_pm|' + u] = [a[0] * 60 + a[1], b[0] * 60 + b[1]]; for (const [u, [a, b]] of Object.entries(TWO)) want['two_pm|' + u] = [a[0] * 60 + a[1], b[0] * 60 + b[1]];
@@ -68,7 +71,7 @@ test('the alternatives of the signal and of the Union end are selectable, carry 
   assert.match(by['CF-GUN-WASH-3JUL'].candidates[0].label, /Lee.*Pendleton.*Cabell.*Walker/); assert.match(by['CF-GUN-WASH-3JUL'].candidates[1].label, /Longstreet/); assert.match(by['CF-GUN-UNION-CANNON-END'].candidates[1].label, /Hunt/);
   const at = (ch) => resolveFireWindows(REC, ch, { civilDawn: DAWN }).windows.filter(w => w.day === 3 && w.from_min >= M(13, 0) && w.to_min <= M(15, 0));
   const one = at({ 'CF-GUN-WASH-3JUL': 'one_pm', 'CF-GUN-UNION-CANNON-END': 'own' }), two = at({ 'CF-GUN-WASH-3JUL': 'two_pm', 'CF-GUN-UNION-CANNON-END': 'hunt' }), rule = at({}), recd = at({ 'CF-GUN-WASH-3JUL': 'recommended', 'CF-GUN-UNION-CANNON-END': 'recommended' });
-  assert.equal(one.length, 13); assert.equal(two.length, 13); assert.equal(rule.length, 13);
+  assert.equal(one.length, 17); assert.equal(two.length, 17); assert.equal(rule.length, 17);      // 13 before DEC-RECON-ROSTER-3: the two battalions' windows are played by six batteries
   assert.ok(one.every(w => w.view === 'chosen') && two.every(w => w.view === 'chosen') && rule.every(w => w.view === 'rule') && recd.every(w => w.view === 'rule'), 'the unset view is the rule view, not a chosen alternative');
   assert.deepEqual(one.map(w => [fm(w), w.from_min - D3, w.to_min - D3]).sort(), Object.entries({ ...ONE, ...OWN }).map(([u, [a, b]]) => [u, a[0] * 60 + a[1], b[0] * 60 + b[1]]).sort());
   assert.deepEqual(rule.map(w => [fm(w), w.from_min - D3, w.to_min - D3]).sort(), Object.entries({ ...TWO, ...HUNT }).map(([u, [a, b]]) => [u, a[0] * 60 + a[1], b[0] * 60 + b[1]]).sort(), 'unset: the later start (14:00 / 13:30 Taft) and the earlier end (14:30 / 15:00)');
@@ -78,7 +81,15 @@ test('piecesOf: the eight Napoleons by the type the report prints, ten of sixtee
   const F = await fixture(), g = id => F.L.units.find(u => u.id === id).guns, win = (u, alt) => resolveFireWindows(REC, { 'CF-GUN-WASH-3JUL': alt, 'CF-GUN-UNION-CANNON-END': 'own' }, { civilDawn: DAWN }).windows.find(w => (w.units.includes(u) || fm(w) === u) && w.from_min >= M(13, 0));
   // the Washington Artillery (DEC-RECON-ROSTER-2): the four companies serve every piece they show present (1, 2, 3 and 2: the eight Napoleons); no company holds the two howitzers that were held in reserve
   let washN = 0; for (const c of KIDS('cs-1c-res-art-washington')) { const pw = piecesOf(win(c, 'one_pm'), g(c)); assert.equal(pw.k, null, c); assert.equal(pw.n, g(c).count, c); assert.equal(pw.stand_in, false); assert.equal(pw.tier, 'plausible-procedural'); washN += pw.n; } assert.equal(washN, 8, 'the four companies serve eight pieces');
-  const p = piecesOf(win('cs-3c-pender-poague', 'one_pm'), g('cs-3c-pender-poague')); assert.deepEqual(p.k, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]); assert.equal(p.of, 16); assert.equal(p.stand_in, true); assert.equal(p.tier, 'plausible-procedural');
+  // Poague's ten pieces by battery (DEC-RECON-ROSTER-3): three of Wyatt's, two of Graham's and the five Napoleons of Ward's and Brooke's together divided 3 and 2; each a marked stand-in
+  let poaN = 0; for (const [b, n] of [['cs-3c-pender-poague-albemarle', 3], ['cs-3c-pender-poague-charlottenc', 2], ['cs-3c-pender-poague-brooke', 3], ['cs-3c-pender-poague-madisonms', 2]]) { const p = piecesOf(win(b, 'one_pm'), g(b)); assert.deepEqual(p.k, Array.from({ length: n }, (_, i) => i), b); assert.equal(p.of, g(b).count); assert.equal(p.stand_in, true); assert.equal(p.tier, 'plausible-procedural'); poaN += p.n; } assert.equal(poaN, 10, 'the four batteries play the ten guns that Poague puts in position');
+  // the Sumter companies (Lane): Wingfield's five serve whole; Ross' five are the pieces that are not howitzers (select type_not: his sixth piece, a howitzer, went to Wilcox); Patterson's battery has no window
+  const wf = piecesOf(win('cs-3c-anderson-cutts-coc', 'one_pm'), g('cs-3c-anderson-cutts-coc')), rs = piecesOf(win('cs-3c-anderson-cutts-coa', 'one_pm'), g('cs-3c-anderson-cutts-coa')); assert.equal(wf.k, null); assert.equal(wf.n, g('cs-3c-anderson-cutts-coc').count); assert.equal(rs.stand_in, false); assert.equal(rs.n, g('cs-3c-anderson-cutts-coa').count, 'no howitzer is among the five pieces the table gives Ross');
+  assert.equal(win('cs-3c-anderson-cutts-cob', 'one_pm'), undefined, 'Patterson\'s battery has no window (the report does not say where it stood on the 3d)');
+  // select type_not: every piece but those of the type named; a type the battery does not hold excludes nothing; the howitzer of a six-piece battery is the one piece left out (negative control: a type that is not named leaves all six)
+  const six = { count: 6, types: [{ count: 3, type_id: '10pdr_parrott' }, { count: 1, type_id: null }, { count: 1, type_id: 'napoleon_12pdr_m1857' }, { count: 1, type_id: '12pdr_howitzer' }] };
+  assert.deepEqual(piecesOf({ play_pieces: { select: 'type_not', type_id: '12pdr_howitzer', tier: 'plausible-procedural', basis: 'x' } }, six).k, [0, 1, 2, 3, 4]); assert.equal(piecesOf({ play_pieces: { select: 'type_not', type_id: '12pdr_howitzer', tier: 'plausible-procedural', basis: 'x' } }, six).of, 6);
+  assert.equal(piecesOf({ play_pieces: { select: 'type_not', type_id: 'napoleon_12pdr_m1857', tier: 'plausible-procedural', basis: 'x' } }, { count: 4, types: [{ count: 4, type_id: '10pdr_parrott' }] }).n, 4, 'a type the battery does not hold leaves every piece');
   let cabN = 0; for (const b of KIDS('cs-1c-mclaws-cabell')) { const c = piecesOf(win(b, 'one_pm'), g(b)); assert.equal(c.k, null); assert.equal(c.n, g(b).count, b); assert.equal(c.stand_in, false); cabN += c.n; } assert.equal(cabN, 15, 'Cabell\'s four batteries serve the fifteen pieces of the battalion');
   const t = piecesOf(win('us-art-reserve-taft-5ny', 'one_pm'), g('us-art-reserve-taft-5ny')); assert.equal(t.n, 5); assert.equal(t.of, 6);
   // negative: no pieces named, no guns, an unheld type
@@ -99,8 +110,8 @@ test('the layer: each played battery serves at the start of its window and stand
       if (PIECES[fu] && fu === u) assert.ok(mine[0].pieces && mine[0].pieces.n === PIECES[u].n && mine[0].pieces.of === PIECES[u].of && mine[0].pieces.stand_in === PIECES[u].stand_in, u);
       assert.equal(mine[1].pieces, undefined, 'the stand carries no pieces');
     }
-    const partly = rep.activity_notes.filter(n => n.partly_played).map(n => n.unit).sort(); for (const u of ['cs-3c-pender-poague', 'cs-3c-anderson-cutts', 'us-art-reserve-taft-5ny']) assert.ok(partly.includes(u), u + ' is marked partly played');       // the Washington Artillery's companies play every piece they show present: not partly played (DEC-RECON-ROSTER-2)
-    assert.ok(rep.activity_notes.some(n => n.unit === 'cs-3c-pender-poague' && /10 of 16 pieces serve \(a stand-in/.test(n.partly_played)), 'the stand-in is named as one');
+    const partly = rep.activity_notes.filter(n => n.partly_played).map(n => n.unit).sort(); for (const u of ['cs-3c-pender-poague-albemarle', 'cs-3c-pender-poague-charlottenc', 'cs-3c-pender-poague-brooke', 'cs-3c-pender-poague-madisonms', 'us-art-reserve-taft-5ny']) assert.ok(partly.includes(u), u + ' is marked partly played');       // the Washington Artillery's companies play every piece they show present: not partly played (DEC-RECON-ROSTER-2)
+    assert.ok(rep.activity_notes.some(n => n.unit === 'cs-3c-pender-poague-albemarle' && /3 of 4 pieces serve \(a stand-in/.test(n.partly_played)), 'the stand-in is named as one');
   }
 });
 
@@ -115,8 +126,12 @@ test('the crowd: only the named pieces have a fire plan, the shots lie inside th
   assert.equal(withPlan('cs-3c-pender-poague'), 10); assert.equal(withPlan('cs-3c-anderson-cutts'), 10); assert.equal(withPlan('cs-1c-mclaws-cabell'), 15); assert.equal(withPlan('cs-3c-res-art-mcintosh'), 15); assert.equal(withPlan('cs-1c-res-art-alexander-bath'), 4);
   for (const [id, n] of [['us-art-reserve-mcgilvery-5ma', 6], ['us-art-reserve-mcgilvery-15ny', 4], ['us-art-reserve-taft-2ct', 6], ['us-art-reserve-mcgilvery-pac', 3], ['us-art-reserve-mcgilvery-paf', 2], ['us-art-reserve-fitzhugh-6me', 4]]) assert.equal(withPlan(id), n, id + ': the pieces the layer shows present on 3 July (guns by date: Thompson\'s five are three of C and two of F) serve');
   // a played piece fires only inside its window (Poague: 13:00 to 15:00), and the men of the unselected pieces stand
-  const poaDoc = (id, k) => crewUi(F, id, k); for (let k = 10; k < 16; k++) assert.equal(shots(poaDoc('cs-3c-pender-poague', k), M(12, 0) * 60, M(24, 0) * 60), 0, 'the six howitzers kept in rear fire no shot');
-  for (let k = 0; k < 10; k++) { const ui = poaDoc('cs-3c-pender-poague', k); assert.equal(shots(ui, M(12, 0) * 60, M(13, 0) * 60), 0); assert.equal(shots(ui, M(15, 0) * 60, M(24, 0) * 60), 0); }
+  const poaDoc = (id, k) => crewUi(F, id, k);
+  for (const [b, n] of [['cs-3c-pender-poague-albemarle', 3], ['cs-3c-pender-poague-charlottenc', 2], ['cs-3c-pender-poague-brooke', 3], ['cs-3c-pender-poague-madisonms', 2]]) {
+    for (let k = n; k < F.world.units[li(b)].guns; k++) assert.equal(shots(poaDoc(b, k), M(12, 0) * 60, M(24, 0) * 60), 0, b + ' piece ' + k + ': the pieces beyond the ones the report puts in position (and the howitzers kept in rear) fire no shot');
+    for (let k = 0; k < n; k++) { const ui = poaDoc(b, k); assert.equal(shots(ui, M(12, 0) * 60, M(13, 0) * 60), 0); assert.equal(shots(ui, M(15, 0) * 60, M(24, 0) * 60), 0); assert.ok(shots(ui, M(13, 0) * 60, M(15, 0) * 60) > 0, b + ' piece ' + k + ' fires in its window'); }
+  }
+  for (let k = 0; k < F.world.units[li('cs-3c-anderson-cutts-cob')].guns; k++) assert.equal(shots(poaDoc('cs-3c-anderson-cutts-cob', k), M(12, 0) * 60, M(24, 0) * 60), 0, 'Patterson\'s battery has no window: it fires no shot (negative control of the per-battery re-reading)');
   // the 5th New York: five pieces serve (the sixth burst) and its documented stock of 557 rounds is the bound: never above it, at the manuals' pace the 2 July windows have spent it before 13:30
   let total = 0; for (let k = 0; k < 6; k++) total += cr._segsOf(crewUi(F, 'us-art-reserve-taft-5ny', k)).reduce((n, g) => n + (g.plan ? g.plan.lastCycle(0) + 1 : 0), 0); assert.ok(total <= 557, 'rounds of the battery ' + total + ' <= 557 documented');
   void S; void plansOf;
@@ -131,7 +146,7 @@ test('the card line: the window\'s tier, the number of pieces that serve and the
 
 // ------------------------------------------------------------------------------------------------------------------ negative controls (each of these must FAIL the guard it names)
 test('negative control: a window with no quote, a tier mark removed, a window longer than its words, an alternative that is not selectable, a stand-in marked documented: the record check fails each', () => {
-  const W = cannonWindows(REC), ok = W.find(w => w.id === 'GW-POAGUE-3JUL-cannonade-1pm'), mut = f => { const c = JSON.parse(JSON.stringify(ok)); f(c); return checkWindow(c, REC.conflicts); };
+  const W = cannonWindows(REC), ok = W.find(w => w.id === 'GW-POAGUE-WYATT-3JUL-cannonade-1pm'), mut = f => { const c = JSON.parse(JSON.stringify(ok)); f(c); return checkWindow(c, REC.conflicts); };
   assert.deepEqual(checkWindow(ok, REC.conflicts), []);
   assert.ok(mut(c => { c.sources = []; }).some(e => /quote/.test(e)), 'no quote');
   assert.ok(mut(c => { delete c.start_tier; }).some(e => /tier mark/.test(e)), 'no tier mark');
@@ -139,7 +154,7 @@ test('negative control: a window with no quote, a tier mark removed, a window lo
   assert.ok(mut(c => { c.alt = 'three_pm'; }).some(e => /not selectable/.test(e)), 'an alternative nobody can select');
   assert.ok(mut(c => { c.play_pieces.tier = 'documented'; }).some(e => /stand-in/.test(e)), 'a stand-in is never documented');
   const wash = W.find(w => w.id === 'GW-WASH-3JUL-signal-1pm'); assert.ok(wash.to_min - wash.from_min === 30 && wash.end_tier === 'plausible-procedural' && /LOWER BOUND/.test(wash.end_basis), 'the Washington end is the printed thirty minutes, a lower bound');
-  const got = {}; for (const w of W) got[w.alt + '|' + fm(w)] = [w.from_min - D3, w.to_min - D3]; const stretched = { ...got, 'one_pm|cs-3c-pender-poague': [13 * 60, 16 * 60] }; assert.notDeepEqual(stretched, got, 'the clock guard of the first test would fail on a window stretched to 16:00');
+  const got = {}; for (const w of W) got[w.alt + '|' + fm(w)] = [w.from_min - D3, w.to_min - D3]; const stretched = { ...got, 'one_pm|cs-3c-pender-poague-albemarle': [13 * 60, 16 * 60] }; assert.notDeepEqual(stretched, got, 'the clock guard of the first test would fail on a window stretched to 16:00');
 });
 
 test('negative control: with the old state of the Washington window (`partial` set, no `play_pieces`) its companies play nothing and the note says partial; with `play_pieces` selecting a type the companies do not hold, no piece plays', async () => {

@@ -91,7 +91,8 @@ test('Semmes and Wofford (10 regiments), the reserve battalions, Farnsworth, Mer
   for (const id of NELSON_BTYS) assert.equal(by.get(id).provenance.entries.filter(e => e.reconstructed).length, 3, id); for (const id of VA_BTYS) assert.equal(by.get(id).provenance.entries.filter(e => e.reconstructed).length, 1, id);      // DEC-RECON-ROSTER-2: each battery carries the stops of its battalion
   for (const id of NEW_UNITS) assert.deepEqual(validateProvenance(by.get(id).provenance), [], id);       // contract 1.10
   // the units that stay open are the ones the register names: headquarters and persons with no figure, and nothing else
-  const open = L.units.filter(u => u.render.status === 'not_drawn').map(u => u.id).sort(); assert.deepEqual(open, ['cs-1c-art', 'cs-anv-hq', 'cs-cav-jenkins-jacksonbattery', 'us-11c-hq-8ny-co', 'us-5c-hq-12ny-d-e', 'us-aop-hq-provost', 'us-aop-hq-signal', 'us-hancock-acting']);      // DEC-RECON-ROSTER-2: the Army headquarters is a formation now; five units with no kit record and no figure join (EG-RECON-ROSTER-6)
+  const open = L.units.filter(u => u.render.status === 'not_drawn').map(u => u.id).sort(); assert.deepEqual(open, []);      // DEC-RECON-ROSTER-3: none (the eight units that stayed open have a figure, a place and a road: EG-RECON-ROSTER-7, -8)
+  // DEC-RECON-ROSTER-3 (was: the eight)      // DEC-RECON-ROSTER-2: the Army headquarters is a formation now; five units with no kit record and no figure join (EG-RECON-ROSTER-6)
 });
 
 test('a road conflict of reconstructed readings: every reading selectable, the units of the conflict move and no other unit does; the picker offers them with their words and no PDF value', () => {

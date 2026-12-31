@@ -20,6 +20,8 @@ THE METHODS (the first that applies; each is deterministic: ids sorted, nearest-
                    the other army's units of the same level and arm (flagged `cross_army`); a set needs at least 3 peers. No peer set of three: the unit is left open.
   battery_count    An artillery battalion, brigade or group with no roster batteries: k times the quartile range of the battery peers, k = the number of batteries the verified table lists under it.
   person           A unit of level `person` is one man: 1 (inferred; the level says it).
+  named_persons    A leaf headquarters, command or group of artillery with no battery under it and no figure: the number of distinct persons its row of the verified table names as its commanders
+                   (at least one), plausible-procedural, a lower bound (DEC-RECON-ROSTER-3, register EG-RECON-ROSTER-8).
 
 CAPS (a reconstruction never exceeds the figures it sits inside; all caps are recorded):
   * the OWN CAP: the unit's own roll or aggregate (muster_or_roll, aggregate_present_and_absent) dated in or before the battle bounds the unit from above;
@@ -40,6 +42,7 @@ import oob_adopt as A   # noqa: E402
 REGISTER = 'EG-RECON-STR-1'          # strength reconstructed from peers (plausible-procedural)
 REGISTER_PROXY = 'EG-RECON-STR-2'    # the unit's own aggregate figure used as its range (inferred)
 REGISTER_OPEN = 'EG-RECON-STR-3'     # units left open: no peer set of three, or the parent total is used up
+REGISTER_STAFF = 'EG-RECON-ROSTER-8'  # DEC-RECON-ROSTER-3: a headquarters, command or artillery group drawn as the persons the record names for it (a lower bound)
 SOURCE_KEY = 'KIT-OOB-RECON'
 MIN_PEERS = 3
 LEAF_LEVELS = ('regiment', 'battalion', 'battery', 'company', 'artillery_battalion', 'artillery_brigade', 'artillery_group', 'person')
@@ -176,6 +179,16 @@ def reconstruct(units, table, evidence=None):
         if u['level'] == 'person':
             plan[uid] = {'method': 'person', 'lo': 1, 'hi': 1, 'inputs': {'level': 'person'}}
             continue
+        if u['level'] in ('headquarters', 'command') or (u['level'] == 'artillery_group' and not any(v.get('parent') == uid and v.get('level') == 'battery' for v in tu.values())):
+            # DEC-RECON-ROSTER-3, method named_persons: a headquarters, a command or a group of artillery with no battery under it and no figure of its own is the persons the record names for it
+            # (the commanders of its row of the verified table, each a documented or inferred line): a lower bound, marked; the staff, orderlies and escort that it certainly had are not counted, because no held table prints them for this unit.
+            names = []
+            for c in ((tu.get(uid) or {}).get('commanders') or u.get('commanders_verified') or []):
+                if c.get('name') and c['name'] not in names:
+                    names.append(c['name'])
+            if names:
+                plan[uid] = {'method': 'named_persons', 'lo': len(names), 'hi': len(names), 'inputs': {'level': u['level'], 'persons_named': names}}
+                continue
         if own['proxy']:
             c = own['proxy']
             plan[uid] = {'method': 'aggregate_proxy', 'cand': c, 'lo': c['low'], 'hi': c['high']}
@@ -256,6 +269,12 @@ def reconstruct(units, table, evidence=None):
                                  'and is therefore an upper estimate of the men in the fight, not the fighting strength. It is drawn as the unit\'s range because it is the only figure of this unit dated in or just before the battle; '
                                  'drawn: the top of the range. Register %s.' % (lo, hi, c['key'], c['as_of'], REGISTER_PROXY)}
             continue
+        if p['method'] == 'named_persons':
+            n = p['lo']
+            out[uid] = {'status': 'reconstructed', 'method': 'named_persons', 'tier': 'plausible-procedural', 'min': n, 'max': n, 'sources': [SOURCE_KEY], 'evidence_ids': [], 'register': REGISTER_STAFF, 'inputs': p['inputs'], 'caps': [],
+                        'basis': 'RECONSTRUCTED, not documented: no held table or return prints a strength for this %s; the %d person(s) the record names for it (%s) are drawn, a lower bound: the staff, orderlies and escort that it certainly had are not counted because no held text counts them for this unit. Register %s.'
+                                 % (p['inputs']['level'].replace('_', ' '), n, '; '.join(p['inputs']['persons_named']), REGISTER_STAFF)}
+            continue
         if p['method'] == 'person':
             out[uid] = {'status': 'reconstructed', 'method': 'person', 'tier': 'plausible-procedural', 'min': 1, 'max': 1, 'sources': [SOURCE_KEY], 'evidence_ids': [], 'register': REGISTER, 'inputs': p['inputs'], 'caps': [],
                         'basis': 'RECONSTRUCTED, not documented: a unit of level person is one man (1); no record states a staff or escort for this person. Register %s.' % REGISTER}
@@ -269,7 +288,7 @@ def reconstruct(units, table, evidence=None):
                         lo, hi, what, inp['n_peers'], 'cross-army ' if inp['cross_army'] else '', inp['peer_set'], ', '.join(str(v) for v in inp['peer_values']), inp['p25'], inp['p75'],
                         ('; capped by ' + '; '.join('%s %s' % (c['cap'].replace('_', ' '), c['value']) for c in caps)) if caps else '', REGISTER)}
     summ = {'looked_at': len(todo), 'reconstructed': sum(1 for r in out.values() if r['status'] == 'reconstructed'), 'aggregate_proxy': sum(1 for r in out.values() if r.get('flag') == 'aggregate_proxy'),
-            'by_method': {m: sum(1 for r in out.values() if r.get('method') == m) for m in ('peer_quartiles', 'battery_count', 'person')}, 'open': len(open_units),
+            'by_method': {m: sum(1 for r in out.values() if r.get('method') == m) for m in ('peer_quartiles', 'battery_count', 'person', 'named_persons')}, 'open': len(open_units),
             'open_by_reason': {w: sum(1 for v in open_units.values() if v['why'] == w) for w in sorted({v['why'] for v in open_units.values()})}, 'open_units': {k: open_units[k] for k in sorted(open_units)}}
     return out, summ
 

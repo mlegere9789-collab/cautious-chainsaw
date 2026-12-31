@@ -851,6 +851,35 @@
  "events": [
   {
    "id": "IE-0001",
+   "unit": "cs-2c-rodes-blackford",
+   "scope": "regiment",
+   "rule": "P1",
+   "day": 3,
+   "day_from": "review",
+   "class": "opened_fire",
+   "verb_text": "",
+   "role": "start",
+   "clock_text": "At daybreak",
+   "clock_min": null,
+   "clock_rule": "civil_dawn",
+   "clock_kind": "convention",
+   "clock_tier": "inferred",
+   "clock_basis": "\"daybreak\" (no clock): the civil dawn of the day from the ephemeris of the app",
+   "approx": false,
+   "duration_min": null,
+   "report_id": "OR27-2-R527",
+   "author": "Maj. Eugene Blackford",
+   "printed_page": "598",
+   "part": 2,
+   "offset": [
+    2223097,
+    2223285
+   ],
+   "quote": "At daybreak on the 3d, we opened fire upon the enemy's artillery and skirmishers, and upon their lines of battle whenever they advanced, as they frequently did.",
+   "review": "added: Blackford (Fifth Alabama Battalion of sharpshooters), 3 July; no end clock of the fire is printed (the \"11 p. m.\" of the report is of 4 July)"
+  },
+  {
+   "id": "IE-0002",
    "unit": "cs-2c-rodes-daniel-32nc",
    "scope": "regiment",
    "rule": "P1",
@@ -877,35 +906,6 @@
    ],
    "quote": "From this position, it fell back, by orders, about 5 p. m.",
    "review": "accepted: Brabble, 32nd North Carolina: \"On July 1\" paragraph of the report"
-  },
-  {
-   "id": "IE-0002",
-   "unit": "cs-2c-rodes-oneal-5al",
-   "scope": "regiment",
-   "rule": "P1",
-   "day": 3,
-   "day_from": "review",
-   "class": "opened_fire",
-   "verb_text": "",
-   "role": "start",
-   "clock_text": "At daybreak",
-   "clock_min": null,
-   "clock_rule": "civil_dawn",
-   "clock_kind": "convention",
-   "clock_tier": "inferred",
-   "clock_basis": "\"daybreak\" (no clock): the civil dawn of the day from the ephemeris of the app",
-   "approx": false,
-   "duration_min": null,
-   "report_id": "OR27-2-R527",
-   "author": "Maj. Eugene Blackford",
-   "printed_page": "598",
-   "part": 2,
-   "offset": [
-    2223097,
-    2223285
-   ],
-   "quote": "At daybreak on the 3d, we opened fire upon the enemy's artillery and skirmishers, and upon their lines of battle whenever they advanced, as they frequently did.",
-   "review": "added: Blackford (Fifth Alabama Battalion of sharpshooters), 3 July; no end clock of the fire is printed (the \"11 p. m.\" of the report is of 4 July)"
   },
   {
    "id": "IE-0003",
@@ -11621,7 +11621,7 @@
    ],
    "events": [
     {
-     "event": "IE-0001",
+     "event": "IE-0002",
      "day": 1,
      "class": "fell_back",
      "clock_text": "5 p. m.",
@@ -12214,15 +12214,13 @@
    "unit": "cs-2c-rodes-oneal-5al",
    "name": "5th AL",
    "army": "CS",
-   "kind": "start_only",
-   "why": "the report prints a clocked start of the fire (opened fire / engaged) and no end of it, so no window is built (no time is invented)",
+   "kind": "no_clocked_fire_event",
+   "why": "the regiment's own report was read: no sentence holds a fire verb, a clock, a day and the regiment as subject (counts of the search below)",
    "reports_read": [
-    "OR27-2-R526",
-    "OR27-2-R527"
+    "OR27-2-R526"
    ],
    "own_reports": [
-    "OR27-2-R526",
-    "OR27-2-R527"
+    "OR27-2-R526"
    ],
    "brigade_reports": [],
    "search": [
@@ -12234,28 +12232,9 @@
      "sentences_with_fire_verb_and_clock": 0,
      "candidates": 0,
      "rejected": {}
-    },
-    {
-     "report": "OR27-2-R527",
-     "author": "Maj. Eugene Blackford",
-     "sentences": 39,
-     "sentences_with_fire_verb": 4,
-     "sentences_with_fire_verb_and_clock": 3,
-     "candidates": 3,
-     "rejected": {
-      "no day 1-3 fixed by the report": 2
-     }
     }
    ],
-   "events": [
-    {
-     "event": "IE-0002",
-     "day": 3,
-     "class": "opened_fire",
-     "clock_text": "At daybreak",
-     "report_id": "OR27-2-R527"
-    }
-   ]
+   "events": []
   },
   {
    "unit": "cs-2c-rodes-oneal-6al",
@@ -13367,12 +13346,14 @@
    "unit": "cs-2c-rodes-blackford",
    "name": "5th Alabama Battalion (Blackford's sharpshooters)",
    "army": "CS",
-   "kind": "no_own_report",
-   "why": "the report of Maj. Eugene Blackford (OR27-2-R527, held) is printed under the heading \"Fifth Alabama Infantry\"; the heading rule of this builder gives it to the 5th Alabama Infantry of O'Neal's brigade (cs-2c-rodes-oneal-5al), and the report is not re-attributed to this sharpshooter battalion without a rule, so no window is built for the battalion (the link of the battalion to that report is in history/undrawn/kit-links.json)",
+   "kind": "start_only",
+   "why": "the report prints a clocked start of the fire (opened fire / engaged) and no end of it, so no window is built (no time is invented)",
    "reports_read": [
     "OR27-2-R527"
    ],
-   "own_reports": [],
+   "own_reports": [
+    "OR27-2-R527"
+   ],
    "brigade_reports": [],
    "search": [
     {
@@ -13387,7 +13368,15 @@
      }
     }
    ],
-   "events": []
+   "events": [
+    {
+     "event": "IE-0001",
+     "day": 3,
+     "class": "opened_fire",
+     "clock_text": "At daybreak",
+     "report_id": "OR27-2-R527"
+    }
+   ]
   },
   {
    "unit": "cs-3c-pender-mcgowan-haskell",
@@ -13440,6 +13429,18 @@
   {
    "unit": "us-5c-hq-12ny-d-e",
    "name": "12th New York Infantry, Companies D and E (V Corps headquarters)",
+   "army": "US",
+   "kind": "no_report_held",
+   "why": "no report of the regiment and none of its brigade is among the reports read (Official Records vol. 27 parts 1 and 2, series main): nothing to read a fire clock from",
+   "reports_read": [],
+   "own_reports": [],
+   "brigade_reports": [],
+   "search": [],
+   "events": []
+  },
+  {
+   "unit": "us-6c-1d-provost-4nj",
+   "name": "4th New Jersey, three companies (provost guard, First Division)",
    "army": "US",
    "kind": "no_report_held",
    "why": "no report of the regiment and none of its brigade is among the reports read (Official Records vol. 27 parts 1 and 2, series main): nothing to read a fire clock from",

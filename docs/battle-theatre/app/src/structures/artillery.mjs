@@ -31,6 +31,7 @@ export function planArtillery({ units, train, batteryGuns, arrivals = null }) {
   const out = [], gaps = [];
   units.forEach((u, i) => {
     if (u.arm !== 'artillery' || (u.children && u.children.length) || !u.drawn) return;
+    if (u.level === 'artillery_group') return;      // DEC-RECON-ROSTER-3: the chief of artillery of a corps (a group with no battery under it, drawn as the person the record names) is a staff group: it has no guns and no train, its batteries are units of their own battalions
     const side = u.side, n = u.strength && u.strength.drawn || 0, fillN = side === 'union' ? train.gun_policies.plausible_fill.union_guns_per_battery : train.gun_policies.plausible_fill.confederate_guns_per_battery;
     const stated = u.guns && u.guns.status === 'drawn' ? u.guns.count : 0, m = matched.get(u.id), c = combined.get(u.id), bn = train.battalions[u.id], orc = train.or_counts[u.id];
     let fill = null;     // the count under the plausible_fill policy when the kit states none: { count, batteries, source, tier, basis, type_id }
@@ -53,6 +54,24 @@ export function planArtillery({ units, train, batteryGuns, arrivals = null }) {
       fill, batteries: stated ? 1 : fill ? fill.batteries : 0, unresolved: !stated && !fill,
     });
   });
+  // DEC-RECON-ROSTER-3: the printed inventory (inventory_total_check, PDF B.6.14.1) is a CEILING for the guns of a side, never a target. The counts that a report prints (stated, Official Records, joined entry, printed total of a battalion)
+  // are kept whole; the PDF defaults (pdf_default_fill, battalion_fill) are given out in the order of the roster, each cut to the room that is left under the ceiling, and a battery that finds no room is left without extra guns and listed as
+  // a gap, never filled past the inventory. Deterministic (the order of the units); with room for every default nothing changes.
+  const inv = train.inventory_total_check;
+  if (inv) for (const side of ['union', 'confederate']) {
+    const high = inv[side] && inv[side].high; if (!Number.isFinite(high)) continue;
+    const mine = out.filter(b => b.side === side), ceiled = b => b.fill && (b.fill.source === 'pdf_default_fill' || b.fill.source === 'battalion_fill');
+    let total = mine.reduce((t, b) => t + b.stated + (b.fill && !ceiled(b) ? b.fill.count : 0), 0);
+    for (const b of mine) if (ceiled(b)) {
+      const room = Math.max(0, high - total), n = Math.min(b.fill.count, room);
+      if (n < b.fill.count) {
+        const cut = ` Cut from ${b.fill.count} to ${n}: the printed inventory of the ${side} guns (${high}) leaves no more room (a ceiling, DEC-RECON-ROSTER-3).`;
+        if (n > 0) { b.fill = { ...b.fill, count: n, capped_from: b.fill.count, basis: b.fill.basis + cut }; }
+        else { gaps.push({ unit: b.id, why: 'the printed inventory of the ' + side + ' guns (' + high + ') is already reached by the counts the reports print and by the defaults given out before this battery: no default is applied' }); b.fill = null; b.batteries = 0; b.unresolved = true; }
+      }
+      total += b.fill ? b.fill.count : 0;
+    }
+  }
   return { batteries: out, gaps, layout: L };
 }
 

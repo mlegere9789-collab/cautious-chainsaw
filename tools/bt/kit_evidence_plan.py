@@ -367,6 +367,19 @@ def search_terms(e, h):
                 terms += ['Battery %s' % L for L in dict.fromkeys(letters)]
     cm = surnames(h.get('commanders_printed') if h else None) or surnames([e['current'].get('commander')] if e.get('current', {}).get('commander') else None)
     terms += ["%s's" % c for c in dict.fromkeys(cm)] if e['level'] in ('battery', 'artillery_battalion', 'artillery_brigade', 'brigade', 'division', 'corps') else [c for c in dict.fromkeys(cm)]
+    if not terms and e['level'] in ('regiment', 'battalion', 'company') and (h or {}).get('source') == 'UNDRAWN-ROSTER' and not e.get('kit'):
+        # DEC-RECON-ROSTER-3: a roster unit whose name the parser above cannot take ("4th New Jersey, three companies (provost guard, First Division)") is named in the table by its head designation ("4th New Jersey (three companies)"):
+        # the part of the name before the first comma and outside the brackets is a term (only where it begins with an ordinal), so that a documented line that quotes the printed row is read as naming the unit. Only a unit the roster
+        # merge added that has no kit record: the terms of every other unit are hashed into its gap searches (scope.sig), so they are never changed here
+        head = re.sub(r'\([^)]*\)', ' ', name).split(',')[0].strip()
+        if re.match(r'^\d+(?:st|nd|rd|th|d)\s', head):
+            terms.append(head)
+    if (h or {}).get('source') == 'UNDRAWN-ROSTER' and not e.get('kit'):
+        # DEC-RECON-ROSTER-3: a bracket of the roster name that carries a rank ("(Brig. Gen. Marsena R. Patrick)", "(Capt. Lemuel B. Norton)") names the commander: its last word is a term, as the surnames of the commanders printed are for the units of the plan
+        for grp in re.findall(r'\(([^)]*)\)', name):
+            toks = re.findall(r"[A-Za-z][A-Za-z.'-]+", grp)
+            if len(toks) >= 2 and re.search(r'(?i)\b(?:gen|col|maj|capt|lieut|brig)\b', grp):
+                terms.append(toks[-1])
     if not terms:
         terms = [name]
     return list(dict.fromkeys(terms))[:8]

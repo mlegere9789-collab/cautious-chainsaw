@@ -296,7 +296,7 @@ class RosterRules(unittest.TestCase):
 
     def test_real_table_carries_the_marks(self):
         names = {u['id'] for u in UNITS if u.get('source') == 'UNDRAWN-ROSTER' and u.get('arm') == 'artillery'}
-        self.assertEqual(len(names), 63)      # the 62 batteries of the held-back battalions and formations and Jackson's battery of Jenkins' brigade
+        self.assertEqual(len(names), 71)      # the 62 batteries of the held-back battalions and formations, Jackson's battery of Jenkins' brigade, and (DEC-RECON-ROSTER-3) the seven batteries of Cutts' and Poague's battalions and the section of Battery H, 3d Pennsylvania Heavy Artillery
         alloc = [k for k in names if 'RQ-GUN-BATTALION' in rules_of(VB['batteries'][k])]
         self.assertTrue(len(alloc) >= 20)
         for k in alloc:

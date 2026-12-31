@@ -7,21 +7,21 @@
   "shared_entries": "a figure that a report prints ONCE for a consolidated battery (Ricketts' Batteries F and G: \"six 3-inch\") is held once per roster unit by the evidence; here it is the ENTRY's: every line and every range_by_date bucket of it carries shared_with (the other units of the entry), and `shared_entries` lists each such entry once. A comparison sums the figure over the members: it is never the count of each (tools/bt/kit_shared_entries.py)"
  },
  "inputs": {
-  "groups_json_sha256_16": "e1fa9e6e0b66a870",
+  "groups_json_sha256_16": "36972cadebbddc33",
   "evidence_files": {
    "us-1c": "88e68fcbb3e09037",
    "us-2c-1d": "36000e34b6cf746d",
    "us-2c-2d3d": "d7ee62c590dd7280",
    "us-3c-1d": "eaa8fd4538dd555d",
    "us-3c-2d": "f19d7192e5c116c6",
-   "us-5c": "f96d22411e4777aa",
-   "us-6c": "3a3f9bfac59bf951",
-   "us-11c": "7e63537d9aa897ca",
-   "us-12c": "88b51b136735ccb7",
+   "us-5c": "4e1b1713fde8a0ef",
+   "us-6c": "7cd687350cf4dd1f",
+   "us-11c": "3614b8870a2dd6a3",
+   "us-12c": "9aa6c04570f17c83",
    "us-art-corps": "8fbee33c156d3691",
    "us-art-reserve-horse": "b9e838e28ca0b2eb",
-   "us-cav": "335e7627d869c892",
-   "army-hq": "b7e255f589dc8552",
+   "us-cav": "2c7410c7168c4bf1",
+   "army-hq": "fad64a773bd8ace0",
    "cs-mclaws": "90e57ff5a9ba4945",
    "cs-pickett": "5e3d04aecaee18de",
    "cs-hood": "2bd33b44c7f9783b",
@@ -33,19 +33,19 @@
    "cs-pender": "4f6d483d517f1eb2",
    "cs-art-1c": "40b2d5d2f5414903",
    "cs-art-2c": "9148bf84e6f880b2",
-   "cs-art-3c": "b59741c8a4fc1708",
-   "cs-cav": "656d4921337d5eb0"
+   "cs-art-3c": "8bad70d8ff43548e",
+   "cs-cav": "514d200564c8d44d"
   }
  },
  "totals": {
-  "batteries": 132,
+  "batteries": 140,
   "formations": 33,
   "shared_entries": 6,
-  "verified": 42,
-  "inferred": 54,
+  "verified": 44,
+  "inferred": 56,
   "conflict": 7,
   "gap": 26,
-  "unverified": 3
+  "unverified": 7
  },
  "shared_entries": [
   {
@@ -6485,6 +6485,56 @@
     }
    ]
   },
+  "us-cav-2d-mcintosh-3paheavy-h": {
+   "name": "3d Pennsylvania Heavy Artillery, section of Battery H, serving as light artillery (McIntosh)",
+   "army": "US",
+   "level": "battery",
+   "parent": "us-cav-2d-mcintosh",
+   "group": "us-cav",
+   "kit_ids": [],
+   "status": "inferred",
+   "guns": [
+    {
+     "as_of": "1863-07-03",
+     "state": "present",
+     "scope": "battery",
+     "pieces": [
+      {
+       "printed": "two 3-inch guns",
+       "count": 2,
+       "type_id": null,
+       "type_candidates": [
+        "3inch_ordnance_rifle",
+        "3inch_navy_rifle"
+       ]
+      }
+     ],
+     "total": 2,
+     "tier": "inferred",
+     "evidence_ids": [
+      "us-cav:0310"
+     ],
+     "cite": {
+      "id": "us-cav:0310",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R318",
+      "printed_page": 883,
+      "offset": 3115456
+     }
+    }
+   ],
+   "range_by_date": {
+    "1863-07-03": {
+     "present": {
+      "low": 2,
+      "high": 2,
+      "lines": 1
+     }
+    }
+   },
+   "unverified": false
+  },
   "cs-1c-res-art-alexander-ashland": {
    "name": "Ashland",
    "army": "CS",
@@ -9596,6 +9646,170 @@
    },
    "unverified": false
   },
+  "cs-3c-anderson-cutts-coa": {
+   "name": "Sumter Battalion, Company A (Ross)",
+   "army": "CS",
+   "level": "battery",
+   "parent": "cs-3c-anderson-cutts",
+   "group": "cs-art-3c",
+   "kit_ids": [],
+   "status": "inferred",
+   "guns": [
+    {
+     "as_of": "1863-07-02",
+     "state": "present",
+     "scope": "battery",
+     "pieces": [
+      {
+       "printed": "three 10-pounder Parrotts",
+       "count": 3,
+       "type_id": "10pdr_parrott"
+      },
+      {
+       "printed": "one 3-inch navy Parrott",
+       "count": 1,
+       "type_id": null,
+       "type_candidates": [
+        "3inch_navy_rifle"
+       ]
+      },
+      {
+       "printed": "one Napoleon",
+       "count": 1,
+       "type_id": "napoleon_12pdr_m1857"
+      }
+     ],
+     "total": 5,
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-3c:0060"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0060",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R548",
+      "printed_page": 635,
+      "offset": 2361332
+     }
+    }
+   ],
+   "range_by_date": {
+    "1863-07-02": {
+     "present": {
+      "low": 5,
+      "high": 5,
+      "lines": 1
+     }
+    }
+   },
+   "unverified": false
+  },
+  "cs-3c-anderson-cutts-cob": {
+   "name": "Sumter Battalion, Company B (Patterson)",
+   "army": "CS",
+   "level": "battery",
+   "parent": "cs-3c-anderson-cutts",
+   "group": "cs-art-3c",
+   "kit_ids": [],
+   "status": "verified",
+   "guns": [
+    {
+     "as_of": "1863-07-02",
+     "state": "present",
+     "scope": "battery",
+     "pieces": [
+      {
+       "printed": "two Napoleon guns",
+       "count": 2,
+       "type_id": "napoleon_12pdr_m1857"
+      },
+      {
+       "printed": "four 12-pounder howitzers",
+       "count": 4,
+       "type_id": "12pdr_howitzer"
+      }
+     ],
+     "total": 6,
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-art-3c:0059"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0059",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R548",
+      "printed_page": 635,
+      "offset": 2360982
+     }
+    }
+   ],
+   "range_by_date": {
+    "1863-07-02": {
+     "present": {
+      "low": 6,
+      "high": 6,
+      "lines": 1
+     }
+    }
+   },
+   "unverified": false
+  },
+  "cs-3c-anderson-cutts-coc": {
+   "name": "Sumter Battalion, Company C (Wingfield)",
+   "army": "CS",
+   "level": "battery",
+   "parent": "cs-3c-anderson-cutts",
+   "group": "cs-art-3c",
+   "kit_ids": [],
+   "status": "verified",
+   "guns": [
+    {
+     "as_of": "1863-07-02",
+     "state": "present",
+     "scope": "battery",
+     "pieces": [
+      {
+       "printed": "two 20-pounder Parrotts",
+       "count": 2,
+       "type_id": "20pdr_parrott"
+      },
+      {
+       "printed": "three 3-inch navy Parrotts",
+       "count": 3,
+       "type_id": null,
+       "type_candidates": [
+        "3inch_navy_rifle"
+       ]
+      }
+     ],
+     "total": 5,
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-art-3c:0061"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0061",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R548",
+      "printed_page": 635,
+      "offset": 2361215
+     }
+    }
+   ],
+   "range_by_date": {
+    "1863-07-02": {
+     "present": {
+      "low": 5,
+      "high": 5,
+      "lines": 1
+     }
+    }
+   },
+   "unverified": false
+  },
   "cs-3c-heth-garnett-donaldsonville": {
    "name": "Donaldsonville battery",
    "army": "CS",
@@ -10028,6 +10242,266 @@
      "formation": "cs-3c-heth-garnett",
      "formation_total": 15,
      "share": 3,
+     "split_rule": "even, the remainder to the first (order of the unit ids)"
+    }
+   ]
+  },
+  "cs-3c-pender-poague-albemarle": {
+   "name": "Albemarle (Virginia) Artillery (Wyatt)",
+   "army": "CS",
+   "level": "battery",
+   "parent": "cs-3c-pender-poague",
+   "group": "cs-art-3c",
+   "kit_ids": [],
+   "status": "inferred",
+   "guns": [
+    {
+     "as_of": null,
+     "state": "present",
+     "scope": "battery",
+     "pieces": [
+      {
+       "printed": "a share of the 16 guns that Poague's battalion prints once for the formation",
+       "count": 4,
+       "type_id": null,
+       "type_candidates": [
+        "12pdr_howitzer",
+        "3inch_navy_rifle",
+        "3inch_ordnance_rifle"
+       ]
+      }
+     ],
+     "total": 4,
+     "tier": "plausible-procedural",
+     "evidence_ids": [
+      "cs-art-3c:0055"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0055",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R428",
+      "printed_page": 356,
+      "offset": 1318897
+     },
+     "reconstruction_rule": "RQ-GUN-BATTALION"
+    }
+   ],
+   "range_by_date": {
+    "undated": {
+     "present": {
+      "low": 4,
+      "high": 4,
+      "lines": 1
+     }
+    }
+   },
+   "unverified": false,
+   "status_before_reconstruction": "unverified",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 16 guns of Poague's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 16 guns left over are shared evenly among the 4 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 4 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "formation": "cs-3c-pender-poague",
+     "formation_total": 16,
+     "share": 4,
+     "split_rule": "even, the remainder to the first (order of the unit ids)"
+    }
+   ]
+  },
+  "cs-3c-pender-poague-brooke": {
+   "name": "Virginia Battery (Brooke)",
+   "army": "CS",
+   "level": "battery",
+   "parent": "cs-3c-pender-poague",
+   "group": "cs-art-3c",
+   "kit_ids": [],
+   "status": "inferred",
+   "guns": [
+    {
+     "as_of": null,
+     "state": "present",
+     "scope": "battery",
+     "pieces": [
+      {
+       "printed": "a share of the 16 guns that Poague's battalion prints once for the formation",
+       "count": 4,
+       "type_id": null,
+       "type_candidates": [
+        "12pdr_howitzer",
+        "3inch_navy_rifle",
+        "3inch_ordnance_rifle"
+       ]
+      }
+     ],
+     "total": 4,
+     "tier": "plausible-procedural",
+     "evidence_ids": [
+      "cs-art-3c:0055"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0055",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R428",
+      "printed_page": 356,
+      "offset": 1318897
+     },
+     "reconstruction_rule": "RQ-GUN-BATTALION"
+    }
+   ],
+   "range_by_date": {
+    "undated": {
+     "present": {
+      "low": 4,
+      "high": 4,
+      "lines": 1
+     }
+    }
+   },
+   "unverified": false,
+   "status_before_reconstruction": "unverified",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 16 guns of Poague's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 16 guns left over are shared evenly among the 4 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 4 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "formation": "cs-3c-pender-poague",
+     "formation_total": 16,
+     "share": 4,
+     "split_rule": "even, the remainder to the first (order of the unit ids)"
+    }
+   ]
+  },
+  "cs-3c-pender-poague-charlottenc": {
+   "name": "Charlotte (North Carolina) Artillery (Graham)",
+   "army": "CS",
+   "level": "battery",
+   "parent": "cs-3c-pender-poague",
+   "group": "cs-art-3c",
+   "kit_ids": [],
+   "status": "inferred",
+   "guns": [
+    {
+     "as_of": null,
+     "state": "present",
+     "scope": "battery",
+     "pieces": [
+      {
+       "printed": "a share of the 16 guns that Poague's battalion prints once for the formation",
+       "count": 4,
+       "type_id": null,
+       "type_candidates": [
+        "12pdr_howitzer",
+        "3inch_navy_rifle",
+        "3inch_ordnance_rifle"
+       ]
+      }
+     ],
+     "total": 4,
+     "tier": "plausible-procedural",
+     "evidence_ids": [
+      "cs-art-3c:0055"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0055",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R428",
+      "printed_page": 356,
+      "offset": 1318897
+     },
+     "reconstruction_rule": "RQ-GUN-BATTALION"
+    }
+   ],
+   "range_by_date": {
+    "undated": {
+     "present": {
+      "low": 4,
+      "high": 4,
+      "lines": 1
+     }
+    }
+   },
+   "unverified": false,
+   "status_before_reconstruction": "unverified",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 16 guns of Poague's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 16 guns left over are shared evenly among the 4 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 4 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "formation": "cs-3c-pender-poague",
+     "formation_total": 16,
+     "share": 4,
+     "split_rule": "even, the remainder to the first (order of the unit ids)"
+    }
+   ]
+  },
+  "cs-3c-pender-poague-madisonms": {
+   "name": "Madison (Mississippi) Light Artillery (Ward)",
+   "army": "CS",
+   "level": "battery",
+   "parent": "cs-3c-pender-poague",
+   "group": "cs-art-3c",
+   "kit_ids": [],
+   "status": "inferred",
+   "guns": [
+    {
+     "as_of": null,
+     "state": "present",
+     "scope": "battery",
+     "pieces": [
+      {
+       "printed": "a share of the 16 guns that Poague's battalion prints once for the formation",
+       "count": 4,
+       "type_id": null,
+       "type_candidates": [
+        "12pdr_howitzer",
+        "3inch_navy_rifle",
+        "3inch_ordnance_rifle"
+       ]
+      }
+     ],
+     "total": 4,
+     "tier": "plausible-procedural",
+     "evidence_ids": [
+      "cs-art-3c:0055"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0055",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R428",
+      "printed_page": 356,
+      "offset": 1318897
+     },
+     "reconstruction_rule": "RQ-GUN-BATTALION"
+    }
+   ],
+   "range_by_date": {
+    "undated": {
+     "present": {
+      "low": 4,
+      "high": 4,
+      "lines": 1
+     }
+    }
+   },
+   "unverified": false,
+   "status_before_reconstruction": "unverified",
+   "reconstructions": [
+    {
+     "id": "EG-RECON-ROSTER-5",
+     "rule": "RQ-GUN-BATTALION",
+     "tier": "plausible-procedural",
+     "statement": "RECONSTRUCTED, not documented: the printed total of 16 guns of Poague's battalion is drawn by its batteries: the 0 printed figures (none) are kept and the 16 guns left over are shared evenly among the 4 batteries that have no figure of the scene days, the remainder to the first (order of the unit ids); this battery draws 4 (rule RQ-GUN-BATTALION, register EG-RECON-ROSTER-5). The figure itself is printed in the held source; what is reconstructed is how it is placed in time or among units.",
+     "formation": "cs-3c-pender-poague",
+     "formation_total": 16,
+     "share": 4,
      "split_rule": "even, the remainder to the first (order of the unit ids)"
     }
    ]

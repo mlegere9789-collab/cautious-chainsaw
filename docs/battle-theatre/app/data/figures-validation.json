@@ -1,12 +1,12 @@
 {
 "_doc": "The B.6.12 validator run over every figure the shell draws. export_digest ties it to the shell figures (a changed unit, figure count, kit unit or manifest changes the digest and the test fails until this is re-run).",
-"export_digest": "54ba214b745703881304ca3f",
+"export_digest": "24975f60299e3575366716cc",
 "seed": 1863,
 "totals": {
-"figures": 167433,
+"figures": 170146,
 "fail": 0,
 "flag": 3481,
-"units": 598,
+"units": 613,
 "flag_codes": {
 "DISPUTED_FLAGGED": 1400,
 "FLAG_BADGE_UNRESOLVED": 1460,
@@ -14,6 +14,19 @@
 }
 },
 "units": {
+"cs-1c-art": {
+"figures": 1,
+"kit_unit": "DEFAULT.confederate.artillery",
+"date": "1863-07-02",
+"fail": 0,
+"flag": 0,
+"flags": {},
+"digest_match": true,
+"disputed": false,
+"control_before_arrival_refused": true,
+"shell_gate_not_earlier_than_checker": true,
+"kit_presence_agrees": null
+},
 "cs-1c-hood-anderson-11ga": {
 "figures": 409,
 "kit_unit": "CS.ANDERSON_GA",
@@ -2057,8 +2070,34 @@
 "shell_gate_not_earlier_than_checker": true,
 "kit_presence_agrees": null
 },
-"cs-3c-anderson-cutts": {
-"figures": 264,
+"cs-3c-anderson-cutts-coa": {
+"figures": 114,
+"kit_unit": "DEFAULT.confederate.artillery",
+"date": "1863-07-02",
+"fail": 0,
+"flag": 0,
+"flags": {},
+"digest_match": true,
+"disputed": false,
+"control_before_arrival_refused": true,
+"shell_gate_not_earlier_than_checker": true,
+"kit_presence_agrees": null
+},
+"cs-3c-anderson-cutts-cob": {
+"figures": 114,
+"kit_unit": "DEFAULT.confederate.artillery",
+"date": "1863-07-02",
+"fail": 0,
+"flag": 0,
+"flags": {},
+"digest_match": true,
+"disputed": false,
+"control_before_arrival_refused": true,
+"shell_gate_not_earlier_than_checker": true,
+"kit_presence_agrees": null
+},
+"cs-3c-anderson-cutts-coc": {
+"figures": 114,
 "kit_unit": "DEFAULT.confederate.artillery",
 "date": "1863-07-02",
 "fail": 0,
@@ -2305,7 +2344,7 @@
 "kit_presence_agrees": null
 },
 "cs-3c-anderson-wright-2gabn": {
-"figures": 264,
+"figures": 246,
 "kit_unit": "CS.WRIGHT",
 "date": "1863-07-02",
 "fail": 0,
@@ -2383,7 +2422,7 @@
 "kit_presence_agrees": null
 },
 "cs-3c-heth-archer-5albn": {
-"figures": 264,
+"figures": 246,
 "kit_unit": "DEFAULT.confederate.infantry",
 "date": "1863-07-01",
 "fail": 0,
@@ -2409,7 +2448,7 @@
 "kit_presence_agrees": null
 },
 "cs-3c-heth-brockenbrough-22vabn": {
-"figures": 264,
+"figures": 246,
 "kit_unit": "DEFAULT.confederate.infantry",
 "date": "1863-07-01",
 "fail": 0,
@@ -2747,7 +2786,7 @@
 "kit_presence_agrees": true
 },
 "cs-3c-pender-mcgowan-haskell": {
-"figures": 264,
+"figures": 246,
 "kit_unit": "CS.SCSSBN",
 "date": "1863-07-01",
 "fail": 0,
@@ -2759,8 +2798,47 @@
 "shell_gate_not_earlier_than_checker": true,
 "kit_presence_agrees": null
 },
-"cs-3c-pender-poague": {
-"figures": 264,
+"cs-3c-pender-poague-albemarle": {
+"figures": 114,
+"kit_unit": "DEFAULT.confederate.artillery",
+"date": "1863-07-01",
+"fail": 0,
+"flag": 0,
+"flags": {},
+"digest_match": true,
+"disputed": false,
+"control_before_arrival_refused": true,
+"shell_gate_not_earlier_than_checker": true,
+"kit_presence_agrees": null
+},
+"cs-3c-pender-poague-brooke": {
+"figures": 114,
+"kit_unit": "DEFAULT.confederate.artillery",
+"date": "1863-07-01",
+"fail": 0,
+"flag": 0,
+"flags": {},
+"digest_match": true,
+"disputed": false,
+"control_before_arrival_refused": true,
+"shell_gate_not_earlier_than_checker": true,
+"kit_presence_agrees": null
+},
+"cs-3c-pender-poague-charlottenc": {
+"figures": 114,
+"kit_unit": "DEFAULT.confederate.artillery",
+"date": "1863-07-01",
+"fail": 0,
+"flag": 0,
+"flags": {},
+"digest_match": true,
+"disputed": false,
+"control_before_arrival_refused": true,
+"shell_gate_not_earlier_than_checker": true,
+"kit_presence_agrees": null
+},
+"cs-3c-pender-poague-madisonms": {
+"figures": 114,
 "kit_unit": "DEFAULT.confederate.artillery",
 "date": "1863-07-01",
 "fail": 0,
@@ -2773,7 +2851,7 @@
 "kit_presence_agrees": null
 },
 "cs-3c-pender-scales-13nc": {
-"figures": 264,
+"figures": 246,
 "kit_unit": "CS.SCALES",
 "date": "1863-07-01",
 "fail": 0,
@@ -2786,7 +2864,7 @@
 "kit_presence_agrees": null
 },
 "cs-3c-pender-scales-16nc": {
-"figures": 264,
+"figures": 246,
 "kit_unit": "CS.SCALES",
 "date": "1863-07-01",
 "fail": 0,
@@ -2799,7 +2877,7 @@
 "kit_presence_agrees": null
 },
 "cs-3c-pender-scales-22nc": {
-"figures": 264,
+"figures": 246,
 "kit_unit": "CS.SCALES",
 "date": "1863-07-01",
 "fail": 0,
@@ -2812,7 +2890,7 @@
 "kit_presence_agrees": null
 },
 "cs-3c-pender-scales-34nc": {
-"figures": 264,
+"figures": 246,
 "kit_unit": "CS.SCALES",
 "date": "1863-07-01",
 "fail": 0,
@@ -2825,7 +2903,7 @@
 "kit_presence_agrees": null
 },
 "cs-3c-pender-scales-38nc": {
-"figures": 264,
+"figures": 246,
 "kit_unit": "CS.SCALES",
 "date": "1863-07-01",
 "fail": 0,
@@ -2996,6 +3074,19 @@
 "cs-3c-res-art-pegram-purcell": {
 "figures": 114,
 "kit_unit": "CS.ART.Purcell",
+"date": "1863-07-01",
+"fail": 0,
+"flag": 0,
+"flags": {},
+"digest_match": true,
+"disputed": false,
+"control_before_arrival_refused": true,
+"shell_gate_not_earlier_than_checker": true,
+"kit_presence_agrees": null
+},
+"cs-anv-hq": {
+"figures": 1,
+"kit_unit": "DEFAULT.confederate.infantry",
 "date": "1863-07-01",
 "fail": 0,
 "flag": 0,
@@ -3393,6 +3484,19 @@
 "flags": {
 "FLAG_KEPI_PRIVATE_PURCHASE": 32
 },
+"digest_match": true,
+"disputed": false,
+"control_before_arrival_refused": true,
+"shell_gate_not_earlier_than_checker": true,
+"kit_presence_agrees": null
+},
+"cs-cav-jenkins-jacksonbattery": {
+"figures": 114,
+"kit_unit": "DEFAULT.confederate.artillery",
+"date": "1863-07-02",
+"fail": 0,
+"flag": 0,
+"flags": {},
 "digest_match": true,
 "disputed": false,
 "control_before_arrival_refused": true,
@@ -3812,6 +3916,19 @@
 "us-11c-art-4usg": {
 "figures": 114,
 "kit_unit": "US.ART.4th_US_G",
+"date": "1863-07-01",
+"fail": 0,
+"flag": 0,
+"flags": {},
+"digest_match": true,
+"disputed": false,
+"control_before_arrival_refused": true,
+"shell_gate_not_earlier_than_checker": true,
+"kit_presence_agrees": null
+},
+"us-11c-hq-8ny-co": {
+"figures": 287,
+"kit_unit": "DEFAULT.union.infantry",
 "date": "1863-07-01",
 "fail": 0,
 "flag": 0,
@@ -6490,6 +6607,19 @@
 "shell_gate_not_earlier_than_checker": true,
 "kit_presence_agrees": null
 },
+"us-5c-hq-12ny-d-e": {
+"figures": 266,
+"kit_unit": "DEFAULT.union.infantry",
+"date": "1863-07-02",
+"fail": 0,
+"flag": 0,
+"flags": {},
+"digest_match": true,
+"disputed": false,
+"control_before_arrival_refused": true,
+"shell_gate_not_earlier_than_checker": true,
+"kit_presence_agrees": null
+},
 "us-6c-1d-bartlett-121ny": {
 "figures": 328,
 "kit_unit": "DEFAULT.union.infantry",
@@ -6531,6 +6661,19 @@
 },
 "us-6c-1d-bartlett-96pa": {
 "figures": 356,
+"kit_unit": "DEFAULT.union.infantry",
+"date": "1863-07-02",
+"fail": 0,
+"flag": 0,
+"flags": {},
+"digest_match": true,
+"disputed": false,
+"control_before_arrival_refused": true,
+"shell_gate_not_earlier_than_checker": true,
+"kit_presence_agrees": null
+},
+"us-6c-1d-provost-4nj": {
+"figures": 302,
 "kit_unit": "DEFAULT.union.infantry",
 "date": "1863-07-02",
 "fail": 0,
@@ -7062,6 +7205,32 @@
 "us-6c-art-5usf": {
 "figures": 114,
 "kit_unit": "US.ART.5th_US_F",
+"date": "1863-07-02",
+"fail": 0,
+"flag": 0,
+"flags": {},
+"digest_match": true,
+"disputed": false,
+"control_before_arrival_refused": true,
+"shell_gate_not_earlier_than_checker": true,
+"kit_presence_agrees": null
+},
+"us-aop-hq-provost": {
+"figures": 1529,
+"kit_unit": "DEFAULT.union.infantry",
+"date": "1863-07-02",
+"fail": 0,
+"flag": 0,
+"flags": {},
+"digest_match": true,
+"disputed": false,
+"control_before_arrival_refused": true,
+"shell_gate_not_earlier_than_checker": true,
+"kit_presence_agrees": null
+},
+"us-aop-hq-signal": {
+"figures": 6,
+"kit_unit": "DEFAULT.union.infantry",
 "date": "1863-07-02",
 "fail": 0,
 "flag": 0,
@@ -7619,7 +7788,7 @@
 "kit_presence_agrees": null
 },
 "us-cav-2d-mcintosh-1nj": {
-"figures": 302,
+"figures": 294,
 "kit_unit": "US.CAV.1NJ",
 "date": "1863-07-02",
 "fail": 0,
@@ -7657,8 +7826,21 @@
 "shell_gate_not_earlier_than_checker": true,
 "kit_presence_agrees": null
 },
+"us-cav-2d-mcintosh-3paheavy-h": {
+"figures": 114,
+"kit_unit": "DEFAULT.union.artillery",
+"date": "1863-07-02",
+"fail": 0,
+"flag": 0,
+"flags": {},
+"digest_match": true,
+"disputed": false,
+"control_before_arrival_refused": true,
+"shell_gate_not_earlier_than_checker": true,
+"kit_presence_agrees": null
+},
 "us-cav-2d-mcintosh-purnell-a": {
-"figures": 302,
+"figures": 294,
 "kit_unit": "US.CAV.PURNELL_A",
 "date": "1863-07-02",
 "fail": 0,
@@ -7869,6 +8051,19 @@
 "figures": 114,
 "kit_unit": "US.ART.9th_Mich",
 "date": "1863-06-30",
+"fail": 0,
+"flag": 0,
+"flags": {},
+"digest_match": true,
+"disputed": false,
+"control_before_arrival_refused": true,
+"shell_gate_not_earlier_than_checker": true,
+"kit_presence_agrees": null
+},
+"us-hancock-acting": {
+"figures": 1,
+"kit_unit": "DEFAULT.union.infantry",
+"date": "1863-07-01",
 "fail": 0,
 "flag": 0,
 "flags": {},

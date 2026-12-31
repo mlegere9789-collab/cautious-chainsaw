@@ -2696,9 +2696,9 @@
    ]
   },
   {
-   "id": "GW-CUTTS-3JUL-cannonade-1pm",
+   "id": "GW-CUTTS-ROSS-3JUL-cannonade-1pm",
    "units": [
-    "cs-3c-anderson-cutts"
+    "cs-3c-anderson-cutts-coa"
    ],
    "day": 3,
    "from_min": 46860,
@@ -2760,8 +2760,20 @@
      "report_id": "OR27-2-R548",
      "author": "Maj. John Lane, Sumter (Georgia) Artillery, commanding Artillery Bat- talion.",
      "printed_page": "~635 (635-636)",
+     "quote": "embracing three 10-pounder Parrotts, one",
+     "role": "the five pieces of Ross' battery at the position: three 10-pounder Parrotts, one 3-inch navy Parrott and one Napoleon (Lane; the howitzer of Ross' battery was sent to Wilcox)",
+     "offset": [
+      2361400,
+      2361444
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R548",
+     "author": "Maj. John Lane, Sumter (Georgia) Artillery, commanding Artillery Bat- talion.",
+     "printed_page": "~635 (635-636)",
      "quote": "With these guns immediately under my command, I took part in the actions of the 2d and",
-     "role": "the ten pieces at the position took part in the actions of the 2d and 3d (Lane; OCR \";3d\")",
+     "role": "the pieces at the position took part in the actions of the 2d and 3d (Lane; OCR \";3d\")",
      "offset": [
       2361691,
       2361793
@@ -2769,19 +2781,18 @@
      "part": 2
     }
    ],
-   "note": "Lane's report (the Sumter battalion, Cutts absent): the guns \"immediately under my command\" on the ridge east of the town, fronting Cemetery Hill, \"took part in the actions of the 2d and 3d\": two 20-pounder Parrotts and three 3-inch navy Parrotts of Wingfield, five pieces of Ross: ten pieces of the seventeen drawn; Patterson's six pieces and one howitzer had been sent to Wilcox on 2 July and the report does not say where they stood on the 3d. The ten are a stand-in (the types are open in the layer).",
+   "note": "Sumter Battalion, Company A (Capt. Ross), Lane's report: the five pieces \"remaining\" of Ross' battery (three 10-pounder Parrotts, one 3-inch navy Parrott, one Napoleon) went into position with Lane east of the town, fronting Cemetery Hill, and \"took part in the actions of the 2d and 3d\"; the sixth piece, one howitzer, had been sent to Wilcox on the morning of 2 July. The pieces that are not howitzers play.",
    "play_pieces": {
-    "select": "count_first",
-    "count": 10,
-    "of": 17,
+    "select": "type_not",
+    "type_id": "12pdr_howitzer",
     "tier": "plausible-procedural",
-    "basis": "Lane prints ten pieces at the position (two 20-pounder Parrotts and three 3-inch navy Parrotts of Wingfield, five of Ross) and not which of the seventeen drawn pieces they are: the first ten by number stand in (plausible-procedural); the other seven (Patterson's, sent to Wilcox on 2 July) are not played."
+    "basis": "Lane prints that the five remaining pieces of Ross' battery (three 10-pounder Parrotts, one 3-inch navy Parrott, one Napoleon) were at the position and that one howitzer of the battery was sent to Wilcox: the pieces that serve are the pieces that are not howitzers (the howitzer is the sixth piece of the battery's six; its pounds are illegible in the text layer and read 12 on the scan)."
    }
   },
   {
-   "id": "GW-CUTTS-3JUL-cannonade-2pm",
+   "id": "GW-CUTTS-ROSS-3JUL-cannonade-2pm",
    "units": [
-    "cs-3c-anderson-cutts"
+    "cs-3c-anderson-cutts-coa"
    ],
    "day": 3,
    "from_min": 46920,
@@ -2879,8 +2890,20 @@
      "report_id": "OR27-2-R548",
      "author": "Maj. John Lane, Sumter (Georgia) Artillery, commanding Artillery Bat- talion.",
      "printed_page": "~635 (635-636)",
+     "quote": "embracing three 10-pounder Parrotts, one",
+     "role": "the five pieces of Ross' battery at the position: three 10-pounder Parrotts, one 3-inch navy Parrott and one Napoleon (Lane; the howitzer of Ross' battery was sent to Wilcox)",
+     "offset": [
+      2361400,
+      2361444
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R548",
+     "author": "Maj. John Lane, Sumter (Georgia) Artillery, commanding Artillery Bat- talion.",
+     "printed_page": "~635 (635-636)",
      "quote": "With these guns immediately under my command, I took part in the actions of the 2d and",
-     "role": "the ten pieces at the position took part in the actions of the 2d and 3d (Lane; OCR \";3d\")",
+     "role": "the pieces at the position took part in the actions of the 2d and 3d (Lane; OCR \";3d\")",
      "offset": [
       2361691,
       2361793
@@ -2888,19 +2911,240 @@
      "part": 2
     }
    ],
-   "note": "Lane's report (the Sumter battalion, Cutts absent): the guns \"immediately under my command\" on the ridge east of the town, fronting Cemetery Hill, \"took part in the actions of the 2d and 3d\": two 20-pounder Parrotts and three 3-inch navy Parrotts of Wingfield, five pieces of Ross: ten pieces of the seventeen drawn; Patterson's six pieces and one howitzer had been sent to Wilcox on 2 July and the report does not say where they stood on the 3d. The ten are a stand-in (the types are open in the layer).",
+   "note": "Sumter Battalion, Company A (Capt. Ross), Lane's report: the five pieces \"remaining\" of Ross' battery (three 10-pounder Parrotts, one 3-inch navy Parrott, one Napoleon) went into position with Lane east of the town, fronting Cemetery Hill, and \"took part in the actions of the 2d and 3d\"; the sixth piece, one howitzer, had been sent to Wilcox on the morning of 2 July. The pieces that are not howitzers play.",
    "play_pieces": {
-    "select": "count_first",
-    "count": 10,
-    "of": 17,
+    "select": "type_not",
+    "type_id": "12pdr_howitzer",
     "tier": "plausible-procedural",
-    "basis": "Lane prints ten pieces at the position (two 20-pounder Parrotts and three 3-inch navy Parrotts of Wingfield, five of Ross) and not which of the seventeen drawn pieces they are: the first ten by number stand in (plausible-procedural); the other seven (Patterson's, sent to Wilcox on 2 July) are not played."
+    "basis": "Lane prints that the five remaining pieces of Ross' battery (three 10-pounder Parrotts, one 3-inch navy Parrott, one Napoleon) were at the position and that one howitzer of the battery was sent to Wilcox: the pieces that serve are the pieces that are not howitzers (the howitzer is the sixth piece of the battery's six; its pounds are illegible in the text layer and read 12 on the scan)."
    }
   },
   {
-   "id": "GW-POAGUE-3JUL-cannonade-1pm",
+   "id": "GW-CUTTS-WINGFIELD-3JUL-cannonade-1pm",
    "units": [
-    "cs-3c-pender-poague"
+    "cs-3c-anderson-cutts-coc"
+   ],
+   "day": 3,
+   "from_min": 46860,
+   "to_min": 46980,
+   "from_iso": "1863-07-03T13:00",
+   "to_iso": "1863-07-03T15:00",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "inferred",
+   "start_tier": "inferred",
+   "end_tier": "inferred",
+   "start_basis": "printed (Walker, chief of artillery of the Third Corps): the battalions \"kept up an incessant fire from about 1 p. m.\"; the report of the battalion itself prints no clock (inferred for this battalion)",
+   "end_basis": "inferred: the fire is printed as ending at \"the advance of the infantry\" (Walker) / \"The artillery ceased firing, and a part of Pickett's division passed over the ground\" (Cabell); Lee prints the cannonade \"about two hours\" after about 1 p. m.: 15:00. Eshleman (about 30 minutes after the signal) and Alexander print earlier clocks for the advance (C-030); that axis is carried in C-030 and not here",
+   "partial": null,
+   "conflict": "CF-GUN-WASH-3JUL",
+   "alt": "one_pm",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "kept up an incessant fire from about 1 j). m. to the time of the advance of the infantry",
+     "role": "the clock of the fire of the Third Corps battalions (Walker, chief of artillery of the corps; OCR \"j).\" for \"p.\")",
+     "offset": [
+      2268123,
+      2268229
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "the battalions f)f Pegram, ^Mcintosh, Lane, and a part of Garnett's battalion, under Major Richardson, were put in position",
+     "role": "the battalions named (OCR kept); Poague's \"later in the day\"",
+     "offset": [
+      2267437,
+      2267578
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R426",
+     "author": "Gen. Robert E. Lee, C. S. Army, commanding Army of Northern — ' Virginia.",
+     "printed_page": "320",
+     "quote": "About 1 p. m., at a given signal, a heavy cannonade was opened, and continued for about two hours with marked effect",
+     "role": "the signal at about 1 p. m. and the length of the cannonade (Lee, the army's report): the advance of the infantry follows it",
+     "offset": [
+      1218274,
+      1218411
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R548",
+     "author": "Maj. John Lane, Sumter (Georgia) Artillery, commanding Artillery Bat- talion.",
+     "printed_page": "~635 (635-636)",
+     "quote": "Wingfield, consisting of two 20-pounder Parrotts and three",
+     "role": "Wingfield's battery at the position: two 20-pounder Parrotts and three 3-inch navy Parrotts (Lane; the text layer prints \":)-inch\" for \"3-inch\", read on the scan, p. 635)",
+     "offset": [
+      2361239,
+      2361304
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R548",
+     "author": "Maj. John Lane, Sumter (Georgia) Artillery, commanding Artillery Bat- talion.",
+     "printed_page": "~635 (635-636)",
+     "quote": "With these guns immediately under my command, I took part in the actions of the 2d and",
+     "role": "the pieces at the position took part in the actions of the 2d and 3d (Lane; OCR \";3d\")",
+     "offset": [
+      2361691,
+      2361793
+     ],
+     "part": 2
+    }
+   ],
+   "note": "Sumter Battalion, Company C (Capt. Wingfield), Lane's report: the battery (two 20-pounder Parrotts and three 3-inch navy Parrotts, five pieces) went into position with Lane east of the town, fronting Cemetery Hill, and \"took part in the actions of the 2d and 3d\". Every piece of the battery plays.",
+   "play_pieces": {
+    "select": "all_present",
+    "tier": "plausible-procedural",
+    "basis": "Lane prints the whole battery (two 20-pounder Parrotts and three 3-inch navy Parrotts) at the position: every piece the layer shows present serves; no piece is chosen."
+   }
+  },
+  {
+   "id": "GW-CUTTS-WINGFIELD-3JUL-cannonade-2pm",
+   "units": [
+    "cs-3c-anderson-cutts-coc"
+   ],
+   "day": 3,
+   "from_min": 46920,
+   "to_min": 46980,
+   "from_iso": "1863-07-03T14:00",
+   "to_iso": "1863-07-03T15:00",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "inferred",
+   "start_tier": "inferred",
+   "end_tier": "inferred",
+   "start_basis": "printed (Longstreet): \"About 2 p. m. ... Colonel Walton was ordered to open the batteries. The signal guns were fired, and all the batteries opened\": the batteries of the First and Third Corps (the unit is of one of them: inferred)",
+   "end_basis": "inferred: the fire is printed as ending at \"the advance of the infantry\" (Walker) / \"The artillery ceased firing, and a part of Pickett's division passed over the ground\" (Cabell); Lee prints the cannonade \"about two hours\" after about 1 p. m.: 15:00. Eshleman (about 30 minutes after the signal) and Alexander print earlier clocks for the advance (C-030); that axis is carried in C-030 and not here",
+   "partial": null,
+   "conflict": "CF-GUN-WASH-3JUL",
+   "alt": "two_pm",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "kept up an incessant fire from about 1 j). m. to the time of the advance of the infantry",
+     "role": "the clock of the fire of the Third Corps battalions (Walker, chief of artillery of the corps; OCR \"j).\" for \"p.\")",
+     "offset": [
+      2268123,
+      2268229
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "the battalions f)f Pegram, ^Mcintosh, Lane, and a part of Garnett's battalion, under Major Richardson, were put in position",
+     "role": "the battalions named (OCR kept); Poague's \"later in the day\"",
+     "offset": [
+      2267437,
+      2267578
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R426",
+     "author": "Gen. Robert E. Lee, C. S. Army, commanding Army of Northern — ' Virginia.",
+     "printed_page": "320",
+     "quote": "About 1 p. m., at a given signal, a heavy cannonade was opened, and continued for about two hours with marked effect",
+     "role": "the signal at about 1 p. m. and the length of the cannonade (Lee, the army's report): the advance of the infantry follows it",
+     "offset": [
+      1218274,
+      1218411
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "All of the batteries of the First and Third Corps, and some of those of the Second, were put into the best positions",
+     "role": "the batteries named: First and Third Corps (Longstreet)",
+     "offset": [
+      1332202,
+      1332340
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "About 2 p. m. General Pickett, who had been charged with the duty of arranging the lines behind our batteries, reported that the troops were in order",
+     "role": "the clock of the order to open (Longstreet): about 2 p. m.",
+     "offset": [
+      1332678,
+      1332853
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "Colonel Walton was ordered to open the batteries. The signal guns were fired, and all the batteries opened very handsomely",
+     "role": "the signal guns fired and all the batteries opened (Longstreet)",
+     "offset": [
+      1332895,
+      1333036
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R548",
+     "author": "Maj. John Lane, Sumter (Georgia) Artillery, commanding Artillery Bat- talion.",
+     "printed_page": "~635 (635-636)",
+     "quote": "Wingfield, consisting of two 20-pounder Parrotts and three",
+     "role": "Wingfield's battery at the position: two 20-pounder Parrotts and three 3-inch navy Parrotts (Lane; the text layer prints \":)-inch\" for \"3-inch\", read on the scan, p. 635)",
+     "offset": [
+      2361239,
+      2361304
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R548",
+     "author": "Maj. John Lane, Sumter (Georgia) Artillery, commanding Artillery Bat- talion.",
+     "printed_page": "~635 (635-636)",
+     "quote": "With these guns immediately under my command, I took part in the actions of the 2d and",
+     "role": "the pieces at the position took part in the actions of the 2d and 3d (Lane; OCR \";3d\")",
+     "offset": [
+      2361691,
+      2361793
+     ],
+     "part": 2
+    }
+   ],
+   "note": "Sumter Battalion, Company C (Capt. Wingfield), Lane's report: the battery (two 20-pounder Parrotts and three 3-inch navy Parrotts, five pieces) went into position with Lane east of the town, fronting Cemetery Hill, and \"took part in the actions of the 2d and 3d\". Every piece of the battery plays.",
+   "play_pieces": {
+    "select": "all_present",
+    "tier": "plausible-procedural",
+    "basis": "Lane prints the whole battery (two 20-pounder Parrotts and three 3-inch navy Parrotts) at the position: every piece the layer shows present serves; no piece is chosen."
+   }
+  },
+  {
+   "id": "GW-POAGUE-WYATT-3JUL-cannonade-1pm",
+   "units": [
+    "cs-3c-pender-poague-albemarle"
    ],
    "day": 3,
    "from_min": 46860,
@@ -2974,11 +3218,23 @@
      "report_id": "OR27-2-R562",
      "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
      "printed_page": "673",
-     "quote": "at last succeeded in getting ten of my guns into position. The balance (six howitzers) were kept a short distance in rear",
-     "role": "ten guns in position, six howitzers in rear",
+     "quote": "and two of Graham's guns, was placed in charge of Captain [James W.] Wyatt",
+     "role": "that part of the battalion: three of Wyatt's and two of Graham's guns, in charge of Captain Wyatt (the OCR prints \"Wyatfs\")",
      "offset": [
-      2509644,
-      2509786
+      2510546,
+      2510633
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "673",
+     "quote": "three rifles and two Napoleons were posted on the left of Anderson's division",
+     "role": "the left position: three rifles and two Napoleons",
+     "offset": [
+      2509911,
+      2510003
      ],
      "part": 2
     },
@@ -2995,19 +3251,19 @@
      "part": 2
     }
    ],
-   "note": "Poague's battalion (16 pieces): \"I at last succeeded in getting ten of my guns into position. The balance (six howitzers) were kept a short distance in rear\" and \"In the general engagement that occurred about the middle of the day, the battalion participated\"; the six howitzers \"I got no service out of\". Walker prints the clock. Ten of sixteen pieces play (a stand-in: the types are open in the layer).",
+   "note": "Albemarle Artillery (Capt. Wyatt), Poague's report: three of Wyatt's guns were in the left position (three rifles and two Napoleons with two of Graham's guns) and Poague prints that \"the battalion participated\" in the general engagement of the middle of the day; Walker prints the clock. Three pieces play (a stand-in: the types are open in the layer).",
    "play_pieces": {
     "select": "count_first",
-    "count": 10,
-    "of": 16,
+    "count": 3,
+    "of": 4,
     "tier": "plausible-procedural",
-    "basis": "Poague prints ten guns in position and six howitzers kept in rear (\"I got no service out of those useless guns\"); the layer holds no type per piece, so which ten of the sixteen is not told: the first ten by number stand in (plausible-procedural)."
+    "basis": "Poague prints three of Wyatt's guns in position (the rest of the battalion's sixteen are six howitzers kept in rear, which fired no shot): three pieces play, the first three by number stand in (plausible-procedural); the battery's own total is a share (EG-RECON-ROSTER-5), not a printed figure."
    }
   },
   {
-   "id": "GW-POAGUE-3JUL-cannonade-2pm",
+   "id": "GW-POAGUE-WYATT-3JUL-cannonade-2pm",
    "units": [
-    "cs-3c-pender-poague"
+    "cs-3c-pender-poague-albemarle"
    ],
    "day": 3,
    "from_min": 46920,
@@ -3117,11 +3373,23 @@
      "report_id": "OR27-2-R562",
      "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
      "printed_page": "673",
-     "quote": "at last succeeded in getting ten of my guns into position. The balance (six howitzers) were kept a short distance in rear",
-     "role": "ten guns in position, six howitzers in rear",
+     "quote": "and two of Graham's guns, was placed in charge of Captain [James W.] Wyatt",
+     "role": "that part of the battalion: three of Wyatt's and two of Graham's guns, in charge of Captain Wyatt (the OCR prints \"Wyatfs\")",
      "offset": [
-      2509644,
-      2509786
+      2510546,
+      2510633
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "673",
+     "quote": "three rifles and two Napoleons were posted on the left of Anderson's division",
+     "role": "the left position: three rifles and two Napoleons",
+     "offset": [
+      2509911,
+      2510003
      ],
      "part": 2
     },
@@ -3138,13 +3406,835 @@
      "part": 2
     }
    ],
-   "note": "Poague's battalion (16 pieces): \"I at last succeeded in getting ten of my guns into position. The balance (six howitzers) were kept a short distance in rear\" and \"In the general engagement that occurred about the middle of the day, the battalion participated\"; the six howitzers \"I got no service out of\". Walker prints the clock. Ten of sixteen pieces play (a stand-in: the types are open in the layer).",
+   "note": "Albemarle Artillery (Capt. Wyatt), Poague's report: three of Wyatt's guns were in the left position (three rifles and two Napoleons with two of Graham's guns) and Poague prints that \"the battalion participated\" in the general engagement of the middle of the day; Walker prints the clock. Three pieces play (a stand-in: the types are open in the layer).",
    "play_pieces": {
     "select": "count_first",
-    "count": 10,
-    "of": 16,
+    "count": 3,
+    "of": 4,
     "tier": "plausible-procedural",
-    "basis": "Poague prints ten guns in position and six howitzers kept in rear (\"I got no service out of those useless guns\"); the layer holds no type per piece, so which ten of the sixteen is not told: the first ten by number stand in (plausible-procedural)."
+    "basis": "Poague prints three of Wyatt's guns in position (the rest of the battalion's sixteen are six howitzers kept in rear, which fired no shot): three pieces play, the first three by number stand in (plausible-procedural); the battery's own total is a share (EG-RECON-ROSTER-5), not a printed figure."
+   }
+  },
+  {
+   "id": "GW-POAGUE-GRAHAM-3JUL-cannonade-1pm",
+   "units": [
+    "cs-3c-pender-poague-charlottenc"
+   ],
+   "day": 3,
+   "from_min": 46860,
+   "to_min": 46980,
+   "from_iso": "1863-07-03T13:00",
+   "to_iso": "1863-07-03T15:00",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "inferred",
+   "start_tier": "inferred",
+   "end_tier": "inferred",
+   "start_basis": "printed (Walker, chief of artillery of the Third Corps): the battalions \"kept up an incessant fire from about 1 p. m.\"; the report of the battalion itself prints no clock (inferred for this battalion)",
+   "end_basis": "inferred: the fire is printed as ending at \"the advance of the infantry\" (Walker) / \"The artillery ceased firing, and a part of Pickett's division passed over the ground\" (Cabell); Lee prints the cannonade \"about two hours\" after about 1 p. m.: 15:00. Eshleman (about 30 minutes after the signal) and Alexander print earlier clocks for the advance (C-030); that axis is carried in C-030 and not here",
+   "partial": null,
+   "conflict": "CF-GUN-WASH-3JUL",
+   "alt": "one_pm",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "kept up an incessant fire from about 1 j). m. to the time of the advance of the infantry",
+     "role": "the clock of the fire of the Third Corps battalions (Walker, chief of artillery of the corps; OCR \"j).\" for \"p.\")",
+     "offset": [
+      2268123,
+      2268229
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "the battalions f)f Pegram, ^Mcintosh, Lane, and a part of Garnett's battalion, under Major Richardson, were put in position",
+     "role": "the battalions named (OCR kept); Poague's \"later in the day\"",
+     "offset": [
+      2267437,
+      2267578
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R426",
+     "author": "Gen. Robert E. Lee, C. S. Army, commanding Army of Northern — ' Virginia.",
+     "printed_page": "320",
+     "quote": "About 1 p. m., at a given signal, a heavy cannonade was opened, and continued for about two hours with marked effect",
+     "role": "the signal at about 1 p. m. and the length of the cannonade (Lee, the army's report): the advance of the infantry follows it",
+     "offset": [
+      1218274,
+      1218411
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "674",
+     "quote": "In the general engagement that occurred about the middle of the day, the battalion participated",
+     "role": "the battalion participates in the general engagement (Poague: \"about the middle of the day\", no clock)",
+     "offset": [
+      2511529,
+      2511638
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "673",
+     "quote": "and two of Graham's guns, was placed in charge of Captain [James W.] Wyatt",
+     "role": "that part of the battalion: three of Wyatt's and two of Graham's guns, in charge of Captain Wyatt (the OCR prints \"Wyatfs\")",
+     "offset": [
+      2510546,
+      2510633
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "673",
+     "quote": "three rifles and two Napoleons were posted on the left of Anderson's division",
+     "role": "the left position: three rifles and two Napoleons",
+     "offset": [
+      2509911,
+      2510003
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "674",
+     "quote": "I got no service out of those useless guns",
+     "role": "the six howitzers fire no shot",
+     "offset": [
+      2511827,
+      2511877
+     ],
+     "part": 2
+    }
+   ],
+   "note": "Charlotte Artillery (Capt. Graham), Poague's report: two of Graham's guns were in the left position, in charge of Captain Wyatt, and the battalion \"participated\" in the general engagement of the middle of the day; Walker prints the clock. Two pieces play (a stand-in).",
+   "play_pieces": {
+    "select": "count_first",
+    "count": 2,
+    "of": 4,
+    "tier": "plausible-procedural",
+    "basis": "Poague prints two of Graham's guns in position (in charge of Wyatt): two pieces play, the first two by number stand in (plausible-procedural); the battery's own total is a share (EG-RECON-ROSTER-5), not a printed figure."
+   }
+  },
+  {
+   "id": "GW-POAGUE-GRAHAM-3JUL-cannonade-2pm",
+   "units": [
+    "cs-3c-pender-poague-charlottenc"
+   ],
+   "day": 3,
+   "from_min": 46920,
+   "to_min": 46980,
+   "from_iso": "1863-07-03T14:00",
+   "to_iso": "1863-07-03T15:00",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "inferred",
+   "start_tier": "inferred",
+   "end_tier": "inferred",
+   "start_basis": "printed (Longstreet): \"About 2 p. m. ... Colonel Walton was ordered to open the batteries. The signal guns were fired, and all the batteries opened\": the batteries of the First and Third Corps (the unit is of one of them: inferred)",
+   "end_basis": "inferred: the fire is printed as ending at \"the advance of the infantry\" (Walker) / \"The artillery ceased firing, and a part of Pickett's division passed over the ground\" (Cabell); Lee prints the cannonade \"about two hours\" after about 1 p. m.: 15:00. Eshleman (about 30 minutes after the signal) and Alexander print earlier clocks for the advance (C-030); that axis is carried in C-030 and not here",
+   "partial": null,
+   "conflict": "CF-GUN-WASH-3JUL",
+   "alt": "two_pm",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "kept up an incessant fire from about 1 j). m. to the time of the advance of the infantry",
+     "role": "the clock of the fire of the Third Corps battalions (Walker, chief of artillery of the corps; OCR \"j).\" for \"p.\")",
+     "offset": [
+      2268123,
+      2268229
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "the battalions f)f Pegram, ^Mcintosh, Lane, and a part of Garnett's battalion, under Major Richardson, were put in position",
+     "role": "the battalions named (OCR kept); Poague's \"later in the day\"",
+     "offset": [
+      2267437,
+      2267578
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R426",
+     "author": "Gen. Robert E. Lee, C. S. Army, commanding Army of Northern — ' Virginia.",
+     "printed_page": "320",
+     "quote": "About 1 p. m., at a given signal, a heavy cannonade was opened, and continued for about two hours with marked effect",
+     "role": "the signal at about 1 p. m. and the length of the cannonade (Lee, the army's report): the advance of the infantry follows it",
+     "offset": [
+      1218274,
+      1218411
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "All of the batteries of the First and Third Corps, and some of those of the Second, were put into the best positions",
+     "role": "the batteries named: First and Third Corps (Longstreet)",
+     "offset": [
+      1332202,
+      1332340
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "About 2 p. m. General Pickett, who had been charged with the duty of arranging the lines behind our batteries, reported that the troops were in order",
+     "role": "the clock of the order to open (Longstreet): about 2 p. m.",
+     "offset": [
+      1332678,
+      1332853
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "Colonel Walton was ordered to open the batteries. The signal guns were fired, and all the batteries opened very handsomely",
+     "role": "the signal guns fired and all the batteries opened (Longstreet)",
+     "offset": [
+      1332895,
+      1333036
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "674",
+     "quote": "In the general engagement that occurred about the middle of the day, the battalion participated",
+     "role": "the battalion participates in the general engagement (Poague: \"about the middle of the day\", no clock)",
+     "offset": [
+      2511529,
+      2511638
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "673",
+     "quote": "and two of Graham's guns, was placed in charge of Captain [James W.] Wyatt",
+     "role": "that part of the battalion: three of Wyatt's and two of Graham's guns, in charge of Captain Wyatt (the OCR prints \"Wyatfs\")",
+     "offset": [
+      2510546,
+      2510633
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "673",
+     "quote": "three rifles and two Napoleons were posted on the left of Anderson's division",
+     "role": "the left position: three rifles and two Napoleons",
+     "offset": [
+      2509911,
+      2510003
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "674",
+     "quote": "I got no service out of those useless guns",
+     "role": "the six howitzers fire no shot",
+     "offset": [
+      2511827,
+      2511877
+     ],
+     "part": 2
+    }
+   ],
+   "note": "Charlotte Artillery (Capt. Graham), Poague's report: two of Graham's guns were in the left position, in charge of Captain Wyatt, and the battalion \"participated\" in the general engagement of the middle of the day; Walker prints the clock. Two pieces play (a stand-in).",
+   "play_pieces": {
+    "select": "count_first",
+    "count": 2,
+    "of": 4,
+    "tier": "plausible-procedural",
+    "basis": "Poague prints two of Graham's guns in position (in charge of Wyatt): two pieces play, the first two by number stand in (plausible-procedural); the battery's own total is a share (EG-RECON-ROSTER-5), not a printed figure."
+   }
+  },
+  {
+   "id": "GW-POAGUE-BROOKE-3JUL-cannonade-1pm",
+   "units": [
+    "cs-3c-pender-poague-brooke"
+   ],
+   "day": 3,
+   "from_min": 46860,
+   "to_min": 46980,
+   "from_iso": "1863-07-03T13:00",
+   "to_iso": "1863-07-03T15:00",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "inferred",
+   "start_tier": "inferred",
+   "end_tier": "inferred",
+   "start_basis": "printed (Walker, chief of artillery of the Third Corps): the battalions \"kept up an incessant fire from about 1 p. m.\"; the report of the battalion itself prints no clock (inferred for this battalion)",
+   "end_basis": "inferred: the fire is printed as ending at \"the advance of the infantry\" (Walker) / \"The artillery ceased firing, and a part of Pickett's division passed over the ground\" (Cabell); Lee prints the cannonade \"about two hours\" after about 1 p. m.: 15:00. Eshleman (about 30 minutes after the signal) and Alexander print earlier clocks for the advance (C-030); that axis is carried in C-030 and not here",
+   "partial": null,
+   "conflict": "CF-GUN-WASH-3JUL",
+   "alt": "one_pm",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "kept up an incessant fire from about 1 j). m. to the time of the advance of the infantry",
+     "role": "the clock of the fire of the Third Corps battalions (Walker, chief of artillery of the corps; OCR \"j).\" for \"p.\")",
+     "offset": [
+      2268123,
+      2268229
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "the battalions f)f Pegram, ^Mcintosh, Lane, and a part of Garnett's battalion, under Major Richardson, were put in position",
+     "role": "the battalions named (OCR kept); Poague's \"later in the day\"",
+     "offset": [
+      2267437,
+      2267578
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R426",
+     "author": "Gen. Robert E. Lee, C. S. Army, commanding Army of Northern — ' Virginia.",
+     "printed_page": "320",
+     "quote": "About 1 p. m., at a given signal, a heavy cannonade was opened, and continued for about two hours with marked effect",
+     "role": "the signal at about 1 p. m. and the length of the cannonade (Lee, the army's report): the advance of the infantry follows it",
+     "offset": [
+      1218274,
+      1218411
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "674",
+     "quote": "In the general engagement that occurred about the middle of the day, the battalion participated",
+     "role": "the battalion participates in the general engagement (Poague: \"about the middle of the day\", no clock)",
+     "offset": [
+      2511529,
+      2511638
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "673",
+     "quote": "Captain [George] Ward was directed to superintend the guns of his own and of Brooke's battery",
+     "role": "the right position: Ward's own guns and Brooke's, under Captain Ward",
+     "offset": [
+      2510643,
+      2510753
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "673",
+     "quote": "five Napoleons were placed",
+     "role": "the right position: five Napoleons (for Ward's and Brooke's batteries together)",
+     "offset": [
+      2510155,
+      2510184
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "674",
+     "quote": "I got no service out of those useless guns",
+     "role": "the six howitzers fire no shot",
+     "offset": [
+      2511827,
+      2511877
+     ],
+     "part": 2
+    }
+   ],
+   "note": "Virginia Battery (Capt. Brooke), Poague's report: five Napoleons stood in the right position, for Ward's battery and Brooke's together (\"the guns of his own and of Brooke's battery\", under Captain Ward); the report does not divide the five. The five are divided 3 and 2 by the rule of the gun lane (the remainder to the first by unit id).",
+   "play_pieces": {
+    "select": "count_first",
+    "count": 3,
+    "of": 4,
+    "tier": "plausible-procedural",
+    "basis": "Poague prints five Napoleons for the batteries of Ward and Brooke together and not how many are Brooke's: the five are divided evenly, the remainder to the first by unit id (Brooke 3, Ward 2), the first three pieces by number stand in (plausible-procedural)."
+   }
+  },
+  {
+   "id": "GW-POAGUE-BROOKE-3JUL-cannonade-2pm",
+   "units": [
+    "cs-3c-pender-poague-brooke"
+   ],
+   "day": 3,
+   "from_min": 46920,
+   "to_min": 46980,
+   "from_iso": "1863-07-03T14:00",
+   "to_iso": "1863-07-03T15:00",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "inferred",
+   "start_tier": "inferred",
+   "end_tier": "inferred",
+   "start_basis": "printed (Longstreet): \"About 2 p. m. ... Colonel Walton was ordered to open the batteries. The signal guns were fired, and all the batteries opened\": the batteries of the First and Third Corps (the unit is of one of them: inferred)",
+   "end_basis": "inferred: the fire is printed as ending at \"the advance of the infantry\" (Walker) / \"The artillery ceased firing, and a part of Pickett's division passed over the ground\" (Cabell); Lee prints the cannonade \"about two hours\" after about 1 p. m.: 15:00. Eshleman (about 30 minutes after the signal) and Alexander print earlier clocks for the advance (C-030); that axis is carried in C-030 and not here",
+   "partial": null,
+   "conflict": "CF-GUN-WASH-3JUL",
+   "alt": "two_pm",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "kept up an incessant fire from about 1 j). m. to the time of the advance of the infantry",
+     "role": "the clock of the fire of the Third Corps battalions (Walker, chief of artillery of the corps; OCR \"j).\" for \"p.\")",
+     "offset": [
+      2268123,
+      2268229
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "the battalions f)f Pegram, ^Mcintosh, Lane, and a part of Garnett's battalion, under Major Richardson, were put in position",
+     "role": "the battalions named (OCR kept); Poague's \"later in the day\"",
+     "offset": [
+      2267437,
+      2267578
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R426",
+     "author": "Gen. Robert E. Lee, C. S. Army, commanding Army of Northern — ' Virginia.",
+     "printed_page": "320",
+     "quote": "About 1 p. m., at a given signal, a heavy cannonade was opened, and continued for about two hours with marked effect",
+     "role": "the signal at about 1 p. m. and the length of the cannonade (Lee, the army's report): the advance of the infantry follows it",
+     "offset": [
+      1218274,
+      1218411
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "All of the batteries of the First and Third Corps, and some of those of the Second, were put into the best positions",
+     "role": "the batteries named: First and Third Corps (Longstreet)",
+     "offset": [
+      1332202,
+      1332340
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "About 2 p. m. General Pickett, who had been charged with the duty of arranging the lines behind our batteries, reported that the troops were in order",
+     "role": "the clock of the order to open (Longstreet): about 2 p. m.",
+     "offset": [
+      1332678,
+      1332853
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "Colonel Walton was ordered to open the batteries. The signal guns were fired, and all the batteries opened very handsomely",
+     "role": "the signal guns fired and all the batteries opened (Longstreet)",
+     "offset": [
+      1332895,
+      1333036
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "674",
+     "quote": "In the general engagement that occurred about the middle of the day, the battalion participated",
+     "role": "the battalion participates in the general engagement (Poague: \"about the middle of the day\", no clock)",
+     "offset": [
+      2511529,
+      2511638
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "673",
+     "quote": "Captain [George] Ward was directed to superintend the guns of his own and of Brooke's battery",
+     "role": "the right position: Ward's own guns and Brooke's, under Captain Ward",
+     "offset": [
+      2510643,
+      2510753
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "673",
+     "quote": "five Napoleons were placed",
+     "role": "the right position: five Napoleons (for Ward's and Brooke's batteries together)",
+     "offset": [
+      2510155,
+      2510184
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "674",
+     "quote": "I got no service out of those useless guns",
+     "role": "the six howitzers fire no shot",
+     "offset": [
+      2511827,
+      2511877
+     ],
+     "part": 2
+    }
+   ],
+   "note": "Virginia Battery (Capt. Brooke), Poague's report: five Napoleons stood in the right position, for Ward's battery and Brooke's together (\"the guns of his own and of Brooke's battery\", under Captain Ward); the report does not divide the five. The five are divided 3 and 2 by the rule of the gun lane (the remainder to the first by unit id).",
+   "play_pieces": {
+    "select": "count_first",
+    "count": 3,
+    "of": 4,
+    "tier": "plausible-procedural",
+    "basis": "Poague prints five Napoleons for the batteries of Ward and Brooke together and not how many are Brooke's: the five are divided evenly, the remainder to the first by unit id (Brooke 3, Ward 2), the first three pieces by number stand in (plausible-procedural)."
+   }
+  },
+  {
+   "id": "GW-POAGUE-WARD-3JUL-cannonade-1pm",
+   "units": [
+    "cs-3c-pender-poague-madisonms"
+   ],
+   "day": 3,
+   "from_min": 46860,
+   "to_min": 46980,
+   "from_iso": "1863-07-03T13:00",
+   "to_iso": "1863-07-03T15:00",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "inferred",
+   "start_tier": "inferred",
+   "end_tier": "inferred",
+   "start_basis": "printed (Walker, chief of artillery of the Third Corps): the battalions \"kept up an incessant fire from about 1 p. m.\"; the report of the battalion itself prints no clock (inferred for this battalion)",
+   "end_basis": "inferred: the fire is printed as ending at \"the advance of the infantry\" (Walker) / \"The artillery ceased firing, and a part of Pickett's division passed over the ground\" (Cabell); Lee prints the cannonade \"about two hours\" after about 1 p. m.: 15:00. Eshleman (about 30 minutes after the signal) and Alexander print earlier clocks for the advance (C-030); that axis is carried in C-030 and not here",
+   "partial": null,
+   "conflict": "CF-GUN-WASH-3JUL",
+   "alt": "one_pm",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "kept up an incessant fire from about 1 j). m. to the time of the advance of the infantry",
+     "role": "the clock of the fire of the Third Corps battalions (Walker, chief of artillery of the corps; OCR \"j).\" for \"p.\")",
+     "offset": [
+      2268123,
+      2268229
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "the battalions f)f Pegram, ^Mcintosh, Lane, and a part of Garnett's battalion, under Major Richardson, were put in position",
+     "role": "the battalions named (OCR kept); Poague's \"later in the day\"",
+     "offset": [
+      2267437,
+      2267578
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R426",
+     "author": "Gen. Robert E. Lee, C. S. Army, commanding Army of Northern — ' Virginia.",
+     "printed_page": "320",
+     "quote": "About 1 p. m., at a given signal, a heavy cannonade was opened, and continued for about two hours with marked effect",
+     "role": "the signal at about 1 p. m. and the length of the cannonade (Lee, the army's report): the advance of the infantry follows it",
+     "offset": [
+      1218274,
+      1218411
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "674",
+     "quote": "In the general engagement that occurred about the middle of the day, the battalion participated",
+     "role": "the battalion participates in the general engagement (Poague: \"about the middle of the day\", no clock)",
+     "offset": [
+      2511529,
+      2511638
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "673",
+     "quote": "Captain [George] Ward was directed to superintend the guns of his own and of Brooke's battery",
+     "role": "the right position: Ward's own guns and Brooke's, under Captain Ward",
+     "offset": [
+      2510643,
+      2510753
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "673",
+     "quote": "five Napoleons were placed",
+     "role": "the right position: five Napoleons (for Ward's and Brooke's batteries together)",
+     "offset": [
+      2510155,
+      2510184
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "674",
+     "quote": "I got no service out of those useless guns",
+     "role": "the six howitzers fire no shot",
+     "offset": [
+      2511827,
+      2511877
+     ],
+     "part": 2
+    }
+   ],
+   "note": "Madison Light Artillery (Capt. Ward), Poague's report: five Napoleons stood in the right position, for Ward's battery and Brooke's together, under Captain Ward; the report does not divide the five. The five are divided 3 and 2 by the rule of the gun lane (Brooke 3, Ward 2).",
+   "play_pieces": {
+    "select": "count_first",
+    "count": 2,
+    "of": 4,
+    "tier": "plausible-procedural",
+    "basis": "Poague prints five Napoleons for the batteries of Ward and Brooke together and not how many are Ward's: the five are divided evenly, the remainder to the first by unit id (Brooke 3, Ward 2), the first two pieces by number stand in (plausible-procedural)."
+   }
+  },
+  {
+   "id": "GW-POAGUE-WARD-3JUL-cannonade-2pm",
+   "units": [
+    "cs-3c-pender-poague-madisonms"
+   ],
+   "day": 3,
+   "from_min": 46920,
+   "to_min": 46980,
+   "from_iso": "1863-07-03T14:00",
+   "to_iso": "1863-07-03T15:00",
+   "from_rule": null,
+   "duration_min": null,
+   "kind": "continuous",
+   "range_yd": null,
+   "rounds_printed": null,
+   "tier": "inferred",
+   "start_tier": "inferred",
+   "end_tier": "inferred",
+   "start_basis": "printed (Longstreet): \"About 2 p. m. ... Colonel Walton was ordered to open the batteries. The signal guns were fired, and all the batteries opened\": the batteries of the First and Third Corps (the unit is of one of them: inferred)",
+   "end_basis": "inferred: the fire is printed as ending at \"the advance of the infantry\" (Walker) / \"The artillery ceased firing, and a part of Pickett's division passed over the ground\" (Cabell); Lee prints the cannonade \"about two hours\" after about 1 p. m.: 15:00. Eshleman (about 30 minutes after the signal) and Alexander print earlier clocks for the advance (C-030); that axis is carried in C-030 and not here",
+   "partial": null,
+   "conflict": "CF-GUN-WASH-3JUL",
+   "alt": "two_pm",
+   "ocr_note": null,
+   "sources": [
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "kept up an incessant fire from about 1 j). m. to the time of the advance of the infantry",
+     "role": "the clock of the fire of the Third Corps battalions (Walker, chief of artillery of the corps; OCR \"j).\" for \"p.\")",
+     "offset": [
+      2268123,
+      2268229
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R535",
+     "author": "Col. R. Lindsay Walker, C. S. Army, Chief of Artillery.",
+     "printed_page": "610",
+     "quote": "the battalions f)f Pegram, ^Mcintosh, Lane, and a part of Garnett's battalion, under Major Richardson, were put in position",
+     "role": "the battalions named (OCR kept); Poague's \"later in the day\"",
+     "offset": [
+      2267437,
+      2267578
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R426",
+     "author": "Gen. Robert E. Lee, C. S. Army, commanding Army of Northern — ' Virginia.",
+     "printed_page": "320",
+     "quote": "About 1 p. m., at a given signal, a heavy cannonade was opened, and continued for about two hours with marked effect",
+     "role": "the signal at about 1 p. m. and the length of the cannonade (Lee, the army's report): the advance of the infantry follows it",
+     "offset": [
+      1218274,
+      1218411
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "All of the batteries of the First and Third Corps, and some of those of the Second, were put into the best positions",
+     "role": "the batteries named: First and Third Corps (Longstreet)",
+     "offset": [
+      1332202,
+      1332340
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "About 2 p. m. General Pickett, who had been charged with the duty of arranging the lines behind our batteries, reported that the troops were in order",
+     "role": "the clock of the order to open (Longstreet): about 2 p. m.",
+     "offset": [
+      1332678,
+      1332853
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R430",
+     "author": "Lieut. Gen. James Longstreet, C. S. Army, commanding First Army -V' Corps.",
+     "printed_page": "359",
+     "quote": "Colonel Walton was ordered to open the batteries. The signal guns were fired, and all the batteries opened very handsomely",
+     "role": "the signal guns fired and all the batteries opened (Longstreet)",
+     "offset": [
+      1332895,
+      1333036
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "674",
+     "quote": "In the general engagement that occurred about the middle of the day, the battalion participated",
+     "role": "the battalion participates in the general engagement (Poague: \"about the middle of the day\", no clock)",
+     "offset": [
+      2511529,
+      2511638
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "673",
+     "quote": "Captain [George] Ward was directed to superintend the guns of his own and of Brooke's battery",
+     "role": "the right position: Ward's own guns and Brooke's, under Captain Ward",
+     "offset": [
+      2510643,
+      2510753
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "673",
+     "quote": "five Napoleons were placed",
+     "role": "the right position: five Napoleons (for Ward's and Brooke's batteries together)",
+     "offset": [
+      2510155,
+      2510184
+     ],
+     "part": 2
+    },
+    {
+     "report_id": "OR27-2-R562",
+     "author": "Maj. William T. Poague, C. S. Army, commanding Artillery Battalion.",
+     "printed_page": "674",
+     "quote": "I got no service out of those useless guns",
+     "role": "the six howitzers fire no shot",
+     "offset": [
+      2511827,
+      2511877
+     ],
+     "part": 2
+    }
+   ],
+   "note": "Madison Light Artillery (Capt. Ward), Poague's report: five Napoleons stood in the right position, for Ward's battery and Brooke's together, under Captain Ward; the report does not divide the five. The five are divided 3 and 2 by the rule of the gun lane (Brooke 3, Ward 2).",
+   "play_pieces": {
+    "select": "count_first",
+    "count": 2,
+    "of": 4,
+    "tier": "plausible-procedural",
+    "basis": "Poague prints five Napoleons for the batteries of Ward and Brooke together and not how many are Ward's: the five are divided evenly, the remainder to the first by unit id (Brooke 3, Ward 2), the first two pieces by number stand in (plausible-procedural)."
    }
   },
   {
@@ -5634,6 +6724,29 @@
    "sources": []
   },
   {
+   "unit": "cs-3c-anderson-cutts-cob",
+   "guns": 6,
+   "kind": "no_clock",
+   "why": "Lane: Patterson's battery (two Napoleons and four 12-pounder howitzers, with one howitzer of Ross' battery) was sent to Wilcox on the morning of 2 July; \"From Captain Patterson's report, I learn that he went into action only on the second day\"; the report does not say where the battery stood on the 3d, and Patterson's own report is not found (\"Not found; but see p. 843\"): no clock of any fire, no window.",
+   "reports_read": [
+    "OR27-2-R548"
+   ],
+   "sources": [
+    {
+     "report_id": "OR27-2-R548",
+     "author": "Maj. John Lane, Sumter (Georgia) Artillery, commanding Artillery Bat- talion.",
+     "printed_page": "~636 (635-636)",
+     "quote": "From Captain Patterson's report, I learn that he went into action only on the second day",
+     "role": "Patterson went into action only on the second day, with Wilcox's brigade (Lane)",
+     "offset": [
+      2362923,
+      2363026
+     ],
+     "part": 2
+    }
+   ]
+  },
+  {
    "unit": "cs-2c-rodes-carter-jeffdavisal",
    "guns": 4,
    "kind": "no_clock",
@@ -6511,14 +7624,6 @@
    "why": "the 3 July fire after the cannonade: \"This fire lasted ... about one hour and a half\" from about 11 o'clock, so about 12.30; no end clock."
   },
   {
-   "unit": "cs-3c-pender-poague",
-   "why": "the 7 a. m. fire of five guns (\"the guns under Captain Wyatt opened ... In a few minutes ... I directed the firing to cease\"): a start, no end clock; the fire of \"about the middle of the day\" is played from Walker's clock (GW-POAGUE-3JUL-cannonade-*), ten pieces."
-  },
-  {
-   "unit": "cs-3c-anderson-cutts",
-   "why": "the 2 July fire (Lane: \"took part in the actions of the 2d and 3d\", no clock) and the seven pieces sent to Wilcox on 2 July (Patterson's, one of Ross's): the report does not say where they stood on the 3d; the 3 July fire is played from Walker's clock for ten pieces (GW-CUTTS-3JUL-cannonade-*)."
-  },
-  {
    "unit": "cs-3c-res-art-mcintosh-2rockbridge",
    "why": "the fire of 1 and 2 July (\"The firing in the afternoon became extremely warm\"): no clock; the 3 July fire is played from Walker's clock (GW-McINTOSH-3JUL-cannonade-*), all present pieces.",
    "rekeyed_from": "cs-3c-res-art-mcintosh"
@@ -6541,6 +7646,22 @@
   {
    "unit": "us-art-reserve-taft-2ct",
    "why": "no report of the battery itself was found (Sterling made none): the 3 July fire is McGilvery's (GW-2CT-3JUL-1400-*), from about 14:00; 2 July none."
+  },
+  {
+   "unit": "cs-3c-anderson-cutts-coa",
+   "why": "the 2 July fire (Lane: \"took part in the actions of the 2d and 3d\", no clock) and the one howitzer sent to Wilcox on 2 July: the report does not say where it stood on the 3d; the 3 July fire of the five pieces at the position is played from Walker's clock (GW-CUTTS-ROSS-3JUL-cannonade-*)."
+  },
+  {
+   "unit": "cs-3c-anderson-cutts-coc",
+   "why": "the 2 July fire (Lane: \"took part in the actions of the 2d and 3d\", no clock); the 3 July fire is played from Walker's clock (GW-CUTTS-WINGFIELD-3JUL-cannonade-*), every piece."
+  },
+  {
+   "unit": "cs-3c-pender-poague-albemarle",
+   "why": "the 7 a. m. fire on 3 July of five guns, three of Wyatt's and two of Graham's (\"the guns under Captain Wyatt opened ... In a few minutes ... I directed the firing to cease\"): a start, no end clock; the fire of \"about the middle of the day\" is played from Walker's clock (GW-POAGUE-WYATT-3JUL-cannonade-*), three pieces."
+  },
+  {
+   "unit": "cs-3c-pender-poague-charlottenc",
+   "why": "the 7 a. m. fire on 3 July of five guns, three of Wyatt's and two of Graham's (\"the guns under Captain Wyatt opened ... In a few minutes ... I directed the firing to cease\"): a start, no end clock; the fire of \"about the middle of the day\" is played from Walker's clock (GW-POAGUE-GRAHAM-3JUL-cannonade-*), two pieces."
   },
   {
    "unit": "cs-1c-mclaws-cabell-1ncarta",

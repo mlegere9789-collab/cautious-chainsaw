@@ -59,11 +59,13 @@ export const infantryWindowAt = (windows, unitId, tMin) => (windows || []).find(
 
 // DEC-CIN16-VISUAL-14: the pieces of a battery that a window plays. `guns` is the layer unit's `guns` ({ count, types: [{ count, type_id }] }); the result is { k: [piece numbers] | null (every piece present), n, of, stand_in, tier, basis } or null
 // (no pieces named, or the layer draws no guns for the unit). select 'type': the pieces of the type the report prints, numbered in the order of the layer's type list (a window that names a type the unit does not hold plays no piece);
-// select 'count_first': the report prints how many pieces and not which: the first n by number STAND IN (plausible-procedural, marked); select 'all_present': the report names the battery and the time, every piece the layer shows present serves.
+// select 'count_first': the report prints how many pieces and not which: the first n by number STAND IN (plausible-procedural, marked); select 'all_present': the report names the battery and the time, every piece the layer shows present serves; select 'type_not': every piece but those of the named type.
 export function piecesOf(w, guns) {
   const p = w && w.play_pieces, N = guns && guns.count > 0 ? guns.count : 0; if (!p || !N) return null;
   if (p.select === 'all_present') return { k: null, n: N, of: N, stand_in: false, tier: p.tier, basis: p.basis };
   if (p.select === 'count_first') { const n = Math.min(p.count, N); return { k: Array.from({ length: n }, (_, i) => i), n, of: N, stand_in: true, tier: p.tier, basis: p.basis }; }
   if (p.select === 'type') { const k = []; let i = 0; for (const t of (guns.types || [])) for (let c = 0; c < t.count; c++, i++) if (t.type_id === p.type_id) k.push(i); return { k, n: k.length, of: N, stand_in: false, tier: p.tier, basis: p.basis }; }
+  // DEC-RECON-ROSTER-3, select 'type_not': the pieces of every type but the one named (Ross' battery: the five pieces at the position, the howitzer being with Wilcox's brigade); a piece of a type the layer leaves open (type_id null) is served: only a piece KNOWN to be of the excluded type stands.
+  if (p.select === 'type_not') { const k = []; let i = 0; for (const t of (guns.types || [])) for (let c = 0; c < t.count; c++, i++) if (t.type_id !== p.type_id) k.push(i); return { k, n: k.length, of: N, stand_in: false, tier: p.tier, basis: p.basis }; }
   return null;
 }

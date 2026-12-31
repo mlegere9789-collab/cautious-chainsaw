@@ -122,6 +122,34 @@ class Rules(unittest.TestCase):
         self.assertEqual([(r[2], r[3]) for r in X.find_regiments('the Twenty-fourth Michigan and the 143d Pennsylvania, the Fifth Pennsylvania Reserves')], [(24, 'MI'), (143, 'PA'), (5, 'PA Reserves')])
 
 
+class SharpshooterAttribution(unittest.TestCase):
+    """DEC-RECON-ROSTER-3, rule P0-SHARP: the report of a sharpshooter battalion printed under a regiment's heading (OR27-2-R527) is the battalion's, by signature and commander surname"""
+    ROSTER = [{'id': 'bat', 'name': "5th Alabama Battalion (Blackford's sharpshooters)", 'level': 'battalion', 'army': 'CS', 'arm': 'infantry', 'commanders_verified': [{'name': 'Eugene Blackford'}]},
+              {'id': 'reg', 'name': '5th Alabama Infantry', 'level': 'regiment', 'army': 'CS', 'arm': 'infantry', 'commanders_verified': [{'name': 'J. M. Hall'}]}]
+    R = {'part': 2, 'author': 'Eugene Blackford'}
+    SIG = 'EUGENE BLACKFORD, Major Fifth Alabama, Comdg. Battalion of Sharpshooters. Lieut. S. H. Moore'
+
+    def test_signature_and_surname_give_the_battalion(self):
+        self.assertEqual(B.sharpshooter_report_unit(self.R, self.SIG, self.ROSTER), 'bat')
+
+    def test_negative_a_report_with_no_such_signature_keeps_the_heading_rule(self):
+        self.assertIsNone(B.sharpshooter_report_unit(self.R, 'EUGENE BLACKFORD, Major Fifth Alabama.', self.ROSTER))
+
+    def test_negative_another_surname_or_army_or_two_battalions_gives_nothing(self):
+        self.assertIsNone(B.sharpshooter_report_unit(dict(self.R, author='J. M. Hall'), self.SIG, self.ROSTER))
+        self.assertIsNone(B.sharpshooter_report_unit(dict(self.R, part=1), self.SIG, self.ROSTER))
+        dup = self.ROSTER + [dict(self.ROSTER[0], id='bat2')]
+        self.assertIsNone(B.sharpshooter_report_unit(self.R, self.SIG, dup), 'two candidates: the rule does not pick')
+
+    def test_the_real_record_gives_r527_to_the_battalion_not_the_regiment(self):
+        import json
+        d = json.load(open(B.OUT, encoding='utf-8'))
+        g = {x['unit']: x for x in d['gaps']}
+        self.assertEqual(g['cs-2c-rodes-blackford']['own_reports'], ['OR27-2-R527'])
+        self.assertNotIn('OR27-2-R527', g['cs-2c-rodes-oneal-5al']['own_reports'])
+        self.assertEqual(B.ATTRIBUTION_GAPS, {})
+
+
 class FileEqualsGenerator(unittest.TestCase):
     def test_the_checked_in_record_is_the_build(self):
         self.assertEqual(B.main(['--check']), 0)

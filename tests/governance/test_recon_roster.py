@@ -189,7 +189,7 @@ def test_a_kit_that_is_kept_as_a_stray_is_not_rekeyed():
 
 def test_held_back_added_units_are_confirmed_by_a_unit_record_with_a_reason_and_not_in_the_tree():
     d = ADDED_DEFERRED
-    assert len(d) == 24 and all(x['deferred'] and len(x['deferred']) > 60 and x['roster'] not in UNITS for x in d)      # 13 cavalry companies (no kit card: Q20), 3 + 4 batteries under Cutts' and Poague's battalions (stand-in windows), the 2 Richmond Howitzers (joint unit), the 4th New Jersey (no place), the section of 3d Pennsylvania Heavy Artillery H (inventory)
+    assert len(d) == 15 and all(x['deferred'] and len(x['deferred']) > 60 and x['roster'] not in UNITS for x in d)      # 13 cavalry companies (no kit card: Q20) and the 2 Richmond Howitzers (the joint record); DEC-RECON-ROSTER-3 merged the 7 batteries of Cutts' and Poague's battalions, the 4th New Jersey and the section of Battery H, 3d Pennsylvania Heavy Artillery (24 to 15) (joint unit), the 4th New Jersey (no place), the section of 3d Pennsylvania Heavy Artillery H (inventory)
     rows = {}
     for x in d:
         rows.setdefault(x['group'], {r['claim_id']: r for r in map(json.loads, open(os.path.join(UND, x['group'] + '.jsonl'), encoding='utf-8'))})
@@ -198,7 +198,7 @@ def test_held_back_added_units_are_confirmed_by_a_unit_record_with_a_reason_and_
 
 
 def test_added_units_have_their_group_record_and_stand_in_the_tree_with_the_marked_row():
-    assert len(ADDED) == 6
+    assert len(ADDED) == 15      # 6 by DEC-RECON-ROSTER-2, 9 by DEC-RECON-ROSTER-3 (the Sumter companies, Poague's four batteries, the 4th New Jersey, the section of Battery H)
     for a in ADDED:
         u = UNITS[a['roster']]
         assert u['parent'] == a['parent'] and 'reconstructed_roster_row' in u['flags'] and u['source'] == 'UNDRAWN-ROSTER', a['roster']
@@ -248,3 +248,114 @@ def test_relink_tool_moves_one_line_once_and_keeps_every_word_of_it():
         p = [json.loads(l) for l in open(os.path.join(tmp, 'cs-pender.jsonl'), encoding='utf-8')]
         assert [x['id'] for x in a] == ['army-hq:0152'] and [x['id'] for x in p] == ['cs-pender:0007', 'cs-pender:0008']
         assert p[1]['unit_id'] == 'cs-3c-pender-mcgowan-haskell' and p[1]['quote'] == 'a quote' and p[1]['offset'] == 2471339 and p[1]['tier'] == 'inferred' and p[1]['note'].startswith('n. Moved from army-hq:0151')
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------- DEC-RECON-ROSTER-3
+NINE = ['cs-3c-anderson-cutts-coa', 'cs-3c-anderson-cutts-cob', 'cs-3c-anderson-cutts-coc', 'cs-3c-pender-poague-albemarle', 'cs-3c-pender-poague-brooke', 'cs-3c-pender-poague-charlottenc', 'cs-3c-pender-poague-madisonms',
+        'us-6c-1d-provost-4nj', 'us-cav-2d-mcintosh-3paheavy-h']
+
+
+def test_roster3_merged_nine_units_stand_in_the_tree_under_their_parents():
+    assert set(NINE) <= {a['roster'] for a in ADDED}
+    assert not (set(NINE) & {x['roster'] for x in ADDED_DEFERRED})
+    for r in NINE:
+        assert r in UNITS and UNITS[r]['parent'] == next(a['parent'] for a in ADDED if a['roster'] == r), r
+    for f in ('cs-3c-anderson-cutts', 'cs-3c-pender-poague'):
+        assert UNITS[f]['children'] and all(UNITS[c]['level'] == 'battery' for c in UNITS[f]['children']), f     # the two leaf battalions are formations of batteries now
+
+
+def test_attach_pending_every_listed_line_names_its_roster_unit_and_the_check_passes():
+    A = load('attach_pending', os.path.join(ROOT, 'tools', 'bt', 'roster_attach_pending.py'))
+    assert A.main(['--check']) == 0
+    for rid, (group, parent, names, why) in A.ATTACH.items():
+        rows = [json.loads(l) for l in open(os.path.join(BT, 'kit', 'evidence', group + '.jsonl'), encoding='utf-8') if l.strip()]
+        mine = [o for o in rows if o.get('type') == 'evidence' and o.get('parent_unit_id') == parent and o.get('unit_name') in names]
+        assert mine and all(o['unit_id'] == rid for o in mine), rid
+        assert len(why) > 40
+
+
+def test_attach_pending_negative_controls(tmp_path):
+    A = load('attach_pending_neg', os.path.join(ROOT, 'tools', 'bt', 'roster_attach_pending.py'))
+    ev = tmp_path / 'ev'
+    ev.mkdir()
+    for g in {v[0] for v in A.ATTACH.values()}:
+        src = open(os.path.join(BT, 'kit', 'evidence', g + '.jsonl'), encoding='utf-8').read()
+        (ev / (g + '.jsonl')).write_text(src, encoding='utf-8')
+    changed, problems = A.run(write=False, ev_dir=str(ev))
+    assert changed == [] and problems == []                       # the committed lines are attached already: nothing to change
+    # (1) a line of the table below that names no line of the group is a problem, not a silent skip
+    saved = dict(A.ATTACH)
+    try:
+        A.ATTACH['cs-3c-anderson-cutts-coa'] = ('cs-art-3c', 'cs-3c-anderson-cutts', ['Company Z (Nobody), Sumter Battalion'], 'x' * 50)
+        changed, problems = A.run(write=False, ev_dir=str(ev))
+        assert any('no evidence line' in p for p in problems), problems
+    finally:
+        A.ATTACH.clear(); A.ATTACH.update(saved)
+    # (2) a line attached to ANOTHER unit is a problem and is never re-keyed
+    g = ev / 'cs-art-3c.jsonl'
+    t = g.read_text(encoding='utf-8')
+    assert '"unit_id":"cs-3c-anderson-cutts-cob"' in t.replace('"unit_id": "', '"unit_id":"')
+    t = t.replace('"unit_id": "cs-3c-anderson-cutts-cob"', '"unit_id": "cs-3c-anderson-cutts-coa"').replace('"unit_id":"cs-3c-anderson-cutts-cob"', '"unit_id":"cs-3c-anderson-cutts-coa"')
+    g.write_text(t, encoding='utf-8')
+    changed, problems = A.run(write=False, ev_dir=str(ev))
+    assert any('already' in p for p in problems), problems
+
+
+def test_return_rows_for_the_provost_command_and_the_signal_corps_are_in_the_evidence_and_sum_to_the_printed_total():
+    R = load('return_rows', os.path.join(ROOT, 'tools', 'bt', 'roster_add_return_rows.py'))
+    assert R.main(['--check']) == 0
+    L = R.lines()
+    by = {(o['unit_id'], o['value']['men']): o for o in L}
+    assert by[('us-aop-hq-provost', 'enlisted_only')]['value']['low'] == 1445 and by[('us-aop-hq-provost', 'officers_only')]['value']['low'] == 84
+    assert by[('us-aop-hq-signal', 'officers_only')]['value']['low'] == 6 and ('us-aop-hq-signal', 'enlisted_only') not in by, 'the Signal Corps\' men cell prints dots: no men figure'
+    assert 50 + 84 + 40 + 2 + 6 + 759 + 968 + 831 + 837 + 1031 + 603 + 541 + 773 + 104 == R.IDENT['equals'] == 6629      # the officers column of the block of 30 June
+    # negative control: a file without the lines reports them missing
+    import shutil
+    with tempfile.TemporaryDirectory() as tmp:
+        shutil.copy(os.path.join(BT, 'kit', 'evidence', 'army-hq.jsonl'), os.path.join(tmp, 'army-hq.jsonl'))
+        txt = [l for l in open(os.path.join(tmp, 'army-hq.jsonl'), encoding='utf-8') if 'us-aop-hq-provost' not in l or '"field":"strength"' not in l]
+        open(os.path.join(tmp, 'army-hq.jsonl'), 'w', encoding='utf-8').write(''.join(txt))
+        R.FILE = os.path.join(tmp, 'army-hq.jsonl')
+        assert R.main(['--check']) == 1
+
+
+def test_units_without_a_printed_strength_have_a_marked_figure_and_the_returns_are_adopted():
+    U = UNITS
+    assert U['us-aop-hq-provost']['strength_verified']['status'] == 'adopted' and U['us-aop-hq-provost']['strength_verified']['max'] == 1529
+    for uid in ('cs-anv-hq', 'cs-1c-art'):
+        sv = U[uid]['strength_verified']
+        assert sv['status'] == 'reconstructed' and sv['method'] == 'named_persons' and sv['tier'] == 'plausible-procedural' and sv['register'] == 'EG-RECON-ROSTER-8', uid
+        assert sv['basis'].startswith('RECONSTRUCTED, not documented') and sv['inputs']['persons_named'], uid
+    assert U['us-hancock-acting']['strength_verified']['method'] == 'person'
+    sg = U['us-aop-hq-signal']['strength_verified']
+    assert sg['status'] in ('adopted',) and sg['max'] == 6
+
+
+def test_named_persons_method_negative_controls():
+    R = load('oob_reconstruct_t', os.path.join(ROOT, 'tools', 'bt', 'oob_reconstruct.py'))
+    mk = lambda uid, level, **kw: dict({'id': uid, 'level': level, 'arm': None, 'army': 'CS', 'status': 'on_field', 'children': [], 'parent': None, 'strength': None}, **kw)
+    table = {'units': {'hq': {'commanders': [{'name': 'A. Lee'}, {'name': 'A. Lee'}, {'name': 'B. Taylor'}]}, 'hq0': {'commanders': []}, 'bat': {'commanders': [{'name': 'C. Smith'}]}}}
+    units = [mk('hq', 'headquarters'), mk('hq0', 'headquarters'), mk('bat', 'battery', arm='artillery')]
+    out, summ = R.reconstruct(units, table, evidence=[])
+    assert out['hq']['method'] == 'named_persons' and out['hq']['min'] == out['hq']['max'] == 2, 'two distinct persons are two'
+    assert 'hq0' not in out and summ['open_units']['hq0']['why'] == 'no_peer_set', 'a headquarters that names no person is left open, never filled'
+    assert 'bat' not in out or out['bat']['method'] != 'named_persons', 'a battery is never reconstructed from its commander'
+
+
+def test_claim_ledger_reflects_the_moved_line_of_haskell_s_battalion():
+    """DEC-RECON-ROSTER-3 (6): the ledger holds the row of the line at its new id (cs-pender:0215) with the quote and offset of the evidence line, and no row of the old id (army-hq:0151); negative control: the same check on a ledger that still holds the old row fails."""
+    led = J(os.path.join(BT, 'GOVERNANCE', 'claim_ledger.json'))
+    rows = {c['claim_id']: c for c in led['claims']}
+    ev = {o['id']: o for o in map(json.loads, open(os.path.join(BT, 'kit', 'evidence', 'cs-pender.jsonl'), encoding='utf-8')) if o.get('type') == 'evidence'}
+    line = ev['cs-pender:0215']
+
+    def ok(rows_):
+        return 'CL-KIT-cs-pender:0215' in rows_ and 'CL-KIT-army-hq:0151' not in rows_
+
+    assert ok(rows)
+    r = rows['CL-KIT-cs-pender:0215']
+    assert line['unit_id'] == 'cs-3c-pender-mcgowan-haskell' and 'Haskell' in (line.get('quote') or '')
+    assert r['datum_id'].startswith('kit:cs-3c-pender-mcgowan-haskell:'), r['datum_id']
+    stale = dict(rows, **{'CL-KIT-army-hq:0151': dict(r, claim_id='CL-KIT-army-hq:0151')})
+    assert not ok(stale), 'a ledger that still carries the row of the old id is caught'
+    assert not ok({k: v for k, v in rows.items() if k != 'CL-KIT-cs-pender:0215'}), 'a ledger without the new row is caught'

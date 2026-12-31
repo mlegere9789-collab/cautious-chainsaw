@@ -10,21 +10,21 @@
   "strength_by_as_of": "by_as_of: each as_of of the lines of one kind with its own low, high and number of lines (undated lines under \"undated\"); spans_dates is true when there is more than one"
  },
  "inputs": {
-  "groups_json_sha256_16": "e1fa9e6e0b66a870",
+  "groups_json_sha256_16": "36972cadebbddc33",
   "evidence_files": {
    "us-1c": "88e68fcbb3e09037",
    "us-2c-1d": "36000e34b6cf746d",
    "us-2c-2d3d": "d7ee62c590dd7280",
    "us-3c-1d": "eaa8fd4538dd555d",
    "us-3c-2d": "f19d7192e5c116c6",
-   "us-5c": "f96d22411e4777aa",
-   "us-6c": "3a3f9bfac59bf951",
-   "us-11c": "7e63537d9aa897ca",
-   "us-12c": "88b51b136735ccb7",
+   "us-5c": "4e1b1713fde8a0ef",
+   "us-6c": "7cd687350cf4dd1f",
+   "us-11c": "3614b8870a2dd6a3",
+   "us-12c": "9aa6c04570f17c83",
    "us-art-corps": "8fbee33c156d3691",
    "us-art-reserve-horse": "b9e838e28ca0b2eb",
-   "us-cav": "335e7627d869c892",
-   "army-hq": "b7e255f589dc8552",
+   "us-cav": "2c7410c7168c4bf1",
+   "army-hq": "fad64a773bd8ace0",
    "cs-mclaws": "90e57ff5a9ba4945",
    "cs-pickett": "5e3d04aecaee18de",
    "cs-hood": "2bd33b44c7f9783b",
@@ -36,19 +36,19 @@
    "cs-pender": "4f6d483d517f1eb2",
    "cs-art-1c": "40b2d5d2f5414903",
    "cs-art-2c": "9148bf84e6f880b2",
-   "cs-art-3c": "b59741c8a4fc1708",
-   "cs-cav": "656d4921337d5eb0"
+   "cs-art-3c": "8bad70d8ff43548e",
+   "cs-cav": "514d200564c8d44d"
   }
  },
  "totals": {
-  "units": 831,
-  "evidence_lines_used": 6625,
+  "units": 840,
+  "evidence_lines_used": 6662,
   "rejected_lines": 35,
   "entries": 3,
   "shared_entries": 11,
   "verified": 191,
-  "partly": 631,
-  "unverified": 9
+  "partly": 646,
+  "unverified": 3
  },
  "entries": [
   {
@@ -192973,19 +192973,60 @@
     "dress"
    ],
    "fields": {
-    "roster": "unverified",
-    "commander": "unverified",
+    "roster": "verified",
+    "commander": "verified",
     "strength": "unverified",
     "casualties": "unverified",
     "arms": "unverified",
     "dress": "unverified"
    },
-   "status": "unverified",
+   "status": "partly",
+   "presence": {
+    "engaged": "not_stated",
+    "designations": [
+     "12th New York Infantry, Companies D and E"
+    ],
+    "tier": "documented",
+    "evidence_ids": [
+     "us-5c:0256"
+    ],
+    "cite": [
+     {
+      "id": "us-5c:0256",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R009",
+      "printed_page": 161,
+      "offset": 550714
+     }
+    ]
+   },
+   "commanders": [
+    {
+     "order": 1,
+     "name": "Henry W. Rider",
+     "rank": "Captain",
+     "tier": "documented",
+     "evidence_ids": [
+      "us-5c:0257"
+     ],
+     "cite": {
+      "id": "us-5c:0257",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R009",
+      "printed_page": 161,
+      "offset": 550714
+     },
+     "rank_printed": "Capt.",
+     "role": "commanding the detachment"
+    }
+   ],
    "reconstruction": {
     "id": "EG-RECON-ROSTER-6",
     "rule": "RQ-ROSTER-ROW",
     "tier": "inferred",
-    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-us-5c-0001 of the group file us-5c (tier documented, an Official Records quote); no evidence line of the kit pass names it, so no commander, strength, arms or dress is verified for it, and its row of this table says so (register EG-RECON-ROSTER-6)"
+    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-us-5c-0001 of the group file us-5c (tier documented, an Official Records quote); the evidence lines that the kit pass wrote for it before the roster held it read only its commander, roster; every other field of its row (strength, arms, dress and what the lines do not read) is not verified, and its row of this table says so (register EG-RECON-ROSTER-6)"
    }
   },
   "us-6c": {
@@ -217709,6 +217750,59 @@
     }
    ]
   },
+  "us-6c-1d-provost-4nj": {
+   "name": "4th New Jersey, three companies (provost guard, First Division)",
+   "army": "US",
+   "level": "battalion",
+   "arm": "infantry",
+   "parent": "us-6c-1d",
+   "group": "us-6c",
+   "in_roster": true,
+   "kit_ids": [],
+   "required": [
+    "roster",
+    "commander",
+    "strength",
+    "casualties",
+    "arms",
+    "dress"
+   ],
+   "fields": {
+    "roster": "verified",
+    "commander": "unverified",
+    "strength": "unverified",
+    "casualties": "unverified",
+    "arms": "unverified",
+    "dress": "unverified"
+   },
+   "status": "partly",
+   "presence": {
+    "engaged": "not_stated",
+    "designations": [
+     "4th New Jersey Infantry (three companies)"
+    ],
+    "tier": "documented",
+    "evidence_ids": [
+     "us-6c:0103"
+    ],
+    "cite": [
+     {
+      "id": "us-6c:0103",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R009",
+      "printed_page": 162,
+      "offset": 554751
+     }
+    ]
+   },
+   "reconstruction": {
+    "id": "EG-RECON-ROSTER-6",
+    "rule": "RQ-ROSTER-ROW",
+    "tier": "inferred",
+    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-us-6c-1d-2d-0003 of the group file us-6c-1d-2d (tier documented, an Official Records quote); the evidence lines that the kit pass wrote for it before the roster held it read only its roster; every other field of its row (strength, arms, dress and what the lines do not read) is not verified, and its row of this table says so (register EG-RECON-ROSTER-6)"
+   }
+  },
   "us-11c": {
    "name": "XI Corps",
    "army": "US",
@@ -232153,19 +232247,39 @@
     "dress"
    ],
    "fields": {
-    "roster": "unverified",
+    "roster": "verified",
     "commander": "unverified",
     "strength": "unverified",
     "casualties": "unverified",
     "arms": "unverified",
     "dress": "unverified"
    },
-   "status": "unverified",
+   "status": "partly",
+   "presence": {
+    "engaged": "not_stated",
+    "designations": [
+     "8th New York Infantry (one company)"
+    ],
+    "tier": "documented",
+    "evidence_ids": [
+     "us-11c:0004"
+    ],
+    "cite": [
+     {
+      "id": "us-11c:0004",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R009",
+      "printed_page": 164,
+      "offset": 558538
+     }
+    ]
+   },
    "reconstruction": {
     "id": "EG-RECON-ROSTER-6",
     "rule": "RQ-ROSTER-ROW",
     "tier": "inferred",
-    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-us-11c-0002 of the group file us-11c (tier documented, an Official Records quote); no evidence line of the kit pass names it, so no commander, strength, arms or dress is verified for it, and its row of this table says so (register EG-RECON-ROSTER-6)"
+    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-us-11c-0002 of the group file us-11c (tier documented, an Official Records quote); the evidence lines that the kit pass wrote for it before the roster held it read only its roster; every other field of its row (strength, arms, dress and what the lines do not read) is not verified, and its row of this table says so (register EG-RECON-ROSTER-6)"
    }
   },
   "us-12c": {
@@ -249305,19 +249419,102 @@
     "dress"
    ],
    "fields": {
-    "roster": "unverified",
-    "commander": "unverified",
-    "strength": "unverified",
+    "roster": "verified",
+    "commander": "verified",
+    "strength": "inferred",
     "casualties": "unverified",
     "arms": "unverified",
     "dress": "unverified"
    },
-   "status": "unverified",
+   "status": "partly",
+   "presence": {
+    "engaged": "not_stated",
+    "designations": [
+     "10th Maine Infantry (four companies)"
+    ],
+    "tier": "documented",
+    "evidence_ids": [
+     "us-12c:0004"
+    ],
+    "cite": [
+     {
+      "id": "us-12c:0004",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R009",
+      "printed_page": 165,
+      "offset": 561794
+     }
+    ]
+   },
+   "commanders": [
+    {
+     "order": 1,
+     "name": "John D. Beardsley",
+     "rank": "Captain",
+     "tier": "documented",
+     "evidence_ids": [
+      "us-12c:0005"
+     ],
+     "cite": {
+      "id": "us-12c:0005",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R009",
+      "printed_page": 165,
+      "offset": 561794
+     },
+     "rank_printed": "Capt"
+    }
+   ],
+   "strength": {
+    "figures": [
+     {
+      "basis": "effective_total",
+      "men": "officers_and_men",
+      "low": 170,
+      "high": 170,
+      "as_of": "1863-07-04",
+      "tier": "inferred",
+      "evidence_ids": [
+       "us-12c:0139"
+      ],
+      "cite": {
+       "id": "us-12c:0139",
+       "source_id": "OR27-1",
+       "part": 1,
+       "report_id": "OR27-1-R008",
+       "printed_page": 153,
+       "offset": 531876
+      },
+      "officers": 6,
+      "enlisted": 164,
+      "scope": "10th Maine Infantry (the row of the return, read as the provost guard of the organization table)"
+     }
+    ],
+    "ranges": {
+     "effective_total|officers_and_men": {
+      "low": 170,
+      "high": 170,
+      "tier": "inferred",
+      "lines": 1,
+      "basis": "effective total of a return; officers and men; as of 1863-07-04; 1 line (OR27-1-R008)",
+      "by_as_of": {
+       "1863-07-04": {
+        "low": 170,
+        "high": 170,
+        "lines": 1
+       }
+      },
+      "spans_dates": false
+     }
+    }
+   },
    "reconstruction": {
     "id": "EG-RECON-ROSTER-6",
     "rule": "RQ-ROSTER-ROW",
     "tier": "inferred",
-    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-us-12c-0001 of the group file us-12c (tier documented, an Official Records quote); no evidence line of the kit pass names it, so no commander, strength, arms or dress is verified for it, and its row of this table says so (register EG-RECON-ROSTER-6)"
+    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-us-12c-0001 of the group file us-12c (tier documented, an Official Records quote); the evidence lines that the kit pass wrote for it before the roster held it read only its commander, roster, strength; every other field of its row (strength, arms, dress and what the lines do not read) is not verified, and its row of this table says so (register EG-RECON-ROSTER-6)"
    }
   },
   "us-1c-art": {
@@ -313711,6 +313908,81 @@
     }
    ]
   },
+  "us-cav-2d-mcintosh-3paheavy-h": {
+   "name": "3d Pennsylvania Heavy Artillery, section of Battery H, serving as light artillery (McIntosh)",
+   "army": "US",
+   "level": "battery",
+   "arm": "artillery",
+   "parent": "us-cav-2d-mcintosh",
+   "group": "us-cav",
+   "in_roster": true,
+   "kit_ids": [],
+   "required": [
+    "roster",
+    "commander",
+    "guns",
+    "strength",
+    "casualties",
+    "horses",
+    "dress"
+   ],
+   "fields": {
+    "roster": "verified",
+    "commander": "verified",
+    "guns": "inferred",
+    "strength": "unverified",
+    "casualties": "unverified",
+    "horses": "unverified",
+    "dress": "unverified"
+   },
+   "status": "partly",
+   "presence": {
+    "engaged": "not_stated",
+    "designations": [
+     "3d Pennsylvania Heavy Artillery, section of Battery H"
+    ],
+    "tier": "documented",
+    "evidence_ids": [
+     "us-cav:0077"
+    ],
+    "cite": [
+     {
+      "id": "us-cav:0077",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R009",
+      "printed_page": 166,
+      "offset": 566369
+     }
+    ]
+   },
+   "commanders": [
+    {
+     "order": 1,
+     "name": "W. D. Rank",
+     "rank": "Captain",
+     "tier": "documented",
+     "evidence_ids": [
+      "us-cav:0078"
+     ],
+     "cite": {
+      "id": "us-cav:0078",
+      "source_id": "OR27-1",
+      "part": 1,
+      "report_id": "OR27-1-R009",
+      "printed_page": 166,
+      "offset": 566369
+     },
+     "rank_printed": "Capt."
+    }
+   ],
+   "reconstruction": {
+    "id": "EG-RECON-ROSTER-6",
+    "rule": "RQ-ROSTER-ROW",
+    "tier": "inferred",
+    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-us-cav-2d-3d-art-0003 of the group file us-cav-2d-3d-art (tier documented, an Official Records quote); the evidence lines that the kit pass wrote for it before the roster held it read only its commander, guns, roster; every other field of its row (strength, arms, dress and what the lines do not read) is not verified, and its row of this table says so (register EG-RECON-ROSTER-6)"
+   }
+  },
   "us-cav-2d-mcintosh-purnell-a": {
    "name": "Purnell Legion Co A",
    "army": "US",
@@ -314871,15 +315143,129 @@
    "fields": {
     "roster": "unverified",
     "commander": "unverified",
-    "strength": "unverified",
+    "strength": "verified",
     "casualties": "unverified"
    },
-   "status": "unverified",
+   "status": "partly",
+   "strength": {
+    "figures": [
+     {
+      "basis": "aggregate_present",
+      "men": "aggregate",
+      "low": 1787,
+      "high": 1787,
+      "as_of": "1863-06-30",
+      "tier": "documented",
+      "evidence_ids": [
+       "army-hq:0233"
+      ],
+      "cite": {
+       "id": "army-hq:0233",
+       "source_id": "OR27-1",
+       "part": 1,
+       "report_id": "OR27-1-R008",
+       "printed_page": 151,
+       "offset": 525790
+      },
+      "scope": "Provost-guard (Patrick), the command of the Provost-Marshal-General"
+     },
+     {
+      "basis": "present_for_duty",
+      "men": "enlisted_only",
+      "low": 1445,
+      "high": 1445,
+      "as_of": "1863-06-30",
+      "tier": "documented",
+      "evidence_ids": [
+       "army-hq:0231"
+      ],
+      "cite": {
+       "id": "army-hq:0231",
+       "source_id": "OR27-1",
+       "part": 1,
+       "report_id": "OR27-1-R008",
+       "printed_page": 151,
+       "offset": 525790
+      },
+      "officers": 84,
+      "enlisted": 1445,
+      "scope": "Provost-guard (Patrick), the command of the Provost-Marshal-General"
+     },
+     {
+      "basis": "present_for_duty",
+      "men": "officers_only",
+      "low": 84,
+      "high": 84,
+      "as_of": "1863-06-30",
+      "tier": "documented",
+      "evidence_ids": [
+       "army-hq:0232"
+      ],
+      "cite": {
+       "id": "army-hq:0232",
+       "source_id": "OR27-1",
+       "part": 1,
+       "report_id": "OR27-1-R008",
+       "printed_page": 151,
+       "offset": 525790
+      },
+      "officers": 84,
+      "scope": "Provost-guard (Patrick), the command of the Provost-Marshal-General"
+     }
+    ],
+    "ranges": {
+     "aggregate_present|aggregate": {
+      "low": 1787,
+      "high": 1787,
+      "tier": "documented",
+      "lines": 1,
+      "basis": "aggregate present of a return; aggregate; as of 1863-06-30; 1 line (OR27-1-R008)",
+      "by_as_of": {
+       "1863-06-30": {
+        "low": 1787,
+        "high": 1787,
+        "lines": 1
+       }
+      },
+      "spans_dates": false
+     },
+     "present_for_duty|enlisted_only": {
+      "low": 1445,
+      "high": 1445,
+      "tier": "documented",
+      "lines": 1,
+      "basis": "present for duty on the date of a return; enlisted only; as of 1863-06-30; 1 line (OR27-1-R008)",
+      "by_as_of": {
+       "1863-06-30": {
+        "low": 1445,
+        "high": 1445,
+        "lines": 1
+       }
+      },
+      "spans_dates": false
+     },
+     "present_for_duty|officers_only": {
+      "low": 84,
+      "high": 84,
+      "tier": "documented",
+      "lines": 1,
+      "basis": "present for duty on the date of a return; officers only; as of 1863-06-30; 1 line (OR27-1-R008)",
+      "by_as_of": {
+       "1863-06-30": {
+        "low": 84,
+        "high": 84,
+        "lines": 1
+       }
+      },
+      "spans_dates": false
+     }
+    }
+   },
    "reconstruction": {
     "id": "EG-RECON-ROSTER-6",
     "rule": "RQ-ROSTER-ROW",
     "tier": "inferred",
-    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-us-hq-artres-0328 of the group file us-hq-artres (tier documented, an Official Records quote); no evidence line of the kit pass names it, so no commander, strength, arms or dress is verified for it, and its row of this table says so (register EG-RECON-ROSTER-6)"
+    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-us-hq-artres-0328 of the group file us-hq-artres (tier documented, an Official Records quote); the evidence lines that the kit pass wrote for it before the roster held it read only its strength; every other field of its row (strength, arms, dress and what the lines do not read) is not verified, and its row of this table says so (register EG-RECON-ROSTER-6)"
    }
   },
   "us-aop-hq-signal": {
@@ -314902,17 +315288,94 @@
    "fields": {
     "roster": "unverified",
     "commander": "unverified",
-    "strength": "unverified",
+    "strength": "verified",
     "casualties": "unverified",
     "arms": "unverified",
     "dress": "unverified"
    },
-   "status": "unverified",
+   "status": "partly",
+   "strength": {
+    "figures": [
+     {
+      "basis": "aggregate_present",
+      "men": "officers_and_men",
+      "low": 6,
+      "high": 6,
+      "as_of": "1863-06-30",
+      "tier": "documented",
+      "evidence_ids": [
+       "army-hq:0235"
+      ],
+      "cite": {
+       "id": "army-hq:0235",
+       "source_id": "OR27-1",
+       "part": 1,
+       "report_id": "OR27-1-R008",
+       "printed_page": 151,
+       "offset": 525790
+      },
+      "scope": "Signal Corps (Norton)"
+     },
+     {
+      "basis": "present_for_duty",
+      "men": "officers_only",
+      "low": 6,
+      "high": 6,
+      "as_of": "1863-06-30",
+      "tier": "documented",
+      "evidence_ids": [
+       "army-hq:0234"
+      ],
+      "cite": {
+       "id": "army-hq:0234",
+       "source_id": "OR27-1",
+       "part": 1,
+       "report_id": "OR27-1-R008",
+       "printed_page": 151,
+       "offset": 525790
+      },
+      "officers": 6,
+      "scope": "Signal Corps (Norton)"
+     }
+    ],
+    "ranges": {
+     "aggregate_present|officers_and_men": {
+      "low": 6,
+      "high": 6,
+      "tier": "documented",
+      "lines": 1,
+      "basis": "aggregate present of a return; officers and men; as of 1863-06-30; 1 line (OR27-1-R008)",
+      "by_as_of": {
+       "1863-06-30": {
+        "low": 6,
+        "high": 6,
+        "lines": 1
+       }
+      },
+      "spans_dates": false
+     },
+     "present_for_duty|officers_only": {
+      "low": 6,
+      "high": 6,
+      "tier": "documented",
+      "lines": 1,
+      "basis": "present for duty on the date of a return; officers only; as of 1863-06-30; 1 line (OR27-1-R008)",
+      "by_as_of": {
+       "1863-06-30": {
+        "low": 6,
+        "high": 6,
+        "lines": 1
+       }
+      },
+      "spans_dates": false
+     }
+    }
+   },
    "reconstruction": {
     "id": "EG-RECON-ROSTER-6",
     "rule": "RQ-ROSTER-ROW",
     "tier": "inferred",
-    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-us-hq-artres-0089 of the group file us-hq-artres (tier documented, an Official Records quote); no evidence line of the kit pass names it, so no commander, strength, arms or dress is verified for it, and its row of this table says so (register EG-RECON-ROSTER-6)"
+    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-us-hq-artres-0089 of the group file us-hq-artres (tier documented, an Official Records quote); the evidence lines that the kit pass wrote for it before the roster held it read only its strength; every other field of its row (strength, arms, dress and what the lines do not read) is not verified, and its row of this table says so (register EG-RECON-ROSTER-6)"
    }
   },
   "US.SUP.AMBULANCE": {
@@ -496191,6 +496654,346 @@
     }
    }
   },
+  "cs-3c-anderson-cutts-coa": {
+   "name": "Sumter Battalion, Company A (Ross)",
+   "army": "CS",
+   "level": "battery",
+   "arm": "artillery",
+   "parent": "cs-3c-anderson-cutts",
+   "group": "cs-art-3c",
+   "in_roster": true,
+   "kit_ids": [],
+   "required": [
+    "roster",
+    "commander",
+    "guns",
+    "strength",
+    "casualties",
+    "horses",
+    "dress"
+   ],
+   "fields": {
+    "roster": "inferred",
+    "commander": "inferred",
+    "guns": "inferred",
+    "strength": "unverified",
+    "casualties": "verified",
+    "horses": "unverified",
+    "dress": "unverified"
+   },
+   "status": "partly",
+   "presence": {
+    "engaged": "not_stated",
+    "designations": [
+     "Company A, Sumter Battalion"
+    ],
+    "tier": "inferred",
+    "evidence_ids": [
+     "cs-art-3c:0093"
+    ],
+    "cite": [
+     {
+      "id": "cs-art-3c:0093",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R424",
+      "printed_page": 288,
+      "offset": 1101889
+     }
+    ]
+   },
+   "commanders": [
+    {
+     "order": 1,
+     "name": "Hugh M. Ross",
+     "rank": "Captain",
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-3c:0094"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0094",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R424",
+      "printed_page": 288,
+      "offset": 1101889
+     },
+     "rank_printed": "Capt."
+    }
+   ],
+   "casualties": {
+    "figures": [
+     {
+      "basis": "corrected_return",
+      "period": "1863-07-01/1863-07-03",
+      "killed": {
+       "total": 1
+      },
+      "wounded": {
+       "total": 7
+      },
+      "missing": {},
+      "total": 8,
+      "tier": "documented",
+      "evidence_ids": [
+       "cs-art-3c:0079"
+      ],
+      "cite": {
+       "id": "cs-art-3c:0079",
+       "source_id": "OR27-2",
+       "part": 2,
+       "report_id": "OR27-2-R427",
+       "printed_page": 343,
+       "offset": 1275674
+      }
+     }
+    ],
+    "ranges": {
+     "corrected_return|1863-07-01/1863-07-03": {
+      "total": {
+       "low": 8,
+       "high": 8
+      },
+      "tier": "documented",
+      "lines": 1,
+      "basis": "a corrected or revised return; 1863-07-01/1863-07-03; as of 1863-07-01/1863-07-03; 1 line (OR27-2-R427)"
+     }
+    }
+   },
+   "reconstruction": {
+    "id": "EG-RECON-ROSTER-6",
+    "rule": "RQ-ROSTER-ROW",
+    "tier": "inferred",
+    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-cs-3c-anderson-0001 of the group file cs-3c-anderson (tier documented, an Official Records quote); the evidence lines that the kit pass wrote for it before the roster held it read only its casualties, commander, guns, roster; every other field of its row (strength, arms, dress and what the lines do not read) is not verified, and its row of this table says so (register EG-RECON-ROSTER-6)"
+   }
+  },
+  "cs-3c-anderson-cutts-cob": {
+   "name": "Sumter Battalion, Company B (Patterson)",
+   "army": "CS",
+   "level": "battery",
+   "arm": "artillery",
+   "parent": "cs-3c-anderson-cutts",
+   "group": "cs-art-3c",
+   "in_roster": true,
+   "kit_ids": [],
+   "required": [
+    "roster",
+    "commander",
+    "guns",
+    "strength",
+    "casualties",
+    "horses",
+    "dress"
+   ],
+   "fields": {
+    "roster": "inferred",
+    "commander": "inferred",
+    "guns": "verified",
+    "strength": "unverified",
+    "casualties": "verified",
+    "horses": "unverified",
+    "dress": "unverified"
+   },
+   "status": "partly",
+   "presence": {
+    "engaged": "not_stated",
+    "designations": [
+     "Company B, Sumter Battalion"
+    ],
+    "tier": "inferred",
+    "evidence_ids": [
+     "cs-art-3c:0095"
+    ],
+    "cite": [
+     {
+      "id": "cs-art-3c:0095",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R424",
+      "printed_page": 288,
+      "offset": 1101927
+     }
+    ]
+   },
+   "commanders": [
+    {
+     "order": 1,
+     "name": "George M. Patterson",
+     "rank": "Captain",
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-3c:0096"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0096",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R424",
+      "printed_page": 288,
+      "offset": 1101927
+     },
+     "rank_printed": "Capt."
+    }
+   ],
+   "casualties": {
+    "figures": [
+     {
+      "basis": "corrected_return",
+      "period": "1863-07-01/1863-07-03",
+      "killed": {
+       "total": 2
+      },
+      "wounded": {
+       "total": 5
+      },
+      "missing": {},
+      "total": 7,
+      "tier": "documented",
+      "evidence_ids": [
+       "cs-art-3c:0080"
+      ],
+      "cite": {
+       "id": "cs-art-3c:0080",
+       "source_id": "OR27-2",
+       "part": 2,
+       "report_id": "OR27-2-R427",
+       "printed_page": 343,
+       "offset": 1275674
+      }
+     }
+    ],
+    "ranges": {
+     "corrected_return|1863-07-01/1863-07-03": {
+      "total": {
+       "low": 7,
+       "high": 7
+      },
+      "tier": "documented",
+      "lines": 1,
+      "basis": "a corrected or revised return; 1863-07-01/1863-07-03; as of 1863-07-01/1863-07-03; 1 line (OR27-2-R427)"
+     }
+    }
+   },
+   "reconstruction": {
+    "id": "EG-RECON-ROSTER-6",
+    "rule": "RQ-ROSTER-ROW",
+    "tier": "inferred",
+    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-cs-3c-anderson-0002 of the group file cs-3c-anderson (tier documented, an Official Records quote); the evidence lines that the kit pass wrote for it before the roster held it read only its casualties, commander, guns, roster; every other field of its row (strength, arms, dress and what the lines do not read) is not verified, and its row of this table says so (register EG-RECON-ROSTER-6)"
+   }
+  },
+  "cs-3c-anderson-cutts-coc": {
+   "name": "Sumter Battalion, Company C (Wingfield)",
+   "army": "CS",
+   "level": "battery",
+   "arm": "artillery",
+   "parent": "cs-3c-anderson-cutts",
+   "group": "cs-art-3c",
+   "in_roster": true,
+   "kit_ids": [],
+   "required": [
+    "roster",
+    "commander",
+    "guns",
+    "strength",
+    "casualties",
+    "horses",
+    "dress"
+   ],
+   "fields": {
+    "roster": "inferred",
+    "commander": "inferred",
+    "guns": "verified",
+    "strength": "unverified",
+    "casualties": "verified",
+    "horses": "unverified",
+    "dress": "unverified"
+   },
+   "status": "partly",
+   "presence": {
+    "engaged": "not_stated",
+    "designations": [
+     "Company C, Sumter Battalion"
+    ],
+    "tier": "inferred",
+    "evidence_ids": [
+     "cs-art-3c:0097"
+    ],
+    "cite": [
+     {
+      "id": "cs-art-3c:0097",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R424",
+      "printed_page": 288,
+      "offset": 1101972
+     }
+    ]
+   },
+   "commanders": [
+    {
+     "order": 1,
+     "name": "John T. Wingfield",
+     "rank": "Captain",
+     "tier": "inferred",
+     "evidence_ids": [
+      "cs-art-3c:0098"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0098",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R424",
+      "printed_page": 288,
+      "offset": 1101972
+     },
+     "rank_printed": "Capt."
+    }
+   ],
+   "casualties": {
+    "figures": [
+     {
+      "basis": "corrected_return",
+      "period": "1863-07-01/1863-07-03",
+      "killed": {},
+      "wounded": {
+       "total": 9
+      },
+      "missing": {},
+      "total": 9,
+      "tier": "documented",
+      "evidence_ids": [
+       "cs-art-3c:0081"
+      ],
+      "cite": {
+       "id": "cs-art-3c:0081",
+       "source_id": "OR27-2",
+       "part": 2,
+       "report_id": "OR27-2-R427",
+       "printed_page": 343,
+       "offset": 1275674
+      }
+     }
+    ],
+    "ranges": {
+     "corrected_return|1863-07-01/1863-07-03": {
+      "total": {
+       "low": 9,
+       "high": 9
+      },
+      "tier": "documented",
+      "lines": 1,
+      "basis": "a corrected or revised return; 1863-07-01/1863-07-03; as of 1863-07-01/1863-07-03; 1 line (OR27-2-R427)"
+     }
+    }
+   },
+   "reconstruction": {
+    "id": "EG-RECON-ROSTER-6",
+    "rule": "RQ-ROSTER-ROW",
+    "tier": "inferred",
+    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-cs-3c-anderson-0003 of the group file cs-3c-anderson (tier documented, an Official Records quote); the evidence lines that the kit pass wrote for it before the roster held it read only its casualties, commander, guns, roster; every other field of its row (strength, arms, dress and what the lines do not read) is not verified, and its row of this table says so (register EG-RECON-ROSTER-6)"
+   }
+  },
   "cs-3c-heth-garnett-donaldsonville": {
    "name": "Donaldsonville battery",
    "army": "CS",
@@ -497155,6 +497958,306 @@
      "field": "strength"
     }
    ]
+  },
+  "cs-3c-pender-poague-albemarle": {
+   "name": "Albemarle (Virginia) Artillery (Wyatt)",
+   "army": "CS",
+   "level": "battery",
+   "arm": "artillery",
+   "parent": "cs-3c-pender-poague",
+   "group": "cs-art-3c",
+   "in_roster": true,
+   "kit_ids": [],
+   "required": [
+    "roster",
+    "commander",
+    "guns",
+    "strength",
+    "casualties",
+    "horses",
+    "dress"
+   ],
+   "fields": {
+    "roster": "verified",
+    "commander": "verified",
+    "guns": "unverified",
+    "strength": "unverified",
+    "casualties": "unverified",
+    "horses": "unverified",
+    "dress": "unverified"
+   },
+   "status": "partly",
+   "presence": {
+    "engaged": "not_stated",
+    "designations": [
+     "Albemarle (Virginia) Artillery"
+    ],
+    "tier": "documented",
+    "evidence_ids": [
+     "cs-art-3c:0099"
+    ],
+    "cite": [
+     {
+      "id": "cs-art-3c:0099",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R424",
+      "printed_page": 290,
+      "offset": 1105356
+     }
+    ]
+   },
+   "commanders": [
+    {
+     "order": 1,
+     "name": "James W. Wyatt",
+     "rank": "Captain",
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-art-3c:0100"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0100",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R424",
+      "printed_page": 290,
+      "offset": 1105356
+     },
+     "rank_printed": "Capt."
+    }
+   ],
+   "reconstruction": {
+    "id": "EG-RECON-ROSTER-6",
+    "rule": "RQ-ROSTER-ROW",
+    "tier": "inferred",
+    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-cs-3c-pender-resart-0001 of the group file cs-3c-pender-resart (tier documented, an Official Records quote); the evidence lines that the kit pass wrote for it before the roster held it read only its commander, roster; every other field of its row (strength, arms, dress and what the lines do not read) is not verified, and its row of this table says so (register EG-RECON-ROSTER-6)"
+   }
+  },
+  "cs-3c-pender-poague-brooke": {
+   "name": "Virginia Battery (Brooke)",
+   "army": "CS",
+   "level": "battery",
+   "arm": "artillery",
+   "parent": "cs-3c-pender-poague",
+   "group": "cs-art-3c",
+   "in_roster": true,
+   "kit_ids": [],
+   "required": [
+    "roster",
+    "commander",
+    "guns",
+    "strength",
+    "casualties",
+    "horses",
+    "dress"
+   ],
+   "fields": {
+    "roster": "verified",
+    "commander": "verified",
+    "guns": "unverified",
+    "strength": "unverified",
+    "casualties": "unverified",
+    "horses": "unverified",
+    "dress": "unverified"
+   },
+   "status": "partly",
+   "presence": {
+    "engaged": "not_stated",
+    "designations": [
+     "Virginia Battery"
+    ],
+    "tier": "documented",
+    "evidence_ids": [
+     "cs-art-3c:0105"
+    ],
+    "cite": [
+     {
+      "id": "cs-art-3c:0105",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R424",
+      "printed_page": 290,
+      "offset": 1105553
+     }
+    ]
+   },
+   "commanders": [
+    {
+     "order": 1,
+     "name": "J. V. Brooke",
+     "rank": "Captain",
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-art-3c:0106"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0106",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R424",
+      "printed_page": 290,
+      "offset": 1105553
+     },
+     "rank_printed": "Capt."
+    }
+   ],
+   "reconstruction": {
+    "id": "EG-RECON-ROSTER-6",
+    "rule": "RQ-ROSTER-ROW",
+    "tier": "inferred",
+    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-cs-3c-pender-resart-0004 of the group file cs-3c-pender-resart (tier documented, an Official Records quote); the evidence lines that the kit pass wrote for it before the roster held it read only its commander, roster; every other field of its row (strength, arms, dress and what the lines do not read) is not verified, and its row of this table says so (register EG-RECON-ROSTER-6)"
+   }
+  },
+  "cs-3c-pender-poague-charlottenc": {
+   "name": "Charlotte (North Carolina) Artillery (Graham)",
+   "army": "CS",
+   "level": "battery",
+   "arm": "artillery",
+   "parent": "cs-3c-pender-poague",
+   "group": "cs-art-3c",
+   "in_roster": true,
+   "kit_ids": [],
+   "required": [
+    "roster",
+    "commander",
+    "guns",
+    "strength",
+    "casualties",
+    "horses",
+    "dress"
+   ],
+   "fields": {
+    "roster": "verified",
+    "commander": "verified",
+    "guns": "unverified",
+    "strength": "unverified",
+    "casualties": "unverified",
+    "horses": "unverified",
+    "dress": "unverified"
+   },
+   "status": "partly",
+   "presence": {
+    "engaged": "not_stated",
+    "designations": [
+     "Charlotte (North Carolina) Artillery"
+    ],
+    "tier": "documented",
+    "evidence_ids": [
+     "cs-art-3c:0101"
+    ],
+    "cite": [
+     {
+      "id": "cs-art-3c:0101",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R424",
+      "printed_page": 290,
+      "offset": 1105419
+     }
+    ]
+   },
+   "commanders": [
+    {
+     "order": 1,
+     "name": "Joseph Graham",
+     "rank": "Captain",
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-art-3c:0102"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0102",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R424",
+      "printed_page": 290,
+      "offset": 1105461
+     },
+     "rank_printed": "Capt."
+    }
+   ],
+   "reconstruction": {
+    "id": "EG-RECON-ROSTER-6",
+    "rule": "RQ-ROSTER-ROW",
+    "tier": "inferred",
+    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-cs-3c-pender-resart-0002 of the group file cs-3c-pender-resart (tier documented, an Official Records quote); the evidence lines that the kit pass wrote for it before the roster held it read only its commander, roster; every other field of its row (strength, arms, dress and what the lines do not read) is not verified, and its row of this table says so (register EG-RECON-ROSTER-6)"
+   }
+  },
+  "cs-3c-pender-poague-madisonms": {
+   "name": "Madison (Mississippi) Light Artillery (Ward)",
+   "army": "CS",
+   "level": "battery",
+   "arm": "artillery",
+   "parent": "cs-3c-pender-poague",
+   "group": "cs-art-3c",
+   "in_roster": true,
+   "kit_ids": [],
+   "required": [
+    "roster",
+    "commander",
+    "guns",
+    "strength",
+    "casualties",
+    "horses",
+    "dress"
+   ],
+   "fields": {
+    "roster": "verified",
+    "commander": "verified",
+    "guns": "unverified",
+    "strength": "unverified",
+    "casualties": "unverified",
+    "horses": "unverified",
+    "dress": "unverified"
+   },
+   "status": "partly",
+   "presence": {
+    "engaged": "not_stated",
+    "designations": [
+     "Madison (Mississippi) Light Artillery"
+    ],
+    "tier": "documented",
+    "evidence_ids": [
+     "cs-art-3c:0103"
+    ],
+    "cite": [
+     {
+      "id": "cs-art-3c:0103",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R424",
+      "printed_page": 290,
+      "offset": 1105485
+     }
+    ]
+   },
+   "commanders": [
+    {
+     "order": 1,
+     "name": "George Ward",
+     "rank": "Captain",
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-art-3c:0104"
+     ],
+     "cite": {
+      "id": "cs-art-3c:0104",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R424",
+      "printed_page": 290,
+      "offset": 1105485
+     },
+     "rank_printed": "Capt."
+    }
+   ],
+   "reconstruction": {
+    "id": "EG-RECON-ROSTER-6",
+    "rule": "RQ-ROSTER-ROW",
+    "tier": "inferred",
+    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-cs-3c-pender-resart-0003 of the group file cs-3c-pender-resart (tier documented, an Official Records quote); the evidence lines that the kit pass wrote for it before the roster held it read only its commander, roster; every other field of its row (strength, arms, dress and what the lines do not read) is not verified, and its row of this table says so (register EG-RECON-ROSTER-6)"
+   }
   },
   "cs-3c-res-art-mcintosh-2rockbridge": {
    "name": "2nd Rockbridge battery",
@@ -519423,20 +520526,60 @@
     "dress"
    ],
    "fields": {
-    "roster": "unverified",
-    "commander": "unverified",
+    "roster": "verified",
+    "commander": "verified",
     "guns": "unverified",
     "strength": "unverified",
     "casualties": "unverified",
     "horses": "unverified",
     "dress": "unverified"
    },
-   "status": "unverified",
+   "status": "partly",
+   "presence": {
+    "engaged": "not_stated",
+    "designations": [
+     "Jackson's (Virginia) Battery"
+    ],
+    "tier": "documented",
+    "evidence_ids": [
+     "cs-cav:0097"
+    ],
+    "cite": [
+     {
+      "id": "cs-cav:0097",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R424",
+      "printed_page": 290,
+      "offset": 1107334
+     }
+    ]
+   },
+   "commanders": [
+    {
+     "order": 1,
+     "name": "Thomas E. Jackson",
+     "rank": "Captain",
+     "tier": "documented",
+     "evidence_ids": [
+      "cs-cav:0098"
+     ],
+     "cite": {
+      "id": "cs-cav:0098",
+      "source_id": "OR27-2",
+      "part": 2,
+      "report_id": "OR27-2-R424",
+      "printed_page": 290,
+      "offset": 1107334
+     },
+     "rank_printed": "Capt."
+    }
+   ],
    "reconstruction": {
     "id": "EG-RECON-ROSTER-6",
     "rule": "RQ-ROSTER-ROW",
     "tier": "inferred",
-    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-cs-cav-hq-0007 of the group file cs-cav-hq (tier documented, an Official Records quote); no evidence line of the kit pass names it, so no commander, strength, arms or dress is verified for it, and its row of this table says so (register EG-RECON-ROSTER-6)"
+    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-cs-cav-hq-0007 of the group file cs-cav-hq (tier documented, an Official Records quote); the evidence lines that the kit pass wrote for it before the roster held it read only its commander, roster; every other field of its row (strength, arms, dress and what the lines do not read) is not verified, and its row of this table says so (register EG-RECON-ROSTER-6)"
    }
   },
   "cs-cav-jones-11va": {
@@ -523893,51 +525036,6 @@
    "quote": "Second Brigade. Staff 2 8 6 7 11 6 10"
   },
   {
-   "id": "us-5c:0256",
-   "unit_name": "12th New York Infantry, Companies D and E",
-   "parent_unit_id": "us-5c",
-   "field": "roster",
-   "value": {
-    "designation": "12th New York Infantry, Companies D and E",
-    "kind": "detachment",
-    "place": "general headquarters, Fifth Corps",
-    "engaged": "not_stated"
-   },
-   "tier": "documented",
-   "cite": {
-    "id": "us-5c:0256",
-    "source_id": "OR27-1",
-    "part": 1,
-    "report_id": "OR27-1-R009",
-    "printed_page": 161,
-    "offset": 550714
-   },
-   "quote": "12th New York Infantry, Companies D and E, Capt. Henry W. Rider."
-  },
-  {
-   "id": "us-5c:0257",
-   "unit_name": "12th New York Infantry, Companies D and E",
-   "parent_unit_id": "us-5c",
-   "field": "commander",
-   "value": {
-    "name": "Henry W. Rider",
-    "rank": "Captain",
-    "rank_printed": "Capt.",
-    "order": 1,
-    "role": "commanding the detachment"
-   },
-   "tier": "documented",
-   "cite": {
-    "id": "us-5c:0257",
-    "source_id": "OR27-1",
-    "part": 1,
-    "report_id": "OR27-1-R009",
-    "printed_page": 161,
-    "offset": 550714
-   },
-   "quote": "12th New York Infantry, Companies D and E, Capt. Henry W. Rider."
-  },
-  {
    "id": "us-5c:0258",
    "unit_name": "17th Pennsylvania Cavalry, Companies D and H",
    "parent_unit_id": "us-5c",
@@ -524006,29 +525104,6 @@
    "quote": "102d Pennsylvania,‡ Col. John W. Patterson."
   },
   {
-   "id": "us-6c:0103",
-   "unit_name": "4th New Jersey Infantry (three companies)",
-   "parent_unit_id": "us-6c-1d",
-   "field": "roster",
-   "value": {
-    "designation": "4th New Jersey Infantry (three companies)",
-    "kind": "detachment",
-    "place": "Provost Guard, First Division, Sixth Army Corps",
-    "engaged": "not_stated",
-    "detail": "Capt. William R. Maxwell."
-   },
-   "tier": "documented",
-   "cite": {
-    "id": "us-6c:0103",
-    "source_id": "OR27-1",
-    "part": 1,
-    "report_id": "OR27-1-R009",
-    "printed_page": 162,
-    "offset": 554751
-   },
-   "quote": "4th New Jersey (three companies), Capt. William R. Maxwell."
-  },
-  {
    "id": "us-11c:0003",
    "unit_name": "1st Indiana Cavalry, Companies I and K",
    "parent_unit_id": "us-11c",
@@ -524052,29 +525127,6 @@
    "quote": "1st Indiana Cavalry, Companies I and K, Capt. Abram Sharra."
   },
   {
-   "id": "us-11c:0004",
-   "unit_name": "8th New York Infantry, one company",
-   "parent_unit_id": "us-11c",
-   "field": "roster",
-   "value": {
-    "designation": "8th New York Infantry (one company)",
-    "kind": "detachment",
-    "place": "General headquarters, Eleventh Army Corps",
-    "engaged": "not_stated",
-    "detail": "Lieut. Hermann Foerster"
-   },
-   "tier": "documented",
-   "cite": {
-    "id": "us-11c:0004",
-    "source_id": "OR27-1",
-    "part": 1,
-    "report_id": "OR27-1-R009",
-    "printed_page": 164,
-    "offset": 558538
-   },
-   "quote": "8th New York Infantry (one company), Lieut. Hermann Foerster."
-  },
-  {
    "id": "us-11c:0278",
    "unit_name": "82nd Illinois, 45th New York and 61st Ohio together",
    "parent_unit_id": "us-11c-3d-schimmelfennig",
@@ -524096,97 +525148,6 @@
     "offset": 3016850
    },
    "quote": "and the Eighty-second Illinois, Lieutenant-Colonel Salomon; Fortyfifth New York, Colonel Amsberg ; Sixty-first Ohio, Colonel Mc- Groarty (in all about 400 men), from the Eleveuth Corps."
-  },
-  {
-   "id": "us-12c:0004",
-   "unit_name": "10th Maine Infantry (four companies), Provost Guard",
-   "parent_unit_id": "us-12c",
-   "field": "roster",
-   "value": {
-    "designation": "10th Maine Infantry (four companies)",
-    "kind": "detachment",
-    "place": "Provost Guard, Twelfth Army Corps",
-    "engaged": "not_stated",
-    "detail": "four companies"
-   },
-   "tier": "documented",
-   "cite": {
-    "id": "us-12c:0004",
-    "source_id": "OR27-1",
-    "part": 1,
-    "report_id": "OR27-1-R009",
-    "printed_page": 165,
-    "offset": 561794
-   },
-   "quote": "10th Maine (four companies), Capt John D. Beardsley."
-  },
-  {
-   "id": "us-12c:0005",
-   "unit_name": "10th Maine Infantry (four companies), Provost Guard",
-   "parent_unit_id": "us-12c",
-   "field": "commander",
-   "value": {
-    "name": "John D. Beardsley",
-    "rank": "Captain",
-    "rank_printed": "Capt",
-    "order": 1
-   },
-   "tier": "documented",
-   "cite": {
-    "id": "us-12c:0005",
-    "source_id": "OR27-1",
-    "part": 1,
-    "report_id": "OR27-1-R009",
-    "printed_page": 165,
-    "offset": 561794
-   },
-   "quote": "10th Maine (four companies), Capt John D. Beardsley."
-  },
-  {
-   "id": "us-12c:0139",
-   "unit_name": "10th Maine Infantry (four companies), Provost Guard",
-   "parent_unit_id": "us-12c",
-   "field": "strength",
-   "value": {
-    "low": 170,
-    "high": 170,
-    "men": "officers_and_men",
-    "officers": 6,
-    "enlisted": 164,
-    "scope": "10th Maine Infantry (the row of the return, read as the provost guard of the organization table)",
-    "row": [
-     6,
-     164,
-     null,
-     null,
-     170
-    ],
-    "row_columns": [
-     "infantry_officers",
-     "infantry_men",
-     "artillery_officers",
-     "artillery_men",
-     "aggregate"
-    ],
-    "identity": {
-     "sum": [
-      0,
-      1
-     ],
-     "equals": 4
-    },
-    "label_read": "10th Maine Infantry"
-   },
-   "tier": "inferred",
-   "cite": {
-    "id": "us-12c:0139",
-    "source_id": "OR27-1",
-    "part": 1,
-    "report_id": "OR27-1-R008",
-    "printed_page": 153,
-    "offset": 531876
-   },
-   "quote": "Twelfth Army Corps; 275 167 83 6 4,088 3,287 1,379 164 4,363 3,454 1,462 170"
   },
   {
    "id": "us-art-corps:0276",
@@ -524441,51 +525402,6 @@
     "offset": 565935
    },
    "quote": "1st Ohio, Company A, Capt. Noah Jones."
-  },
-  {
-   "id": "us-cav:0077",
-   "unit_name": "3d Pennsylvania Heavy Artillery, section of Battery H",
-   "parent_unit_id": "us-cav-2d-mcintosh",
-   "field": "roster",
-   "value": {
-    "designation": "3d Pennsylvania Heavy Artillery, section of Battery H",
-    "kind": "battery",
-    "place": "First Brigade (McIntosh), Second Division",
-    "engaged": "not_stated",
-    "detail": "Footnote: serving as light artillery."
-   },
-   "tier": "documented",
-   "cite": {
-    "id": "us-cav:0077",
-    "source_id": "OR27-1",
-    "part": 1,
-    "report_id": "OR27-1-R009",
-    "printed_page": 166,
-    "offset": 566369
-   },
-   "quote": "3d Pennsylvania Heavy Artillery, Section Battery H,t Capt. W. D. Rank."
-  },
-  {
-   "id": "us-cav:0078",
-   "unit_name": "3d Pennsylvania Heavy Artillery, section of Battery H",
-   "parent_unit_id": "us-cav-2d-mcintosh",
-   "field": "commander",
-   "value": {
-    "name": "W. D. Rank",
-    "rank": "Captain",
-    "rank_printed": "Capt.",
-    "order": 1
-   },
-   "tier": "documented",
-   "cite": {
-    "id": "us-cav:0078",
-    "source_id": "OR27-1",
-    "part": 1,
-    "report_id": "OR27-1-R009",
-    "printed_page": 166,
-    "offset": 566369
-   },
-   "quote": "3d Pennsylvania Heavy Artillery, Section Battery H,t Capt. W. D. Rank."
   },
   {
    "id": "us-cav:0081",
@@ -525090,546 +526006,6 @@
    "quote": "United States Battalion, Capt. George H. Mendell."
   },
   {
-   "id": "cs-art-3c:0059",
-   "unit_name": "Company B (Patterson), Sumter Battalion",
-   "parent_unit_id": "cs-3c-anderson-cutts",
-   "field": "guns",
-   "value": {
-    "pieces": [
-     {
-      "printed": "two Napoleon guns",
-      "count": 2,
-      "type_id": "napoleon_12pdr_m1857"
-     },
-     {
-      "printed": "four 12-pounder howitzers",
-      "count": 4,
-      "type_id": "12pdr_howitzer"
-     }
-    ],
-    "total": 6,
-    "state": "present",
-    "scope": "battery"
-   },
-   "tier": "documented",
-   "cite": {
-    "id": "cs-art-3c:0059",
-    "source_id": "OR27-2",
-    "part": 2,
-    "report_id": "OR27-2-R548",
-    "printed_page": 635,
-    "offset": 2360982
-   },
-   "quote": "at that time of two Napoleon guns and four 12-pounder howitzers"
-  },
-  {
-   "id": "cs-art-3c:0060",
-   "unit_name": "Company A (Ross), Sumter Battalion",
-   "parent_unit_id": "cs-3c-anderson-cutts",
-   "field": "guns",
-   "value": {
-    "pieces": [
-     {
-      "printed": "three 10-pounder Parrotts",
-      "count": 3,
-      "type_id": "10pdr_parrott"
-     },
-     {
-      "printed": "one 3-inch navy Parrott",
-      "count": 1,
-      "type_id": null,
-      "type_candidates": [
-       "3inch_navy_rifle"
-      ]
-     },
-     {
-      "printed": "one Napoleon",
-      "count": 1,
-      "type_id": "napoleon_12pdr_m1857"
-     }
-    ],
-    "total": 5,
-    "state": "present",
-    "scope": "battery",
-    "note": "the five pieces that stayed with Lane; a sixth piece, a 12-pounder howitzer, went with Patterson"
-   },
-   "tier": "inferred",
-   "cite": {
-    "id": "cs-art-3c:0060",
-    "source_id": "OR27-2",
-    "part": 2,
-    "report_id": "OR27-2-R548",
-    "printed_page": 635,
-    "offset": 2361332
-   },
-   "quote": "and the five remaining pieces of Captain Ross' battery, embracing three 10-pounder Parrotts, one 3-inch navy Parrott, and one Napoleon"
-  },
-  {
-   "id": "cs-art-3c:0061",
-   "unit_name": "Company C (Wingfield), Sumter Battalion",
-   "parent_unit_id": "cs-3c-anderson-cutts",
-   "field": "guns",
-   "value": {
-    "pieces": [
-     {
-      "printed": "two 20-pounder Parrotts",
-      "count": 2,
-      "type_id": "20pdr_parrott"
-     },
-     {
-      "printed": "three 3-inch navy Parrotts",
-      "count": 3,
-      "type_id": null,
-      "type_candidates": [
-       "3inch_navy_rifle"
-      ]
-     }
-    ],
-    "total": 5,
-    "state": "present",
-    "scope": "battery"
-   },
-   "tier": "documented",
-   "cite": {
-    "id": "cs-art-3c:0061",
-    "source_id": "OR27-2",
-    "part": 2,
-    "report_id": "OR27-2-R548",
-    "printed_page": 635,
-    "offset": 2361215
-   },
-   "quote": "Captain [John T.] Wingfield, consisting of two 20-pounder Parrotts and three 3-inch navy Parrotts"
-  },
-  {
-   "id": "cs-art-3c:0079",
-   "unit_name": "Company A (Ross), Sumter Battalion",
-   "parent_unit_id": "cs-3c-anderson-cutts",
-   "field": "casualties",
-   "value": {
-    "killed": {
-     "total": 1
-    },
-    "wounded": {
-     "total": 7
-    },
-    "missing": {},
-    "total": 8,
-    "period": "1863-07-01/1863-07-03",
-    "scope": "battery",
-    "row": [
-     1,
-     7,
-     null,
-     8
-    ],
-    "row_columns": [
-     "killed",
-     "wounded",
-     "missing",
-     "aggregate"
-    ],
-    "label_read": "Company A (Ross's)"
-   },
-   "tier": "documented",
-   "cite": {
-    "id": "cs-art-3c:0079",
-    "source_id": "OR27-2",
-    "part": 2,
-    "report_id": "OR27-2-R427",
-    "printed_page": 343,
-    "offset": 1275674
-   },
-   "quote": "Artillery (Sumter Battalion). 1 2 7 5 9 8 7 9"
-  },
-  {
-   "id": "cs-art-3c:0080",
-   "unit_name": "Company B (Patterson), Sumter Battalion",
-   "parent_unit_id": "cs-3c-anderson-cutts",
-   "field": "casualties",
-   "value": {
-    "killed": {
-     "total": 2
-    },
-    "wounded": {
-     "total": 5
-    },
-    "missing": {},
-    "total": 7,
-    "period": "1863-07-01/1863-07-03",
-    "scope": "battery",
-    "row": [
-     2,
-     5,
-     null,
-     7
-    ],
-    "row_columns": [
-     "killed",
-     "wounded",
-     "missing",
-     "aggregate"
-    ],
-    "label_read": "Company B (Patterson's)"
-   },
-   "tier": "documented",
-   "cite": {
-    "id": "cs-art-3c:0080",
-    "source_id": "OR27-2",
-    "part": 2,
-    "report_id": "OR27-2-R427",
-    "printed_page": 343,
-    "offset": 1275674
-   },
-   "quote": "Artillery (Sumter Battalion). 1 2 7 5 9 8 7 9"
-  },
-  {
-   "id": "cs-art-3c:0081",
-   "unit_name": "Company C (Wingfield), Sumter Battalion",
-   "parent_unit_id": "cs-3c-anderson-cutts",
-   "field": "casualties",
-   "value": {
-    "killed": {},
-    "wounded": {
-     "total": 9
-    },
-    "missing": {},
-    "total": 9,
-    "period": "1863-07-01/1863-07-03",
-    "scope": "battery",
-    "row": [
-     null,
-     9,
-     null,
-     9
-    ],
-    "row_columns": [
-     "killed",
-     "wounded",
-     "missing",
-     "aggregate"
-    ],
-    "label_read": "Company C (Wingfield's)"
-   },
-   "tier": "documented",
-   "cite": {
-    "id": "cs-art-3c:0081",
-    "source_id": "OR27-2",
-    "part": 2,
-    "report_id": "OR27-2-R427",
-    "printed_page": 343,
-    "offset": 1275674
-   },
-   "quote": "Artillery (Sumter Battalion). 1 2 7 5 9 8 7 9"
-  },
-  {
-   "id": "cs-art-3c:0093",
-   "unit_name": "Company A (Ross), Sumter Battalion",
-   "parent_unit_id": "cs-3c-anderson-cutts",
-   "field": "roster",
-   "value": {
-    "designation": "Company A, Sumter Battalion",
-    "kind": "battery",
-    "place": "Sumter Battalion (Lane)",
-    "engaged": "not_stated"
-   },
-   "tier": "inferred",
-   "cite": {
-    "id": "cs-art-3c:0093",
-    "source_id": "OR27-2",
-    "part": 2,
-    "report_id": "OR27-2-R424",
-    "printed_page": 288,
-    "offset": 1101889
-   },
-   "quote": "Company A, Capt. Hugh M. Ross."
-  },
-  {
-   "id": "cs-art-3c:0094",
-   "unit_name": "Company A (Ross), Sumter Battalion",
-   "parent_unit_id": "cs-3c-anderson-cutts",
-   "field": "commander",
-   "value": {
-    "name": "Hugh M. Ross",
-    "rank": "Captain",
-    "rank_printed": "Capt.",
-    "order": 1
-   },
-   "tier": "inferred",
-   "cite": {
-    "id": "cs-art-3c:0094",
-    "source_id": "OR27-2",
-    "part": 2,
-    "report_id": "OR27-2-R424",
-    "printed_page": 288,
-    "offset": 1101889
-   },
-   "quote": "Company A, Capt. Hugh M. Ross."
-  },
-  {
-   "id": "cs-art-3c:0095",
-   "unit_name": "Company B (Patterson), Sumter Battalion",
-   "parent_unit_id": "cs-3c-anderson-cutts",
-   "field": "roster",
-   "value": {
-    "designation": "Company B, Sumter Battalion",
-    "kind": "battery",
-    "place": "Sumter Battalion (Lane)",
-    "engaged": "not_stated"
-   },
-   "tier": "inferred",
-   "cite": {
-    "id": "cs-art-3c:0095",
-    "source_id": "OR27-2",
-    "part": 2,
-    "report_id": "OR27-2-R424",
-    "printed_page": 288,
-    "offset": 1101927
-   },
-   "quote": "Company B, Capt. George M. Patterson."
-  },
-  {
-   "id": "cs-art-3c:0096",
-   "unit_name": "Company B (Patterson), Sumter Battalion",
-   "parent_unit_id": "cs-3c-anderson-cutts",
-   "field": "commander",
-   "value": {
-    "name": "George M. Patterson",
-    "rank": "Captain",
-    "rank_printed": "Capt.",
-    "order": 1
-   },
-   "tier": "inferred",
-   "cite": {
-    "id": "cs-art-3c:0096",
-    "source_id": "OR27-2",
-    "part": 2,
-    "report_id": "OR27-2-R424",
-    "printed_page": 288,
-    "offset": 1101927
-   },
-   "quote": "Company B, Capt. George M. Patterson."
-  },
-  {
-   "id": "cs-art-3c:0097",
-   "unit_name": "Company C (Wingfield), Sumter Battalion",
-   "parent_unit_id": "cs-3c-anderson-cutts",
-   "field": "roster",
-   "value": {
-    "designation": "Company C, Sumter Battalion",
-    "kind": "battery",
-    "place": "Sumter Battalion (Lane)",
-    "engaged": "not_stated"
-   },
-   "tier": "inferred",
-   "cite": {
-    "id": "cs-art-3c:0097",
-    "source_id": "OR27-2",
-    "part": 2,
-    "report_id": "OR27-2-R424",
-    "printed_page": 288,
-    "offset": 1101972
-   },
-   "quote": "Company C, Capt. John T. Wingfield."
-  },
-  {
-   "id": "cs-art-3c:0098",
-   "unit_name": "Company C (Wingfield), Sumter Battalion",
-   "parent_unit_id": "cs-3c-anderson-cutts",
-   "field": "commander",
-   "value": {
-    "name": "John T. Wingfield",
-    "rank": "Captain",
-    "rank_printed": "Capt.",
-    "order": 1
-   },
-   "tier": "inferred",
-   "cite": {
-    "id": "cs-art-3c:0098",
-    "source_id": "OR27-2",
-    "part": 2,
-    "report_id": "OR27-2-R424",
-    "printed_page": 288,
-    "offset": 1101972
-   },
-   "quote": "Company C, Capt. John T. Wingfield."
-  },
-  {
-   "id": "cs-art-3c:0099",
-   "unit_name": "Albemarle (Virginia) Artillery (Wyatt)",
-   "parent_unit_id": "cs-3c-pender-poague",
-   "field": "roster",
-   "value": {
-    "designation": "Albemarle (Virginia) Artillery",
-    "kind": "battery",
-    "place": "Poague's battalion",
-    "engaged": "not_stated"
-   },
-   "tier": "documented",
-   "cite": {
-    "id": "cs-art-3c:0099",
-    "source_id": "OR27-2",
-    "part": 2,
-    "report_id": "OR27-2-R424",
-    "printed_page": 290,
-    "offset": 1105356
-   },
-   "quote": "Albemarle (^'irgi^ia) ArtilleiTr, Capt. James W. Wyatt."
-  },
-  {
-   "id": "cs-art-3c:0100",
-   "unit_name": "Albemarle (Virginia) Artillery (Wyatt)",
-   "parent_unit_id": "cs-3c-pender-poague",
-   "field": "commander",
-   "value": {
-    "name": "James W. Wyatt",
-    "rank": "Captain",
-    "rank_printed": "Capt.",
-    "order": 1
-   },
-   "tier": "documented",
-   "cite": {
-    "id": "cs-art-3c:0100",
-    "source_id": "OR27-2",
-    "part": 2,
-    "report_id": "OR27-2-R424",
-    "printed_page": 290,
-    "offset": 1105356
-   },
-   "quote": "Albemarle (^'irgi^ia) ArtilleiTr, Capt. James W. Wyatt."
-  },
-  {
-   "id": "cs-art-3c:0101",
-   "unit_name": "Charlotte (North Carolina) Artillery (Graham)",
-   "parent_unit_id": "cs-3c-pender-poague",
-   "field": "roster",
-   "value": {
-    "designation": "Charlotte (North Carolina) Artillery",
-    "kind": "battery",
-    "place": "Poague's battalion",
-    "engaged": "not_stated"
-   },
-   "tier": "documented",
-   "cite": {
-    "id": "cs-art-3c:0101",
-    "source_id": "OR27-2",
-    "part": 2,
-    "report_id": "OR27-2-R424",
-    "printed_page": 290,
-    "offset": 1105419
-   },
-   "quote": "Charlotte (North Carolina) Artillery,"
-  },
-  {
-   "id": "cs-art-3c:0102",
-   "unit_name": "Charlotte (North Carolina) Artillery (Graham)",
-   "parent_unit_id": "cs-3c-pender-poague",
-   "field": "commander",
-   "value": {
-    "name": "Joseph Graham",
-    "rank": "Captain",
-    "rank_printed": "Capt.",
-    "order": 1
-   },
-   "tier": "documented",
-   "cite": {
-    "id": "cs-art-3c:0102",
-    "source_id": "OR27-2",
-    "part": 2,
-    "report_id": "OR27-2-R424",
-    "printed_page": 290,
-    "offset": 1105461
-   },
-   "quote": "Capt. Joseph Graham."
-  },
-  {
-   "id": "cs-art-3c:0103",
-   "unit_name": "Madison (Mississippi) Light Artillery (Ward)",
-   "parent_unit_id": "cs-3c-pender-poague",
-   "field": "roster",
-   "value": {
-    "designation": "Madison (Mississippi) Light Artillery",
-    "kind": "battery",
-    "place": "Poague's battalion",
-    "engaged": "not_stated"
-   },
-   "tier": "documented",
-   "cite": {
-    "id": "cs-art-3c:0103",
-    "source_id": "OR27-2",
-    "part": 2,
-    "report_id": "OR27-2-R424",
-    "printed_page": 290,
-    "offset": 1105485
-   },
-   "quote": "Madison (Mississippi) Light Artillery, Capt. George Ward."
-  },
-  {
-   "id": "cs-art-3c:0104",
-   "unit_name": "Madison (Mississippi) Light Artillery (Ward)",
-   "parent_unit_id": "cs-3c-pender-poague",
-   "field": "commander",
-   "value": {
-    "name": "George Ward",
-    "rank": "Captain",
-    "rank_printed": "Capt.",
-    "order": 1
-   },
-   "tier": "documented",
-   "cite": {
-    "id": "cs-art-3c:0104",
-    "source_id": "OR27-2",
-    "part": 2,
-    "report_id": "OR27-2-R424",
-    "printed_page": 290,
-    "offset": 1105485
-   },
-   "quote": "Madison (Mississippi) Light Artillery, Capt. George Ward."
-  },
-  {
-   "id": "cs-art-3c:0105",
-   "unit_name": "Virginia Battery (Brooke)",
-   "parent_unit_id": "cs-3c-pender-poague",
-   "field": "roster",
-   "value": {
-    "designation": "Virginia Battery",
-    "kind": "battery",
-    "place": "Poague's battalion",
-    "engaged": "not_stated"
-   },
-   "tier": "documented",
-   "cite": {
-    "id": "cs-art-3c:0105",
-    "source_id": "OR27-2",
-    "part": 2,
-    "report_id": "OR27-2-R424",
-    "printed_page": 290,
-    "offset": 1105553
-   },
-   "quote": "Virginia Battery,"
-  },
-  {
-   "id": "cs-art-3c:0106",
-   "unit_name": "Virginia Battery (Brooke)",
-   "parent_unit_id": "cs-3c-pender-poague",
-   "field": "commander",
-   "value": {
-    "name": "J. V. Brooke",
-    "rank": "Captain",
-    "rank_printed": "Capt.",
-    "order": 1
-   },
-   "tier": "documented",
-   "cite": {
-    "id": "cs-art-3c:0106",
-    "source_id": "OR27-2",
-    "part": 2,
-    "report_id": "OR27-2-R424",
-    "printed_page": 290,
-    "offset": 1105553
-   },
-   "quote": "Virginia Battery, Capt. J. V. Brooke."
-  },
-  {
    "id": "cs-art-3c:0109",
    "unit_name": "Crenshaw (Virginia) Battery officer",
    "parent_unit_id": "cs-3c-res-art-pegram",
@@ -525652,50 +526028,6 @@
     "offset": 2266521
    },
    "quote": "excepting that of Lieutenant [J. H.] Chamberlayne, of the Crenshaw battery, and 4 of his men, who were captured by the enemy"
-  },
-  {
-   "id": "cs-cav:0097",
-   "unit_name": "Jackson's (Virginia) Battery",
-   "parent_unit_id": "cs-cav-jenkins",
-   "field": "roster",
-   "value": {
-    "designation": "Jackson's (Virginia) Battery",
-    "kind": "battery",
-    "place": "Jenkins' Brigade",
-    "engaged": "not_stated"
-   },
-   "tier": "documented",
-   "cite": {
-    "id": "cs-cav:0097",
-    "source_id": "OR27-2",
-    "part": 2,
-    "report_id": "OR27-2-R424",
-    "printed_page": 290,
-    "offset": 1107334
-   },
-   "quote": "Jackson's (Mrginia) Battery, Capt. Thomas E. Jackson."
-  },
-  {
-   "id": "cs-cav:0098",
-   "unit_name": "Jackson's (Virginia) Battery",
-   "parent_unit_id": "cs-cav-jenkins",
-   "field": "commander",
-   "value": {
-    "name": "Thomas E. Jackson",
-    "rank": "Captain",
-    "rank_printed": "Capt.",
-    "order": 1
-   },
-   "tier": "documented",
-   "cite": {
-    "id": "cs-cav:0098",
-    "source_id": "OR27-2",
-    "part": 2,
-    "report_id": "OR27-2-R424",
-    "printed_page": 290,
-    "offset": 1107334
-   },
-   "quote": "Jackson's (Mrginia) Battery, Capt. Thomas E. Jackson."
   },
   {
    "id": "cs-cav:0099",

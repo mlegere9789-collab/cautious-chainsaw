@@ -11,7 +11,7 @@
 //    unit arrives later and the difference is a reported data property (report().offsets, the card), never hidden and never closed by moving the gate;
 //  * a departure, an activity or a formation exists only where a clause prints it.
 import { ArrivalModel } from './arrivals.mjs';
-import { allocateStrengths, isLeafLevel, onField, entryShare, presentPart } from './strength.mjs';
+import { allocateStrengths, isLeafLevel, isStaffLeaf, onField, entryShare, presentPart } from './strength.mjs';
 import { Gazetteer, bearingDegLL, polylineLength, distM, nearestOnLine, simplify } from './gazetteer.mjs';
 import { Placement, planTracks, legRoute, PLAN, ROAD_CONFLICT_LABEL, RECON_LABEL } from './placement.mjs';
 import { DayPositions, itemsOf, STATE_RULE, EVENING_BASIS, eveningOf } from './daypos.mjs';
@@ -110,7 +110,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
   // where a ledger claim comes from, in words: an OR27 report (ledgers A to D) or a section of a state regimental volume (ledger E, history layer v8)
   const srcWords = c => (c.source_kind === 'book' ? `${c.work} (${c.report})` : c.source_kind === 'statevol' ? `state regimental volume ${c.work || c.volume}, section ${c.report}` : `OR27 report ${c.report}`);
   const index = new Map(U.map((u, i) => [u.id, i]));
-  const cand = U.filter(u => isLeafLevel(u) && onField(u) && !am.notOnField(u.id) && strengths.get(u.id).drawn > 0);
+  const cand = U.filter(u => (isLeafLevel(u) || isStaffLeaf(u)) && onField(u) && !am.notOnField(u.id) && strengths.get(u.id).drawn > 0);      // DEC-RECON-ROSTER-3: a staff leaf is drawn when the verified record gives it a figure (strength.mjs isStaffLeaf)
   const reconLine = new Set(); if (reconOn) for (const e of raw.reconstructions.positions) if (e.formation === 'line') for (const x of e.units) reconLine.add(x);      // round 12: units a reconstructed stop deploys into line (their slots are packed with a line's width)
   const stub = u => ({ arm: arm(u), formation: [...reconLine].some(x => u.id === x || u.id.startsWith(x + '-')) ? { kind: 'line', ranks: 2 } : formationOf(u) });
   const leaves = cand.map(u => { const kind = slotKind(stub(u)), n = strengths.get(u.id).drawn; return { id: u.id, index: index.get(u.id), kind, count: n, depth: depthOf(kind, n) }; });
@@ -291,7 +291,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
     return `With the supply train at Taneytown (documented, regimental account), not engaged: the record places this unit away from the field, so it is not drawn and its strength is not counted. ${a.summary} Documented by ${cl.length} claim${cl.length === 1 ? '' : 's'} (decision ${a.decision}, evidence gap ${a.register}): ${cl.map(c => `${c.id} (${srcWords(c)}, page ${c.page}${c.interpolated ? ', page interpolated' : ''}, claim tier ${c.tier}): “${c.quote}”`).join('; ')}.`;
   };
   const units = U.map((u, i) => {
-    const s = strengths.get(u.id), plan = plans.get(u.id), drawn = drawnIds.has(u.id), leaf = cand.includes(u) || isLeafLevel(u);
+    const s = strengths.get(u.id), plan = plans.get(u.id), drawn = drawnIds.has(u.id), leaf = cand.includes(u) || isLeafLevel(u) || isStaffLeaf(u);
     const nm = tidyName(u.name), parent = u.parent ? tidyName(by.get(u.parent).name) : null;
     const strength = { min: s.min, max: s.max, drawn: drawn ? s.drawn : 0, share: s.drawn, basis: absentBy.has(u.id) ? `documented absent from the field (${absentBy.get(u.id).register}, ${absentBy.get(u.id).decision}): no figure is drawn and none is counted in the field totals` : s.basis, tier: s.tier, sources: s.sources, weak_source: s.weak_source, kind: s.kind, ...(s.basis_key ? { basis_key: s.basis_key } : {}), ...(s.as_of ? { as_of: s.as_of } : {}), ...(s.alternatives ? { alternatives: s.alternatives } : {}), ...(s.bound ? { bound: s.bound } : {}), ...(s.hedge ? { hedge: s.hedge } : {}), ...(s.figure_kind ? { figure_kind: s.figure_kind } : {}), ...(s.composition ? { composition: s.composition } : {}), ...(s.officers_documented === false ? { officers_documented: false } : {}), ...(s.selection_status ? { selection_status: s.selection_status, selection_note: s.selection_note } : {}), ...(s.shared_entry ? { shared_entry: s.shared_entry } : {}), ...(s.register ? { register: [s.register] } : {}) };
     let render, tier, why, approach = null;
