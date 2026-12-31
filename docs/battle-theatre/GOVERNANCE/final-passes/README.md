@@ -1,0 +1,25 @@
+# Final acceptance: how it is run, and the regression and release specs
+
+Governing text: `../FINAL-ACCEPTANCE.md` (owner order 2026-10-19). Nothing here lowers or edits a gate; no pass has been recorded yet, and nothing in this folder is a milestone claim.
+
+## Two lanes, one record
+| Lane | Tool | Needs | Covers |
+|---|---|---|---|
+| Local | `python3 tools/accept/accept_checklist.py --candidate <zip> [--baseline baseline/dist] [--rebuilt-zip <zip>] [--browser-pass <pass json>]` | Python only, under 200 MB RAM | governance integrity (gate and threshold files byte-identical since the run began; `check_governance.py`; `REQUIREMENTS-STATUS.md` current), zip identity and Windows-safe names, internal links and assets, JSON parse, `_headers`, static regression, zip-level copy audit, tutorial PDF |
+| Browser | `node tools/accept/run_eight.mjs` / `run_pass.mjs` | Chrome, node, a real machine (not the memory-limited lane) | console and network hygiene, screenshots, input matrix, performance and 10-minute soak, node suites, visual QA, full byte-class copy audit |
+
+The local runner takes the browser lane's result with `--browser-pass docs/accept/passes/pass-N.json` (candidate SHA-256 must match; every check RAN, no not-run parts, zero defects; soak at least 600 s). Without it those items are NOT-RUN and the pass is INCOMPLETE, never clean. Any DEFECT or NOT-RUN sets the consecutive-clean counter to 0; eight consecutive CLEAN passes on one candidate hash are required (`--status` prints the counter). Each pass writes `pass-N.md` and `pass-N.json` here and updates `state.json`; `--dry-run` writes nothing. A fresh pass means a fresh checkout, a fresh browser profile and no cached results: the runner does not read earlier findings except the candidate hash and the gate-file hashes it must compare.
+
+## Regression spec: published build (production deploy 6abd6d62...)
+The reference tree is `baseline/dist` (committed copy of the published build; `tools/t0/baseline.lock.json` records its identity). Nothing may be worse.
+1. Static half (local lane, `tools/accept/regress_static.py --baseline baseline/dist --candidate <zip>`): every published file present (content-hashed bundle names matched un-hashed); every published root `.html` route present; every published JSON file no shorter and with no key removed (first 50 elements per array, 6 levels); no published file shrunk by more than half; every `_headers` and `_redirects` rule of the published build still present. Files only the candidate has are listed as additions. Waivers: `tools/accept/regression_waivers.json` (read only here; a waiver needs an owner-approved reason, and an unwaived loss is a defect).
+2. Browser half (`tools/accept/checks/c3_regression.mjs`): both spellings of each route answer 200, per-route desktop and phone screenshot diffs, visible text and control inventories, data diffs.
+3. Owner-run, outside the repository: production probe `node tests/t0/prod-probe.mjs --base <live url> --train <train>` (HTTP only, read only).
+4. Virtual Walkthrough and Monuments sections must show no regression (CLAUDE.md standing constraint): they are inside the route and data comparison above; any difference there is a defect without exception.
+
+## Release zip spec (drag-and-drop for the owner; Claude publishes nothing)
+1. Build the train from source: `python tools/t0/build.py --train <train>` (heavy; not run in the memory-limited lane).
+2. Pack with the deterministic packer: `python tools/ship/pack_zip.py --train <train> --out deliver/<name>.zip` (production zip, no `--staging`). It writes site files at the zip root, sorted entries, one fixed timestamp, one compression level, checks the dist against its build manifest, Windows-safe names, tile-pyramid names, and writes `<out>.sha256` and `<out>.files.tsv`. Pack twice from clean checkouts; the two SHA-256 values must be equal (`--rebuilt-zip`).
+3. Audit: `python3 tools/accept/accept_checklist.py --candidate deliver/<name>.zip --baseline baseline/dist` (local) and `node tools/accept/copy_audit.mjs deliver/<name>.zip` (all byte classes: zip comment and names, html, JS string literals, JSON, source maps, `_headers`, manifest, og tags, PDF metadata, image EXIF/XMP). Copy rule: no mention of AI, Claude, Anthropic, an LLM, "generated", "agent" or "automated by" as how the site was built, in any shipped file or metadata; no owner-confirm markers; DEC-006 label not shown.
+4. Tutorial PDF: `python3 tools/accept/tutorial_pdf_check.py --out deliver/Battle-Theatre-Tutorial.pdf` (built twice, byte-identical; Info, XMP, raw bytes, page text, links and font names audited; all shown fonts embedded; `TUTORIAL.md` itself scanned). The text must still be read against the candidate's shipped UI (not automatable). The main site's own guide (`tools/guide/`) is covered by the byte-class copy audit.
+5. Eight consecutive CLEAN passes (above). Only then is the zip handed over, with its SHA-256, the pass log, and the list of what was not run (real devices, Safari, Firefox, human ear, historian review). Upload and publish are the owner's.
