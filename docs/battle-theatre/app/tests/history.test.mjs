@@ -27,8 +27,8 @@ const SCENARIOS = [
   { choices: { 'C-023': 'v1', 'C-021': 'range' }, optionText: { 'C-023': 'mid-afternoon', 'C-021': 'night of Jul 2 (W-D2, PHIF); Jul 3 (SS2)' } },
 ];
 
-test('contract: the real layer validates (units, arrivals, events, kit) in every scenario; 740 units, ids unique', () => {
-  assert.deepEqual(validateLayer(L), []); assert.equal(L.units.length, 740); assert.equal(ids.size, 740);   // DEC-RECON-ROSTER-1: 14 units merged from the group files (history/undrawn/roster-additions.json) on top of the 726 of the plan
+test('contract: the real layer validates (units, arrivals, events, kit) in every scenario; 739 units, ids unique', () => {
+  assert.deepEqual(validateLayer(L), []); assert.equal(L.units.length, 739); assert.equal(ids.size, 739);   // DEC-RECON-ROSTER-1: 13 units merged from the group files (history/undrawn/roster-additions.json) on top of the 726 of the plan
   assert.deepEqual(validateUnits(L.units), []);
   for (const sc of SCENARIOS) { const { arrivals, events } = L.both(sc); assert.deepEqual(validateArrivals(arrivals, ids), []); assert.deepEqual(validateEvents(events, ids), []); }
   for (const u of L.units) assert.deepEqual(validateKit(L.kit(u.id, 0)), [], u.id);
@@ -360,7 +360,7 @@ test('activities and departures exist only where a clause prints them: every bui
 });
 
 test('what is drawn: only units with a printed road of approach; every drawn unit has an entry, every other leaf says why not; counts add up', () => {
-  const c = L.counts; assert.equal(c.total, 740); assert.equal(c.moving + (c.edge_only || 0) + c.not_drawn + c.aggregate + c.not_on_field, 740); assert.ok(c.moving > 0 && c.not_drawn >= 4);   // round 18 (DEC-GROUND-EXTEND-1): the extended ground holds a place for every unit that stood at the edge only, so there is no edge_only status left (the key is absent); Table Rock Road now crosses the ground, Granite Schoolhouse Lane (wholly inside it) is the road that does not leave it;   // round 17 (DEC-RECON-ARRIVALS-2): 4 left (two headquarters, a person, an artillery group: no strength figure)
+  const c = L.counts; assert.equal(c.total, 739); assert.equal(c.moving + (c.edge_only || 0) + c.not_drawn + c.aggregate + c.not_on_field, 739); assert.ok(c.moving > 0 && c.not_drawn >= 4);   // round 18 (DEC-GROUND-EXTEND-1): the extended ground holds a place for every unit that stood at the edge only, so there is no edge_only status left (the key is absent); Table Rock Road now crosses the ground, Granite Schoolhouse Lane (wholly inside it) is the road that does not leave it;   // round 17 (DEC-RECON-ARRIVALS-2): 4 left (two headquarters, a person, an artillery group: no strength figure)
     // round 17: 45 (76 after round 16's reconstructions, 93 before Johnson's division was drawn): the Eleventh Corps' Third Division, Devin's and Gamble's brigades and the Third Corps' Second Division have roads (DEC-RECON-ARRIVALS-1)
   const { arrivals } = L.both({}), A = new Map(arrivals.map(a => [a.unit, a]));
   for (const u of L.units) {
@@ -373,7 +373,7 @@ test('what is drawn: only units with a printed road of approach; every drawn uni
 });
 
 test('world from units: one world unit per layer unit, one soldier per figure (no cap), undrawn units have none', () => {
-  const w = worldFromUnits(T, geo, L), G0 = L.units.filter(u => u.guns.status === 'drawn').reduce((a, u) => a + u.guns.count, 0); assert.equal(w.units.length, 740 + G0, 'one world unit per layer unit, then one per drawn gun piece (its detachment)');
+  const w = worldFromUnits(T, geo, L), G0 = L.units.filter(u => u.guns.status === 'drawn').reduce((a, u) => a + u.guns.count, 0); assert.equal(w.units.length, 739 + G0, 'one world unit per layer unit, then one per drawn gun piece (its detachment)');
   const want = L.units.reduce((a, u) => a + (u.drawn ? u.strength.drawn : 0), 0); assert.equal(w.count, want); assert.ok(want > 5000);
   L.units.forEach((u, i) => { assert.equal(w.units[i].count, u.drawn ? u.strength.drawn - (u.guns.status === 'drawn' ? 9 * u.guns.count : 0) : 0, u.id); assert.equal(w.unitF[i * 12 + 11], w.units[i].count); });
   for (let i = 0; i < w.count; i++) { const ui = w.sold[i * 4 + 3]; assert.ok(i >= w.units[ui].first && i < w.units[ui].first + w.units[ui].count); }
@@ -414,7 +414,7 @@ test('works and structures follow tools/bt/check_structures.py state_at: a pre-e
 });
 
 test('report: counts, lists and defects are computable and consistent with the layer', () => {
-  const r = report(raw); assert.equal(r.counts.total, 740); assert.equal(r.moving.length + r.edge_only.length, r.counts.drawn); assert.equal(r.units_without_position.length, r.counts.not_drawn);
+  const r = report(raw); assert.equal(r.counts.total, 739); assert.equal(r.moving.length + r.edge_only.length, r.counts.drawn); assert.equal(r.units_without_position.length, r.counts.not_drawn);
   const reasons = Object.values(r.unresolved_reasons).reduce((a, b) => a + b, 0); assert.ok(reasons <= r.counts.not_drawn && r.counts.not_drawn - reasons <= 10, 'every open-gap leaf has a stated reason except headquarters and staff entries');
   console.log(`# ${r.counts.moving} units placed, ${r.counts.edge_only} at the arrival edge only, ${r.counts.not_drawn} open gap, ${r.counts.aggregate} formations, ${r.counts.not_on_field} not on the field; ${r.figures_drawn} figures drawn; ${r.late_arrivals.length} late arrivals; ${r.place_candidates.unresolved.length + r.place_candidates.loose_unresolved.length} printed place names unresolved`);
 });

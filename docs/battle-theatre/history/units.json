@@ -3,7 +3,7 @@
  "meta": {
   "source_text": "BIBLE/plan-clean.txt (the text of the plan, PDF B.2.4 and B.3)",
   "counts": {
-   "units_total": 740,
+   "units_total": 739,
    "by_army_level": {
     "CS/army": 1,
     "CS/artillery_battalion": 16,
@@ -22,14 +22,14 @@
     "US/battalion": 1,
     "US/battery": 63,
     "US/brigade": 60,
-    "US/company": 4,
+    "US/company": 3,
     "US/corps": 9,
     "US/division": 22,
     "US/headquarters": 1,
     "US/person": 1,
     "US/regiment": 270
    },
-   "US_regiments_incl_battalions_and_companies": 275,
+   "US_regiments_incl_battalions_and_companies": 274,
    "US_batteries": 63,
    "CS_regiments": 195,
    "CS_infantry_cavalry_regiments_and_battalions": 205,
@@ -49,21 +49,21 @@
   "regimental_commanders": "not in the PDF (stripped from the fetched order of battle, B.3); none supplied from the PDF. Commanders and strengths that the verified table (kit/verified_oob.json, Official Records and state volumes) documents are in commanders_verified and strength_verified (oob_adoption below)",
   "oob_adoption": {
    "applied": true,
-   "table_sha256": "4509fdfd5370485e764eb31b7506b0857a660d0b1b3184dcdb7409010dffbd1f",
+   "table_sha256": "aebb8eaca929b874728dbaf1aa97de8c3719b756a2e910366521a58653c345cc",
    "counts": {
-    "commanders": 732,
+    "commanders": 731,
     "strength_adopted": 186,
     "strength_conflict": 36,
     "strength_bound_only": 6,
     "strength_no_eligible_figure": 11,
-    "strength_no_documented_range": 29,
+    "strength_no_documented_range": 28,
     "strength_adopted_inferred": 89,
     "strength_bound_only_inferred": 4,
-    "commanders_inferred_only": 116,
+    "commanders_inferred_only": 115,
     "strength_conflict_formation": 12,
     "strength_reconstructed": 293,
     "strength_aggregate_proxy": 3,
-    "strength_reconstruction_open": 23
+    "strength_reconstruction_open": 22
    },
    "selection": "eligible: the fighting strength (taken_into_action, present_for_duty, effective_total, estimate_in_report; never an aggregate, roll or derived figure, never officers_only alone) whose date overlaps 1-3 July 1863, or, with no count inside the battle, a return (present_for_duty, effective_total) dated 1 to 7 days before it; ranked bounds last, then kind in that order, then date (inside the battle: the earliest; else the nearest before), then men kind, never by key order; a bound (less than / not more than / over / at least) is carried as a bound and never adopted as a count (status bound_only: the share stays, clamped to the bound); an approximate figure (about / nearly) is adopted as not exact; muskets (enlisted_only, rank_and_file) are not the total, officers are added only from a documented officers_only figure of the same basis, date and report; a conflict set is never resolved here",
    "sources": {
@@ -8935,8 +8935,7 @@
     "us-2c-2d-harrow-19me",
     "us-2c-2d-harrow-15ma",
     "us-2c-2d-harrow-1mn",
-    "us-2c-2d-harrow-82ny",
-    "us-2c-2d-harrow-mnss-co"
+    "us-2c-2d-harrow-82ny"
    ],
    "own_gate": false,
    "commanders_verified": [
@@ -64402,76 +64401,6 @@
     ],
     "default": null,
     "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
-   }
-  },
-  {
-   "army": "US",
-   "level": "company",
-   "arm": "infantry",
-   "parent": "us-2c-2d-harrow",
-   "name_printed": "Minnesota Company L (sharpshooter detachment attached to the 1st Minnesota)",
-   "name": "Minnesota Company L (sharpshooter detachment attached to the 1st Minnesota)",
-   "commanders_printed": [],
-   "regs_printed": null,
-   "strength": null,
-   "status": "on_field",
-   "ledger_row": null,
-   "source": "UNDRAWN-ROSTER",
-   "flags": [
-    "roster_addition"
-   ],
-   "notes": [
-    "added by the roster merge (DEC-RECON-ROSTER-1) from U-us-2c-2d-3d-0001 of history/undrawn/us-2c-2d-3d.jsonl, tier inferred: The organization table prints, at the end of the list of Smyth's Second Brigade of Hays' division, the line \"Company Minnesota Sharpshooters attached\" (the OCR prints the company number as 3d); it names no regiment to which the company is attached.",
-    "source: OR Ser. I vol. 27 pt. 1, OR27-1-R009 Organization of the Army of the Potomac, Maj. Oen. George G. Meade, U. S. Army, commanding, at the battle of Gettyshwrg, July 1—3, 1863., p. 158",
-    "designation in the unit record: Company of Minnesota Sharpshooters attached to the 1st Minnesota",
-    "kit record US.MN_CO_L: the kit record US.MN_CO_L (Minnesota Company L (sharpshooter detachment attached to the 1st Minnesota), parent us-2c-2d-harrow) and the unit record U-us-2c-2d-3d-0001 of the group file say the same battery or regiment: the same printed name and the same parent"
-   ],
-   "id": "us-2c-2d-harrow-mnss-co",
-   "children": [],
-   "own_gate": false,
-   "commanders_verified": [
-    {
-     "order": 1,
-     "name": "W. F. Russell",
-     "rank": "Capt.",
-     "tier": "inferred",
-     "evidence_ids": [
-      "us-2c-2d3d:0329"
-     ]
-    },
-    {
-     "order": 2,
-     "name": "Berger",
-     "rank": "Captain",
-     "tier": "inferred",
-     "evidence_ids": [
-      "us-2c-2d3d:0330"
-     ]
-    }
-   ],
-   "strength_verified": {
-    "status": "no_documented_range",
-    "alternatives": [
-     {
-      "key": "estimate_in_report|officers_and_men",
-      "low": 31,
-      "high": 31,
-      "tier": "inferred",
-      "spans_dates": false,
-      "by_as_of": {
-       "1863-05-31": [
-        31,
-        31
-       ]
-      }
-     }
-    ],
-    "default": null,
-    "note": "the table holds no documented range for this unit; inferred ranges are carried as alternatives only"
-   },
-   "strength_reconstruction_open": {
-    "why": "no_peer_set",
-    "detail": "fewer than 3 peers of the same army, level and arm hold an adopted strength (sets tried: brigade 0, army 0, other_army 0)"
    }
   },
   {

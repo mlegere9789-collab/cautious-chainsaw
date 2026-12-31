@@ -197,21 +197,6 @@
    "arm": "cavalry",
    "status": "on_field",
    "basis": "the kit record US.CAV.PURNELL_A (Purnell Legion Co A, parent us-cav-2d-mcintosh) and the unit record U-us-cav-2d-3d-art-0002 of the group file say the same battery or regiment: the same printed name and the same parent"
-  },
-  {
-   "kit": "US.MN_CO_L",
-   "roster": "us-2c-2d-harrow-mnss-co",
-   "group": "us-2c-2d-3d",
-   "claims": [
-    "U-us-2c-2d-3d-0001"
-   ],
-   "kit_name": "Minnesota Company L (sharpshooter detachment attached to the 1st Minnesota)",
-   "roster_name": "Company of Minnesota Sharpshooters attached to the 1st Minnesota",
-   "parent": "us-2c-2d-harrow",
-   "level": "company",
-   "arm": "infantry",
-   "status": "on_field",
-   "basis": "the kit record US.MN_CO_L (Minnesota Company L (sharpshooter detachment attached to the 1st Minnesota), parent us-2c-2d-harrow) and the unit record U-us-2c-2d-3d-0001 of the group file say the same battery or regiment: the same printed name and the same parent"
   }
  ],
  "deferred": [
@@ -229,7 +214,7 @@
    "arm": "infantry",
    "status": "on_field",
    "basis": "the kit record CS.5ALBN (5th Alabama Battalion (Blackford's sharpshooters)) is the unit of the unit record U-cs-2c-rodes-resart-0014: Blackford's corps of sharpshooters of Rodes' division (R527); the roster's 5th Alabama Battalion of Archer's brigade is another unit",
-   "deferred": "app/data/infantry-fire-record.json (tools/bt/infantry_fire_extract.py; test infantry-fire-record) must list every infantry unit of the roster that is on the field as a window or a registered gap, and the record is the infantry-fire lane's generated data: a unit merged before it is rebuilt turns that test red; merge when the record is rebuilt (the unit has a report of its own, R527, for the window)"
+   "deferred": "app/data/infantry-fire-record.json (tools/bt/infantry_fire_extract.py; test infantry-fire-record) must list every infantry unit of the roster that is on the field (Blackford's sharpshooter battalion and the Minnesota company are such units) as a window or a registered gap, and the record is the infantry-fire lane's generated data: a unit merged before it is rebuilt turns that test red; merge when the record is rebuilt (Blackford's battalion has a report of its own, R527, for a window)"
   },
   {
    "kit": "CS.ART.1st_Md",
@@ -1222,6 +1207,22 @@
    "status": "on_field",
    "basis": "the kit record US.ART.9th_Mich (9th Mich., parent us-cav-art) and the unit record U-us-cav-2d-3d-art-0007 of the group file say the same battery or regiment: the same printed name and the same parent",
    "deferred": "app/data/reconstructions.json (app/tools/build-reconstructions.mjs, DEC-RECON-ARRIVALS-2) holds a road conflict (CF-ROAD-STUART-FLEE or CF-ROAD-CAV-ART) on the horse artillery formation as a leaf unit, and the loader refuses a conflict on a unit that has children; the road data is the arrivals lane's: merge when the conflict names the batteries"
+  },
+  {
+   "kit": "US.MN_CO_L",
+   "roster": "us-2c-2d-harrow-mnss-co",
+   "group": "us-2c-2d-3d",
+   "claims": [
+    "U-us-2c-2d-3d-0001"
+   ],
+   "kit_name": "Minnesota Company L (sharpshooter detachment attached to the 1st Minnesota)",
+   "roster_name": "Company of Minnesota Sharpshooters attached to the 1st Minnesota",
+   "parent": "us-2c-2d-harrow",
+   "level": "company",
+   "arm": "infantry",
+   "status": "on_field",
+   "basis": "the kit record US.MN_CO_L (Minnesota Company L (sharpshooter detachment attached to the 1st Minnesota), parent us-2c-2d-harrow) and the unit record U-us-2c-2d-3d-0001 of the group file say the same battery or regiment: the same printed name and the same parent",
+   "deferred": "app/data/infantry-fire-record.json (tools/bt/infantry_fire_extract.py; test infantry-fire-record) must list every infantry unit of the roster that is on the field (Blackford's sharpshooter battalion and the Minnesota company are such units) as a window or a registered gap, and the record is the infantry-fire lane's generated data: a unit merged before it is rebuilt turns that test red; merge when the record is rebuilt (Blackford's battalion has a report of its own, R527, for a window)"
   }
  ]
 }

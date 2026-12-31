@@ -9,7 +9,7 @@ Letters: **D** documented as built (its support was never re-read against the so
 |---|---|---|---|---|---|---|
 | roster | 54 | 762 | 0 | 0 | 0 | 816 |
 | commander | 46 | 290 | 0 | 0 | 480 | 816 |
-| strength | 0 | 21 | 547 | 0 | 248 | 816 |
+| strength | 0 | 21 | 546 | 0 | 249 | 816 |
 | casualties | 0 | 21 | 0 | 0 | 795 | 816 |
 | arms | 14 | 20 | 465 | 0 | 1 | 500 |
 | guns | 27 | 5 | 0 | 98 | 17 | 147 |
@@ -105,7 +105,7 @@ Army of the Potomac, II Corps: corps headquarters and the 1st Division (Caldwell
 
 Army of the Potomac, II Corps: 2nd Division (Gibbon and Harrow) and 3rd Division (Alexander Hays)
 
-36 units (36 in the roster, 0 kit records with no roster unit).
+36 units (35 in the roster, 1 kit records with no roster unit).
 
 | unit id | name | level | on field | roster | commander | strength | casualties | arms or guns | dress | kit record |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -144,7 +144,7 @@ Army of the Potomac, II Corps: 2nd Division (Gibbon and Harrow) and 3rd Division
 | `us-2c-3d-willard-111ny` | 111th NY | regiment | yes | I | E | P | E | P | I1P9E2 | - |
 | `us-2c-3d-willard-125ny` | 125th NY | regiment | yes | I | E | P | E | P | I1P9E2 | `US.125NY` |
 | `us-2c-3d-willard-126ny` | 126th NY | regiment | yes | I | E | P | E | P | I1P9E2 | - |
-| `us-2c-2d-harrow-mnss-co` | Minnesota Company L (sharpshooter detachment attached to the 1st Minnesota) | company | yes | I | E | P | E | I* | I2P9E1 | `US.MN_CO_L` |
+| `US.MN_CO_L` | Minnesota Company L (sharpshooter detachment attached to the 1st Minnesota) | company | not in the roster | I | E | E | E | I* | I2P9E1 | `US.MN_CO_L` |
 
 ## us-3c-1d
 

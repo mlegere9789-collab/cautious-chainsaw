@@ -33,7 +33,7 @@ Letters: **documented** = marked documented in the kit as built (its support was
 |---|---|---|---|---|---|---|
 | roster | 54 | 762 | 0 | 0 | 0 | 816 |
 | commander | 46 | 290 | 0 | 0 | 480 | 816 |
-| strength | 0 | 21 | 547 | 0 | 248 | 816 |
+| strength | 0 | 21 | 546 | 0 | 249 | 816 |
 | casualties | 0 | 21 | 0 | 0 | 795 | 816 |
 | arms | 14 | 20 | 465 | 0 | 1 | 500 |
 | guns | 27 | 5 | 0 | 98 | 17 | 147 |
@@ -49,7 +49,7 @@ Reading the table: the roster's commanders, strengths and casualties are the PDF
 |---|---|---|---|---|---|---|---|---|
 | `us-1c` | US | 43 (43 + 0) | 32 | 236 | 42 (399k) | 0 | 16 | Army of the Potomac, I Corps: corps headquarters and the infantry of the three divisions (Wadsworth, Robinson, Doubleday and Rowley) |
 | `us-2c-1d` | US | 25 (25 + 0) | 19 | 134 | 22 (169k) | 0 | 14 | Army of the Potomac, II Corps: corps headquarters and the 1st Division (Caldwell: Cross, Kelly, Zook, Brooke) |
-| `us-2c-2d3d` | US | 36 (36 + 0) | 28 | 200 | 35 (247k) | 0 | 14 | Army of the Potomac, II Corps: 2nd Division (Gibbon and Harrow) and 3rd Division (Alexander Hays) |
+| `us-2c-2d3d` | US | 36 (35 + 1) | 28 | 200 | 35 (247k) | 0 | 14 | Army of the Potomac, II Corps: 2nd Division (Gibbon and Harrow) and 3rd Division (Alexander Hays) |
 | `us-3c-1d` | US | 24 (24 + 0) | 19 | 134 | 25 (147k) | 0 | 14 | Army of the Potomac, III Corps: corps headquarters and the 1st Division (Birney and Ward: Graham, Ward, de Trobriand) |
 | `us-3c-2d` | US | 23 (23 + 0) | 19 | 130 | 24 (196k) | 0 | 14 | Army of the Potomac, III Corps: 2nd Division (Humphreys: Carr, Brewster, Burling) |
 | `us-5c` | US | 49 (49 + 0) | 36 | 262 | 34 (219k) | 0 | 14 | Army of the Potomac, V Corps: corps headquarters and the infantry of the three divisions (Barnes, Ayres, Crawford) |
@@ -73,7 +73,7 @@ Reading the table: the roster's commanders, strengths and casualties are the PDF
 | `cs-art-2c` | CS | 25 (6 + 19) | 24 | 157 | 12 (106k) | 0 | 13 | Army of Northern Virginia, Second Corps artillery: the battalions of Jones, Andrews (Latimer) and Carter and the corps reserve (Dance, Nelson) |
 | `cs-art-3c` | CS | 19 (6 + 13) | 18 | 115 | 9 (94k) | 0 | 11 | Army of Northern Virginia, Third Corps artillery: the battalions of Lane (Cutts), Garnett and Poague and the corps reserve (McIntosh, Pegram) |
 | `cs-cav` | CS | 48 (42 + 6) | 38 | 250 | 24 (323k) | 0 | 8 | Army of Northern Virginia, Stuart's cavalry division (Hampton, Fitz Lee, W. H. F. Lee under Chambliss, Jenkins, Jones, Robertson), Imboden's command and the horse artillery |
-| **total** | | **825 (740 + 85)** | **657** | **4568** | | | | |
+| **total** | | **825 (739 + 86)** | **657** | **4568** | | | | |
 <!-- END GENERATED groups -->
 
 How the groups were formed. By formation: a corps or a division for infantry (one corps where it is small), the seven corps artillery brigades together, the Artillery Reserve with the two horse artillery brigades, each Confederate corps' artillery battalions together, the Union cavalry corps and Stuart's cavalry division; `army-hq` holds both army headquarters with their guards, escorts, engineers, signal and support troops, the nine army and arm defaults, and the kit records no formation claims. A unit belongs to exactly one group (the generator asserts it), so no fact has two writers. Kit batteries and cavalry regiments the roster does not break out are listed under their battalion or brigade; a few kit records the roster lacks or mislabels (`US.MN_CO_L`, `US.5NY_INF`, `CS.5ALBN`, `CS.SCSSBN`) are placed where the record says they belong, with the question stated in the unit's `kit[].note`. The workflow caps the pass at 26 groups; none of the 825 units is left out. Reading volume ranges from 35k characters of reports (Pickett's division, for which the record holds two reports) to about 400k. Every Union group also reads, for its own formations only, the abstracts and field returns of `OR27-1-R008` pp. 151-155 and the lists of officers killed and mortally wounded of `OR27-1-R013` pp. 188-192; every Confederate group the abstract `OR27-2-R425` pp. 291-293. Those tables are listed in each group's `reading_list.tables`, with the rule that a row belongs to the group that owns the unit.

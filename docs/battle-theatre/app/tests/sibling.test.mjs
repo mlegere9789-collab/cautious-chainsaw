@@ -72,7 +72,8 @@ test('what stays open and why: the disagreement block, claims that name a road t
   // no open unit with a single-label day position and a road-free line of command is left without a reason; every open code is a known one
   const known = new Set([...SIBLING_CODES.map(c => c[0]), 'road_outside_ground', 'road_not_resolvable', 'route_not_a_road', 'reports_disagree', 'no_figure', 'own_route_formation', 'road_conflict_no_place']); for (const [id, v] of open) { assert.ok(known.has(v.code), `${id}: ${v.code}`); assert.ok(v.why && v.why.length > 20, id); }
   for (const id of ['us-aop-hq', 'us-hancock-acting', 'cs-anv-hq', 'cs-1c-art']) assert.equal(code(id), 'no_figure');
-  assert.equal(L.counts.not_drawn, A5.openLeaves - 74); assert.equal(L.counts.drawn, L5.counts.drawn + 74); assert.equal(L.counts.total, 740);
+  assert.equal(L.counts.not_drawn, A5.openLeaves - 74); assert.equal(L.counts.drawn, L5.counts.drawn + 74); assert.equal(L.counts.total, 739);   // DEC-RECON-ROSTER-1: 726 + 13 units merged into the roster
+  //
 });
 
 test('the rule is mechanical: changing a class, a sibling or a road changes the outcome as the rule says (the engine re-run on altered inputs)', () => {
@@ -193,8 +194,8 @@ test('the generated audit and notes are current and say the counts: APPROACH-AUD
   assert.equal(Object.values(v.reasons).reduce((a, b) => a + b.leaves, 0), A.openLeaves); assert.equal(v.open_leaves, L.units.filter(u => !u.children.length && u.render.status === 'not_drawn').length);
   const md = fs.readFileSync(path.join(BT, OUT_MD), 'utf8'); for (const id of md.match(/AP-\d\d/g)) assert.ok(L.placement.ap.some(a => a.id === id), `${id} exists`);
   for (const re of [/\| units drawn \| 374 \| 430 \| \+56 \|/, /430 are drawn \(59\.2%\)/, /a MODELLED road taken from the sibling formations of the corps \(DEC-015\)\| plausible-procedural \| 56 \| 7\.7%/.source.replace('\\|', '|')]) { /* the exact wording is checked below */ }
-  assert.ok(md.includes('| units drawn | 418 | 492 | +74 |')); assert.ok(md.includes('492 are drawn (66.5%)')); assert.ok(md.includes('| plausible-procedural | 75 | 10.1% | 15.2% |'));   // DEC-RECON-ROSTER-1: 416 / 490 / 67.5 % / 10.3 % / 15.3 % before 14 units were merged into the roster (2 of them drawn);   // round 18 (DEC-GROUND-EXTEND-1): 414 / 487 / 67.1 % / 10.2 % before the 32d Massachusetts and the extended ground; round 17: 384 / 457 / 62.9 % / 16.2 % before the second-read rows (+32 units drawn by a road of their own)
-  const notes = fs.readFileSync(path.join(BT, 'app/HISTORY-LAYER-NOTES.md'), 'utf8'); assert.ok(notes.includes('## Roads of approach (history layer v6: modelled roads taken from the sibling formations of the corps)')); assert.ok(notes.includes('| units drawn | 418 | 492 | +74 |')); assert.ok(notes.includes('8. **Modelled roads of approach** (DEC-015'));
+  assert.ok(md.includes('| units drawn | 417 | 491 | +74 |')); assert.ok(md.includes('491 are drawn (66.4%)')); assert.ok(md.includes('| plausible-procedural | 75 | 10.1% | 15.3% |'));   // DEC-RECON-ROSTER-1: 416 / 490 / 67.5 % / 10.3 % / 15.3 % before 13 units were merged into the roster (1 of them drawn);   // round 18 (DEC-GROUND-EXTEND-1): 414 / 487 / 67.1 % / 10.2 % before the 32d Massachusetts and the extended ground; round 17: 384 / 457 / 62.9 % / 16.2 % before the second-read rows (+32 units drawn by a road of their own)
+  const notes = fs.readFileSync(path.join(BT, 'app/HISTORY-LAYER-NOTES.md'), 'utf8'); assert.ok(notes.includes('## Roads of approach (history layer v6: modelled roads taken from the sibling formations of the corps)')); assert.ok(notes.includes('| units drawn | 417 | 491 | +74 |')); assert.ok(notes.includes('8. **Modelled roads of approach** (DEC-015'));
   assert.ok(notes.includes(`Units with a resolved entry: ${L.counts.drawn} (${L.counts.moving} placed, ${L.counts.edge_only} edge only).`));
 });
 
