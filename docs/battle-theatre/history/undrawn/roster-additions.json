@@ -1,6 +1,6 @@
 {
  "_doc": "Units of the Official Records organization tables that the roster lacked, merged into the order-of-battle tree by tools/bt/build_arrivals.py (DEC-RECON-ROSTER-1). Written by tools/bt/roster_merge.py from history/undrawn/kit-links.json and the unit records of the group files; never edited by hand. name and name_printed are the name the kit evidence plan holds for the record (the evidence lines and the gap searches were judged under it); the designation that the unit record of the group file gives is in the notes of the unit. status: never_main_field and never_on_field units are not drawn. tier: the tier of the unit record (documented, inferred) or plausible-procedural for a placeholder (RECONSTRUCTED, not documented).",
- "count": 84,
+ "count": 94,
  "units": [
   {
    "id": "cs-1c-hood-henry-branchnc",
@@ -2265,6 +2265,34 @@
    ]
   },
   {
+   "id": "cs-2c-escort-randolph",
+   "army": "CS",
+   "level": "company",
+   "arm": "cavalry",
+   "parent": "cs-2c",
+   "name_printed": "Randolph's Company Virginia Cavalry (escort, Second Corps)",
+   "name": "Randolph's Company Virginia Cavalry (escort, Second Corps)",
+   "commanders_printed": [],
+   "status": "on_field",
+   "source": "UNDRAWN-ROSTER",
+   "flags": [
+    "roster_addition",
+    "reconstructed_roster_row"
+   ],
+   "notes": [
+    "added by the roster merge (DEC-RECON-ROSTER-2) from U-cs-2c-early-0001 of history/undrawn/cs-2c-early.jsonl, tier documented: The organization table prints Randolph's Company Virginia Cavalry, Capt. William F. Randolph, as the \"Escort\" of the Second Army Corps, before the division of Early.",
+    "source: OR Ser. I vol. 27 pt. 2, OR27-2-R424 Organization of the Army of Northern Virginia at the battle of (xetti/sburg, July 1-3.*, p. 285",
+    "designation in the unit record: Randolph's Company Virginia Cavalry (escort, Second Corps)",
+    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
+   ],
+   "tier": "documented",
+   "kit": [],
+   "group": "cs-2c-early",
+   "claims": [
+    "U-cs-2c-early-0001"
+   ]
+  },
+  {
    "id": "cs-cav-jenkins-jacksonbattery",
    "army": "CS",
    "level": "battery",
@@ -2290,6 +2318,34 @@
    "group": "cs-cav-hq",
    "claims": [
     "U-cs-cav-hq-0007"
+   ]
+  },
+  {
+   "id": "us-11c-hq-1incav-i-k",
+   "army": "US",
+   "level": "company",
+   "arm": "cavalry",
+   "parent": "us-11c",
+   "name_printed": "1st Indiana Cavalry, Companies I and K (XI Corps headquarters)",
+   "name": "1st Indiana Cavalry, Companies I and K (XI Corps headquarters)",
+   "commanders_printed": [],
+   "status": "on_field",
+   "source": "UNDRAWN-ROSTER",
+   "flags": [
+    "roster_addition",
+    "reconstructed_roster_row"
+   ],
+   "notes": [
+    "added by the roster merge (DEC-RECON-ROSTER-2) from U-us-11c-0001 of history/undrawn/us-11c.jsonl, tier documented: The organization table prints the 1st Indiana Cavalry (the OCR prints Cavaby), Companies I and K, Capt. Abram Sharra, under \"General Headquarters\" of the Eleventh Army Corps.",
+    "source: OR Ser. I vol. 27 pt. 1, OR27-1-R009 Organization of the Army of the Potomac, Maj. Oen. George G. Meade, U. S. Army, commanding, at the battle of Gettyshwrg, July 1—3, 1863., p. 164",
+    "designation in the unit record: 1st Indiana Cavalry, Companies I and K (XI Corps headquarters)",
+    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
+   ],
+   "tier": "documented",
+   "kit": [],
+   "group": "us-11c",
+   "claims": [
+    "U-us-11c-0001"
    ]
   },
   {
@@ -2349,6 +2405,62 @@
    ]
   },
   {
+   "id": "us-1c-hq-1mecav-l",
+   "army": "US",
+   "level": "company",
+   "arm": "cavalry",
+   "parent": "us-1c",
+   "name_printed": "1st Maine Cavalry, Company L (I Corps headquarters)",
+   "name": "1st Maine Cavalry, Company L (I Corps headquarters)",
+   "commanders_printed": [],
+   "status": "on_field",
+   "source": "UNDRAWN-ROSTER",
+   "flags": [
+    "roster_addition",
+    "reconstructed_roster_row"
+   ],
+   "notes": [
+    "added by the roster merge (DEC-RECON-ROSTER-2) from U-us-1c-1d-art-0105 of history/undrawn/us-1c-1d-art.jsonl, tier documented: The organization table of the Army of the Potomac lists, under the general headquarters of the First Army Corps, the 1st Maine Cavalry, Company L, Capt. Constantine Taylor.",
+    "source: OR Ser. I vol. 27 pt. 1, OR27-1-R009 Organization of the Army of the Potomac, Maj. Gen. George G. Meade, commanding, at the battle of Gettysburg, July 1-3, 1863, p. 155",
+    "designation in the unit record: 1st Maine Cavalry, Company L (I Corps headquarters)",
+    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
+   ],
+   "tier": "documented",
+   "kit": [],
+   "group": "us-1c-1d-art",
+   "claims": [
+    "U-us-1c-1d-art-0105"
+   ]
+  },
+  {
+   "id": "us-2c-hq-6nycav-d-k",
+   "army": "US",
+   "level": "company",
+   "arm": "cavalry",
+   "parent": "us-2c",
+   "name_printed": "6th New York Cavalry, Companies D and K (II Corps headquarters)",
+   "name": "6th New York Cavalry, Companies D and K (II Corps headquarters)",
+   "commanders_printed": [],
+   "status": "on_field",
+   "source": "UNDRAWN-ROSTER",
+   "flags": [
+    "roster_addition",
+    "reconstructed_roster_row"
+   ],
+   "notes": [
+    "added by the roster merge (DEC-RECON-ROSTER-2) from U-us-2c-1d-art-0001 of history/undrawn/us-2c-1d-art.jsonl, tier documented: The organization table of the Army of the Potomac lists, under the general headquarters of the Second Army Corps, the 6th New York Cavalry, Companies D and K, Capt. Riley Johnson.",
+    "source: OR Ser. I vol. 27 pt. 1, OR27-1-R009 Organization of the Army of the Potomac, Maj. Gen. George G. Meade, commanding, at the battle of Gettysburg, July 1-3, 1863, p. 157",
+    "designation in the unit record: 6th New York Cavalry, Companies D and K (II Corps headquarters)",
+    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
+   ],
+   "tier": "documented",
+   "kit": [],
+   "group": "us-2c-1d-art",
+   "claims": [
+    "U-us-2c-1d-art-0001"
+   ]
+  },
+  {
    "id": "us-5c-hq-12ny-d-e",
    "army": "US",
    "level": "company",
@@ -2374,6 +2486,90 @@
    "group": "us-5c",
    "claims": [
     "U-us-5c-0001"
+   ]
+  },
+  {
+   "id": "us-5c-hq-17pacav-d-h",
+   "army": "US",
+   "level": "company",
+   "arm": "cavalry",
+   "parent": "us-5c",
+   "name_printed": "17th Pennsylvania Cavalry, Companies D and H (V Corps headquarters)",
+   "name": "17th Pennsylvania Cavalry, Companies D and H (V Corps headquarters)",
+   "commanders_printed": [],
+   "status": "on_field",
+   "source": "UNDRAWN-ROSTER",
+   "flags": [
+    "roster_addition",
+    "reconstructed_roster_row"
+   ],
+   "notes": [
+    "added by the roster merge (DEC-RECON-ROSTER-2) from U-us-5c-0002 of history/undrawn/us-5c.jsonl, tier documented: The organization table prints the 17th Pennsylvania Cavalry, Companies D and H, Capt. William Thompson, under \"General Headquarters\" of the Fifth Army Corps.",
+    "source: OR Ser. I vol. 27 pt. 1, OR27-1-R009 Organization of the Army of the Potomac, Maj. Oen. George G. Meade, U. S. Army, commanding, at the battle of Gettyshwrg, July 1—3, 1863., p. 161",
+    "designation in the unit record: 17th Pennsylvania Cavalry, Companies D and H (V Corps headquarters)",
+    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
+   ],
+   "tier": "documented",
+   "kit": [],
+   "group": "us-5c",
+   "claims": [
+    "U-us-5c-0002"
+   ]
+  },
+  {
+   "id": "us-aop-hq-6pacav-e-i",
+   "army": "US",
+   "level": "company",
+   "arm": "cavalry",
+   "parent": "us-aop-hq-provost",
+   "name_printed": "6th Pennsylvania Cavalry, Companies E and I (Provost Marshal General)",
+   "name": "6th Pennsylvania Cavalry, Companies E and I (Provost Marshal General)",
+   "commanders_printed": [],
+   "status": "on_field",
+   "source": "UNDRAWN-ROSTER",
+   "flags": [
+    "roster_addition",
+    "reconstructed_roster_row"
+   ],
+   "notes": [
+    "added by the roster merge (DEC-RECON-ROSTER-2) from U-us-hq-artres-0087 of history/undrawn/us-hq-artres.jsonl, tier documented: The table prints Companies E and I of the 6th Pennsylvania Cavalry (Capt. James Starr) in the command of the Provost-Marshal-General.",
+    "source: OR Ser. I vol. 27 pt. 1, OR27-1-R009 Organization of the Army of the Potomac (official table), p. 155",
+    "designation in the unit record: 6th Pennsylvania Cavalry, Companies E and I (Provost Marshal General)",
+    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
+   ],
+   "tier": "documented",
+   "kit": [],
+   "group": "us-hq-artres",
+   "claims": [
+    "U-us-hq-artres-0087"
+   ]
+  },
+  {
+   "id": "us-aop-hq-oneida-cav",
+   "army": "US",
+   "level": "company",
+   "arm": "cavalry",
+   "parent": "us-aop-hq",
+   "name_printed": "Oneida (New York) Cavalry (guards and orderlies)",
+   "name": "Oneida (New York) Cavalry (guards and orderlies)",
+   "commanders_printed": [],
+   "status": "on_field",
+   "source": "UNDRAWN-ROSTER",
+   "flags": [
+    "roster_addition",
+    "reconstructed_roster_row"
+   ],
+   "notes": [
+    "added by the roster merge (DEC-RECON-ROSTER-2) from U-us-hq-artres-0090 of history/undrawn/us-hq-artres.jsonl, tier documented: The table prints the Oneida (New York) Cavalry (Capt. Daniel P. Mann) under the heading Guards and Orderlies at general headquarters.",
+    "source: OR Ser. I vol. 27 pt. 1, OR27-1-R009 Organization of the Army of the Potomac (official table), p. 155",
+    "designation in the unit record: Oneida (New York) Cavalry (guards and orderlies)",
+    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
+   ],
+   "tier": "documented",
+   "kit": [],
+   "group": "us-hq-artres",
+   "claims": [
+    "U-us-hq-artres-0090"
    ]
   },
   {
@@ -2405,6 +2601,34 @@
    ]
   },
   {
+   "id": "us-aop-hq-regular-cav-det",
+   "army": "US",
+   "level": "company",
+   "arm": "cavalry",
+   "parent": "us-aop-hq-provost",
+   "name_printed": "Regular cavalry detachments (Provost Marshal General)",
+   "name": "Regular cavalry detachments (Provost Marshal General)",
+   "commanders_printed": [],
+   "status": "on_field",
+   "source": "UNDRAWN-ROSTER",
+   "flags": [
+    "roster_addition",
+    "reconstructed_roster_row"
+   ],
+   "notes": [
+    "added by the roster merge (DEC-RECON-ROSTER-2) from U-us-hq-artres-0088 of history/undrawn/us-hq-artres.jsonl, tier documented: The table prints detachments of regular cavalry from four regiments in the command of the Provost-Marshal-General (the OCR prints the first number as let).",
+    "source: OR Ser. I vol. 27 pt. 1, OR27-1-R009 Organization of the Army of the Potomac (official table), p. 155",
+    "designation in the unit record: Regular cavalry detachments (Provost Marshal General)",
+    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
+   ],
+   "tier": "documented",
+   "kit": [],
+   "group": "us-hq-artres",
+   "claims": [
+    "U-us-hq-artres-0088"
+   ]
+  },
+  {
    "id": "us-aop-hq-signal",
    "army": "US",
    "level": "company",
@@ -2430,6 +2654,62 @@
    "group": "us-hq-artres",
    "claims": [
     "U-us-hq-artres-0089"
+   ]
+  },
+  {
+   "id": "us-cav-2d-hq-1oh-a",
+   "army": "US",
+   "level": "company",
+   "arm": "cavalry",
+   "parent": "us-cav-2d",
+   "name_printed": "1st Ohio Cavalry, Company A (headquarters guard, Second Cavalry Division)",
+   "name": "1st Ohio Cavalry, Company A (headquarters guard, Second Cavalry Division)",
+   "commanders_printed": [],
+   "status": "on_field",
+   "source": "UNDRAWN-ROSTER",
+   "flags": [
+    "roster_addition",
+    "reconstructed_roster_row"
+   ],
+   "notes": [
+    "added by the roster merge (DEC-RECON-ROSTER-2) from U-us-cav-2d-3d-art-0001 of history/undrawn/us-cav-2d-3d-art.jsonl, tier documented: The organization table prints the 1st Ohio, Company A, Capt. Noah Jones, as the \"Headquarters Guard\" of the Second Cavalry Division, before the First Brigade.",
+    "source: OR Ser. I vol. 27 pt. 1, OR27-1-R009 Organization of the Army of the Potomac, Maj. Oen. George G. Meade, U. S. Army, commanding, at the battle of Gettyshwrg, July 1—3, 1863., p. 166",
+    "designation in the unit record: 1st Ohio Cavalry, Company A (headquarters guard, Second Cavalry Division)",
+    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
+   ],
+   "tier": "documented",
+   "kit": [],
+   "group": "us-cav-2d-3d-art",
+   "claims": [
+    "U-us-cav-2d-3d-art-0001"
+   ]
+  },
+  {
+   "id": "us-cav-3d-hq-1oh-c",
+   "army": "US",
+   "level": "company",
+   "arm": "cavalry",
+   "parent": "us-cav-3d",
+   "name_printed": "1st Ohio Cavalry, Company C (headquarters guard, Third Cavalry Division)",
+   "name": "1st Ohio Cavalry, Company C (headquarters guard, Third Cavalry Division)",
+   "commanders_printed": [],
+   "status": "on_field",
+   "source": "UNDRAWN-ROSTER",
+   "flags": [
+    "roster_addition",
+    "reconstructed_roster_row"
+   ],
+   "notes": [
+    "added by the roster merge (DEC-RECON-ROSTER-2) from U-us-cav-2d-3d-art-0006 of history/undrawn/us-cav-2d-3d-art.jsonl, tier documented: The organization table prints the 1st Ohio, Company C, Capt. Samuel N. Stanford, as the \"Headquarters Guard\" of the Third Cavalry Division, before the First and Second Brigades.",
+    "source: OR Ser. I vol. 27 pt. 1, OR27-1-R009 Organization of the Army of the Potomac, Maj. Oen. George G. Meade, U. S. Army, commanding, at the battle of Gettyshwrg, July 1—3, 1863., p. 167",
+    "designation in the unit record: 1st Ohio Cavalry, Company C (headquarters guard, Third Cavalry Division)",
+    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
+   ],
+   "tier": "documented",
+   "kit": [],
+   "group": "us-cav-2d-3d-art",
+   "claims": [
+    "U-us-cav-2d-3d-art-0006"
    ]
   }
  ]

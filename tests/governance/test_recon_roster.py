@@ -189,7 +189,7 @@ def test_a_kit_that_is_kept_as_a_stray_is_not_rekeyed():
 
 def test_held_back_added_units_are_confirmed_by_a_unit_record_with_a_reason_and_not_in_the_tree():
     d = ADDED_DEFERRED
-    assert len(d) == 24 and all(x['deferred'] and len(x['deferred']) > 60 and x['roster'] not in UNITS for x in d)      # 13 cavalry companies (no kit card: Q20), 3 + 4 batteries under Cutts' and Poague's battalions (stand-in windows), the 2 Richmond Howitzers (joint unit), the 4th New Jersey (no place), the section of 3d Pennsylvania Heavy Artillery H (inventory)
+    assert len(d) == 14 and all(x['deferred'] and len(x['deferred']) > 60 and x['roster'] not in UNITS for x in d)      # 13 cavalry companies (no kit card: Q20), 3 + 4 batteries under Cutts' and Poague's battalions (stand-in windows), the 2 Richmond Howitzers (joint unit), the 4th New Jersey (no place), the section of 3d Pennsylvania Heavy Artillery H (inventory)      # DEC-RECON-Q20-1: 14 (24 before): 10 of the 13 cavalry companies are merged with a marked reconstruction card; the 3 that stand only at the edge of the ground are held back (EG-RECON-Q20-15), with 3 + 4 batteries under Cutts' and Poague's battalions, the 2 Richmond Howitzers, the 4th New Jersey's 3 companies (its place) and the section of Battery H
     rows = {}
     for x in d:
         rows.setdefault(x['group'], {r['claim_id']: r for r in map(json.loads, open(os.path.join(UND, x['group'] + '.jsonl'), encoding='utf-8'))})
@@ -198,7 +198,7 @@ def test_held_back_added_units_are_confirmed_by_a_unit_record_with_a_reason_and_
 
 
 def test_added_units_have_their_group_record_and_stand_in_the_tree_with_the_marked_row():
-    assert len(ADDED) == 6
+    assert len(ADDED) == 16      # DEC-RECON-Q20-1: 16 (6 before): ten cavalry companies of headquarters escorts and guards are merged, each with a marked reconstruction card (EG-RECON-Q20-1 to -10)
     for a in ADDED:
         u = UNITS[a['roster']]
         assert u['parent'] == a['parent'] and 'reconstructed_roster_row' in u['flags'] and u['source'] == 'UNDRAWN-ROSTER', a['roster']

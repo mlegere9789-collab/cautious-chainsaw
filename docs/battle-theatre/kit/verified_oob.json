@@ -10,7 +10,7 @@
   "strength_by_as_of": "by_as_of: each as_of of the lines of one kind with its own low, high and number of lines (undated lines under \"undated\"); spans_dates is true when there is more than one"
  },
  "inputs": {
-  "groups_json_sha256_16": "e1fa9e6e0b66a870",
+  "groups_json_sha256_16": "4195fb51b5a9ea72",
   "evidence_files": {
    "us-1c": "88e68fcbb3e09037",
    "us-2c-1d": "36000e34b6cf746d",
@@ -41,14 +41,14 @@
   }
  },
  "totals": {
-  "units": 831,
+  "units": 841,
   "evidence_lines_used": 6625,
   "rejected_lines": 35,
   "entries": 3,
   "shared_entries": 11,
   "verified": 191,
   "partly": 631,
-  "unverified": 9
+  "unverified": 19
  },
  "entries": [
   {
@@ -58870,6 +58870,43 @@
     }
    ]
   },
+  "us-1c-hq-1mecav-l": {
+   "name": "1st Maine Cavalry, Company L (I Corps headquarters)",
+   "army": "US",
+   "level": "company",
+   "arm": "cavalry",
+   "parent": "us-1c",
+   "group": "us-1c",
+   "in_roster": true,
+   "kit_ids": [
+    "US.CAV.RECON_1ME_L"
+   ],
+   "required": [
+    "roster",
+    "commander",
+    "strength",
+    "casualties",
+    "arms",
+    "horses",
+    "dress"
+   ],
+   "fields": {
+    "roster": "unverified",
+    "commander": "unverified",
+    "strength": "unverified",
+    "casualties": "unverified",
+    "arms": "unverified",
+    "horses": "unverified",
+    "dress": "unverified"
+   },
+   "status": "unverified",
+   "reconstruction": {
+    "id": "EG-RECON-ROSTER-6",
+    "rule": "RQ-ROSTER-ROW",
+    "tier": "inferred",
+    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-us-1c-1d-art-0105 of the group file us-1c-1d-art (tier documented, an Official Records quote); no evidence line of the kit pass names it, so no commander, strength, arms or dress is verified for it, and its row of this table says so (register EG-RECON-ROSTER-6)"
+   }
+  },
   "us-2c": {
    "name": "II Corps",
    "army": "US",
@@ -74971,6 +75008,43 @@
      "to": "1863-07-01"
     }
    ]
+  },
+  "us-2c-hq-6nycav-d-k": {
+   "name": "6th New York Cavalry, Companies D and K (II Corps headquarters)",
+   "army": "US",
+   "level": "company",
+   "arm": "cavalry",
+   "parent": "us-2c",
+   "group": "us-2c-1d",
+   "in_roster": true,
+   "kit_ids": [
+    "US.CAV.RECON_6NY_DK"
+   ],
+   "required": [
+    "roster",
+    "commander",
+    "strength",
+    "casualties",
+    "arms",
+    "horses",
+    "dress"
+   ],
+   "fields": {
+    "roster": "unverified",
+    "commander": "unverified",
+    "strength": "unverified",
+    "casualties": "unverified",
+    "arms": "unverified",
+    "horses": "unverified",
+    "dress": "unverified"
+   },
+   "status": "unverified",
+   "reconstruction": {
+    "id": "EG-RECON-ROSTER-6",
+    "rule": "RQ-ROSTER-ROW",
+    "tier": "inferred",
+    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-us-2c-1d-art-0001 of the group file us-2c-1d-art (tier documented, an Official Records quote); no evidence line of the kit pass names it, so no commander, strength, arms or dress is verified for it, and its row of this table says so (register EG-RECON-ROSTER-6)"
+   }
   },
   "us-2c-2d": {
    "name": "2nd Div Gibbon/Harrow",
@@ -192988,6 +193062,43 @@
     "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-us-5c-0001 of the group file us-5c (tier documented, an Official Records quote); no evidence line of the kit pass names it, so no commander, strength, arms or dress is verified for it, and its row of this table says so (register EG-RECON-ROSTER-6)"
    }
   },
+  "us-5c-hq-17pacav-d-h": {
+   "name": "17th Pennsylvania Cavalry, Companies D and H (V Corps headquarters)",
+   "army": "US",
+   "level": "company",
+   "arm": "cavalry",
+   "parent": "us-5c",
+   "group": "us-5c",
+   "in_roster": true,
+   "kit_ids": [
+    "US.CAV.RECON_17PA_DH"
+   ],
+   "required": [
+    "roster",
+    "commander",
+    "strength",
+    "casualties",
+    "arms",
+    "horses",
+    "dress"
+   ],
+   "fields": {
+    "roster": "unverified",
+    "commander": "unverified",
+    "strength": "unverified",
+    "casualties": "unverified",
+    "arms": "unverified",
+    "horses": "unverified",
+    "dress": "unverified"
+   },
+   "status": "unverified",
+   "reconstruction": {
+    "id": "EG-RECON-ROSTER-6",
+    "rule": "RQ-ROSTER-ROW",
+    "tier": "inferred",
+    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-us-5c-0002 of the group file us-5c (tier documented, an Official Records quote); no evidence line of the kit pass names it, so no commander, strength, arms or dress is verified for it, and its row of this table says so (register EG-RECON-ROSTER-6)"
+   }
+  },
   "us-6c": {
    "name": "VI Corps",
    "army": "US",
@@ -232134,6 +232245,43 @@
      "field": "strength"
     }
    ]
+  },
+  "us-11c-hq-1incav-i-k": {
+   "name": "1st Indiana Cavalry, Companies I and K (XI Corps headquarters)",
+   "army": "US",
+   "level": "company",
+   "arm": "cavalry",
+   "parent": "us-11c",
+   "group": "us-11c",
+   "in_roster": true,
+   "kit_ids": [
+    "US.CAV.RECON_1IN_IK"
+   ],
+   "required": [
+    "roster",
+    "commander",
+    "strength",
+    "casualties",
+    "arms",
+    "horses",
+    "dress"
+   ],
+   "fields": {
+    "roster": "unverified",
+    "commander": "unverified",
+    "strength": "unverified",
+    "casualties": "unverified",
+    "arms": "unverified",
+    "horses": "unverified",
+    "dress": "unverified"
+   },
+   "status": "unverified",
+   "reconstruction": {
+    "id": "EG-RECON-ROSTER-6",
+    "rule": "RQ-ROSTER-ROW",
+    "tier": "inferred",
+    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-us-11c-0001 of the group file us-11c (tier documented, an Official Records quote); no evidence line of the kit pass names it, so no commander, strength, arms or dress is verified for it, and its row of this table says so (register EG-RECON-ROSTER-6)"
+   }
   },
   "us-11c-hq-8ny-co": {
    "name": "8th New York Infantry, one company (XI Corps headquarters)",
@@ -313711,6 +313859,43 @@
     }
    ]
   },
+  "us-cav-2d-hq-1oh-a": {
+   "name": "1st Ohio Cavalry, Company A (headquarters guard, Second Cavalry Division)",
+   "army": "US",
+   "level": "company",
+   "arm": "cavalry",
+   "parent": "us-cav-2d",
+   "group": "us-cav",
+   "in_roster": true,
+   "kit_ids": [
+    "US.CAV.RECON_1OH_A"
+   ],
+   "required": [
+    "roster",
+    "commander",
+    "strength",
+    "casualties",
+    "arms",
+    "horses",
+    "dress"
+   ],
+   "fields": {
+    "roster": "unverified",
+    "commander": "unverified",
+    "strength": "unverified",
+    "casualties": "unverified",
+    "arms": "unverified",
+    "horses": "unverified",
+    "dress": "unverified"
+   },
+   "status": "unverified",
+   "reconstruction": {
+    "id": "EG-RECON-ROSTER-6",
+    "rule": "RQ-ROSTER-ROW",
+    "tier": "inferred",
+    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-us-cav-2d-3d-art-0001 of the group file us-cav-2d-3d-art (tier documented, an Official Records quote); no evidence line of the kit pass names it, so no commander, strength, arms or dress is verified for it, and its row of this table says so (register EG-RECON-ROSTER-6)"
+   }
+  },
   "us-cav-2d-mcintosh-purnell-a": {
    "name": "Purnell Legion Co A",
    "army": "US",
@@ -314081,6 +314266,43 @@
      "field": "horses"
     }
    ]
+  },
+  "us-cav-3d-hq-1oh-c": {
+   "name": "1st Ohio Cavalry, Company C (headquarters guard, Third Cavalry Division)",
+   "army": "US",
+   "level": "company",
+   "arm": "cavalry",
+   "parent": "us-cav-3d",
+   "group": "us-cav",
+   "in_roster": true,
+   "kit_ids": [
+    "US.CAV.RECON_1OH_C"
+   ],
+   "required": [
+    "roster",
+    "commander",
+    "strength",
+    "casualties",
+    "arms",
+    "horses",
+    "dress"
+   ],
+   "fields": {
+    "roster": "unverified",
+    "commander": "unverified",
+    "strength": "unverified",
+    "casualties": "unverified",
+    "arms": "unverified",
+    "horses": "unverified",
+    "dress": "unverified"
+   },
+   "status": "unverified",
+   "reconstruction": {
+    "id": "EG-RECON-ROSTER-6",
+    "rule": "RQ-ROSTER-ROW",
+    "tier": "inferred",
+    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-us-cav-2d-3d-art-0006 of the group file us-cav-2d-3d-art (tier documented, an Official Records quote); no evidence line of the kit pass names it, so no commander, strength, arms or dress is verified for it, and its row of this table says so (register EG-RECON-ROSTER-6)"
+   }
   },
   "US.CAV.3WV": {
    "name": "3rd West Virginia Cavalry (Cos A, C)",
@@ -314853,6 +315075,43 @@
     ]
    }
   },
+  "us-aop-hq-oneida-cav": {
+   "name": "Oneida (New York) Cavalry (guards and orderlies)",
+   "army": "US",
+   "level": "company",
+   "arm": "cavalry",
+   "parent": "us-aop-hq",
+   "group": "army-hq",
+   "in_roster": true,
+   "kit_ids": [
+    "US.CAV.RECON_ONEIDA"
+   ],
+   "required": [
+    "roster",
+    "commander",
+    "strength",
+    "casualties",
+    "arms",
+    "horses",
+    "dress"
+   ],
+   "fields": {
+    "roster": "unverified",
+    "commander": "unverified",
+    "strength": "unverified",
+    "casualties": "unverified",
+    "arms": "unverified",
+    "horses": "unverified",
+    "dress": "unverified"
+   },
+   "status": "unverified",
+   "reconstruction": {
+    "id": "EG-RECON-ROSTER-6",
+    "rule": "RQ-ROSTER-ROW",
+    "tier": "inferred",
+    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-us-hq-artres-0090 of the group file us-hq-artres (tier documented, an Official Records quote); no evidence line of the kit pass names it, so no commander, strength, arms or dress is verified for it, and its row of this table says so (register EG-RECON-ROSTER-6)"
+   }
+  },
   "us-aop-hq-provost": {
    "name": "Command of the Provost-Marshal-General (Brig. Gen. Marsena R. Patrick)",
    "army": "US",
@@ -314913,6 +315172,80 @@
     "rule": "RQ-ROSTER-ROW",
     "tier": "inferred",
     "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-us-hq-artres-0089 of the group file us-hq-artres (tier documented, an Official Records quote); no evidence line of the kit pass names it, so no commander, strength, arms or dress is verified for it, and its row of this table says so (register EG-RECON-ROSTER-6)"
+   }
+  },
+  "us-aop-hq-6pacav-e-i": {
+   "name": "6th Pennsylvania Cavalry, Companies E and I (Provost Marshal General)",
+   "army": "US",
+   "level": "company",
+   "arm": "cavalry",
+   "parent": "us-aop-hq-provost",
+   "group": "army-hq",
+   "in_roster": true,
+   "kit_ids": [
+    "US.CAV.RECON_6PA_EI"
+   ],
+   "required": [
+    "roster",
+    "commander",
+    "strength",
+    "casualties",
+    "arms",
+    "horses",
+    "dress"
+   ],
+   "fields": {
+    "roster": "unverified",
+    "commander": "unverified",
+    "strength": "unverified",
+    "casualties": "unverified",
+    "arms": "unverified",
+    "horses": "unverified",
+    "dress": "unverified"
+   },
+   "status": "unverified",
+   "reconstruction": {
+    "id": "EG-RECON-ROSTER-6",
+    "rule": "RQ-ROSTER-ROW",
+    "tier": "inferred",
+    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-us-hq-artres-0087 of the group file us-hq-artres (tier documented, an Official Records quote); no evidence line of the kit pass names it, so no commander, strength, arms or dress is verified for it, and its row of this table says so (register EG-RECON-ROSTER-6)"
+   }
+  },
+  "us-aop-hq-regular-cav-det": {
+   "name": "Regular cavalry detachments (Provost Marshal General)",
+   "army": "US",
+   "level": "company",
+   "arm": "cavalry",
+   "parent": "us-aop-hq-provost",
+   "group": "army-hq",
+   "in_roster": true,
+   "kit_ids": [
+    "US.CAV.RECON_REGDET"
+   ],
+   "required": [
+    "roster",
+    "commander",
+    "strength",
+    "casualties",
+    "arms",
+    "horses",
+    "dress"
+   ],
+   "fields": {
+    "roster": "unverified",
+    "commander": "unverified",
+    "strength": "unverified",
+    "casualties": "unverified",
+    "arms": "unverified",
+    "horses": "unverified",
+    "dress": "unverified"
+   },
+   "status": "unverified",
+   "reconstruction": {
+    "id": "EG-RECON-ROSTER-6",
+    "rule": "RQ-ROSTER-ROW",
+    "tier": "inferred",
+    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-us-hq-artres-0088 of the group file us-hq-artres (tier documented, an Official Records quote); no evidence line of the kit pass names it, so no commander, strength, arms or dress is verified for it, and its row of this table says so (register EG-RECON-ROSTER-6)"
    }
   },
   "US.SUP.AMBULANCE": {
@@ -376399,6 +376732,43 @@
      "rank_printed": "Col."
     }
    ]
+  },
+  "cs-2c-escort-randolph": {
+   "name": "Randolph's Company Virginia Cavalry (escort, Second Corps)",
+   "army": "CS",
+   "level": "company",
+   "arm": "cavalry",
+   "parent": "cs-2c",
+   "group": "cs-early",
+   "in_roster": true,
+   "kit_ids": [
+    "US.CAV.RECON_RANDOLPH"
+   ],
+   "required": [
+    "roster",
+    "commander",
+    "strength",
+    "casualties",
+    "arms",
+    "horses",
+    "dress"
+   ],
+   "fields": {
+    "roster": "unverified",
+    "commander": "unverified",
+    "strength": "unverified",
+    "casualties": "unverified",
+    "arms": "unverified",
+    "horses": "unverified",
+    "dress": "unverified"
+   },
+   "status": "unverified",
+   "reconstruction": {
+    "id": "EG-RECON-ROSTER-6",
+    "rule": "RQ-ROSTER-ROW",
+    "tier": "inferred",
+    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-cs-2c-early-0001 of the group file cs-2c-early (tier documented, an Official Records quote); no evidence line of the kit pass names it, so no commander, strength, arms or dress is verified for it, and its row of this table says so (register EG-RECON-ROSTER-6)"
+   }
   },
   "cs-2c-johnson": {
    "name": "Johnson",

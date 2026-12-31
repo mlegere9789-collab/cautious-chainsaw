@@ -1,0 +1,21 @@
+# EG-RECON-Q20-11: Officer and trumpeter figures of the cavalry units; the officer figure has the explicit no-long-arm item; the Confederate cavalry draw a captured Federal bridle, sabre and bugle
+
+| Field | Content |
+|---|---|
+| ID | EG-RECON-Q20-11 |
+| Requirement IDs | R04, R16 |
+| Category | evidence missing (rank structure of a cavalry unit) |
+| Description | Every figure of a cavalry unit was rank private (PDF B.5: company officers "not sourced"); gate Q20.3 asks for a trooper, an officer and a trumpeter among the figures, a saddle and a bridle among the accoutrements and a carbine, a sabre and a revolver among the arms, and counts a `weapon` item on every figure. Seven Confederate units had a saddle but no bridle and no sabre (EG-CAV-09). |
+| Why literal 100% is not possible or blocked | No cavalry regulation, tactics or equipment manual is held (EG-CAV-09, searched by name in tmp/library, tmp/digits2, tmp/kit-plan on 2026-12-30 and by pattern in OR27 parts 1 to 3 on 2026-11-24): the number of company officers, of trumpeters and the Confederate bridle, sabre and instrument have no held source. |
+| Evidence searched | EG-CAV-09 search log (2026-11-24) and its note of 2026-12-30; OR27-1-R336 Pleasonton pp. 909 and 912 prints carbines, pistols and sabers taken from the Confederate cavalry (a lead, not a kit source). No new search was run for this entry. |
+| Autonomous substitute applied | (1) ONE OFFICER FIGURE per cavalry unit, the unit's commander as the kit card prints him (rank word of `commander_printed`: Col, Lt Col, Maj give field officer, Capt captain; the card of the Regular detachments prints none: lieutenant, marked); a card with no printed rank gets none (nothing invented). No company officers are drawn (their number is not held). (2) ONE TRUMPETER figure (role trumpeter) carrying a bugle, plausible-procedural (captured for a Confederate unit: the Union default's instrument). (3) THE OFFICER-VS-Q20.3 WEAPON CONFLICT: the manifest rule gives an officer no long arm (manifest.mjs, bit-identical to the reference) while Q20.3 counts a weapon item on every figure. The route chosen changes no record and invents no weapon: the officer's `weapon` field is the explicit item weapon_none_officer_no_long_arm (tier inferred, owner rule:no long arm, the weapon-field counterpart of bayonet_none_not_applicable), added in app/src/history/figures.mjs after the port's own result and accepted by the B.6.12 validator for the officer figure of a cavalry unit only; the renderer draws no long arm for it. A sergeant is NOT drawn as the officer (the gate's `rank != private` would pass on one without the item being an officer). (4) CONFEDERATE FURNITURE: default.confederate.cavalry gains the captured Federal bridle (bridle_union_cav, share some) and the captured Federal M1860 light cavalry sabre (m1860_light_cav_saber, share some), each plausible-procedural, flagged, captured, RECONSTRUCTED, not documented. |
+| Strongest evidence-based reconstruction | Accepted as a delegated reversible decision (DEC-RECON-Q20-1). The figures are placed in the front rank beside the colour guard (the layer's choice, not a record). Number of buglers, of officers beyond the commander, the share of Confederate troopers with a bridle or sabre are open (the weights are tuning parameters). |
+| Confidence tier | plausible-procedural |
+| Competing values | the number of trumpeters per regiment; whether a Confederate trooper carried a sabre (OR27-1-R336 prints sabres taken from the Confederate cavalry) |
+| Product marking | Manifest flags RECONSTRUCTED_not_documented:officer_figure_is_the_printed_commander(EG-CAV-09) and RECONSTRUCTED_not_documented:trumpeter_figure(EG-CAV-09); kit entries say RECONSTRUCTED, not documented. |
+| Visual and audio impact | Two figures of every cavalry unit change rank and equipment; Confederate cavalry troopers draw a bridle or sabre in a share of the figures. |
+| Review status | internal review only (DEC-006: no public review label) |
+| Owner decision requested | none (work continues); the owner may veto a reconstruction or supply a text that replaces it |
+| Agent recommendation | Keep the marks until a manual or return gives the number of officers and trumpeters and the Confederate furniture. |
+| Status | open |
+| Owner decision and date | (filled only from the Decision Log) |

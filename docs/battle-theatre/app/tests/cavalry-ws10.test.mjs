@@ -44,7 +44,10 @@ test('roles: D men afoot, every fourth of them holds the horses, the rest of the
 test('shares: a printed half is 0.5; a squadron of a six-company regiment is a third; all but a squadron of ten companies is 0.8; no fraction printed means null (no unit is drawn dismounted on it)', () => {
   assert.equal(C.dismountShare(C.dismountRecord('us-cav-1d-gamble-8ny')), 0.5); assert.ok(Math.abs(C.dismountShare(C.dismountRecord('us-cav-1d-devin-6ny')) - 1 / 3) < 1e-12);
   assert.ok(Math.abs(C.dismountShare(C.dismountRecord('us-cav-3d-custer-7mi')) - 0.8) < 1e-12);
-  for (const id of ['us-cav-1d-devin-9ny', 'us-cav-3d-custer-6mi', 'us-cav-3d-farnsworth-1vt']) assert.equal(C.dismountShare(C.dismountRecord(id)), null, id);
+  // DEC-RECON-Q20-1: the three open gaps are marked reconstructions now (EG-CAV-04): 9th NY 1 ("the rest of his available force"), 6th Michigan 2 squadrons of 10 peer companies = 0.4, 1st Vermont 4 companies of 10 = 0.4; before, all three were null
+  assert.equal(C.dismountShare(C.dismountRecord('us-cav-1d-devin-9ny')), 1); assert.ok(Math.abs(C.dismountShare(C.dismountRecord('us-cav-3d-custer-6mi')) - 0.4) < 1e-12); assert.ok(Math.abs(C.dismountShare(C.dismountRecord('us-cav-3d-farnsworth-1vt')) - 0.4) < 1e-12);
+  for (const id of ['us-cav-1d-devin-9ny', 'us-cav-3d-custer-6mi', 'us-cav-3d-farnsworth-1vt']) assert.equal(C.dismountRecord(id).share_tier, 'plausible-procedural', id);
+  assert.equal(C.dismountShare({ id: 'NEG', share: null, share_tier: 'open gap' }), null);       // negative control: a record with no fraction and no rule is still an open gap
   assert.equal(C.dismountRecord('us-cav-1d-merritt-6us'), null); assert.equal(C.dismountShare(C.dismountRecord('cs-cav-jenkins-34vabn')), 1);
 });
 
@@ -104,9 +107,10 @@ test('arrival is a march: no cavalry unit stands on the field before its earlies
   for (let i = 0; i < L.units.length; i++) if (L.units[i].arm === 'cavalry' && world.units[i].count) { const sg = D.get(i).segs; assert.ok(sg.length && sg[0].dm === 0 && sg[0].kind !== 'dismount', L.units[i].id); }
 });
 
-test('the data file equals its generator, carries every number with a tier, and lists 53 drawn and 12 undrawn cavalry units (DEC-RECON-ROSTER-1: 52 and 3 before; round 17, DEC-RECON-ARRIVALS-2: 21 and 34 before the Stuart, Third Division, Merritt-place and cavalry-artillery roads; the undrawn ones are the layer\'s open gap, not narrowed here)', async () => {
+test('the data file equals its generator, carries every number with a tier, and lists 56 drawn and 19 undrawn cavalry units (DEC-RECON-ROSTER-1: 52 and 3 before; round 17, DEC-RECON-ARRIVALS-2: 21 and 34 before the Stuart, Third Division, Merritt-place and cavalry-artillery roads; the undrawn ones are the layer\'s open gap, not narrowed here)', async () => {
   const d = await build(), f = JSON.parse(fs.readFileSync(path.join(BT, 'app/data/cavalry-horses.json'), 'utf8')); assert.deepEqual(JSON.parse(JSON.stringify(d)), f);
-  assert.equal(Object.keys(f.units).length, 53); assert.equal(f.undrawn_cavalry_units.length, 12);   // DEC-RECON-ROSTER-1: +1 drawn (Purnell's Company A), +9 undrawn (the regiments of the commands of Robertson, W. E. Jones and Imboden, status never_main_field)
+  assert.equal(Object.keys(f.units).length, 56); assert.equal(f.undrawn_cavalry_units.length, 19);       // DEC-RECON-Q20-1: +3 drawn and +7 undrawn, ten cavalry companies of headquarters escorts and guards (53 and 12 before)
+     // DEC-RECON-ROSTER-1: +1 drawn (Purnell's Company A), +9 undrawn (the regiments of the commands of Robertson, W. E. Jones and Imboden, status never_main_field)
   for (const u of Object.values(f.units)) { assert.equal(u.tier, 'plausible-procedural'); assert.equal(u.horses.point, u.riders); }
   assert.equal(f.units[ID].dismount.counts.holders, 98);      // round 17: 95 on the file as committed at 6217ec12, which the strengths lane's figures (394 riders for the 3rd Pennsylvania, not 380) had made stale; the file is regenerated (node app/tools/build-cavalry-horses.mjs)
 });

@@ -1,16 +1,16 @@
 {
 "_doc": "The B.6.12 validator run over every figure the shell draws. export_digest ties it to the shell figures (a changed unit, figure count, kit unit or manifest changes the digest and the test fails until this is re-run).",
-"export_digest": "54ba214b745703881304ca3f",
+"export_digest": "9b24fd6a4576cf032f61914b",
 "seed": 1863,
 "totals": {
-"figures": 167433,
+"figures": 168121,
 "fail": 0,
-"flag": 3481,
-"units": 598,
+"flag": 3468,
+"units": 602,
 "flag_codes": {
 "DISPUTED_FLAGGED": 1400,
-"FLAG_BADGE_UNRESOLVED": 1460,
-"FLAG_KEPI_PRIVATE_PURCHASE": 621
+"FLAG_BADGE_UNRESOLVED": 1449,
+"FLAG_KEPI_PRIVATE_PURCHASE": 619
 }
 },
 "units": {
@@ -994,9 +994,9 @@
 "kit_unit": "CS.CAV.35VABN",
 "date": "1863-07-01",
 "fail": 0,
-"flag": 19,
+"flag": 18,
 "flags": {
-"FLAG_KEPI_PRIVATE_PURCHASE": 19
+"FLAG_KEPI_PRIVATE_PURCHASE": 18
 },
 "digest_match": true,
 "disputed": false,
@@ -1707,7 +1707,7 @@
 "kit_presence_agrees": null
 },
 "cs-2c-rodes-blackford": {
-"figures": 247,
+"figures": 244,
 "kit_unit": "CS.5ALBN",
 "date": "1863-07-01",
 "fail": 0,
@@ -3086,9 +3086,9 @@
 "kit_unit": "CS.CAV.1VA",
 "date": "1863-07-02",
 "fail": 0,
-"flag": 31,
+"flag": 30,
 "flags": {
-"FLAG_KEPI_PRIVATE_PURCHASE": 31
+"FLAG_KEPI_PRIVATE_PURCHASE": 30
 },
 "digest_match": true,
 "disputed": false,
@@ -3399,6 +3399,19 @@
 "shell_gate_not_earlier_than_checker": true,
 "kit_presence_agrees": null
 },
+"cs-cav-jenkins-jacksonbattery": {
+"figures": 114,
+"kit_unit": "DEFAULT.confederate.artillery",
+"date": "1863-07-02",
+"fail": 0,
+"flag": 0,
+"flags": {},
+"digest_match": true,
+"disputed": false,
+"control_before_arrival_refused": true,
+"shell_gate_not_earlier_than_checker": true,
+"kit_presence_agrees": null
+},
 "us-11c-1d-ames-107oh": {
 "figures": 480,
 "kit_unit": "DEFAULT.union.infantry",
@@ -3493,13 +3506,13 @@
 "kit_presence_agrees": true
 },
 "us-11c-1d-gilsa-68ny": {
-"figures": 287,
+"figures": 278,
 "kit_unit": "US.68NY",
 "date": "1863-07-01",
 "fail": 0,
-"flag": 73,
+"flag": 71,
 "flags": {
-"FLAG_BADGE_UNRESOLVED": 73
+"FLAG_BADGE_UNRESOLVED": 71
 },
 "digest_match": true,
 "disputed": false,
@@ -3702,13 +3715,13 @@
 "kit_presence_agrees": null
 },
 "us-11c-3d-schimmelfennig-45ny": {
-"figures": 287,
+"figures": 278,
 "kit_unit": "US.45NY",
 "date": "1863-07-01",
 "fail": 0,
-"flag": 75,
+"flag": 72,
 "flags": {
-"FLAG_BADGE_UNRESOLVED": 75
+"FLAG_BADGE_UNRESOLVED": 72
 },
 "digest_match": true,
 "disputed": false,
@@ -4434,7 +4447,7 @@
 "kit_presence_agrees": null
 },
 "us-1c-2d-baxter-88pa": {
-"figures": 300,
+"figures": 295,
 "kit_unit": "DEFAULT.union.infantry",
 "date": "1863-07-01",
 "fail": 0,
@@ -4447,7 +4460,7 @@
 "kit_presence_agrees": null
 },
 "us-1c-2d-baxter-90pa": {
-"figures": 308,
+"figures": 295,
 "kit_unit": "DEFAULT.union.infantry",
 "date": "1863-07-01",
 "fail": 0,
@@ -4538,7 +4551,7 @@
 "kit_presence_agrees": null
 },
 "us-1c-3d-biddle-121pa": {
-"figures": 308,
+"figures": 295,
 "kit_unit": "DEFAULT.union.infantry",
 "date": "1863-07-01",
 "fail": 0,
@@ -4551,7 +4564,7 @@
 "kit_presence_agrees": null
 },
 "us-1c-3d-biddle-142pa": {
-"figures": 308,
+"figures": 295,
 "kit_unit": "DEFAULT.union.infantry",
 "date": "1863-07-01",
 "fail": 0,
@@ -4564,7 +4577,7 @@
 "kit_presence_agrees": null
 },
 "us-1c-3d-biddle-151pa": {
-"figures": 308,
+"figures": 295,
 "kit_unit": "DEFAULT.union.infantry",
 "date": "1863-07-01",
 "fail": 0,
@@ -4577,7 +4590,7 @@
 "kit_presence_agrees": null
 },
 "us-1c-3d-biddle-80ny": {
-"figures": 308,
+"figures": 295,
 "kit_unit": "DEFAULT.union.infantry",
 "date": "1863-07-01",
 "fail": 0,
@@ -4655,7 +4668,7 @@
 "kit_presence_agrees": true
 },
 "us-1c-3d-stone-150pa": {
-"figures": 308,
+"figures": 295,
 "kit_unit": "US.150PA",
 "date": "1863-07-01",
 "fail": 0,
@@ -4745,8 +4758,21 @@
 "shell_gate_not_earlier_than_checker": true,
 "kit_presence_agrees": null
 },
+"us-1c-hq-1mecav-l": {
+"figures": 295,
+"kit_unit": "US.CAV.RECON_1ME_L",
+"date": "1863-07-01",
+"fail": 0,
+"flag": 0,
+"flags": {},
+"digest_match": true,
+"disputed": false,
+"control_before_arrival_refused": true,
+"shell_gate_not_earlier_than_checker": true,
+"kit_presence_agrees": null
+},
 "us-2c-1d-brooke-145pa": {
-"figures": 220,
+"figures": 216,
 "kit_unit": "DEFAULT.union.infantry",
 "date": "1863-07-02",
 "fail": 0,
@@ -4798,7 +4824,7 @@
 "kit_presence_agrees": null
 },
 "us-2c-1d-brooke-64ny": {
-"figures": 220,
+"figures": 216,
 "kit_unit": "DEFAULT.union.infantry",
 "date": "1863-07-02",
 "fail": 0,
@@ -4811,7 +4837,7 @@
 "kit_presence_agrees": null
 },
 "us-2c-1d-cross-148pa": {
-"figures": 220,
+"figures": 216,
 "kit_unit": "DEFAULT.union.infantry",
 "date": "1863-07-02",
 "fail": 0,
@@ -4824,7 +4850,7 @@
 "kit_presence_agrees": null
 },
 "us-2c-1d-cross-5nh": {
-"figures": 220,
+"figures": 216,
 "kit_unit": "DEFAULT.union.infantry",
 "date": "1863-07-02",
 "fail": 0,
@@ -4837,7 +4863,7 @@
 "kit_presence_agrees": null
 },
 "us-2c-1d-cross-61ny": {
-"figures": 220,
+"figures": 216,
 "kit_unit": "DEFAULT.union.infantry",
 "date": "1863-07-02",
 "fail": 0,
@@ -4863,7 +4889,7 @@
 "kit_presence_agrees": null
 },
 "us-2c-1d-kelly-116pa": {
-"figures": 220,
+"figures": 216,
 "kit_unit": "US.116PA",
 "date": "1863-07-02",
 "fail": 0,
@@ -4889,7 +4915,7 @@
 "kit_presence_agrees": true
 },
 "us-2c-1d-kelly-63ny": {
-"figures": 220,
+"figures": 216,
 "kit_unit": "US.63NY",
 "date": "1863-07-02",
 "fail": 0,
@@ -4928,7 +4954,7 @@
 "kit_presence_agrees": true
 },
 "us-2c-1d-zook-140pa": {
-"figures": 220,
+"figures": 216,
 "kit_unit": "DEFAULT.union.infantry",
 "date": "1863-07-02",
 "fail": 0,
@@ -4980,13 +5006,13 @@
 "kit_presence_agrees": null
 },
 "us-2c-2d-1comass": {
-"figures": 220,
+"figures": 216,
 "kit_unit": "US.1MASSSS",
 "date": "1863-07-02",
 "fail": 0,
-"flag": 57,
+"flag": 56,
 "flags": {
-"FLAG_BADGE_UNRESOLVED": 57
+"FLAG_BADGE_UNRESOLVED": 56
 },
 "digest_match": true,
 "disputed": false,
@@ -5073,7 +5099,7 @@
 "kit_presence_agrees": null
 },
 "us-2c-2d-harrow-19me": {
-"figures": 220,
+"figures": 216,
 "kit_unit": "US.19ME",
 "date": "1863-07-02",
 "fail": 0,
@@ -5086,7 +5112,7 @@
 "kit_presence_agrees": true
 },
 "us-2c-2d-harrow-1mn": {
-"figures": 220,
+"figures": 216,
 "kit_unit": "US.1MN",
 "date": "1863-07-02",
 "fail": 0,
@@ -5099,7 +5125,7 @@
 "kit_presence_agrees": true
 },
 "us-2c-2d-harrow-82ny": {
-"figures": 220,
+"figures": 216,
 "kit_unit": "DEFAULT.union.infantry",
 "date": "1863-07-02",
 "fail": 0,
@@ -5112,7 +5138,7 @@
 "kit_presence_agrees": null
 },
 "us-2c-2d-harrow-mnss-co": {
-"figures": 220,
+"figures": 216,
 "kit_unit": "US.MN_CO_L",
 "date": "1863-07-02",
 "fail": 0,
@@ -5242,7 +5268,7 @@
 "kit_presence_agrees": null
 },
 "us-2c-3d-smyth-10nybn": {
-"figures": 220,
+"figures": 216,
 "kit_unit": "DEFAULT.union.infantry",
 "date": "1863-07-02",
 "fail": 0,
@@ -5294,7 +5320,7 @@
 "kit_presence_agrees": null
 },
 "us-2c-3d-willard-111ny": {
-"figures": 220,
+"figures": 216,
 "kit_unit": "DEFAULT.union.infantry",
 "date": "1863-07-02",
 "fail": 0,
@@ -5400,6 +5426,19 @@
 "us-2c-art-4usa": {
 "figures": 114,
 "kit_unit": "US.ART.4th_US_A",
+"date": "1863-07-02",
+"fail": 0,
+"flag": 0,
+"flags": {},
+"digest_match": true,
+"disputed": false,
+"control_before_arrival_refused": true,
+"shell_gate_not_earlier_than_checker": true,
+"kit_presence_agrees": null
+},
+"us-2c-hq-6nycav-d-k": {
+"figures": 216,
+"kit_unit": "US.CAV.RECON_6NY_DK",
 "date": "1863-07-02",
 "fail": 0,
 "flag": 0,
@@ -5974,7 +6013,7 @@
 "kit_presence_agrees": null
 },
 "us-5c-1d-sweitzer-4mi": {
-"figures": 266,
+"figures": 260,
 "kit_unit": "DEFAULT.union.infantry",
 "date": "1863-07-02",
 "fail": 0,
@@ -6026,7 +6065,7 @@
 "kit_presence_agrees": null
 },
 "us-5c-1d-tilton-18ma": {
-"figures": 266,
+"figures": 260,
 "kit_unit": "DEFAULT.union.infantry",
 "date": "1863-07-02",
 "fail": 0,
@@ -6052,7 +6091,7 @@
 "kit_presence_agrees": null
 },
 "us-5c-1d-tilton-22ma": {
-"figures": 266,
+"figures": 260,
 "kit_unit": "DEFAULT.union.infantry",
 "date": "1863-07-02",
 "fail": 0,
@@ -6065,13 +6104,13 @@
 "kit_presence_agrees": null
 },
 "us-5c-1d-vincent-16mi": {
-"figures": 266,
+"figures": 260,
 "kit_unit": "US.16MI",
 "date": "1863-07-02",
 "fail": 0,
-"flag": 60,
+"flag": 56,
 "flags": {
-"FLAG_BADGE_UNRESOLVED": 60
+"FLAG_BADGE_UNRESOLVED": 56
 },
 "digest_match": true,
 "disputed": false,
@@ -6080,13 +6119,13 @@
 "kit_presence_agrees": true
 },
 "us-5c-1d-vincent-20me": {
-"figures": 266,
+"figures": 260,
 "kit_unit": "US.20ME",
 "date": "1863-07-02",
 "fail": 0,
-"flag": 76,
+"flag": 75,
 "flags": {
-"FLAG_BADGE_UNRESOLVED": 76
+"FLAG_BADGE_UNRESOLVED": 75
 },
 "digest_match": true,
 "disputed": false,
@@ -7592,6 +7631,19 @@
 "shell_gate_not_earlier_than_checker": true,
 "kit_presence_agrees": null
 },
+"us-cav-2d-hq-1oh-a": {
+"figures": 287,
+"kit_unit": "US.CAV.RECON_1OH_A",
+"date": "1863-07-02",
+"fail": 0,
+"flag": 0,
+"flags": {},
+"digest_match": true,
+"disputed": false,
+"control_before_arrival_refused": true,
+"shell_gate_not_earlier_than_checker": true,
+"kit_presence_agrees": null
+},
 "us-cav-2d-mcintosh-1ma": {
 "figures": 411,
 "kit_unit": "US.CAV.1MA",
@@ -7619,7 +7671,7 @@
 "kit_presence_agrees": null
 },
 "us-cav-2d-mcintosh-1nj": {
-"figures": 302,
+"figures": 287,
 "kit_unit": "US.CAV.1NJ",
 "date": "1863-07-02",
 "fail": 0,
@@ -7658,7 +7710,7 @@
 "kit_presence_agrees": null
 },
 "us-cav-2d-mcintosh-purnell-a": {
-"figures": 302,
+"figures": 287,
 "kit_unit": "US.CAV.PURNELL_A",
 "date": "1863-07-02",
 "fail": 0,

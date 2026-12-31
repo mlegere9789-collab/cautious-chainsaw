@@ -265,3 +265,30 @@ unit("US.125NY", "125th New York Infantry", "union", hierarchy_printed="not give
 unit("CS.26NC", "26th North Carolina Infantry", "confederate", hierarchy_printed="not given in B.6 (named only in the B.6.10 'not found' row)", group="weapon_table_only", inherits="default.confederate.infantry",
      opens=["OPEN-GAPROW-UNITS"], weapon_assignment_ids=["UA-GAP-CS"], parse_status="partial", state="NC",
      printed={"documented": "B.6.10 'not found' row: 26th NC", "open": "arm; dress", "default": "default Confederate infantry", "tier": "gap"})
+
+# ---------------------------------------------------------------------------------------------------------------
+# DEC-RECON-Q20-1 (register EG-RECON-Q20-1 to -10): 10 of the 13 cavalry companies (the other three, the 1st New Jersey Co L, the 1st Pennsylvania Co H and Price's regiment, stand only at the edge of the ground and are held back, EG-RECON-Q20-15) and detachments of headquarters escorts and guards that the Official Records organization tables print (the roster unit records of history/undrawn, each
+# with its quote, page and offset) and that no held text reads the arms, horses or dress of (ten of them are merged). Each gets a MARKED RECONSTRUCTION CARD so that it is judged like every cavalry unit: tier plausible-procedural, "RECONSTRUCTED, not documented",
+# no source key; its figures draw the army's cavalry default (flagged gap EG-CAV-11), and the detached companies of the 6th New York and 17th Pennsylvania take their regiment's printed arms record (a company is armed like its
+# regiment: inferred, not read for the company). THE COMMANDER IS PRINTED by the table for nine of the ten (the name and rank are those of the unit record's statement; `commander_claim` names the record); only the
+# "Regular cavalry detachments" (four regiments, no commander printed) carries `commander_rank_reconstructed` (an officer commands a detachment: drawn as one lieutenant, the lowest commissioned rank, no name).
+RECON_COMPANY_CARDS = [
+    # (kit id, roster id, name, army, parent text, printed cos, ua of the parent regiment or None, commander printed (rank and surname, as the unit record's statement prints them) or None, unit record claim, reconstructed rank or None)
+    ("US.CAV.RECON_RANDOLPH", "cs-2c-escort-randolph", "Randolph's Company Virginia Cavalry (escort, Second Corps)", "confederate", "Second Corps headquarters (escort)", "1 company", None, "Capt Randolph", "U-cs-2c-early-0001", None),
+    ("US.CAV.RECON_1IN_IK", "us-11c-hq-1incav-i-k", "1st Indiana Cavalry, Companies I and K (XI Corps headquarters)", U, "XI Corps headquarters", "Cos I, K", None, "Capt Sharra", "U-us-11c-0001", None),
+    ("US.CAV.RECON_1ME_L", "us-1c-hq-1mecav-l", "1st Maine Cavalry, Company L (I Corps headquarters)", U, "I Corps headquarters", "Co L", None, "Capt Taylor", "U-us-1c-1d-art-0105", None),
+    ("US.CAV.RECON_6NY_DK", "us-2c-hq-6nycav-d-k", "6th New York Cavalry, Companies D and K (II Corps headquarters)", U, "II Corps headquarters", "Cos D, K", "UA-6-8NY", "Capt Johnson", "U-us-2c-1d-art-0001", None),
+    ("US.CAV.RECON_17PA_DH", "us-5c-hq-17pacav-d-h", "17th Pennsylvania Cavalry, Companies D and H (V Corps headquarters)", U, "V Corps headquarters", "Cos D, H", "UA-17PA", "Capt Thompson", "U-us-5c-0002", None),
+    ("US.CAV.RECON_6PA_EI", "us-aop-hq-6pacav-e-i", "6th Pennsylvania Cavalry, Companies E and I (Provost Marshal General)", U, "Army of the Potomac, Provost Marshal General", "Cos E, I", None, "Capt Starr", "U-us-hq-artres-0087", None),
+    ("US.CAV.RECON_ONEIDA", "us-aop-hq-oneida-cav", "Oneida (New York) Cavalry (guards and orderlies)", U, "Army of the Potomac headquarters", "1 company", None, "Capt Mann", "U-us-hq-artres-0090", None),
+    ("US.CAV.RECON_REGDET", "us-aop-hq-regular-cav-det", "Regular cavalry detachments (Provost Marshal General)", U, "Army of the Potomac, Provost Marshal General", None, None, None, "U-us-hq-artres-0088", "lieutenant"),
+    ("US.CAV.RECON_1OH_A", "us-cav-2d-hq-1oh-a", "1st Ohio Cavalry, Company A (headquarters guard, Second Cavalry Division)", U, "2nd Cavalry Division headquarters", "Co A", None, "Capt Jones", "U-us-cav-2d-3d-art-0001", None),
+    ("US.CAV.RECON_1OH_C", "us-cav-3d-hq-1oh-c", "1st Ohio Cavalry, Company C (headquarters guard, Third Cavalry Division)", U, "3rd Cavalry Division headquarters", "Co C", None, "Capt Stanford", "U-us-cav-2d-3d-art-0006", None),
+]
+for _kid, _rid, _nm, _army, _par, _cos, _ua, _cmd, _claim, _rank in RECON_COMPANY_CARDS:
+    _c = cav(_kid, _nm, _army, _par, _cmd or "commander not printed", cos=_cos, keys=(), ua=_ua, tier_printed="plausible-procedural", scope="company" if (_cos is not None or "detachment" in _nm) else "regiment",
+             notes="RECONSTRUCTED, not documented (register EG-RECON-Q20, DEC-RECON-Q20-1): the Official Records table prints this unit" + (" and its commander (unit record %s)" % _claim if _cmd else " (no commander is printed)") + "; no held text reads its arms, horses or dress"
+                   + ("; arms: its regiment's printed record (inferred)" if _ua else "; arms: the army's cavalry default (EG-CAV-11)"))
+    _c["reconstructed_company_card"] = {"roster_unit": _rid, "tier": "plausible-procedural", "label": "RECONSTRUCTED, not documented", "register": "EG-RECON-Q20-" + str(1 + [r[0] for r in RECON_COMPANY_CARDS].index(_kid)), "commander_claim": _claim if _cmd else None}
+    if _rank:
+        _c["commander_rank_reconstructed"] = {"rank": _rank, "tier": "plausible-procedural", "label": "RECONSTRUCTED, not documented", "basis": "no commander is printed for this unit; a detachment is commanded by an officer, drawn as one figure of this rank, no name is given"}

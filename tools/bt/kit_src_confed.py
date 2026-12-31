@@ -111,8 +111,12 @@ DEFAULTS["default.confederate.cavalry"] = {
                   "documented", ["Wiki-CSUnif", "Wiki-RichmondDepot"]),
         "headgear": F([A("slouch_hat_cs", "most", "slouch hats outnumbered kepis"), A("hardee_hat_cs_cavalry", "some", "Hardee-type hats"), A("kepi_cs", "few", "kepis outnumbered by slouch hats (B.6.15.4); a kepi on an enlisted man is a flagged private-purchase exception (B.6.12 item 2: kepi on a Confederate private is barred by default)", flagged_exception="private_purchase", tier="plausible-procedural")], "documented", ["Wiki-CSUnif", "Wiki-RichmondDepot"]),
         "accoutrements": ACC([comp("sash_yellow_cavalry", "rare", "documented", ["Wiki-CSUnif"], detail="yellow sash for cavalry sergeants"),
-                              comp("mcclellan_saddle_m1859", "some", "inferred", [], detail="Saddles: often captured McClellans (notes, flagged unverified)", captured=True)]),
-        "sidearm_sword": F([A("revolver_unspecified", "some", "captured Federal pistols (inferred); model not stated"), A("lemat", "rare", "owned by several Confederate generals")], "inferred", ["Wiki-LeMat"],
+                              comp("mcclellan_saddle_m1859", "some", "inferred", [], detail="Saddles: often captured McClellans (notes, flagged unverified)", captured=True),
+                              # DEC-RECON-Q20-1, register EG-CAV-09: a marked reconstruction, not a source: a captured Federal bridle (a saddle with no bridle cannot be ridden); no held source prints a Confederate cavalry bridle by regiment
+                              comp("bridle_union_cav", "some", "plausible-procedural", [], detail="RECONSTRUCTED, not documented (EG-CAV-09, DEC-RECON-Q20-1): a captured Federal bridle; no held source prints a Confederate cavalry bridle by regiment", captured=True)]),
+        "sidearm_sword": F([A("revolver_unspecified", "some", "captured Federal pistols (inferred); model not stated"), A("lemat", "rare", "owned by several Confederate generals"),
+                            # DEC-RECON-Q20-1, register EG-CAV-09: a marked reconstruction, not a source (candidate lead OR27-1-R336 Pleasonton pp. 909 and 912 prints sabres taken from the Confederate cavalry)
+                            A("m1860_light_cav_saber", "some", "RECONSTRUCTED, not documented (EG-CAV-09, DEC-RECON-Q20-1): a captured Federal M1860 light cavalry sabre; no held source prints the sabre of a Confederate trooper by regiment", tier="plausible-procedural", flagged=True, captured=True)], "inferred", ["Wiki-LeMat"],
                            note="Specifics of Confederate cavalry arms by regiment were not found"),
     }.items()},
     "weapon_default_note": "Richmond rifle/carbine (carbine 25 in barrel, 41 in overall, from Nov 1862; 5,400 made); M1841 Mississippi rifles used by cavalry and sharpshooters; Enfield; captured Federal carbines and pistols; LeMat revolvers owned by several Confederate generals; shotguns possible. Inferred for the broader mix.",

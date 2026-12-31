@@ -38,6 +38,7 @@ def main():
     cu = json.load(open(os.path.join(KITDIR, 'cavalry_units.json'), encoding='utf-8'))['units']
     ab = json.load(open(os.path.join(KITDIR, 'artillery_batteries.json'), encoding='utf-8'))['units']
     ks = json.load(open(os.path.join(KITDIR, 'kit_specs.json'), encoding='utf-8'))['units']
+    RECON_CARD = {c['reconstructed_company_card']['roster_unit']: (kid, c['reconstructed_company_card']['register']) for kid, c in json.load(open(os.path.join(KITDIR, 'cavalry_units.json'), encoding='utf-8'))['cards'].items() if 'reconstructed_company_card' in c and kid in cu}
     kit_by_norm = {}
     for kid, k in ab.items():
         kit_by_norm.setdefault(norm_battery(k['name']), []).append(kid)
@@ -62,6 +63,8 @@ def main():
         if hid in links:
             put(hid, links[hid][0]['kit'], 'alias', links[hid][0]['basis']); continue
         if arm == 'cavalry':
+            if hid in RECON_CARD:                    # DEC-RECON-Q20-1: a marked reconstruction card of a headquarters escort or guard (EG-RECON-Q20-n); the unit is documented by its roster record, the card is no source
+                put(hid, RECON_CARD[hid][0], 'alias', 'RECONSTRUCTED, not documented (%s): a marked reconstruction card; the roster unit record prints the unit, no held text reads its arms, horses, dress or commander' % RECON_CARD[hid][1]); continue
             if hid in CAV_ALIAS:
                 k, why = CAV_ALIAS[hid]
                 if k in cu or k in ks:

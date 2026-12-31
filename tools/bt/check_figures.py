@@ -39,6 +39,23 @@ def prev_day(d):
     return '%04d-%02d-%02d' % (y, m, dd)
 
 
+def staff_marks(m, u):
+    """The Python mirror of staffMarks in app/src/history/figures.mjs (DEC-RECON-Q20-1): the trumpeter's bugle and an officer's explicit no-long-arm item, both marked, applied after manifest_for."""
+    if u['arm'] != 'cavalry':
+        return m
+    if m['role'] == 'trumpeter':
+        m['fields']['flag_or_instrument'] = {'items': ['bugle'], 'tier': 'plausible-procedural', 'source_keys': [], 'weak_source': None, 'owner': 'rule:trumpeter figure (DEC-RECON-Q20-1)', 'assignment_id': None,
+                                             'captured': ['bugle'] if u['side'] == 'confederate' else [], 'pile_ids': []}
+        m['tier_map']['flag_or_instrument'] = 'plausible-procedural'
+        m['flags'].append('RECONSTRUCTED_not_documented:trumpeter_figure(EG-CAV-09)')
+    if m['rank'] in CK.OFFICERS:
+        m['fields']['weapon'] = {'items': ['weapon_none_officer_no_long_arm'], 'tier': 'inferred', 'source_keys': [], 'weak_source': None, 'owner': 'rule:no long arm', 'assignment_id': None, 'captured': [], 'pile_ids': []}
+        m['tier_map']['weapon'] = 'inferred'
+        m['flags'].append('RECONSTRUCTED_not_documented:officer_figure_is_the_printed_commander(EG-CAV-09)')
+    m['flags'] = sorted(set(m['flags']))
+    return m
+
+
 def main(argv):
     quiet = '--quiet' in argv
     if '--export' in argv:
@@ -66,7 +83,10 @@ def main(argv):
             ds = []
             for k in range(n):
                 sid = '%s:%04d' % (hid, k)
-                m = CK.manifest_for(sid, ku, seed, date=date, rank=exp['rank'], role=u.get('bearers', {}).get(str(k), exp['role']), variant=var, kit=kit)
+                st = (u.get('staff') or {}).get(str(k))
+                m = CK.manifest_for(sid, ku, seed, date=date, rank=st['rank'] if st else exp['rank'], role=st['role'] if st else u.get('bearers', {}).get(str(k), exp['role']), variant=var, kit=kit)
+                if st:
+                    staff_marks(m, u)
                 ds.append(sha(GG.canon(m)))
                 for f in CK.validate_manifest(m, presence_fn=pres, kit=kit):
                     if f['severity'] == 'FAIL':

@@ -222,6 +222,8 @@ item("bayonet_scabbarded", BY, "either", "Bayonet in scabbard", [])
 item("bayonet_fixed", BY, "either", "Bayonet fixed (charges)", [])
 item("bayonet_absent", BY, "either", "No bayonet", [])
 item("bayonet_none_not_applicable", BY, "either", "Not applicable (no bayonet-bearing arm)", [])
+# DEC-RECON-Q20-1 (EG-CAV-09): the explicit "no long arm" item of an officer figure of a cavalry unit, the weapon-field counterpart of the bayonet item above; no carbine is assigned to him and no record is changed
+item("weapon_none_officer_no_long_arm", "weapon", "either", "Not applicable (an officer figure has no long arm in the manifest rule; no carbine is assigned to him)", [])
 # --- barred / anachronism catalog entries (weapons live in weapons.json) ---------------------------------------
 item("green_hatband_generic", H, "either", "Green hatband (claimed for the Irish Brigade and medics: unverified, probably confused: do not use)", ["green_hatband", "barred_claim"], barred=True)
 
