@@ -4,37 +4,37 @@ Written by `node docs/battle-theatre/app/tools/approach-audit.mjs`; `tests/claim
 
 ## What was asked and what was found (v6)
 
-The question (brief sibling-roads): 170 leaf units were open gaps at v5 because no report names a road of approach for them or any formation above them (or the road named is one the repository cannot place). Plan rule (PDF Law clause 3, gating rule 3): where the record cannot supply a datum, build the strongest evidence-based reconstruction, register it, mark it in the product and escalate it; a concealed gap is a violation, a visible modelled reconstruction is not. **The rule (DEC-015).** A unit takes the road documented for the OTHER formations of its corps only if (a) every documented sibling formation names the same gazetteer road, that road crosses the loaded ground and at least one sibling exists; (b) no report for the unit or any formation above it names a road the repository cannot place (the road from Scotland, the route by Horner's Mill, a railroad), another road of approach, or a road outside the loaded ground (Black Horse Tavern Road), and the reports do not disagree; (c) the unit has a gate and a single-label day position. Stuart's cavalry is not covered by the sibling rule at all. **The result.** 86 units in 11 records are drawn: 44 of the First Corps of the Army of Northern Virginia (Chambersburg Pike, from Kershaw's report), 25 of the Fifth Corps (Hanover Road, from the 20th Maine row and Day's division report) and 17 of Johnson's division of the Second Corps (Chambersburg Pike, from the records of Nicholls' brigade and Andrews' battalion of the same division). 84 leaf units stay open, each with its reason on its card. Every drawn unit comes from its arrival gate (no gate moved), stands at its Bachelder day position as any other unit does, and its card says what is documented (the gate, the day position: sheet, label, error) and what is modelled (the road, the minute at the edge, the place in the column).
+The question (brief sibling-roads): 171 leaf units were open gaps at v5 because no report names a road of approach for them or any formation above them (or the road named is one the repository cannot place). Plan rule (PDF Law clause 3, gating rule 3): where the record cannot supply a datum, build the strongest evidence-based reconstruction, register it, mark it in the product and escalate it; a concealed gap is a violation, a visible modelled reconstruction is not. **The rule (DEC-015).** A unit takes the road documented for the OTHER formations of its corps only if (a) every documented sibling formation names the same gazetteer road, that road crosses the loaded ground and at least one sibling exists; (b) no report for the unit or any formation above it names a road the repository cannot place (the road from Scotland, the route by Horner's Mill, a railroad), another road of approach, or a road outside the loaded ground (Black Horse Tavern Road), and the reports do not disagree; (c) the unit has a gate and a single-label day position. Stuart's cavalry is not covered by the sibling rule at all. **The result.** 86 units in 11 records are drawn: 44 of the First Corps of the Army of Northern Virginia (Chambersburg Pike, from Kershaw's report), 25 of the Fifth Corps (Hanover Road, from the 20th Maine row and Day's division report) and 17 of Johnson's division of the Second Corps (Chambersburg Pike, from the records of Nicholls' brigade and Andrews' battalion of the same division). 85 leaf units stay open, each with its reason on its card. Every drawn unit comes from its arrival gate (no gate moved), stands at its Bachelder day position as any other unit does, and its card says what is documented (the gate, the day position: sheet, label, error) and what is modelled (the road, the minute at the edge, the place in the column).
 
 ## Before and after (v5 to v6)
 
 | | v5 | v6 | change |
 |---|---|---|---|
-| units drawn | 452 | 538 | +86 |
+| units drawn | 454 | 540 | +86 |
 | placed (a road and a place) | 430 | 516 | +86 |
-| at the arrival edge only | 22 | 22 | +0 |
-| open gap (leaf units, not drawn) | 170 | 84 | -86 |
-| figures drawn (one soldier per figure) | 125,577 | 148,879 | +23,302 |
+| at the arrival edge only | 24 | 24 | +0 |
+| open gap (leaf units, not drawn) | 171 | 85 | -86 |
+| figures drawn (one soldier per figure) | 126,142 | 149,444 | +23,302 |
 | approach records | 58 | 69 | +11 |
 | drawn units, approach tier inferred | 260 | 260 | +0 |
-| drawn units, approach tier plausible-procedural | 192 | 278 | +86 |
+| drawn units, approach tier plausible-procedural | 194 | 280 | +86 |
 | ledger-vs-edge offsets (card note, gate not moved) | 350 | 424 | +74 |
 | defects (a timed place reached late) | 0 | 0 | +0 |
 | troop-map day stops applied | 535 | 653 | +118 |
 | gates moved (Q04) | | 0 | |
 | new units entering before their gate | | 0 | |
 
-**How much of the picture rests on which approach.** Of the 829 units of the roster, 538 are drawn (64.9%); the other 291 are 184 formations above the regiments (they carry the printed figures), 23 listed as never or only partly on the field, and 84 leaf units that are open gaps (3 of them headquarters or grouping entries with no figure). No approach is tier documented: the road of every approach is a gazetteer entry, which is inferred, so the best tier is inferred.
+**How much of the picture rests on which approach.** Of the 832 units of the roster, 540 are drawn (64.9%); the other 292 are 184 formations above the regiments (they carry the printed figures), 23 listed as never or only partly on the field, and 85 leaf units that are open gaps (3 of them headquarters or grouping entries with no figure). No approach is tier documented: the road of every approach is a gazetteer entry, which is inferred, so the best tier is inferred.
 
 | basis of the approach | tier | units | share of the 726 | share of the units drawn | figures | share of the figures drawn |
 |---|---|---|---|---|---|---|
 | documented | documented | 0 | 0.0% | 0.0% | 0 | 0.0% |
-| a road printed for the unit itself or for a formation below the corps (a PDF ledger row or a re-read claim of the Official Records) | inferred | 260 | 31.4% | 48.3% | 80,454 | 54.0% |
-| a road printed only for the corps, inherited down the line of command | plausible-procedural | 188 | 22.7% | 34.9% | 44,667 | 30.0% |
-| a MODELLED road taken from the sibling formations of the corps (DEC-015) | plausible-procedural | 90 | 10.9% | 16.7% | 23,758 | 16.0% |
-| **all drawn units** | | 538 | 64.9% | 100.0% | 148,879 | 100.0% |
+| a road printed for the unit itself or for a formation below the corps (a PDF ledger row or a re-read claim of the Official Records) | inferred | 260 | 31.3% | 48.1% | 80,454 | 53.8% |
+| a road printed only for the corps, inherited down the line of command | plausible-procedural | 190 | 22.8% | 35.2% | 45,232 | 30.3% |
+| a MODELLED road taken from the sibling formations of the corps (DEC-015) | plausible-procedural | 90 | 10.8% | 16.7% | 23,758 | 15.9% |
+| **all drawn units** | | 540 | 64.9% | 100.0% | 149,444 | 100.0% |
 
-By tier of the approach: documented 0 (0.0% of the 726), inferred 260 (31.4%), plausible-procedural 278 (33.5%; 188 of them inherit a corps-level road and 90 rest on a modelled road). At v5: inferred 260 (31.4%), plausible-procedural 192 (23.2%). Every drawn unit is plausible-procedural as a unit (its slot, formation and strength share are modelled); the tiers here are those of its road of approach. The position on each day is the troop-map position, documented for the day (DEC-010), for modelled units as for the others.
+By tier of the approach: documented 0 (0.0% of the 726), inferred 260 (31.3%), plausible-procedural 280 (33.7%; 190 of them inherit a corps-level road and 90 rest on a modelled road). At v5: inferred 260 (31.3%), plausible-procedural 194 (23.3%). Every drawn unit is plausible-procedural as a unit (its slot, formation and strength share are modelled); the tiers here are those of its road of approach. The position on each day is the troop-map position, documented for the day (DEC-010), for modelled units as for the others.
 
 ## The modelled records
 
@@ -61,7 +61,7 @@ One record is attached at the highest formation below the corps all of whose lea
 | drawn by a modelled road | 86 | 86 | the sibling-road rule (DEC-015) |
 | stays open | 6 | 4 | `route_not_a_road`: the passage names a route by a mill or a village (Horner's Mill), not a road: the repository holds no such road, and none is inferred from the map |
 | stays open | 18 | 4 | `siblings_disagree`: the documented sibling formations of the corps name different roads (for example the Second Corps: Early the Harrisburg Road, Rodes the Carlisle Road): none is chosen |
-| stays open | 3 | 0 | `no_sibling_road`: no other formation of the corps has a documented road of approach, so there is nothing to take the road from |
+| stays open | 4 | 0 | `no_sibling_road`: no other formation of the corps has a documented road of approach, so there is nothing to take the road from |
 | stays open | 28 | 0 | `sibling_road_no_day_position`: the sibling road is available, but the unit has no single-label day position (a Bachelder sheet), so a drawn unit would only stand in a column at the edge of the ground: not drawn |
 | stays open | 22 | 0 | `cavalry_own_road_only`: Stuart’s cavalry: drawn only by a road documented for its own brigade or division, and only earlier marches are printed (no day position either) |
 | stays open | 3 | 0 | `no_figure`: a headquarters, staff or grouping entry: the record gives it no figure |
@@ -92,7 +92,7 @@ One record is attached at the highest formation below the corps all of whose lea
 | `us-5c-hq-12ny-d-e` | 12th New York Infantry, Companies D and E (V Corps headquarters) (V Corps) | 1 | 0 | 0 | sibling_road_no_day_position 1 |
 | `us-5c-hq-17pacav-d-h` | 17th Pennsylvania Cavalry, Companies D and H (V Corps headquarters) (V Corps) | 1 | 0 | 0 | sibling_road_no_day_position 1 |
 | `us-aop-hq-oneida-cav` | Oneida (New York) Cavalry (guards and orderlies) (Army headquarters) | 1 | 0 | 0 | no_figure 1 |
-| `us-aop-hq-provost` | Command of the Provost-Marshal-General (Brig. Gen. Marsena R. Patrick) | 2 | 0 | 0 | no_figure 2 |
+| `us-aop-hq-provost` | Command of the Provost-Marshal-General (Brig. Gen. Marsena R. Patrick) | 3 | 0 | 0 | no_sibling_road 1, no_figure 2 |
 | `us-aop-hq-signal` | Signal Corps (Capt. Lemuel B. Norton) (Army headquarters) | 1 | 0 | 0 | no_sibling_road 1 |
 | `us-cav-3d` | 3rd Div Kilpatrick | 9 | 0 | 4 | siblings_disagree 9 |
 | `us-cav-art` | Horse Artillery | 8 | 0 | 0 | siblings_disagree 8 |
@@ -117,7 +117,7 @@ Written by hand from the rows above (`tests/sibling.test.mjs` checks that every 
 
 ## Rule 3: moves after arrival, orders and positions inside the field
 
-At v5, 42 leaf units were open because the only roads their reports name are where a unit moved or stood after it was on the field, or an order: 27 for a move made after the unit stood on the field (`movement_in_field`), 5 for an order printed as a movement (`movement_order`), 10 for a position inside the field (`position_not_approach`). Each claim was re-read (`data/sibling-review.json`, class `in_field` or `order`): the road is a place or a movement inside the field, not an approach, so it does not name another road of approach. 25 of them are drawn by the sibling rule (AP-48 `us-5c-1d` 11, AP-49 `us-5c-3d` 9, AP-50 `us-5c-art` 5); 17 stay open: 1 `route_not_a_road`, 9 `siblings_disagree`, 4 `road_conflict_no_place`, 2 `sibling_road_no_day_position`, 1 `no_sibling_road`.
+At v5, 43 leaf units were open because the only roads their reports name are where a unit moved or stood after it was on the field, or an order: 28 for a move made after the unit stood on the field (`movement_in_field`), 5 for an order printed as a movement (`movement_order`), 10 for a position inside the field (`position_not_approach`). Each claim was re-read (`data/sibling-review.json`, class `in_field` or `order`): the road is a place or a movement inside the field, not an approach, so it does not name another road of approach. 25 of them are drawn by the sibling rule (AP-48 `us-5c-1d` 11, AP-49 `us-5c-3d` 9, AP-50 `us-5c-art` 5); 18 stay open: 1 `route_not_a_road`, 9 `siblings_disagree`, 4 `road_conflict_no_place`, 2 `sibling_road_no_day_position`, 2 `no_sibling_road`.
 
 ## Every leaf unit that was an open gap at v5
 
@@ -136,7 +136,7 @@ Grouped by what became of it.
 * **drawn by AP-58** (6): `cs-2c-johnson-jones-21va`, `cs-2c-johnson-jones-25va`, `cs-2c-johnson-jones-42va`, `cs-2c-johnson-jones-44va`, `cs-2c-johnson-jones-48va`, `cs-2c-johnson-jones-50va`
 * `cavalry_own_road_only` (22): `cs-cav-flee-1mdbn`, `cs-cav-flee-1va`, `cs-cav-flee-2va`, `cs-cav-flee-3va`, `cs-cav-flee-4va`, `cs-cav-flee-5va`, `cs-cav-jenkins-14va`, `cs-cav-jenkins-16va`, `cs-cav-jenkins-17va`, `cs-cav-jenkins-34vabn`, `cs-cav-jenkins-36vabn`, `cs-cav-chambliss-2nc`, `cs-cav-chambliss-9va`, `cs-cav-chambliss-10va`, `cs-cav-chambliss-13va`, `cs-cav-horse-art-breathed`, `cs-cav-horse-art-chew`, `cs-cav-horse-art-griffin`, `cs-cav-horse-art-hart`, `cs-cav-horse-art-mcgregor`, `cs-cav-horse-art-moorman`, `cs-cav-jenkins-jacksonbattery`
 * `no_figure` (3): `us-aop-hq-oneida-cav`, `us-aop-hq-6pacav-e-i`, `us-aop-hq-regular-cav-det`
-* `no_sibling_road` (3): `us-hancock-acting`, `cs-anv-hq`, `us-aop-hq-signal`
+* `no_sibling_road` (4): `us-hancock-acting`, `cs-anv-hq`, `us-aop-hq-signal`, `us-aop-hq-pacav-price`
 * `road_conflict_no_place` (4): `cs-2c-res-art-1vaartbn-2and3rh`, `cs-2c-res-art-1vaartbn-powhatan`, `cs-2c-res-art-1vaartbn-rockbridge`, `cs-2c-res-art-1vaartbn-salem`
 * `route_not_a_road` (6): `us-11c-art-13ny`, `us-11c-art-1ohi`, `us-11c-art-1ohk`, `us-11c-art-4usg`, `us-11c-hq-1incav-i-k`, `us-11c-hq-8ny-co`
 * `sibling_road_no_day_position` (28): `cs-1c-mclaws-semmes-10ga`, `cs-1c-mclaws-semmes-50ga`, `cs-1c-mclaws-semmes-51ga`, `cs-1c-mclaws-semmes-53ga`, `cs-1c-mclaws-wofford-16ga`, `cs-1c-mclaws-wofford-18ga`, `cs-1c-mclaws-wofford-24ga`, `cs-1c-mclaws-wofford-cobbslegion`, `cs-1c-mclaws-wofford-phillipslegion`, `cs-1c-mclaws-wofford-3gasharpshooters`, `cs-1c-pickett-garnett-8va`, `cs-1c-pickett-garnett-18va`, `cs-1c-pickett-garnett-19va`, `cs-1c-pickett-garnett-28va`, `cs-1c-pickett-garnett-56va`, `cs-1c-pickett-kemper-1va`, `cs-1c-pickett-kemper-3va`, `cs-1c-pickett-kemper-7va`, `cs-1c-pickett-kemper-11va`, `cs-1c-pickett-kemper-24va`, `cs-1c-pickett-armistead-9va`, `cs-1c-pickett-armistead-14va`, `cs-1c-pickett-armistead-38va`, `cs-1c-pickett-armistead-53va`, `cs-1c-pickett-armistead-57va`, `cs-1c-art`, `us-5c-hq-12ny-d-e`, `us-5c-hq-17pacav-d-h`
@@ -153,7 +153,7 @@ Written by `node docs/battle-theatre/app/tools/approach-audit.mjs`; `tests/claim
 
 ### What was asked and what was found
 
-The question (brief road-concordance): 108 of the 338 open-gap leaf units of v4 were open because their reports name a road that the repository does not hold (the Heidlersburg, Middletown and Fairfield roads, “the Gettysburg road”, the road from Scotland, the route by Horner's Mill, railroads), and 37 Second Corps leaves would be drawn by admitting position claims that print a road (DEC-013 a). v5 answers both, with the evidence in `library/ROAD-CONCORDANCE.md`: 167 units are drawn that were not (v4: 285 drawn, 338 open; v5: 452 drawn, 170 open). **Position statements.** A position or night_position claim whose printed words put a corps or formation ON a road before it came to the field is a road of approach of tier inferred (the Second Corps on the road between Taneytown and Gettysburg, the Artillery Reserve on the Taneytown road, the Second Cavalry Division on the Hanover road 3 miles out). Every other position claim that prints a road (22 on open lines) says where a line, a battery, a camp or a headquarters stood inside the field, or is the road of another place, and is not used; each has its reason below. **Period names.** Three names are resolved to a road the gazetteer holds, each with an argument and rejected alternatives and none with a period map that prints the name (tier inferred): the Heidlersburg road is the Harrisburg Road, the Middletown road is the Carlisle Road, and Kershaw's “Gettysburg road” from Fayetteville is the Chambersburg Pike for that passage only. The road from Scotland, the route by Horner's Mill, the Fairfield road and the Gettysburg road of other passages stay unresolved, with the reason in the concordance. No road was traced and no road was aliased by guess.
+The question (brief road-concordance): 108 of the 339 open-gap leaf units of v4 were open because their reports name a road that the repository does not hold (the Heidlersburg, Middletown and Fairfield roads, “the Gettysburg road”, the road from Scotland, the route by Horner's Mill, railroads), and 37 Second Corps leaves would be drawn by admitting position claims that print a road (DEC-013 a). v5 answers both, with the evidence in `library/ROAD-CONCORDANCE.md`: 167 units are drawn that were not (v4: 287 drawn, 339 open; v5: 454 drawn, 171 open). **Position statements.** A position or night_position claim whose printed words put a corps or formation ON a road before it came to the field is a road of approach of tier inferred (the Second Corps on the road between Taneytown and Gettysburg, the Artillery Reserve on the Taneytown road, the Second Cavalry Division on the Hanover road 3 miles out). Every other position claim that prints a road (22 on open lines) says where a line, a battery, a camp or a headquarters stood inside the field, or is the road of another place, and is not used; each has its reason below. **Period names.** Three names are resolved to a road the gazetteer holds, each with an argument and rejected alternatives and none with a period map that prints the name (tier inferred): the Heidlersburg road is the Harrisburg Road, the Middletown road is the Carlisle Road, and Kershaw's “Gettysburg road” from Fayetteville is the Chambersburg Pike for that passage only. The road from Scotland, the route by Horner's Mill, the Fairfield road and the Gettysburg road of other passages stay unresolved, with the reason in the concordance. No road was traced and no road was aliased by guess.
 
 The rule used for a road of approach (DEC-009, DEC-012, extended by DEC-013 a and DEC-014): the road is printed in the claim's verified quote, in its printed place or road words, or in the cited OR record as confirmed by `tools/verify_claim_phrases.py` (a compiler's bracketed gloss is never evidence); it is a line of the gazetteer that crosses the loaded ground, or a period name that a RESOLVED entry of the concordance covering this claim identifies with one; the claim says the unit marched, moved, arrived or (kind position) stood ON the road before it came to the field (not where it stood, formed, camped or crossed inside the field, and not the road of another place); no other report of the same formation prints another road (the reports of a unit that disagree with the formation above are listed in `approach_block` and the unit takes no road). A road named only for a corps applies to the formations under it by inheritance and a nearer printed road overrides it. The time is the unit's gate; the entry is where the road crosses the edge of the loaded ground; the order in the column is the roster order (plausible-procedural, EG-0005).
 
@@ -161,14 +161,14 @@ The rule used for a road of approach (DEC-009, DEC-012, extended by DEC-013 a an
 
 | | v4 | v5 with the claims of ledger E (v8) | change |
 |---|---|---|---|
-| units drawn | 285 | 452 | +167 |
+| units drawn | 287 | 454 | +167 |
 | placed | 263 | 430 | +167 |
-| at the arrival edge only | 22 | 22 | +0 |
-| open gap (leaf units) | 338 | 170 | -168 |
-| figures drawn | 84,673 | 125,577 | +40,904 |
+| at the arrival edge only | 24 | 24 | +0 |
+| open gap (leaf units) | 339 | 171 | -168 |
+| figures drawn | 85,238 | 126,142 | +40,904 |
 | approach records | 32 | 58 | +26 |
 | drawn units, approach tier inferred | 159 | 260 | +101 |
-| drawn units, approach tier plausible-procedural | 126 | 192 | +66 |
+| drawn units, approach tier plausible-procedural | 128 | 194 | +66 |
 | ledger-vs-edge offsets | 192 | 350 | +158 |
 | defects | 0 | 0 | +0 |
 | troop-map day stops applied | 361 | 535 | +174 |
@@ -208,7 +208,7 @@ The reason of a leaf unit is the most specific reason found on its line of comma
 | an inferred claim with no verbatim quote: the road cannot be checked against printed words | 10 | 0 |
 | the passage names no road (a direction, a town, “the road”) | 65 | 47 |
 | a dispatch or an order printed as a movement (what a commander told another to do), not the road a unit marched on to the field | 5 | 0 |
-| a move made after the unit stood on the field, or inside it; the road named is where it moved, not the road it came onto the field by | 27 | 16 |
+| a move made after the unit stood on the field, or inside it; the road named is where it moved, not the road it came onto the field by | 28 | 16 |
 | the road stands only in the compiler's bracketed gloss or summary, not in the claim's printed words (a bracketed gloss is never evidence) | 7 | 4 |
 | no usable arrival_road, march or movement claim of the line of command names a road | 1 | 0 |
 | a headquarters, staff or grouping entry: the record gives it no figure | 3 | 0 |
@@ -238,7 +238,7 @@ The reason of a leaf unit is the most specific reason found on its line of comma
 | `us-5c-hq-12ny-d-e` | 12th New York Infantry, Companies D and E (V Corps headquarters) (V Corps) | 1 | 0 | movement_in_field 1 | 12 |
 | `us-5c-hq-17pacav-d-h` | 17th Pennsylvania Cavalry, Companies D and H (V Corps headquarters) (V Corps) | 1 | 0 | movement_in_field 1 | 12 |
 | `us-aop-hq-oneida-cav` | Oneida (New York) Cavalry (guards and orderlies) (Army headquarters) | 1 | 0 | no_figure 1 | 8 |
-| `us-aop-hq-provost` | Command of the Provost-Marshal-General (Brig. Gen. Marsena R. Patrick) | 2 | 0 | no_figure 2 | 8 |
+| `us-aop-hq-provost` | Command of the Provost-Marshal-General (Brig. Gen. Marsena R. Patrick) | 3 | 0 | movement_in_field 1, no_figure 2 | 8 |
 | `us-aop-hq-signal` | Signal Corps (Capt. Lemuel B. Norton) (Army headquarters) | 1 | 0 | movement_in_field 1 | 8 |
 | `us-cav-3d` | 3rd Div Kilpatrick | 9 | 4 | earlier_march 3, road_not_printed 6 | 17 |
 | `us-cav-art` | Horse Artillery | 8 | 0 | movement_in_field 8 | 3 |
@@ -349,9 +349,9 @@ The reason of a leaf unit is the most specific reason found on its line of comma
 | `POS-C-0167` | `us-5c-3d` | 9 | movement | 07-02 | OR27-1-R218, p. 653 | compiler summary | “order to form at once and proceed toward the left flank; the First Division, which it was to follow, took a different road; guided by Capt. Moore (sta” | **movement_in_field**: a move made after the unit stood on the field, or inside it; the road named is where it moved, not the road it came onto the field by |
 | `POS-C-0207` | `us-5c-art-1ohl` | 1 | position | 07-02 | OR27-1-R222, p. 662 | place | “to the right of the Baltimore pike, in a field of wheat, 100 yards in front of infantry support, 60 yards behind the skirmish line” | **position_in_field**: the road is where the unit stood, formed or struck the line inside the field (a line, battery, camp or headquarters beside, near, across or along it, after the formation had reached the field), not a road it marched in on from outside; no a |
 | `POS-C-0208` | `us-5c-art-1ohl` | 1 | night_position | 07-02 | OR27-1-R222, p. 662 | quote | “crossing the Baltimore pike, and going into park on the left of it” | **position_in_field**: the road is where the unit stood, formed or struck the line inside the field (a line, battery, camp or headquarters beside, near, across or along it, after the formation had reached the field), not a road it marched in on from outside; no a |
-| `POS-C-0467` | `us-aop-hq` | 4 | movement | 07-02 | OR27-1-R189, p. 600 | place | “the field near the Taneytown road, from the left; pointing out the Round Top” | **movement_in_field**: a move made after the unit stood on the field, or inside it; the road named is where it moved, not the road it came onto the field by |
-| `POS-C-0455` | `us-aop-hq` | 4 | night_position | 07-03 | OR27-1-R017, p. 203 | quote | “removed his headquarters to a strip of woods on the Taneytown road” | **position_in_field**: the road is where the unit stood, formed or struck the line inside the field (a line, battery, camp or headquarters beside, near, across or along it, after the formation had reached the field), not a road it marched in on from outside; no a |
-| `POS-C-0505` | `us-aop-hq` | 4 | position | 07-03 | OR27-1-R028, p. 237 | place | “the hill known as Slocum's headquarters, near the Baltimore pike” | **position_in_field**: the road is where the unit stood, formed or struck the line inside the field (a line, battery, camp or headquarters beside, near, across or along it, after the formation had reached the field), not a road it marched in on from outside; no a |
+| `POS-C-0467` | `us-aop-hq` | 5 | movement | 07-02 | OR27-1-R189, p. 600 | place | “the field near the Taneytown road, from the left; pointing out the Round Top” | **movement_in_field**: a move made after the unit stood on the field, or inside it; the road named is where it moved, not the road it came onto the field by |
+| `POS-C-0455` | `us-aop-hq` | 5 | night_position | 07-03 | OR27-1-R017, p. 203 | quote | “removed his headquarters to a strip of woods on the Taneytown road” | **position_in_field**: the road is where the unit stood, formed or struck the line inside the field (a line, battery, camp or headquarters beside, near, across or along it, after the formation had reached the field), not a road it marched in on from outside; no a |
+| `POS-C-0505` | `us-aop-hq` | 5 | position | 07-03 | OR27-1-R028, p. 237 | place | “the hill known as Slocum's headquarters, near the Baltimore pike” | **position_in_field**: the road is where the unit stood, formed or struck the line inside the field (a line, battery, camp or headquarters beside, near, across or along it, after the formation had reached the field), not a road it marched in on from outside; no a |
 | `POS-A-CV2-023-s2` | `us-cav-3d` | 9 | arrival_road | 07-02 | OR27-1-R336, p. 914-915 | compiler summary | “Pleasonton: Kilpatrick's division on July 2 moved toward Gettysburg from the direction of Heidlersburg, to prevent the enemy from concentrating his fo” | **road_not_printed**: the road stands only in the compiler's bracketed gloss or summary, not in the claim's printed words (a bracketed gloss is never evidence) |
 | `POS-E-US-CAV-3D-003` | `us-cav-3d` | 9 | arrival_road | 07-02 | undefined, p. 139~142 | place | “inside the Union lines in the vicinity of Gettysburg; then out on the road to Abbottstown to Hunterstown” | **other_reviewed**: a movement made from the Union lines near Gettysburg out on the road to Abbottstown toward Hunterstown (2 July, about 5 p. m.): away from the field, after the division had reached it, not a road it marched in on |
 | `POS-E-US-CAV-3D-CUSTER-003` | `us-cav-3d-custer` | 4 | night_position | 07-03 | undefined, p. 139~142 | place | “Two Taverns, on the Baltimore pike, about five miles south-east of Gettysburg” | **other_reviewed**: Custer's brigade is on the Baltimore pike at Two Taverns, five miles from the field, at 3 a. m. on 3 July (a position statement of the DEC-013 a kind), but the same brigade's own report then turns off the pike to the right toward the Hanove |
@@ -379,7 +379,7 @@ Every line of the gazetteer, whether it crosses the loaded ground (an entry exis
 
 | road | crosses the loaded ground | approaches | units drawn by them |
 |---|---|---|---|
-| Baltimore Pike (GZ-039) | yes | AP-12, AP-26, AP-27, AP-28, AP-29, AP-03 | 73 |
+| Baltimore Pike (GZ-039) | yes | AP-12, AP-26, AP-27, AP-28, AP-29, AP-03 | 75 |
 | Chambersburg Pike (GZ-040) | yes | AP-14, AP-15, AP-16, AP-17, AP-18, AP-19, AP-20, AP-31, AP-32, AP-41 | 93 |
 | Emmitsburg Road (GZ-041) | yes | AP-08, AP-09, AP-10, AP-21, AP-22, AP-23, AP-24, AP-42, AP-43, AP-45, AP-46, AP-47, AP-01, AP-02, AP-05 | 111 |
 | Taneytown Road (GZ-042) | yes | AP-25, AP-33, AP-34, AP-44 | 85 |

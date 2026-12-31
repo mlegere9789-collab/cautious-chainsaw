@@ -1,8 +1,8 @@
 """DEC-RECON-Q20-2: places, roads and strengths read for the headquarters escort and guard companies that DEC-RECON-Q20-1 left undrawn (register EG-RECON-Q20-16 to -19).
 Positive: each of the seven companies has a named place, a stop with report words, a road (or the sibling road, for the 17th Pennsylvania companies) in app/data/reconstructions.json, every stop is plausible-procedural, marked
 RECONSTRUCTED, not documented and names the register entry and the decision; the three reconstructed strengths are the row of the Abstract (2 officers, 47 men, 57 present) taken as many times as the table prints companies or
-detachments, never above the 1,787 of the provost-guard row; the register tool is current; the three companies held out of the roster have a staged place, stop, road and words and are in no roster file.
-Negative controls: a strength record whose range is inverted, whose tier is documented, or that exceeds the provost-guard total is refused by the checker below; a staged unit that is in units.json is refused;
+detachments, never above the 1,787 of the provost-guard row; the register tool is current; the three companies that DEC-RECON-Q20-1 held out of the roster and DEC-RECON-Q20-3 merged have the staged place, stop, road and words unchanged in the reconstructions.
+Negative controls: a strength record whose range is inverted, whose tier is documented, or that exceeds the provost-guard total is refused by the checker below; a staged unit that is not in units.json is refused;
 a phrase of more than 15 words or without a page is refused. The phrases themselves are re-found in the held texts by tools/bt/verify_recon_words.py (run it with and without --staged; without tmp/ it skips)."""
 import copy, json, os, subprocess, sys
 
@@ -87,22 +87,33 @@ def test_negative_controls_on_strength_records():
     assert 'words' in strength_problems(e)
 
 
-def test_three_companies_are_staged_and_not_in_the_roster():
+def test_three_companies_are_staged_and_now_merged_unchanged():
+    # DEC-RECON-Q20-3: the three companies that were held out of the roster are merged; the staged file stays as the record and the place, stop, road and words in reconstructions.json are the staged ones, unchanged
     assert [u['unit'] for u in STAGED['units']] == THREE
     links = J(os.path.join(BT, 'history', 'undrawn', 'kit-links.json'))
     held = {x['roster'] for x in links['added_deferred']}
+    merged = {x['roster'] for x in links['added']}
+    places = {p['id']: p for p in RECON['places']}
+    stops = {u: e for e in RECON['positions'] for u in e['units']}
     for u in STAGED['units']:
-        assert u['unit'] in held and u['unit'] not in UNITS, u['unit']
+        assert u['unit'] not in held and u['unit'] in merged and u['unit'] in UNITS, u['unit']
         assert u['place']['anchor']['kind'] == 'gazetteer' and len(u['place']['identification']) > 100
         assert u['road']['road'] in ('Baltimore Pike', 'Taneytown Road') and u['words'] and u['stop']['t'].startswith('1863-07-0')
         assert all(w['page'] and len(w['phrase'].split()) <= 15 for w in u['words'])
+        p = places[u['place']['id']]
+        assert p['anchor']['id'] == u['place']['anchor']['id'] and p['tier'] == 'plausible-procedural' and p['identification'] == u['place']['identification'], u['unit']
+        assert [(w['report'], w['page'], w['phrase']) for w in p['words']] == [(w['report'], w['page'], w['phrase']) for w in u['words']], u['unit']
+        e = stops[u['unit']]
+        assert e['id'] == u['stop']['id'] and e['t'] == u['stop']['t'] and e['tier'] == 'plausible-procedural' and 'RECONSTRUCTED, not documented' in e['note'], u['unit']
+        assert e['register'] == 'EG-RECON-Q20-18' and e['decision'] == 'DEC-RECON-Q20-3' and e['window']['from'] <= e['t'] <= e['window']['to'], u['unit']
+        assert UNITS[u['unit']]['arm'] == 'cavalry' and UNITS[u['unit']]['status'] == 'on_field', u['unit']
     assert STAGED['tier'] == 'plausible-procedural' and STAGED['register'] == 'EG-RECON-Q20-18' and 'RECONSTRUCTED, not documented' in STAGED['_doc']
 
 
-def test_a_staged_unit_that_is_in_the_roster_is_refused():
+def test_a_staged_unit_that_is_not_merged_is_refused():
     rows = [u['unit'] for u in STAGED['units']]
-    fake = dict(UNITS, **{rows[0]: {'id': rows[0]}})
-    assert [u for u in rows if u in fake] == [rows[0]]      # the check of the test above would fail for it
+    fake = {k: v for k, v in UNITS.items() if k != rows[0]}
+    assert [u for u in rows if u not in fake] == [rows[0]]      # the check of the test above would fail for it
 
 
 def test_register_tool_is_current_and_entries_are_in_the_index():

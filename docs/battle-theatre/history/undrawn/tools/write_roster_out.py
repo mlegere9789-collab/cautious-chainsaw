@@ -27,11 +27,10 @@ CAVCARD_HELD = False
 # DEC-RECON-Q20-1: three of the 13 cavalry companies have a road of approach and no place on the ground (they would stand at the edge of the loaded ground, which the rule of DEC-GROUND-EXTEND-1, tests/ground-extend.test.mjs, forbids): held back like the 4th New Jersey.
 _EDGE2 = 'the unit has a road of approach (from its headquarters: the Baltimore Pike for the Sixth Corps, the Taneytown Road for the Provost Marshal General) and no place on the loaded ground: the layer would show it only where its road leaves the ground, and the rule of DEC-GROUND-EXTEND-1 (tests/ground-extend.test.mjs) is that no unit stands at the edge of the ground (a place for it must be read from a report first); merge when a place is read (EG-RECON-Q20-15)'
 EDGE_COMPANIES = ('us-6c-hq-1njcav-l', 'us-6c-hq-1pacav-h', 'us-aop-hq-pacav-price')
-ADDED_DEFER = {'us-6c-hq-1njcav-l': _EDGE2, 'us-6c-hq-1pacav-h': _EDGE2, 'us-aop-hq-pacav-price': _EDGE2,
-               'cs-2c-res-art-1vaartbn-2richmondhowitzers': 'the kit holds the 2d and 3d Richmond Howitzers as ONE record and the roster carries it as one unit (cs-2c-res-art-1vaartbn-2and3rh, 8 guns, EG-RECON-ROSTER-2): adding the two separate batteries as well would draw them twice; merge when the joint record is split',
+ADDED_DEFER = {'cs-2c-res-art-1vaartbn-2richmondhowitzers': 'the kit holds the 2d and 3d Richmond Howitzers as ONE record and the roster carries it as one unit (cs-2c-res-art-1vaartbn-2and3rh, 8 guns, EG-RECON-ROSTER-2): adding the two separate batteries as well would draw them twice; merge when the joint record is split',
                'cs-2c-res-art-1vaartbn-3richmondhowitzers': 'the kit holds the 2d and 3d Richmond Howitzers as ONE record and the roster carries it as one unit (cs-2c-res-art-1vaartbn-2and3rh, 8 guns, EG-RECON-ROSTER-2): adding the two separate batteries as well would draw them twice; merge when the joint record is split'}
 # DEC-RECON-ROSTER-3: the reasons _EDGE (4th New Jersey: a place is now a marked reconstruction), _INVENTORY (the section of Battery H: McGilvery prints its two guns) and _GUNLANE (Cutts' and Poague's batteries: the windows are re-read
-# per battery) were lifted; the texts above are kept as the record of what was held back and why. The three cavalry companies of EDGE_COMPANIES (DEC-RECON-Q20-1) and the two Richmond Howitzers stay held back.
+# per battery) were lifted; the texts above are kept as the record of what was held back and why. The three cavalry companies of EDGE_COMPANIES (DEC-RECON-Q20-1) were held back for want of a place; DEC-RECON-Q20-2 read the place and DEC-RECON-Q20-3 merged them (ADDED_DEFER no longer holds them). The two Richmond Howitzers stay held back.
 
 
 

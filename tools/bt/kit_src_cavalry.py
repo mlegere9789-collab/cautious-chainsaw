@@ -284,11 +284,17 @@ RECON_COMPANY_CARDS = [
     ("US.CAV.RECON_REGDET", "us-aop-hq-regular-cav-det", "Regular cavalry detachments (Provost Marshal General)", U, "Army of the Potomac, Provost Marshal General", None, None, None, "U-us-hq-artres-0088", "lieutenant"),
     ("US.CAV.RECON_1OH_A", "us-cav-2d-hq-1oh-a", "1st Ohio Cavalry, Company A (headquarters guard, Second Cavalry Division)", U, "2nd Cavalry Division headquarters", "Co A", None, "Capt Jones", "U-us-cav-2d-3d-art-0001", None),
     ("US.CAV.RECON_1OH_C", "us-cav-3d-hq-1oh-c", "1st Ohio Cavalry, Company C (headquarters guard, Third Cavalry Division)", U, "3rd Cavalry Division headquarters", "Co C", None, "Capt Stanford", "U-us-cav-2d-3d-art-0006", None),
+    # DEC-RECON-Q20-3: the three companies that DEC-RECON-Q20-1 held back (no place) are merged, their place having been read in DEC-RECON-Q20-2 (EG-RECON-Q20-18); the commander of the two Sixth Corps companies is the one the table brackets them under
+    # (unit records U-us-6c-1d-2d-0001 and -0002: "under Capt. William S. Craft"); the regiment of Col. Price is a regiment, not a company (no companies printed). Register ids EG-RECON-Q20-20 to -22 (the numbers 11 to 19 are taken by other entries).
+    ("US.CAV.RECON_1NJ_L", "us-6c-hq-1njcav-l", "1st New Jersey Cavalry, Company L (VI Corps headquarters)", U, "VI Corps headquarters", "Co L", None, "Capt Craft", "U-us-6c-1d-2d-0001", None),
+    ("US.CAV.RECON_1PA_H", "us-6c-hq-1pacav-h", "1st Pennsylvania Cavalry, Company H (VI Corps headquarters)", U, "VI Corps headquarters", "Co H", None, "Capt Craft", "U-us-6c-1d-2d-0002", None),
+    ("US.CAV.RECON_PRICE", "us-aop-hq-pacav-price", "Pennsylvania Cavalry regiment of Col. R. Butler Price (Provost Marshal General)", U, "Army of the Potomac, Provost Marshal General", None, None, "Col Price", "U-us-hq-artres-0085", None),
 ]
+RECON_COMPANY_REGISTER = {"US.CAV.RECON_1NJ_L": "EG-RECON-Q20-20", "US.CAV.RECON_1PA_H": "EG-RECON-Q20-21", "US.CAV.RECON_PRICE": "EG-RECON-Q20-22"}      # every other card: EG-RECON-Q20-<its position in the list, from 1>
 for _kid, _rid, _nm, _army, _par, _cos, _ua, _cmd, _claim, _rank in RECON_COMPANY_CARDS:
     _c = cav(_kid, _nm, _army, _par, _cmd or "commander not printed", cos=_cos, keys=(), ua=_ua, tier_printed="plausible-procedural", scope="company" if (_cos is not None or "detachment" in _nm) else "regiment",
              notes="RECONSTRUCTED, not documented (register EG-RECON-Q20, DEC-RECON-Q20-1): the Official Records table prints this unit" + (" and its commander (unit record %s)" % _claim if _cmd else " (no commander is printed)") + "; no held text reads its arms, horses or dress"
                    + ("; arms: its regiment's printed record (inferred)" if _ua else "; arms: the army's cavalry default (EG-CAV-11)"))
-    _c["reconstructed_company_card"] = {"roster_unit": _rid, "tier": "plausible-procedural", "label": "RECONSTRUCTED, not documented", "register": "EG-RECON-Q20-" + str(1 + [r[0] for r in RECON_COMPANY_CARDS].index(_kid)), "commander_claim": _claim if _cmd else None}
+    _c["reconstructed_company_card"] = {"roster_unit": _rid, "tier": "plausible-procedural", "label": "RECONSTRUCTED, not documented", "register": RECON_COMPANY_REGISTER.get(_kid) or "EG-RECON-Q20-" + str(1 + [r[0] for r in RECON_COMPANY_CARDS].index(_kid)), "commander_claim": _claim if _cmd else None}
     if _rank:
         _c["commander_rank_reconstructed"] = {"rank": _rank, "tier": "plausible-procedural", "label": "RECONSTRUCTED, not documented", "basis": "no commander is printed for this unit; a detachment is commanded by an officer, drawn as one figure of this rank, no name is given"}

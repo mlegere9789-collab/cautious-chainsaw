@@ -3,7 +3,7 @@
  "meta": {
   "source_text": "BIBLE/plan-clean.txt (the text of the plan, PDF B.2.4 and B.3)",
   "counts": {
-   "units_total": 829,
+   "units_total": 832,
    "by_army_level": {
     "CS/army": 1,
     "CS/artillery_battalion": 16,
@@ -24,14 +24,14 @@
     "US/battery": 72,
     "US/brigade": 60,
     "US/command": 1,
-    "US/company": 16,
+    "US/company": 18,
     "US/corps": 9,
     "US/division": 22,
     "US/headquarters": 1,
     "US/person": 1,
-    "US/regiment": 270
+    "US/regiment": 271
    },
-   "US_regiments_incl_battalions_and_companies": 289,
+   "US_regiments_incl_battalions_and_companies": 292,
    "US_batteries": 72,
    "CS_regiments": 195,
    "CS_infantry_cavalry_regiments_and_battalions": 207,
@@ -51,7 +51,7 @@
   "regimental_commanders": "not in the PDF (stripped from the fetched order of battle, B.3); none supplied from the PDF. Commanders and strengths that the verified table (kit/verified_oob.json, Official Records and state volumes) documents are in commanders_verified and strength_verified (oob_adoption below)",
   "oob_adoption": {
    "applied": true,
-   "table_sha256": "4756b45a78fd284ced4e3c88573dca3ea220bd3f0b4ebe0f381ab9478a79bc59",
+   "table_sha256": "70f8cfe3aa56df84bea5f25f8301e61fcd52ba5dd914e29c3cfbc03efec34e61",
    "counts": {
     "commanders": 806,
     "strength_adopted": 186,
@@ -63,9 +63,9 @@
     "strength_bound_only_inferred": 4,
     "commanders_inferred_only": 122,
     "strength_conflict_formation": 12,
-    "strength_reconstructed": 352,
+    "strength_reconstructed": 353,
     "strength_aggregate_proxy": 4,
-    "strength_reconstruction_open": 34
+    "strength_reconstruction_open": 36
    },
    "selection": "eligible: the fighting strength (taken_into_action, present_for_duty, effective_total, estimate_in_report; never an aggregate, roll or derived figure, never officers_only alone) whose date overlaps 1-3 July 1863, or, with no count inside the battle, a return (present_for_duty, effective_total) dated 1 to 7 days before it; ranked bounds last, then kind in that order, then date (inside the battle: the earliest; else the nearest before), then men kind, never by key order; a bound (less than / not more than / over / at least) is carried as a bound and never adopted as a count (status bound_only: the share stays, clamped to the bound); an approximate figure (about / nearly) is adopted as not exact; muskets (enlisted_only, rank_and_file) are not the total, officers are added only from a documented officers_only figure of the same basis, date and report; a conflict set is never resolved here",
    "sources": {
@@ -22322,7 +22322,9 @@
     "us-6c-1d",
     "us-6c-2d",
     "us-6c-3d",
-    "us-6c-art"
+    "us-6c-art",
+    "us-6c-hq-1njcav-l",
+    "us-6c-hq-1pacav-h"
    ],
    "own_gate": true,
    "commanders_verified": [
@@ -69716,6 +69718,68 @@
    "army": "US",
    "level": "company",
    "arm": "cavalry",
+   "parent": "us-6c",
+   "name_printed": "1st New Jersey Cavalry, Company L (VI Corps headquarters)",
+   "name": "1st New Jersey Cavalry, Company L (VI Corps headquarters)",
+   "commanders_printed": [],
+   "regs_printed": null,
+   "strength": null,
+   "status": "on_field",
+   "ledger_row": null,
+   "source": "UNDRAWN-ROSTER",
+   "flags": [
+    "roster_addition",
+    "reconstructed_roster_row"
+   ],
+   "notes": [
+    "added by the roster merge (DEC-RECON-ROSTER-2) from U-us-6c-1d-2d-0001 of history/undrawn/us-6c-1d-2d.jsonl, tier documented: The organization table prints the 1st New Jersey Cavalry, Company L, under \"General Headquarters\" of the Sixth Army Corps, bracketed with the 1st Pennsylvania Cavalry, Company H, under Capt. William S. Craft.",
+    "source: OR Ser. I vol. 27 pt. 1, OR27-1-R009 Organization of the Army of the Potomac, Maj. Oen. George G. Meade, U. S. Army, commanding, at the battle of Gettyshwrg, July 1—3, 1863., p. 162",
+    "designation in the unit record: 1st New Jersey Cavalry, Company L (VI Corps headquarters)",
+    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
+   ],
+   "id": "us-6c-hq-1njcav-l",
+   "children": [],
+   "own_gate": false,
+   "strength_reconstruction_open": {
+    "why": "no_peer_set",
+    "detail": "fewer than 3 peers of the same army, level and arm hold an adopted strength (sets tried: corps 0, army 0, other_army 0)"
+   }
+  },
+  {
+   "army": "US",
+   "level": "company",
+   "arm": "cavalry",
+   "parent": "us-6c",
+   "name_printed": "1st Pennsylvania Cavalry, Company H (VI Corps headquarters)",
+   "name": "1st Pennsylvania Cavalry, Company H (VI Corps headquarters)",
+   "commanders_printed": [],
+   "regs_printed": null,
+   "strength": null,
+   "status": "on_field",
+   "ledger_row": null,
+   "source": "UNDRAWN-ROSTER",
+   "flags": [
+    "roster_addition",
+    "reconstructed_roster_row"
+   ],
+   "notes": [
+    "added by the roster merge (DEC-RECON-ROSTER-2) from U-us-6c-1d-2d-0002 of history/undrawn/us-6c-1d-2d.jsonl, tier documented: The organization table prints the 1st Pennsylvania Cavalry, Company H (the OCR damages the number), under \"General Headquarters\" of the Sixth Army Corps, bracketed with the 1st New Jersey Cavalry, Company L, under Capt. William S. Craft.",
+    "source: OR Ser. I vol. 27 pt. 1, OR27-1-R009 Organization of the Army of the Potomac, Maj. Oen. George G. Meade, U. S. Army, commanding, at the battle of Gettyshwrg, July 1—3, 1863., p. 162",
+    "designation in the unit record: 1st Pennsylvania Cavalry, Company H (VI Corps headquarters)",
+    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
+   ],
+   "id": "us-6c-hq-1pacav-h",
+   "children": [],
+   "own_gate": false,
+   "strength_reconstruction_open": {
+    "why": "no_peer_set",
+    "detail": "fewer than 3 peers of the same army, level and arm hold an adopted strength (sets tried: corps 0, army 0, other_army 0)"
+   }
+  },
+  {
+   "army": "US",
+   "level": "company",
+   "arm": "cavalry",
    "parent": "us-aop-hq",
    "name_printed": "Oneida (New York) Cavalry (guards and orderlies)",
    "name": "Oneida (New York) Cavalry (guards and orderlies)",
@@ -69769,6 +69833,7 @@
    "id": "us-aop-hq-provost",
    "children": [
     "us-aop-hq-6pacav-e-i",
+    "us-aop-hq-pacav-price",
     "us-aop-hq-regular-cav-det"
    ],
    "own_gate": false
@@ -70762,6 +70827,77 @@
    "strength_reconstruction_open": {
     "why": "no_peer_set",
     "detail": "fewer than 3 peers of the same army, level and arm hold an adopted strength (sets tried: command 0, army 0, other_army 0)"
+   }
+  },
+  {
+   "army": "US",
+   "level": "regiment",
+   "arm": "cavalry",
+   "parent": "us-aop-hq-provost",
+   "name_printed": "Pennsylvania Cavalry regiment of Col. R. Butler Price (Provost Marshal General)",
+   "name": "Pennsylvania Cavalry regiment of Col. R. Butler Price (Provost Marshal General)",
+   "commanders_printed": [],
+   "regs_printed": null,
+   "strength": null,
+   "status": "on_field",
+   "ledger_row": null,
+   "source": "UNDRAWN-ROSTER",
+   "flags": [
+    "roster_addition",
+    "reconstructed_roster_row"
+   ],
+   "notes": [
+    "added by the roster merge (DEC-RECON-ROSTER-2) from U-us-hq-artres-0085, U-us-hq-artres-0086 of history/undrawn/us-hq-artres.jsonl, tier documented: The table prints a Pennsylvania cavalry regiment under Col. R. Butler Price in the command of the Provost-Marshal-General; the text layer prints its number as 3d and the page image prints 2d.",
+    "source: OR Ser. I vol. 27 pt. 1, OR27-1-R009 Organization of the Army of the Potomac (official table), p. 155",
+    "designation in the unit record: Pennsylvania Cavalry regiment of Col. R. Butler Price (Provost Marshal General)",
+    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
+   ],
+   "id": "us-aop-hq-pacav-price",
+   "children": [],
+   "own_gate": false,
+   "strength_verified": {
+    "status": "reconstructed",
+    "method": "peer_quartiles",
+    "tier": "plausible-procedural",
+    "min": 365,
+    "max": 448,
+    "sources": [
+     "KIT-OOB-RECON"
+    ],
+    "evidence_ids": [],
+    "register": "EG-RECON-STR-1",
+    "inputs": {
+     "peer_set": "army",
+     "peer_set_unit": "us-aop",
+     "cross_army": false,
+     "n_peers": 9,
+     "peer_ids": [
+      "us-cav-1d-devin-17pa",
+      "us-cav-1d-merritt-6pa",
+      "us-cav-2d-gregg-16pa",
+      "us-cav-2d-gregg-1me",
+      "us-cav-2d-gregg-4pa",
+      "us-cav-2d-mcintosh-3pa",
+      "us-cav-3d-custer-1mi",
+      "us-cav-3d-farnsworth-18pa",
+      "us-cav-3d-farnsworth-1vt"
+     ],
+     "peer_values": [
+      300,
+      304,
+      365,
+      394,
+      411,
+      419,
+      448,
+      599,
+      840
+     ],
+     "p25": 365,
+     "p75": 448
+    },
+    "caps": [],
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 365 to 448 = the interquartile range of the strengths of its peers (9 units of the same army, level and arm in its army, strengths 300, 304, 365, 394, 411, 419, 448, 599, 840; 25th and 75th percentile 365 and 448). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {

@@ -76,10 +76,11 @@ def card_ok(c):
     return c['tier'] == 'plausible-procedural' and c['source_keys'] == [] and c['reconstructed_company_card']['label'] == 'RECONSTRUCTED, not documented'
 
 
-def test_ten_marked_reconstruction_cards():
-    assert len(CARDS) == 10
+def test_thirteen_marked_reconstruction_cards():
+    # ten by DEC-RECON-Q20-1 (EG-RECON-Q20-1 to -10) and the three that were held for want of a place by DEC-RECON-Q20-3 (EG-RECON-Q20-20 to -22; the numbers 11 to 19 are other entries)
+    assert len(CARDS) == 13
     regs = [c['reconstructed_company_card']['register'] for c in CARDS.values()]
-    assert sorted(regs, key=lambda r: int(r.rsplit('-', 1)[1])) == ['EG-RECON-Q20-%d' % i for i in range(1, 11)]
+    assert sorted(regs, key=lambda r: int(r.rsplit('-', 1)[1])) == ['EG-RECON-Q20-%d' % i for i in list(range(1, 11)) + [20, 21, 22]]
     for kid, c in CARDS.items():
         assert card_ok(c), kid
         rid = c['reconstructed_company_card']['roster_unit']

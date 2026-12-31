@@ -189,7 +189,7 @@ def test_a_kit_that_is_kept_as_a_stray_is_not_rekeyed():
 
 def test_held_back_added_units_are_confirmed_by_a_unit_record_with_a_reason_and_not_in_the_tree():
     d = ADDED_DEFERRED
-    assert len(d) == 5 and all(x['deferred'] and len(x['deferred']) > 60 and x['roster'] not in UNITS for x in d)      # 3 cavalry companies with a road and no place on the ground (DEC-RECON-Q20-1: the other ten are merged with a marked card) and the 2 Richmond Howitzers (the joint record); DEC-RECON-ROSTER-3 merged the 7 batteries of Cutts' and Poague's battalions, the 4th New Jersey and the section of Battery H, 3d Pennsylvania Heavy Artillery (14 to 5)
+    assert len(d) == 2 and all(x['deferred'] and len(x['deferred']) > 60 and x['roster'] not in UNITS for x in d)      # DEC-RECON-Q20-3: the 2 Richmond Howitzers (the joint record) only (5 before: the 3 cavalry companies with a road and no place on the ground are merged, their place having been read in DEC-RECON-Q20-2; DEC-RECON-Q20-1 had merged the other ten with a marked card); DEC-RECON-ROSTER-3 merged the 7 batteries of Cutts' and Poague's battalions, the 4th New Jersey and the section of Battery H, 3d Pennsylvania Heavy Artillery (14 to 5)
     rows = {}
     for x in d:
         rows.setdefault(x['group'], {r['claim_id']: r for r in map(json.loads, open(os.path.join(UND, x['group'] + '.jsonl'), encoding='utf-8'))})
@@ -198,7 +198,7 @@ def test_held_back_added_units_are_confirmed_by_a_unit_record_with_a_reason_and_
 
 
 def test_added_units_have_their_group_record_and_stand_in_the_tree_with_the_marked_row():
-    assert len(ADDED) == 25      # 6 by DEC-RECON-ROSTER-2, 10 by DEC-RECON-Q20-1 (the cavalry companies with a marked card), 9 by DEC-RECON-ROSTER-3 (the Sumter companies, Poague's four batteries, the 4th New Jersey, the section of Battery H)
+    assert len(ADDED) == 28      # 3 by DEC-RECON-Q20-3 (the cavalry companies that were held for want of a place: 1st New Jersey Co L, 1st Pennsylvania Co H, Price's regiment), 6 by DEC-RECON-ROSTER-2, 10 by DEC-RECON-Q20-1 (the cavalry companies with a marked card), 9 by DEC-RECON-ROSTER-3 (the Sumter companies, Poague's four batteries, the 4th New Jersey, the section of Battery H)
     for a in ADDED:
         u = UNITS[a['roster']]
         assert u['parent'] == a['parent'] and 'reconstructed_roster_row' in u['flags'] and u['source'] == 'UNDRAWN-ROSTER', a['roster']

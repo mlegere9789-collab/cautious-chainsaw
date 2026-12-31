@@ -1,6 +1,6 @@
 {
  "_doc": "Units of the Official Records organization tables that the roster lacked, merged into the order-of-battle tree by tools/bt/build_arrivals.py (DEC-RECON-ROSTER-1). Written by tools/bt/roster_merge.py from history/undrawn/kit-links.json and the unit records of the group files; never edited by hand. name and name_printed are the name the kit evidence plan holds for the record (the evidence lines and the gap searches were judged under it); the designation that the unit record of the group file gives is in the notes of the unit. status: never_main_field and never_on_field units are not drawn. tier: the tier of the unit record (documented, inferred) or plausible-procedural for a placeholder (RECONSTRUCTED, not documented).",
- "count": 103,
+ "count": 106,
  "units": [
   {
    "id": "cs-1c-hood-henry-branchnc",
@@ -2741,6 +2741,62 @@
    ]
   },
   {
+   "id": "us-6c-hq-1njcav-l",
+   "army": "US",
+   "level": "company",
+   "arm": "cavalry",
+   "parent": "us-6c",
+   "name_printed": "1st New Jersey Cavalry, Company L (VI Corps headquarters)",
+   "name": "1st New Jersey Cavalry, Company L (VI Corps headquarters)",
+   "commanders_printed": [],
+   "status": "on_field",
+   "source": "UNDRAWN-ROSTER",
+   "flags": [
+    "roster_addition",
+    "reconstructed_roster_row"
+   ],
+   "notes": [
+    "added by the roster merge (DEC-RECON-ROSTER-2) from U-us-6c-1d-2d-0001 of history/undrawn/us-6c-1d-2d.jsonl, tier documented: The organization table prints the 1st New Jersey Cavalry, Company L, under \"General Headquarters\" of the Sixth Army Corps, bracketed with the 1st Pennsylvania Cavalry, Company H, under Capt. William S. Craft.",
+    "source: OR Ser. I vol. 27 pt. 1, OR27-1-R009 Organization of the Army of the Potomac, Maj. Oen. George G. Meade, U. S. Army, commanding, at the battle of Gettyshwrg, July 1—3, 1863., p. 162",
+    "designation in the unit record: 1st New Jersey Cavalry, Company L (VI Corps headquarters)",
+    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
+   ],
+   "tier": "documented",
+   "kit": [],
+   "group": "us-6c-1d-2d",
+   "claims": [
+    "U-us-6c-1d-2d-0001"
+   ]
+  },
+  {
+   "id": "us-6c-hq-1pacav-h",
+   "army": "US",
+   "level": "company",
+   "arm": "cavalry",
+   "parent": "us-6c",
+   "name_printed": "1st Pennsylvania Cavalry, Company H (VI Corps headquarters)",
+   "name": "1st Pennsylvania Cavalry, Company H (VI Corps headquarters)",
+   "commanders_printed": [],
+   "status": "on_field",
+   "source": "UNDRAWN-ROSTER",
+   "flags": [
+    "roster_addition",
+    "reconstructed_roster_row"
+   ],
+   "notes": [
+    "added by the roster merge (DEC-RECON-ROSTER-2) from U-us-6c-1d-2d-0002 of history/undrawn/us-6c-1d-2d.jsonl, tier documented: The organization table prints the 1st Pennsylvania Cavalry, Company H (the OCR damages the number), under \"General Headquarters\" of the Sixth Army Corps, bracketed with the 1st New Jersey Cavalry, Company L, under Capt. William S. Craft.",
+    "source: OR Ser. I vol. 27 pt. 1, OR27-1-R009 Organization of the Army of the Potomac, Maj. Oen. George G. Meade, U. S. Army, commanding, at the battle of Gettyshwrg, July 1—3, 1863., p. 162",
+    "designation in the unit record: 1st Pennsylvania Cavalry, Company H (VI Corps headquarters)",
+    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
+   ],
+   "tier": "documented",
+   "kit": [],
+   "group": "us-6c-1d-2d",
+   "claims": [
+    "U-us-6c-1d-2d-0002"
+   ]
+  },
+  {
    "id": "us-aop-hq-6pacav-e-i",
    "army": "US",
    "level": "company",
@@ -2794,6 +2850,35 @@
    "group": "us-hq-artres",
    "claims": [
     "U-us-hq-artres-0090"
+   ]
+  },
+  {
+   "id": "us-aop-hq-pacav-price",
+   "army": "US",
+   "level": "regiment",
+   "arm": "cavalry",
+   "parent": "us-aop-hq-provost",
+   "name_printed": "Pennsylvania Cavalry regiment of Col. R. Butler Price (Provost Marshal General)",
+   "name": "Pennsylvania Cavalry regiment of Col. R. Butler Price (Provost Marshal General)",
+   "commanders_printed": [],
+   "status": "on_field",
+   "source": "UNDRAWN-ROSTER",
+   "flags": [
+    "roster_addition",
+    "reconstructed_roster_row"
+   ],
+   "notes": [
+    "added by the roster merge (DEC-RECON-ROSTER-2) from U-us-hq-artres-0085, U-us-hq-artres-0086 of history/undrawn/us-hq-artres.jsonl, tier documented: The table prints a Pennsylvania cavalry regiment under Col. R. Butler Price in the command of the Provost-Marshal-General; the text layer prints its number as 3d and the page image prints 2d.",
+    "source: OR Ser. I vol. 27 pt. 1, OR27-1-R009 Organization of the Army of the Potomac (official table), p. 155",
+    "designation in the unit record: Pennsylvania Cavalry regiment of Col. R. Butler Price (Provost Marshal General)",
+    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
+   ],
+   "tier": "documented",
+   "kit": [],
+   "group": "us-hq-artres",
+   "claims": [
+    "U-us-hq-artres-0085",
+    "U-us-hq-artres-0086"
    ]
   },
   {

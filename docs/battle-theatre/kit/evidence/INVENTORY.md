@@ -3,17 +3,17 @@
 Built by `tools/bt/kit_evidence_plan.py` from the roster (`history/units.json`) and the kit tables; do not edit. One table per research group.
 Letters: **D** documented as built (its support was never re-read against the source), **I** inferred, **P** plausible-procedural, **G** registered open gap, **E** empty. `*` = the value sits on the unit's own record. Dress: count of the twelve dress fields by letter.
 
-## Totals over 850 units in 26 groups
+## Totals over 853 units in 26 groups
 
 | Field | D | I | P | G | E | units that carry the field |
 |---|---|---|---|---|---|---|
-| roster | 0 | 841 | 0 | 0 | 0 | 841 |
-| commander | 46 | 290 | 10 | 0 | 495 | 841 |
-| strength | 0 | 21 | 615 | 0 | 205 | 841 |
-| casualties | 0 | 21 | 0 | 0 | 820 | 841 |
-| arms | 14 | 22 | 477 | 0 | 1 | 514 |
-| guns | 27 | 5 | 0 | 98 | 10 | 140 |
-| dress (twelve kit fields per unit) | 15 | 1235 | 5671 | 0 | 939 | 7860 field cells |
+| roster | 0 | 844 | 0 | 0 | 0 | 844 |
+| commander | 16 | 320 | 13 | 0 | 495 | 844 |
+| strength | 0 | 21 | 617 | 0 | 206 | 844 |
+| casualties | 0 | 21 | 0 | 0 | 823 | 844 |
+| arms | 14 | 22 | 480 | 0 | 1 | 517 |
+| guns | 15 | 17 | 0 | 98 | 10 | 140 |
+| dress (twelve kit fields per unit) | 15 | 1247 | 5692 | 0 | 942 | 7896 field cells |
 
 ## us-1c
 
@@ -277,7 +277,7 @@ Army of the Potomac, V Corps: corps headquarters and the infantry of the three d
 
 Army of the Potomac, VI Corps: corps headquarters and the infantry of the three divisions (Wright, Howe, Newton and Wheaton)
 
-50 units (50 in the roster, 0 kit records with no roster unit).
+52 units (52 in the roster, 0 kit records with no roster unit).
 
 | unit id | name | level | on field | roster | commander | strength | casualties | arms or guns | dress | kit record |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -331,6 +331,8 @@ Army of the Potomac, VI Corps: corps headquarters and the infantry of the three 
 | `us-6c-3d-wheaton-139pa` | 139th PA | regiment | yes | I | E | P | E | P | I1P9E2 | - |
 | `us-6c-2d-1brig` | 1st Brigade | brigade | no | I | E | E | E | - | - | - |
 | `us-6c-1d-provost-4nj` | 4th New Jersey, three companies (provost guard, First Division) | battalion | yes | I | E | P | E | P | I1P9E2 | - |
+| `us-6c-hq-1njcav-l` | 1st New Jersey Cavalry, Company L (VI Corps headquarters) | company | yes | I | P* | P | E | P* | I4P7E1 | `US.CAV.RECON_1NJ_L` |
+| `us-6c-hq-1pacav-h` | 1st Pennsylvania Cavalry, Company H (VI Corps headquarters) | company | yes | I | P* | P | E | P* | I4P7E1 | `US.CAV.RECON_1PA_H` |
 
 ## us-11c
 
@@ -450,7 +452,7 @@ Army of the Potomac, the seven corps artillery brigades (Wainwright, Hazard, Ran
 | `us-3c-art` | Artillery Randolph/Clark | artillery_brigade | yes | I | I | E | E | - | - | - |
 | `us-3c-art-1njb` | 1st NJ B | battery | yes | I | I* | P | E | G | I4P6E2 | `US.ART.1st_NJ_B` |
 | `us-3c-art-1nyd` | 1st NY D | battery | yes | I | I | P | E | G | I4P6E2 | `US.ART.1st_NY_D` |
-| `us-3c-art-4ny` | 4th NY | battery | yes | I | I | P | E | D* | I4P6E2 | `US.ART.4th_NY` |
+| `us-3c-art-4ny` | 4th NY | battery | yes | I | I | P | E | I* | I4P6E2 | `US.ART.4th_NY` |
 | `us-3c-art-1rie` | 1st RI E | battery | yes | I | I | P | E | G | I4P6E2 | `US.ART.1st_RI_E` |
 | `us-3c-art-4usk` | 4th US K | battery | yes | I | I | P | E | G | I4P6E2 | `US.ART.4th_US_K` |
 | `us-5c-art` | Artillery Martin | artillery_brigade | yes | I | I | E | E | - | - | - |
@@ -492,25 +494,25 @@ Army of the Potomac, Artillery Reserve (Tyler: five brigades and the train guard
 | `us-art-reserve` | Artillery Reserve | corps | yes | I | I | I | I | - | - | - |
 | `us-art-reserve-ransom` | 1st Regular Brigade | artillery_brigade | yes | I | I | E | E | - | - | - |
 | `us-art-reserve-ransom-1ush` | 1st US H | battery | yes | I | D* | P | E | D* | I4P6E2 | `US.ART.1st_US_H` |
-| `us-art-reserve-ransom-3usf` | 3rd US F | battery | yes | I | D* | P | E | D* | I4P6E2 | `US.ART.3rd_US_F_K` |
-| `us-art-reserve-ransom-3usk` | 3rd US K | battery | yes | I | D* | P | E | D* | I4P6E2 | `US.ART.3rd_US_F_K` |
+| `us-art-reserve-ransom-3usf` | 3rd US F | battery | yes | I | I* | P | E | I* | I4P6E2 | `US.ART.3rd_US_F_K` |
+| `us-art-reserve-ransom-3usk` | 3rd US K | battery | yes | I | I* | P | E | I* | I4P6E2 | `US.ART.3rd_US_F_K` |
 | `us-art-reserve-ransom-4usc` | 4th US C | battery | yes | I | D* | P | E | D* | I4P6E2 | `US.ART.4th_US_C` |
 | `us-art-reserve-ransom-5usc` | 5th US C | battery | yes | I | D* | P | E | D* | I4P6E2 | `US.ART.5th_US_C` |
 | `us-art-reserve-mcgilvery` | 1st Volunteer Brigade | artillery_brigade | yes | I | I | E | E | - | - | - |
 | `us-art-reserve-mcgilvery-5ma` | 5th MA | battery | yes | I | D* | P | E | D* | I4P6E2 | `US.ART.5th_Massachusetts` |
-| `us-art-reserve-mcgilvery-9ma` | 9th MA | battery | yes | I | D* | P | E | D* | I4P6E2 | `US.ART.9th_Massachusetts` |
+| `us-art-reserve-mcgilvery-9ma` | 9th MA | battery | yes | I | I* | P | E | I* | I4P6E2 | `US.ART.9th_Massachusetts` |
 | `us-art-reserve-mcgilvery-15ny` | 15th NY | battery | yes | I | D* | P | E | D* | I4P6E2 | `US.ART.15th_New_York` |
-| `us-art-reserve-mcgilvery-pac` | PA C | battery | yes | I | D* | P | E | D* | I4P6E2 | `US.ART.Pa_Independent_C_F` |
-| `us-art-reserve-mcgilvery-paf` | PA F | battery | yes | I | D* | P | E | D* | I4P6E2 | `US.ART.Pa_Independent_C_F` |
+| `us-art-reserve-mcgilvery-pac` | PA C | battery | yes | I | I* | P | E | I* | I4P6E2 | `US.ART.Pa_Independent_C_F` |
+| `us-art-reserve-mcgilvery-paf` | PA F | battery | yes | I | I* | P | E | I* | I4P6E2 | `US.ART.Pa_Independent_C_F` |
 | `us-art-reserve-taft` | 2nd Vol Brigade | artillery_brigade | yes | I | I | E | E | - | - | - |
 | `us-art-reserve-taft-1ctheavy` | 1st CT Heavy | battery | partly | I | E | E | E | - | - | `US.ART.1st_Conn_Heavy_B_and_H` |
-| `us-art-reserve-taft-2ct` | 2nd CT | battery | yes | I | D* | P | E | D* | I4P6E2 | `US.ART.2nd_Connecticut` |
+| `us-art-reserve-taft-2ct` | 2nd CT | battery | yes | I | I* | P | E | I* | I4P6E2 | `US.ART.2nd_Connecticut` |
 | `us-art-reserve-taft-5ny` | 5th NY | battery | yes | I | D* | P | E | D* | I4P6E2 | `US.ART.5th_New_York` |
 | `us-art-reserve-huntington` | 3rd Vol Brigade | artillery_brigade | yes | I | I | E | E | - | - | - |
-| `us-art-reserve-huntington-1nh` | 1st NH | battery | yes | I | D* | P | E | D* | I4P6E2 | `US.ART.1st_New_Hampshire` |
-| `us-art-reserve-huntington-1ohh` | 1st OH H | battery | yes | I | D* | P | E | D* | I4P6E2 | `US.ART.1st_Ohio_H` |
-| `us-art-reserve-huntington-1paf` | 1st PA F | battery | yes | I | D* | P | E | D* | I4P6E2 | `US.ART.1st_Pennsylvania_F_G` |
-| `us-art-reserve-huntington-1pag` | 1st PA G | battery | yes | I | D* | P | E | D* | I4P6E2 | `US.ART.1st_Pennsylvania_F_G` |
+| `us-art-reserve-huntington-1nh` | 1st NH | battery | yes | I | I* | P | E | I* | I4P6E2 | `US.ART.1st_New_Hampshire` |
+| `us-art-reserve-huntington-1ohh` | 1st OH H | battery | yes | I | I* | P | E | I* | I4P6E2 | `US.ART.1st_Ohio_H` |
+| `us-art-reserve-huntington-1paf` | 1st PA F | battery | yes | I | I* | P | E | I* | I4P6E2 | `US.ART.1st_Pennsylvania_F_G` |
+| `us-art-reserve-huntington-1pag` | 1st PA G | battery | yes | I | I* | P | E | I* | I4P6E2 | `US.ART.1st_Pennsylvania_F_G` |
 | `us-art-reserve-huntington-wvc` | WV C | battery | yes | I | D* | P | E | D* | I4P6E2 | `US.ART.W_Va_C` |
 | `us-art-reserve-fitzhugh` | 4th Vol Brigade | artillery_brigade | yes | I | I | E | E | - | - | - |
 | `us-art-reserve-fitzhugh-6me` | 6th ME | battery | yes | I | D* | P | E | D* | I4P6E2 | `US.ART.6th_Maine` |
@@ -523,7 +525,7 @@ Army of the Potomac, Artillery Reserve (Tyler: five brigades and the train guard
 | `us-4nj-train-guard` | 4th NJ | regiment | no | I | E | E | E | P | I1P9E2 | - |
 | `us-cav-art-1useg` | 1st US E & G | battery | yes | I | I* | P | E | G | I4P6E2 | `US.ART.1st_US_E_G` |
 | `us-cav-art-1usk` | 1st US K | battery | yes | I | I* | P | E | G | I4P6E2 | `US.ART.1st_US_K` |
-| `us-cav-art-2usa` | 2nd US A | battery | yes | I | D* | P | E | D* | I4P6E2 | `US.ART.2nd_US_A` |
+| `us-cav-art-2usa` | 2nd US A | battery | yes | I | I* | P | E | I* | I4P6E2 | `US.ART.2nd_US_A` |
 | `us-cav-art-2usbl` | 2nd US B & L | battery | yes | I | I* | P | E | G | I4P6E2 | `US.ART.2nd_US_B_L` |
 | `us-cav-art-2usm` | 2nd US M | battery | yes | I | I* | P | E | G | I4P6E2 | `US.ART.2nd_US_M` |
 | `us-cav-art-4use` | 4th US E | battery | yes | I | I* | P | E | G | I4P6E2 | `US.ART.4th_US_E` |
@@ -590,7 +592,7 @@ Army of the Potomac, Cavalry Corps: corps headquarters and the three divisions (
 
 Headquarters of both armies with their guards, escorts, engineers, signal and support troops, and the army-wide kit records and defaults
 
-31 units (11 in the roster, 20 kit records with no roster unit).
+32 units (12 in the roster, 20 kit records with no roster unit).
 
 | unit id | name | level | on field | roster | commander | strength | casualties | arms or guns | dress | kit record |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -604,6 +606,7 @@ Headquarters of both armies with their guards, escorts, engineers, signal and su
 | `us-aop-hq-provost` | Command of the Provost-Marshal-General (Brig. Gen. Marsena R. Patrick) | command | yes | I | E | E | E | - | - | - |
 | `us-aop-hq-signal` | Signal Corps (Capt. Lemuel B. Norton) | company | yes | I | E | E | E | - | - | - |
 | `us-aop-hq-6pacav-e-i` | 6th Pennsylvania Cavalry, Companies E and I (Provost Marshal General) | company | yes | I | P* | E | E | P* | I4P7E1 | `US.CAV.RECON_6PA_EI` |
+| `us-aop-hq-pacav-price` | Pennsylvania Cavalry regiment of Col. R. Butler Price (Provost Marshal General) | regiment | yes | I | P* | E | E | P* | I4P7E1 | `US.CAV.RECON_PRICE` |
 | `us-aop-hq-regular-cav-det` | Regular cavalry detachments (Provost Marshal General) | company | yes | I | P* | E | E | P* | I4P7E1 | `US.CAV.RECON_REGDET` |
 | `US.SUP.AMBULANCE` | Ambulance Corps (Union) | group | not in the roster | I | E | E | E | P | I2P8E2 | `US.SUP.AMBULANCE` |
 | `US.SUP.STRETCHER` | Stretcher bearers | group | not in the roster | I | E | E | E | P | I1P9E2 | `US.SUP.STRETCHER` |
@@ -947,26 +950,26 @@ Army of Northern Virginia, First Corps artillery: the battalions of Cabell, Dear
 | `cs-1c-hood-henry` | Henry's battalion | artillery_battalion | yes | I | I | E | E | - | - | - |
 | `cs-1c-res-art` | Reserve artillery Walton | artillery_group | yes | I | I | E | E | - | - | - |
 | `cs-1c-res-art-alexander` | Alexander's battalion | artillery_battalion | yes | I | I | E | E | - | - | - |
-| `cs-1c-res-art-alexander-ashland` | Ashland | battery | yes | I | D* | P | E | G | I3P8E1 | `CS.ART.Ashland` |
-| `cs-1c-res-art-alexander-bedford` | Bedford | battery | yes | I | D* | P | E | G | I3P8E1 | `CS.ART.Bedford` |
-| `cs-1c-res-art-alexander-brookssc` | Brooks SC | battery | yes | I | D* | P | E | G | I3P8E1 | `CS.ART.Brooks` |
-| `cs-1c-res-art-alexander-madisonla` | Madison LA | battery | yes | I | D* | P | E | G | I3P8E1 | `CS.ART.Madison_La` |
-| `cs-1c-res-art-alexander-richmond` | Richmond | battery | yes | I | D* | P | E | G | I3P8E1 | `CS.ART.Richmond` |
-| `cs-1c-res-art-alexander-bath` | Bath | battery | yes | I | D* | P | E | G | I3P8E1 | `CS.ART.Bath` |
+| `cs-1c-res-art-alexander-ashland` | Ashland | battery | yes | I | I* | P | E | G | I3P8E1 | `CS.ART.Ashland` |
+| `cs-1c-res-art-alexander-bedford` | Bedford | battery | yes | I | I* | P | E | G | I3P8E1 | `CS.ART.Bedford` |
+| `cs-1c-res-art-alexander-brookssc` | Brooks SC | battery | yes | I | I* | P | E | G | I3P8E1 | `CS.ART.Brooks` |
+| `cs-1c-res-art-alexander-madisonla` | Madison LA | battery | yes | I | I* | P | E | G | I3P8E1 | `CS.ART.Madison_La` |
+| `cs-1c-res-art-alexander-richmond` | Richmond | battery | yes | I | I* | P | E | G | I3P8E1 | `CS.ART.Richmond` |
+| `cs-1c-res-art-alexander-bath` | Bath | battery | yes | I | I* | P | E | G | I3P8E1 | `CS.ART.Bath` |
 | `cs-1c-res-art-washington` | Washington (LA) Artillery | artillery_battalion | yes | I | I | E | E | - | - | - |
 | `cs-1c-art` | I Corps artillery | artillery_group | yes | I | E | P | E | E | - | - |
-| `cs-1c-hood-henry-branchnc` | Branch NC battery | battery | yes | I | D* | P | E | G | I3P8E1 | `CS.ART.Branch_NC` |
-| `cs-1c-hood-henry-germansc` | Charleston German SC battery | battery | yes | I | D* | P | E | G | I3P8E1 | `CS.ART.Charleston_German_SC` |
-| `cs-1c-hood-henry-palmettosc` | Palmetto SC battery | battery | yes | I | D* | P | E | G | I3P8E1 | `CS.ART.Palmetto_SC` |
-| `cs-1c-hood-henry-rowannc` | Rowan NC battery | battery | yes | I | D* | P | E | G | I3P8E1 | `CS.ART.Rowan_NC` |
-| `cs-1c-mclaws-cabell-1ncarta` | 1st NC A battery | battery | yes | I | D* | P | E | G | I3P8E1 | `CS.ART.1st_NC_A` |
-| `cs-1c-mclaws-cabell-1richmondhowitzers` | 1st Richmond Howitzers | battery | yes | I | D* | P | E | G | I3P8E1 | `CS.ART.1st_Richmond_Howitzers` |
-| `cs-1c-mclaws-cabell-pulaskiga` | Pulaski GA battery | battery | yes | I | D* | P | E | G | I3P8E1 | `CS.ART.Pulaski_GA` |
-| `cs-1c-mclaws-cabell-troupga` | Troup GA battery | battery | yes | I | D* | P | E | G | I3P8E1 | `CS.ART.Troup_GA` |
+| `cs-1c-hood-henry-branchnc` | Branch NC battery | battery | yes | I | I* | P | E | G | I3P8E1 | `CS.ART.Branch_NC` |
+| `cs-1c-hood-henry-germansc` | Charleston German SC battery | battery | yes | I | I* | P | E | G | I3P8E1 | `CS.ART.Charleston_German_SC` |
+| `cs-1c-hood-henry-palmettosc` | Palmetto SC battery | battery | yes | I | I* | P | E | G | I3P8E1 | `CS.ART.Palmetto_SC` |
+| `cs-1c-hood-henry-rowannc` | Rowan NC battery | battery | yes | I | I* | P | E | G | I3P8E1 | `CS.ART.Rowan_NC` |
+| `cs-1c-mclaws-cabell-1ncarta` | 1st NC A battery | battery | yes | I | I* | P | E | G | I3P8E1 | `CS.ART.1st_NC_A` |
+| `cs-1c-mclaws-cabell-1richmondhowitzers` | 1st Richmond Howitzers | battery | yes | I | I* | P | E | G | I3P8E1 | `CS.ART.1st_Richmond_Howitzers` |
+| `cs-1c-mclaws-cabell-pulaskiga` | Pulaski GA battery | battery | yes | I | I* | P | E | G | I3P8E1 | `CS.ART.Pulaski_GA` |
+| `cs-1c-mclaws-cabell-troupga` | Troup GA battery | battery | yes | I | I* | P | E | G | I3P8E1 | `CS.ART.Troup_GA` |
 | `cs-1c-pickett-dearing-blount` | Blount's battery | battery | yes | I | E | P | E | G | I3P8E1 | `CS.ART.Blount_s` |
-| `cs-1c-pickett-dearing-fauquier` | Fauquier battery | battery | yes | I | D* | P | E | G | I3P8E1 | `CS.ART.Fauquier` |
-| `cs-1c-pickett-dearing-hampden` | Hampden battery | battery | yes | I | D* | P | E | G | I3P8E1 | `CS.ART.Hampden` |
-| `cs-1c-pickett-dearing-richmondfayette` | Richmond Fayette battery | battery | yes | I | D* | P | E | G | I3P8E1 | `CS.ART.Richmond_Fayette` |
+| `cs-1c-pickett-dearing-fauquier` | Fauquier battery | battery | yes | I | I* | P | E | G | I3P8E1 | `CS.ART.Fauquier` |
+| `cs-1c-pickett-dearing-hampden` | Hampden battery | battery | yes | I | I* | P | E | G | I3P8E1 | `CS.ART.Hampden` |
+| `cs-1c-pickett-dearing-richmondfayette` | Richmond Fayette battery | battery | yes | I | I* | P | E | G | I3P8E1 | `CS.ART.Richmond_Fayette` |
 | `cs-1c-res-art-washington-1co` | Squires battery | battery | yes | I | E | P | E | G | I3P8E1 | `CS.ART.Squires` |
 | `cs-1c-res-art-washington-2co` | Richardson battery | battery | yes | I | E | P | E | G | I3P8E1 | `CS.ART.Richardson` |
 | `cs-1c-res-art-washington-3co` | Miller battery | battery | yes | I | E | P | E | G | I3P8E1 | `CS.ART.Miller` |
@@ -1084,8 +1087,8 @@ Army of Northern Virginia, Stuart's cavalry division (Hampton, Fitz Lee, W. H. F
 | `cs-cav-imboden` | Imboden's command | command | not on the main field | I | I | E | E | - | - | - |
 | `cs-cav-horse-art-breathed` | Breathed battery | battery | yes | I | E | P | E | G | I3P8E1 | `CS.ART.Breathed` |
 | `cs-cav-horse-art-chew` | Chew battery | battery | yes | I | E | P | E | G | I3P8E1 | `CS.ART.Chew` |
-| `cs-cav-horse-art-griffin` | Griffin battery | battery | yes | I | D* | P | E | G | I3P8E1 | `CS.ART.Griffin` |
-| `cs-cav-horse-art-hart` | Hart battery | battery | yes | I | D* | P | E | G | I3P8E1 | `CS.ART.Hart` |
+| `cs-cav-horse-art-griffin` | Griffin battery | battery | yes | I | I* | P | E | G | I3P8E1 | `CS.ART.Griffin` |
+| `cs-cav-horse-art-hart` | Hart battery | battery | yes | I | I* | P | E | G | I3P8E1 | `CS.ART.Hart` |
 | `cs-cav-horse-art-mcgregor` | McGregor battery | battery | yes | I | E | P | E | G | I3P8E1 | `CS.ART.McGregor` |
 | `cs-cav-horse-art-moorman` | Moorman battery | battery | yes | I | E | P | E | G | I3P8E1 | `CS.ART.Moorman` |
 | `cs-cav-imboden-18va` | 18th Virginia Cavalry (Imboden) | regiment | not on the main field | I | I* | E | E | P* | I1P10E1 | `CS.CAV.18VA` |

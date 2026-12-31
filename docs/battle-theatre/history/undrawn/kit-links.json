@@ -1415,6 +1415,34 @@
    "register": "EG-RECON-ROSTER-6"
   },
   {
+   "roster": "us-6c-hq-1njcav-l",
+   "group": "us-6c-1d-2d",
+   "claims": [
+    "U-us-6c-1d-2d-0001"
+   ],
+   "roster_name": "1st New Jersey Cavalry, Company L (VI Corps headquarters)",
+   "parent": "us-6c",
+   "level": "company",
+   "arm": "cavalry",
+   "status": "on_field",
+   "tier": "documented",
+   "register": "EG-RECON-ROSTER-6"
+  },
+  {
+   "roster": "us-6c-hq-1pacav-h",
+   "group": "us-6c-1d-2d",
+   "claims": [
+    "U-us-6c-1d-2d-0002"
+   ],
+   "roster_name": "1st Pennsylvania Cavalry, Company H (VI Corps headquarters)",
+   "parent": "us-6c",
+   "level": "company",
+   "arm": "cavalry",
+   "status": "on_field",
+   "tier": "documented",
+   "register": "EG-RECON-ROSTER-6"
+  },
+  {
    "roster": "us-aop-hq-6pacav-e-i",
    "group": "us-hq-artres",
    "claims": [
@@ -1437,6 +1465,21 @@
    "roster_name": "Oneida (New York) Cavalry (guards and orderlies)",
    "parent": "us-aop-hq",
    "level": "company",
+   "arm": "cavalry",
+   "status": "on_field",
+   "tier": "documented",
+   "register": "EG-RECON-ROSTER-6"
+  },
+  {
+   "roster": "us-aop-hq-pacav-price",
+   "group": "us-hq-artres",
+   "claims": [
+    "U-us-hq-artres-0085",
+    "U-us-hq-artres-0086"
+   ],
+   "roster_name": "Pennsylvania Cavalry regiment of Col. R. Butler Price (Provost Marshal General)",
+   "parent": "us-aop-hq-provost",
+   "level": "regiment",
    "arm": "cavalry",
    "status": "on_field",
    "tier": "documented",
@@ -1557,52 +1600,6 @@
    "tier": "inferred",
    "register": "EG-RECON-ROSTER-6",
    "deferred": "the kit holds the 2d and 3d Richmond Howitzers as ONE record and the roster carries it as one unit (cs-2c-res-art-1vaartbn-2and3rh, 8 guns, EG-RECON-ROSTER-2): adding the two separate batteries as well would draw them twice; merge when the joint record is split"
-  },
-  {
-   "roster": "us-6c-hq-1njcav-l",
-   "group": "us-6c-1d-2d",
-   "claims": [
-    "U-us-6c-1d-2d-0001"
-   ],
-   "roster_name": "1st New Jersey Cavalry, Company L (VI Corps headquarters)",
-   "parent": "us-6c",
-   "level": "company",
-   "arm": "cavalry",
-   "status": "on_field",
-   "tier": "documented",
-   "register": "EG-RECON-ROSTER-6",
-   "deferred": "the unit has a road of approach (from its headquarters: the Baltimore Pike for the Sixth Corps, the Taneytown Road for the Provost Marshal General) and no place on the loaded ground: the layer would show it only where its road leaves the ground, and the rule of DEC-GROUND-EXTEND-1 (tests/ground-extend.test.mjs) is that no unit stands at the edge of the ground (a place for it must be read from a report first); merge when a place is read (EG-RECON-Q20-15)"
-  },
-  {
-   "roster": "us-6c-hq-1pacav-h",
-   "group": "us-6c-1d-2d",
-   "claims": [
-    "U-us-6c-1d-2d-0002"
-   ],
-   "roster_name": "1st Pennsylvania Cavalry, Company H (VI Corps headquarters)",
-   "parent": "us-6c",
-   "level": "company",
-   "arm": "cavalry",
-   "status": "on_field",
-   "tier": "documented",
-   "register": "EG-RECON-ROSTER-6",
-   "deferred": "the unit has a road of approach (from its headquarters: the Baltimore Pike for the Sixth Corps, the Taneytown Road for the Provost Marshal General) and no place on the loaded ground: the layer would show it only where its road leaves the ground, and the rule of DEC-GROUND-EXTEND-1 (tests/ground-extend.test.mjs) is that no unit stands at the edge of the ground (a place for it must be read from a report first); merge when a place is read (EG-RECON-Q20-15)"
-  },
-  {
-   "roster": "us-aop-hq-pacav-price",
-   "group": "us-hq-artres",
-   "claims": [
-    "U-us-hq-artres-0085",
-    "U-us-hq-artres-0086"
-   ],
-   "roster_name": "Pennsylvania Cavalry regiment of Col. R. Butler Price (Provost Marshal General)",
-   "parent": "us-aop-hq-provost",
-   "level": "regiment",
-   "arm": "cavalry",
-   "status": "on_field",
-   "tier": "documented",
-   "register": "EG-RECON-ROSTER-6",
-   "deferred": "the unit has a road of approach (from its headquarters: the Baltimore Pike for the Sixth Corps, the Taneytown Road for the Provost Marshal General) and no place on the loaded ground: the layer would show it only where its road leaves the ground, and the rule of DEC-GROUND-EXTEND-1 (tests/ground-extend.test.mjs) is that no unit stands at the edge of the ground (a place for it must be read from a report first); merge when a place is read (EG-RECON-Q20-15)"
   }
  ]
 }

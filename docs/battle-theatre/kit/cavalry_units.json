@@ -12,9 +12,9 @@
   "gap_status": "open_gap (tier 'gap': PDF lists GAP rows as open gaps and gives them no tier)",
   "kind": "cavalry_units",
   "counts": {
-   "regiments_and_battalions": 72,
+   "regiments_and_battalions": 75,
    "formations": 15,
-   "kit_units": 72
+   "kit_units": 75
   }
  },
  "formations": [
@@ -1694,6 +1694,75 @@
     "label": "RECONSTRUCTED, not documented",
     "register": "EG-RECON-Q20-10",
     "commander_claim": "U-us-cav-2d-3d-art-0006"
+   }
+  },
+  "US.CAV.RECON_1NJ_L": {
+   "id": "US.CAV.RECON_1NJ_L",
+   "name": "1st New Jersey Cavalry, Company L (VI Corps headquarters)",
+   "army": "union",
+   "parent": "VI Corps headquarters",
+   "commander_printed": "Capt Craft",
+   "companies_printed": "Co L",
+   "source_keys": [],
+   "tier_printed": "plausible-procedural",
+   "tier": "plausible-procedural",
+   "weak_source": false,
+   "tier_note": null,
+   "weapon_assignment_ids": [],
+   "presence": null,
+   "notes": "RECONSTRUCTED, not documented (register EG-RECON-Q20, DEC-RECON-Q20-1): the Official Records table prints this unit and its commander (unit record U-us-6c-1d-2d-0001); no held text reads its arms, horses or dress; arms: the army's cavalry default (EG-CAV-11)",
+   "reconstructed_company_card": {
+    "roster_unit": "us-6c-hq-1njcav-l",
+    "tier": "plausible-procedural",
+    "label": "RECONSTRUCTED, not documented",
+    "register": "EG-RECON-Q20-20",
+    "commander_claim": "U-us-6c-1d-2d-0001"
+   }
+  },
+  "US.CAV.RECON_1PA_H": {
+   "id": "US.CAV.RECON_1PA_H",
+   "name": "1st Pennsylvania Cavalry, Company H (VI Corps headquarters)",
+   "army": "union",
+   "parent": "VI Corps headquarters",
+   "commander_printed": "Capt Craft",
+   "companies_printed": "Co H",
+   "source_keys": [],
+   "tier_printed": "plausible-procedural",
+   "tier": "plausible-procedural",
+   "weak_source": false,
+   "tier_note": null,
+   "weapon_assignment_ids": [],
+   "presence": null,
+   "notes": "RECONSTRUCTED, not documented (register EG-RECON-Q20, DEC-RECON-Q20-1): the Official Records table prints this unit and its commander (unit record U-us-6c-1d-2d-0002); no held text reads its arms, horses or dress; arms: the army's cavalry default (EG-CAV-11)",
+   "reconstructed_company_card": {
+    "roster_unit": "us-6c-hq-1pacav-h",
+    "tier": "plausible-procedural",
+    "label": "RECONSTRUCTED, not documented",
+    "register": "EG-RECON-Q20-21",
+    "commander_claim": "U-us-6c-1d-2d-0002"
+   }
+  },
+  "US.CAV.RECON_PRICE": {
+   "id": "US.CAV.RECON_PRICE",
+   "name": "Pennsylvania Cavalry regiment of Col. R. Butler Price (Provost Marshal General)",
+   "army": "union",
+   "parent": "Army of the Potomac, Provost Marshal General",
+   "commander_printed": "Col Price",
+   "companies_printed": null,
+   "source_keys": [],
+   "tier_printed": "plausible-procedural",
+   "tier": "plausible-procedural",
+   "weak_source": false,
+   "tier_note": null,
+   "weapon_assignment_ids": [],
+   "presence": null,
+   "notes": "RECONSTRUCTED, not documented (register EG-RECON-Q20, DEC-RECON-Q20-1): the Official Records table prints this unit and its commander (unit record U-us-hq-artres-0085); no held text reads its arms, horses or dress; arms: the army's cavalry default (EG-CAV-11)",
+   "reconstructed_company_card": {
+    "roster_unit": "us-aop-hq-pacav-price",
+    "tier": "plausible-procedural",
+    "label": "RECONSTRUCTED, not documented",
+    "register": "EG-RECON-Q20-22",
+    "commander_claim": "U-us-hq-artres-0085"
    }
   }
  },
@@ -5925,6 +5994,153 @@
     "tier": "plausible-procedural"
    },
    "notes": "RECONSTRUCTED, not documented (register EG-RECON-Q20, DEC-RECON-Q20-1): the Official Records table prints this unit and its commander (unit record U-us-cav-2d-3d-art-0006); no held text reads its arms, horses or dress; arms: the army's cavalry default (EG-CAV-11)"
+  },
+  "US.CAV.RECON_1NJ_L": {
+   "id": "US.CAV.RECON_1NJ_L",
+   "name": "1st New Jersey Cavalry, Company L (VI Corps headquarters)",
+   "army": "union",
+   "scope": "company",
+   "branch": "cavalry",
+   "group": "us_cavalry",
+   "hierarchy_printed": "VI Corps headquarters",
+   "corps": "CAV",
+   "division": null,
+   "brigade": null,
+   "state": null,
+   "presence": {
+    "status": "present_at_gettysburg",
+    "arrival": null,
+    "arrival_note": "arrival/departure windows live in PDF B.2.4 (not in B.6); not checked here"
+   },
+   "inherits": "default.union.cavalry",
+   "fields": {
+    "weapon": {
+     "allowed": [],
+     "tier_printed": "plausible-procedural",
+     "tier": "plausible-procedural",
+     "weak_source": false,
+     "source_keys": [],
+     "source_basis": "none",
+     "tier_printed_raw": "no regimental arms record (plan B.6.15.4); the army default applies",
+     "note": "arms of this regiment are an open gap (EG-CAV-11); the draw is the army default cavalry draw, plausible-procedural; Spencer never, Henry never",
+     "flagged": true,
+     "gap_id": "EG-CAV-11",
+     "date_fallback": "inherit_default",
+     "tier_declared": "plausible-procedural"
+    }
+   },
+   "zouave_policy": "none",
+   "forbidden_tags": [],
+   "allowed_tags": [],
+   "open": [],
+   "dispute_ids": [],
+   "parse_status": "parsed",
+   "weapon_assignment_ids": [],
+   "printed": {
+    "documented": "Capt Craft; Co L",
+    "open": "dress; arms",
+    "default": "default union cavalry",
+    "tier": "plausible-procedural"
+   },
+   "notes": "RECONSTRUCTED, not documented (register EG-RECON-Q20, DEC-RECON-Q20-1): the Official Records table prints this unit and its commander (unit record U-us-6c-1d-2d-0001); no held text reads its arms, horses or dress; arms: the army's cavalry default (EG-CAV-11)"
+  },
+  "US.CAV.RECON_1PA_H": {
+   "id": "US.CAV.RECON_1PA_H",
+   "name": "1st Pennsylvania Cavalry, Company H (VI Corps headquarters)",
+   "army": "union",
+   "scope": "company",
+   "branch": "cavalry",
+   "group": "us_cavalry",
+   "hierarchy_printed": "VI Corps headquarters",
+   "corps": "CAV",
+   "division": null,
+   "brigade": null,
+   "state": null,
+   "presence": {
+    "status": "present_at_gettysburg",
+    "arrival": null,
+    "arrival_note": "arrival/departure windows live in PDF B.2.4 (not in B.6); not checked here"
+   },
+   "inherits": "default.union.cavalry",
+   "fields": {
+    "weapon": {
+     "allowed": [],
+     "tier_printed": "plausible-procedural",
+     "tier": "plausible-procedural",
+     "weak_source": false,
+     "source_keys": [],
+     "source_basis": "none",
+     "tier_printed_raw": "no regimental arms record (plan B.6.15.4); the army default applies",
+     "note": "arms of this regiment are an open gap (EG-CAV-11); the draw is the army default cavalry draw, plausible-procedural; Spencer never, Henry never",
+     "flagged": true,
+     "gap_id": "EG-CAV-11",
+     "date_fallback": "inherit_default",
+     "tier_declared": "plausible-procedural"
+    }
+   },
+   "zouave_policy": "none",
+   "forbidden_tags": [],
+   "allowed_tags": [],
+   "open": [],
+   "dispute_ids": [],
+   "parse_status": "parsed",
+   "weapon_assignment_ids": [],
+   "printed": {
+    "documented": "Capt Craft; Co H",
+    "open": "dress; arms",
+    "default": "default union cavalry",
+    "tier": "plausible-procedural"
+   },
+   "notes": "RECONSTRUCTED, not documented (register EG-RECON-Q20, DEC-RECON-Q20-1): the Official Records table prints this unit and its commander (unit record U-us-6c-1d-2d-0002); no held text reads its arms, horses or dress; arms: the army's cavalry default (EG-CAV-11)"
+  },
+  "US.CAV.RECON_PRICE": {
+   "id": "US.CAV.RECON_PRICE",
+   "name": "Pennsylvania Cavalry regiment of Col. R. Butler Price (Provost Marshal General)",
+   "army": "union",
+   "scope": "regiment",
+   "branch": "cavalry",
+   "group": "us_cavalry",
+   "hierarchy_printed": "Army of the Potomac, Provost Marshal General",
+   "corps": "CAV",
+   "division": null,
+   "brigade": null,
+   "state": null,
+   "presence": {
+    "status": "present_at_gettysburg",
+    "arrival": null,
+    "arrival_note": "arrival/departure windows live in PDF B.2.4 (not in B.6); not checked here"
+   },
+   "inherits": "default.union.cavalry",
+   "fields": {
+    "weapon": {
+     "allowed": [],
+     "tier_printed": "plausible-procedural",
+     "tier": "plausible-procedural",
+     "weak_source": false,
+     "source_keys": [],
+     "source_basis": "none",
+     "tier_printed_raw": "no regimental arms record (plan B.6.15.4); the army default applies",
+     "note": "arms of this regiment are an open gap (EG-CAV-11); the draw is the army default cavalry draw, plausible-procedural; Spencer never, Henry never",
+     "flagged": true,
+     "gap_id": "EG-CAV-11",
+     "date_fallback": "inherit_default",
+     "tier_declared": "plausible-procedural"
+    }
+   },
+   "zouave_policy": "none",
+   "forbidden_tags": [],
+   "allowed_tags": [],
+   "open": [],
+   "dispute_ids": [],
+   "parse_status": "parsed",
+   "weapon_assignment_ids": [],
+   "printed": {
+    "documented": "Col Price",
+    "open": "dress; arms",
+    "default": "default union cavalry",
+    "tier": "plausible-procedural"
+   },
+   "notes": "RECONSTRUCTED, not documented (register EG-RECON-Q20, DEC-RECON-Q20-1): the Official Records table prints this unit and its commander (unit record U-us-hq-artres-0085); no held text reads its arms, horses or dress; arms: the army's cavalry default (EG-CAV-11)"
   }
  },
  "strengths": [
