@@ -61,7 +61,7 @@ export function variantFromManifest(m) {
   colourWords.BLANKET = ['blanket_gray', 'blanket_brown', 'blanket_blue'][h(seed, 50) % 3];
   V.styles = Object.fromEntries(Object.entries(styles).map(([k, s]) => [k, { item: s.item, plate: s.plate, army: s.army, sling: s.sling, fur: s.fur, wide: s.wide, painted: s.painted, cs: s.cs }]));
   // weapon, bayonet, sidearm
-  const wid = first(m, 'weapon'); V.weapon = wid; if (wid && !WEAPON_VISUALS[wid]) throw new Error('no visual for weapon ' + wid);
+  const wid = first(m, 'weapon') === 'weapon_none_officer_no_long_arm' ? null : first(m, 'weapon'); V.weapon = wid;       // an officer's explicit 'no long arm' item (history/figures.mjs, DEC-RECON-Q20-1) draws no long arm if (wid && !WEAPON_VISUALS[wid]) throw new Error('no visual for weapon ' + wid);
   const by = first(m, 'bayonet'); V.bayonet = by ? spec(by).state : 'none'; if (V.bayonet !== 'none' && (!wid || WEAPON_VISUALS[wid].type !== 'long' || WEAPON_VISUALS[wid].spec.kind === 'carbine')) V.bayonet = 'none';
   if (V.bayonet === 'scabbard') mask |= 1 << ACC_CLASSES.indexOf('scabbard'); else mask &= ~(1 << ACC_CLASSES.indexOf('scabbard'));
   V.sidearm = (m.fields.sidearm_sword ? m.fields.sidearm_sword.items : []).filter(i => { const s = ITEM_VISUALS[i]; return !(s && s.none); });

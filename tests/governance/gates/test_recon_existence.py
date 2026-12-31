@@ -141,7 +141,7 @@ class Kit(unittest.TestCase):
                     self.assertIn(v['validity_tier'], ('inferred', 'plausible-procedural'), k)
                     self.assertTrue(v['validity_basis'], k)
                     self.assertEqual(v['valid_to'], 'open', k)
-        self.assertEqual(n, 249)
+        self.assertEqual(n, 250)      # DEC-RECON-Q20-1: 250 (249 before): the catalogue item weapon_none_officer_no_long_arm (an officer figure's explicit no-long-arm item)
         self.assertEqual(wp['weapons']['colt_army_1860']['valid_from'], '1860-01-01')
         self.assertEqual(wp['weapons']['m1863_rifle_musket']['valid_from'], '1864-01-01')      # barred: not in issue at Gettysburg
         self.assertEqual(ks['items']['kepi_m1858']['valid_from'], '1858-01-01')

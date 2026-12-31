@@ -90,7 +90,7 @@ const FLAGS = {
 };
 const STATE = {
   pack_knapsack_on: { slot: 'pack_state', pack: 'knapsack' }, pack_blanket_roll_only: { slot: 'pack_state', pack: 'roll' }, pack_none_haversack_canteen: { slot: 'pack_state', pack: 'none' }, pack_dropped: { slot: 'pack_state', pack: 'none', dropped: true }, pack_used_as_cover: { slot: 'pack_state', pack: 'none', cover: true },
-  bayonet_scabbarded: { slot: 'bayonet', state: 'scabbard' }, bayonet_fixed: { slot: 'bayonet', state: 'fixed' }, bayonet_absent: { slot: 'bayonet', state: 'none' }, bayonet_none_not_applicable: { slot: 'bayonet', state: 'none' },
+  bayonet_scabbarded: { slot: 'bayonet', state: 'scabbard' }, bayonet_fixed: { slot: 'bayonet', state: 'fixed' }, bayonet_absent: { slot: 'bayonet', state: 'none' }, bayonet_none_not_applicable: { slot: 'bayonet', state: 'none' }, weapon_none_officer_no_long_arm: { slot: 'weapon', none: true },
   sidearm_none: { slot: 'sidearm', none: true }, sash_none: { slot: 'sash', none: true }, cs_pocket_revolver_or_pistol: { slot: 'sidearm', hand: 'revolver_generic' },
 };
 export const ITEM_VISUALS = { ...HEAD, ...COAT, ...TROUSERS, ...SHOES, ...SHIRTS, ...ACCOUT, ...BADGE, ...FLAGS, ...STATE };

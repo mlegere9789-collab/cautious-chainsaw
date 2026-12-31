@@ -609,6 +609,10 @@ def validate_manifest(m, presence_fn=None, kit=None):
         for iid in fv.get("items", []):
             if fld == "bayonet" and iid == "bayonet_none_not_applicable" and (not long_arms or u["branch"] == "cavalry" or rank in OFFICERS or u["branch"] not in LONG_ARM_BRANCHES):
                 continue          # rule: no long arm -> bayonet not applicable
+            if fld == "weapon" and iid == "weapon_none_officer_no_long_arm" and rank in OFFICERS and u["branch"] == "cavalry":
+                continue          # DEC-RECON-Q20-1: an officer figure of a cavalry unit has no long arm (the weapon-field counterpart of the bayonet rule above)
+            if fld == "flag_or_instrument" and iid == "bugle" and m.get("role") == "trumpeter" and u["branch"] == "cavalry":
+                continue          # DEC-RECON-Q20-1: the trumpeter figure of a cavalry unit carries the bugle (marked plausible-procedural; captured for a Confederate unit); like the colour of a bearer it is not drawn from the unit's spec
             if iid not in allowed:
                 # date-specific message
                 anywhere = find_entries_anywhere(kit, uid, fld, iid, variant) or [e for e in spec["allowed"] if e["item"] == iid]
@@ -625,9 +629,13 @@ def validate_manifest(m, presence_fn=None, kit=None):
                 a = kit.assign[aid]
                 if a["status"] == "assigned":
                     for iid in fv.get("items", []):
+                        if iid == "weapon_none_officer_no_long_arm":
+                            continue          # DEC-RECON-Q20-1: not a weapon (an officer figure's explicit no-long-arm item)
                         if iid not in a["weapon_ids"] and iid not in (a.get("candidates_unconfirmed") or []):
                             _fail(out, "WRONG_WEAPON_NOT_ASSIGNED", "weapon %s is not in assignment %s %s" % (iid, aid, a["weapon_ids"]), fld, iid)
                 for iid in fv.get("items", []):
+                    if iid == "weapon_none_officer_no_long_arm":
+                        continue          # DEC-RECON-Q20-1: the explicit "no long arm" item of an officer figure is no weapon
                     if iid in (a.get("forbidden_weapon_ids") or []):
                         _fail(out, "WRONG_WEAPON_FORBIDDEN_FOR_UNIT", "weapon %s forbidden for assignment %s" % (iid, aid), fld, iid)
     # badge

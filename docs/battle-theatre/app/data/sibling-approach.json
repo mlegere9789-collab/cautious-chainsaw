@@ -1836,6 +1836,13 @@
    "code": "sibling",
    "why": "drawn by the road of the sibling formations of cs-1c: Chambersburg Pike"
   },
+  "cs-2c-escort-randolph": {
+   "status": "open",
+   "code": "siblings_disagree",
+   "why": "the documented sibling formations of the corps name different roads (for example the Second Corps: Early the Harrisburg Road, Rodes the Carlisle Road): none is chosen (Chambersburg Pike (AP-19, cs-2c-johnson-nicholls); Chambersburg Pike (AP-20, cs-2c-johnson-andrews); Harrisburg Road (AP-36, cs-2c-early); Harrisburg Road (AP-37, cs-2c-early-hays); Harrisburg Road (AP-38, cs-2c-early-hoke); Carlisle Road (AP-39, cs-2c-rodes); Carlisle Road (AP-40, cs-2c-rodes-carter))",
+   "v5_code": "movement_order",
+   "day_position": false
+  },
   "cs-2c-res-art-1vaartbn-2and3rh": {
    "status": "open",
    "code": "road_conflict_no_place",
@@ -1913,6 +1920,13 @@
    "v5_code": "earlier_march",
    "day_position": false
   },
+  "us-11c-hq-1incav-i-k": {
+   "status": "open",
+   "code": "route_not_a_road",
+   "why": "a report of the line of command names a road or a route that the repository cannot place (the road from Scotland, the route by Horner’s Mill, a railroad, a road named only by a village or a mill): none is guessed (POS-A-CV1-038: “the balance of the corps on the road past Horner's Mills”)",
+   "v5_code": "no_road_named",
+   "day_position": false
+  },
   "us-11c-hq-8ny-co": {
    "status": "open",
    "code": "route_not_a_road",
@@ -1927,11 +1941,18 @@
    "v5_code": "movement_in_field",
    "day_position": false
   },
-  "us-aop-hq-provost": {
+  "us-5c-hq-17pacav-d-h": {
    "status": "open",
-   "code": "no_sibling_road",
-   "why": "no other formation of the corps has a documented road of approach, so there is nothing to take the road from",
+   "code": "sibling_road_no_day_position",
+   "why": "the sibling road is available, but the unit has no single-label day position (a Bachelder sheet), so a drawn unit would only stand in a column at the edge of the ground: not drawn",
    "v5_code": "movement_in_field",
+   "day_position": false
+  },
+  "us-aop-hq-oneida-cav": {
+   "status": "open",
+   "code": "no_figure",
+   "why": "a headquarters, staff or grouping entry: the record gives it no figure",
+   "v5_code": "no_figure",
    "day_position": false
   },
   "us-aop-hq-signal": {
@@ -1939,6 +1960,13 @@
    "code": "no_sibling_road",
    "why": "no other formation of the corps has a documented road of approach, so there is nothing to take the road from",
    "v5_code": "movement_in_field",
+   "day_position": false
+  },
+  "us-cav-3d-hq-1oh-c": {
+   "status": "open",
+   "code": "siblings_disagree",
+   "why": "the documented sibling formations of the corps name different roads (for example the Second Corps: Early the Harrisburg Road, Rodes the Carlisle Road): none is chosen (Emmitsburg Road (AP-05, us-cav-1d-merritt); Hanover Road (AP-13, us-cav-2d-gregg); Hanover Road (AP-35, us-cav-2d); Emmitsburg Road (AP-45, us-cav-1d))",
+   "v5_code": "road_not_printed",
    "day_position": false
   },
   "us-cav-art-1useg": {
@@ -1996,6 +2024,20 @@
    "why": "the documented sibling formations of the corps name different roads (for example the Second Corps: Early the Harrisburg Road, Rodes the Carlisle Road): none is chosen (Emmitsburg Road (AP-05, us-cav-1d-merritt); Hanover Road (AP-13, us-cav-2d-gregg); Hanover Road (AP-35, us-cav-2d); Emmitsburg Road (AP-45, us-cav-1d))",
    "v5_code": "movement_in_field",
    "day_position": false
+  },
+  "us-aop-hq-6pacav-e-i": {
+   "status": "open",
+   "code": "no_figure",
+   "why": "a headquarters, staff or grouping entry: the record gives it no figure",
+   "v5_code": "no_figure",
+   "day_position": false
+  },
+  "us-aop-hq-regular-cav-det": {
+   "status": "open",
+   "code": "no_figure",
+   "why": "a headquarters, staff or grouping entry: the record gives it no figure",
+   "v5_code": "no_figure",
+   "day_position": false
   }
  },
  "reviewed_claims": [
@@ -2049,7 +2091,7 @@
   "POS-E-CS-1C-PICKETT-002"
  ],
  "counts": {
-  "open_leaves_v5": 164,
+  "open_leaves_v5": 170,
   "drawn": 86,
   "records": 11
  }

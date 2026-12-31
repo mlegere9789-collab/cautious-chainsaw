@@ -23,10 +23,15 @@ _GUNLANE = 'the battalion is a leaf unit whose fire window plays a marked stand-
 _CAVCARD = 'gate Q20 judges every cavalry unit of the layer by a cavalry kit card (kit/cavalry_units.json: arms, horses, dress with their sources) or by a record that puts it off the field; no held text reads the arms, horses or dress of this company, so a card would be invented and the unit, merged without one, adds about five Q20 items that FAIL (13 such companies: 70 items, Q20 FAIL 63 to 133, measured on a scratch tree) and, with no road and no place, one Q06 item; merge when a card is written from a source'
 _EDGE = 'the unit has a road of approach (the Baltimore Pike, from the Sixth Corps) and no place on the loaded ground: the layer would show it only where its road leaves the ground, and the rule of DEC-GROUND-EXTEND-1 (tests/ground-extend.test.mjs) is that no unit stands at the edge of the ground (a place for it must be read from a report first); merge when a place is read'
 _INVENTORY = 'a battery whose guns no held text counts is filled with the default of the structures lane (policy "default", app/src/structures/artillery.mjs): merged, the Union batteries draw 374 guns and the printed inventory is 366 to 372 (tests/structures-ws6.test.mjs, "never more than the printed inventory"); merge when the number of its pieces is read'
-ADDED_DEFER = {'cs-2c-res-art-1vaartbn-2richmondhowitzers': 'the kit holds the 2d and 3d Richmond Howitzers as ONE record and the roster carries it as one unit (cs-2c-res-art-1vaartbn-2and3rh, 8 guns, EG-RECON-ROSTER-2): adding the two separate batteries as well would draw them twice; merge when the joint record is split',
+CAVCARD_HELD = False
+# DEC-RECON-Q20-1: three of the 13 cavalry companies have a road of approach and no place on the ground (they would stand at the edge of the loaded ground, which the rule of DEC-GROUND-EXTEND-1, tests/ground-extend.test.mjs, forbids): held back like the 4th New Jersey.
+_EDGE2 = 'the unit has a road of approach (from its headquarters: the Baltimore Pike for the Sixth Corps, the Taneytown Road for the Provost Marshal General) and no place on the loaded ground: the layer would show it only where its road leaves the ground, and the rule of DEC-GROUND-EXTEND-1 (tests/ground-extend.test.mjs) is that no unit stands at the edge of the ground (a place for it must be read from a report first); merge when a place is read (EG-RECON-Q20-15)'
+EDGE_COMPANIES = ('us-6c-hq-1njcav-l', 'us-6c-hq-1pacav-h', 'us-aop-hq-pacav-price')
+ADDED_DEFER = {'us-6c-hq-1njcav-l': _EDGE2, 'us-6c-hq-1pacav-h': _EDGE2, 'us-aop-hq-pacav-price': _EDGE2,
+               'cs-2c-res-art-1vaartbn-2richmondhowitzers': 'the kit holds the 2d and 3d Richmond Howitzers as ONE record and the roster carries it as one unit (cs-2c-res-art-1vaartbn-2and3rh, 8 guns, EG-RECON-ROSTER-2): adding the two separate batteries as well would draw them twice; merge when the joint record is split',
                'cs-2c-res-art-1vaartbn-3richmondhowitzers': 'the kit holds the 2d and 3d Richmond Howitzers as ONE record and the roster carries it as one unit (cs-2c-res-art-1vaartbn-2and3rh, 8 guns, EG-RECON-ROSTER-2): adding the two separate batteries as well would draw them twice; merge when the joint record is split'}
 # DEC-RECON-ROSTER-3: the reasons _EDGE (4th New Jersey: a place is now a marked reconstruction), _INVENTORY (the section of Battery H: McGilvery prints its two guns) and _GUNLANE (Cutts' and Poague's batteries: the windows are re-read
-# per battery) were lifted; the texts above are kept as the record of what was held back and why.
+# per battery) were lifted; the texts above are kept as the record of what was held back and why. The three cavalry companies of EDGE_COMPANIES (DEC-RECON-Q20-1) and the two Richmond Howitzers stay held back.
 
 
 
@@ -186,7 +191,8 @@ def run(main):
         if u.get('action') != 'add' or rid in linked:
             continue
         ent_ = {'roster': rid, 'group': gid, 'claims': [x['claim_id'] for _g, x in gs], 'roster_name': u['name'], 'parent': u['parent'], 'level': u['level'], 'arm': u['arm'], 'status': u.get('status', 'on_field'), 'tier': r['tier'], 'register': 'EG-RECON-ROSTER-6'}
-        if u['arm'] == 'cavalry' and u['parent'] not in ADDED_DEFER and rid not in ADDED_DEFER:
+        # DEC-RECON-Q20-1: the 13 cavalry companies are merged (a marked reconstruction kit card each, EG-RECON-Q20-n); the switch CAVCARD_HELD (False) keeps the old reason _CAVCARD available as the record of why they were held
+        if CAVCARD_HELD and u['arm'] == 'cavalry' and u['parent'] not in ADDED_DEFER and rid not in ADDED_DEFER:
             added_deferred.append(dict(ent_, deferred=_CAVCARD))
         elif u['parent'] in ADDED_DEFER or rid in ADDED_DEFER:
             added_deferred.append(dict(ent_, deferred=ADDED_DEFER.get(rid) or ADDED_DEFER[u['parent']]))

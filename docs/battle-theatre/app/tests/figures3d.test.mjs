@@ -77,8 +77,8 @@ test('body shape keys: every body-conforming part has the same topology at every
   for (const id of ['coat:sack', 'coat:frock', 'coat:zouave', 'coat:shirt', 'trousers:straight:0:0', 'trousers:baggy:1:1', 'foot:brogan', 'foot:gaiter', 'acc:belt:oval_us', 'acc:sash:w', 'acc:blanket_roll', 'acc:knapsack:std']) for (const lod of [0, 1]) { const p = lib.part(id, lod); assert.ok(p.deltas, `deltas for ${id}@${lod}`); assert.equal(p.deltas.length, SHAPE_KEYS.length * p.mesh.nv * 3); let mx = 0; for (const v of p.deltas) { assert.ok(Number.isFinite(v)); mx = Math.max(mx, Math.abs(v)); } assert.ok((mx > 1e-4 || !/^(coat|trousers|foot)/.test(id)) && mx < 0.09, `${id}@${lod} max delta ${mx}`); }
 });
 
-test('every catalogue item (191) and every weapon record (45) has a visual; every kit variant of the whole population resolves; no barred or reference-only item is ever drawn; every part id asked for is in the catalogue', () => {
-  assert.equal(Object.keys(specs.items).length, 191); assert.equal(Object.keys(weapons.weapons).length, 45);
+test('every catalogue item (192) and every weapon record (45) has a visual; every kit variant of the whole population resolves; no barred or reference-only item is ever drawn; every part id asked for is in the catalogue', () => {
+  assert.equal(Object.keys(specs.items).length, 192);       // 192: DEC-RECON-Q20-1 added weapon_none_officer_no_long_arm (an officer figure's explicit no-long-arm item), 191 before assert.equal(Object.keys(weapons.weapons).length, 45);
   for (const k of Object.keys(specs.items)) assert.ok(ITEM_VISUALS[k], 'no visual for item ' + k); for (const k of Object.keys(weapons.weapons)) assert.ok(WEAPON_VISUALS[k], 'no visual for weapon ' + k);
   for (const k of Object.keys(ITEM_VISUALS)) assert.ok(specs.items[k], 'visual for an item the kit does not have: ' + k);
   const cat = new Set(catalog), unknownParts = new Set(), barred = []; let n = 0;

@@ -3,23 +3,23 @@
 Built by `tools/bt/kit_evidence_plan.py` from the roster (`history/units.json`) and the kit tables; do not edit. One table per research group.
 Letters: **D** documented as built (its support was never re-read against the source), **I** inferred, **P** plausible-procedural, **G** registered open gap, **E** empty. `*` = the value sits on the unit's own record. Dress: count of the twelve dress fields by letter.
 
-## Totals over 840 units in 26 groups
+## Totals over 850 units in 26 groups
 
 | Field | D | I | P | G | E | units that carry the field |
 |---|---|---|---|---|---|---|
-| roster | 0 | 831 | 0 | 0 | 0 | 831 |
-| commander | 46 | 290 | 0 | 0 | 495 | 831 |
-| strength | 0 | 21 | 608 | 0 | 202 | 831 |
-| casualties | 0 | 21 | 0 | 0 | 810 | 831 |
-| arms | 14 | 20 | 469 | 0 | 1 | 504 |
+| roster | 0 | 841 | 0 | 0 | 0 | 841 |
+| commander | 46 | 290 | 10 | 0 | 495 | 841 |
+| strength | 0 | 21 | 615 | 0 | 205 | 841 |
+| casualties | 0 | 21 | 0 | 0 | 820 | 841 |
+| arms | 14 | 22 | 477 | 0 | 1 | 514 |
 | guns | 27 | 5 | 0 | 98 | 10 | 140 |
-| dress (twelve kit fields per unit) | 15 | 1261 | 5535 | 0 | 929 | 7740 field cells |
+| dress (twelve kit fields per unit) | 15 | 1235 | 5671 | 0 | 939 | 7860 field cells |
 
 ## us-1c
 
 Army of the Potomac, I Corps: corps headquarters and the infantry of the three divisions (Wadsworth, Robinson, Doubleday and Rowley)
 
-43 units (43 in the roster, 0 kit records with no roster unit).
+44 units (44 in the roster, 0 kit records with no roster unit).
 
 | unit id | name | level | on field | roster | commander | strength | casualties | arms or guns | dress | kit record |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -66,12 +66,13 @@ Army of the Potomac, I Corps: corps headquarters and the infantry of the three d
 | `us-1c-3d-stannard-13vt` | 13th VT | regiment | yes | I | E | P | E | P | I2P9E1 | `US.13VT` |
 | `us-1c-3d-stannard-14vt` | 14th VT | regiment | yes | I | E | P | E | P | I2P9E1 | `US.14VT` |
 | `us-1c-3d-stannard-16vt` | 16th VT | regiment | yes | I | E | P | E | P | I3P8E1 | `US.16VT` |
+| `us-1c-hq-1mecav-l` | 1st Maine Cavalry, Company L (I Corps headquarters) | company | yes | I | P* | P | E | P* | I4P7E1 | `US.CAV.RECON_1ME_L` |
 
 ## us-2c-1d
 
 Army of the Potomac, II Corps: corps headquarters and the 1st Division (Caldwell: Cross, Kelly, Zook, Brooke)
 
-25 units (25 in the roster, 0 kit records with no roster unit).
+26 units (26 in the roster, 0 kit records with no roster unit).
 
 | unit id | name | level | on field | roster | commander | strength | casualties | arms or guns | dress | kit record |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -100,6 +101,7 @@ Army of the Potomac, II Corps: corps headquarters and the 1st Division (Caldwell
 | `us-2c-1d-brooke-53pa` | 53rd PA | regiment | yes | I | E | P | E | P | I1P9E2 | - |
 | `us-2c-1d-brooke-145pa` | 145th PA | regiment | yes | I | E | P | E | P | I1P9E2 | - |
 | `us-hancock-acting` | Maj. Gen. Hancock (II Corps commander acting for Meade, Jul 1) | person | yes | I | I | E | E | - | - | - |
+| `us-2c-hq-6nycav-d-k` | 6th New York Cavalry, Companies D and K (II Corps headquarters) | company | yes | I | P* | P | E | I* | I4P7E1 | `US.CAV.RECON_6NY_DK` |
 
 ## us-2c-2d3d
 
@@ -215,7 +217,7 @@ Army of the Potomac, III Corps: 2nd Division (Humphreys: Carr, Brewster, Burling
 
 Army of the Potomac, V Corps: corps headquarters and the infantry of the three divisions (Barnes, Ayres, Crawford)
 
-50 units (50 in the roster, 0 kit records with no roster unit).
+51 units (51 in the roster, 0 kit records with no roster unit).
 
 | unit id | name | level | on field | roster | commander | strength | casualties | arms or guns | dress | kit record |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -269,6 +271,7 @@ Army of the Potomac, V Corps: corps headquarters and the infantry of the three d
 | `us-5c-1d-sweitzer-32ma-co-c` | 32nd MA Company C | company | no | I | E | E | E | P | I1P9E2 | - |
 | `us-5c-5ny` | 5th New York Infantry (Duryee's Zouaves) | regiment | no | I | E | E | E | E | E12 | `US.5NY_INF` |
 | `us-5c-hq-12ny-d-e` | 12th New York Infantry, Companies D and E (V Corps headquarters) | company | yes | I | E | P | E | P | I1P9E2 | - |
+| `us-5c-hq-17pacav-d-h` | 17th Pennsylvania Cavalry, Companies D and H (V Corps headquarters) | company | yes | I | P* | P | E | I* | I4P7E1 | `US.CAV.RECON_17PA_DH` |
 
 ## us-6c
 
@@ -333,7 +336,7 @@ Army of the Potomac, VI Corps: corps headquarters and the infantry of the three 
 
 Army of the Potomac, XI Corps: corps headquarters and the infantry of the three divisions (Barlow and Ames, von Steinwehr, Schurz)
 
-37 units (37 in the roster, 0 kit records with no roster unit).
+38 units (38 in the roster, 0 kit records with no roster unit).
 
 | unit id | name | level | on field | roster | commander | strength | casualties | arms or guns | dress | kit record |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -373,6 +376,7 @@ Army of the Potomac, XI Corps: corps headquarters and the infantry of the three 
 | `us-11c-3d-krzyzanowski-82oh` | 82nd OH | regiment | yes | I | E | P | E | P | I1P9E2 | - |
 | `us-11c-3d-krzyzanowski-75pa` | 75th PA | regiment | yes | I | E | P | E | P | I1P10E1 | `US.75PA` |
 | `us-11c-3d-krzyzanowski-26wi` | 26th WI | regiment | yes | I | E | P | E | P | I1P10E1 | `US.26WI` |
+| `us-11c-hq-1incav-i-k` | 1st Indiana Cavalry, Companies I and K (XI Corps headquarters) | company | yes | I | P* | P | E | P* | I4P7E1 | `US.CAV.RECON_1IN_IK` |
 | `us-11c-hq-8ny-co` | 8th New York Infantry, one company (XI Corps headquarters) | company | yes | I | E | P | E | P | I1P9E2 | - |
 
 ## us-12c
@@ -530,7 +534,7 @@ Army of the Potomac, Artillery Reserve (Tyler: five brigades and the train guard
 
 Army of the Potomac, Cavalry Corps: corps headquarters and the three divisions (Buford, D. McM. Gregg, Kilpatrick)
 
-45 units (44 in the roster, 1 kit records with no roster unit).
+47 units (46 in the roster, 1 kit records with no roster unit).
 
 | unit id | name | level | on field | roster | commander | strength | casualties | arms or guns | dress | kit record |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -576,15 +580,17 @@ Army of the Potomac, Cavalry Corps: corps headquarters and the three divisions (
 | `us-cav-3d-custer-6mi` | 6th MI | regiment | yes | I | I* | P | E | P* | I4P7E1 | `US.CAV.6MICH` |
 | `us-cav-3d-custer-7mi` | 7th MI | regiment | yes | I | I* | P | E | P* | I4P7E1 | `US.CAV.7MICH` |
 | `us-cav-2d-huey` | Huey's 2nd Brigade | brigade | no | I | I | E | E | - | - | - |
+| `us-cav-2d-hq-1oh-a` | 1st Ohio Cavalry, Company A (headquarters guard, Second Cavalry Division) | company | yes | I | P* | P | E | P* | I4P7E1 | `US.CAV.RECON_1OH_A` |
 | `us-cav-2d-mcintosh-3paheavy-h` | 3d Pennsylvania Heavy Artillery, section of Battery H, serving as light artillery (McIntosh) | battery | yes | I | E | P | E | E | I4P6E2 | - |
 | `us-cav-2d-mcintosh-purnell-a` | Purnell Legion Co A | company | yes | I | I* | P | E | P* | I4P7E1 | `US.CAV.PURNELL_A` |
+| `us-cav-3d-hq-1oh-c` | 1st Ohio Cavalry, Company C (headquarters guard, Third Cavalry Division) | company | yes | I | P* | P | E | P* | I4P7E1 | `US.CAV.RECON_1OH_C` |
 | `US.CAV.3WV` | 3rd West Virginia Cavalry (Cos A, C) | regiment | not in the roster | I | I* | E | E | I* | I4P7E1 | `US.CAV.3WV` |
 
 ## army-hq
 
 Headquarters of both armies with their guards, escorts, engineers, signal and support troops, and the army-wide kit records and defaults
 
-28 units (8 in the roster, 20 kit records with no roster unit).
+31 units (11 in the roster, 20 kit records with no roster unit).
 
 | unit id | name | level | on field | roster | commander | strength | casualties | arms or guns | dress | kit record |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -594,8 +600,11 @@ Headquarters of both armies with their guards, escorts, engineers, signal and su
 | `cs-anv-hq` | Army headquarters | headquarters | yes | I | I | E | E | - | - | - |
 | `cs-anv-others-generic` | others (not individually named) | group | no | I | E | E | E | - | - | `CS.OTHERS` |
 | `cs-anv-sharpshooters-generic` | Other Confederate sharpshooter battalions (about 16 fielded) | group | no | I | E | E | E | - | - | `CS.SS_GENERIC` |
+| `us-aop-hq-oneida-cav` | Oneida (New York) Cavalry (guards and orderlies) | company | yes | I | P* | E | E | P* | I4P7E1 | `US.CAV.RECON_ONEIDA` |
 | `us-aop-hq-provost` | Command of the Provost-Marshal-General (Brig. Gen. Marsena R. Patrick) | command | yes | I | E | E | E | - | - | - |
 | `us-aop-hq-signal` | Signal Corps (Capt. Lemuel B. Norton) | company | yes | I | E | E | E | - | - | - |
+| `us-aop-hq-6pacav-e-i` | 6th Pennsylvania Cavalry, Companies E and I (Provost Marshal General) | company | yes | I | P* | E | E | P* | I4P7E1 | `US.CAV.RECON_6PA_EI` |
+| `us-aop-hq-regular-cav-det` | Regular cavalry detachments (Provost Marshal General) | company | yes | I | P* | E | E | P* | I4P7E1 | `US.CAV.RECON_REGDET` |
 | `US.SUP.AMBULANCE` | Ambulance Corps (Union) | group | not in the roster | I | E | E | E | P | I2P8E2 | `US.SUP.AMBULANCE` |
 | `US.SUP.STRETCHER` | Stretcher bearers | group | not in the roster | I | E | E | E | P | I1P9E2 | `US.SUP.STRETCHER` |
 | `US.SUP.MEDICAL` | Hospital stewards and surgeons (Union) | group | not in the roster | I | E | E | E | P | I1P9E2 | `US.SUP.MEDICAL` |
@@ -615,7 +624,7 @@ Headquarters of both armies with their guards, escorts, engineers, signal and su
 | `default.confederate.infantry` | default record: default.confederate.infantry | default | default every unit of that army and arm inherits | - | - | - | - | P* | I1P10E1 | `default.confederate.infantry` |
 | `default.confederate.officers` | default record: default.confederate.officers | default | default every unit of that army and arm inherits | - | - | - | - | - | D3I2E7 | `default.confederate.officers` |
 | `default.confederate.artillery` | default record: default.confederate.artillery | default | default every unit of that army and arm inherits | - | - | - | - | P | I3P8E1 | `default.confederate.artillery` |
-| `default.confederate.cavalry` | default record: default.confederate.cavalry | default | default every unit of that army and arm inherits | - | - | - | - | P* | I3P8E1 | `default.confederate.cavalry` |
+| `default.confederate.cavalry` | default record: default.confederate.cavalry | default | default every unit of that army and arm inherits | - | - | - | - | P* | I1P10E1 | `default.confederate.cavalry` |
 
 ## cs-mclaws
 
@@ -717,7 +726,7 @@ Army of Northern Virginia, First Corps: Hood's division (Law, Robertson, G. T. A
 
 Army of Northern Virginia, Second Corps headquarters and Early's division (Hays, Smith, Hoke and Avery, Gordon)
 
-25 units (25 in the roster, 0 kit records with no roster unit).
+26 units (26 in the roster, 0 kit records with no roster unit).
 
 | unit id | name | level | on field | roster | commander | strength | casualties | arms or guns | dress | kit record |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -746,6 +755,7 @@ Army of Northern Virginia, Second Corps headquarters and Early's division (Hays,
 | `cs-2c-early-gordon-61ga` | 61st GA | regiment | yes | I | E | P | E | P | I1P10E1 | `CS.GORDON` |
 | `cs-13va-winchester` | 13th VA | regiment | no | I | E | E | E | P | I1P10E1 | - |
 | `cs-58va-winchester` | 58th VA | regiment | no | I | E | E | E | P | I1P10E1 | - |
+| `cs-2c-escort-randolph` | Randolph's Company Virginia Cavalry (escort, Second Corps) | company | yes | I | P* | P | E | P* | I1P10E1 | `US.CAV.RECON_RANDOLPH` |
 
 ## cs-johnson
 
@@ -1039,33 +1049,33 @@ Army of Northern Virginia, Stuart's cavalry division (Hampton, Fitz Lee, W. H. F
 
 | unit id | name | level | on field | roster | commander | strength | casualties | arms or guns | dress | kit record |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `cs-2c-early-35vacavalrybn` | 35th VA Cavalry Bn | battalion | yes | I | I* | P | E | P* | I3P8E1 | `CS.CAV.35VABN` |
+| `cs-2c-early-35vacavalrybn` | 35th VA Cavalry Bn | battalion | yes | I | I* | P | E | P* | I1P10E1 | `CS.CAV.35VABN` |
 | `cs-cav-div` | Cavalry Division | division | yes | I | I | I | I | - | - | - |
 | `cs-cav-hampton` | Hampton | brigade | yes | I | I | E | E | - | - | - |
-| `cs-cav-hampton-1nc` | 1st NC | regiment | yes | I | I* | P | E | P* | I3P8E1 | `CS.CAV.1NC` |
-| `cs-cav-hampton-1sc` | 1st SC | regiment | yes | I | I* | P | E | P* | I3P8E1 | `CS.CAV.1SC` |
-| `cs-cav-hampton-2sc` | 2nd SC | regiment | yes | I | I* | P | E | P* | I3P8E1 | `CS.CAV.2SC` |
-| `cs-cav-hampton-cobbslegion` | Cobb’s Legion | regiment | yes | I | I* | P | E | P* | I3P8E1 | `CS.CAV.COBB` |
-| `cs-cav-hampton-jeffdavislegion` | Jeff Davis Legion | regiment | yes | I | I* | P | E | P* | I3P8E1 | `CS.CAV.JDAVIS` |
-| `cs-cav-hampton-phillipslegion` | Phillips Legion | regiment | yes | I | I* | P | E | P* | I3P8E1 | `CS.CAV.PHILLIPS` |
+| `cs-cav-hampton-1nc` | 1st NC | regiment | yes | I | I* | P | E | P* | I1P10E1 | `CS.CAV.1NC` |
+| `cs-cav-hampton-1sc` | 1st SC | regiment | yes | I | I* | P | E | P* | I1P10E1 | `CS.CAV.1SC` |
+| `cs-cav-hampton-2sc` | 2nd SC | regiment | yes | I | I* | P | E | P* | I1P10E1 | `CS.CAV.2SC` |
+| `cs-cav-hampton-cobbslegion` | Cobb’s Legion | regiment | yes | I | I* | P | E | P* | I1P10E1 | `CS.CAV.COBB` |
+| `cs-cav-hampton-jeffdavislegion` | Jeff Davis Legion | regiment | yes | I | I* | P | E | P* | I1P10E1 | `CS.CAV.JDAVIS` |
+| `cs-cav-hampton-phillipslegion` | Phillips Legion | regiment | yes | I | I* | P | E | P* | I1P10E1 | `CS.CAV.PHILLIPS` |
 | `cs-cav-flee` | F. Lee | brigade | yes | I | I | E | E | - | - | - |
-| `cs-cav-flee-1mdbn` | 1st MD Bn | battalion | yes | I | I* | P | E | P* | I3P8E1 | `CS.CAV.1MDBN` |
-| `cs-cav-flee-1va` | 1st VA | regiment | yes | I | I* | P | E | P* | I3P8E1 | `CS.CAV.1VA` |
-| `cs-cav-flee-2va` | 2nd VA | regiment | yes | I | I* | P | E | P* | I3P8E1 | `CS.CAV.2VA` |
-| `cs-cav-flee-3va` | 3rd VA | regiment | yes | I | I* | P | E | P* | I3P8E1 | `CS.CAV.3VA` |
-| `cs-cav-flee-4va` | 4th VA | regiment | yes | I | I* | P | E | P* | I3P8E1 | `CS.CAV.4VA` |
-| `cs-cav-flee-5va` | 5th VA | regiment | yes | I | I* | P | E | P* | I3P8E1 | `CS.CAV.5VA` |
+| `cs-cav-flee-1mdbn` | 1st MD Bn | battalion | yes | I | I* | P | E | P* | I1P10E1 | `CS.CAV.1MDBN` |
+| `cs-cav-flee-1va` | 1st VA | regiment | yes | I | I* | P | E | P* | I1P10E1 | `CS.CAV.1VA` |
+| `cs-cav-flee-2va` | 2nd VA | regiment | yes | I | I* | P | E | P* | I1P10E1 | `CS.CAV.2VA` |
+| `cs-cav-flee-3va` | 3rd VA | regiment | yes | I | I* | P | E | P* | I1P10E1 | `CS.CAV.3VA` |
+| `cs-cav-flee-4va` | 4th VA | regiment | yes | I | I* | P | E | P* | I1P10E1 | `CS.CAV.4VA` |
+| `cs-cav-flee-5va` | 5th VA | regiment | yes | I | I* | P | E | P* | I1P10E1 | `CS.CAV.5VA` |
 | `cs-cav-jenkins` | Jenkins/Witcher | brigade | yes | I | I | E | E | - | - | - |
-| `cs-cav-jenkins-14va` | 14th VA | regiment | yes | I | I* | P | E | P* | I3P8E1 | `CS.CAV.14VA` |
-| `cs-cav-jenkins-16va` | 16th VA | regiment | yes | I | I* | P | E | P* | I3P8E1 | `CS.CAV.16VA` |
-| `cs-cav-jenkins-17va` | 17th VA | regiment | yes | I | I* | P | E | P* | I3P8E1 | `CS.CAV.17VA` |
-| `cs-cav-jenkins-34vabn` | 34th VA Bn | battalion | yes | I | D* | P | E | D* | D1I2P8E1 | `CS.34VACAVBN` |
-| `cs-cav-jenkins-36vabn` | 36th VA Bn | battalion | yes | I | I* | P | E | P* | I3P8E1 | `CS.CAV.36VABN` |
+| `cs-cav-jenkins-14va` | 14th VA | regiment | yes | I | I* | P | E | P* | I1P10E1 | `CS.CAV.14VA` |
+| `cs-cav-jenkins-16va` | 16th VA | regiment | yes | I | I* | P | E | P* | I1P10E1 | `CS.CAV.16VA` |
+| `cs-cav-jenkins-17va` | 17th VA | regiment | yes | I | I* | P | E | P* | I1P10E1 | `CS.CAV.17VA` |
+| `cs-cav-jenkins-34vabn` | 34th VA Bn | battalion | yes | I | D* | P | E | D* | D1I1P9E1 | `CS.34VACAVBN` |
+| `cs-cav-jenkins-36vabn` | 36th VA Bn | battalion | yes | I | I* | P | E | P* | I1P10E1 | `CS.CAV.36VABN` |
 | `cs-cav-chambliss` | W. H. F. Lee/Chambliss | brigade | yes | I | I | E | E | - | - | - |
-| `cs-cav-chambliss-2nc` | 2nd NC | regiment | yes | I | I* | P | E | P* | I3P8E1 | `CS.CAV.2NC` |
-| `cs-cav-chambliss-9va` | 9th VA | regiment | yes | I | I* | P | E | P* | I3P8E1 | `CS.CAV.9VA` |
-| `cs-cav-chambliss-10va` | 10th VA | regiment | yes | I | I* | P | E | P* | I3P8E1 | `CS.CAV.10VA` |
-| `cs-cav-chambliss-13va` | 13th VA | regiment | yes | I | I* | P | E | P* | I3P8E1 | `CS.CAV.13VA` |
+| `cs-cav-chambliss-2nc` | 2nd NC | regiment | yes | I | I* | P | E | P* | I1P10E1 | `CS.CAV.2NC` |
+| `cs-cav-chambliss-9va` | 9th VA | regiment | yes | I | I* | P | E | P* | I1P10E1 | `CS.CAV.9VA` |
+| `cs-cav-chambliss-10va` | 10th VA | regiment | yes | I | I* | P | E | P* | I1P10E1 | `CS.CAV.10VA` |
+| `cs-cav-chambliss-13va` | 13th VA | regiment | yes | I | I* | P | E | P* | I1P10E1 | `CS.CAV.13VA` |
 | `cs-cav-horse-art` | Stuart Horse Artillery | artillery_battalion | yes | I | I | E | E | - | - | - |
 | `cs-cav-flee-chambliss` | Fitzhugh Lee’s and Chambliss’s Brigades | group | yes | I | I | E | E | - | - | - |
 | `cs-cav-robertson-jones-imboden` | Robertson’s and Jones’s Brigades; Imboden | group | not on the main field | I | I | E | E | - | - | - |
@@ -1078,14 +1088,14 @@ Army of Northern Virginia, Stuart's cavalry division (Hampton, Fitz Lee, W. H. F
 | `cs-cav-horse-art-hart` | Hart battery | battery | yes | I | D* | P | E | G | I3P8E1 | `CS.ART.Hart` |
 | `cs-cav-horse-art-mcgregor` | McGregor battery | battery | yes | I | E | P | E | G | I3P8E1 | `CS.ART.McGregor` |
 | `cs-cav-horse-art-moorman` | Moorman battery | battery | yes | I | E | P | E | G | I3P8E1 | `CS.ART.Moorman` |
-| `cs-cav-imboden-18va` | 18th Virginia Cavalry (Imboden) | regiment | not on the main field | I | I* | E | E | P* | I3P8E1 | `CS.CAV.18VA` |
-| `cs-cav-imboden-62va` | 62nd Virginia Mounted Infantry | regiment | not on the main field | I | I* | E | E | P* | I3P8E1 | `CS.CAV.62VA` |
-| `cs-cav-imboden-mcneill` | McNeill's Partisan Rangers | regiment | not on the main field | I | I* | E | E | P* | I3P8E1 | `CS.CAV.MCNEILL` |
+| `cs-cav-imboden-18va` | 18th Virginia Cavalry (Imboden) | regiment | not on the main field | I | I* | E | E | P* | I1P10E1 | `CS.CAV.18VA` |
+| `cs-cav-imboden-62va` | 62nd Virginia Mounted Infantry | regiment | not on the main field | I | I* | E | E | P* | I1P10E1 | `CS.CAV.62VA` |
+| `cs-cav-imboden-mcneill` | McNeill's Partisan Rangers | regiment | not on the main field | I | I* | E | E | P* | I1P10E1 | `CS.CAV.MCNEILL` |
 | `cs-cav-jenkins-jacksonbattery` | Jackson's (Virginia) Battery (Jenkins) | battery | yes | I | E | P | E | E | I3P8E1 | - |
-| `cs-cav-jones-11va` | 11th Virginia Cavalry | regiment | not on the main field | I | I* | E | E | P* | I3P8E1 | `CS.CAV.11VA` |
-| `cs-cav-jones-12va` | 12th Virginia Cavalry | regiment | not on the main field | I | I* | E | E | P* | I3P8E1 | `CS.CAV.12VA` |
-| `cs-cav-jones-6va` | 6th Virginia Cavalry | regiment | not on the main field | I | I* | E | E | P* | I3P8E1 | `CS.CAV.6VA` |
-| `cs-cav-jones-7va` | 7th Virginia Cavalry | regiment | not on the main field | I | I* | E | E | P* | I3P8E1 | `CS.CAV.7VA` |
-| `cs-cav-robertson-4nc` | 4th North Carolina Cavalry | regiment | not on the main field | I | I* | E | E | P* | I3P8E1 | `CS.CAV.4NC` |
-| `cs-cav-robertson-5nc` | 5th North Carolina Cavalry | regiment | not on the main field | I | I* | E | E | P* | I3P8E1 | `CS.CAV.5NC` |
+| `cs-cav-jones-11va` | 11th Virginia Cavalry | regiment | not on the main field | I | I* | E | E | P* | I1P10E1 | `CS.CAV.11VA` |
+| `cs-cav-jones-12va` | 12th Virginia Cavalry | regiment | not on the main field | I | I* | E | E | P* | I1P10E1 | `CS.CAV.12VA` |
+| `cs-cav-jones-6va` | 6th Virginia Cavalry | regiment | not on the main field | I | I* | E | E | P* | I1P10E1 | `CS.CAV.6VA` |
+| `cs-cav-jones-7va` | 7th Virginia Cavalry | regiment | not on the main field | I | I* | E | E | P* | I1P10E1 | `CS.CAV.7VA` |
+| `cs-cav-robertson-4nc` | 4th North Carolina Cavalry | regiment | not on the main field | I | I* | E | E | P* | I1P10E1 | `CS.CAV.4NC` |
+| `cs-cav-robertson-5nc` | 5th North Carolina Cavalry | regiment | not on the main field | I | I* | E | E | P* | I1P10E1 | `CS.CAV.5NC` |
 

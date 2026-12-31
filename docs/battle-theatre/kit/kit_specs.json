@@ -14,7 +14,7 @@
   "counts": {
    "units": 135,
    "defaults": 9,
-   "items": 191,
+   "items": 192,
    "disputes": 2,
    "open_items": 45,
    "unit_fields_with_tier": 210,
@@ -3324,6 +3324,17 @@
    "kind": "bayonet",
    "army": "either",
    "label": "Not applicable (no bayonet-bearing arm)",
+   "tags": [],
+   "valid_from": "1861-04-12",
+   "valid_to": "open",
+   "validity_rule": "RX-KIT",
+   "validity_tier": "plausible-procedural",
+   "validity_basis": "no year in the item's label: bounded only by the first day of the war (12 April 1861); no source dates the item itself; valid_to open: no held source ends it inside the scene (DEC-RECON-EXISTENCE-1, rule RX-KIT)"
+  },
+  "weapon_none_officer_no_long_arm": {
+   "kind": "weapon",
+   "army": "either",
+   "label": "Not applicable (an officer figure has no long arm in the manifest rule; no carbine is assigned to him)",
    "tags": [],
    "valid_from": "1861-04-12",
    "valid_to": "open",
@@ -6872,16 +6883,31 @@
        "weak_source": false,
        "source_keys": [],
        "captured": true
+      },
+      {
+       "item": "bridle_union_cav",
+       "share": "some",
+       "weight": {
+        "value": 2.0,
+        "kind": "tuning_parameter",
+        "historical_basis": false
+       },
+       "detail": "RECONSTRUCTED, not documented (EG-CAV-09, DEC-RECON-Q20-1): a captured Federal bridle; no held source prints a Confederate cavalry bridle by regiment",
+       "tier_printed": "plausible-procedural",
+       "tier": "plausible-procedural",
+       "weak_source": false,
+       "source_keys": [],
+       "captured": true
       }
      ],
      "tier_printed": "per_component",
-     "tier": "inferred",
+     "tier": "plausible-procedural",
      "weak_source": true,
      "source_keys": [
       "Wiki-CSUnif"
      ],
      "source_basis": "printed_per_row",
-     "tier_declared": "inferred"
+     "tier_declared": "plausible-procedural"
     },
     "sidearm_sword": {
      "allowed": [
@@ -6904,10 +6930,23 @@
         "historical_basis": false
        },
        "detail": "owned by several Confederate generals"
+      },
+      {
+       "item": "m1860_light_cav_saber",
+       "share": "some",
+       "weight": {
+        "value": 2.0,
+        "kind": "tuning_parameter",
+        "historical_basis": false
+       },
+       "detail": "RECONSTRUCTED, not documented (EG-CAV-09, DEC-RECON-Q20-1): a captured Federal M1860 light cavalry sabre; no held source prints the sabre of a Confederate trooper by regiment",
+       "tier": "plausible-procedural",
+       "flagged": true,
+       "captured": true
       }
      ],
      "tier_printed": "inferred",
-     "tier": "inferred",
+     "tier": "plausible-procedural",
      "weak_source": true,
      "source_keys": [
       "Wiki-LeMat"

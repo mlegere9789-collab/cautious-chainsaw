@@ -189,7 +189,7 @@ def test_a_kit_that_is_kept_as_a_stray_is_not_rekeyed():
 
 def test_held_back_added_units_are_confirmed_by_a_unit_record_with_a_reason_and_not_in_the_tree():
     d = ADDED_DEFERRED
-    assert len(d) == 15 and all(x['deferred'] and len(x['deferred']) > 60 and x['roster'] not in UNITS for x in d)      # 13 cavalry companies (no kit card: Q20) and the 2 Richmond Howitzers (the joint record); DEC-RECON-ROSTER-3 merged the 7 batteries of Cutts' and Poague's battalions, the 4th New Jersey and the section of Battery H, 3d Pennsylvania Heavy Artillery (24 to 15) (joint unit), the 4th New Jersey (no place), the section of 3d Pennsylvania Heavy Artillery H (inventory)
+    assert len(d) == 5 and all(x['deferred'] and len(x['deferred']) > 60 and x['roster'] not in UNITS for x in d)      # 3 cavalry companies with a road and no place on the ground (DEC-RECON-Q20-1: the other ten are merged with a marked card) and the 2 Richmond Howitzers (the joint record); DEC-RECON-ROSTER-3 merged the 7 batteries of Cutts' and Poague's battalions, the 4th New Jersey and the section of Battery H, 3d Pennsylvania Heavy Artillery (14 to 5)
     rows = {}
     for x in d:
         rows.setdefault(x['group'], {r['claim_id']: r for r in map(json.loads, open(os.path.join(UND, x['group'] + '.jsonl'), encoding='utf-8'))})
@@ -198,7 +198,7 @@ def test_held_back_added_units_are_confirmed_by_a_unit_record_with_a_reason_and_
 
 
 def test_added_units_have_their_group_record_and_stand_in_the_tree_with_the_marked_row():
-    assert len(ADDED) == 15      # 6 by DEC-RECON-ROSTER-2, 9 by DEC-RECON-ROSTER-3 (the Sumter companies, Poague's four batteries, the 4th New Jersey, the section of Battery H)
+    assert len(ADDED) == 25      # 6 by DEC-RECON-ROSTER-2, 10 by DEC-RECON-Q20-1 (the cavalry companies with a marked card), 9 by DEC-RECON-ROSTER-3 (the Sumter companies, Poague's four batteries, the 4th New Jersey, the section of Battery H)
     for a in ADDED:
         u = UNITS[a['roster']]
         assert u['parent'] == a['parent'] and 'reconstructed_roster_row' in u['flags'] and u['source'] == 'UNDRAWN-ROSTER', a['roster']
@@ -321,7 +321,10 @@ def test_return_rows_for_the_provost_command_and_the_signal_corps_are_in_the_evi
 
 def test_units_without_a_printed_strength_have_a_marked_figure_and_the_returns_are_adopted():
     U = UNITS
-    assert U['us-aop-hq-provost']['strength_verified']['status'] == 'adopted' and U['us-aop-hq-provost']['strength_verified']['max'] == 1529
+    # the command of the Provost-Marshal-General holds its row of the return of 30 June in the table (documented: 84 officers, 1,445 men, 1,787 present); once DEC-RECON-Q20-1 merged two of its cavalry companies it is a formation, so the row is the TOTAL its children share and the unit itself is not adopted as a leaf (DEC-RECON-ROSTER-3: it was adopted as a leaf at 1,529 before)
+    assert U['us-aop-hq-provost']['children'] and not U['us-aop-hq-provost'].get('strength_verified')
+    T = J(os.path.join(BT, 'kit', 'verified_oob.json'))['units']['us-aop-hq-provost']['strength']['figures']
+    assert {(f['basis'], f['men'], f['low'], f['tier']) for f in T} >= {('present_for_duty', 'enlisted_only', 1445, 'documented'), ('present_for_duty', 'officers_only', 84, 'documented'), ('aggregate_present', 'aggregate', 1787, 'documented')}
     for uid in ('cs-anv-hq', 'cs-1c-art'):
         sv = U[uid]['strength_verified']
         assert sv['status'] == 'reconstructed' and sv['method'] == 'named_persons' and sv['tier'] == 'plausible-procedural' and sv['register'] == 'EG-RECON-ROSTER-8', uid
