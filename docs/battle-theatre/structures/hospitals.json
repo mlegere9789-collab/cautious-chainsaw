@@ -1291,8 +1291,11 @@
   {
    "role": "Ambulance Corps",
    "notes": "Created Aug 1862 under medical control. Command ladder: captain per corps, 1st lieutenant per division, 2nd lieutenant per brigade, sergeant per regiment. Each ambulance: a driver and two stretcher-bearers (three privates)",
-   "tier": "documented",
-   "src": "Wiki-Amb"
+   "tier": "inferred",
+   "src": "Wiki-Amb",
+   "tier_printed_before": "documented",
+   "weak_source": true,
+   "tier_reason": "lowered from documented: the only source key is a Wikipedia article (a lead, not documentation, Law cl. 4); DEC-RECON-Q02Q19-2"
   },
   {
    "role": "Ambulances per unit",
@@ -1353,7 +1356,11 @@
    "actors": "Ambulance Corps privates and drivers",
    "window": "From first casualties Jul 1; peak Jul 2 afternoon-night and Jul 3 afternoon",
    "tier": "documented",
-   "basis": "Wiki-Amb; NPS-Field"
+   "basis": "Wiki-Amb; NPS-Field",
+   "source_keys": [
+    "Wiki-Amb",
+    "NPS-Field"
+   ]
   },
   {
    "behaviour": "Ambulance haul along Taneytown Road / Baltimore Pike corridor to division and corps hospitals",
@@ -1367,21 +1374,31 @@
    "actors": "Hospital staff",
    "window": "Night Jul 2-3; midday Jul 3",
    "tier": "documented",
-   "basis": "HMDB; HN-Spangler"
+   "basis": "HMDB; HN-Spangler",
+   "source_keys": [
+    "HMDB",
+    "HN-Spangler"
+   ]
   },
   {
    "behaviour": "Ambulance trains to rail depot; about 2,000 waiting at the tracks Jul 8; 11,425 evacuated Jul 22",
    "actors": "Ambulance Corps; medical staff",
    "window": "From Jul 4; Jul 8; Jul 22",
    "tier": "documented",
-   "basis": "NPS-Essay5"
+   "basis": "NPS-Essay5",
+   "source_keys": [
+    "NPS-Essay5"
+   ]
   },
   {
    "behaviour": "Wounded fetched after daylight from beyond the pickets under fire; Ambulance Corps takes casualties",
    "actors": "Ambulance Corps",
    "window": "Jul 4-5",
    "tier": "documented",
-   "basis": "Letterman-Exc"
+   "basis": "Letterman-Exc",
+   "source_keys": [
+    "Letterman-Exc"
+   ]
   },
   {
    "behaviour": "Confederate wounded loaded into improvised wagons and ambulances; trains leave by Cashtown and Fairfield roads",
