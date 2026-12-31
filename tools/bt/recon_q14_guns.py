@@ -29,6 +29,10 @@ DEC-RECON-ROSTER-2 (the batteries that the roster merge made units under the bat
                     division of a printed entry between its members is shared elsewhere (kit_shared_entries.split). Tier plausible-procedural; the row says "RECONSTRUCTED, not documented", names the total and the formation, and its
                     status is set to inferred (it was gap) so that the layer may draw the share. Not applied where the batteries' printed figures already exceed the total or leave less than one gun for each battery without a figure
                     (the batteries stay visible gaps and the log says so). Register EG-RECON-ROSTER-5.
+DEC-RECON-Q14-3 (EG-RECON-Q14-3):
+  RQ-GUN-GROUPSUM   a group whose one printed total is the sum of the printed figures of its members (I Corps artillery: 83 = Alexander 22 + Washington Artillery 10 + Cabell 15 + Dearing 18 + Henry 18, each a unit of the roster with its
+                    own line) restates its members and is no count of a unit of its own; the line is kept, flagged `sum_of_members`, out of the dates compared (drawing it at the group would draw the same guns twice). The row is then a visible gap
+                    (gate: BLOCKED-INPUT, no verified gun count), never a FAIL and never a PASS; the rule fires only where the sum is exact.
 Plus one rule on kit/weapons.json (gate Q14.1, a conflict is a range of at least two printed positions):
   RQ-WPN-CONF       CONF-JAMES-MATERIAL carries a second position, as PRINTED: OR27-3, p. 259 (report of 22 June 1863 on the Occoquan line): "four James rifled brass guns, two 12-pounder howitzers" (the Connecticut battery) beside the
                     table's "bronze" (Wikipedia, NPS Historical Handbook 9, p. 49 "four bronze James guns"). The two words name the copper alloys of the period: the position is a wording, not a rival metal, and the row says so;
@@ -51,6 +55,9 @@ SECTION = {'us-6c-art-1ric': {
     'evidence': 'us-art-corps:0317', 'as_of': '1863-06-30/1863-07-09', 'printed': 'Four pieces', 'count': 4,
     'why': ('Waterman (OR27-1-R241, p. 694) prints "Section under command of Lieutenant Rich attached to General Torbert\'s brigade" on 30 June and "Two pieces, under command of Lieutenant Rich, joined the battery" on 10 July; '
             'on 9 July "Four pieces moved at 3 a. m.": the battery proper had four pieces from 30 June to 9 July, six after the section rejoined. The report does not print the battery\'s establishment')}}
+# RQ-GUN-GROUPSUM: a group whose one printed total is the sum of the printed figures of its members (each member a unit of the roster with its own line) restates its members and is no count of a unit of its own.
+GROUPSUM = {'cs-1c-art': ['cs-1c-res-art-alexander', 'cs-1c-res-art-washington', 'cs-1c-mclaws-cabell', 'cs-1c-pickett-dearing', 'cs-1c-hood-henry']}
+RID3 = 'EG-RECON-Q14-3'
 FORMATION = {'us-cav-art': {'split': ['US.ART.1st_US_E_G', 'US.ART.1st_US_K', 'US.ART.2nd_US_A', 'US.ART.2nd_US_B_L', 'US.ART.2nd_US_M', 'US.ART.4th_US_E', 'US.ART.6th_NY', 'US.ART.9th_Mich'],
                             'why': 'the table prints one total for the Horse Artillery ("44 3-inch guns") and the roster holds no battery under it; the eight batteries are those the kit names for it (the batteries of the formation\'s strength reconstruction, EG-RECON-STR-1)'}}
 
@@ -74,7 +81,7 @@ def mark(row, rule, tier, what, rid=None, **extra):
 def rebuild_range(row):
     by = {}
     for g in row['guns']:
-        if g.get('outside_scene') or g.get('part_of_total') or g.get('state_only') or g.get('total') is None:
+        if g.get('outside_scene') or g.get('part_of_total') or g.get('state_only') or g.get('sum_of_members') or g.get('total') is None:
             continue
         r = by.setdefault(g.get('as_of') or 'undated', {}).setdefault(g['state'], {'low': g['total'], 'high': g['total'], 'lines': 0})
         r['low'], r['high'], r['lines'] = min(r['low'], g['total']), max(r['high'], g['total']), r['lines'] + 1
@@ -283,6 +290,20 @@ def run(root, apply_):
                         row['range_outside_scene'][a] = row['range_by_date'][a]
                 changed = mark(row, 'RQ-GUN-PRESCENE', 'inferred', 'a figure dated before the first day of the scene (%s) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared' % SCENE_START,
                                dates_outside=sorted(moved)) or True
+            # RQ-GUN-GROUPSUM
+            if k in GROUPSUM and sec == 'formations':
+                mem = GROUPSUM[k]
+                tot = [g for g in row['guns'] if g.get('state') == 'present' and isinstance(g.get('total'), int)]
+                mt = []
+                for m in mem:
+                    mr = d['batteries'].get(m) or d['formations'].get(m)
+                    ml = [g['total'] for g in (mr or {}).get('guns') or [] if g.get('state') == 'present' and g.get('as_of') in (None, '1863-07-03') and isinstance(g.get('total'), int)]
+                    mt.append(ml[0] if ml else None)
+                if len(tot) == 1 and None not in mt and sum(mt) == tot[0]['total']:
+                    if not tot[0].get('sum_of_members'):
+                        tot[0]['sum_of_members'] = True
+                    changed = mark(row, 'RQ-GUN-GROUPSUM', 'inferred', 'the one printed total of %d guns of %s is the sum of the printed figures of its %d members (%s: %s); it restates them and is no count of a unit of its own, so it is kept, marked, outside the dates compared (drawing it at the group would draw the same guns twice)'
+                                   % (tot[0]['total'], row.get('name'), len(mem), ', '.join(mem), ' + '.join(str(x) for x in mt)), rid=RID3, members=mem, member_figures=mt) or True
             # RQ-GUN-FORMATION
             if k in FORMATION and sec == 'formations':
                 f = FORMATION[k]

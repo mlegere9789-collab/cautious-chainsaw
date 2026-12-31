@@ -209,6 +209,40 @@ class Layer(unittest.TestCase):
 
 
 
+class GroupSum(unittest.TestCase):
+    def marked3(self, row, rule):
+        r = rules_of(row)[rule]
+        self.assertEqual(r['id'], 'EG-RECON-Q14-3')
+        self.assertTrue(r['statement'].startswith('RECONSTRUCTED, not documented'))
+        self.assertEqual(r['tier'], 'inferred')
+
+    def test_groupsum_row_is_a_visible_gap_and_the_members_sum(self):
+        row = ROWS['cs-1c-art']
+        self.marked3(row, 'RQ-GUN-GROUPSUM')
+        self.assertTrue(row['unverified'] and not row['range_by_date'])
+        self.assertTrue(all(g.get('sum_of_members') for g in row['guns']))
+        r = rules_of(row)['RQ-GUN-GROUPSUM']
+        self.assertEqual(sum(r['member_figures']), 83)
+        self.assertEqual(len(r['members']), 5)
+
+    def test_negative_control_groupsum_needs_equal_sum(self):
+        d = copy.deepcopy(VB)
+        d['formations']['cs-1c-art']['guns'][0].pop('sum_of_members', None)
+        d['formations']['cs-1c-art'].pop('reconstructions', None)
+        d['formations']['cs-1c-art']['guns'][0]['total'] = 84                                     # a total that is not the sum of its members: the rule must not fire
+        old = R.GROUPSUM
+        raw = json.dumps(d)
+        with tempfile.TemporaryDirectory() as t:
+            os.makedirs(os.path.join(t, 'docs', 'battle-theatre', 'kit'))
+            os.makedirs(os.path.join(t, 'docs', 'battle-theatre', 'history'))
+            for f in ('units.json', 'arrivals.json'):
+                open(os.path.join(t, 'docs', 'battle-theatre', 'history', f), 'wb').write(open(os.path.join(ROOT, 'docs', 'battle-theatre', 'history', f), 'rb').read())
+            open(os.path.join(t, 'docs', 'battle-theatre', 'kit', 'verified_batteries.json'), 'w').write(raw)
+            _, out, _ = R.run(t, False)
+        self.assertNotIn('RQ-GUN-GROUPSUM', rules_of(json.loads(out)['formations']['cs-1c-art']))
+        self.assertIs(R.GROUPSUM, old)
+
+
 class RosterRules(unittest.TestCase):
     """DEC-RECON-ROSTER-2 (register EG-RECON-ROSTER-5): the rules for the batteries that the roster merge made units, on a synthetic tree (a formation F of four batteries) and on the real table."""
     def tree(self, tmp, rows, formation, added=('b1', 'b2', 'b3', 'b4'), gate='1863-06-20T00:00'):

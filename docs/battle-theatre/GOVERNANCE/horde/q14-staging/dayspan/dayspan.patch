@@ -1,0 +1,183 @@
+--- a/tools/bt/recon_q14_guns.py
++++ b/tools/bt/recon_q14_guns.py
+@@ -51,6 +51,16 @@
+     'evidence': 'us-art-corps:0317', 'as_of': '1863-06-30/1863-07-09', 'printed': 'Four pieces', 'count': 4,
+     'why': ('Waterman (OR27-1-R241, p. 694) prints "Section under command of Lieutenant Rich attached to General Torbert\'s brigade" on 30 June and "Two pieces, under command of Lieutenant Rich, joined the battery" on 10 July; '
+             'on 9 July "Four pieces moved at 3 a. m.": the battery proper had four pieces from 30 June to 9 July, six after the section rejoined. The report does not print the battery\'s establishment')}}
++# DEC-RECON-Q14-3 (EG-RECON-Q14-3). RQ-GUN-DAYSPAN: two printed figures of the guns present of one battery on one day, from two reports, are carried as one range of that day (the figures are printed at different moments of the
++# day and no report says which guns were disabled or detached between them); each line keeps its own as_of and its alt letter, the `range_key` is the day the range is compared on.
++DAYSPAN = {
++    'us-11c-art-4usg': {'lines': {'us-art-corps:0146': '1863-07-01', 'us-art-corps:0147': '1863-07-01'},
++                        'why': ('Osborn (OR27-1 p. 747) prints "six light 12-pounders" for Wilkeson\'s battery on the morning of 1 July, on the march from Emmitsburg; Hunt (OR27-1 p. 230) prints "four 12-pounders" at about 11 a.m. of the same day, '
++                                'when the battery "came up". Neither report says what became of the other two pieces, or whether the two figures count the same pieces: the day is a range of four to six')},
++    'us-1c-art-2me': {'lines': {'us-art-corps:0106': '1863-07-01'},
++                      'why': ('Hunt (OR27-1 p. 229) prints "six 3-inch" for Hall\'s battery at about 10.15 a.m. on 1 July and (p. 231) "3 of Hall\'s guns dismounted" on the same day, without an hour; on 2 July Hunt prints "three 3-inch ... the other half '
++                              'being disabled" (p. 233) and Osborn "four 3-inch rifles" (p. 749). The figure of 10.15 is compared on its day; the dismounted guns stay a loss of the day (a transition, not a count of the guns on the field); '
++                              '2 July stays a range of three to four')}}
+ # RQ-GUN-GROUPSUM: a group whose one printed total is the sum of the printed figures of its members (each member a unit of the roster with its own line) restates its members and is no count of a unit of its own.
+ GROUPSUM = {'cs-1c-art': ['cs-1c-res-art-alexander', 'cs-1c-res-art-washington', 'cs-1c-mclaws-cabell', 'cs-1c-pickett-dearing', 'cs-1c-hood-henry']}
+ RID3 = 'EG-RECON-Q14-3'
+@@ -79,7 +89,7 @@
+     for g in row['guns']:
+         if g.get('outside_scene') or g.get('part_of_total') or g.get('state_only') or g.get('sum_of_members') or g.get('total') is None:
+             continue
+-        r = by.setdefault(g.get('as_of') or 'undated', {}).setdefault(g['state'], {'low': g['total'], 'high': g['total'], 'lines': 0})
++        r = by.setdefault(g.get('range_key') or g.get('as_of') or 'undated', {}).setdefault(g['state'], {'low': g['total'], 'high': g['total'], 'lines': 0})
+         r['low'], r['high'], r['lines'] = min(r['low'], g['total']), max(r['high'], g['total']), r['lines'] + 1
+         if g.get('shared_with'):
+             r['shared_with'] = g['shared_with']
+@@ -286,6 +296,15 @@
+                         row['range_outside_scene'][a] = row['range_by_date'][a]
+                 changed = mark(row, 'RQ-GUN-PRESCENE', 'inferred', 'a figure dated before the first day of the scene (%s) is a count of a day on which no unit of the product is on the field; it is kept, marked, outside the dates compared' % SCENE_START,
+                                dates_outside=sorted(moved)) or True
++            # RQ-GUN-DAYSPAN
++            if k in DAYSPAN and sec == 'batteries':
++                sp = DAYSPAN[k]
++                hit = [g for g in row['guns'] if (g.get('evidence_ids') or [''])[0] in sp['lines']]
++                if len(hit) == len(sp['lines']):
++                    for g in hit:
++                        g['range_key'] = sp['lines'][g['evidence_ids'][0]]
++                    changed = mark(row, 'RQ-GUN-DAYSPAN', 'inferred', 'the printed figures of one day, taken at different moments by two reports, are one range of that day, compared and drawn by the rule of every range (the top of the common range is drawn) while every figure stays a selectable alternative with no default: ' + sp['why'],
++                                   rid=RID3, lines=sorted(sp['lines'])) or True
+             # RQ-GUN-GROUPSUM
+             if k in GROUPSUM and sec == 'formations':
+                 mem = GROUPSUM[k]
+--- a/tools/bt/build_guns_by_date.py
++++ b/tools/bt/build_guns_by_date.py
+@@ -24,7 +24,7 @@
+     return dict({'as_of': g.get('as_of'), 'state': g.get('state'), 'scope': g.get('scope'), 'total': g.get('total'), 'tier': g.get('tier'),
+                  'evidence_ids': list(g.get('evidence_ids') or []), 'cite': g.get('cite')},
+                 **({'shared_with': list(g['shared_with'])} if g.get('shared_with') else {}),
+-                **{k: True for k in ('outside_scene', 'part_of_total') if g.get(k)})        # DEC-RECON-Q14-2: a line placed outside the scene's dates, or printed as a part of another figure, keeps its flag        # a line of a consolidated entry (Ricketts' F and G) is the entry's figure, not the unit's own
++                **{k: True for k in ('outside_scene', 'part_of_total') if g.get(k)}, **({'range_key': g['range_key']} if g.get('range_key') else {}))        # DEC-RECON-Q14-2: a line placed outside the scene's dates, or printed as a part of another figure, keeps its flag        # a line of a consolidated entry (Ricketts' F and G) is the entry's figure, not the unit's own
+ 
+ 
+ def varies(row):
+--- a/docs/battle-theatre/app/tools/build-guns.mjs
++++ b/docs/battle-theatre/app/tools/build-guns.mjs
+@@ -53,7 +53,7 @@
+     steps.push({ from_day: p.day, to_day: p.day, count: p.count, keys: [...p.keys] });
+   }
+   for (const s of steps) {
+-    const own = lines.filter(g => s.keys.includes(g.as_of || 'undated') && !g.alt); s.evidence_ids = [...new Set(own.flatMap(g => g.evidence_ids || []))];
++    const own = lines.filter(g => s.keys.includes(g.range_key || g.as_of || 'undated') && (!g.alt || (b.reconstructions || []).some(r => r.rule === 'RQ-GUN-DAYSPAN'))); s.evidence_ids = [...new Set(own.flatMap(g => g.evidence_ids || []))];
+     s.tier = own.length && own.every(g => g.tier === 'documented') ? 'documented' : 'inferred'; s.from_min = s.from_day * 1440;
+     s.basis = `the documented figures of ${s.from_day === s.to_day ? 'day' : 'days'} ${s.from_day}${s.to_day > s.from_day ? ' to ' + s.to_day : ''} (days since 1863-06-01) allow ${s.count} (the top of their common range); held unchanged until the next documented day (inferred)`;
+   }
+@@ -130,10 +130,14 @@
+       dates[d] = [a, z]; lo = Math.max(lo, a); hi = Math.min(hi, z);
+     }
+     if (used && floor > hi && lo <= hi) { skip(u.id, `an engaged figure (${floor}) exceeds the guns present (${hi} at most): no count is drawn`); continue; }
++    // DEC-RECON-Q14-3 (RQ-GUN-DAYSPAN): the printed figures of one day, taken at different moments by two reports, are one range of that day (range_key); the layer draws the top of the common range, as for every range, marked inferred, and every
++    // alternative stays carried, selectable, with no default.
++    const span = !!alt && (b.reconstructions || []).some(r => r.rule === 'RQ-GUN-DAYSPAN');
+     if (alt) {                                          // a conflict set: every alternative stays selectable, no default; adopted only where every firing alternative states one count
+       rep.alternatives.push({ id: u.id, name: u.name, ...alt });
+-      if (!alt.agree_on_count) { skip(u.id, `the sources conflict on the count (${alt.firing_totals.length ? 'alternatives state ' + alt.firing_totals.join(' or ') : 'no alternative states a firing count'}): every alternative is carried, selectable, with no default (the layer draws no guns until one is selected)`); continue; }
+-      if (!used || lo > hi || lo !== hi || lo !== alt.firing_totals[0]) { skip(u.id, 'the alternatives agree on a count but the figures of the other dates do not lie inside it'); continue; }
++      if (span) { if (!used || floor > hi) { skip(u.id, 'the range of the day has no count'); continue; } }
++      else if (!alt.agree_on_count) { skip(u.id, `the sources conflict on the count (${alt.firing_totals.length ? 'alternatives state ' + alt.firing_totals.join(' or ') : 'no alternative states a firing count'}): every alternative is carried, selectable, with no default (the layer draws no guns until one is selected)`); continue; }
++      if (!span && (!used || lo > hi || lo !== hi || lo !== alt.firing_totals[0])) { skip(u.id, 'the alternatives agree on a count but the figures of the other dates do not lie inside it'); continue; }
+     }
+     const sched = rows[u.id] ? scheduleOf(b) : null;
+     let scheduled = false;
+@@ -148,7 +152,7 @@
+     // documented where the DOCUMENTED figures alone give the count drawn (an inferred line that agrees adds nothing and takes nothing away); inferred where the count depends on an inferred figure (the documented figures alone state another count, or none)
+     const docBy = {}; for (const f of contrib) if (f.tier === 'documented' && Number.isInteger(f.total)) { const k = f.as_of || 'undated', r = docBy[k] || (docBy[k] = [f.total, f.total]); r[0] = Math.min(r[0], f.total); r[1] = Math.max(r[1], f.total); }
+     const dRanges = Object.values(docBy), docHi = dRanges.length ? Math.min(...dRanges.map(r => r[1])) : null, docLo = dRanges.length ? Math.max(...dRanges.map(r => r[0])) : null;
+-    const countTier = (b.status === 'verified' || alt) && (scheduled ? sched.tier === 'documented' : dRanges.length && docLo <= docHi && docHi === hi) ? 'documented' : 'inferred';
++    const countTier = !span && (b.status === 'verified' || alt) && (scheduled ? sched.tier === 'documented' : dRanges.length && docLo <= docHi && docHi === hi) ? 'documented' : 'inferred';
+     const lines = countTier === 'documented' ? fireAll.filter(f => f.tier === 'documented') : fireAll.filter(f => Number.isInteger(f.total));
+     if (!lines.length || (!alt && (b.guns || []).some(f => f.alt && GUN_STATES.includes(f.state)))) { skip(u.id, 'no line in the states present or engaged states the count'); continue; }
+     if (scheduled && !lines.some(f => f.total === hi)) { skip(u.id, `the peak count ${hi} of the schedule is stated by no documented line`); continue; }
+@@ -166,11 +170,11 @@
+     if (sched && !sched.gap) rep.scheduled.push({ id: u.id, name: u.name, steps: sched.steps.map(s => [s.from_day, s.count]), transitions: sched.transitions.length, per_date: scheduled });
+     else if (rows[u.id] && !alt) (rep.single_count = rep.single_count || []).push({ id: u.id, name: u.name, count: hi, reason: `kit/guns_by_date.json lists the battery, but its present figures agree on one count (${hi}) once the guns engaged are read as a part of the guns present${sched && sched.gap ? ' (the day-level schedule has no dated present figure: ' + sched.gap + ')' : ''}: it is drawn with that count for the whole battle, no schedule is needed` });
+     const basisOf = what => scheduled ? `${what} by date: the count changes on the dates of the figures (${sched.steps.map(s => `${s.count} from day ${s.from_day}`).join(', ')}; days since 1863-06-01); the most drawn at once is ${hi}`
+-      : `${what}: one count (${lo === hi ? hi : `${lo} to ${hi}, the top is drawn`}) lies inside the figures of all ${used} date(s) in the states ${hasP ? 'present (the guns engaged, at least ' + floor + ', are a part of them)' : 'present or engaged'}${alt ? '; the sources conflict on the wording of the figure (' + alt.alternatives.map(a => a.id).join(', ') + ') but every alternative states this count' : ''}`;
++      : `${what}: one count (${lo === hi ? hi : `${lo} to ${hi}, the top is drawn`}) lies inside the figures of all ${used} date(s) in the states ${hasP ? 'present (the guns engaged, at least ' + floor + ', are a part of them)' : 'present or engaged'}${alt ? (span ? '; the sources conflict on the count (' + alt.alternatives.map(a => a.id + ' ' + a.total).join(', ') + '): the day is a range and the top is drawn, every alternative stays selectable with no default' : '; the sources conflict on the wording of the figure (' + alt.alternatives.map(a => a.id).join(', ') + ') but every alternative states this count') : ''}`;
+     const rec = { history: u.id, history_name: u.name, total: hi, range: [lo, hi], guns, type_open: !guns.length, type_candidates: cand,
+       guns_printed: pieces.map(p => p.printed).join(' + '), tier: countTier, count_tier: countTier, ...(inferredIds.length ? { inferred_lines: inferredIds } : {}), weak_source: false, dates,
+       source_keys: [...new Set(lines.map(f => (f.cite || {}).source_id).filter(Boolean))].sort(), evidence_ids: lines.map(f => f.evidence_ids[0]).filter(Boolean),
+-      ...(schedule ? { schedule } : {}), ...(alt ? { conflict_alternatives: { default: null, selectable: true, agree_on_count: true, alternatives: alt.alternatives } } : {}),
++      ...(schedule ? { schedule } : {}), ...(alt ? { conflict_alternatives: { default: null, selectable: true, agree_on_count: !span, alternatives: alt.alternatives } } : {}),
+       ...(floor ? { engaged_floor: floor } : {}),
+       composition: compositionOf(pieces, hi),
+       basis: countTier === 'inferred' ? `INFERRED, not documented: ${basisOf('in the verified battery table')}. The figure is the one the report prints; the evidence line(s) ${inferredIds.join(', ') || '(the row status is inferred)'} are tier inferred (the unit, the day or the count is read from the page's context, not printed in the quoted words), so the count is drawn and marked inferred end to end; no number is added or chosen`
+--- a/tests/governance/test_recon_q14_guns.py
++++ b/tests/governance/test_recon_q14_guns.py
+@@ -197,25 +197,49 @@
+             self.assertIn(k, alt)
+             self.assertIsNone(alt[k]['default'])
+             self.assertTrue(alt[k]['selectable'])
+-            self.assertNotIn(k, I)                                                                # two firing counts differ: no count is chosen
++            # DEC-RECON-Q14-3 (was: not drawn, no count chosen): the printed figures of one day are a range (RQ-GUN-DAYSPAN) and the layer draws the top of the range by the rule of every range, marked inferred; every
++            # alternative stays carried, selectable, with no default (asserted above), and the statement says RECONSTRUCTED, not documented
++            self.assertIn(k, I)
++            r = I[k]
++            self.assertEqual((r['tier'], r['count_tier']), ('inferred', 'inferred'))
++            self.assertIn('RQ-GUN-DAYSPAN', [x['rule'] for x in r['reconstructions']])
++            self.assertTrue(all(x['statement'].startswith('RECONSTRUCTED, not documented') for x in r['reconstructions'] if x['rule'] == 'RQ-GUN-DAYSPAN'))
++            self.assertFalse(r['conflict_alternatives']['agree_on_count'])
++            self.assertIsNone(r['conflict_alternatives']['default'])
++            self.assertEqual(sorted(a['id'] for a in r['conflict_alternatives']['alternatives']), ['A', 'B'])
+         o = I['us-11c-art-1ohk']                                                                  # the conflict is of guns lost: the count (four present) is not in doubt, the losses stay selectable
+         self.assertEqual(o['total'], 4)
+         self.assertIsNone(o['conflict_alternatives']['default'])
+         self.assertEqual(sorted(a['id'] for a in o['conflict_alternatives']['alternatives']), ['A', 'B', 'C'])
+ 
++    def test_dayspan_counts(self):
++        I = self.idx()
++        self.assertEqual((I['us-11c-art-4usg']['total'], I['us-11c-art-4usg']['range']), (6, [4, 6]))          # four (Hunt, about 11 a.m.) to six (Osborn, the morning): the top of the day's range
++        self.assertEqual([(x['from_day'], x['count']) for x in I['us-1c-art-2me']['schedule']['steps']], [(30, 6), (31, 4)])      # six at 10.15 on 1 July, then three to four on 2 July (top: four)
++        self.assertEqual([t['state'] for t in I['us-1c-art-2me']['schedule']['transitions']], ['disabled'])        # the three dismounted guns stay a loss of 1 July, never a count of the guns on the field
++
+     def test_built_file_is_current(self):
+         p = subprocess.run(['node', os.path.join(ROOT, 'docs', 'battle-theatre', 'app', 'tools', 'build-guns.mjs'), '--check'], capture_output=True, text=True, cwd=ROOT)
+         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+ 
+ 
+ 
+-class GroupSum(unittest.TestCase):
++class DaySpanAndGroupSum(unittest.TestCase):
+     def marked3(self, row, rule):
+         r = rules_of(row)[rule]
+         self.assertEqual(r['id'], 'EG-RECON-Q14-3')
+         self.assertTrue(r['statement'].startswith('RECONSTRUCTED, not documented'))
+         self.assertEqual(r['tier'], 'inferred')
+ 
++    def test_dayspan_rows(self):
++        for k in R.DAYSPAN:
++            row = ROWS[k]
++            self.marked3(row, 'RQ-GUN-DAYSPAN')
++            self.assertEqual(row['status'], 'conflict')                                           # still a conflict: every line keeps its alt letter
++            self.assertTrue(in_range(row), k)
++            self.assertTrue(all(g.get('alt') in ('A', 'B') for g in row['guns'] if g.get('alt')))
++        self.assertEqual(ROWS['us-11c-art-4usg']['range_by_date'], {'1863-07-01': {'present': {'low': 4, 'high': 6, 'lines': 2}}})
++
+     def test_groupsum_row_is_a_visible_gap_and_the_members_sum(self):
+         row = ROWS['cs-1c-art']
+         self.marked3(row, 'RQ-GUN-GROUPSUM')
+@@ -242,6 +266,22 @@
+         self.assertNotIn('RQ-GUN-GROUPSUM', rules_of(json.loads(out)['formations']['cs-1c-art']))
+         self.assertIs(R.GROUPSUM, old)
+ 
++    def test_negative_control_dayspan_needs_both_lines(self):
++        d = copy.deepcopy(VB)
++        row = d['batteries']['us-11c-art-4usg']
++        row['guns'] = [g for g in row['guns'] if g['evidence_ids'] != ['us-art-corps:0147']]
++        for g in row['guns']:
++            g.pop('range_key', None)
++        row.pop('reconstructions', None)
++        with tempfile.TemporaryDirectory() as t:
++            os.makedirs(os.path.join(t, 'docs', 'battle-theatre', 'kit'))
++            os.makedirs(os.path.join(t, 'docs', 'battle-theatre', 'history'))
++            for f in ('units.json', 'arrivals.json'):
++                open(os.path.join(t, 'docs', 'battle-theatre', 'history', f), 'wb').write(open(os.path.join(ROOT, 'docs', 'battle-theatre', 'history', f), 'rb').read())
++            open(os.path.join(t, 'docs', 'battle-theatre', 'kit', 'verified_batteries.json'), 'w').write(json.dumps(d))
++            _, out, _ = R.run(t, False)
++        self.assertNotIn('RQ-GUN-DAYSPAN', rules_of(json.loads(out)['batteries']['us-11c-art-4usg']))
++
+ 
+ class RosterRules(unittest.TestCase):
+     """DEC-RECON-ROSTER-2 (register EG-RECON-ROSTER-5): the rules for the batteries that the roster merge made units, on a synthetic tree (a formation F of four batteries) and on the real table."""
