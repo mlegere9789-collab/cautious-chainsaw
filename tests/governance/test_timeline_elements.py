@@ -230,5 +230,42 @@ class OnDisk(unittest.TestCase):
             self.assertTrue(e['seed_covered'], '%s: seed text left without an element: %s' % (i, e['seed_residue']))
         self.assertGreaterEqual(d, 62)
 
+class RereadRecord(unittest.TestCase):
+    """DEC-TLV-REREAD-RECORD: the result does not depend on which cited texts are on the machine."""
+    def setUp(self):
+        self.c = cit('c1', source_file='tmp/absent/none.txt', sha256='ab' * 32)
+        M._RECORD.clear(); M._RECORD_USED.clear(); M._SEED_OLD.clear(); M._CUR_ROW[0] = 'T9-001'
+    def tearDown(self):
+        M._RECORD.clear(); M._RECORD_USED.clear(); M._SEED_OLD.clear()
+    def fake(self, why):
+        orig = M.check_quote; M.check_quote = lambda c, cache, stats: (False, why)
+        self.addCleanup(setattr, M, 'check_quote', orig)
+    def test_absent_text_without_record_stays_unchecked(self):
+        self.fake('source file not present: x')
+        e = M.element_result(sub(1), {'c1': self.c}, {}, {}, {'hits': 0, 'misses': 0})
+        self.assertEqual(e['status'], 'unchecked'); self.assertNotIn('reread_basis', e['cites'][0])
+    def test_absent_text_with_record_shows_the_recorded_result_marked(self):
+        self.fake('source file not present: x'); M._RECORD[M.cite_hash(self.c)] = 'ok'
+        e = M.element_result(sub(1), {'c1': self.c}, {}, {}, {'hits': 0, 'misses': 0})
+        self.assertEqual(e['status'], 'verified'); self.assertEqual(e['cites'][0]['reread_basis'], 'recorded')
+    def test_other_copy_with_another_sha_counts_as_absent_not_as_a_failed_quote(self):
+        self.fake('source file sha256 differs from the citation'); M._RECORD[M.cite_hash(self.c)] = 'ok'
+        self.assertEqual(M.element_result(sub(1), {'c1': self.c}, {}, {}, {'hits': 0, 'misses': 0})['status'], 'verified')
+        M._RECORD.clear()
+        self.assertEqual(M.element_result(sub(1), {'c1': self.c}, {}, {}, {'hits': 0, 'misses': 0})['status'], 'unchecked')
+    def test_recorded_failure_stays_a_failure(self):
+        self.fake('source file not present: x'); M._RECORD[M.cite_hash(self.c)] = 'fail'
+        self.assertEqual(M.element_result(sub(1), {'c1': self.c}, {}, {}, {'hits': 0, 'misses': 0})['status'], 'quote_failed')
+    def test_a_held_text_is_re_read_and_overrides_the_record(self):
+        self.fake('quote not found at the stored offsets'); M._RECORD[M.cite_hash(self.c)] = 'ok'
+        e = M.element_result(sub(1), {'c1': self.c}, {}, {}, {'hits': 0, 'misses': 0})
+        self.assertEqual(e['status'], 'quote_failed'); self.assertEqual(M._RECORD_USED[M.cite_hash(self.c)], 'fail')
+    def test_a_changed_citation_does_not_inherit_the_record(self):
+        self.fake('source file not present: x'); M._RECORD[M.cite_hash(self.c)] = 'ok'
+        d = dict(self.c, quote='another quotation')
+        self.assertEqual(M.element_result(sub(1), {'c1': d}, {}, {}, {'hits': 0, 'misses': 0})['status'], 'unchecked')
+    def test_committed_files_equal_the_merge_output_here(self):
+        self.assertEqual(M.check(), [])
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

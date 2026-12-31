@@ -187,19 +187,48 @@ _STOP = set('a an the of in on at to and or by for with from as is are was were 
             'about into onto over under per via vs'.split())
 
 
+REREAD_RECORD = os.path.join(G, 'timeline_reread_record.json')
+_RECORD = {}        # citation content hash -> 'ok' | 'fail': the result of the last re-read made against the cited text itself (read in: REREAD_RECORD)
+_RECORD_USED = {}   # the same, for every citation of this build (written back by main(), never by --check)
+_SEED_OLD = {}      # (row id, citation key) -> 'ok' | 'fail' from an earlier timeline_elements.jsonl (--seed-reread FILE), used once to start the record
+_CUR_ROW = [None]
+
+
+def cite_hash(c):
+    return sha(json.dumps({k: c.get(k) for k in ('source_id', 'quote', 'text_offset', 'text_offset_end', 'source_file', 'sha256')}, sort_keys=True).encode())
+
+
 def _citing(c, memo, cache, stats):
-    """(summary dict, reread) of one citation: reread is ok / fail / not_held (no file, offsets or hash stored, or the file is absent)."""
+    """(summary dict, reread) of one citation: reread is ok / fail / not_held (no file, offsets or hash stored, or the cited text is not on this machine).
+    The cited text is the file whose sha256 the citation stores. If that exact text is present the quote is re-read in it and the result is recorded (REREAD_RECORD).
+    If it is not present (absent, or only a differently extracted copy with another sha256) the recorded result of the last re-read made against that text is shown,
+    marked reread_basis 'recorded'; with no record the element stays `unchecked`. A recorded result is never created without a re-read of the cited text."""
     key = c.get('key')
     if key not in memo:
+        basis = None
         if is_lead(c):
             rr = 'lead'
         elif not c.get('source_file') or not isinstance(c.get('text_offset'), int):
             rr = 'not_held'
         else:
             ok, why = check_quote(c, cache, stats)
-            rr = 'ok' if ok else ('not_held' if why.startswith('source file not present') else 'fail')
-        memo[key] = ({'key': key, 'source_id': c.get('source_id'), 'report_id': c.get('report_id'), 'printed_page': c.get('printed_page'), 'reread': rr,
-                      'lead': is_lead(c), 'secondary': is_secondary(c)}, rr)
+            held = not (why.startswith('source file not present') or why.startswith('source file sha256 differs'))
+            lk = cite_hash(c)
+            if held:
+                rr = 'ok' if ok else 'fail'
+                _RECORD_USED[lk] = rr
+            else:
+                prior = _RECORD.get(lk) or _SEED_OLD.get((_CUR_ROW[0], key))
+                if prior in ('ok', 'fail'):
+                    rr, basis = prior, 'recorded'
+                    _RECORD_USED[lk] = prior
+                else:
+                    rr = 'not_held'
+        d = {'key': key, 'source_id': c.get('source_id'), 'report_id': c.get('report_id'), 'printed_page': c.get('printed_page'), 'reread': rr,
+             'lead': is_lead(c), 'secondary': is_secondary(c)}
+        if basis:
+            d['reread_basis'] = basis
+        memo[key] = (d, rr)
     return memo[key]
 
 
@@ -296,6 +325,7 @@ def _caveat(corr):
 
 def element_results(corr, seed, cache, stats, decomp=None, register_ids=None):
     """-> dict(source, claim_scope, elements, counts, seed_covered, seed_residue, element_gaps). `decomp` (a decomposition record) supplies the element list when present."""
+    _CUR_ROW[0] = corr.get('id')
     cmap = {c['key']: c for c in corr.get('citations') or [] if 'key' in c}
     searched = list(corr.get('searched') or [])
     items = corr.get('sub_claims') or []
@@ -525,6 +555,9 @@ def build(use_cache=True):
             cache = {}
     cache['_rule_version'] = RULE_VERSION
     stats = {'hits': 0, 'misses': 0}
+    _RECORD.clear(); _RECORD_USED.clear()
+    if os.path.exists(REREAD_RECORD):
+        _RECORD.update(json.load(open(REREAD_RECORD, encoding='utf-8')).get('results') or {})
     out, rep, els = [], {}, []
     for r in seed:
         r = dict(r)
@@ -589,7 +622,27 @@ def copy_audit_fails(seed_text, elements_text):
     return ['copy audit: %s [%s] %s: %s' % (h.file, h.where, h.rule, h.context[:120]) for h in rep.blocking[:20]] + (['copy audit: ... %d hits in all' % len(rep.blocking)] if len(rep.blocking) > 20 else [])
 
 
+def load_seed_old(path):
+    """--seed-reread FILE: an earlier timeline_elements.jsonl made where the cited texts were held; its per-citation re-read results start the record."""
+    for line in open(path, encoding='utf-8'):
+        r = json.loads(line)
+        for e in r['elements']:
+            for c in e['cites']:
+                if c.get('reread') in ('ok', 'fail') and not c.get('reread_basis'):
+                    _SEED_OLD[(r['id'], c['key'])] = c['reread']
+
+
+def write_record():
+    json.dump({'about': 'Result of the last re-read of each cited quotation against the cited text itself (the file whose sha256 the citation stores), keyed by the content hash of the '
+                        'citation record (source, quote, offsets, file, sha256). Used by merge_timeline_verification.py only where that exact text is not on the machine that runs the merge; '
+                        'a citation with no entry there stays unchecked. Rewritten from the re-reads whenever the text is present; never edited by hand.',
+               'results': dict(sorted(_RECORD_USED.items()))}, open(REREAD_RECORD, 'w', encoding='utf-8', newline='\n'), indent=0)
+    open(REREAD_RECORD, 'a', encoding='utf-8', newline='\n').write('\n')
+
+
 def main(argv):
+    if '--seed-reread' in argv:
+        load_seed_old(argv[argv.index('--seed-reread') + 1])
     use_cache = '--no-cache' not in argv
     new, rep, cache, stats = build(use_cache)
     summ = summary(new, rep)
@@ -608,6 +661,7 @@ def main(argv):
             f.write(etext)
     json.dump({'rule_version': RULE_VERSION, 'summary': summ, 'publication_wording': publication_report(), 'rows': rep}, open(REPORT, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     json.dump(cache, open(CACHE, 'w', encoding='utf-8'), indent=0)
+    write_record()
     print(json.dumps({k: summ[k] for k in summ if k != 'verified_ids'} | {'cache': stats}))
     return 0
 
