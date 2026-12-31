@@ -16,6 +16,8 @@ import { worldFromUnits } from './world-from-units.mjs';
 import { validateLayer, validateUnits, validateArrivals, validateEvents, validateKit } from './history/contract.mjs';
 import { Stage } from './stage.mjs';
 import { Director, lensGain } from './director.mjs';
+import { blastOffset } from './blast-shake.mjs';
+import { handheldOffset, flareLayout, flareCSS, sunOccluded, sunVector, fringeCSS } from './cinema-fx.mjs';
 import { flagWindOf } from './flag-wind.mjs';
 import { focusDistance, FOCUS_MIN_M } from './lens-focus.mjs';
 const LENS = { dof: 3, blur: 1 };       // circle-of-confusion gain (about 3 px at 1080p on the far ground and sky, capped at 14 px by the shader) and the shutter share of the camera's own motion
@@ -165,7 +167,7 @@ export class Theatre {
   async ensureGazetteer() { if (this._gz) return; try { const r = await fetch(URLS.data + 'gazetteer.json'); const j = await r.json(); this._gz = new Map(j.places.map(p => [p.name, p.center])); } catch (e) { this._gz = new Map(); console.warn('gazetteer for the film not read:', e); } }
   gazetteerCenter(name) { const c = this._gz && this._gz.get(name); if (!c) return null; const [x, z] = this.geo.xz(c.lng, c.lat); return this.geo.inside(x, z, 0) ? { x, z } : null; }
   setCinema(on) {
-    on = !!on; if (on === this.state.cinema) return; this.state.cinema = on; this.root.dataset.cinema = on ? 'on' : 'off'; this.els.cine.hidden = !on; this.lastLightKey = ''; this.closePanel?.(false); if (!on) this.director?.stop('left');
+    on = !!on; if (on === this.state.cinema) return; this.state.cinema = on; this.root.dataset.cinema = on ? 'on' : 'off'; this.els.cine.hidden = !on; this.els.cine.setAttribute('aria-hidden', on ? 'false' : 'true'); this.lastLightKey = ''; this.closePanel?.(false); if (!on) this.director?.stop('left');
     this.bus.emit('cinema', on); this.announce(on ? 'Cinema view. Press Escape to leave.' : 'Cinema view off.');
   }
   async playFilm(from = 0) { if (!this.director) this.director = new Director(this); this.setCinema(true); if (this.director.active) this.director.goto(from); else await this.director.start(from); }
@@ -242,7 +244,7 @@ export class Theatre {
     this.env.nightAdapt = S.nightAdapt !== false;      // the Settings switch for the low-light adaptation (environment.mjs NIGHT_ADAPT); on the shared Environment so the effects and sky layers follow it
     const lt = this.env.light(smp, { nightFloor: S.nightFloor }, wx, this.light);
     if (S.lightLock && this._lock) { Object.assign(lt, this._lock); }
-    this.host.setLight(lt.sunDir, lt.exposure); this.applyGrade(lt, smp); this.applyLens(dt);
+    this.host.setLight(lt.sunDir, lt.exposure); this.applyGrade(lt, smp); this.applyLens(dt); this.applyCineFx(smp, wx);
     const p1 = performance.now();
     // stage (units, guns) at this time
     this.stage.animT = this.anim.t; const stats = this.stage.apply(st.t); const p2 = performance.now();
@@ -256,7 +258,12 @@ export class Theatre {
     if (this.audio) AudioHost.update({ t: st.t, playing: st.playing, speed: st.speed, rate: st.rate, dt, seeked: this._seekedForAudio === true, scrubbing: !!this.scrubbing, cam: this.cam, weather: this.wx, sun: this.sample }); this._seekedForAudio = false;
     let xMs = 0; if (this.ext) { const x0 = performance.now(); this.ext.update(st.t, dt * 1000, this.cam, !st.playing, st.speed); xMs = performance.now() - x0; }      // the added layers: update({tMin, dtMs, cam, paused, speed}) before the renderer's frame
     this.host.setFlagWind(flagWindOf(this, st.t, st.playing ? st.speed : 1, this.reduceMotion));       // round 9 (flag-shader.mjs): the wind of the weather timeline, the clock, the statutory star count of the date
-    const rs = this.host.frame(this.anim.t, this.cam); this.rs = rs; this.counters.frames++; const p5 = performance.now();
+    // muzzle-blast jolt (blast-shake.mjs): applied to the camera for this frame's draw only and taken off again, so the director's and the controls' own camera never carries it
+    const cam0 = this.cam, bs = this._blast || (this._blast = { yaw: 0, pitch: 0, y: 0, amp: 0 }), ah = this.audio && AudioHost.getCurrent && AudioHost.getCurrent();
+    blastOffset(ah && ah.blasts, ah ? ah.blastNow : 0, ah ? ah.blastWarp : 1, !!(ah && st.playing && st.cinema && !this.reduceMotion && S.camShake !== false), bs);
+    const hh = this._hand || (this._hand = { yaw: 0, pitch: 0, y: 0, amp: 0 }); handheldOffset(st.t, this.director && this.director.active ? this.director.i : 0, st.playing ? st.speed : 1, !!(st.playing && st.cinema && !this.reduceMotion && S.camHandheld !== false), hh);      // handheld drift (cinema-fx.mjs): a function of the battle second and the shot, so a seek gives the same frame
+    const sy = cam0.yaw, sp0 = cam0.pitch, sY = cam0.y; if (bs.amp > 0 || hh.amp > 0) { cam0.yaw += bs.yaw + hh.yaw; cam0.pitch = Math.max(-1.55, Math.min(1.55, cam0.pitch + bs.pitch + hh.pitch)); cam0.y += bs.y + hh.y; }
+    const rs = this.host.frame(this.anim.t, this.cam); this.rs = rs; cam0.yaw = sy; cam0.pitch = sp0; cam0.y = sY; this.counters.frames++; const p5 = performance.now();
     this.inflight = (this.inflight || 0) + 1; this.host.done().then(() => { this.inflight--; }, () => { this.inflight = 0; });
     // overlay and rain
     const gp = this.gapPlaces || (this.gapPlaces = { units: this.layer.units.filter(isUnplaced).length, works: this.layer.objects.filter(o => !(o.line || o.at)).length, objs: this.layer.objects.filter(o => o.line || o.at) });
@@ -306,6 +313,15 @@ export class Theatre {
     if (d && d.active && d.pos) target = Math.hypot(d.pos.x - c.x, this.T.h(d.pos.x, d.pos.z) + 3 - c.y, d.pos.z - c.z);
     else target = focusDistance(c, this.T.h.bind(this.T), this.nearFootprints(c, 400));       // round 8: the first rank of men the centre ray passes through, else the ground (lens-focus.mjs)
     const k = this._focus == null ? 1 : 1 - Math.exp(-Math.min(dt, 0.1) / 0.35); this._focus = (this._focus ?? target) + (target - (this._focus ?? target)) * k; R.focus = Math.max(FOCUS_MIN_M, this._focus);
+  }
+  // sun flare and lens fringe of the cinema view (cinema-fx.mjs): two overlay layers above the vignette, drawn only in the cinema view, never under reduced motion, each with its own Settings switch. A look, not a record.
+  applyCineFx(smp, wx) {
+    const S = this.state.settings, on = !!(this.state.cinema && !this.reduceMotion), E = this.els, host = E.vignette && E.vignette.parentNode; if (!host) return;
+    const mk = (id, cls) => { let e = E[id]; if (!e) { e = E[id] = document.createElement('div'); e.className = cls; e.setAttribute('aria-hidden', 'true'); e.style.cssText = 'position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen'; host.insertBefore(e, E.vignette.nextSibling); } return e; };
+    let fl = '', fr = ''; if (on && S.lensFlare !== false && smp && smp.sunAlt > 2) { const c = this.cam, R = this.host.R, asp = R && R.H ? R.W / R.H : 16 / 9; fl = flareCSS(flareLayout(c, smp.sunAlt, smp.sunAz, asp, wx ? wx.cloud : null, sunOccluded(c, sunVector(smp.sunAlt, smp.sunAz), this.T.h.bind(this.T), 4000, 24)), asp); }
+    if (on && S.lensFringe !== false) fr = fringeCSS();
+    if (fl !== this._flKey) { this._flKey = fl; if (fl || E.flare) mk('flare', 'cine-flare').style.background = fl; }
+    if (fr !== this._frKey) { this._frKey = fr; if (fr || E.fringe) mk('fringe', 'cine-fringe').style.background = fr; }
   }
   applyGrade(lt, smp) {
     const rw = this.vegetation && this.vegetation.revealNow ? (this.vegetation.revealNow() || {}).w : 0, g = computeGrade(withRevealShadow(lt.tint, rw, this.state.settings.nightAdapt !== false), { cinema: !!this.state.cinema }), key = g.mul.join(',') + '|' + g.lift.join(',') + '|' + g.vignette;
