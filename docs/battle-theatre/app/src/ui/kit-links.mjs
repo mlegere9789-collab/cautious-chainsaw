@@ -30,5 +30,8 @@ export function kitLine(kit, id, deps = {}) {
   const link = `<a href="${esc(href(k.file))}" target="_blank" rel="noopener" data-kit-entry="${esc(id)}">${esc(k.file.replace('kit/', ''))} › ${esc(k.path)}</a>`;
   const tierBit = tier ? ` · ${glyph(tier, 11)}${esc(tier)}` : '';
   const gapBit = gap ? ` · <b data-kit-gap="${esc(id)}">Gap ${esc((k.row.gap_ids || []).join(', ') || (k.row.placeholder ? 'placeholder row' : 'row without specification'))}</b> · ${rs.length ? rs.map(r => reg(r, 'Register ' + r)).join(' ') : '<span data-kit-gap-unregistered>no register entry names this gap yet</span>'}` : '';
-  return `<span class="mini" data-kit-line="${esc(id)}">Kit entry ${link}${tierBit}${gapBit}</span>`;
+  // a row that was a gap and is now drawn as a marked class stand-in (DEC-RECON-Q14-1: `reconstruction` {id, rule, tier, class, stand_in}) says so, with its register entry; it is not presented as a documented arm
+  const rc = k.row.reconstruction && typeof k.row.reconstruction === 'object' ? k.row.reconstruction : null;
+  const reconBit = rc ? ` · <b data-kit-recon="${esc(id)}">Reconstruction${rc.tier ? ' (' + esc(rc.tier) + ')' : ''}${rc.stand_in ? ': drawn as ' + esc(rc.stand_in) : ''}${rc.class ? ', class ' + esc(rc.class) : ''}</b>${rc.id ? ' · ' + reg(rc.id, 'Register ' + rc.id) : ''}` : '';
+  return `<span class="mini" data-kit-line="${esc(id)}">Kit entry ${link}${tierBit}${gapBit}${reconBit}</span>`;
 }

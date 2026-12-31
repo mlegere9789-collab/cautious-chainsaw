@@ -31,8 +31,8 @@ def window(key, rec):
     return WAR_START, 'plausible-procedural', 'no year in the item\'s label: bounded only by the first day of the war (12 April 1861); no source dates the item itself'
 
 
-def run(root, apply_):
-    kit = os.path.join(root, 'docs', 'battle-theatre', 'kit')
+def run(root, apply_, kit_dir=None):
+    kit = kit_dir or os.path.join(root, 'docs', 'battle-theatre', 'kit')
     changed, undated, n_year = [], [], 0
     for fn, pools in (('kit_specs.json', lambda d: [('item', d['items'])]), ('weapons.json', lambda d: [('weapon', d['weapons']), ('artillery piece', d['artillery']['pieces'])])):
         path = os.path.join(kit, fn)

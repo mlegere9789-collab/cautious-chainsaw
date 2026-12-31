@@ -83,8 +83,8 @@ def one(k, row, pool_ids, pool_rows):
     return True
 
 
-def run(root, apply_):
-    path = os.path.join(root, 'docs', 'battle-theatre', 'kit', 'weapons.json')
+def run(root, apply_, kit_dir=None):
+    path = os.path.join(kit_dir or os.path.join(root, 'docs', 'battle-theatre', 'kit'), 'weapons.json')
     raw = open(path, 'rb').read()
     d = json.loads(raw.decode('utf-8'))
     pools = [d['weapons'], d['artillery']['pieces']]

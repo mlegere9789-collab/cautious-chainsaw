@@ -35,7 +35,7 @@ test('every other value stays selectable: the plan\'s value, each printed value,
   }
 });
 test('the theatre opens on the delegated defaults, not on the PDF values', () => {
-  const sc = DEFAULT_SCENARIO(conf); assert.deepEqual(sc.choices, defaultChoices(conf)); assert.equal(Object.keys(sc.choices).length, 47 + ROADS); assert.equal(ROADS, 2); assert.ok(Object.values(sc.choices).every(v => v === DELEGATED_KEY));
+  const sc = DEFAULT_SCENARIO(conf); assert.deepEqual(sc.choices, defaultChoices(conf)); assert.equal(Object.keys(sc.choices).length, 47 + ROADS); assert.equal(ROADS, 7, 'road conflicts: 2 of round 16 (Jones, Second Corps reserve) + 5 from reconstructions.json (CF-ROAD-11C-ARTY, CF-ROAD-CAV-ART, CF-ROAD-CUSTER, CF-ROAD-STUART-FLEE, CF-ROAD-STUART-WLEE: DEC-RECON-ARRIVALS-2, DEC-GROUND-EXTEND-1, 2026-12-30)'); assert.ok(Object.values(sc.choices).every(v => v === DELEGATED_KEY));
   assert.ok(scenarioIsDefault(sc, conf)); assert.match(scenarioLabel(sc, conf), /Delegated defaults \(reversible by the owner\)/); assert.equal(scenarioKind(sc, conf).kind, 'delegated');
   for (const c of conf.filter(c => c.kind === 'weather')) assert.equal(currentKey(sc, c), PDF_KEY, 'weather conflicts have no delegated default and stay as printed');
 });

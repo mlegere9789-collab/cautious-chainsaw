@@ -102,7 +102,8 @@ class Tables(unittest.TestCase):
 
     def test_layer_data_draws_the_entry_once(self):
         bg = json.load(open(os.path.join(BT, 'app', 'data', 'battery-guns.json'), encoding='utf-8'))
-        by = {v['history']: v for v in bg['verified']}
+        # DEC-GUNS-INFERRED-1 (2026-12-30): a count whose unit, day or figure is read from the page sits in `inferred` (drawn, marked tier inferred); an entry's members may be split across the two lists
+        by = {v['history']: v for v in bg['verified'] + bg.get('inferred', [])}
         for grp in self.GROUPS:
             ts = [by[u]['shared_entry']['entry_total'] for u in grp if u in by]
             self.assertEqual(len(ts), 2, grp)

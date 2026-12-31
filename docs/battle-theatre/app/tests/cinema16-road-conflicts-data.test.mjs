@@ -85,6 +85,8 @@ test('the nine cavalry units are NOT drawn from corps sibling roads (DEC-CIN16-R
 
 test('the sibling records do not rest on a road conflict, and the units of the conflicts are not leaves of the sibling rule', () => {
   assert.ok(!JSON.stringify(SA.approach).includes('ARC-')); assert.equal(SA.leaves[J1], undefined, 'Jones\' battalion has a road of its own now (the conflict) and a place: it is drawn, no open leaf of the rule');
-  for (const id of R2) { assert.equal(SA.leaves[id].status, 'open', id); assert.equal(SA.leaves[id].code, 'road_conflict_no_place', id + ': the road is carried, no sibling road is taken, and nothing is drawn where no place exists'); } assert.ok(SA.codes.road_conflict_no_place);
+  // DEC-GROUND-EXTEND-1 (2026-12-30) placed Nelson's battalion (RP-NELSON-AM, a marked reconstruction from the printed words of the report), so it is no longer an open leaf; the Virginia battalion still has no place.
+  const [VA, NELSON] = R2; assert.equal(SA.leaves[NELSON], undefined, 'Nelson\'s battalion has a place now (RP-NELSON-AM): drawn, no open leaf');
+  for (const id of [VA]) { assert.equal(SA.leaves[id].status, 'open', id); assert.equal(SA.leaves[id].code, 'road_conflict_no_place', id + ': the road is carried, no sibling road is taken, and nothing is drawn where no place exists'); } assert.ok(SA.codes.road_conflict_no_place);
   for (const a of SA.approach) assert.ok(a.kind === 'sibling' && a.modelled === true);
 });

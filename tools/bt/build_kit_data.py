@@ -184,6 +184,16 @@ def build():
     kit_specs = KR.link(kit_specs)
     build.override_report = rep
     paths = [dump("kit_specs.json", kit_specs), dump("weapons.json", weapons), dump("artillery_batteries.json", artillery), dump("cavalry_units.json", cavalry)]
+    # The two reconstruction passes that PRECEDE the checked-in tables (run after the base build, in this order; both idempotent, rule-built, no clock): the validity windows of DEC-RECON-EXISTENCE-1
+    # (RX-KIT), the marked class stand-ins of the gap weapon rows of DEC-RECON-Q14-1 (RQ-WPN) and the second position of the James-rifle metal conflict (RQ-WPN-CONF). They act on the files just written, so that `--check` compares the tables the whole pipeline yields.
+    import recon_kit_validity as RV, recon_q14_weapons as RQ
+    RV.run(None, True, kit_dir=OUT)
+    RQ.run(None, True, kit_dir=OUT)
+    import recon_q14_guns as RG                                    # DEC-RECON-Q14-2, rule RQ-WPN-CONF: the second printed position of CONF-JAMES-MATERIAL (the other rules of that module act on verified_batteries.json, not on these tables)
+    _raw, _out = RG.run_weapons(None, kit_dir=OUT)
+    if _raw != _out:
+        open(os.path.join(OUT, "weapons.json"), "w", encoding="utf-8", newline="\n").write(_out)
+    kit_specs, weapons = json.load(open(os.path.join(OUT, "kit_specs.json"), encoding="utf-8")), json.load(open(os.path.join(OUT, "weapons.json"), encoding="utf-8"))
     return paths, kit_specs, weapons, artillery, cavalry
 
 
