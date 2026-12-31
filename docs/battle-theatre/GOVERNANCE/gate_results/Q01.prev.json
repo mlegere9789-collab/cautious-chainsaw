@@ -1,17 +1,17 @@
 {
  "command": "python3 tools/bt/gates/q01_oob.py",
  "counts": {
-  "BLOCKED-INPUT": 512,
+  "BLOCKED-INPUT": 510,
   "COVERED": 0,
   "FAIL": 134,
   "N/A": 196,
   "NOT-RUN": 0,
-  "PASS": 3424
+  "PASS": 3421
  },
- "finished_utc": "2026-12-31T04:07:27Z",
+ "finished_utc": "2026-12-31T04:32:25Z",
  "gate": "Q01",
  "incomplete_reasons": [
-  "512 item(s) NOT-RUN or BLOCKED-INPUT",
+  "510 item(s) NOT-RUN or BLOCKED-INPUT",
   "scenario set: sample (default and the six sample scenarios of history.test.mjs: a sample, never S*)",
   "time grid: 3279 of 27360 integer minutes evaluated directly (breakpoints+hourly)"
  ],
@@ -26,7 +26,7 @@
   "docs/battle-theatre/app/src/world-from-units.mjs": "67b53c48562825a79abdfad5c0f89cf0deb044ed91e736125d5adf2182a1c233",
   "docs/battle-theatre/history/arrivals.json": "03c13a35620c416e29972ef7d311b775f3f0674562af6b6545dc98f34958bbce",
   "docs/battle-theatre/history/not_on_field.json": "34500226680266a81def7b35620a4371f3bf2df4da103e8332360105a27ec72a",
-  "docs/battle-theatre/history/units.json": "e723f93d181e5df51225f01ed52633530deb3eb7bc946a40d0cd3e23e9da1fc5",
+  "docs/battle-theatre/history/units.json": "329a7d74661450108759510c0cc1eb8d7426520260ba168246111dc8c8be1ca8",
   "docs/battle-theatre/kit/evidence/army-hq.jsonl": "b7e255f589dc8552b3c5fd954a28f2c7c6e0084820d79f99240c9edba68b8674",
   "docs/battle-theatre/kit/evidence/cs-anderson.jsonl": "4f7318ed68d21ad2c26a0edb40f4233c3e8263fb578d0993f8b39a77fc4985bf",
   "docs/battle-theatre/kit/evidence/cs-art-1c.jsonl": "40b2d5d2f5414903643aa7c4074cf51f3a9e0df13e3b50aba5919d71cc589075",
@@ -54,7 +54,7 @@
   "docs/battle-theatre/kit/evidence/us-art-corps.jsonl": "8fbee33c156d3691782a2a15caa13491a6136db7db0f72a043b6616246b0ed39",
   "docs/battle-theatre/kit/evidence/us-art-reserve-horse.jsonl": "b9e838e28ca0b2eb7004a192e14c44266763b396d432c9a8fd797274b670bed7",
   "docs/battle-theatre/kit/evidence/us-cav.jsonl": "335e7627d869c892efdb2a5e00b6152ddf0ce76fb7cf25f31fe1aba4661fe79d",
-  "docs/battle-theatre/kit/verified_oob.json": "502b527357c90338af28dd923cd4bb299b70dee16d2b1ddb8d32612fb26b3fba",
+  "docs/battle-theatre/kit/verified_oob.json": "e2f0fbccbf1cfc0d5bab5c1972eb9bb257feff6a5c2bdd49d5b5177de932931a",
   "tools/bt/gates/oob_layer_lib.mjs": "37241c54dc8e30e059bc76b9723295bba3be2c46677832f559c8e1d04d10697d",
   "tools/bt/gates/oobgates_common.py": "a592fe4a79459c8af1c5b0d3d4e7400f6be4faa60eb7ad568429be5c1c5d4730",
   "tools/bt/gates/q01_layer.mjs": "f235c4b2fba06b627dcf063a1519568e1dbf33287b1b8a3919a599198680d1c8",
@@ -122,10 +122,10 @@
    "sha256": "34500226680266a81def7b35620a4371f3bf2df4da103e8332360105a27ec72a"
   },
   {
-   "bytes": 1801780,
+   "bytes": 1798804,
    "path": "docs/battle-theatre/history/units.json",
    "role": "data",
-   "sha256": "e723f93d181e5df51225f01ed52633530deb3eb7bc946a40d0cd3e23e9da1fc5"
+   "sha256": "329a7d74661450108759510c0cc1eb8d7426520260ba168246111dc8c8be1ca8"
   },
   {
    "bytes": 406282,
@@ -290,10 +290,10 @@
    "sha256": "335e7627d869c892efdb2a5e00b6152ddf0ce76fb7cf25f31fe1aba4661fe79d"
   },
   {
-   "bytes": 36673528,
+   "bytes": 36672368,
    "path": "docs/battle-theatre/kit/verified_oob.json",
    "role": "table",
-   "sha256": "502b527357c90338af28dd923cd4bb299b70dee16d2b1ddb8d32612fb26b3fba"
+   "sha256": "e2f0fbccbf1cfc0d5bab5c1972eb9bb257feff6a5c2bdd49d5b5177de932931a"
   },
   {
    "bytes": 5976,
@@ -326,7 +326,7 @@
    "evidence": {
     "by_status": {
      "partly": 631,
-     "unverified": 10,
+     "unverified": 9,
      "verified": 191
     },
     "conditions": [
@@ -336,12 +336,12 @@
       "ok": true
      },
      {
-      "detail": "832 unit rows",
+      "detail": "831 unit rows",
       "name": "rows present",
       "ok": true
      },
      {
-      "detail": "totals.units 832, rows 832",
+      "detail": "totals.units 831, rows 831",
       "name": "totals agree",
       "ok": true
      },
@@ -387,7 +387,7 @@
       "values": 1913
      }
     ],
-    "in_roster": 811,
+    "in_roster": 810,
     "rematch": {
      "image_only": [
       "cs-1c-art commander cs-art-1c:0106",
@@ -426,7 +426,7 @@
     },
     "table_only": 21,
     "table_schema": "kit-verified-oob-1",
-    "units": 832
+    "units": 831
    },
    "id": "Q01/Q01.1/table/default",
    "pass": false,
@@ -38695,54 +38695,6 @@
    ],
    "subjects": [
     "us-cav-2d-mcintosh-3pa"
-   ]
-  },
-  {
-   "check": "Q01.2",
-   "evidence": {
-    "conditions": [
-     {
-      "detail": "US vs US",
-      "name": "army equal",
-      "ok": true
-     },
-     {
-      "detail": "battery vs battery",
-      "name": "level equal",
-      "ok": true
-     },
-     {
-      "detail": "artillery vs artillery",
-      "name": "branch equal",
-      "ok": true
-     },
-     {
-      "detail": "us-cav-2d-mcintosh vs us-cav-2d-mcintosh",
-      "name": "brigade assignment (parent) equal",
-      "ok": true
-     }
-    ],
-    "table_row": {
-     "arm": "artillery",
-     "engaged": null,
-     "level": "battery",
-     "name": "3d Pennsylvania Heavy Artillery, section of Battery H, serving as light artillery (McIntosh)",
-     "parent": "us-cav-2d-mcintosh",
-     "status": "unverified"
-    }
-   },
-   "id": "Q01/Q01.2/us-cav-2d-mcintosh-3paheavy-h/default",
-   "pass": true,
-   "reason": "in the table with the same army, level, branch and brigade assignment",
-   "renderer_class": "mixed",
-   "result": "PASS",
-   "scenario": "default",
-   "sub_requirements": [
-    "R04.0000",
-    "R10.0000"
-   ],
-   "subjects": [
-    "us-cav-2d-mcintosh-3paheavy-h"
    ]
   },
   {
@@ -125401,19 +125353,19 @@
       "ok": false
      },
      {
-      "detail": "294 not in {'estimate_in_report|not_stated': [250, 250], 'taken_into_action|enlisted_only': [259, 259], 'taken_into_action|officers_and_men': [299, 299]}",
+      "detail": "302 not in {'estimate_in_report|not_stated': [250, 250], 'taken_into_action|enlisted_only': [259, 259], 'taken_into_action|officers_and_men': [299, 299]}",
       "name": "the layer figure lies in a verified range",
       "ok": false
      }
     ],
     "layer": {
      "as_of": null,
-     "basis": "plausible-procedural: corps figure shared by regiment count, Busey and Martin not available. Share 294 = 11,769 (Cavalry Corps figure) / 40 leaf units on the fi",
+     "basis": "plausible-procedural: corps figure shared by regiment count, Busey and Martin not available. Share 302 = 11,769 (Cavalry Corps figure) / 39 leaf units on the fi",
      "basis_key": null,
      "kind": "procedural",
      "max": null,
      "min": null,
-     "point": 294,
+     "point": 302,
      "sources": [
       "SS-B3",
       "PDF-B3"
@@ -125443,7 +125395,7 @@
    },
    "id": "Q01/Q01.3/us-cav-2d-mcintosh-1nj/default",
    "pass": false,
-   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (estimate_in_report|not_stated, taken_into_action|enlisted_only, taken_into_action|officers_and_men); the layer figure lies in a verified range: 294 not in {'estimate_in_report|not_stated': [250, 250], 'taken_into_action|enlisted_only': [259, 259], 'taken_into_action|officers_and_men': [299, 299]}",
+   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (estimate_in_report|not_stated, taken_into_action|enlisted_only, taken_into_action|officers_and_men); the layer figure lies in a verified range: 302 not in {'estimate_in_report|not_stated': [250, 250], 'taken_into_action|enlisted_only': [259, 259], 'taken_into_action|officers_and_men': [299, 299]}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -125583,27 +125535,6 @@
   {
    "check": "Q01.3",
    "evidence": {
-    "gaps": [],
-    "layer_figure": 114,
-    "table_status": "unverified"
-   },
-   "id": "Q01/Q01.3/us-cav-2d-mcintosh-3paheavy-h/default",
-   "pass": false,
-   "reason": "input missing: the table row has no verified strength (field status unverified): the layer figure 114 is not compared",
-   "renderer_class": "mixed",
-   "result": "BLOCKED-INPUT",
-   "scenario": "default",
-   "sub_requirements": [
-    "R04.0000",
-    "R10.0000"
-   ],
-   "subjects": [
-    "us-cav-2d-mcintosh-3paheavy-h"
-   ]
-  },
-  {
-   "check": "Q01.3",
-   "evidence": {
     "conditions": [
      {
       "detail": "the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (estimate_in_report|not_stated)",
@@ -125611,19 +125542,19 @@
       "ok": false
      },
      {
-      "detail": "294 not in {'estimate_in_report|not_stated': [70, 70]}",
+      "detail": "302 not in {'estimate_in_report|not_stated': [70, 70]}",
       "name": "the layer figure lies in a verified range",
       "ok": false
      }
     ],
     "layer": {
      "as_of": null,
-     "basis": "plausible-procedural: corps figure shared by regiment count, Busey and Martin not available. Share 294 = 11,769 (Cavalry Corps figure) / 40 leaf units on the fi",
+     "basis": "plausible-procedural: corps figure shared by regiment count, Busey and Martin not available. Share 302 = 11,769 (Cavalry Corps figure) / 39 leaf units on the fi",
      "basis_key": null,
      "kind": "procedural",
      "max": null,
      "min": null,
-     "point": 294,
+     "point": 302,
      "sources": [
       "SS-B3",
       "PDF-B3"
@@ -125643,7 +125574,7 @@
    },
    "id": "Q01/Q01.3/us-cav-2d-mcintosh-purnell-a/default",
    "pass": false,
-   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (estimate_in_report|not_stated); the layer figure lies in a verified range: 294 not in {'estimate_in_report|not_stated': [70, 70]}",
+   "reason": "strength: same basis: the layer names the basis key or cites a source of the table row: the layer record (basis_key None, sources ['SS-B3', 'PDF-B3']) names no basis or source of the table row (estimate_in_report|not_stated); the layer figure lies in a verified range: 302 not in {'estimate_in_report|not_stated': [70, 70]}",
    "renderer_class": "mixed",
    "result": "FAIL",
    "scenario": "default",
@@ -125658,7 +125589,7 @@
   {
    "check": "Q01.3",
    "evidence": {
-    "children": 7
+    "children": 6
    },
    "id": "Q01/Q01.3/us-cav-2d-mcintosh/default",
    "pass": false,
@@ -134128,13 +134059,13 @@
   {
    "check": "Q01.4",
    "evidence": {
-    "layer_leaves": 352,
-    "layer_leaves_drawn": 342,
-    "layer_sum": 94289,
+    "layer_leaves": 351,
+    "layer_leaves_drawn": 341,
+    "layer_sum": 94191,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
-    "table_leaves": 359,
+    "table_leaves": 358,
     "table_own_ranges": {},
     "unverified_table_leaves": [
      "US.CAV.3WV",
@@ -134151,7 +134082,7 @@
    },
    "id": "Q01/Q01.4/us-aop/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 143 of the 359 units under it, so it has no roll-up to compare with (layer sum 94289)",
+   "reason": "input missing: the table has no verified range for 142 of the 358 units under it, so it has no roll-up to compare with (layer sum 94191)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -134541,22 +134472,21 @@
   {
    "check": "Q01.4",
    "evidence": {
-    "layer_leaves": 7,
-    "layer_leaves_drawn": 7,
-    "layer_sum": 2336,
+    "layer_leaves": 6,
+    "layer_leaves_drawn": 6,
+    "layer_sum": 2238,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
-    "table_leaves": 7,
+    "table_leaves": 6,
     "table_own_ranges": {},
     "unverified_table_leaves": [
-     "us-cav-2d-mcintosh-1md",
-     "us-cav-2d-mcintosh-3paheavy-h"
+     "us-cav-2d-mcintosh-1md"
     ]
    },
    "id": "Q01/Q01.4/us-cav-2d-mcintosh/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 2 of the 7 units under it, so it has no roll-up to compare with (layer sum 2336)",
+   "reason": "input missing: the table has no verified range for 1 of the 6 units under it, so it has no roll-up to compare with (layer sum 2238)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -134571,13 +134501,13 @@
   {
    "check": "Q01.4",
    "evidence": {
-    "layer_leaves": 12,
-    "layer_leaves_drawn": 11,
-    "layer_sum": 3889,
+    "layer_leaves": 11,
+    "layer_leaves_drawn": 10,
+    "layer_sum": 3791,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
-    "table_leaves": 11,
+    "table_leaves": 10,
     "table_own_ranges": {
      "present_for_duty|enlisted_only": [
       4347,
@@ -134589,13 +134519,12 @@
      ]
     },
     "unverified_table_leaves": [
-     "us-cav-2d-mcintosh-1md",
-     "us-cav-2d-mcintosh-3paheavy-h"
+     "us-cav-2d-mcintosh-1md"
     ]
    },
    "id": "Q01/Q01.4/us-cav-2d/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 2 of the 11 units under it, so it has no roll-up to compare with (layer sum 3889)",
+   "reason": "input missing: the table has no verified range for 1 of the 10 units under it, so it has no roll-up to compare with (layer sum 3791)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -134750,13 +134679,13 @@
   {
    "check": "Q01.4",
    "evidence": {
-    "layer_leaves": 41,
-    "layer_leaves_drawn": 40,
-    "layer_sum": 13639,
+    "layer_leaves": 40,
+    "layer_leaves_drawn": 39,
+    "layer_sum": 13541,
     "own_ranges_not_usable_for_want_of_a_date": {},
     "sums_not_usable_for_want_of_a_date": {},
     "table_leaf_sums": {},
-    "table_leaves": 41,
+    "table_leaves": 40,
     "table_own_ranges": {
      "aggregate_present|aggregate": [
       17104,
@@ -134786,7 +134715,7 @@
    },
    "id": "Q01/Q01.4/us-cav/default",
    "pass": false,
-   "reason": "input missing: the table has no verified range for 22 of the 41 units under it, so it has no roll-up to compare with (layer sum 13639)",
+   "reason": "input missing: the table has no verified range for 21 of the 40 units under it, so it has no roll-up to compare with (layer sum 13541)",
    "renderer_class": "mixed",
    "result": "BLOCKED-INPUT",
    "scenario": "default",
@@ -167559,49 +167488,6 @@
      "tier": "inferred"
     }
    },
-   "id": "Q01/Q01.5/us-cav-2d-mcintosh-3paheavy-h/default",
-   "pass": true,
-   "reason": "arrivals record with window, place, route and sources",
-   "renderer_class": "mixed",
-   "result": "PASS",
-   "scenario": "default",
-   "sub_requirements": [
-    "R04.0000",
-    "R10.0000"
-   ],
-   "subjects": [
-    "us-cav-2d-mcintosh-3paheavy-h"
-   ]
-  },
-  {
-   "check": "Q01.5",
-   "evidence": {
-    "approach": {
-     "id": "AP-35",
-     "inherited": true,
-     "modelled": false,
-     "owner": "us-cav-2d",
-     "road": "Hanover Road",
-     "tier": "inferred"
-    },
-    "record": {
-     "default": 45360,
-     "earliest": 45360,
-     "entry": {
-      "lat": 39.81701,
-      "lng": -77.16597,
-      "sigma_m": 2000
-     },
-     "latest": 45360,
-     "sources": [
-      "PDF-B24",
-      "SS2D",
-      "SWB2",
-      "PLACEMENT"
-     ],
-     "tier": "inferred"
-    }
-   },
    "id": "Q01/Q01.5/us-cav-2d-mcintosh-purnell-a/default",
    "pass": true,
    "reason": "arrivals record with window, place, route and sources",
@@ -176718,11 +176604,11 @@
    "evidence": {
     "failing": [],
     "grid_times": 457,
-    "units_checked": 811
+    "units_checked": 810
    },
    "id": "Q01/Q01.6/units-scan/sample-1/sample-1",
    "pass": true,
-   "reason": "every one of the 811 units: rendered instances equal the present strength at every time evaluated in scenario sample-1",
+   "reason": "every one of the 810 units: rendered instances equal the present strength at every time evaluated in scenario sample-1",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "sample-1",
@@ -176739,11 +176625,11 @@
    "evidence": {
     "failing": [],
     "grid_times": 457,
-    "units_checked": 811
+    "units_checked": 810
    },
    "id": "Q01/Q01.6/units-scan/sample-2/sample-2",
    "pass": true,
-   "reason": "every one of the 811 units: rendered instances equal the present strength at every time evaluated in scenario sample-2",
+   "reason": "every one of the 810 units: rendered instances equal the present strength at every time evaluated in scenario sample-2",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "sample-2",
@@ -176760,11 +176646,11 @@
    "evidence": {
     "failing": [],
     "grid_times": 457,
-    "units_checked": 811
+    "units_checked": 810
    },
    "id": "Q01/Q01.6/units-scan/sample-3/sample-3",
    "pass": true,
-   "reason": "every one of the 811 units: rendered instances equal the present strength at every time evaluated in scenario sample-3",
+   "reason": "every one of the 810 units: rendered instances equal the present strength at every time evaluated in scenario sample-3",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "sample-3",
@@ -176781,11 +176667,11 @@
    "evidence": {
     "failing": [],
     "grid_times": 457,
-    "units_checked": 811
+    "units_checked": 810
    },
    "id": "Q01/Q01.6/units-scan/sample-4/sample-4",
    "pass": true,
-   "reason": "every one of the 811 units: rendered instances equal the present strength at every time evaluated in scenario sample-4",
+   "reason": "every one of the 810 units: rendered instances equal the present strength at every time evaluated in scenario sample-4",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "sample-4",
@@ -176802,11 +176688,11 @@
    "evidence": {
     "failing": [],
     "grid_times": 457,
-    "units_checked": 811
+    "units_checked": 810
    },
    "id": "Q01/Q01.6/units-scan/sample-5/sample-5",
    "pass": true,
-   "reason": "every one of the 811 units: rendered instances equal the present strength at every time evaluated in scenario sample-5",
+   "reason": "every one of the 810 units: rendered instances equal the present strength at every time evaluated in scenario sample-5",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "sample-5",
@@ -176823,11 +176709,11 @@
    "evidence": {
     "failing": [],
     "grid_times": 457,
-    "units_checked": 811
+    "units_checked": 810
    },
    "id": "Q01/Q01.6/units-scan/sample-6/sample-6",
    "pass": true,
-   "reason": "every one of the 811 units: rendered instances equal the present strength at every time evaluated in scenario sample-6",
+   "reason": "every one of the 810 units: rendered instances equal the present strength at every time evaluated in scenario sample-6",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "sample-6",
@@ -186733,14 +186619,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 294,
-    "rendered_when_present": 294,
+    "expected": 302,
+    "rendered_when_present": 302,
     "violations": [],
-    "world_count": 294
+    "world_count": 302
    },
    "id": "Q01/Q01.6/us-cav-2d-mcintosh-1nj/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (294) at every time evaluated",
+   "reason": "rendered instances equal the present strength (302) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -186802,37 +186688,14 @@
    "check": "Q01.6",
    "evidence": {
     "crew_groups": 0,
-    "expected": 114,
-    "rendered_when_present": 114,
+    "expected": 302,
+    "rendered_when_present": 302,
     "violations": [],
-    "world_count": 114
-   },
-   "id": "Q01/Q01.6/us-cav-2d-mcintosh-3paheavy-h/default/default",
-   "pass": true,
-   "reason": "rendered instances equal the present strength (114) at every time evaluated",
-   "renderer_class": "mixed",
-   "result": "PASS",
-   "scenario": "default",
-   "sub_requirements": [
-    "R04.0000",
-    "R10.0000"
-   ],
-   "subjects": [
-    "us-cav-2d-mcintosh-3paheavy-h"
-   ]
-  },
-  {
-   "check": "Q01.6",
-   "evidence": {
-    "crew_groups": 0,
-    "expected": 294,
-    "rendered_when_present": 294,
-    "violations": [],
-    "world_count": 294
+    "world_count": 302
    },
    "id": "Q01/Q01.6/us-cav-2d-mcintosh-purnell-a/default/default",
    "pass": true,
-   "reason": "rendered instances equal the present strength (294) at every time evaluated",
+   "reason": "rendered instances equal the present strength (302) at every time evaluated",
    "renderer_class": "mixed",
    "result": "PASS",
    "scenario": "default",
@@ -187401,10 +187264,10 @@
    "evidence": {
     "layer_only_result": "PASS",
     "world": {
-     "layer_units": 811,
-     "sum_strength_drawn": 167005,
-     "total_soldiers": 167005,
-     "world_units": 1350
+     "layer_units": 810,
+     "sum_strength_drawn": 166907,
+     "total_soldiers": 166907,
+     "world_units": 1349
     },
     "world_static": true
    },
@@ -223797,26 +223660,6 @@
   {
    "check": "Q01.7",
    "evidence": {
-    "layer_commanders": [],
-    "table_status": "unverified"
-   },
-   "id": "Q01/Q01.7/us-cav-2d-mcintosh-3paheavy-h/default",
-   "pass": false,
-   "reason": "input missing: the table row has no verified commander (field status unverified)",
-   "renderer_class": "mixed",
-   "result": "BLOCKED-INPUT",
-   "scenario": "default",
-   "sub_requirements": [
-    "R04.0000",
-    "R10.0000"
-   ],
-   "subjects": [
-    "us-cav-2d-mcintosh-3paheavy-h"
-   ]
-  },
-  {
-   "check": "Q01.7",
-   "evidence": {
     "conditions": [
      {
       "name": "every commander of the table (by order of succession) is in the layer",
@@ -224917,7 +224760,7 @@
   "Q01.6: the scenario set S* (every combination of source-conflict values inside each interaction group) was not enumerated; this run covered 7 scenario(s): default and the six sample scenarios of history.test.mjs: a sample, never S*"
  ],
  "renderer_class": "mixed",
- "run_id": "20261231T040633Z-Q01",
+ "run_id": "20261231T043127Z-Q01",
  "runnable_here": true,
  "runner_files": [
   "oob_layer_lib.mjs",
@@ -224934,13 +224777,13 @@
   "note": "default and the six sample scenarios of history.test.mjs: a sample, never S*"
  },
  "schema": "bt-gate-result/1",
- "started_utc": "2026-12-31T04:06:33Z",
+ "started_utc": "2026-12-31T04:31:27Z",
  "table": {
   "diagnostic_copy": false,
   "path": "docs/battle-theatre/kit/verified_oob.json",
   "present": true,
   "schema": "kit-verified-oob-1",
-  "units": 832
+  "units": 831
  },
  "thresholds": [
   {
@@ -224964,7 +224807,7 @@
   "python": "3.13.18"
  },
  "totals": {
-  "blocked_input": 512,
+  "blocked_input": 510,
   "by_check": {
    "Q01.1": {
     "BLOCKED-INPUT": 0,
@@ -224980,10 +224823,10 @@
     "FAIL": 12,
     "N/A": 9,
     "NOT-RUN": 0,
-    "PASS": 811
+    "PASS": 810
    },
    "Q01.3": {
-    "BLOCKED-INPUT": 339,
+    "BLOCKED-INPUT": 338,
     "COVERED": 0,
     "FAIL": 100,
     "N/A": 183,
@@ -225004,7 +224847,7 @@
     "FAIL": 9,
     "N/A": 0,
     "NOT-RUN": 0,
-    "PASS": 802
+    "PASS": 801
    },
    "Q01.6": {
     "BLOCKED-INPUT": 0,
@@ -225012,10 +224855,10 @@
     "FAIL": 0,
     "N/A": 0,
     "NOT-RUN": 0,
-    "PASS": 819
+    "PASS": 818
    },
    "Q01.7": {
-    "BLOCKED-INPUT": 11,
+    "BLOCKED-INPUT": 10,
     "COVERED": 0,
     "FAIL": 4,
     "N/A": 0,
@@ -225025,11 +224868,11 @@
   },
   "covered": 0,
   "fail": 134,
-  "items": 4266,
+  "items": 4261,
   "n_a": 196,
-  "not_passing": 842,
+  "not_passing": 840,
   "not_run": 0,
-  "pass": 3424
+  "pass": 3421
  },
  "verdict": "FAIL"
 }

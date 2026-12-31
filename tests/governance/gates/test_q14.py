@@ -1181,7 +1181,7 @@ class RealData(unittest.TestCase):
             self.assertNotIn('no machine record', i['reason'], i['id'])
             self.assertEqual(i['evidence']['mapping_tier'], 'inferred', i['id'])
         by = {i['id'].split('/')[2]: i['result'] for i in gs}
-        self.assertEqual(by['G-01'], 'FAIL')                  # the plan's kit table lists Calef's battery; the roster has no such unit
+        self.assertEqual(by['G-01'], 'PASS')                  # DEC-RECON-ROSTER-2: Calef's battery (2d US A) is a unit of the roster now (it was FAIL: the plan's kit table lists it and the roster had no such unit)
         self.assertEqual(by['G-14'], 'BLOCKED-INPUT')         # was FAIL while the Confederate side drew fewer guns than the lowest printed figure (138); with the inferred counts adopted (DEC-GUNS-INFERRED-1) it draws 171, inside 138-179, and the row names no membership: nothing to refute or to compare
         self.assertEqual(by['G-17'], 'BLOCKED-INPUT')         # the row prints nothing comparable
         g3 = [i for i in gs if i['id'].endswith('/G-03/default')][0]
