@@ -1951,6 +1951,30 @@
    "url": "https://archive.org/advancedsearch.php (title and creator queries, 4 s apart)",
    "date": "2026-12-30",
    "result": "Catalogue queries for Dickert (History of Kershaw's Brigade), Harrison (Pickett's Men), Oates, Nichols (61st Georgia), Brewer (Alabama), Rowland (Military History of Mississippi), Casler, Gettysburg regiments of Virginia and Mississippi: no item that the /cors/ route can serve (results empty, 20th-century reprints or lending-library copies only, or the Emory identifiers that the route answered with 302 to /about/404.php earlier); about 9 queries ended in 'Connection reset by peer' from the session's proxy (not an HTTP 403 or 429; not retried beyond one slower repeat). Nothing downloaded for these works."
+  },
+  {
+   "host": "archive.org",
+   "url": "https://archive.org/cors/01897724.3053.emory.edu/01897724.3053.emory.edu.pdf (and the _djvu.txt of the same item)",
+   "date": "2026-12-31",
+   "result": "Oates, The War between the Union and the Confederacy and its Lost Opportunities (Neale, 1905): the catalogue (advancedsearch.php, creator and title queries, 4 s apart, HTTP 200) lists one item only, the Emory identifier; a Range GET 0-1023 of the pdf and of the djvu text each answered HTTP 302 to https://archive.org/about/404.php (not followed; no 403, 429 or challenge). Not served on the sanctioned route; no other route tried. Oates's Gettysburg regimental figures are not acquired."
+  },
+  {
+   "host": "archive.org",
+   "url": "catalogue query title 'Regimental strengths' (Busey and Martin)",
+   "date": "2026-12-31",
+   "result": "only regimentalstreng0000john (1994 ed., a lending-library copy, in copyright; the 4th ed. 2005 is a commercial book); not requested, because a lending item is not a public-domain full text and a refusal would halt the host for the session. Busey and Martin stays an owner-only licensed copy (DEC-SOURCES-1)."
+  },
+  {
+   "host": "archive.org",
+   "url": "catalogue query Freeman, Lee's Lieutenants",
+   "date": "2026-12-31",
+   "result": "only lending-library or reprint items (leeslieutenantss0000free_r7u6, leeslieutenantss00free, leeslieutenantss01free, leeslieutenantss02free, 1942-44 Scribner, in copyright); not requested, not on the sanctioned route as a public full text."
+  },
+  {
+   "host": "archive.org",
+   "url": "catalogue query title 'Gettysburg Magazine'",
+   "date": "2026-12-31",
+   "result": "no item (the results were a Gettysburg PA monthly magazine of 1840 and a Century Magazine reprint of Lincoln's address); the journal Gettysburg Magazine (Morningside, 1989-) is in copyright; nothing acquired. Bachelder's own works are already held (Story of the Battle of Gettysburg 1904, Descriptive Key, What to See, Gettysburg Publications)."
   }
  ]
 }
