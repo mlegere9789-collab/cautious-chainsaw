@@ -80,7 +80,7 @@ class T(unittest.TestCase):
         with mock.patch.object(G.subprocess, 'run', fake_sub):
             # launch 1: chunk 0 done, chunk 1 killed
 
-            def flaky(env, mjs, i, n_, out, heap, timeout):
+            def flaky(env, mjs, i, n_, out, heap, timeout, ckpt=None):
                 calls.append(i)
                 if len(calls) == 2:
                     raise RuntimeError('killed')
@@ -95,7 +95,7 @@ class T(unittest.TestCase):
             # launch 2 (relaunch): chunk 0 is reused, 1 and 2 are run
             calls.clear()
 
-            def healthy(env, mjs, i, n_, out, heap, timeout):
+            def healthy(env, mjs, i, n_, out, heap, timeout, ckpt=None):
                 calls.append(i)
                 d = fake_dump(i, n_)
                 G.atomic_write_json(out, d)
@@ -128,6 +128,23 @@ class T(unittest.TestCase):
         k1 = G.tree_key()
         with mock.patch.object(G, '_git', side_effect=lambda *a: 'different'):
             self.assertNotEqual(k1, G.tree_key())
+
+    def test_run_chunk_sets_the_checkpoint_folder_for_the_node_scan_and_no_ckpt_clears_it(self):
+        seen = []
+
+        def fake_run_node(env, script, args, timeout=0):
+            seen.append(os.environ.get('BT_GATES_CKPT_DIR'))
+            out = args[args.index('--out') + 1]
+            with open(out, 'w') as f:
+                json.dump(fake_dump(0, 2), f)
+            return 0, '', ''
+        import pq_common
+        with mock.patch.object(pq_common, 'run_node', fake_run_node), mock.patch.dict(os.environ, {}, clear=False):
+            ck = os.path.join(self.d, 'scan-ckpt')
+            G.run_chunk(None, 'q05_speed.mjs', 0, 2, os.path.join(self.d, 'c0.json'), 2500, 60, ck)
+            G.run_chunk(None, 'q05_speed.mjs', 0, 2, os.path.join(self.d, 'c1.json'), 2500, 60, None)
+        self.assertEqual(seen, [ck, None])
+        self.assertTrue(os.path.isdir(ck))
 
 
 if __name__ == '__main__':

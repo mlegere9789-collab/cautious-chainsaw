@@ -11,7 +11,7 @@
 // The scan of a scenario is restricted to the units whose arrival record and events differ from a scan already made (a unit's behaviour is a pure function of its own record and events: the stage reduces per unit,
 // guns and crews follow their own battery); the equality of a restricted and a full scan is itself scanned (`restriction_check`).
 import path from 'node:path';
-import { buildProduct, chunkOf, buildScenarioSet, prepareScenarios, buildGrid, Runs, loadScenario, imp, parseArgs, loadMutation, writeOut, r6, readJSON, ROOT, inputsRead } from './q456_lib.mjs';
+import { buildProduct, chunkOf, openCkpt, buildScenarioSet, prepareScenarios, buildGrid, Runs, loadScenario, imp, parseArgs, loadMutation, writeOut, r6, readJSON, ROOT, inputsRead } from './q456_lib.mjs';
 
 const args = parseArgs(process.argv.slice(2));
 const mutate = await loadMutation(args.mutate);
@@ -185,19 +185,24 @@ function mergeRuns(lists) {                           // union of run lists (cre
 }
 
 // ---- drive the scans: the default scenario over every unit, then every scenario over the units whose behaviour has not been scanned yet
-const scanned = new Set(), behaviourRecords = {}, scans = [], t0 = Date.now();
+let scanned = new Set(), behaviourRecords = {}, scans = [], t0 = Date.now(), done = -1;
 const wanted = id => !selectedUnits || selectedUnits.has(id);
 const CK = chunkOf(args); let si = -1;
+const cp = openCkpt('q04', scenarios), prev = cp && cp.load();      // opt-in (BT_GATES_CKPT_DIR), see q456_lib.mjs; off: cp is null and nothing changes
+if (prev) { scanned = prev.scanned; behaviourRecords = prev.records; scans = prev.scans; done = prev.si; t0 = Date.now() - prev.elapsed; }
 for (const sc of scenarios) {
-  si++; if (CK && si % CK.n !== CK.i) continue;       // a chunk scans every n-th scenario (q456_chunks.py merges the dumps)
+  si++; if (si <= done) continue;
+  if (CK && si % CK.n !== CK.i) continue;       // a chunk scans every n-th scenario (q456_chunks.py merges the dumps)
   const B = behaviours.get(sc.id), need = new Set();
   for (const u of U) { if (!wanted(u.id)) continue; const h = B.hashes.get(u.id), key = u.id + '|' + h; if (!scanned.has(key)) need.add(u.id); }
-  if (!need.size) { scans.push({ scenario: sc.id, scanned_units: 0, skipped: 'every unit behaves as in a scan already made' }); continue; }
+  if (!need.size) { scans.push({ scenario: sc.id, scanned_units: 0, skipped: 'every unit behaves as in a scan already made' }); if (cp) cp.tick(si, scanned, behaviourRecords, scans, Date.now() - t0); continue; }
   const full = need.size >= U.length * 0.9 || sc.id === 'delegated';
   const res = scanScenario(sc, full && !selectedUnits ? null : need, gridMode);
   for (const [id, rec] of Object.entries(res.units)) { if (!need.has(id)) continue; scanned.add(id + '|' + rec.hash); (behaviourRecords[id] = behaviourRecords[id] || {})[rec.hash] = { ...rec, scanned_in: sc.id }; }
   scans.push({ scenario: sc.id, scanned_units: need.size, full, grid: res.grid, consistency: res.consistency, load: res.load, refused_total: res.refused_total, ms: Date.now() - t0 });
+  if (cp) cp.tick(si, scanned, behaviourRecords, scans, Date.now() - t0, full);
 }
+if (cp) cp.tick(scenarios.length - 1, scanned, behaviourRecords, scans, Date.now() - t0, true);
 // the restriction is exact: a full scan and a scan of the changed units give the same runs for those units (checked on the first group scenario that changes units)
 const restriction = { checked: false };
 {

@@ -347,20 +347,60 @@ export function withUnits(P, keep, fn) {                       // the layer says
   layer.both = sc => { const r = orig(sc); return { ...r, arrivals: r.arrivals.filter(a => keep.has(a.unit)), events: r.events.filter(e => keep.has(e.unit)) }; };
   try { return fn(); } finally { layer.both = orig; }
 }
+// ---- OPT-IN checkpoint of the scan's own intermediate state (DEC-GATE-RESUME-2). OFF unless BT_GATES_CKPT_DIR is set; with it unset nothing below is reached and the scan is exactly what it was.
+// What is saved: the `scanned` set, `records`, `scans` and the index of the last scenario fully handled, nothing else. No judgement, threshold or gate logic reads or changes it. The file is written
+// atomically (tmp, fsync, rename, fsync of the folder) and is named and keyed by a hash of: the content of every input and source file the run reads (cacheKey), this runner's own source, the
+// mutation module, the arguments (minus --out), the scenario ids and the chunk i/n. A checkpoint whose stored key differs from the key of the run in hand is never loaded (it is ignored with a note on stderr).
+// BT_GATES_CKPT_SECS (default 30; 0 = after every scenario) is the least time between two writes.
+export function openCkpt(tag, scenarios, { extraFiles = [], extra = '' } = {}) {
+  const dir = process.env.BT_GATES_CKPT_DIR; if (!dir) return null;
+  const args = parseArgs(process.argv.slice(2)); delete args.out;
+  const entry = process.argv[1] ? path.resolve(process.argv[1]) : null, ck = chunkOf(args);
+  const fileSha = f => { try { return crypto.createHash('sha256').update(realRead.call(fs, f)).digest('hex'); } catch { return 'unreadable'; } };
+  const mut = args.mutate && args.mutate !== true ? fileSha(path.resolve(args.mutate)) : null;
+  const key = sha(JSON.stringify({ v: 1, tag, args, entry: entry && fileSha(entry), mut, inputs: cacheKey([...(entry ? [entry] : []), ...extraFiles]), scenarios: sha(scenarios.map(s => s.id).join('\n')), n: scenarios.length, extra }));
+  fs.mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, `ckpt-${tag}-${ck ? ck.i + 'of' + ck.n : 'all'}-${key.slice(0, 16)}.json`), every = Math.max(0, +(process.env.BT_GATES_CKPT_SECS ?? 30)) * 1000;
+  let last = Date.now(), writes = 0;
+  const killAfter = +(process.env.BT_GATES_CKPT_TEST_KILL_AFTER || 0);      // test hook only (tests/governance/gates/test_scan_ckpt.py): SIGKILL this process right after the k-th checkpoint write, as a VM restart would
+  const write = (si, scanned, records, scans, elapsed) => {
+    const part = file + '.part', fd = fs.openSync(part, 'w');
+    try { fs.writeSync(fd, JSON.stringify({ schema: 'bt-scan-ckpt/1', key, tag, si, elapsed_ms: elapsed, scanned: [...scanned], records, scans })); fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
+    fs.renameSync(part, file);
+    try { const d = fs.openSync(dir, 'r'); try { fs.fsyncSync(d); } finally { fs.closeSync(d); } } catch { /* a folder that cannot be fsynced: the rename is still atomic */ }
+    last = Date.now(); writes++;
+    if (killAfter && writes >= killAfter) process.kill(process.pid, 'SIGKILL');
+  };
+  return {
+    file, key,
+    load() {
+      let d; try { d = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return null; }
+      if (!d || d.schema !== 'bt-scan-ckpt/1' || d.key !== key || d.tag !== tag || !Array.isArray(d.scanned) || !Array.isArray(d.scans)) { process.stderr.write('checkpoint ' + file + ' is not for this run: ignored\n'); return null; }
+      process.stderr.write('checkpoint ' + file + ': resuming after scenario index ' + d.si + ' (' + d.scans.length + ' scans)\n');
+      return { si: d.si, scanned: new Set(d.scanned), records: d.records, scans: d.scans, elapsed: d.elapsed_ms || 0 };
+    },
+    tick(si, scanned, records, scans, elapsed, force = false) { if (force || Date.now() - last >= every) write(si, scanned, records, scans, elapsed); },
+  };
+}
 // visit the scenarios in order; for each, the units whose (unit, behaviour) has not been scanned yet are `need`; scanFn(sc, keepOrNull, need) returns {units:{id:record}, ...scan info}
 export function driveScans(P, R, scanFn, { selectedUnits = null } = {}) {
-  const U = P.layer.units, scanned = new Set(), records = {}, scans = [], t0 = Date.now(), ck = chunkOf(parseArgs(process.argv.slice(2)));
+  const U = P.layer.units, ck = chunkOf(parseArgs(process.argv.slice(2))), cp = openCkpt('drive', R.scenarios), prev = cp && cp.load();
+  let scanned = new Set(), records = {}, scans = [], t0 = Date.now(), done = -1;
+  if (prev) { scanned = prev.scanned; records = prev.records; scans = prev.scans; done = prev.si; t0 = Date.now() - prev.elapsed; }
   let si = -1;
   for (const sc of R.scenarios) {
-    si++; if (ck && si % ck.n !== ck.i) continue;                 // a chunk scans every n-th scenario (one node process per chunk: the heap of a whole S* scan exceeds 8 GB); q456_chunks.py merges the dumps
+    si++; if (si <= done) continue;                                // already handled before the restart (only when a checkpoint was loaded)
+    if (ck && si % ck.n !== ck.i) continue;                 // a chunk scans every n-th scenario (one node process per chunk: the heap of a whole S* scan exceeds 8 GB); q456_chunks.py merges the dumps
     const B = R.behaviours.get(sc.id), need = new Set();
     for (const u of U) { if (selectedUnits && !selectedUnits.has(u.id)) continue; const key = u.id + '|' + B.hashes.get(u.id); if (!scanned.has(key)) need.add(u.id); }
-    if (!need.size) { scans.push({ scenario: sc.id, scanned_units: 0, skipped: 'every unit behaves as in a scan already made' }); continue; }
+    if (!need.size) { scans.push({ scenario: sc.id, scanned_units: 0, skipped: 'every unit behaves as in a scan already made' }); if (cp) cp.tick(si, scanned, records, scans, Date.now() - t0); continue; }
     const full = !selectedUnits && (need.size >= U.length * 0.9 || sc.id === 'delegated');
     const res = scanFn(sc, full ? null : need, need);
     for (const [id, rec] of Object.entries(res.units)) { if (!need.has(id)) continue; scanned.add(id + '|' + rec.hash); (records[id] = records[id] || {})[rec.hash] = { ...rec, scanned_in: sc.id }; }
     scans.push({ scenario: sc.id, scanned_units: need.size, full, ...res.info, ms: Date.now() - t0 });
+    if (cp) cp.tick(si, scanned, records, scans, Date.now() - t0, need.size > 0 && full);   // a full scan is the expensive step: always saved right after it
     if (process.env.BT_GATES_HEAPLOG) process.stderr.write('heap ' + sc.id + ' ' + Math.round(process.memoryUsage().heapUsed / 1e6) + ' MB, scanned ' + need.size + '\n');
   }
+  if (cp) cp.tick(R.scenarios.length - 1, scanned, records, scans, Date.now() - t0, true);
   return { records, scans };
 }

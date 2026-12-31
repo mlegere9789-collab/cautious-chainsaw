@@ -15,6 +15,7 @@ on other code is never reused. Contents of untracked files are not hashed (only 
 Usage:
   python3 tools/horde/gate_resume.py q05 --chunks N [--out DIR] [--heap-mb 2500] [--cache DIR] [--chunk-timeout-min 30]
   python3 tools/horde/gate_resume.py q04 --chunks N ...
+  --no-ckpt      do not set BT_GATES_CKPT_DIR (default: set to <cache folder>/scan-ckpt, so a chunk killed by a VM restart resumes inside its scan; the node side keys every checkpoint by inputs, args and chunk)
   --status       print the progress and exit (no lock, no work)
 Idempotent relaunch (safe while a copy runs: the lock refuses the second one with exit 0 'already running'):
   cd /home/user/wt-resume && python3 tools/horde/gate_resume.py q05 --chunks N && python3 tools/horde/gate_resume.py q04 --chunks N
@@ -125,12 +126,17 @@ def load_chunk(path, i, n):
         return None
 
 
-def run_chunk(env, mjs, i, n, out, heap_mb, timeout_s):
+def run_chunk(env, mjs, i, n, out, heap_mb, timeout_s, ckpt_dir=None):
     from pq_common import run_node
     part = out + '.node.tmp'
     if os.path.exists(part):
         os.unlink(part)
     os.environ.setdefault('BT_GATES_NODE_HEAP_MB', str(heap_mb))
+    if ckpt_dir:                                       # opt-in checkpoint inside the node scan (DEC-GATE-RESUME-2): a relaunched chunk resumes after its last finished scenario
+        os.makedirs(ckpt_dir, exist_ok=True)
+        os.environ['BT_GATES_CKPT_DIR'] = ckpt_dir
+    else:
+        os.environ.pop('BT_GATES_CKPT_DIR', None)
     rc, so, se = run_node(env, os.path.join(GATES, mjs), ['--out', part] + EXTRA + ['--chunk', '%d/%d' % (i, n)], timeout=timeout_s)
     if rc != 0:
         raise RuntimeError('%s chunk %d/%d exited %d: %s' % (mjs, i, n, rc, (se or so)[-800:]))
@@ -148,6 +154,7 @@ def main(argv=None):
     ap.add_argument('--cache', default=os.path.join(ROOT, 'tmp', 'gate-resume'))
     ap.add_argument('--heap-mb', type=int, default=2500)
     ap.add_argument('--chunk-timeout-min', type=float, default=30)
+    ap.add_argument('--no-ckpt', action='store_true', help='do not set BT_GATES_CKPT_DIR: a killed chunk starts again from its first scenario (the behaviour before DEC-GATE-RESUME-2)')
     ap.add_argument('--status', action='store_true')
     a = ap.parse_args(argv)
     n = a.chunks
@@ -186,7 +193,7 @@ def main(argv=None):
                 dumps[i] = d
                 continue
             t = time.time()
-            dumps[i] = run_chunk(env, mjs, i, n, chunk_path(i), a.heap_mb, int(a.chunk_timeout_min * 60))
+            dumps[i] = run_chunk(env, mjs, i, n, chunk_path(i), a.heap_mb, int(a.chunk_timeout_min * 60), None if a.no_ckpt else os.path.join(cdir, 'scan-ckpt'))
             log('%s chunk %d/%d done in %.0f s (%d finished)' % (a.gate, i, n, time.time() - t, len(dumps)))
         log('all %d chunks present (%d reused); merging' % (n, len(done)))
         merged = merge([dumps[i] for i in range(n)])
