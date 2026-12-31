@@ -89,8 +89,8 @@ JAMES = {'value': 'brass', 'source': 'Official Records, vol. 27, part 3, p. 259 
 NPS_BRONZE = 'NPS Historical Handbook 9 (1962), p. 49: "four bronze James guns" (class: government publication; the Wikipedia table is a lead)'
 
 
-def run_weapons(root):
-    path = os.path.join(root, 'docs', 'battle-theatre', 'kit', 'weapons.json')
+def run_weapons(root, kit_dir=None):
+    path = os.path.join(kit_dir or os.path.join(root, 'docs', 'battle-theatre', 'kit'), 'weapons.json')
     raw = open(path, 'rb').read().decode('utf-8')
     d = json.loads(raw)
     row = d['artillery']['pieces']['14pdr_james_rifle']

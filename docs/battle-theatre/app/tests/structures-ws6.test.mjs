@@ -108,7 +108,9 @@ test('Q04/Q06: nothing of a battery exists before its earliest documented arriva
   // a battery absent from the stage is absent here, even after its gate
   const hid = copy(AT.at(t0(2, 12), () => false)); assert.equal(hid.counts.present, 0); assert.equal(hid.horses.length, 0);
   // before the first gate of the whole roster nothing exists at all
-  assert.equal(at(t0(1, 0) - 600).counts.present, 0);
+  // the first gate of the roster is no longer 1 July 00:00: the cavalry artillery formation (us-cav-art) has an arrival in the ledger on 30 June at 17:00 (minute 42420, 2026-12-31 re-measure); the claim is the same, measured from the earliest gate
+  const firstGate = Math.min(...plan.batteries.filter(x => x.earliest != null).map(x => x.earliest)); assert.ok(firstGate <= t0(1, 0));
+  assert.equal(at(firstGate - 600).counts.present, 0);
 });
 
 test('composition: per gun one limber, caissons by the chosen rule, two or more six-horse teams, three drivers riding the left horses; the battery wagon and the forge have a team each; the lists equal compose()', () => {

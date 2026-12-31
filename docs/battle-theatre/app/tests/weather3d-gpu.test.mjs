@@ -255,7 +255,8 @@ test('GPUPasses never waits for ever on the device: a pipeline, the validation s
 // ---------------------------------------------------------------------------------------------------------------- fx-host on the WebGPU path
 test('fx-host on WebGPU: the prototype\'s sky and particles are switched off only when the new passes built; `after` is chained after whatever hook is there; dispose puts everything back', async () => {
   const dev = mockDevice(), inner = { calls: [], scene() { this.calls.push('scene'); }, shadow() { this.calls.push('shadow'); }, after() { this.calls.push('after'); } }, R = mockR(dev, { ext: inner });
-  const host = { api: 'webgpu', R, world: { count: 0 } }; const h = await FxHost.create(host, { environment, data, tier: 'laptop', timing: false });
+  // since the D7 fix (a documented fire without a geo converter has no place and is logged, not drawn at the world origin) this host carries a converter so that its log stays empty
+  const host = { api: 'webgpu', R, world: { count: 0 }, geo: { xz: (lng, lat) => [(lng + 77.23) * 90000, (39.82 - lat) * 111000] } }; const h = await FxHost.create(host, { environment, data, tier: 'laptop', timing: false });
   assert.ok(h.gpu && h.gpu.ok && !h.gl); assert.equal(R.o.flags.sky, false); assert.equal(R.o.flags.particles, false); assert.deepEqual(h.log, []);
   assert.deepEqual(h.status(), { api: 'webgpu', weather: true, effects: true, stopped: false, failed: null, log: [] }, 'status: both layers are drawn by the WebGPU passes');
   const cam = new Camera(); cam.set(12, 5, 20, Math.PI, 0.02, 60); cam.update(16 / 9); h.update({ tMin: minOf(7, 2, 22), cam });

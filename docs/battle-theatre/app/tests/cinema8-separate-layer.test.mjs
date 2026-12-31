@@ -21,6 +21,7 @@ test('the 5th Ohio and the 111th Pennsylvania, two positions of 3 July at Culpâ€
 });
 test('a unit moved by the rule says so on its day position: how far, inside 90 percent of the positionâ€™s stated uncertainty; the 111th Pennsylvania is one; most units are not moved', () => {
   const rows = []; for (const u of L.units) for (const d of ((u.day_positions && u.day_positions.days) || [])) for (const it of (d.items || [])) if (it.separation && it.separation.moved) rows.push([u.id, it.separation]);
-  assert.ok(rows.length >= 3 && rows.length < 120, 'units moved by the rule: ' + rows.length); assert.ok(rows.some(([id]) => /kane-111pa/.test(id)));
+  // the old literal bound (120) went stale as more units were placed (136 moved day positions of 739 units, 131 distinct units, 18 percent, 2026-12-31); the claim of the test, that most units are not moved, is now stated as a share of the units
+  assert.ok(rows.length >= 3 && rows.length < 0.25 * L.units.length, 'units moved by the rule: ' + rows.length + ' of ' + L.units.length); assert.ok(rows.some(([id]) => /kane-111pa/.test(id)));
   for (const [id, sp] of rows) { assert.equal(sp.moved, true); assert.ok(Math.hypot(sp.dx, sp.dy) <= 0.9 * 500 + 1e-6, id + ' moved ' + Math.hypot(sp.dx, sp.dy)); assert.ok(Math.hypot(sp.dx, sp.dy) > 0); }
 });

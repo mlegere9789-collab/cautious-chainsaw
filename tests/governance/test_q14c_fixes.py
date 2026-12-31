@@ -41,8 +41,17 @@ class WeaponsTierIsNotAboveItsEvidence(unittest.TestCase):
             self.assertTrue(r.get('source_keys'), wid)         # the sources stay named: only the tier moves
 
     def test_the_generator_and_the_checked_in_table_agree(self):
-        import build_kit_data as B
-        _ks, w, _a, _c = B.build_tables()
+        # the generator is the whole pipeline of build_kit_data.build() (base tables, evidence overrides, then the reconstruction passes RX-KIT, RQ-WPN, RQ-WPN-CONF of DEC-RECON-EXISTENCE-1 / -Q14-1 / -Q14-2),
+        # not build_tables() alone: since 2026-12-30 the checked-in table carries the validity windows and the marked stand-ins those passes write
+        import tempfile, build_kit_data as B
+        real = B.OUT
+        with tempfile.TemporaryDirectory() as tmp:
+            B.OUT = tmp
+            try:
+                B.build()
+            finally:
+                B.OUT = real
+            w = json.load(open(os.path.join(tmp, 'weapons.json'), encoding='utf-8'))
         cur = jload('kit', 'weapons.json')
         self.assertEqual(w['weapons'], cur['weapons'])
 
