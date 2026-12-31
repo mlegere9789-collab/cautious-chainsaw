@@ -215,7 +215,7 @@ def _roster_aliases():
 
 
 _ROSTER_ALIAS = _roster_aliases()
-for _tab in (BATTERY_FORMS, OTHER_FORMS, EXTRA_CS, CAV_COLONEL):
+for _tab in (BATTERY_FORMS, OTHER_FORMS, EXTRA_CS, CAV_COLONEL, BATTERY_SURS):      # DEC-RECON-ROSTER-2: the surnames of the batteries of the battalions merged now (BATTERY_SURS) are carried under their roster ids too
     for _k, _r in _ROSTER_ALIAS.items():
         if _k in _tab and _r not in _tab:
             _tab[_r] = _tab[_k]

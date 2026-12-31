@@ -52,7 +52,8 @@ test('the loader and geo agree: the origin is the centre of the new box; ECF and
 const raw = loadRawFromDisk(), TM = terrainMeta(), L = createRealHistory({ raw, T: TM, helpers }), by = new Map(L.units.map(u => [u.id, u])), R = raw.reconstructions;
 const HAMPTON = ['1nc', '1sc', '2sc', 'cobbslegion', 'jeffdavislegion', 'phillipslegion'].map(x => 'cs-cav-hampton-' + x), JENKINS = ['14va', '16va', '17va', '34vabn', '36vabn'].map(x => 'cs-cav-jenkins-' + x);
 const CUSTER = ['1mi', '5mi', '6mi', '7mi'].map(x => 'us-cav-3d-custer-' + x), NEILL = ['33ny', '43ny', '49ny', '61pa', '77ny', '7me'].map(x => 'us-6c-2d-neill-' + x), WHEATON = ['139pa', '62ny', '93pa', '98pa'].map(x => 'us-6c-3d-wheaton-' + x), KRZ = ['58ny', '75pa', '82oh'].map(x => 'us-11c-3d-krzyzanowski-' + x);
-const EAST = [...HAMPTON, ...JENKINS, 'cs-cav-horse-art', ...CUSTER, 'us-cav-art'], ALL = [...EAST, ...NEILL, ...WHEATON, ...KRZ];
+const HORSE_ART = ['breathed', 'chew', 'griffin', 'hart', 'mcgregor', 'moorman'].map(x => 'cs-cav-horse-art-' + x), CAV_ART = ['1useg', '1usk', '2usa', '2usbl', '2usm', '4use', '6ny', '9mi'].map(x => 'us-cav-art-' + x);      // DEC-RECON-ROSTER-2: the Stuart horse artillery and the Union cavalry artillery are formations of these batteries
+const EAST = [...HAMPTON, ...JENKINS, ...HORSE_ART, ...CUSTER, ...CAV_ART], ALL = [...EAST, ...NEILL, ...WHEATON, ...KRZ];
 
 test('the new places are inside the extended ground and, for the east, outside the old one (the old box refuses them)', () => {
   const named = R.places.filter(p => p.named && /^RP-(ECF|NEILL)/.test(p.id)); assert.equal(named.length, 7);
@@ -68,7 +69,7 @@ test('Hampton, Jenkins, the horse artillery, Custer, the cavalry artillery, Neil
   for (const id of ALL) { const g = L.model.effective(id, {}, helpers).earliest, first = ev.filter(e => e.unit === id).reduce((a, e) => Math.min(a, e.t), Infinity); assert.ok(first >= g - 1e-6, `${id} appears at ${first}, before its gate ${g}`); }
   for (const id of [...EAST, ...NEILL, ...WHEATON]) { const stops = by.get(id).provenance.entries.filter(e => e.reconstructed); assert.ok(stops.length >= 1, id); for (const s of stops) { assert.equal(s.decision, 'DEC-GROUND-EXTEND-1'); assert.equal(s.register, 'EG-RECON-ARRIVALS-2-07'); assert.match(s.note || s.text || JSON.stringify(s), /RECONSTRUCTED, not documented/i); } assert.deepEqual(validateProvenance(by.get(id).provenance), [], id); }
   assert.equal(by.get('us-6c-3d-wheaton-62ny').provenance.entries.filter(e => e.reconstructed).length, 4); assert.equal(by.get('us-6c-2d-neill-7me').provenance.entries.filter(e => e.reconstructed).length, 2);
-  const open = L.units.filter(u => u.render.status === 'not_drawn').map(u => u.id).sort(); assert.deepEqual(open, ['cs-1c-art', 'cs-anv-hq', 'us-aop-hq', 'us-hancock-acting'], 'only the four units with no figure stay open');
+  const open = L.units.filter(u => u.render.status === 'not_drawn').map(u => u.id).sort(); assert.deepEqual(open, ['cs-1c-art', 'cs-anv-hq', 'cs-cav-jenkins-jacksonbattery', 'us-11c-hq-8ny-co', 'us-5c-hq-12ny-d-e', 'us-aop-hq-provost', 'us-aop-hq-signal', 'us-hancock-acting'], 'only the units with no figure stay open: the four of before (the Army headquarters is a formation now: DEC-RECON-ROSTER-2) and the five units with no kit record and no figure that the roster merge added (EG-RECON-ROSTER-6)');
   assert.equal(L.units.filter(u => u.render.status === 'edge_only').length, 0, 'no unit is left at the edge of the ground');
 });
 

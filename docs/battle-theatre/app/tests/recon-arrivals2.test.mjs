@@ -18,9 +18,11 @@ const refused = (mutate, re) => { const r = clone(raw); mutate(r.reconstructions
 const SEMMES = ['10ga', '50ga', '51ga', '53ga'].map(x => 'cs-1c-mclaws-semmes-' + x), WOFFORD = ['16ga', '18ga', '24ga', '3gasharpshooters', 'cobbslegion', 'phillipslegion'].map(x => 'cs-1c-mclaws-wofford-' + x);
 const FARNSWORTH = ['5ny', '18pa', '1vt', '1wv'].map(x => 'us-cav-3d-farnsworth-' + x), CUSTER = ['1mi', '5mi', '6mi', '7mi'].map(x => 'us-cav-3d-custer-' + x), MERRITT = ['1us', '2us', '5us', '6pa', '6us'].map(x => 'us-cav-1d-merritt-' + x);
 const STUART_W = ['chambliss-10va', 'chambliss-13va', 'chambliss-2nc', 'chambliss-9va', 'jenkins-14va', 'jenkins-16va', 'jenkins-17va', 'jenkins-34vabn', 'jenkins-36vabn'].map(x => 'cs-cav-' + x);
-const STUART_F = ['flee-1mdbn', 'flee-1va', 'flee-2va', 'flee-3va', 'flee-4va', 'flee-5va', 'horse-art'].map(x => 'cs-cav-' + x);
-const BATTERIES = ['us-11c-art-13ny', 'us-11c-art-1ohk', 'us-11c-art-4usg'], RESERVE = ['cs-2c-res-art-1vaartbn', 'cs-2c-res-art-nelson'];
-const NEW_UNITS = [...SEMMES, ...WOFFORD, ...FARNSWORTH, ...CUSTER, ...MERRITT, ...STUART_W, ...STUART_F, ...BATTERIES, 'us-11c-art-1ohi', 'us-cav-art', ...RESERVE];
+// DEC-RECON-ROSTER-2: the Stuart horse artillery, the Union cavalry artillery and the two reserve battalions are formations of batteries: the batteries are the units
+const HORSE_ART = ['breathed', 'chew', 'griffin', 'hart', 'mcgregor', 'moorman'].map(x => 'cs-cav-horse-art-' + x), CAV_ART = ['1useg', '1usk', '2usa', '2usbl', '2usm', '4use', '6ny', '9mi'].map(x => 'us-cav-art-' + x);
+const STUART_F = [...['flee-1mdbn', 'flee-1va', 'flee-2va', 'flee-3va', 'flee-4va', 'flee-5va'].map(x => 'cs-cav-' + x), ...HORSE_ART];
+const BATTERIES = ['us-11c-art-13ny', 'us-11c-art-1ohk', 'us-11c-art-4usg'], VA_BTYS = ['2and3rh', 'powhatan', 'rockbridge', 'salem'].map(x => 'cs-2c-res-art-1vaartbn-' + x), NELSON_BTYS = ['amherst', 'fluvanna', 'milledge'].map(x => 'cs-2c-res-art-nelson-' + x), RESERVE = [...VA_BTYS, ...NELSON_BTYS];
+const NEW_UNITS = [...SEMMES, ...WOFFORD, ...FARNSWORTH, ...CUSTER, ...MERRITT, ...STUART_W, ...STUART_F, ...BATTERIES, 'us-11c-art-1ohi', ...CAV_ART, ...RESERVE];
 
 test('the data file is what the builder gives now; every report-words phrase is at most 15 words; the named places follow the amended rule 2', async () => {
   assert.equal(fs.readFileSync(path.join(BT, 'app/data/reconstructions.json'), 'utf8'), JSON.stringify(await build(), null, 1) + '\n', 'app/data/reconstructions.json is stale: run node docs/battle-theatre/app/tools/build-reconstructions.mjs');
@@ -77,24 +79,24 @@ test('the loader refuses what breaks a rule (negative controls, red first)', () 
 test('Semmes and Wofford (10 regiments), the reserve battalions, Farnsworth, Merritt, the Stuart units, Custer, the batteries and the cavalry artillery are drawn; none before its gate; the marking is on the card', () => {
   for (const id of NEW_UNITS) { const u = by.get(id); assert.equal(u.drawn, true, id); assert.ok(u.strength.drawn > 0, id); }
   for (const id of [...SEMMES, ...WOFFORD, ...FARNSWORTH, ...MERRITT, ...RESERVE]) assert.equal(by.get(id).render.status, 'moving', id);
-  for (const id of [...CUSTER, 'us-cav-art', ...STUART_W.filter(x => /jenkins/.test(x)), 'cs-cav-horse-art']) assert.equal(by.get(id).render.status, 'moving', id);     // DEC-GROUND-EXTEND-1: the ground now holds the East Cavalry Field, so they stand at a place (before it, the edge only)
+  for (const id of [...CUSTER, ...CAV_ART, ...STUART_W.filter(x => /jenkins/.test(x)), ...HORSE_ART]) assert.equal(by.get(id).render.status, 'moving', id);     // DEC-GROUND-EXTEND-1: the ground now holds the East Cavalry Field, so they stand at a place (before it, the edge only)
   const both = L.both({}), ev = both.events;
   for (const id of NEW_UNITS) { const g = L.model.effective(id, {}, helpers).earliest, first = ev.filter(e => e.unit === id).reduce((a, e) => Math.min(a, e.t), Infinity); assert.ok(first >= g - 1e-6, `${id} appears at ${first}, before its gate ${g}`); }
   const card = id => by.get(id).approach;
   for (const id of FARNSWORTH) { const a = card(id); assert.equal(a.kind, 'reconstructed'); assert.equal(a.label, RECON_LABEL); assert.equal(a.road, 'Baltimore Pike'); assert.match(a.text, /RECONSTRUCTED, NOT DOCUMENTED/); assert.ok(a.words.length >= 2); assert.equal(a.register, 'EG-RECON-ARRIVALS-2-03'); }
   assert.equal(card('us-11c-art-1ohi').kind, 'reconstructed'); assert.equal(card('us-11c-art-1ohi').road, 'Taneytown Road');
-  for (const id of [...CUSTER, ...STUART_W, ...STUART_F, ...BATTERIES, 'us-cav-art']) { const a = card(id); assert.equal(a.kind, 'conflict'); assert.match(a.text, /Default chosen under delegated authority, reversible by the owner/); assert.ok(a.road_conflict.readings.every(r => r.words.length >= 1)); }
+  for (const id of [...CUSTER, ...STUART_W, ...STUART_F, ...BATTERIES, ...CAV_ART]) { const a = card(id); assert.equal(a.kind, 'conflict'); assert.match(a.text, /Default chosen under delegated authority, reversible by the owner/); assert.ok(a.road_conflict.readings.every(r => r.words.length >= 1)); }
   for (const id of [...SEMMES, ...WOFFORD]) { assert.match(card(id).text, /MODELLED APPROACH/); const prov = by.get(id).provenance, stops = prov.entries.filter(e => e.reconstructed); assert.ok(stops.length >= 1); for (const s of stops) { assert.equal(s.register, 'EG-RECON-ARRIVALS-2-01'); assert.equal(s.decision, 'DEC-RECON-ARRIVALS-2'); assert.match(s.note, /^RECONSTRUCTED, not documented\./); assert.equal(s.applied, true); } }
   assert.equal(by.get('cs-1c-mclaws-wofford-16ga').provenance.entries.filter(e => e.reconstructed).length, 3); assert.equal(by.get('cs-1c-mclaws-semmes-10ga').provenance.entries.filter(e => e.reconstructed).length, 1);
-  assert.equal(by.get('cs-2c-res-art-nelson').provenance.entries.filter(e => e.reconstructed).length, 3); assert.equal(by.get('cs-2c-res-art-1vaartbn').provenance.entries.filter(e => e.reconstructed).length, 1);
+  for (const id of NELSON_BTYS) assert.equal(by.get(id).provenance.entries.filter(e => e.reconstructed).length, 3, id); for (const id of VA_BTYS) assert.equal(by.get(id).provenance.entries.filter(e => e.reconstructed).length, 1, id);      // DEC-RECON-ROSTER-2: each battery carries the stops of its battalion
   for (const id of NEW_UNITS) assert.deepEqual(validateProvenance(by.get(id).provenance), [], id);       // contract 1.10
   // the units that stay open are the ones the register names: headquarters and persons with no figure, and nothing else
-  const open = L.units.filter(u => u.render.status === 'not_drawn').map(u => u.id).sort(); assert.deepEqual(open, ['cs-1c-art', 'cs-anv-hq', 'us-aop-hq', 'us-hancock-acting']);
+  const open = L.units.filter(u => u.render.status === 'not_drawn').map(u => u.id).sort(); assert.deepEqual(open, ['cs-1c-art', 'cs-anv-hq', 'cs-cav-jenkins-jacksonbattery', 'us-11c-hq-8ny-co', 'us-5c-hq-12ny-d-e', 'us-aop-hq-provost', 'us-aop-hq-signal', 'us-hancock-acting']);      // DEC-RECON-ROSTER-2: the Army headquarters is a formation now; five units with no kit record and no figure join (EG-RECON-ROSTER-6)
 });
 
 test('a road conflict of reconstructed readings: every reading selectable, the units of the conflict move and no other unit does; the picker offers them with their words and no PDF value', () => {
   const base = L.both({}), key = (r, id) => JSON.stringify([r.arrivals.filter(a => a.unit === id), r.events.filter(e => e.unit === id)]), enter = (r, id) => r.events.find(e => e.unit === id && e.type === 'enter').at;
-  for (const [c, k, own] of [['CF-ROAD-CUSTER', 'hanover-road', CUSTER], ['CF-ROAD-STUART-FLEE', 'hunterstown-road', STUART_F], ['CF-ROAD-STUART-WLEE', 'harrisburg-road', STUART_W], ['CF-ROAD-11C-ARTY', 'emmitsburg-road', BATTERIES], ['CF-ROAD-CAV-ART', 'baltimore-pike', ['us-cav-art']]]) {
+  for (const [c, k, own] of [['CF-ROAD-CUSTER', 'hanover-road', CUSTER], ['CF-ROAD-STUART-FLEE', 'hunterstown-road', STUART_F], ['CF-ROAD-STUART-WLEE', 'harrisburg-road', STUART_W], ['CF-ROAD-11C-ARTY', 'emmitsburg-road', BATTERIES], ['CF-ROAD-CAV-ART', 'baltimore-pike', CAV_ART]]) {
     const o = L.both({ choices: { [c]: k }, optionText: {} }), rd = R.road_conflicts.find(x => x.id === c).readings.find(x => x.key === k);
     assert.equal(L.plansFor({ choices: { [c]: k } }).get(own[0]).road, rd.road, `${c}/${k} draws ${own[0]} on ${rd.road}`);
     assert.notDeepEqual(enter(o, own[0]), enter(base, own[0]), `${c}/${k}: the entry moves`);

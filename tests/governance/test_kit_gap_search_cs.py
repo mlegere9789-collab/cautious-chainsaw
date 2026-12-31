@@ -35,7 +35,7 @@ class Designations(unittest.TestCase):
         self.assertEqual(C.entry_designations(units['cs-1c-pickett-garnett-8va']), [(8, 'virginia')])
         self.assertIn((12, 'virginia'), C.entry_designations(units['cs-cav-jones-12va']))
         self.assertIn((2, 'georgia'), C.entry_designations(units['cs-3c-anderson-wright-2gabn']))
-        self.assertIn((1, 'maryland'), C.entry_designations(units['CS.ART.1st_Md']))
+        self.assertIn((1, 'maryland'), C.entry_designations(units['cs-2c-johnson-andrews-1mdbattery']))      # DEC-RECON-ROSTER-2: the 1st Maryland Battery is a unit of the roster (kit record CS.ART.1st_Md)
 
 
 class Battalions(unittest.TestCase):

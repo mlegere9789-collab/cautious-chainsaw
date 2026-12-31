@@ -96,7 +96,8 @@ class State(unittest.TestCase):
                 self.assertNotIn('commander', g['fields'])
 
     def test_the_lines_that_took_their_place(self):
-        want = {('cs-art-3c', 'CS.ART.Crenshaw'): 'A. B. Johnston', ('cs-mclaws', 'cs-1c-mclaws-barksdale-13ms'): 'J. W. Carter', ('cs-mclaws', 'cs-1c-mclaws-wofford-16ga'): 'Goode Bryan',
+        want = {('cs-art-3c', 'cs-3c-res-art-pegram-crenshaw'): 'A. B. Johnston',      # DEC-RECON-ROSTER-2: CS.ART.Crenshaw is a unit of the roster (its lines name the roster id since the evidence re-key)
+                 ('cs-mclaws', 'cs-1c-mclaws-barksdale-13ms'): 'J. W. Carter', ('cs-mclaws', 'cs-1c-mclaws-wofford-16ga'): 'Goode Bryan',
                 ('us-art-corps', 'us-1c-art-1nye'): 'Gilbert H. Reynolds'}
         found = set()
         for grp in {k[0] for k in want}:

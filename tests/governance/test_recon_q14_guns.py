@@ -296,13 +296,14 @@ class RosterRules(unittest.TestCase):
 
     def test_real_table_carries_the_marks(self):
         names = {u['id'] for u in UNITS if u.get('source') == 'UNDRAWN-ROSTER' and u.get('arm') == 'artillery'}
-        self.assertEqual(len(names), 64)
+        self.assertEqual(len(names), 63)      # the 62 batteries of the held-back battalions and formations and Jackson's battery of Jenkins' brigade
         alloc = [k for k in names if 'RQ-GUN-BATTALION' in rules_of(VB['batteries'][k])]
         self.assertTrue(len(alloc) >= 20)
         for k in alloc:
             row = VB['batteries'][k]; m = rules_of(row)['RQ-GUN-BATTALION']
             self.assertTrue(m['statement'].startswith('RECONSTRUCTED, not documented') and m['formation_total'] > 0 and not row['unverified'] and in_range(row), k)
-        self.assertEqual(R.run(ROOT, False)[0], R.run(ROOT, False)[1].__class__ and R.run(ROOT, False)[0])      # the table is a fixed point of the rules (run twice, same text)
+        raw, out, _log = R.run(ROOT, False)
+        self.assertEqual(raw, out)      # the table is a fixed point of the rules: running them again changes nothing
 
 
 if __name__ == '__main__':

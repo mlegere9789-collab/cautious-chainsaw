@@ -3,7 +3,7 @@
  "meta": {
   "source_text": "BIBLE/plan-clean.txt (the text of the plan, PDF B.2.4 and B.3)",
   "counts": {
-   "units_total": 812,
+   "units_total": 810,
    "by_army_level": {
     "CS/army": 1,
     "CS/artillery_battalion": 16,
@@ -19,8 +19,8 @@
     "CS/regiment": 195,
     "US/army": 1,
     "US/artillery_brigade": 13,
-    "US/battalion": 3,
-    "US/battery": 72,
+    "US/battalion": 2,
+    "US/battery": 71,
     "US/brigade": 60,
     "US/command": 1,
     "US/company": 7,
@@ -30,8 +30,8 @@
     "US/person": 1,
     "US/regiment": 270
    },
-   "US_regiments_incl_battalions_and_companies": 280,
-   "US_batteries": 72,
+   "US_regiments_incl_battalions_and_companies": 279,
+   "US_batteries": 71,
    "CS_regiments": 195,
    "CS_infantry_cavalry_regiments_and_battalions": 207,
    "CS_batteries_named_in_PDF": 61,
@@ -50,7 +50,7 @@
   "regimental_commanders": "not in the PDF (stripped from the fetched order of battle, B.3); none supplied from the PDF. Commanders and strengths that the verified table (kit/verified_oob.json, Official Records and state volumes) documents are in commanders_verified and strength_verified (oob_adoption below)",
   "oob_adoption": {
    "applied": true,
-   "table_sha256": "50480ebb7b63aa0146eba82e9a0ddeb01e27d7f0fe5bc0ba44c0122576eb3d88",
+   "table_sha256": "0d05d7c21897f24aa069653f1d15b42a371b256c29b13326a91b06fec1bb9a08",
    "counts": {
     "commanders": 795,
     "strength_adopted": 186,
@@ -62,9 +62,9 @@
     "strength_bound_only_inferred": 4,
     "commanders_inferred_only": 119,
     "strength_conflict_formation": 12,
-    "strength_reconstructed": 343,
+    "strength_reconstructed": 342,
     "strength_aggregate_proxy": 3,
-    "strength_reconstruction_open": 30
+    "strength_reconstruction_open": 29
    },
    "selection": "eligible: the fighting strength (taken_into_action, present_for_duty, effective_total, estimate_in_report; never an aggregate, roll or derived figure, never officers_only alone) whose date overlaps 1-3 July 1863, or, with no count inside the battle, a return (present_for_duty, effective_total) dated 1 to 7 days before it; ranked bounds last, then kind in that order, then date (inside the battle: the earliest; else the nearest before), then men kind, never by key order; a bound (less than / not more than / over / at least) is carried as a bound and never adopted as a count (status bound_only: the share stays, clamped to the bound); an approximate figure (about / nearly) is adopted as not exact; muskets (enlisted_only, rank_and_file) are not the total, officers are added only from a documented officers_only figure of the same basis, date and report; a conflict set is never resolved here",
    "sources": {
@@ -22356,8 +22356,7 @@
    "children": [
     "us-6c-1d-torbert",
     "us-6c-1d-bartlett",
-    "us-6c-1d-russell",
-    "us-6c-1d-provost-4nj"
+    "us-6c-1d-russell"
    ],
    "own_gate": false,
    "commanders_verified": [
@@ -34702,7 +34701,6 @@
     "us-cav-2d-mcintosh-1nj",
     "us-cav-2d-mcintosh-1pa",
     "us-cav-2d-mcintosh-3pa",
-    "us-cav-2d-mcintosh-3paheavy-h",
     "us-cav-2d-mcintosh-purnell-a"
    ],
    "own_gate": false,
@@ -68872,39 +68870,8 @@
   },
   {
    "army": "US",
-   "level": "battalion",
-   "arm": "infantry",
-   "parent": "us-6c-1d",
-   "name_printed": "4th New Jersey, three companies (provost guard, First Division)",
-   "name": "4th New Jersey, three companies (provost guard, First Division)",
-   "commanders_printed": [],
-   "regs_printed": null,
-   "strength": null,
-   "status": "on_field",
-   "ledger_row": null,
-   "source": "UNDRAWN-ROSTER",
-   "flags": [
-    "roster_addition",
-    "reconstructed_roster_row"
-   ],
-   "notes": [
-    "added by the roster merge (DEC-RECON-ROSTER-2) from U-us-6c-1d-2d-0003 of history/undrawn/us-6c-1d-2d.jsonl, tier documented: The organization table prints the 4th New Jersey (three companies), Capt. William R. Maxwell, under a heading that the text layer damages (Provost Chmrd), between the heading of the First Division of the Sixth Army Corps and its First Brigade.",
-    "source: OR Ser. I vol. 27 pt. 1, OR27-1-R009 Organization of the Army of the Potomac, Maj. Oen. George G. Meade, U. S. Army, commanding, at the battle of Gettyshwrg, July 1—3, 1863., p. 162",
-    "designation in the unit record: 4th New Jersey, three companies (provost guard, First Division)",
-    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
-   ],
-   "id": "us-6c-1d-provost-4nj",
-   "children": [],
-   "own_gate": false,
-   "strength_reconstruction_open": {
-    "why": "no_peer_set",
-    "detail": "fewer than 3 peers of the same army, level and arm hold an adopted strength (sets tried: division 0, army 0, other_army 2)"
-   }
-  },
-  {
-   "army": "US",
    "level": "command",
-   "arm": "headquarters",
+   "arm": null,
    "parent": "us-aop-hq",
    "name_printed": "Command of the Provost-Marshal-General (Brig. Gen. Marsena R. Patrick)",
    "name": "Command of the Provost-Marshal-General (Brig. Gen. Marsena R. Patrick)",
@@ -68935,7 +68902,7 @@
   {
    "army": "US",
    "level": "company",
-   "arm": "staff",
+   "arm": null,
    "parent": "us-aop-hq",
    "name_printed": "Signal Corps (Capt. Lemuel B. Norton)",
    "name": "Signal Corps (Capt. Lemuel B. Norton)",
@@ -68961,75 +68928,6 @@
    "strength_reconstruction_open": {
     "why": "no_peer_set",
     "detail": "fewer than 3 peers of the same army, level and arm hold an adopted strength (sets tried: headquarters 0, army 0, other_army 0)"
-   }
-  },
-  {
-   "army": "US",
-   "level": "battery",
-   "arm": "artillery",
-   "parent": "us-cav-2d-mcintosh",
-   "name_printed": "3d Pennsylvania Heavy Artillery, section of Battery H, serving as light artillery (McIntosh)",
-   "name": "3d Pennsylvania Heavy Artillery, section of Battery H, serving as light artillery (McIntosh)",
-   "commanders_printed": [],
-   "regs_printed": null,
-   "strength": null,
-   "status": "on_field",
-   "ledger_row": null,
-   "source": "UNDRAWN-ROSTER",
-   "flags": [
-    "roster_addition",
-    "reconstructed_roster_row"
-   ],
-   "notes": [
-    "added by the roster merge (DEC-RECON-ROSTER-2) from U-us-cav-2d-3d-art-0003 of history/undrawn/us-cav-2d-3d-art.jsonl, tier documented: The organization table prints a section of Battery H, 3d Pennsylvania Heavy Artillery, Capt. W. D. Rank, in the First Brigade of the Second Cavalry Division, with a footnote \"Serving as light artillery\".",
-    "source: OR Ser. I vol. 27 pt. 1, OR27-1-R009 Organization of the Army of the Potomac, Maj. Oen. George G. Meade, U. S. Army, commanding, at the battle of Gettyshwrg, July 1—3, 1863., p. 166",
-    "designation in the unit record: 3d Pennsylvania Heavy Artillery, section of Battery H, serving as light artillery (McIntosh)",
-    "no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register EG-RECON-ROSTER-6): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress"
-   ],
-   "id": "us-cav-2d-mcintosh-3paheavy-h",
-   "children": [],
-   "own_gate": false,
-   "strength_verified": {
-    "status": "reconstructed",
-    "method": "peer_quartiles",
-    "tier": "plausible-procedural",
-    "min": 103,
-    "max": 114,
-    "sources": [
-     "KIT-OOB-RECON"
-    ],
-    "evidence_ids": [],
-    "register": "EG-RECON-STR-1",
-    "inputs": {
-     "peer_set": "army",
-     "peer_set_unit": "us-aop",
-     "cross_army": false,
-     "n_peers": 8,
-     "peer_ids": [
-      "us-1c-art-1pab",
-      "us-1c-art-5me",
-      "us-6c-art-3ny",
-      "us-art-reserve-fitzhugh-6me",
-      "us-art-reserve-fitzhugh-mda",
-      "us-art-reserve-mcgilvery-15ny",
-      "us-art-reserve-mcgilvery-5ma",
-      "us-art-reserve-mcgilvery-9ma"
-     ],
-     "peer_values": [
-      70,
-      103,
-      104,
-      104,
-      106,
-      114,
-      119,
-      136
-     ],
-     "p25": 103,
-     "p75": 114
-    },
-    "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 103 to 114 = the interquartile range of the strengths of its peers (8 units of the same army, level and arm in its army, strengths 70, 103, 104, 104, 106, 114, 119, 136; 25th and 75th percentile 103 and 114). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {

@@ -19,7 +19,7 @@ ADDED = KL['added']      # confirmed `add` records with no kit record, merged wi
 ADDED_DEFERRED = KL['added_deferred']      # the same kind of record, held back each with its reason
 ADD = J(os.path.join(UND, 'roster-additions.json'))
 UNITS = {u['id']: u for u in J(os.path.join(BT, 'history', 'units.json'))['units']}
-GROUPS = sorted({l['group'] for l in LINKS} | {a['group'] for a in ADDED} | {os.path.basename(p)[:-6] for p in glob.glob(os.path.join(UND, '*.jsonl')) if os.path.basename(p)[:-6] not in ('us-hq-artres', 'us-1c-1d-art', 'us-1c-2d-3d', 'us-2c-1d-art')})
+GROUPS = sorted({l['group'] for l in LINKS} | {os.path.basename(p)[:-6] for p in glob.glob(os.path.join(UND, '*.jsonl')) if os.path.basename(p)[:-6] not in ('us-hq-artres', 'us-1c-1d-art', 'us-1c-2d-3d', 'us-2c-1d-art')})
 
 
 def run(*a):
@@ -46,7 +46,7 @@ def test_merge_file_is_in_step():
 
 
 def test_every_addition_is_in_the_tree_without_a_gate_of_its_own():
-    assert ADD['count'] == len(ADD['units']) == len({l['roster'] for l in LINKS}) + len(ADDED)      # DEC-RECON-ROSTER-2: 78 links (the 13 of round 1, the 64 held back, CS.SCSSBN) and 8 added units with no kit record
+    assert ADD['count'] == len(ADD['units']) == len({l['roster'] for l in LINKS}) + len(ADDED)      # DEC-RECON-ROSTER-2: 78 links (the 13 of round 1, the 64 held back, CS.SCSSBN) and 6 added units with no kit record
     for a in ADD['units']:
         u = UNITS[a['id']]
         assert u['parent'] == a['parent'] and a['id'] in UNITS[a['parent']]['children'], a['id']
@@ -189,7 +189,7 @@ def test_a_kit_that_is_kept_as_a_stray_is_not_rekeyed():
 
 def test_held_back_added_units_are_confirmed_by_a_unit_record_with_a_reason_and_not_in_the_tree():
     d = ADDED_DEFERRED
-    assert len(d) == 22 and all(x['deferred'] and len(x['deferred']) > 60 and x['roster'] not in UNITS for x in d)      # 13 cavalry companies (no kit card: Q20), 3 + 4 batteries under Cutts' and Poague's battalions (stand-in windows), the 2 Richmond Howitzers (joint unit)
+    assert len(d) == 24 and all(x['deferred'] and len(x['deferred']) > 60 and x['roster'] not in UNITS for x in d)      # 13 cavalry companies (no kit card: Q20), 3 + 4 batteries under Cutts' and Poague's battalions (stand-in windows), the 2 Richmond Howitzers (joint unit), the 4th New Jersey (no place), the section of 3d Pennsylvania Heavy Artillery H (inventory)
     rows = {}
     for x in d:
         rows.setdefault(x['group'], {r['claim_id']: r for r in map(json.loads, open(os.path.join(UND, x['group'] + '.jsonl'), encoding='utf-8'))})
@@ -198,7 +198,7 @@ def test_held_back_added_units_are_confirmed_by_a_unit_record_with_a_reason_and_
 
 
 def test_added_units_have_their_group_record_and_stand_in_the_tree_with_the_marked_row():
-    assert len(ADDED) == 8
+    assert len(ADDED) == 6
     for a in ADDED:
         u = UNITS[a['roster']]
         assert u['parent'] == a['parent'] and 'reconstructed_roster_row' in u['flags'] and u['source'] == 'UNDRAWN-ROSTER', a['roster']

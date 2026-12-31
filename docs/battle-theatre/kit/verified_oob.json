@@ -10,7 +10,7 @@
   "strength_by_as_of": "by_as_of: each as_of of the lines of one kind with its own low, high and number of lines (undated lines under \"undated\"); spans_dates is true when there is more than one"
  },
  "inputs": {
-  "groups_json_sha256_16": "ce8b7b68a1b045b6",
+  "groups_json_sha256_16": "e1fa9e6e0b66a870",
   "evidence_files": {
    "us-1c": "88e68fcbb3e09037",
    "us-2c-1d": "36000e34b6cf746d",
@@ -41,14 +41,14 @@
   }
  },
  "totals": {
-  "units": 833,
+  "units": 831,
   "evidence_lines_used": 6625,
   "rejected_lines": 35,
   "entries": 3,
   "shared_entries": 11,
   "verified": 191,
   "partly": 631,
-  "unverified": 11
+  "unverified": 9
  },
  "entries": [
   {
@@ -217709,39 +217709,6 @@
     }
    ]
   },
-  "us-6c-1d-provost-4nj": {
-   "name": "4th New Jersey, three companies (provost guard, First Division)",
-   "army": "US",
-   "level": "battalion",
-   "arm": "infantry",
-   "parent": "us-6c-1d",
-   "group": "us-6c",
-   "in_roster": true,
-   "kit_ids": [],
-   "required": [
-    "roster",
-    "commander",
-    "strength",
-    "casualties",
-    "arms",
-    "dress"
-   ],
-   "fields": {
-    "roster": "unverified",
-    "commander": "unverified",
-    "strength": "unverified",
-    "casualties": "unverified",
-    "arms": "unverified",
-    "dress": "unverified"
-   },
-   "status": "unverified",
-   "reconstruction": {
-    "id": "EG-RECON-ROSTER-6",
-    "rule": "RQ-ROSTER-ROW",
-    "tier": "inferred",
-    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-us-6c-1d-2d-0003 of the group file us-6c-1d-2d (tier documented, an Official Records quote); no evidence line of the kit pass names it, so no commander, strength, arms or dress is verified for it, and its row of this table says so (register EG-RECON-ROSTER-6)"
-   }
-  },
   "us-11c": {
    "name": "XI Corps",
    "army": "US",
@@ -313744,41 +313711,6 @@
     }
    ]
   },
-  "us-cav-2d-mcintosh-3paheavy-h": {
-   "name": "3d Pennsylvania Heavy Artillery, section of Battery H, serving as light artillery (McIntosh)",
-   "army": "US",
-   "level": "battery",
-   "arm": "artillery",
-   "parent": "us-cav-2d-mcintosh",
-   "group": "us-cav",
-   "in_roster": true,
-   "kit_ids": [],
-   "required": [
-    "roster",
-    "commander",
-    "guns",
-    "strength",
-    "casualties",
-    "horses",
-    "dress"
-   ],
-   "fields": {
-    "roster": "unverified",
-    "commander": "unverified",
-    "guns": "unverified",
-    "strength": "unverified",
-    "casualties": "unverified",
-    "horses": "unverified",
-    "dress": "unverified"
-   },
-   "status": "unverified",
-   "reconstruction": {
-    "id": "EG-RECON-ROSTER-6",
-    "rule": "RQ-ROSTER-ROW",
-    "tier": "inferred",
-    "statement": "RECONSTRUCTED, not documented: the unit is carried from the unit record U-us-cav-2d-3d-art-0003 of the group file us-cav-2d-3d-art (tier documented, an Official Records quote); no evidence line of the kit pass names it, so no commander, strength, arms or dress is verified for it, and its row of this table says so (register EG-RECON-ROSTER-6)"
-   }
-  },
   "us-cav-2d-mcintosh-purnell-a": {
    "name": "Purnell Legion Co A",
    "army": "US",
@@ -314925,7 +314857,7 @@
    "name": "Command of the Provost-Marshal-General (Brig. Gen. Marsena R. Patrick)",
    "army": "US",
    "level": "command",
-   "arm": "headquarters",
+   "arm": null,
    "parent": "us-aop-hq",
    "group": "army-hq",
    "in_roster": true,
@@ -314954,7 +314886,7 @@
    "name": "Signal Corps (Capt. Lemuel B. Norton)",
    "army": "US",
    "level": "company",
-   "arm": "staff",
+   "arm": null,
    "parent": "us-aop-hq",
    "group": "army-hq",
    "in_roster": true,

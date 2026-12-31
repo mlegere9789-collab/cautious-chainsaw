@@ -1233,20 +1233,6 @@
    "register": "EG-RECON-ROSTER-6"
   },
   {
-   "roster": "us-6c-1d-provost-4nj",
-   "group": "us-6c-1d-2d",
-   "claims": [
-    "U-us-6c-1d-2d-0003"
-   ],
-   "roster_name": "4th New Jersey, three companies (provost guard, First Division)",
-   "parent": "us-6c-1d",
-   "level": "battalion",
-   "arm": "infantry",
-   "status": "on_field",
-   "tier": "documented",
-   "register": "EG-RECON-ROSTER-6"
-  },
-  {
    "roster": "us-aop-hq-provost",
    "group": "us-hq-artres",
    "claims": [
@@ -1270,20 +1256,6 @@
    "parent": "us-aop-hq",
    "level": "company",
    "arm": "staff",
-   "status": "on_field",
-   "tier": "documented",
-   "register": "EG-RECON-ROSTER-6"
-  },
-  {
-   "roster": "us-cav-2d-mcintosh-3paheavy-h",
-   "group": "us-cav-2d-3d-art",
-   "claims": [
-    "U-us-cav-2d-3d-art-0003"
-   ],
-   "roster_name": "3d Pennsylvania Heavy Artillery, section of Battery H, serving as light artillery (McIntosh)",
-   "parent": "us-cav-2d-mcintosh",
-   "level": "battery",
-   "arm": "artillery",
    "status": "on_field",
    "tier": "documented",
    "register": "EG-RECON-ROSTER-6"
@@ -1501,6 +1473,21 @@
    "deferred": "gate Q20 judges every cavalry unit of the layer by a cavalry kit card (kit/cavalry_units.json: arms, horses, dress with their sources) or by a record that puts it off the field; no held text reads the arms, horses or dress of this company, so a card would be invented and the unit, merged without one, adds about five Q20 items that FAIL (13 such companies: 70 items, Q20 FAIL 63 to 133, measured on a scratch tree) and, with no road and no place, one Q06 item; merge when a card is written from a source"
   },
   {
+   "roster": "us-6c-1d-provost-4nj",
+   "group": "us-6c-1d-2d",
+   "claims": [
+    "U-us-6c-1d-2d-0003"
+   ],
+   "roster_name": "4th New Jersey, three companies (provost guard, First Division)",
+   "parent": "us-6c-1d",
+   "level": "battalion",
+   "arm": "infantry",
+   "status": "on_field",
+   "tier": "documented",
+   "register": "EG-RECON-ROSTER-6",
+   "deferred": "the unit has a road of approach (the Baltimore Pike, from the Sixth Corps) and no place on the loaded ground: the layer would show it only where its road leaves the ground, and the rule of DEC-GROUND-EXTEND-1 (tests/ground-extend.test.mjs) is that no unit stands at the edge of the ground (a place for it must be read from a report first); merge when a place is read"
+  },
+  {
    "roster": "us-6c-hq-1njcav-l",
    "group": "us-6c-1d-2d",
    "claims": [
@@ -1605,6 +1592,21 @@
    "tier": "documented",
    "register": "EG-RECON-ROSTER-6",
    "deferred": "gate Q20 judges every cavalry unit of the layer by a cavalry kit card (kit/cavalry_units.json: arms, horses, dress with their sources) or by a record that puts it off the field; no held text reads the arms, horses or dress of this company, so a card would be invented and the unit, merged without one, adds about five Q20 items that FAIL (13 such companies: 70 items, Q20 FAIL 63 to 133, measured on a scratch tree) and, with no road and no place, one Q06 item; merge when a card is written from a source"
+  },
+  {
+   "roster": "us-cav-2d-mcintosh-3paheavy-h",
+   "group": "us-cav-2d-3d-art",
+   "claims": [
+    "U-us-cav-2d-3d-art-0003"
+   ],
+   "roster_name": "3d Pennsylvania Heavy Artillery, section of Battery H, serving as light artillery (McIntosh)",
+   "parent": "us-cav-2d-mcintosh",
+   "level": "battery",
+   "arm": "artillery",
+   "status": "on_field",
+   "tier": "documented",
+   "register": "EG-RECON-ROSTER-6",
+   "deferred": "a battery whose guns no held text counts is filled with the default of the structures lane (policy \"default\", app/src/structures/artillery.mjs): merged, the Union batteries draw 374 guns and the printed inventory is 366 to 372 (tests/structures-ws6.test.mjs, \"never more than the printed inventory\"); merge when the number of its pieces is read"
   },
   {
    "roster": "us-cav-3d-hq-1oh-c",

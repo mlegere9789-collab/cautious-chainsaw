@@ -182,8 +182,8 @@ export class Placement {
         else for (const f of r.formation_units) { const fu = this.by.get(f); if (!fu) bad.push(`${me}: formation_units names unknown unit ${f}`); else if (!fu.children.length) bad.push(`${me}: formation_units names ${f}, which is a leaf unit (a leaf needs no opt-in)`); if (!au.includes(f)) bad.push(`${me}: formation_units names ${f}, which is not one of the units of the conflict`); }
       }
       for (const u of r.units || []) { const un = this.by.get(u); if (!un) bad.push(`${me}: unknown unit ${u}`); else if (un.children.length) bad.push(`${me}: ${u} is not a leaf unit`); if (usedUnits.has(u)) bad.push(`${me}: ${u} is also in ${usedUnits.get(u)}`); usedUnits.set(u, me);
-        if (un && this.ap.some(a => a.unit === u && a.kind !== 'conflict' && a.kind !== 'sibling')) bad.push(`${me}: ${u} has an approach record of its own: a road conflict is for a unit with none`);
-        if (this.block.some(b => b.unit === u)) bad.push(`${me}: ${u} has an approach_block that this conflict does not supersede`); }
+        if (un && this.ap.some(a => (a.unit === u || a.unit === (r.formation_of || {})[u]) && a.kind !== 'conflict' && a.kind !== 'sibling')) bad.push(`${me}: ${u} has an approach record of its own: a road conflict is for a unit with none`);
+        if (this.block.some(b => b.unit === u || b.unit === (r.formation_of || {})[u])) bad.push(`${me}: ${u} has an approach_block that this conflict does not supersede`); }      // DEC-RECON-ROSTER-2: a block named on the formation the conflict applies through counts for each of its leaves
       const au = r.units_authored || r.units || [];                                           // the approach_block names the unit as the data wrote it (a formation, DEC-RECON-ROSTER-2)
       for (const b of this.blockSuperseded) if (au.includes(b.unit) && !r.supersedes_block) bad.push(`${me}: ${b.unit}: supersedes_block is required`);
       if (r.supersedes_block && !au.some(u => this.blockSuperseded.some(b => b.unit === u))) bad.push(`${me}: supersedes_block names no approach_block`);

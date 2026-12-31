@@ -110,7 +110,8 @@ def build():
             notes.append('source: ' + cite)
         notes.append('designation in the unit record: %s' % ad['roster_name'])
         notes.append('no kit record names this unit: its row of the verified table is a RECONSTRUCTED row, not documented (register %s): the unit is documented by the unit record above and no evidence line of the kit pass reads its commander, strength, arms or dress' % ad['register'])
-        rows.append({'id': rid, 'army': 'CS' if rid.startswith('cs-') else 'US', 'level': ad['level'], 'arm': ad['arm'], 'parent': ad['parent'], 'name_printed': ad['roster_name'], 'name': ad['roster_name'], 'commanders_printed': [], 'status': ad['status'],
+        rows.append({'id': rid, 'army': 'CS' if rid.startswith('cs-') else 'US', 'level': ad['level'], 'arm': ad['arm'] if ad['arm'] in ('infantry', 'cavalry', 'artillery') else None,      # a headquarters or staff unit has no arm (as us-aop-hq has none): the table and the layer agree
+                      'parent': ad['parent'], 'name_printed': ad['roster_name'], 'name': ad['roster_name'], 'commanders_printed': [], 'status': ad['status'],
                      'source': 'UNDRAWN-ROSTER', 'flags': ['roster_addition', 'reconstructed_roster_row'], 'notes': notes, 'tier': r['tier'], 'kit': [], 'group': g, 'claims': ad['claims']})
     if problems:
         sys.stderr.write('roster_merge: %d problem(s):\n  %s\n' % (len(problems), '\n  '.join(problems)))

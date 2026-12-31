@@ -54,7 +54,7 @@ test('every drawn figure has a manifest from its unit’s kit record or the defa
   // the path of a unit with two variants (the 140th NY is not drawn, so a copy of the crosswalk points a drawn regiment at its record): both are made, none is chosen
   const raw2 = { ...raw, kitCrosswalk: { ...raw.kitCrosswalk, units: { ...raw.kitCrosswalk.units, 'us-1c-1d-meredith-19in': { kit: 'US.140NY', how: 'alias', note: 'TEST FIXTURE' } } } }, L2 = createRealHistory({ raw: raw2, T: TM, helpers: { civilDawn: m => m + 4 * 60 + 3 } }), e2 = L2.enterOf('us-1c-1d-meredith-19in'), m2 = L2.figureManifest('us-1c-1d-meredith-19in', 5, e2);
   assert.equal(m2.disputed, true); assert.ok(Object.keys(m2.variants).length >= 2); assert.equal(L2.figureVari('us-1c-1d-meredith-19in', 5), null); assert.match(figuresSection({ layer: L2, state: { t: e2 + 60, scenario: {} } }, L2.units.find(x => x.id === 'us-1c-1d-meredith-19in'), e2 + 60), /Disputed[\s\S]*Pending owner/); assert.equal(F.manifest('cs-1c-mclaws-kershaw-2sc', 0, minOf(7, 2)), null, 'an undrawn unit has no figure');
-  const crosswalk = raw.kitCrosswalk; assert.equal(Object.keys(crosswalk.units).length, 568);   // DEC-RECON-ROSTER-1: 558 before (13 units merged into the roster)
+  const crosswalk = raw.kitCrosswalk; assert.equal(Object.keys(crosswalk.units).length, 623);   // DEC-RECON-ROSTER-2: 623 leaf units (568 before): the 14 battalions and formations that were leaves are formations of 62 batteries, Haskell's battalion and 5 units with an arm (two headquarters units have none) join; DEC-RECON-ROSTER-1: 558 before (13 units merged into the roster)
   for (const [id, r] of Object.entries(crosswalk.units)) { assert.ok(L.units.some(u => u.id === id)); if (r.kit) assert.ok(kit.units[r.kit], `${id}: ${r.kit}`); }
 });
 
