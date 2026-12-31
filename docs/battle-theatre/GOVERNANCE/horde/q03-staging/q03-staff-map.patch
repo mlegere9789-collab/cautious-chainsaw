@@ -1,0 +1,22 @@
+--- a/tools/bt/gates/q03_anachronism.py	2026-12-31 21:58:34.168389589 +0000
++++ b/tools/bt/gates/q03_anachronism.py	2026-12-31 21:58:34.182230978 +0000
+@@ -376,6 +376,7 @@
+     """Every figure the shell draws (the export of app/tools/export-figures.mjs): re-made here with the reference generator, compared with the digest of the app's JS port, validated with the presence
+     test bound to the unit's arrival gate, and refused on the day before arrival (the negative control). Same method as tools/bt/check_figures.py, with one item per drawn unit and variant."""
+     CK, GG, CA = V.CK, V.GG, V.CA
++    import check_figures as CF      # staff_marks: the Python mirror of staffMarks (tools/bt/check_figures.py)
+     GG.add_defaults(kit)
+     seed = exp['seed']
+     results = {}
+@@ -411,7 +412,10 @@
+             for k in range(n):
+                 sid = '%s:%04d' % (hid, k)
+                 try:
+-                    m = CK.manifest_for(sid, ku, seed, date=date, rank=exp['rank'], role=u.get('bearers', {}).get(str(k), exp['role']), variant=var, kit=kit)      # round 11: the colour guard is made with its own role (the export lists it)
++                    stf = (u.get('staff') or {}).get(str(k))      # the commander and the trumpeter of a cavalry unit (DEC-RECON-Q20-1): the export lists them, as check_figures.py reads them
++                    m = CK.manifest_for(sid, ku, seed, date=date, rank=stf['rank'] if stf else exp['rank'], role=stf['role'] if stf else u.get('bearers', {}).get(str(k), exp['role']), variant=var, kit=kit)      # round 11: the colour guard is made with its own role (the export lists it)
++                    if stf:
++                        CF.staff_marks(m, u)      # the same marks the shell's staffMarks applies after the port's own result
+                 except Exception as e:  # noqa: BLE001
+                     st.raised.append('%s: %s: %s' % (sid, type(e).__name__, str(e)[:100]))
+                     break
