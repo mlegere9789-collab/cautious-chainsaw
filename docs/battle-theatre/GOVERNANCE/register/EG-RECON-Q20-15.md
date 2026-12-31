@@ -9,7 +9,7 @@
 | Why literal 100% is not possible or blocked | No held text prints a place for a Sixth Corps or provost escort on the ground; the 4th New Jersey is held for the same reason (EG-RECON-ROSTER-4). |
 | Evidence searched | history/arrivals.json, app/data/sibling-approach.json, app/data/placement.json; the unit records; no new text read. |
 | Autonomous substitute applied | None: the units are not merged, each with its reason in kit-links.json `added_deferred` (tools/bt/write_roster_out.py EDGE_COMPANIES). They are NOT dropped: they are listed here and in the register of the roster. |
-| Strongest evidence-based reconstruction | Merge them when a report gives their place; their cards are built then (the kit_src_cavalry table names their commanders as the table prints them: Capt Craft for both Sixth Corps companies, Col Price). |
+| Strongest evidence-based reconstruction | Merge them when a report gives their place; their cards are built then (the kit_src_cavalry table names their commanders as the table prints them: Capt Craft for both Sixth Corps companies, Col Price). [DEC-RECON-Q20-2] 2026-12-31 a place and a road are read for the three companies and staged (EG-RECON-Q20-18, DEC-RECON-Q20-2); the merge waits for a lane that may run the kit_verified build. |
 | Confidence tier | plausible-procedural |
 | Competing values | - |
 | Product marking | Listed in kit-links.json and here; not drawn. |

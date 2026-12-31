@@ -71,7 +71,7 @@ test('the renderer’s variation scalar of every drawn figure is derived from it
   assert.ok(checked > 500); assert.ok(L.rendererSupport.drawn.length === 1 && L.rendererSupport.not_drawn.length >= 4)      // the figure pass draws the whole manifest; what it still does not draw is listed (src/crowd);
   assert.match(figuresSection({ layer: L, state: { t: minOf(7, 2, 12), scenario: {} } }, L.units.find(x => x.id === 'us-1c-1d-meredith-19in'), minOf(7, 2, 12)), /Hardee hat|hardee/i);
   assert.match(figuresSection({ layer: L, state: { t: minOf(7, 1, 6), scenario: {} } }, L.units.find(x => x.id === 'us-1c-1d-meredith-19in'), minOf(7, 1, 6)), /before the unit enters/);
-  assert.match(figuresSection({ layer: L, state: { t: 1, scenario: {} } }, L.units.find(x => x.render.status === 'not_drawn'), 1), /No figure is drawn/);
+  assert.match(figuresSection({ layer: L, state: { t: 1, scenario: {} } }, L.units.find(x => !x.drawn && !x.children.length) || L.units.find(x => !x.drawn), 1), /No figure is drawn/);      // DEC-RECON-Q20-2: no unit is an open gap (render not_drawn) any more; a unit that is not drawn at all (not on the field, or a formation) says the same
 });
 
 test('the crosswalk is what tools/bt/kit_crosswalk.py writes now; kit_presence agrees with the arrival checker at every drawn unit’s gate', () => {

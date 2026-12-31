@@ -107,9 +107,9 @@ test('arrival is a march: no cavalry unit stands on the field before its earlies
   for (let i = 0; i < L.units.length; i++) if (L.units[i].arm === 'cavalry' && world.units[i].count) { const sg = D.get(i).segs; assert.ok(sg.length && sg[0].dm === 0 && sg[0].kind !== 'dismount', L.units[i].id); }
 });
 
-test('the data file equals its generator, carries every number with a tier, and lists 56 drawn and 19 undrawn cavalry units (DEC-RECON-ROSTER-1: 52 and 3 before; round 17, DEC-RECON-ARRIVALS-2: 21 and 34 before the Stuart, Third Division, Merritt-place and cavalry-artillery roads; the undrawn ones are the layer\'s open gap, not narrowed here)', async () => {
+test('the data file equals its generator, carries every number with a tier, and lists 63 drawn and 12 undrawn cavalry units (DEC-RECON-Q20-2: 56 and 19 before; DEC-RECON-ROSTER-1: 52 and 3 before; round 17, DEC-RECON-ARRIVALS-2: 21 and 34 before the Stuart, Third Division, Merritt-place and cavalry-artillery roads; the undrawn ones are the layer\'s open gap, not narrowed here)', async () => {
   const d = await build(), f = JSON.parse(fs.readFileSync(path.join(BT, 'app/data/cavalry-horses.json'), 'utf8')); assert.deepEqual(JSON.parse(JSON.stringify(d)), f);
-  assert.equal(Object.keys(f.units).length, 56); assert.equal(f.undrawn_cavalry_units.length, 19);       // DEC-RECON-Q20-1: +3 drawn and +7 undrawn, ten cavalry companies of headquarters escorts and guards (53 and 12 before)
+  assert.equal(Object.keys(f.units).length, 63); assert.equal(f.undrawn_cavalry_units.length, 12);       // DEC-RECON-Q20-2: +7 drawn and -7 undrawn, the seven headquarters escort companies are placed (56 and 19 before); DEC-RECON-Q20-1: +3 drawn and +7 undrawn, ten cavalry companies of headquarters escorts and guards (53 and 12 before)
      // DEC-RECON-ROSTER-1: +1 drawn (Purnell's Company A), +9 undrawn (the regiments of the commands of Robertson, W. E. Jones and Imboden, status never_main_field)
   for (const u of Object.values(f.units)) { assert.equal(u.tier, 'plausible-procedural'); assert.equal(u.horses.point, u.riders); }
   assert.equal(f.units[ID].dismount.counts.holders, 98);      // round 17: 95 on the file as committed at 6217ec12, which the strengths lane's figures (394 riders for the 3rd Pennsylvania, not 380) had made stale; the file is regenerated (node app/tools/build-cavalry-horses.mjs)

@@ -190,7 +190,7 @@ test('contract 1.3 validators reject what they must; the card sections render fo
   assert.match(validateCasualties({ ...u.casualties, tier: 'documented' }).join(' '), /cannot be documented/); assert.match(validateCasualties({ ...u.casualties, weak_source: false }).join(' '), /weak_source/);
   assert.match(validateCasualties({ ...u.casualties, fates: { ...u.casualties.fates, killed: { point: 99999, min: 0, max: 1 } } }).join(' '), /killed/); assert.match(validateGuns({ status: 'drawn', count: null }).join(' '), /stated gun count/); assert.match(validateGuns({ status: 'not_drawn' }).join(' '), /reason/);
   const th = { layer: L, stage, state: { scenario: {}, t: T0(1, 15, 20) }, world };
-  for (const x of [u, L.units.find(y => y.casualties.kind === 'printed'), L.units.find(y => y.casualties.kind === 'none'), L.units.find(y => y.render.status === 'not_drawn')]) { assert.ok(typeof lossSection(th, x) === 'string'); assert.ok(typeof lossLive(th, idx.get(x.id), th.state.t) === 'string'); }
+  for (const x of [u, L.units.find(y => y.casualties.kind === 'printed'), L.units.find(y => y.casualties.kind === 'none'), L.units.find(y => y.render.status === 'not_drawn') || L.units.find(y => !y.drawn && !y.children.length)].filter(Boolean)) { assert.ok(typeof lossSection(th, x) === 'string'); assert.ok(typeof lossLive(th, idx.get(x.id), th.state.t) === 'string'); }      // DEC-RECON-Q20-2: no unit of the roster is an open gap (render not_drawn) any more; a unit that is not drawn at all stands for the kind
   assert.match(lossSection(th, u), /Engagement windows/); assert.match(lossSection(th, L.units.find(y => y.id === 'us-1c-art-2me')), /No printed engagement window/);
 });
 
