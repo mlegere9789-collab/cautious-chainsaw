@@ -27,16 +27,20 @@ def main(argv):
     old = open(PATH, encoding='utf-8', newline='').read()
     doc = json.loads(old)
     n = VP.add_procedural(doc)
+    done, unsolved = VP.add_member_statements(doc)
+    if unsolved:
+        print('no statement could be made from the record for: %s' % unsolved)
+        return 3
     text = json.dumps(doc, ensure_ascii=False, separators=(',', ':'))
     if text == old:
-        print('nothing (up to date); %d members carry a statement' % n)
+        print('nothing (up to date); %d unit members and %d other members carry a statement' % (n, len(done)))
         return 0
     if check:
-        print('stale: vegetation.json lacks or differs in the statements of %d members' % n)
+        print('stale: vegetation.json lacks or differs in the statements of %d unit members and %d other members' % (n, len(done)))
         return 1
     with open(PATH, 'w', encoding='utf-8', newline='') as f:
         f.write(text)
-    print('written: vegetation.json, %d members' % n)
+    print('written: vegetation.json, %d unit members, %d other members' % (n, len(done)))
     return 0
 
 

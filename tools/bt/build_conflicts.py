@@ -22,3 +22,6 @@ if bad:
     print('\n'.join(bad)); sys.exit(1)
 json.dump({'_doc': 'PDF B.2.5 conflict register, structured. pdf_recommended_default is the PDF\'s recommendation, NOT an owner decision. Every value stays selectable (PDF B.2.5 rule).', 'conflicts': out}, open(os.path.join(G, 'conflicts_structured.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 print('conflicts_structured.json:', len(out), 'entries verified against PDF text')
+# DEC-RECON-Q02Q19-3: the values the plan prints without a source key take the sources of the resolution file's own support entries (Q02.7); idempotent
+import subprocess
+subprocess.run([sys.executable, '-I', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'conflicts', 'recon_value_sources.py'), '--apply'], check=True)
