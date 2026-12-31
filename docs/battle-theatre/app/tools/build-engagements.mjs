@@ -34,13 +34,16 @@ export function build(CLAUSES = ALL_CLAUSES) {
     if (errors.length && from === undefined) continue;
     const a = audit.get(c.row);
     clauses.push({ id: c.id, row: c.row, kind: 'fight', units: c.units, phrases: c.phrases, window: { from, to, from_iso: iso(from), to_iso: iso(to), basis, raw: w.raw, ...(c.duration ? { duration_phrase: c.duration.phrase } : {}) },
-      tier: 'inferred', row_status: s.status, row_tier: s.tier, weak_source_flag: !!s.weak_source_flag, or27_audit: a ? { verdict: a.verdict, differs_from_row: a.differs_from_row ?? null, ocr_uncertain: !!a.ocr_uncertain } : null, note: c.note });
+      tier: 'inferred', row_status: s.status, row_tier: s.tier, weak_source_flag: !!s.weak_source_flag, or27_audit: a ? { verdict: a.verdict, differs_from_row: a.differs_from_row ?? null, ocr_uncertain: !!a.ocr_uncertain } : null, note: c.note,
+      // DEC-RECON-Q02Q19-2: the reasoning of an inferred clause, said from the clause's own fields (no premise is a ledger claim)
+      reasoning: `The record's own fields: the clause rests on timeline row ${c.row} (printed tier ${s.tier}, status ${s.status}); its window "${w.raw}" (${basis}) is the row's window, no clock is added; the Official Records audit of the row says ${a ? a.verdict : 'no audit record'}${a && a.differs_from_row ? ` (differs from the row: ${a.differs_from_row})` : ''}${a && a.ocr_uncertain ? ' (OCR uncertain)' : ''}. The clause is therefore inferred, never documented; no premise is a ledger claim.` });
   }
   if (errors.length) { console.error(errors.join('\n')); throw new Error('engagements.json does not hold: ' + errors.length + ' problem(s)'); }
   return {
     version: 1,
     _doc: 'Printed engagement windows of formations, from rows of the PDF master timeline (seeded_unverified). Time is minutes since 1863-06-01 00:00 LMT. A unit takes the windows of every formation above it. Nothing here is a casualty figure.',
-    conventions: { time_unit: 'minutes since 1863-06-01 00:00 local mean time', window_basis: ['timeline_window', 'point_plus_printed_duration'], tier: 'inferred (rows are seeded_unverified; never documented)' },
+    conventions: { time_unit: 'minutes since 1863-06-01 00:00 local mean time', window_basis: ['timeline_window', 'point_plus_printed_duration'], tier: 'inferred (rows are seeded_unverified; never documented)',
+      reasoning: "The record's own convention: inferred (rows are seeded_unverified; never documented); the windows are timeline_window or point_plus_printed_duration (time unit: minutes since 1863-06-01 00:00 local mean time)." },
     clauses,
   };
 }

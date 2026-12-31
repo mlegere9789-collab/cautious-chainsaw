@@ -801,7 +801,7 @@
    "valid_to": "open",
    "tier_printed": null,
    "tier": "plausible-procedural",
-   "weak_source": null,
+   "weak_source": true,
    "tier_basis": "reconstructed by rule RQ-WPN (class stand-in); no specs retrieved (PDF: Gap)",
    "register": [
     "EG-0979",
@@ -893,7 +893,7 @@
    "valid_to": "open",
    "tier_printed": null,
    "tier": "plausible-procedural",
-   "weak_source": null,
+   "weak_source": true,
    "tier_basis": "placeholder id so a unit row can name an arm the PDF names without a pattern",
    "validity_rule": "RX-KIT",
    "validity_tier": "plausible-procedural",
@@ -940,7 +940,7 @@
    "valid_to": "open",
    "tier_printed": null,
    "tier": "plausible-procedural",
-   "weak_source": null,
+   "weak_source": true,
    "tier_basis": "placeholder id so a unit row can name an arm the PDF names without a pattern",
    "validity_rule": "RX-KIT",
    "validity_tier": "plausible-procedural",
@@ -1723,7 +1723,7 @@
    "valid_to": "open",
    "tier_printed": null,
    "tier": "plausible-procedural",
-   "weak_source": null,
+   "weak_source": true,
    "tier_basis": "placeholder id so a unit row can name an arm the PDF names without a pattern",
    "validity_rule": "RX-KIT",
    "validity_tier": "plausible-procedural",
@@ -1838,7 +1838,7 @@
    "valid_to": "open",
    "tier_printed": null,
    "tier": "plausible-procedural",
-   "weak_source": null,
+   "weak_source": true,
    "tier_basis": "reconstructed by rule RQ-WPN (class stand-in); no specs retrieved (PDF: Gap)",
    "register": [
     "EG-0979",
@@ -2149,7 +2149,7 @@
    "valid_to": "open",
    "tier_printed": null,
    "tier": "gap",
-   "weak_source": null,
+   "weak_source": true,
    "tier_basis": "no specs retrieved (PDF: Gap)",
    "register": [
     "EG-UI-0002"
@@ -3856,8 +3856,10 @@
       "Wiki-10pdrParrott",
       "SS-Hazlett-10491"
      ],
-     "tier": "documented",
-     "weak_source": false
+     "tier": "inferred",
+     "weak_source": true,
+     "tier_printed_before": "documented",
+     "tier_reason": "lowered from documented: every source key is a lead or weak source (Law cl. 4: nothing is documented on a lead source); DEC-RECON-Q02Q19-2"
     },
     "notes": "Not in the printed manuals read (Gibbon, FA 1863, Ordnance Manual 1861): see ordnance_tables.json negative_findings",
     "conflicts": [
@@ -4435,7 +4437,7 @@
     "label": "Ames rifled bronze Napoleons",
     "table": {},
     "tier": "plausible-procedural",
-    "weak_source": null,
+    "weak_source": true,
     "tier_note": "a single line, six made in 1862 (B.6.14.10); no specs",
     "field_tiers": {},
     "conflicts": [],
@@ -5165,7 +5167,8 @@
      "SS-Calef-7820"
     ],
     "tier": "inferred",
-    "manual_cross_reference": "No. 1 right, No. 2 left of the muzzle, about 2 ft outside the wheels: CONFIRMED (ART-FA-03)"
+    "manual_cross_reference": "No. 1 right, No. 2 left of the muzzle, about 2 ft outside the wheels: CONFIRMED (ART-FA-03)",
+    "weak_source": true
    },
    "source_keys": [
     "NPS-FortScott",

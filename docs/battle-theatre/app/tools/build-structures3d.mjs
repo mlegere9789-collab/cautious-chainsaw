@@ -280,6 +280,25 @@ const out = {
   notDrawnGroups: Object.values(gmap),
   notDrawn: recRows.filter(r => /^not drawn|^never/.test(r.decision)).map(r => ({ id: r.id, name: r.name, reason: r.reason })),
 };
+// DEC-RECON-Q02Q19-2: an object whose existence is read by a rule (plausible-procedural) states how its value was made (a short procedural statement; the rule's text is in `existence.text` and in the structure record it links to)
+// and names the open register entry of that record; an inferred object names the entry of the second source owed (EG-RECON-Q19-2). Nothing is raised, nothing is invented: the statements restate the record's own rule.
+const recIdOf = m => (m && m.rec && typeof m.rec === 'object' ? m.rec.id : m && m.rec) || null;
+const procOf = (m, node) => {
+  const rid = recIdOf(m), r = rid ? REC.get(rid) : null, rule = (m.existence && m.existence.rule) || (r && r.recon_existence && r.recon_existence.rule) || null;
+  if (!r || !(r.register || []).length || !(rule || r.procedural)) return false;
+  node.procedural = { generator: rule ? `docs/battle-theatre/structures/structures.json: rule ${rule} of DEC-RECON-EXISTENCE-1 applied to record ${rid}, not generated` : `docs/battle-theatre/structures/structures.json: the crossing stands where its road record ${rid} stood (the existence statement of this object), not generated`, seed: 'no random draw: a deterministic rule on the records (nothing is drawn per run)',
+    distribution: 'none applies: a yes or no per object (stood on 1 July 1863 or not)', documented_context: `the rule's uncertainty is in the text of this object's existence statement; the record ${rid} states its own tier_reason`,
+    substitute: 'drawn standing from 1 July 1863 and flagged reconstructed by rule: not documented', recorded_by: 'DEC-RECON-Q02Q19-2' };
+  node.register = [...r.register];
+  return true;
+};
+for (const x of [...out.buildings, ...out.points, ...out.fences, ...out.roads]) {
+  if (x.tier === 'plausible-procedural') { if (procOf(x, x) && x.rec && typeof x.rec === 'object' && x.rec.tier === 'plausible-procedural') procOf(x, x.rec); }
+  else if (x.tier === 'inferred' && !x.register) x.register = ['EG-RECON-Q19-2'];
+  if (x.rec && typeof x.rec === 'object' && x.rec.tier === 'inferred' && !x.rec.reasoning) { x.rec.reasoning = `the record's own matching rule: ${x.rec.rule}`; x.rec.register = ['EG-RECON-Q19-2']; }
+}
+// a building or point whose every source key is a Wikipedia article (the gate's lead-key rule) is flagged weak (Q02.8, Q19.5; DEC-RECON-Q02Q19-2): the tier is not changed here, the flag is the marking
+for (const x of [...out.buildings, ...out.points]) if (x.src && x.src.length && x.src.every(k => /^(wiki|wikipedia|wp)[-_ ]/i.test(k))) x.weak_source = true;
 const invOut = { meta: out.meta, records: recRows, hospitals: hospRows, features: inv };
 const text = JSON.stringify(out), textInv = JSON.stringify(invOut, null, 0);
 const tgt = [path.join(APP, 'data/structures3d.json'), path.join(APP, 'data/structures3d-inventory.json')];

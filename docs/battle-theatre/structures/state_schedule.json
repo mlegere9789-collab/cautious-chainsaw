@@ -4403,7 +4403,8 @@
    "weak_source": false,
    "weak_keys": [],
    "tier_reason": "printed tier kept",
-   "claim_support_verified": false
+   "claim_support_verified": false,
+   "reasoning": "The record's own entry: the state printed for Nov 19, 1863 is \"Late autumn: trees assumed leaf-off or nearly so, grass dormant.\"; No Nov 19 vegetation source retrieved. Fetch Nov 1863 observations. The printed column header (State on Nov 19, 1863 (column header of B.12.3)) is the only basis; no source id and no ledger claim is cited, so no premise is a ledger claim."
   },
   {
    "id": "S-086",
@@ -6126,7 +6127,15 @@
     "STR-BORO-MASS-229"
    ],
    "shares_id_only": [],
-   "unscheduled": "Damage and use (shell holes, a hospital, ransacking) are not a change of existence and are not scheduled here."
+   "unscheduled": "Damage and use (shell holes, a hospital, ransacking) are not a change of existence and are not scheduled here.",
+   "procedural": {
+    "generator": "docs/battle-theatre/structures/state_schedule.json: rule RX-BOROUGH of DEC-RECON-EXISTENCE-1 (A mass of the 1868-69 plate inside the borough stood in July 1863), text in tools/bt/recon_existence_data.py; applied to the records, not generated",
+    "seed": "no random draw: a deterministic rule on the records (nothing is drawn per run)",
+    "distribution": "none applies: a yes or no per object (stood on 1 July 1863 or not); the rule's own uncertainty is \"about 4 to 5 percent of the buildings of the plate may be later than July 1863 (order of magnitude from population, not from buildings); which ones is not known; the mass is the extent of the ink and merges neighbouring buildings\"",
+    "documented_context": "plausible-procedural by the rule RX-BOROUGH: about 4 to 5 percent of the buildings of the plate may be later than July 1863 (order of magnitude from population, not from buildings); which ones is not known; the mass is the extent of the ink and merges neighbouring buildings",
+    "substitute": "the object is drawn standing from 1 July 1863 and flagged \"reconstructed by rule RX-BOROUGH: not documented\"; the row's own to_state: Standing (placed by rule, no transition printed)",
+    "recorded_by": "DEC-RECON-Q02Q19-2"
+   }
   },
   {
    "id": "S-114",
@@ -6283,7 +6292,15 @@
     "STR-PATTERSON-OUTBUILDING2"
    ],
    "shares_id_only": [],
-   "unscheduled": "Damage and use (shell holes, a hospital, ransacking) are not a change of existence and are not scheduled here."
+   "unscheduled": "Damage and use (shell holes, a hospital, ransacking) are not a change of existence and are not scheduled here.",
+   "procedural": {
+    "generator": "docs/battle-theatre/structures/state_schedule.json: rule RX-PLATE of DEC-RECON-EXISTENCE-1 (A building symbol of the 1868-69 plate at a labelled farmstead stood in July 1863), text in tools/bt/recon_existence_data.py; applied to the records, not generated",
+    "seed": "no random draw: a deterministic rule on the records (nothing is drawn per run)",
+    "distribution": "none applies: a yes or no per object (stood on 1 July 1863 or not); the rule's own uncertainty is \"a symbol of the plate cannot be dated by the plate; a farm building erected between July 1863 and 1868-69 would be drawn too early; the share is unknown and expected to be small\"",
+    "documented_context": "plausible-procedural by the rule RX-PLATE: a symbol of the plate cannot be dated by the plate; a farm building erected between July 1863 and 1868-69 would be drawn too early; the share is unknown and expected to be small",
+    "substitute": "the object is drawn standing from 1 July 1863 and flagged \"reconstructed by rule RX-PLATE: not documented\"; the row's own to_state: Standing (placed by rule, no transition printed)",
+    "recorded_by": "DEC-RECON-Q02Q19-2"
+   }
   },
   {
    "id": "S-115",
@@ -6335,7 +6352,15 @@
     "STR-TOWN-SCHULTZ_HOUSE"
    ],
    "shares_id_only": [],
-   "unscheduled": "Damage and use (shell holes, a hospital, ransacking) are not a change of existence and are not scheduled here."
+   "unscheduled": "Damage and use (shell holes, a hospital, ransacking) are not a change of existence and are not scheduled here.",
+   "procedural": {
+    "generator": "docs/battle-theatre/structures/state_schedule.json: rule RX-PLATE of DEC-RECON-EXISTENCE-1 (A building symbol of the 1868-69 plate at a labelled farmstead stood in July 1863), text in tools/bt/recon_existence_data.py; applied to the records, not generated",
+    "seed": "no random draw: a deterministic rule on the records (nothing is drawn per run)",
+    "distribution": "none applies: a yes or no per object (stood on 1 July 1863 or not); the rule's own uncertainty is \"a symbol of the plate cannot be dated by the plate; a farm building erected between July 1863 and 1868-69 would be drawn too early; the share is unknown and expected to be small\"",
+    "documented_context": "plausible-procedural by the rule RX-PLATE: a symbol of the plate cannot be dated by the plate; a farm building erected between July 1863 and 1868-69 would be drawn too early; the share is unknown and expected to be small",
+    "substitute": "the object is drawn standing from 1 July 1863 and flagged \"reconstructed by rule RX-PLATE: not documented\"; the row's own to_state: Standing (placed by rule, no transition printed)",
+    "recorded_by": "DEC-RECON-Q02Q19-2"
+   }
   },
   {
    "id": "S-116",
@@ -6390,7 +6415,15 @@
     "STR-TOWN-GATEHOUSE_PAVILION"
    ],
    "shares_id_only": [],
-   "unscheduled": "Damage and use (shell holes, a hospital, ransacking) are not a change of existence and are not scheduled here."
+   "unscheduled": "Damage and use (shell holes, a hospital, ransacking) are not a change of existence and are not scheduled here.",
+   "procedural": {
+    "generator": "docs/battle-theatre/structures/state_schedule.json: rule RX-PLATE of DEC-RECON-EXISTENCE-1 (A building symbol of the 1868-69 plate at a labelled farmstead stood in July 1863), text in tools/bt/recon_existence_data.py; applied to the records, not generated",
+    "seed": "no random draw: a deterministic rule on the records (nothing is drawn per run)",
+    "distribution": "none applies: a yes or no per object (stood on 1 July 1863 or not); the rule's own uncertainty is \"a symbol of the plate cannot be dated by the plate; a farm building erected between July 1863 and 1868-69 would be drawn too early; the share is unknown and expected to be small\"",
+    "documented_context": "plausible-procedural by the rule RX-PLATE: a symbol of the plate cannot be dated by the plate; a farm building erected between July 1863 and 1868-69 would be drawn too early; the share is unknown and expected to be small",
+    "substitute": "the object is drawn standing from 1 July 1863 and flagged \"reconstructed by rule RX-PLATE: not documented\"; the row's own to_state: Standing (placed by rule, no transition printed)",
+    "recorded_by": "DEC-RECON-Q02Q19-2"
+   }
   },
   {
    "id": "S-117",
@@ -6497,7 +6530,15 @@
     "STR-WENTZ-OUTBUILDING2"
    ],
    "shares_id_only": [],
-   "unscheduled": "Damage and use (shell holes, a hospital, ransacking) are not a change of existence and are not scheduled here."
+   "unscheduled": "Damage and use (shell holes, a hospital, ransacking) are not a change of existence and are not scheduled here.",
+   "procedural": {
+    "generator": "docs/battle-theatre/structures/state_schedule.json: rule RX-PLATE of DEC-RECON-EXISTENCE-1 (A building symbol of the 1868-69 plate at a labelled farmstead stood in July 1863), text in tools/bt/recon_existence_data.py; applied to the records, not generated",
+    "seed": "no random draw: a deterministic rule on the records (nothing is drawn per run)",
+    "distribution": "none applies: a yes or no per object (stood on 1 July 1863 or not); the rule's own uncertainty is \"a symbol of the plate cannot be dated by the plate; a farm building erected between July 1863 and 1868-69 would be drawn too early; the share is unknown and expected to be small\"",
+    "documented_context": "plausible-procedural by the rule RX-PLATE: a symbol of the plate cannot be dated by the plate; a farm building erected between July 1863 and 1868-69 would be drawn too early; the share is unknown and expected to be small",
+    "substitute": "the object is drawn standing from 1 July 1863 and flagged \"reconstructed by rule RX-PLATE: not documented\"; the row's own to_state: Standing (placed by rule, no transition printed)",
+    "recorded_by": "DEC-RECON-Q02Q19-2"
+   }
   },
   {
    "id": "S-119",
@@ -6558,7 +6599,15 @@
     "STR-CULP-OUTBUILDING4"
    ],
    "shares_id_only": [],
-   "unscheduled": "Damage and use (shell holes, a hospital, ransacking) are not a change of existence and are not scheduled here."
+   "unscheduled": "Damage and use (shell holes, a hospital, ransacking) are not a change of existence and are not scheduled here.",
+   "procedural": {
+    "generator": "docs/battle-theatre/structures/state_schedule.json: rule RX-PLATE of DEC-RECON-EXISTENCE-1 (A building symbol of the 1868-69 plate at a labelled farmstead stood in July 1863), text in tools/bt/recon_existence_data.py; applied to the records, not generated",
+    "seed": "no random draw: a deterministic rule on the records (nothing is drawn per run)",
+    "distribution": "none applies: a yes or no per object (stood on 1 July 1863 or not); the rule's own uncertainty is \"a symbol of the plate cannot be dated by the plate; a farm building erected between July 1863 and 1868-69 would be drawn too early; the share is unknown and expected to be small\"",
+    "documented_context": "plausible-procedural by the rule RX-PLATE: a symbol of the plate cannot be dated by the plate; a farm building erected between July 1863 and 1868-69 would be drawn too early; the share is unknown and expected to be small",
+    "substitute": "the object is drawn standing from 1 July 1863 and flagged \"reconstructed by rule RX-PLATE: not documented\"; the row's own to_state: Standing (placed by rule, no transition printed)",
+    "recorded_by": "DEC-RECON-Q02Q19-2"
+   }
   },
   {
    "id": "S-120",
@@ -6609,7 +6658,15 @@
     "STR-ROSE-OUTBUILDING2"
    ],
    "shares_id_only": [],
-   "unscheduled": "Damage and use (shell holes, a hospital, ransacking) are not a change of existence and are not scheduled here."
+   "unscheduled": "Damage and use (shell holes, a hospital, ransacking) are not a change of existence and are not scheduled here.",
+   "procedural": {
+    "generator": "docs/battle-theatre/structures/state_schedule.json: rule RX-PLATE of DEC-RECON-EXISTENCE-1 (A building symbol of the 1868-69 plate at a labelled farmstead stood in July 1863), text in tools/bt/recon_existence_data.py; applied to the records, not generated",
+    "seed": "no random draw: a deterministic rule on the records (nothing is drawn per run)",
+    "distribution": "none applies: a yes or no per object (stood on 1 July 1863 or not); the rule's own uncertainty is \"a symbol of the plate cannot be dated by the plate; a farm building erected between July 1863 and 1868-69 would be drawn too early; the share is unknown and expected to be small\"",
+    "documented_context": "plausible-procedural by the rule RX-PLATE: a symbol of the plate cannot be dated by the plate; a farm building erected between July 1863 and 1868-69 would be drawn too early; the share is unknown and expected to be small",
+    "substitute": "the object is drawn standing from 1 July 1863 and flagged \"reconstructed by rule RX-PLATE: not documented\"; the row's own to_state: Standing (placed by rule, no transition printed)",
+    "recorded_by": "DEC-RECON-Q02Q19-2"
+   }
   },
   {
    "id": "S-121",
@@ -6660,7 +6717,15 @@
     "STR-SHERFY-OUTBUILDING1"
    ],
    "shares_id_only": [],
-   "unscheduled": "Damage and use (shell holes, a hospital, ransacking) are not a change of existence and are not scheduled here."
+   "unscheduled": "Damage and use (shell holes, a hospital, ransacking) are not a change of existence and are not scheduled here.",
+   "procedural": {
+    "generator": "docs/battle-theatre/structures/state_schedule.json: rule RX-PLATE of DEC-RECON-EXISTENCE-1 (A building symbol of the 1868-69 plate at a labelled farmstead stood in July 1863), text in tools/bt/recon_existence_data.py; applied to the records, not generated",
+    "seed": "no random draw: a deterministic rule on the records (nothing is drawn per run)",
+    "distribution": "none applies: a yes or no per object (stood on 1 July 1863 or not); the rule's own uncertainty is \"a symbol of the plate cannot be dated by the plate; a farm building erected between July 1863 and 1868-69 would be drawn too early; the share is unknown and expected to be small\"",
+    "documented_context": "plausible-procedural by the rule RX-PLATE: a symbol of the plate cannot be dated by the plate; a farm building erected between July 1863 and 1868-69 would be drawn too early; the share is unknown and expected to be small",
+    "substitute": "the object is drawn standing from 1 July 1863 and flagged \"reconstructed by rule RX-PLATE: not documented\"; the row's own to_state: Standing (placed by rule, no transition printed)",
+    "recorded_by": "DEC-RECON-Q02Q19-2"
+   }
   },
   {
    "id": "S-122",
@@ -6712,7 +6777,15 @@
     "STR-TROSTLE-SUMMER_KITCHEN1"
    ],
    "shares_id_only": [],
-   "unscheduled": "Damage and use (shell holes, a hospital, ransacking) are not a change of existence and are not scheduled here."
+   "unscheduled": "Damage and use (shell holes, a hospital, ransacking) are not a change of existence and are not scheduled here.",
+   "procedural": {
+    "generator": "docs/battle-theatre/structures/state_schedule.json: rule RX-PLATE of DEC-RECON-EXISTENCE-1 (A building symbol of the 1868-69 plate at a labelled farmstead stood in July 1863), text in tools/bt/recon_existence_data.py; applied to the records, not generated",
+    "seed": "no random draw: a deterministic rule on the records (nothing is drawn per run)",
+    "distribution": "none applies: a yes or no per object (stood on 1 July 1863 or not); the rule's own uncertainty is \"a symbol of the plate cannot be dated by the plate; a farm building erected between July 1863 and 1868-69 would be drawn too early; the share is unknown and expected to be small\"",
+    "documented_context": "plausible-procedural by the rule RX-PLATE: a symbol of the plate cannot be dated by the plate; a farm building erected between July 1863 and 1868-69 would be drawn too early; the share is unknown and expected to be small",
+    "substitute": "the object is drawn standing from 1 July 1863 and flagged \"reconstructed by rule RX-PLATE: not documented\"; the row's own to_state: Standing (placed by rule, no transition printed)",
+    "recorded_by": "DEC-RECON-Q02Q19-2"
+   }
   },
   {
    "id": "S-123",
@@ -6775,7 +6848,15 @@
     "bld-herbst"
    ],
    "shares_id_only": [],
-   "unscheduled": "Damage and use (shell holes, a hospital, ransacking) are not a change of existence and are not scheduled here."
+   "unscheduled": "Damage and use (shell holes, a hospital, ransacking) are not a change of existence and are not scheduled here.",
+   "procedural": {
+    "generator": "docs/battle-theatre/structures/state_schedule.json: rule RX-RECORD of DEC-RECON-EXISTENCE-1 (A building or fence the plan itself names at the battle stood on 1 July 1863), text in tools/bt/recon_existence_data.py; applied to the records, not generated",
+    "seed": "no random draw: a deterministic rule on the records (nothing is drawn per run)",
+    "distribution": "none applies: a yes or no per object (stood on 1 July 1863 or not); the rule's own uncertainty is \"the plan row is the only statement; its source key was not re-read; no construction date is held\"",
+    "documented_context": "plausible-procedural by the rule RX-RECORD: the plan row is the only statement; its source key was not re-read; no construction date is held",
+    "substitute": "the object is drawn standing from 1 July 1863 and flagged \"reconstructed by rule RX-RECORD: not documented\"; the row's own to_state: Standing (placed by rule, no transition printed)",
+    "recorded_by": "DEC-RECON-Q02Q19-2"
+   }
   },
   {
    "id": "S-124",
@@ -7267,7 +7348,15 @@
     "LN-010"
    ],
    "shares_id_only": [],
-   "unscheduled": "Damage and use (shell holes, a hospital, ransacking) are not a change of existence and are not scheduled here."
+   "unscheduled": "Damage and use (shell holes, a hospital, ransacking) are not a change of existence and are not scheduled here.",
+   "procedural": {
+    "generator": "docs/battle-theatre/structures/state_schedule.json: rule RX-LINE of DEC-RECON-EXISTENCE-1 (A road, lane or fence line on the 1868-69 sheet stood in July 1863), text in tools/bt/recon_existence_data.py; applied to the records, not generated",
+    "seed": "no random draw: a deterministic rule on the records (nothing is drawn per run)",
+    "distribution": "none applies: a yes or no per object (stood on 1 July 1863 or not); the rule's own uncertainty is \"a line of the sheet may have been laid out between July 1863 and 1868-69; for the fences the OSM line is the modern NPS rebuild and only follows the 1868-69 line; the ROT table that ties an installation to a way is not held\"",
+    "documented_context": "plausible-procedural by the rule RX-LINE: a line of the sheet may have been laid out between July 1863 and 1868-69; for the fences the OSM line is the modern NPS rebuild and only follows the 1868-69 line; the ROT table that ties an installation to a way is not held",
+    "substitute": "the object is drawn standing from 1 July 1863 and flagged \"reconstructed by rule RX-LINE: not documented\"; the row's own to_state: Standing (placed by rule, no transition printed)",
+    "recorded_by": "DEC-RECON-Q02Q19-2"
+   }
   },
   {
    "id": "S-133",
@@ -7344,7 +7433,15 @@
     "FN-0329"
    ],
    "shares_id_only": [],
-   "unscheduled": "Damage and use (shell holes, a hospital, ransacking) are not a change of existence and are not scheduled here."
+   "unscheduled": "Damage and use (shell holes, a hospital, ransacking) are not a change of existence and are not scheduled here.",
+   "procedural": {
+    "generator": "docs/battle-theatre/structures/state_schedule.json: rule RX-LINE of DEC-RECON-EXISTENCE-1 (A road, lane or fence line on the 1868-69 sheet stood in July 1863), text in tools/bt/recon_existence_data.py; applied to the records, not generated",
+    "seed": "no random draw: a deterministic rule on the records (nothing is drawn per run)",
+    "distribution": "none applies: a yes or no per object (stood on 1 July 1863 or not); the rule's own uncertainty is \"a line of the sheet may have been laid out between July 1863 and 1868-69; for the fences the OSM line is the modern NPS rebuild and only follows the 1868-69 line; the ROT table that ties an installation to a way is not held\"",
+    "documented_context": "plausible-procedural by the rule RX-LINE: a line of the sheet may have been laid out between July 1863 and 1868-69; for the fences the OSM line is the modern NPS rebuild and only follows the 1868-69 line; the ROT table that ties an installation to a way is not held",
+    "substitute": "the object is drawn standing from 1 July 1863 and flagged \"reconstructed by rule RX-LINE: not documented\"; the row's own to_state: Standing (placed by rule, no transition printed)",
+    "recorded_by": "DEC-RECON-Q02Q19-2"
+   }
   }
  ],
  "rules": [

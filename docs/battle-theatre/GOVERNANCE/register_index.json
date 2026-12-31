@@ -30400,6 +30400,72 @@
   "source_file": "tools/bt/register_recon_q14_3.py"
  },
  {
+  "id": "EG-RECON-Q02Q19-3",
+  "title": "Generic surface of the six road records of B.8.4 (turnpikes, Baltimore Pike, Taneytown Road, Wheatfield Road, Chambersburg Pike, avenues): the product draws a generic surface, marked plausible-procedural",
+  "rids": [
+   "R06",
+   "R13"
+  ],
+  "cat": "evidence missing (reconstructed)",
+  "desc": "The six road records RD-turnpikes, RD-baltimore-pike, RD-taneytown-road, RD-wheatfield-road, RD-chambersburg-pike and RD-avenues of structures/structures.json state no 1863 surface, width or grade (their own gap_printed); the plan prints no tier column for roads and tags the rendered surface plausible-procedural until a source is found (B.8.4 footer, the record's tier_note).",
+  "why": "No held text prints the 1863 surface, width or grade of these roads; the plan's own footer says the surface is generic until a source is found.",
+  "searched": "2026-12-30 No new source search. The record's own gap text (\"Surface, width, grade\" / \"1863 surface not stated\") and its tier_note are the search record; the earlier searches are those of the road and surface entries of the register (EG-RX-05 for the unnamed roads of the 1868-69 sheet).",
+  "subst": "A generic surface of the 1863 vector layer, drawn by the product, marked plausible-procedural; the road line itself is the 1863 vector layer.",
+  "recon": "The record's own words only: the road exists (preexisting, exists_in_1863 as printed), its surface is generic. No surface, width or grade is claimed.",
+  "tier": "plausible-procedural",
+  "competing": "-",
+  "marking": "The tier pill of the road record and its tier_note; the road's surface is shown as plausible-procedural (Q23.2).",
+  "impact": "none: the values drawn are unchanged; only the statement of how each was made is added to the record.",
+  "owner_q": "none (work continues); a printed 1863 surface or width for any of these roads lifts it from this entry.",
+  "rec": "Keep the marked reconstruction until a printed source for the value is read; never read it as history.",
+  "status": "open",
+  "source_file": "tools/bt/recon_q02q19_b.py"
+ },
+ {
+  "id": "EG-RECON-Q19-1",
+  "title": "Second source owed for inferred members that name none or one: where each would come from (the call Taps, the woods mask, the army casualty totals, two works, three work begin times, the ephemeris)",
+  "rids": [
+   "R03",
+   "R17"
+  ],
+  "cat": "evidence missing (reconstructed)",
+  "desc": "Members tier inferred of: the bugle call Taps (data/audio3d/calls.json other_calls[0]); the woods mask derived from the 1863 woods layer (data/audio3d/woods-mask.json); the Union and Confederate army casualty totals (data/casualty-sources.json); the earthworks X-E01 (Stevens' Knoll battery, DD-04) and X-E03 (Round Top stone walls, DD-05) of works3d.json; the begin times of the works E-02, E-12, E-14 (structures/works_stages.json); the per-minute ephemeris (environment/ephemeris_1863.json). None has two independent non-lead sources recorded; Q19.4 asks that the flag be shown and that an open entry name where the second source would come from.",
+  "why": "Independence of two sources is \"not recorded\" for every Source Manifest entry (EG-0984), and for these members no second source is held at all.",
+  "searched": "2026-12-30 No new source search for these members; each record's own note is the search record: Taps \"general knowledge, to be sourced\" (audio/PLAN.md 3.3); the casualty totals name the one primary cell read once with the \"second witness not done\" (library/or27_claim_checks.json s1, n1); the two works carry no source id (\"no source id and no ledger claim is cited for the structure itself\"); the three begin times carry the printed words only; the ephemeris is a computation checked against a second implementation of its own (A against B).",
+  "subst": "The members stay inferred with their reasoning; the tier pill is the single-source flag; nothing is raised.",
+  "recon": "Where the second source would come from: Taps, a printed source for the call's origin and notation (the record names Butterfield, July 1862); woods mask, a second dated map or text of the woodland of July 1863 independent of the 1868-69 sheet it follows; casualty totals, a second reading of the OR27-1 Return of Casualties grand-total cell and of Letterman's statement (OR27-1-R016), which the record names as read once; X-E01 and X-E03, a printed account of the work (none cited); the begin times, a printed clock time for the start of each work; the ephemeris, a published almanac table for 1863 (none held; the record carries two own computations that agree).",
+  "tier": "inferred",
+  "competing": "-",
+  "marking": "The tier pill of the member (inferred) and the single-source flag; the reasoning text of the record.",
+  "impact": "none: the values drawn are unchanged; only the statement of how each was made is added to the record.",
+  "owner_q": "none (work continues); a printed second source for any member lifts it from this entry.",
+  "rec": "Keep the marked reconstruction until a printed source for the value is read; never read it as history.",
+  "status": "open",
+  "source_file": "tools/bt/recon_q02q19_b.py"
+ },
+ {
+  "id": "EG-RECON-Q19-2",
+  "title": "Second source owed for the inferred objects of the 3D structures layer (footprints, points, crossings, roads, fences): where it would come from",
+  "rids": [
+   "R06",
+   "R17"
+  ],
+  "cat": "evidence missing (reconstructed)",
+  "desc": "The inferred objects of data/structures3d.json (building footprints traced from the present roof outline or the basemap, building and crossing points, roads, lanes and fence lines whose record is inferred) rest on one basemap layer or one article each and carry the confidence \"Estimated\" or lower; none has two independent non-lead sources recorded (independence is not recorded for any Source Manifest entry, EG-0984).",
+  "why": "The position or form of these objects is read from one map layer (the 1868-69 plate, the Bachelder map, the NPS inventory or the present outline of a surviving building); no second dated source of 1863 is held for them.",
+  "searched": "2026-12-30 No new source search for these objects; the source keys each record carries (srcTable of structures3d.json) and its confidence field are the search record, and the earlier searches are those of the structures entries (EG-RX-01 to EG-RX-08).",
+  "subst": "The objects stay inferred, drawn where the one source puts them, with the error radius the record prints; the card shows the tier and this entry.",
+  "recon": "Where the second source would come from: a period map, drawing or photograph of 1863 to 1869 that shows the object, or a dated text (a report, a claim file, a diary) that places it, independent of the layer the record names.",
+  "tier": "inferred",
+  "competing": "-",
+  "marking": "The tier pill of the object and its card; the register link of the record.",
+  "impact": "none: the values drawn are unchanged; only the statement of how each was made is added to the record.",
+  "owner_q": "none (work continues); a second dated source for any object lifts it from this entry.",
+  "rec": "Keep the marked reconstruction until a printed source for the value is read; never read it as history.",
+  "status": "open",
+  "source_file": "app/tools/build-structures3d.mjs"
+ },
+ {
   "id": "EG-RECON-Q20-16",
   "title": "Places, roads and hours for the seven headquarters escort and guard companies that were in the roster and not drawn (Randolph's company, 1st Indiana Cos I and K, 17th Pennsylvania Cos D and H, 6th Pennsylvania Cos E and I, the Oneida Cavalry, the Regular detachments, 1st Ohio Co C)",
   "rids": [

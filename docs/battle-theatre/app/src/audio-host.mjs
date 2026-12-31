@@ -18,6 +18,7 @@ import { createAudio3D, attachAudio, buildPanel, AUDIO_CONFIG } from './audio3d/
 import { LABEL_MODES } from './audio3d/provenance.mjs';
 import { thunderClaps, ambientState, atmosphereFromWeather } from './audio3d/atmosphere.mjs';
 import { renderOffline } from './audio3d/offline.mjs';
+import { BlastRing } from './blast-shake.mjs';
 
 export const AUDIO_MAX_WARP = 8;        // above this the events pass faster than they can be heard (BROWSER-VERIFICATION-LIST-AUDIO A9 measured 8x)
 export const LOOKAHEAD_S = 30;          // engine look-ahead (battle seconds); events never exist beyond now + EMIT_SLACK_S, so this only bounds the queue scan
@@ -136,7 +137,7 @@ export class AudioHost {
     this.host = host; this.storage = host.storage === undefined ? defaultStorage() : host.storage; this.settings = loadSettings(this.storage);
     this.started = false; this.starting = null; this.disposed = false; this.active = false; this.silentReason = 'off'; this.error = null;
     this.ctx = null; this.mixer = null; this.audio = null; this.catalog = null; this.bind = null; this.listeners = new Set();
-    this.battleNow = 0; this.lastT = null; this.lastSpeed = null; this.lastCam = null; this.envAt = -1e9; this.lastR = null; this.plans = []; this.recordPlans = !!host.recordPlans;
+    this.battleNow = 0; this.lastT = null; this.lastSpeed = null; this.lastCam = null; this.envAt = -1e9; this.lastR = null; this.plans = []; this.blasts = new BlastRing(); this.blastNow = 0; this.blastWarp = 1; this.recordPlans = !!host.recordPlans;
     this.stats = { updates: 0, jumps: 0, silenced: 0, primes: 0, droppedFuture: 0, droppedStale: 0, droppedInactive: 0, causalityViolations: 0, accepted: 0, scheduled: 0, thunder: 0 };
     this.lastThunderS = null;
     const sc = host.scope; if (sc && typeof sc.add === 'function') sc.add(() => this.dispose());
@@ -265,7 +266,8 @@ export class AudioHost {
     if (!wasActive) this._prime(tS);
     if (envDue) { this.envAt = frame.t; this._environment(frame, tS, listener, !wasActive); }
     const r = this.audio.pump(LOOKAHEAD_S); this._duck(tS);
-    if (r && r !== this.lastR) { this.lastR = r; if (this.recordPlans && r.voices) for (const v of r.voices) this.plans.push(v); }
+    if (r && r !== this.lastR) { this.lastR = r; if (this.recordPlans && r.voices) for (const v of r.voices) this.plans.push(v); if (r.voices) this.blasts.add(r.voices, tS, speed); }
+    this.blasts.prune(tS, speed); this.blastNow = tS; this.blastWarp = speed;
     return '';
   }
   /** After a jump (or when sound becomes active): re-emit the events of [now - PRIME_WINDOW_S, now) so sounds already in flight arrive. */
@@ -275,7 +277,7 @@ export class AudioHost {
   }
   /** Silence: drop every queued event, stop every voice and echo tap, fade the beds. */
   _silence() {
-    this.stats.silenced++; const a = this.audio, eng = a && a.engine; if (a) a.flush();
+    this.stats.silenced++; this.blasts.clear(); const a = this.audio, eng = a && a.engine; if (a) a.flush();
     if (this.mixer) this.mixer.reg.stopVoices();
     if (eng) { for (const [name] of eng.beds) { try { eng.setBed(name, null, false); } catch { /* ok */ } } if (eng.foldedBed) { try { eng.foldedBed.g.gain.setTargetAtTime(0, eng.ctx.currentTime, 0.05); } catch { /* ok */ } } }
     this.lastR = null;

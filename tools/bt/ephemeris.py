@@ -749,6 +749,8 @@ def main():
                       "PDF B.10.2 says the terrain model must supply it; the PDF's estimate that South Mountain advances apparent sunset by "
                       "10 to 20 minutes is an estimate, not a computed value, and is not applied here.",
         tier="inferred (computed: derived by a stated formula from documented inputs, not measured; astropy builtin ephemeris, checked against an own Meeus implementation, for the site position and the date with the Espenak and Meeus delta-T polynomial; the clock is a project convention, no standard time existed in 1863)",
+        reasoning="The record's own tier statement: inferred (computed: derived by a stated formula from documented inputs, not measured; astropy builtin ephemeris, checked against an own Meeus implementation, for the site position and the date with the Espenak and Meeus delta-T polynomial; the clock is a project convention, no standard time existed in 1863). The premises are the site position, the date, the delta-T polynomial and the two implementations the record names (astropy builtin ephemeris, own Meeus), which agree to the numbers of agreement.per_minute_A_minus_B; none of them is a ledger claim, so no premise claim is cited.",
+        register=["EG-RECON-Q19-1"],
         events_note="events_lmt_minutes_since_midnight: per LMT date, minutes since 00:00 LMT of that date, linear-interpolated between "
                     "minute rows (sub-second); sun_transit/moon_transit are upper transits (azimuth passes 180 deg), *_alt is the altitude at transit.",
         agreement=agreement,
