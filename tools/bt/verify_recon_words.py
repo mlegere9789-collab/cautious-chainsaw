@@ -1,9 +1,11 @@
 """Re-find, in the held texts, every phrase of the report words that app/data/reconstructions.json carries (round 17, DEC-RECON-ARRIVALS-2).
 
-    python3 -I tools/bt/verify_recon_words.py [--require] [--json]
+    python3 -I tools/bt/verify_recon_words.py [--require] [--json] [--staged]
+
+--staged checks the words of horde/q20b/staged-three-companies.json instead (the place, road and words read for three companies that are not yet in the roster: DEC-RECON-Q20-2).
 
 What is checked: the `words` of every reconstructed road (`roads`), of every reading of a road conflict that rests on words (`road_conflicts`), of every place a
-report names in words (`places` with `named`) and every basis item of kind `report_words` of a reconstructed stop. Each phrase (at most 15 words) must be found, exactly
+report names in words (`places` with `named`) and every basis item of kind `report_words` of a reconstructed stop and the `words` of every reconstructed strength (the label of the row of a return). Each phrase (at most 15 words) must be found, exactly
 and case-sensitively on the whitespace-collapsed, hyphen-joined text, in the held text of the source it names, and the record and printed page that the finder
 prints for it must be the ones the words name:
   OR27-<part>-R<nnn> / OR27-3-D<nnnn>   tools/bt/or27_find.py --verify   (record id and printed page of the hit)
@@ -16,6 +18,7 @@ import json, os, re, subprocess, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 BT = os.path.join(ROOT, 'docs', 'battle-theatre')
 DATA = os.path.join(BT, 'app', 'data', 'reconstructions.json')
+STAGED = os.path.join(ROOT, 'docs', 'battle-theatre', 'GOVERNANCE', 'horde', 'q20b', 'staged-three-companies.json')
 HOWARD = os.path.join(ROOT, 'tmp', 'library', 'conflicts', 'C-039', 'howard-1907_djvu.txt')
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -30,10 +33,16 @@ def items(doc):
     for p in doc.get('places', []):
         if p.get('named'):
             for w in p.get('words', []): out.append((p['id'], w))
+    for st in doc.get('strengths', []):                                    # DEC-RECON-Q20-2: the row label (or the words) a reconstructed strength rests on
+        for w in st.get('words', []): out.append((st['unit'] + '/strength', w))
     for e in doc.get('positions', []):
         for b in e.get('basis', []):
             if b.get('kind') == 'report_words': out.append((e['id'], b))
     return out
+
+
+def items_staged(doc):
+    return [(u['unit'] + '/staged', w) for u in doc.get('units', []) for w in u.get('words', [])]
 
 
 def nums(p): return re.findall(r'\d+', str(p))
@@ -68,10 +77,11 @@ def check(w):
 
 def main():
     ap = sys.argv[1:]
-    doc = json.load(open(DATA, encoding='utf-8'))
+    staged = '--staged' in ap
+    doc = json.load(open(STAGED if staged else DATA, encoding='utf-8'))
     have_tmp = os.path.isdir(os.path.join(ROOT, 'tmp', 'library', 'or27'))
     rows = []
-    for where, w in items(doc):
+    for where, w in (items_staged(doc) if staged else items(doc)):
         if not have_tmp and not w['report'].startswith('HOWARD'): rows.append((where, w['report'], w['page'], 'SKIP', 'the held texts (tmp/library) are absent')); continue
         st, note = check(w); rows.append((where, w['report'], w['page'], st, note))
     bad = [r for r in rows if r[3] in ('NOT FOUND', 'MISMATCH', 'ERROR') or (r[3] == 'SKIP' and '--require' in ap)]

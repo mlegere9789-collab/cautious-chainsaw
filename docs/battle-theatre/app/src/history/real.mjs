@@ -57,8 +57,11 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
   // the layer adopts the verified table (written into history/units.json): a leaf unit on the field whose documented range is adopted carries that range, its basis key and date
   // and is drawn at the top of the range (contract strengthDrawn); a conflict set or an unresolved date keeps the procedural share and carries every alternative, none chosen. Nothing else changes an instanced count.
   const adoptedIds = new Set(), priorDrawn = new Map([...strengths].map(([k, v]) => [k, v.drawn]));
+  // DEC-RECON-Q20-2 (EG-RECON-Q20-17): a unit with no row in the verified table and no figured ancestor (a headquarters company) carries the strength that data/reconstructions.json reconstructs for it from the one held return of a company of its kind;
+  // it enters the same branch as a table reconstruction (status 'reconstructed') and is never a table figure.
+  const reconStr = new Map(((raw.reconstructions && raw.reconstructions.strengths) || []).map(r => [r.unit, { status: 'reconstructed', ...r }]));
   for (const u of U) {
-    const sv = u.strength_verified, prior = strengths.get(u.id);
+    const sv = u.strength_verified || reconStr.get(u.id), prior = strengths.get(u.id);
     if (!sv || !prior || !onField(u) || agg(u)) continue;
     // a figure that is the ENTRY's (the printed entry of several roster units: sv.shared_with) is drawn once between the members on the field: each takes an even share, the remainder to the first member
     // (plausible-procedural split; the entry's own figure stays documented and is named on the record), so the members together draw exactly the entry's figure and never a copy each
@@ -76,7 +79,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
       // never documented, drawn at the top of the range like every range (contract strengthDrawn); the procedural share it replaces is kept on the record (shares_replaced) so the pools still add up as before.
       adoptedIds.add(u.id);
       strengths.set(u.id, { min: sv.min, max: sv.max, drawn: sv.max, kind: 'reconstructed', basis: sv.basis, tier: 'plausible-procedural', sources: sv.sources.slice(), weak_source: true, pool_owner: prior.pool_owner, shares_replaced: prior.drawn,
-        selection_status: 'reconstructed', ...(sv.alternatives ? { alternatives: sv.alternatives } : {}), reconstruction: { method: sv.method, register: sv.register, inputs: sv.inputs, caps: sv.caps } });
+        selection_status: 'reconstructed', ...(sv.alternatives ? { alternatives: sv.alternatives } : {}), reconstruction: { method: sv.method, register: sv.register, inputs: sv.inputs, caps: sv.caps, ...(sv.decision ? { decision: sv.decision } : {}) } });
     } else strengths.set(u.id, { ...prior, selection_status: sv.status, alternatives: sv.alternatives, selection_note: sv.note, ...(prior.shared_entry ? { shared_entry: { ...prior.shared_entry, entry_alternatives: (sv.alternatives || []).map(a => ({ key: a.key, low: a.low, high: a.high, tier: a.tier })) } } : {}) });
   }
   // a formation whose strength the table holds as a conflict set (DEC-RECON-STRENGTHS-1): the figure stays the PDF's printed one (or none), every alternative is carried with its tier, selectable, none the default

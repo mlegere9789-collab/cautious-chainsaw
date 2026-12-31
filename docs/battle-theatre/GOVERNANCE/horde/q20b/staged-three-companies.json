@@ -1,0 +1,143 @@
+{
+ "_doc": "STAGED (DEC-RECON-Q20-2, EG-RECON-Q20-18): the place, road and words read for the three headquarters escort companies that are held out of the roster (kit-links.json added_deferred, tools/bt/write_roster_out.py EDGE_COMPANIES). Nothing here is read by the layer: a stop of a unit that the roster does not hold would be refused by the loader. At the merge (a lane that may run tools/bt/kit_verified.py build) the place, stop and road move unchanged into app/tools/build-reconstructions.mjs with the pattern of the seven companies of EG-RECON-Q20-16 (namedGaz, a stop with basis report_words, a road with words); the hour of each stop is then set inside the window of the unit's own clock (arrivals.json), which the roster does not yet hold for them. Every phrase is re-found by tools/bt/verify_recon_words.py --staged. Plausible-procedural, RECONSTRUCTED, not documented.",
+ "decision": "DEC-RECON-Q20-2",
+ "register": "EG-RECON-Q20-18",
+ "tier": "plausible-procedural",
+ "units": [
+  {
+   "unit": "us-6c-hq-1njcav-l",
+   "designation": "1st New Jersey Cavalry, Company L (VI Corps headquarters)",
+   "record": "U-us-6c-1d-2d-0001",
+   "place": {
+    "id": "RP-VI-HQCAV-NJ",
+    "anchor": {
+     "kind": "gazetteer",
+     "name": "Cemetery Ridge",
+     "id": "GZ-006",
+     "sigma_m": 561
+    },
+    "name": "1st New Jersey Cavalry, Company L (Sixth Corps' headquarters): with the corps on the left centre of the line, 2 July evening (named in words)",
+    "identification": "Sedgwick prints that the corps arrived on the afternoon of 2 July and that three of its brigades went into action about 5 p. m. on the left centre; Bartlett prints that Sedgwick himself gave him an order at that hour about the front there. The table prints the company under the general headquarters of the Sixth Corps, so it stands with the corps commander: read as the left centre of the line, the gazetteer's Cemetery Ridge (GZ-006) with its own uncertainty (561 m). The reading is the builder's (plausible-procedural)."
+   },
+   "stop": {
+    "id": "RC-VI-HQCAV-NJ-1",
+    "mode": "arrive",
+    "t": "1863-07-02T17:00",
+    "window_note": "the window starts at the unit's own clock (the afternoon of 2 July, Sedgwick) and ends at midnight; the hour is arbitrary inside it"
+   },
+   "road": {
+    "road": "Baltimore Pike",
+    "basis": "the printed road of the Sixth Corps (AP-12, the loader's approach record of the corps): the company marches with its headquarters; no report prints a road for the company"
+   },
+   "strength": "the row \"Guards and orderlies (Ingalls)\" of OR27-1-R008 p. 151 (EG-RECON-Q20-17): one company, 49 to 57",
+   "words": [
+    {
+     "report": "OR27-1-R223",
+     "page": "663",
+     "phrase": "This command arrived on the field of Gettysburg on the afternoon of July 2",
+     "says": "Maj. Gen. Sedgwick (Sixth Corps): the corps arrived on the field on the afternoon of 2 July after a march of more than 30 miles (documented, own report)."
+    },
+    {
+     "report": "OR27-1-R223",
+     "page": "663",
+     "phrase": "went into action about 5 p. m. on the left center",
+     "says": "Maj. Gen. Sedgwick: Wheaton's and Eustis' brigades and Bartlett's brigade went into action about 5 p. m. on the left centre of the line (documented, own report)."
+    },
+    {
+     "report": "OR27-1-R226",
+     "page": "671",
+     "phrase": "I was ordered by Major-General Sedgwick to cooperate with Brigadier-General Crawford",
+     "says": "Brig. Gen. Bartlett: about 5 p. m. on 2 July he was ordered by Maj. Gen. Sedgwick to co-operate with Brig. Gen. Crawford (documented, own report; the OCR prints \"cooperate\" as read)."
+    }
+   ]
+  },
+  {
+   "unit": "us-6c-hq-1pacav-h",
+   "designation": "1st Pennsylvania Cavalry, Company H (VI Corps headquarters)",
+   "record": "U-us-6c-1d-2d-0002",
+   "place": {
+    "id": "RP-VI-HQCAV-PA",
+    "anchor": {
+     "kind": "gazetteer",
+     "name": "Cemetery Ridge",
+     "id": "GZ-006",
+     "sigma_m": 561
+    },
+    "name": "1st Pennsylvania Cavalry, Company H (Sixth Corps' headquarters): with the corps on the left centre of the line, 2 July evening (named in words)",
+    "identification": "The same words and the same reading as for the 1st New Jersey company of the same headquarters (RP-VI-HQCAV-NJ)."
+   },
+   "stop": {
+    "id": "RC-VI-HQCAV-PA-1",
+    "mode": "arrive",
+    "t": "1863-07-02T17:00",
+    "window_note": "as RC-VI-HQCAV-NJ-1"
+   },
+   "road": {
+    "road": "Baltimore Pike",
+    "basis": "as for the 1st New Jersey company"
+   },
+   "strength": "the row \"Guards and orderlies (Ingalls)\" of OR27-1-R008 p. 151 (EG-RECON-Q20-17): one company, 49 to 57",
+   "words": [
+    {
+     "report": "OR27-1-R223",
+     "page": "663",
+     "phrase": "This command arrived on the field of Gettysburg on the afternoon of July 2",
+     "says": "Maj. Gen. Sedgwick (Sixth Corps): the corps arrived on the field on the afternoon of 2 July after a march of more than 30 miles (documented, own report)."
+    },
+    {
+     "report": "OR27-1-R223",
+     "page": "663",
+     "phrase": "went into action about 5 p. m. on the left center",
+     "says": "Maj. Gen. Sedgwick: Wheaton's and Eustis' brigades and Bartlett's brigade went into action about 5 p. m. on the left centre of the line (documented, own report)."
+    },
+    {
+     "report": "OR27-1-R226",
+     "page": "671",
+     "phrase": "I was ordered by Major-General Sedgwick to cooperate with Brigadier-General Crawford",
+     "says": "Brig. Gen. Bartlett: about 5 p. m. on 2 July he was ordered by Maj. Gen. Sedgwick to co-operate with Brig. Gen. Crawford (documented, own report; the OCR prints \"cooperate\" as read)."
+    }
+   ]
+  },
+  {
+   "unit": "us-aop-hq-pacav-price",
+   "designation": "Pennsylvania Cavalry regiment of Col. R. Butler Price (command of the Provost-Marshal-General)",
+   "record": "U-us-hq-artres-0085, U-us-hq-artres-0086",
+   "place": {
+    "id": "RP-AOP-HQ-PRICE",
+    "anchor": {
+     "kind": "gazetteer",
+     "name": "Cemetery Hill",
+     "id": "GZ-003",
+     "sigma_m": 250
+    },
+    "name": "The Pennsylvania cavalry regiment of Col. Price (command of the Provost-Marshal-General): with the general headquarters near Cemetery Hill, 3 July (named in words)",
+    "identification": "As for the other units of the command of the provost-marshal-general (RP-AOP-HQ-6PA): no held report prints their place; they stand with the headquarters near Cemetery Hill on 3 July by Norton's words (gazetteer GZ-003, 250 m). The reading is the builder's (plausible-procedural)."
+   },
+   "stop": {
+    "id": "RC-AOP-PRICE-1",
+    "mode": "arrive",
+    "t": "1863-07-03T08:00",
+    "window_note": "the hour of the headquarters' own stop (RC-AOP-HQ-1), window 04:03 to 13:00"
+   },
+   "road": {
+    "road": "Taneytown Road",
+    "basis": "RR-03 (the general headquarters' road, Meade at 10 p. m. on 1 July); the unit is added to its leaves"
+   },
+   "strength": "no held return: a whole regiment is not one company; to be reconstructed from the regiments' strengths of the Cavalry Corps by the peer method of oob_reconstruct.py once the unit has a row, capped by the 1,787 of the provost-guard row",
+   "words": [
+    {
+     "report": "OR27-1-R017",
+     "page": "206",
+     "phrase": "a signal station at General Meade's",
+     "says": "Capt. Norton: on 3 July Captain Castle occupied a signal station at General Meade's headquarters, near Cemetery Hill (documented, own report)."
+    },
+    {
+     "report": "OR27-1-R017",
+     "page": "203",
+     "phrase": "headquarters to a strip of woods on the Taneytown road",
+     "says": "Capt. Norton: on the evening of 2 July the commanding general removed his headquarters to a strip of woods on the Taneytown road (documented, own report; no name for the woods)."
+    }
+   ]
+  }
+ ]
+}

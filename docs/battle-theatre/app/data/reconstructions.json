@@ -847,6 +847,232 @@
    "tier": "plausible-procedural",
    "register": "EG-RECON-ROSTER-7",
    "decision": "DEC-ARRIVALS-RULE2-1"
+  },
+  {
+   "id": "RP-RANDOLPH-TOWN",
+   "name": "Randolph’s company (escort of the Second Corps’ headquarters): with Ewell on entering the town, 1 July (named in words)",
+   "unit": "cs-2c-escort-randolph",
+   "named": true,
+   "kind": "reconstructed position (named in a report)",
+   "anchor": {
+    "kind": "gazetteer",
+    "name": "Gettysburg (the borough)",
+    "id": "GZ-072"
+   },
+   "lng": -77.23182,
+   "lat": 39.8299,
+   "sigma_m": 544,
+   "words": [
+    {
+     "report": "OR27-2-R467",
+     "page": "445",
+     "phrase": "I received a message from the commanding general to attack this hill",
+     "says": "Lieut. Gen. Ewell: on entering the town of Gettysburg on 1 July he received a message from the commanding general to attack Cemetery Hill if he could do so to advantage (documented, own report; the OCR prints the word \"town\" as \"ttiwn\")."
+    },
+    {
+     "report": "OR27-2-R467",
+     "page": "450",
+     "phrase": "Capt. W. F. Randolph, commanding cavalry escort attached to my headquarters",
+     "says": "Lieut. Gen. Ewell (Second Corps): he owed correct and valuable information on the enemy at this point to Capt. W. F. Randolph, commanding the cavalry escort attached to his headquarters (documented, own report; the OCR prints \"Capt. W. F. Randolph\" as read)."
+    }
+   ],
+   "identification": "Ewell prints that Captain Randolph commanded the cavalry escort attached to his headquarters and that on entering the town on 1 July he received a message from the commanding general to attack Cemetery Hill. The company stands where the headquarters it escorts stands; the report names the town, not a point in it, so the centre and the uncertainty (544 m) are those of the gazetteer’s borough of Gettysburg (GZ-072); the reading of the escort’s place as the headquarters’ is the builder’s (plausible-procedural).",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-Q20-16",
+   "decision": "DEC-ARRIVALS-RULE2-1"
+  },
+  {
+   "id": "RP-XI-HQCAV",
+   "name": "The 1st Indiana Cavalry, Companies I and K (Eleventh Corps’ headquarters): with Howard’s headquarters near the cemetery, 1 July (named in words)",
+   "unit": "us-11c-hq-1incav-i-k",
+   "named": true,
+   "kind": "reconstructed position (named in a report)",
+   "anchor": {
+    "kind": "gazetteer",
+    "name": "Cemetery Hill",
+    "id": "GZ-003"
+   },
+   "lng": -77.22885,
+   "lat": 39.82122,
+   "sigma_m": 250,
+   "words": [
+    {
+     "report": "OR27-1-R243",
+     "page": "702",
+     "phrase": "I at once established my headquarters near the cemetery",
+     "says": "Maj. Gen. Howard (Eleventh Corps): on 1 July he at once established his headquarters near the cemetery, on the highest point north of the Baltimore pike (documented, own report)."
+    },
+    {
+     "report": "OR27-3-D0933",
+     "page": "423",
+     "phrase": "My detachment of the First Indiana Cavalry is too small for my need",
+     "says": "Maj. Gen. Howard (Eleventh Corps), 30 June: his detachment of the 1st Indiana Cavalry was with the corps, worn out with scouting and too small for his need (documented, a dispatch of the corps commander; no strength is printed)."
+    }
+   ],
+   "identification": "The organization table (OR27-1-R009) prints the two companies under the general headquarters of the Eleventh Corps and Howard prints that he had a detachment of the 1st Indiana Cavalry with the corps; he also prints that on 1 July he at once established his headquarters near the cemetery. The two companies stand where the headquarters stands: the gazetteer’s Cemetery Hill (GZ-003). The reading of the escort’s place as the headquarters’ is the builder’s (plausible-procedural); the centre and the uncertainty (250 m) are the gazetteer place’s own. The same place and reading as the corps’ other headquarters guard (RP-XI-HQ).",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-Q20-16",
+   "decision": "DEC-ARRIVALS-RULE2-1"
+  },
+  {
+   "id": "RP-V-HQCAV",
+   "name": "The 17th Pennsylvania Cavalry, Companies D and H (Fifth Corps’ headquarters): with the corps massed near the Rock Creek bridge, 2 July (named in words)",
+   "unit": "us-5c-hq-17pacav-d-h",
+   "named": true,
+   "kind": "reconstructed position (named in a report)",
+   "anchor": {
+    "kind": "gazetteer",
+    "name": "Baltimore Pike, 1 mile east of Rock Creek",
+    "id": "GZ-078"
+   },
+   "lng": -77.197,
+   "lat": 39.79582,
+   "distance_m": 1609,
+   "sigma_m": 1609,
+   "words": [
+    {
+     "report": "OR27-1-R187",
+     "page": "592",
+     "phrase": "massed near the bridge over Rock Creek",
+     "says": "Maj. Gen. Sykes (Fifth Corps): his troops, which took position on the right of the line on the morning of 2 July, were thought too extended and were subsequently massed near the bridge over Rock Creek on the Baltimore and Gettysburg pike (documented, own report; no coordinate)."
+    }
+   ],
+   "identification": "Sykes prints that the corps was massed near the bridge over Rock Creek on the Baltimore and Gettysburg pike on 2 July. The organization table (OR27-1-R009) prints the two companies under the general headquarters of the Fifth Corps, so they stand with the corps’ headquarters; the gazetteer holds the bridge only as a structure of the basemap and Rock Creek as a stream, which a named place may not be anchored on: its derived point 1 mile east of the bridge on the same pike (GZ-078) is taken, with the whole mile (1,609 m) as the uncertainty so that the bridge lies inside it. The reading is the builder’s (plausible-procedural); the same place and reading as the corps’ other headquarters guard (RP-V-HQ).",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-Q20-16",
+   "decision": "DEC-ARRIVALS-RULE2-1"
+  },
+  {
+   "id": "RP-AOP-HQ-ONEIDA",
+   "name": "The Oneida (New York) Cavalry (guards and orderlies at general headquarters): with the headquarters near Cemetery Hill, 3 July (named in words)",
+   "unit": "us-aop-hq-oneida-cav",
+   "named": true,
+   "kind": "reconstructed position (named in a report)",
+   "anchor": {
+    "kind": "gazetteer",
+    "name": "Cemetery Hill",
+    "id": "GZ-003"
+   },
+   "lng": -77.22885,
+   "lat": 39.82122,
+   "sigma_m": 250,
+   "words": [
+    {
+     "report": "OR27-1-R017",
+     "page": "206",
+     "phrase": "a signal station at General Meade's",
+     "says": "Capt. Norton (Chief Signal Officer): on 3 July Captain Castle occupied a signal station at General Meade's headquarters, near Cemetery Hill, and stayed on duty when the enemy's fire drove the others away (documented, own report)."
+    },
+    {
+     "report": "OR27-1-R017",
+     "page": "203",
+     "phrase": "headquarters to a strip of woods on the Taneytown road",
+     "says": "Capt. Norton: on the evening of 2 July the commanding general removed his headquarters to a strip of woods on the Taneytown road (documented, own report; no name for the woods)."
+    }
+   ],
+   "identification": "The organization table prints the Oneida Cavalry under the heading \"Guards and orderlies\" of the general headquarters of the Army of the Potomac. Norton prints General Meade’s headquarters near Cemetery Hill on 3 July; the guards and orderlies stand with them: the gazetteer’s Cemetery Hill (GZ-003), as for the Army headquarters (RP-AOP-HQ). The reading is the builder’s (plausible-procedural); the centre and the uncertainty (250 m) are the gazetteer place’s own.",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-Q20-16",
+   "decision": "DEC-ARRIVALS-RULE2-1"
+  },
+  {
+   "id": "RP-AOP-HQ-6PA",
+   "name": "The 6th Pennsylvania Cavalry, Companies E and I (command of the Provost-Marshal-General): with the general headquarters near Cemetery Hill, 3 July (named in words)",
+   "unit": "us-aop-hq-6pacav-e-i",
+   "named": true,
+   "kind": "reconstructed position (named in a report)",
+   "anchor": {
+    "kind": "gazetteer",
+    "name": "Cemetery Hill",
+    "id": "GZ-003"
+   },
+   "lng": -77.22885,
+   "lat": 39.82122,
+   "sigma_m": 250,
+   "words": [
+    {
+     "report": "OR27-1-R017",
+     "page": "206",
+     "phrase": "a signal station at General Meade's",
+     "says": "Capt. Norton (Chief Signal Officer): on 3 July Captain Castle occupied a signal station at General Meade's headquarters, near Cemetery Hill, and stayed on duty when the enemy's fire drove the others away (documented, own report)."
+    },
+    {
+     "report": "OR27-1-R017",
+     "page": "203",
+     "phrase": "headquarters to a strip of woods on the Taneytown road",
+     "says": "Capt. Norton: on the evening of 2 July the commanding general removed his headquarters to a strip of woods on the Taneytown road (documented, own report; no name for the woods)."
+    }
+   ],
+   "identification": "The organization table prints the two companies in the command of the Provost-Marshal-General, a part of the general headquarters of the Army of the Potomac. No held report prints a place for the provost-marshal-general (Patrick’s report in the record is the estimate of captures); the command stands with the headquarters it belongs to, near Cemetery Hill on 3 July by Norton’s words: the gazetteer’s Cemetery Hill (GZ-003). The reading is the builder’s (plausible-procedural); the centre and the uncertainty (250 m) are the gazetteer place’s own.",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-Q20-16",
+   "decision": "DEC-ARRIVALS-RULE2-1"
+  },
+  {
+   "id": "RP-AOP-HQ-REGDET",
+   "name": "The detachments of regular cavalry (command of the Provost-Marshal-General): with the general headquarters near Cemetery Hill, 3 July (named in words)",
+   "unit": "us-aop-hq-regular-cav-det",
+   "named": true,
+   "kind": "reconstructed position (named in a report)",
+   "anchor": {
+    "kind": "gazetteer",
+    "name": "Cemetery Hill",
+    "id": "GZ-003"
+   },
+   "lng": -77.22885,
+   "lat": 39.82122,
+   "sigma_m": 250,
+   "words": [
+    {
+     "report": "OR27-1-R017",
+     "page": "206",
+     "phrase": "a signal station at General Meade's",
+     "says": "Capt. Norton (Chief Signal Officer): on 3 July Captain Castle occupied a signal station at General Meade's headquarters, near Cemetery Hill, and stayed on duty when the enemy's fire drove the others away (documented, own report)."
+    },
+    {
+     "report": "OR27-1-R017",
+     "page": "203",
+     "phrase": "headquarters to a strip of woods on the Taneytown road",
+     "says": "Capt. Norton: on the evening of 2 July the commanding general removed his headquarters to a strip of woods on the Taneytown road (documented, own report; no name for the woods)."
+    }
+   ],
+   "identification": "The organization table prints detachments of four regular cavalry regiments in the command of the Provost-Marshal-General, a part of the general headquarters of the Army of the Potomac. As for the 6th Pennsylvania companies of the same command, no held report prints their place; they stand with the headquarters, near Cemetery Hill on 3 July by Norton’s words: the gazetteer’s Cemetery Hill (GZ-003). The reading is the builder’s (plausible-procedural); the centre and the uncertainty (250 m) are the gazetteer place’s own.",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-Q20-16",
+   "decision": "DEC-ARRIVALS-RULE2-1"
+  },
+  {
+   "id": "RP-KILP-LEFT",
+   "name": "The 1st Ohio Cavalry, Company C (headquarters guard of the Third Cavalry Division): with the division on the left of the line, 3 July (named in words)",
+   "unit": "us-cav-3d-hq-1oh-c",
+   "named": true,
+   "kind": "reconstructed position (named in a report)",
+   "anchor": {
+    "kind": "gazetteer",
+    "name": "Big Round Top",
+    "id": "GZ-010"
+   },
+   "lng": -77.23921,
+   "lat": 39.78698,
+   "sigma_m": 692,
+   "words": [
+    {
+     "report": "OR27-1-R359",
+     "page": "992",
+     "phrase": "to move to the left of our line and attack the enemy's right and rear",
+     "says": "Brig. Gen. Kilpatrick (Third Cavalry Division): at 8 a. m. on 3 July he received orders from the Cavalry Corps to move to the left of the line and attack the enemy's right and rear with his whole command and the Regular Brigade (documented, own report)."
+    },
+    {
+     "report": "OR27-1-R359",
+     "page": "993",
+     "phrase": "At dusk we encamped on the field so dearly won",
+     "says": "Brig. Gen. Kilpatrick: at dusk on 3 July the division encamped on the field where Farnsworth's and Merritt's brigades had fought (documented, own report)."
+    }
+   ],
+   "identification": "The organization table prints the company as the headquarters guard of the Third Cavalry Division. Kilpatrick prints that at 8 a. m. on 3 July he was ordered to move to the left of the line and attack the enemy’s right and rear, that Farnsworth was engaged there by 1 p. m. and that the division encamped on the field at dusk. The guard stands with the division commander; the report names the left of the line, not a point, so the place is read as the Round Top area, as for the 4th New Jersey on the same left (RP-4NJ-EXTLEFT): the gazetteer’s Big Round Top (GZ-010, alias Round Top) with its own uncertainty (692 m). The reading is the builder’s (plausible-procedural).",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-Q20-16",
+   "decision": "DEC-ARRIVALS-RULE2-1"
   }
  ],
  "positions": [
@@ -2256,6 +2482,271 @@
     }
    ],
    "note": "RECONSTRUCTED, not documented. The two companies of the 12th New York that the table prints as the headquarters guard of the Fifth Corps stand with the corps’ headquarters, which on the morning of 2 July was massed near the Rock Creek bridge on the Baltimore pike (Sykes’ words); the place is the derived point a mile east of the bridge with the mile as its uncertainty. The road is the sibling road of the corps (modelled). The hour is an arbitrary pick inside the window between the corps’ arrival (8 a. m.) and its move to the left; the slot is the builder’s. Evidence gap EG-RECON-ROSTER-7."
+  },
+  {
+   "id": "RC-RANDOLPH-1",
+   "units": [
+    "cs-2c-escort-randolph"
+   ],
+   "place": "Randolph’s company (escort of the Second Corps’ headquarters): with Ewell on entering the town, 1 July (named in words)",
+   "t": "1863-07-01T17:00",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-01T14:30",
+    "to": "1863-07-01T23:59"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-Q20-16",
+   "decision": "DEC-RECON-Q20-2",
+   "no_sibling_road": true,
+   "basis": [
+    {
+     "kind": "report_words",
+     "report": "OR27-2-R467",
+     "page": "445",
+     "phrase": "I received a message from the commanding general to attack this hill",
+     "says": "Lieut. Gen. Ewell: on entering the town of Gettysburg on 1 July he received a message from the commanding general to attack Cemetery Hill if he could do so to advantage (documented, own report; the OCR prints the word \"town\" as \"ttiwn\")."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-2-R467",
+     "page": "450",
+     "phrase": "Capt. W. F. Randolph, commanding cavalry escort attached to my headquarters",
+     "says": "Lieut. Gen. Ewell (Second Corps): he owed correct and valuable information on the enemy at this point to Capt. W. F. Randolph, commanding the cavalry escort attached to his headquarters (documented, own report; the OCR prints \"Capt. W. F. Randolph\" as read)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-2-R467",
+     "page": "444",
+     "phrase": "Rodes' division, which I accompanied",
+     "says": "Lieut. Gen. Ewell: on the night of 30 June Rodes' division, which he accompanied, was at Heidlersburg (documented, own report)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. The cavalry escort attached to Ewell’s headquarters (Capt. W. F. Randolph) rides with the corps commander, who accompanied Rodes’ division on 1 July, and stands in the town of Gettysburg where Ewell received the order to attack Cemetery Hill (his words, read as the headquarters’ place). The hour is an arbitrary pick inside the window from the corps’ clock of 14:30 to the end of the day; the slot of each trooper is the builder’s. Evidence gap EG-RECON-Q20-16."
+  },
+  {
+   "id": "RC-XI-HQCAV-1",
+   "units": [
+    "us-11c-hq-1incav-i-k"
+   ],
+   "place": "The 1st Indiana Cavalry, Companies I and K (Eleventh Corps’ headquarters): with Howard’s headquarters near the cemetery, 1 July (named in words)",
+   "t": "1863-07-01T13:30",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-01T12:00",
+    "to": "1863-07-01T20:00"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-Q20-16",
+   "decision": "DEC-RECON-Q20-2",
+   "no_sibling_road": true,
+   "basis": [
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R243",
+     "page": "702",
+     "phrase": "I at once established my headquarters near the cemetery",
+     "says": "Maj. Gen. Howard (Eleventh Corps): on 1 July he at once established his headquarters near the cemetery, on the highest point north of the Baltimore pike (documented, own report)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R243",
+     "page": "701",
+     "phrase": "I pushed on with my staff by the direct road",
+     "says": "Maj. Gen. Howard: as soon as the corps was in motion on 1 July he pushed on with his staff by the direct road from Emmitsburg to Gettysburg (documented, own report)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-3-D0933",
+     "page": "423",
+     "phrase": "My detachment of the First Indiana Cavalry is too small for my need",
+     "says": "Maj. Gen. Howard (Eleventh Corps), 30 June: his detachment of the 1st Indiana Cavalry was with the corps, worn out with scouting and too small for his need (documented, a dispatch of the corps commander; no strength is printed)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. The two companies of the 1st Indiana Cavalry that the table prints under the general headquarters of the Eleventh Corps come with Howard’s staff by the direct road from Emmitsburg (RR-06, reconstructed) and stand at the headquarters near the cemetery from the middle of the day on 1 July (Howard’s words). The hour is an arbitrary pick inside the afternoon window; the slot is the builder’s. Evidence gap EG-RECON-Q20-16."
+  },
+  {
+   "id": "RC-5CHQCAV-1",
+   "units": [
+    "us-5c-hq-17pacav-d-h"
+   ],
+   "place": "The 17th Pennsylvania Cavalry, Companies D and H (Fifth Corps’ headquarters): with the corps massed near the Rock Creek bridge, 2 July (named in words)",
+   "t": "1863-07-02T09:00",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-02T08:00",
+    "to": "1863-07-02T16:00"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-Q20-16",
+   "decision": "DEC-RECON-Q20-2",
+   "basis": [
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R187",
+     "page": "592",
+     "phrase": "massed near the bridge over Rock Creek",
+     "says": "Maj. Gen. Sykes (Fifth Corps): his troops, which took position on the right of the line on the morning of 2 July, were thought too extended and were subsequently massed near the bridge over Rock Creek on the Baltimore and Gettysburg pike (documented, own report; no coordinate)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R187",
+     "page": "592",
+     "phrase": "reaching the field of Gettysburg, via Liberty, Union Mills",
+     "says": "Maj. Gen. Sykes: the corps reached the field of Gettysburg, by Liberty and Union Mills (the OCR prints Hanover as well), about 8 a. m. on 2 July (documented, own report)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. The two companies of the 17th Pennsylvania Cavalry that the table prints under the general headquarters of the Fifth Corps stand with the corps’ headquarters, which on the morning of 2 July was massed near the Rock Creek bridge on the Baltimore pike (Sykes’ words); the place is the derived point a mile east of the bridge with the mile as its uncertainty. The road is the sibling road of the corps (modelled). The hour is an arbitrary pick inside the window between the corps’ arrival and its move to the left; the slot is the builder’s. Evidence gap EG-RECON-Q20-16."
+  },
+  {
+   "id": "RC-AOP-ONEIDA-1",
+   "units": [
+    "us-aop-hq-oneida-cav"
+   ],
+   "place": "The Oneida (New York) Cavalry (guards and orderlies at general headquarters): with the headquarters near Cemetery Hill, 3 July (named in words)",
+   "t": "1863-07-03T08:00",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-03T04:03",
+    "to": "1863-07-03T13:00"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-Q20-16",
+   "decision": "DEC-RECON-Q20-2",
+   "no_sibling_road": true,
+   "basis": [
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R017",
+     "page": "206",
+     "phrase": "a signal station at General Meade's",
+     "says": "Capt. Norton (Chief Signal Officer): on 3 July Captain Castle occupied a signal station at General Meade's headquarters, near Cemetery Hill, and stayed on duty when the enemy's fire drove the others away (documented, own report)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R017",
+     "page": "203",
+     "phrase": "headquarters to a strip of woods on the Taneytown road",
+     "says": "Capt. Norton: on the evening of 2 July the commanding general removed his headquarters to a strip of woods on the Taneytown road (documented, own report; no name for the woods)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. The guards and orderlies of the general headquarters (the Oneida Cavalry, Capt. Mann) come by the Taneytown Road with the headquarters (RR-03, reconstructed) and stand near Cemetery Hill from the morning of 3 July (Norton’s words). The hour is the hour of the headquarters’ own stop; the slot is the builder’s. Evidence gap EG-RECON-Q20-16."
+  },
+  {
+   "id": "RC-AOP-6PA-1",
+   "units": [
+    "us-aop-hq-6pacav-e-i"
+   ],
+   "place": "The 6th Pennsylvania Cavalry, Companies E and I (command of the Provost-Marshal-General): with the general headquarters near Cemetery Hill, 3 July (named in words)",
+   "t": "1863-07-03T08:00",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-03T04:03",
+    "to": "1863-07-03T13:00"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-Q20-16",
+   "decision": "DEC-RECON-Q20-2",
+   "no_sibling_road": true,
+   "basis": [
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R017",
+     "page": "206",
+     "phrase": "a signal station at General Meade's",
+     "says": "Capt. Norton (Chief Signal Officer): on 3 July Captain Castle occupied a signal station at General Meade's headquarters, near Cemetery Hill, and stayed on duty when the enemy's fire drove the others away (documented, own report)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R017",
+     "page": "203",
+     "phrase": "headquarters to a strip of woods on the Taneytown road",
+     "says": "Capt. Norton: on the evening of 2 July the commanding general removed his headquarters to a strip of woods on the Taneytown road (documented, own report; no name for the woods)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. Two companies of the 6th Pennsylvania Cavalry (Capt. Starr) in the command of the provost-marshal-general come by the Taneytown Road with the general headquarters (RR-03, reconstructed) and stand near Cemetery Hill from the morning of 3 July (Norton’s words for the headquarters). The hour is the hour of the headquarters’ own stop; the slot is the builder’s. Evidence gap EG-RECON-Q20-16."
+  },
+  {
+   "id": "RC-AOP-REGDET-1",
+   "units": [
+    "us-aop-hq-regular-cav-det"
+   ],
+   "place": "The detachments of regular cavalry (command of the Provost-Marshal-General): with the general headquarters near Cemetery Hill, 3 July (named in words)",
+   "t": "1863-07-03T08:00",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-03T04:03",
+    "to": "1863-07-03T13:00"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-Q20-16",
+   "decision": "DEC-RECON-Q20-2",
+   "no_sibling_road": true,
+   "basis": [
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R017",
+     "page": "206",
+     "phrase": "a signal station at General Meade's",
+     "says": "Capt. Norton (Chief Signal Officer): on 3 July Captain Castle occupied a signal station at General Meade's headquarters, near Cemetery Hill, and stayed on duty when the enemy's fire drove the others away (documented, own report)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R017",
+     "page": "203",
+     "phrase": "headquarters to a strip of woods on the Taneytown road",
+     "says": "Capt. Norton: on the evening of 2 July the commanding general removed his headquarters to a strip of woods on the Taneytown road (documented, own report; no name for the woods)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. The detachments of regular cavalry in the command of the provost-marshal-general come by the Taneytown Road with the general headquarters (RR-03, reconstructed) and stand near Cemetery Hill from the morning of 3 July (Norton’s words for the headquarters). The hour is the hour of the headquarters’ own stop; the slot is the builder’s. Evidence gap EG-RECON-Q20-16."
+  },
+  {
+   "id": "RC-KILP-HQ-1",
+   "units": [
+    "us-cav-3d-hq-1oh-c"
+   ],
+   "place": "The 1st Ohio Cavalry, Company C (headquarters guard of the Third Cavalry Division): with the division on the left of the line, 3 July (named in words)",
+   "t": "1863-07-03T13:30",
+   "t_basis": "reconstructed",
+   "window": {
+    "from": "1863-07-03T12:00",
+    "to": "1863-07-03T23:59"
+   },
+   "mode": "arrive",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-Q20-16",
+   "decision": "DEC-RECON-Q20-2",
+   "no_sibling_road": true,
+   "basis": [
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R359",
+     "page": "992",
+     "phrase": "to move to the left of our line and attack the enemy's right and rear",
+     "says": "Brig. Gen. Kilpatrick (Third Cavalry Division): at 8 a. m. on 3 July he received orders from the Cavalry Corps to move to the left of the line and attack the enemy's right and rear with his whole command and the Regular Brigade (documented, own report)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R359",
+     "page": "993",
+     "phrase": "At dusk we encamped on the field so dearly won",
+     "says": "Brig. Gen. Kilpatrick: at dusk on 3 July the division encamped on the field where Farnsworth's and Merritt's brigades had fought (documented, own report)."
+    },
+    {
+     "kind": "report_words",
+     "report": "OR27-1-R359",
+     "page": "992",
+     "phrase": "At 11 p. m. I received orders to move to Two Taverns",
+     "says": "Brig. Gen. Kilpatrick: at 11 p. m. on 2 July he received orders to move to Two Taverns, which the division reached at daylight on 3 July (documented, own report)."
+    }
+   ],
+   "note": "RECONSTRUCTED, not documented. The headquarters guard of the Third Cavalry Division (the 1st Ohio, Company C, Capt. Stanford) goes with the division headquarters: Kilpatrick moved to Two Taverns by daylight on 3 July (the road of RR-08, reconstructed) and at 8 a. m. was ordered to the left of the line; Farnsworth was engaged there by 1 p. m. The guard stands in the Round Top area (identification stated on the place). The hour is an arbitrary pick inside the window from the unit’s clock to the end of the day; the slot is the builder’s. Evidence gap EG-RECON-Q20-16."
   }
  ],
  "roads": [
@@ -2329,6 +2820,7 @@
    "kind": "reconstructed",
    "unit": "us-aop-hq",
    "leaves": [
+    "us-aop-hq-oneida-cav",
     "us-aop-hq-provost",
     "us-aop-hq-signal"
    ],
@@ -2339,7 +2831,7 @@
    "decision": "DEC-RECON-ARRIVALS-2",
    "register": "EG-RECON-ARRIVALS-2-05",
    "added_in": "round 17",
-   "why": "Meade broke up his headquarters at Taneytown at 10 p. m. on 1 July and arrived at the field at 1 a. m. on 2 July (Meade, OR27-1-R006 p. 115); the one road of the gazetteer that joins Taneytown and the field is the Taneytown Road. No report prints the road. The road is the headquarters’: the command of the provost-marshal-general and the Signal Corps, which the organization table prints under the general headquarters, march with it (DEC-RECON-ROSTER-3).",
+   "why": "Meade broke up his headquarters at Taneytown at 10 p. m. on 1 July and arrived at the field at 1 a. m. on 2 July (Meade, OR27-1-R006 p. 115); the one road of the gazetteer that joins Taneytown and the field is the Taneytown Road. No report prints the road. The road is the headquarters’: the command of the provost-marshal-general and the Signal Corps, which the organization table prints under the general headquarters, march with it (DEC-RECON-ROSTER-3); so do the guards and orderlies that the table prints under the same heading (the Oneida Cavalry, DEC-RECON-Q20-2).",
    "words": [
     {
      "report": "OR27-1-R006",
@@ -2449,6 +2941,102 @@
      "page": "701",
      "phrase": "on the direct road from Em",
      "says": "Maj. Gen. Howard: the direct road from Emmitsburg to Gettysburg (the OCR hyphenates \"Em- mitsburg\" at the line end; documented, own report)."
+    }
+   ]
+  },
+  {
+   "id": "RR-07",
+   "kind": "reconstructed",
+   "unit": "cs-2c-escort-randolph",
+   "leaves": [
+    "cs-2c-escort-randolph"
+   ],
+   "road": "Carlisle Road",
+   "tier": "inferred",
+   "modelled": true,
+   "label": "RECONSTRUCTED, not documented",
+   "decision": "DEC-RECON-Q20-2",
+   "register": "EG-RECON-Q20-16",
+   "added_in": "round 20",
+   "why": "Ewell prints that Rodes' division, which he accompanied, was at Heidlersburg on the night of 30 June and that on 1 July he turned the head of Rodes' column toward Gettysburg by the Middletown road; the layer reads the road of Rodes' division as the gazetteer's Carlisle Road (AP-39, the same words). The cavalry escort attached to his headquarters rides with him: the road is Rodes' (identification of the escort's road with the corps commander's inferred). No report prints a road for the escort.",
+   "words": [
+    {
+     "report": "OR27-2-R467",
+     "page": "444",
+     "phrase": "Rodes' division, which I accompanied",
+     "says": "Lieut. Gen. Ewell: on the night of 30 June Rodes' division, which he accompanied, was at Heidlersburg (documented, own report)."
+    },
+    {
+     "report": "OR27-2-R467",
+     "page": "444",
+     "phrase": "turned the head of Rodes' column toward that place, by the Middletown-road",
+     "says": "Lieut. Gen. Ewell: on the morning of 1 July he turned the head of Rodes' column toward Gettysburg by the Middletown road (documented, own report; the road the layer names the Carlisle Road for Rodes' division, AP-39)."
+    },
+    {
+     "report": "OR27-2-R467",
+     "page": "450",
+     "phrase": "Capt. W. F. Randolph, commanding cavalry escort attached to my headquarters",
+     "says": "Lieut. Gen. Ewell (Second Corps): he owed correct and valuable information on the enemy at this point to Capt. W. F. Randolph, commanding the cavalry escort attached to his headquarters (documented, own report; the OCR prints \"Capt. W. F. Randolph\" as read)."
+    }
+   ]
+  },
+  {
+   "id": "RR-08",
+   "kind": "reconstructed",
+   "unit": "us-cav-3d-hq-1oh-c",
+   "leaves": [
+    "us-cav-3d-hq-1oh-c"
+   ],
+   "road": "Baltimore Pike",
+   "tier": "inferred",
+   "modelled": true,
+   "label": "RECONSTRUCTED, not documented",
+   "decision": "DEC-RECON-Q20-2",
+   "register": "EG-RECON-Q20-16",
+   "added_in": "round 20",
+   "why": "Kilpatrick prints that at 11 p. m. on 2 July he was ordered to move to Two Taverns, which the division reached at daylight, and that at 8 a. m. on 3 July he was ordered to the left of the line; the road from Two Taverns to Gettysburg is the gazetteer's Baltimore Pike (the same identification as RR-01, inferred). The division's headquarters guard moves with the division commander. No report prints the road for the guard.",
+   "words": [
+    {
+     "report": "OR27-1-R359",
+     "page": "992",
+     "phrase": "At 11 p. m. I received orders to move to Two Taverns",
+     "says": "Brig. Gen. Kilpatrick: at 11 p. m. on 2 July he received orders to move to Two Taverns, which the division reached at daylight on 3 July (documented, own report)."
+    },
+    {
+     "report": "OR27-1-R359",
+     "page": "992",
+     "phrase": "to move to the left of our line and attack the enemy's right and rear",
+     "says": "Brig. Gen. Kilpatrick (Third Cavalry Division): at 8 a. m. on 3 July he received orders from the Cavalry Corps to move to the left of the line and attack the enemy's right and rear with his whole command and the Regular Brigade (documented, own report)."
+    }
+   ]
+  },
+  {
+   "id": "RR-09",
+   "kind": "reconstructed",
+   "unit": "us-11c-hq-1incav-i-k",
+   "leaves": [
+    "us-11c-hq-1incav-i-k"
+   ],
+   "road": "Emmitsburg Road",
+   "tier": "inferred",
+   "modelled": true,
+   "label": "RECONSTRUCTED, not documented",
+   "decision": "DEC-RECON-Q20-2",
+   "register": "EG-RECON-Q20-16",
+   "added_in": "round 20",
+   "why": "Howard prints that on 1 July, as soon as the corps was in motion, he pushed on with his staff by the direct road from Emmitsburg to Gettysburg; the one road of the gazetteer that joins Emmitsburg and Gettysburg directly is the Emmitsburg Road (identification inferred, as for RR-06). The two companies of the 1st Indiana Cavalry that the table prints under the same general headquarters go with the staff; Howard prints that he had a detachment of that regiment with the corps. No report prints a road for the companies.",
+   "words": [
+    {
+     "report": "OR27-1-R243",
+     "page": "701",
+     "phrase": "I pushed on with my staff by the direct road",
+     "says": "Maj. Gen. Howard: as soon as the corps was in motion on 1 July he pushed on with his staff by the direct road from Emmitsburg to Gettysburg (documented, own report)."
+    },
+    {
+     "report": "OR27-3-D0933",
+     "page": "423",
+     "phrase": "My detachment of the First Indiana Cavalry is too small for my need",
+     "says": "Maj. Gen. Howard (Eleventh Corps), 30 June: his detachment of the 1st Indiana Cavalry was with the corps, worn out with scouting and too small for his need (documented, a dispatch of the corps commander; no strength is printed)."
     }
    ]
   }
@@ -2874,6 +3462,143 @@
      "register": "EG-RECON-ARRIVALS-2-04"
     }
    ]
+  }
+ ],
+ "strengths": [
+  {
+   "unit": "us-aop-hq-oneida-cav",
+   "min": 49,
+   "max": 57,
+   "method": "return_row",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-Q20-17",
+   "decision": "DEC-RECON-Q20-2",
+   "sources": [
+    "KIT-OOB-RECON"
+   ],
+   "words": [
+    {
+     "report": "OR27-1-R008",
+     "page": "151",
+     "phrase": "Guards and orderlies (Ingalls)",
+     "says": "Abstract from returns of the Army of the Potomac, 30 June: the row \"Guards and orderlies (Ingalls)\" of the block of that date (the text layer detaches the figures from the rows; read from the scan, pdf page 175): 2 officers and 47 men present for duty, 57 present in all."
+    }
+   ],
+   "caps": [],
+   "inputs": {
+    "row": {
+     "officers": 2,
+     "men": 47,
+     "present_for_duty": 49,
+     "aggregate_present": 57,
+     "as_of": "1863-06-30",
+     "scan": {
+      "pdf_page": 175,
+      "dpi": 500,
+      "volume": "OR27 part 1"
+     },
+     "row_label": "Guards and orderlies (Ingalls)"
+    },
+    "units_counted": 1,
+    "rule": "the row of the abstract that bears the heading the table prints for the unit; present for duty (officers and men) to present in all"
+   },
+   "basis": "RECONSTRUCTED, not documented: the unit’s row of the Abstract from returns of the Army of the Potomac, 30 June 1863 (OR27-1-R008, p. 151, read from the scan): the row \"Guards and orderlies (Ingalls)\" prints 2 officers and 47 men present for duty and 57 present in all; the organization table prints the Oneida Cavalry (Capt. Mann) as the only unit under the heading \"Guards and orderlies\", so the row is read as the company’s (the identification of the row with the unit is INFERRED, not documented, and is why the figure is a reconstruction and not a table figure). Range 49 (present for duty) to 57 (present in all); the layer draws the top of the range, as for every range, so it draws the men present in all, which counts men detached and on extra duty and is an upper reading of the men in the fight. Evidence gap EG-RECON-Q20-17."
+  },
+  {
+   "unit": "us-aop-hq-6pacav-e-i",
+   "min": 98,
+   "max": 114,
+   "method": "return_row_times_companies",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-Q20-17",
+   "decision": "DEC-RECON-Q20-2",
+   "sources": [
+    "KIT-OOB-RECON"
+   ],
+   "words": [
+    {
+     "report": "OR27-1-R008",
+     "page": "151",
+     "phrase": "Guards and orderlies (Ingalls)",
+     "says": "Abstract from returns of the Army of the Potomac, 30 June: the row \"Guards and orderlies (Ingalls)\" of the block of that date (the text layer detaches the figures from the rows; read from the scan, pdf page 175): 2 officers and 47 men present for duty, 57 present in all."
+    }
+   ],
+   "caps": [
+    {
+     "cap": "provost_guard_total",
+     "value": 1787,
+     "from": "OR27-1-R008 p. 151, the row \"Provost-guard (Patrick)\", 30 June, present in all"
+    }
+   ],
+   "inputs": {
+    "peer": "us-aop-hq-oneida-cav",
+    "per_company_min": 49,
+    "per_company_max": 57,
+    "units_counted": 2,
+    "units_counted_from": "Companies E and I (two companies, as the table prints)",
+    "row": {
+     "officers": 2,
+     "men": 47,
+     "present_for_duty": 49,
+     "aggregate_present": 57,
+     "as_of": "1863-06-30",
+     "scan": {
+      "pdf_page": 175,
+      "dpi": 500,
+      "volume": "OR27 part 1"
+     },
+     "row_label": "Guards and orderlies (Ingalls)"
+    }
+   },
+   "basis": "RECONSTRUCTED, not documented: no report or return held prints a strength for this unit. The one held return of a headquarters guard company of cavalry is the row of the Oneida Cavalry (2 officers and 47 men present for duty, 57 present in all, OR27-1-R008 p. 151, read from the scan); the unit is two companies (the table prints Companies E and I), so its range is twice the row: 98 to 114. The command of the provost-marshal-general that it belongs to is returned as 1,787 present in all, which the range stays far below. Range 98 to 114; the layer draws the top of the range, as for every range. Evidence gap EG-RECON-Q20-17."
+  },
+  {
+   "unit": "us-aop-hq-regular-cav-det",
+   "min": 4,
+   "max": 228,
+   "method": "return_row_times_detachments",
+   "tier": "plausible-procedural",
+   "register": "EG-RECON-Q20-17",
+   "decision": "DEC-RECON-Q20-2",
+   "sources": [
+    "KIT-OOB-RECON"
+   ],
+   "words": [
+    {
+     "report": "OR27-1-R008",
+     "page": "151",
+     "phrase": "Guards and orderlies (Ingalls)",
+     "says": "Abstract from returns of the Army of the Potomac, 30 June: the row \"Guards and orderlies (Ingalls)\" of the block of that date (the text layer detaches the figures from the rows; read from the scan, pdf page 175): 2 officers and 47 men present for duty, 57 present in all."
+    }
+   ],
+   "caps": [
+    {
+     "cap": "provost_guard_total",
+     "value": 1787,
+     "from": "OR27-1-R008 p. 151, the row \"Provost-guard (Patrick)\", 30 June, present in all"
+    }
+   ],
+   "inputs": {
+    "peer": "us-aop-hq-oneida-cav",
+    "per_unit_floor": 1,
+    "per_unit_max": 57,
+    "units_counted": 4,
+    "units_counted_from": "detachments from four regiments (the 1st, 2d, 5th and 6th, as the table prints)",
+    "row": {
+     "officers": 2,
+     "men": 47,
+     "present_for_duty": 49,
+     "aggregate_present": 57,
+     "as_of": "1863-06-30",
+     "scan": {
+      "pdf_page": 175,
+      "dpi": 500,
+      "volume": "OR27 part 1"
+     },
+     "row_label": "Guards and orderlies (Ingalls)"
+    }
+   },
+   "basis": "RECONSTRUCTED, not documented: no report or return held prints a strength for this unit. The table prints detachments of regular cavalry from four regiments; a detachment is not a company and no held text gives its size. The floor is one man for each regiment named (4), a lower bound that no text raises; the ceiling is the whole present-in-all figure of the one held company return (57, the Oneida Cavalry, OR27-1-R008 p. 151, read from the scan) for each of the four, on the builder’s assumption (plausible-procedural) that a detachment of a regiment is not larger than that company. The command of the provost-marshal-general that it belongs to is returned as 1,787 present in all, which the range stays below. Range 4 to 228; the layer draws the top of the range, as for every range. Evidence gap EG-RECON-Q20-17."
   }
  ],
  "approach": [
@@ -3326,6 +4051,71 @@
     "POS-C-0009"
    ],
    "note": "us-5c-hq-12ny-d-e has no road of approach on its line of command. Every documented formation of us-5c (2) names Hanover Road; no report on the line of command names another road, one the repository cannot place, or one outside the loaded ground. The road is MODELLED from the siblings, not printed for this unit, and the unit stands at reconstructed places (EG-RECON-ROSTER-7).",
+   "procedural": {
+    "generator": "docs/battle-theatre/app/data/sibling-approach.json: the sibling rule (DEC-015, DEC-015: sibling-rule.mjs), written by the builder the file names (built_by)",
+    "seed": "no random draw: the rule is deterministic (the road every documented sibling formation names)",
+    "distribution": "a single named road (Hanover Road) taken from 2 documented sibling record(s); no distribution",
+    "documented_context": "the sibling records of this approach (each names its own report, page and claim in its own entry): 20th ME (Vincent (mw)/Rice): Hanover Road; 2nd Div Ayres: Hanover Road",
+    "substitute": "the road is MODELLED, not documented for the unit (register EG-0070)",
+    "recorded_by": "DEC-RECON-Q02Q19-1"
+   }
+  },
+  {
+   "id": "AP-66",
+   "kind": "sibling",
+   "unit": "us-5c-hq-17pacav-d-h",
+   "formation": "us-5c",
+   "road": "Hanover Road",
+   "modelled": true,
+   "tier": "plausible-procedural",
+   "decision": "DEC-015",
+   "register": "EG-0070",
+   "added_in": "round 17",
+   "siblings": [
+    {
+     "ap": "AP-04",
+     "unit": "us-5c-1d-vincent-20me",
+     "unit_name": "20th ME (Vincent (mw)/Rice)",
+     "road": "Hanover Road",
+     "tier": "inferred",
+     "source": "ledger_row",
+     "row": "us-5c",
+     "cell": "night_positions",
+     "phrase": "Jul 1 night: night march from Hanover (20th Maine)",
+     "phrase_in": "ledger_cell"
+    },
+    {
+     "ap": "AP-11",
+     "unit": "us-5c-2d",
+     "unit_name": "2nd Div Ayres",
+     "road": "Hanover Road",
+     "tier": "inferred",
+     "source": "claim",
+     "claim": "POS-C-0105",
+     "claims": [
+      "POS-C-0105"
+     ],
+     "report": "OR27-1-R203",
+     "page": "634",
+     "ledger": "C",
+     "claim_tier": "documented",
+     "phrase": "Gettysburg and Hanover road",
+     "phrase_in": "quote",
+     "identification": "printed as the Gettysburg and Hanover road; the gazetteer road is Hanover Road (the ledger references GZ-043)"
+    }
+   ],
+   "claims": [
+    "POS-C-0105"
+   ],
+   "leaves": [
+    "us-5c-hq-17pacav-d-h"
+   ],
+   "reviewed": [
+    "POS-C-0002",
+    "POS-C-0007",
+    "POS-C-0009"
+   ],
+   "note": "us-5c-hq-17pacav-d-h has no road of approach on its line of command. Every documented formation of us-5c (2) names Hanover Road; no report on the line of command names another road, one the repository cannot place, or one outside the loaded ground. The road is MODELLED from the siblings, not printed for this unit, and the unit stands at reconstructed places (EG-RECON-Q20-16).",
    "procedural": {
     "generator": "docs/battle-theatre/app/data/sibling-approach.json: the sibling rule (DEC-015, DEC-015: sibling-rule.mjs), written by the builder the file names (built_by)",
     "seed": "no random draw: the rule is deterministic (the road every documented sibling formation names)",
