@@ -89,6 +89,35 @@ def _key_rank(key):
 _EVIDENCE = {}
 
 
+LEAD_CLASSES_OWN = ('forum', 'auction', 'memory', 'unsourced_web_page', 'wikipedia', 'blog')     # the lead classes of kit/evidence/sources.json (`lead_classes_never_documented`): a volume of these classes is never named as a source of a figure
+_SOURCE_RECORDS = {}
+
+
+def load_source_records(directory=EVIDENCE_DIR):
+    """{source id: record} of the `type: source` lines that the evidence files declare for the volumes their figures cite (DEC-RECON-Q02Q19-4): kit/evidence/sources.json lists the report volumes and the state volumes,
+    the evidence files declare the regimental histories, participant accounts and later histories that a single line cites (title, class, url). A figure that cites one of these names that volume as its source."""
+    if directory in _SOURCE_RECORDS:
+        return _SOURCE_RECORDS[directory]
+    out = {}
+    for p in sorted(glob.glob(os.path.join(directory, '*.jsonl'))):
+        try:
+            with open(p, encoding='utf-8') as f:
+                for line in f:
+                    line = line.strip()
+                    if not line.startswith('{"type":"source"') and not line.startswith('{"type": "source"'):
+                        continue
+                    try:
+                        d = json.loads(line)
+                    except ValueError:
+                        continue
+                    if d.get('type') == 'source' and d.get('id'):
+                        out[d['id']] = d
+        except OSError:
+            continue
+    _SOURCE_RECORDS[directory] = out
+    return out
+
+
 def load_evidence(directory=EVIDENCE_DIR):
     """{evidence id: {text_figure, quote}} of the evidence lines (read only; this module never writes them): the printed hedge of a figure is in text_figure."""
     if directory in _EVIDENCE:
@@ -216,10 +245,11 @@ def _alternatives(tu, cands=None):
 
 def _cites(figs, sources):
     srcs, cites, ev = [], [], set()
+    own = load_source_records()
     for f in figs:
         c = f.get('cite') or {}
         sid = c.get('source_id')
-        if sid and sid not in srcs and (sources is None or sid in sources):
+        if sid and sid not in srcs and (sources is None or sid in sources or (sid in own and own[sid].get('class') not in LEAD_CLASSES_OWN)):
             srcs.append(sid)                                   # the volume; the reports and pages are in `cites`: a report id in `sources` would tie other basis keys of the same report to this figure (Q01.3 pick_ranges)
         cites.append({k: c[k] for k in ('report_id', 'printed_page') if c.get(k) is not None} | {'evidence_id': (f.get('evidence_ids') or [None])[0]})
         ev.update(f.get('evidence_ids') or [])
@@ -394,8 +424,8 @@ def source_registry(units, sources_doc):
             elif rec and rec.get('status') in ('adopted', 'bound_only'):
                 for s in rec['sources']:
                     if s not in out:
-                        d = srcs.get(s)
-                        out[s] = {'label': (d or {}).get('title') or 'report %s (Official Records or a state volume, see kit/evidence)' % s, 'cite': (d or {}).get('cite') or 'report %s' % s, 'weak': bool((d or {}).get('lead', False))}
+                        d = srcs.get(s) or load_source_records().get(s)
+                        out[s] = {'label': (d or {}).get('title') or 'report %s (Official Records or a state volume, see kit/evidence)' % s, 'cite': (d or {}).get('cite') or (d or {}).get('title') or 'report %s' % s, 'weak': bool((d or {}).get('lead', False))}
     return out
 
 

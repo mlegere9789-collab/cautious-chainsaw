@@ -250,7 +250,16 @@
     0.9,
     1.2,
     0.6
-   ]
+   ],
+   "procedural": {
+    "generator": "docs/battle-theatre/app/data/audio3d/commands.json: the phrase PH-FIRE-BY-SQUAD is voiced by commandPhrase in src/audio3d/synth-voice.mjs from this record's words and gaps (seconds between words), base pitch 135 + 18 x (variant mod 3) Hz (src/audio3d/bank.mjs)",
+    "seed": "deterministic: the breath noise of each word comes from a seeded integer generator (src/audio3d/rng.mjs makeRng, its own header: the same events sound identical on a replay); the seed is the event seed, not a per-run draw",
+    "distribution": "none applies to the words and gaps: fixed lists in this record (gaps [0.5, 0.9, 1.2, 0.6]); the three pitch variants are fixed values",
+    "documented_context": "the words squad, ready, aim, fire, load are printed in the drill manual item HAR-S29 (file _doc: every word is printed in a drill manual item); the 1863 voice, accent and cadence are not recorded (file _doc)",
+    "substitute": "a synthesised parade-ground shout with authored gaps stands in for the unrecorded voice; it is never a recording and never the quotation of a person (file _doc)",
+    "recorded_by": "DEC-RECON-Q02Q19-4"
+   },
+   "register": "EG-RECON-Q02Q19-4"
   },
   {
    "id": "PH-FIRE-BY-COMPANY",
@@ -269,7 +278,16 @@
     0.9,
     1.2,
     0.6
-   ]
+   ],
+   "procedural": {
+    "generator": "docs/battle-theatre/app/data/audio3d/commands.json: the phrase PH-FIRE-BY-COMPANY is voiced by commandPhrase in src/audio3d/synth-voice.mjs from this record's words and gaps (seconds between words), base pitch 135 + 18 x (variant mod 3) Hz (src/audio3d/bank.mjs)",
+    "seed": "deterministic: the breath noise of each word comes from a seeded integer generator (src/audio3d/rng.mjs makeRng, its own header: the same events sound identical on a replay); the seed is the event seed, not a per-run draw",
+    "distribution": "none applies to the words and gaps: fixed lists in this record (gaps [0.5, 0.9, 1.2, 0.6]); the three pitch variants are fixed values",
+    "documented_context": "the words company, ready, aim, fire, load are printed in the drill manual item HAR-C03 (file _doc: every word is printed in a drill manual item); the 1863 voice, accent and cadence are not recorded (file _doc)",
+    "substitute": "a synthesised parade-ground shout with authored gaps stands in for the unrecorded voice; it is never a recording and never the quotation of a person (file _doc)",
+    "recorded_by": "DEC-RECON-Q02Q19-4"
+   },
+   "register": "EG-RECON-Q02Q19-4"
   },
   {
    "id": "PH-COMMENCE-FIRING",
@@ -283,7 +301,16 @@
    ],
    "gaps": [
     0.15
-   ]
+   ],
+   "procedural": {
+    "generator": "docs/battle-theatre/app/data/audio3d/commands.json: the phrase PH-COMMENCE-FIRING is voiced by commandPhrase in src/audio3d/synth-voice.mjs from this record's words and gaps (seconds between words), base pitch 135 + 18 x (variant mod 3) Hz (src/audio3d/bank.mjs)",
+    "seed": "deterministic: the breath noise of each word comes from a seeded integer generator (src/audio3d/rng.mjs makeRng, its own header: the same events sound identical on a replay); the seed is the event seed, not a per-run draw",
+    "distribution": "none applies to the words and gaps: fixed lists in this record (gaps [0.15]); the three pitch variants are fixed values",
+    "documented_context": "the words commence, firing are printed in the drill manual item HAR-C03, HAR-S31 (file _doc: every word is printed in a drill manual item); the 1863 voice, accent and cadence are not recorded (file _doc)",
+    "substitute": "a synthesised parade-ground shout with authored gaps stands in for the unrecorded voice; it is never a recording and never the quotation of a person (file _doc)",
+    "recorded_by": "DEC-RECON-Q02Q19-4"
+   },
+   "register": "EG-RECON-Q02Q19-4"
   },
   {
    "id": "PH-CEASE-FIRING",
@@ -297,7 +324,16 @@
    ],
    "gaps": [
     0.15
-   ]
+   ],
+   "procedural": {
+    "generator": "docs/battle-theatre/app/data/audio3d/commands.json: the phrase PH-CEASE-FIRING is voiced by commandPhrase in src/audio3d/synth-voice.mjs from this record's words and gaps (seconds between words), base pitch 135 + 18 x (variant mod 3) Hz (src/audio3d/bank.mjs)",
+    "seed": "deterministic: the breath noise of each word comes from a seeded integer generator (src/audio3d/rng.mjs makeRng, its own header: the same events sound identical on a replay); the seed is the event seed, not a per-run draw",
+    "distribution": "none applies to the words and gaps: fixed lists in this record (gaps [0.15]); the three pitch variants are fixed values",
+    "documented_context": "the words cease, firing are printed in the drill manual item HAR-S29, ART-FA-17 (file _doc: every word is printed in a drill manual item); the 1863 voice, accent and cadence are not recorded (file _doc)",
+    "substitute": "a synthesised parade-ground shout with authored gaps stands in for the unrecorded voice; it is never a recording and never the quotation of a person (file _doc)",
+    "recorded_by": "DEC-RECON-Q02Q19-4"
+   },
+   "register": "EG-RECON-Q02Q19-4"
   },
   {
    "id": "PH-BAYONET",
@@ -310,7 +346,16 @@
    ],
    "gaps": [
     0.15
-   ]
+   ],
+   "procedural": {
+    "generator": "docs/battle-theatre/app/data/audio3d/commands.json: the phrase PH-BAYONET is voiced by commandPhrase in src/audio3d/synth-voice.mjs from this record's words and gaps (seconds between words), base pitch 135 + 18 x (variant mod 3) Hz (src/audio3d/bank.mjs)",
+    "seed": "deterministic: the breath noise of each word comes from a seeded integer generator (src/audio3d/rng.mjs makeRng, its own header: the same events sound identical on a replay); the seed is the event seed, not a per-run draw",
+    "distribution": "none applies to the words and gaps: fixed lists in this record (gaps [0.15]); the three pitch variants are fixed values",
+    "documented_context": "the words fix, bayonet are printed in the drill manual item HAR-S20 (file _doc: every word is printed in a drill manual item); the 1863 voice, accent and cadence are not recorded (file _doc)",
+    "substitute": "a synthesised parade-ground shout with authored gaps stands in for the unrecorded voice; it is never a recording and never the quotation of a person (file _doc)",
+    "recorded_by": "DEC-RECON-Q02Q19-4"
+   },
+   "register": "EG-RECON-Q02Q19-4"
   },
   {
    "id": "PH-CHARGE-BAYONET",
@@ -323,7 +368,16 @@
    ],
    "gaps": [
     0.15
-   ]
+   ],
+   "procedural": {
+    "generator": "docs/battle-theatre/app/data/audio3d/commands.json: the phrase PH-CHARGE-BAYONET is voiced by commandPhrase in src/audio3d/synth-voice.mjs from this record's words and gaps (seconds between words), base pitch 135 + 18 x (variant mod 3) Hz (src/audio3d/bank.mjs)",
+    "seed": "deterministic: the breath noise of each word comes from a seeded integer generator (src/audio3d/rng.mjs makeRng, its own header: the same events sound identical on a replay); the seed is the event seed, not a per-run draw",
+    "distribution": "none applies to the words and gaps: fixed lists in this record (gaps [0.15]); the three pitch variants are fixed values",
+    "documented_context": "the words charge, bayonet are printed in the drill manual item HAR-S21 (file _doc: every word is printed in a drill manual item); the 1863 voice, accent and cadence are not recorded (file _doc)",
+    "substitute": "a synthesised parade-ground shout with authored gaps stands in for the unrecorded voice; it is never a recording and never the quotation of a person (file _doc)",
+    "recorded_by": "DEC-RECON-Q02Q19-4"
+   },
+   "register": "EG-RECON-Q02Q19-4"
   },
   {
    "id": "PH-ART-LOAD",
@@ -333,7 +387,16 @@
    "items": [
     "ART-FA-12"
    ],
-   "gaps": []
+   "gaps": [],
+   "procedural": {
+    "generator": "docs/battle-theatre/app/data/audio3d/commands.json: the phrase PH-ART-LOAD is voiced by commandPhrase in src/audio3d/synth-voice.mjs from this record's words and gaps (seconds between words), base pitch 135 + 18 x (variant mod 3) Hz (src/audio3d/bank.mjs)",
+    "seed": "deterministic: the breath noise of each word comes from a seeded integer generator (src/audio3d/rng.mjs makeRng, its own header: the same events sound identical on a replay); the seed is the event seed, not a per-run draw",
+    "distribution": "none applies to the words and gaps: fixed lists in this record (gaps []); the three pitch variants are fixed values",
+    "documented_context": "the words load are printed in the drill manual item ART-FA-12 (file _doc: every word is printed in a drill manual item); the 1863 voice, accent and cadence are not recorded (file _doc)",
+    "substitute": "a synthesised parade-ground shout with authored gaps stands in for the unrecorded voice; it is never a recording and never the quotation of a person (file _doc)",
+    "recorded_by": "DEC-RECON-Q02Q19-4"
+   },
+   "register": "EG-RECON-Q02Q19-4"
   },
   {
    "id": "PH-ART-READY-FIRE",
@@ -346,7 +409,16 @@
    ],
    "gaps": [
     0.8
-   ]
+   ],
+   "procedural": {
+    "generator": "docs/battle-theatre/app/data/audio3d/commands.json: the phrase PH-ART-READY-FIRE is voiced by commandPhrase in src/audio3d/synth-voice.mjs from this record's words and gaps (seconds between words), base pitch 135 + 18 x (variant mod 3) Hz (src/audio3d/bank.mjs)",
+    "seed": "deterministic: the breath noise of each word comes from a seeded integer generator (src/audio3d/rng.mjs makeRng, its own header: the same events sound identical on a replay); the seed is the event seed, not a per-run draw",
+    "distribution": "none applies to the words and gaps: fixed lists in this record (gaps [0.8]); the three pitch variants are fixed values",
+    "documented_context": "the words ready, fire are printed in the drill manual item ART-FA-13 (file _doc: every word is printed in a drill manual item); the 1863 voice, accent and cadence are not recorded (file _doc)",
+    "substitute": "a synthesised parade-ground shout with authored gaps stands in for the unrecorded voice; it is never a recording and never the quotation of a person (file _doc)",
+    "recorded_by": "DEC-RECON-Q02Q19-4"
+   },
+   "register": "EG-RECON-Q02Q19-4"
   }
  ]
 }

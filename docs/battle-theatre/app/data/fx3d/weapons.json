@@ -30,7 +30,11 @@
     "grains": 60,
     "kg": 0.0038879346,
     "tier": "documented",
-    "basis": "Gibbon 1860: charge of the new rifled musket is sixty grains of musket powder (drill/drill_infantry.json INF-AMMO-06); the M1855 and M1861 are the arms that manual names; other arms of the same family follow"
+    "basis": "Gibbon 1860: charge of the new rifled musket is sixty grains of musket powder (drill/drill_infantry.json INF-AMMO-06); the M1855 and M1861 are the arms that manual names; other arms of the same family follow",
+    "sources": [
+     "GIBBON-1860"
+    ],
+    "sources_basis": "the printed work that this record's own basis names"
    },
    "rate_per_min": [
     2,
@@ -49,7 +53,16 @@
     "grains": 60,
     "kg": 0.0038879346,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -65,7 +78,11 @@
     "grains": 60,
     "kg": 0.0038879346,
     "tier": "documented",
-    "basis": "Gibbon 1860: charge of the new rifled musket is sixty grains of musket powder (drill/drill_infantry.json INF-AMMO-06); the M1855 and M1861 are the arms that manual names; other arms of the same family follow"
+    "basis": "Gibbon 1860: charge of the new rifled musket is sixty grains of musket powder (drill/drill_infantry.json INF-AMMO-06); the M1855 and M1861 are the arms that manual names; other arms of the same family follow",
+    "sources": [
+     "GIBBON-1860"
+    ],
+    "sources_basis": "the printed work that this record's own basis names"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -81,7 +98,11 @@
     "grains": 60,
     "kg": 0.0038879346,
     "tier": "documented",
-    "basis": "Gibbon 1860: charge of the new rifled musket is sixty grains of musket powder (drill/drill_infantry.json INF-AMMO-06); the M1855 and M1861 are the arms that manual names; other arms of the same family follow"
+    "basis": "Gibbon 1860: charge of the new rifled musket is sixty grains of musket powder (drill/drill_infantry.json INF-AMMO-06); the M1855 and M1861 are the arms that manual names; other arms of the same family follow",
+    "sources": [
+     "GIBBON-1860"
+    ],
+    "sources_basis": "the printed work that this record's own basis names"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -97,7 +118,16 @@
     "grains": 60,
     "kg": 0.0038879346,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -113,7 +143,16 @@
     "grains": 59.4,
     "kg": 0.00384905525,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.577 in)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.577 in)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.577 in)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -129,7 +168,16 @@
     "grains": 60,
     "kg": 0.0038879346,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -145,7 +193,16 @@
     "grains": 52,
     "kg": 0.00336954332,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.54 in)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.54 in)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.54 in)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -161,7 +218,16 @@
     "grains": 60,
     "kg": 0.0038879346,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -177,7 +243,16 @@
     "grains": 60,
     "kg": 0.0038879346,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -193,7 +268,16 @@
     "grains": 36.3,
     "kg": 0.00235220043,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.451 in)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.451 in)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.451 in)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -209,7 +293,16 @@
     "grains": 34.8,
     "kg": 0.00225500207,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.442 in)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.442 in)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.442 in)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -225,7 +318,16 @@
     "grains": 60,
     "kg": 0.0038879346,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -241,7 +343,16 @@
     "grains": 60,
     "kg": 0.0038879346,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -257,7 +368,16 @@
     "grains": 60,
     "kg": 0.0038879346,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": true,
@@ -273,7 +393,16 @@
     "grains": 60,
     "kg": 0.0038879346,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": true,
@@ -289,7 +418,16 @@
     "grains": 60,
     "kg": 0.0038879346,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": true,
@@ -305,7 +443,16 @@
     "grains": 84.9,
     "kg": 0.00550142746,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.69 in)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.69 in)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.69 in)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -321,7 +468,16 @@
     "grains": 60,
     "kg": 0.0038879346,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -337,7 +493,16 @@
     "grains": 60,
     "kg": 0.0038879346,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": true,
@@ -353,7 +518,16 @@
     "grains": 48.2,
     "kg": 0.00312330746,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.52 in)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.52 in)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.52 in)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": [
     8,
@@ -372,7 +546,16 @@
     "grains": 60,
     "kg": 0.0038879346,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -388,7 +571,16 @@
     "grains": 60,
     "kg": 0.0038879346,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": true,
@@ -404,7 +596,16 @@
     "grains": 52,
     "kg": 0.00336954332,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.54 in)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.54 in)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.54 in)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -420,7 +621,16 @@
     "grains": 48.2,
     "kg": 0.00312330746,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.52 in)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.52 in)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.52 in)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -436,7 +646,16 @@
     "grains": 44.6,
     "kg": 0.00289003139,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.5 in)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.5 in)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.5 in)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -452,7 +671,16 @@
     "grains": 52,
     "kg": 0.00336954332,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.54 in)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.54 in)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.54 in)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -468,7 +696,16 @@
     "grains": 48.2,
     "kg": 0.00312330746,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.52 in)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.52 in)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.52 in)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -484,7 +721,16 @@
     "grains": 60,
     "kg": 0.0038879346,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -500,7 +746,16 @@
     "grains": 60,
     "kg": 0.0038879346,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -516,7 +771,16 @@
     "grains": 34.5,
     "kg": 0.00223556239,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.44 in)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.44 in)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.44 in)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -532,7 +796,16 @@
     "grains": 34.5,
     "kg": 0.00223556239,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.44 in)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.44 in)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.44 in)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -548,7 +821,16 @@
     "grains": 60,
     "kg": 0.0038879346,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -564,7 +846,16 @@
     "grains": 60,
     "kg": 0.0038879346,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": true,
@@ -580,7 +871,16 @@
     "grains": 60,
     "kg": 0.0038879346,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -596,7 +896,16 @@
     "grains": 60,
     "kg": 0.0038879346,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -612,7 +921,16 @@
     "grains": 60,
     "kg": 0.0038879346,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": false,
@@ -628,7 +946,16 @@
     "grains": 60,
     "kg": 0.0038879346,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": true,
@@ -644,7 +971,16 @@
     "grains": 60,
     "kg": 0.0038879346,
     "tier": "plausible-procedural",
-    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)"
+    "basis": "no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: grains = 60 x (caliber / 0.58)^2 rounded to 0.1 (bore-area scaling of the documented 60 grains of the rifled musket, Gibbon 1860, drill/drill_infantry.json INF-AMMO-06)",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: no charge for this arm in the repository (open gap FX-G10): scaled from the documented 60 grains at .58 by bore area (0.58 in, caliber not in kit data, taken as .58)",
+     "substitute": "the scaled charge stands in for a charge no held manual prints for this arm; it stays plausible-procedural (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "rate_per_min": null,
    "placeholder": true,
@@ -660,14 +996,22 @@
     "lb": 1.25,
     "kg": 0.566990463,
     "tier": "documented",
-    "basis": "Instruction for Field Artillery 1863 service charge (drill/ordnance_tables.json ORD-CHG-FA); the kit table agrees"
+    "basis": "Instruction for Field Artillery 1863 service charge (drill/ordnance_tables.json ORD-CHG-FA); the kit table agrees",
+    "sources": [
+     "FIELDART-1863"
+    ],
+    "sources_basis": "the printed work that this record's own basis names"
    },
    "charge_by_proj": {
     "case": {
      "lb": 1,
      "kg": 0.45359237,
      "tier": "documented",
-     "basis": "Gibbon 1860 ORD-RNG-GB-6: spherical case 1.0 lb"
+     "basis": "Gibbon 1860 ORD-RNG-GB-6: spherical case 1.0 lb",
+     "sources": [
+      "GIBBON-1860"
+     ],
+     "sources_basis": "the printed work that this record's own basis names"
     }
    },
    "rifled": false,
@@ -685,7 +1029,11 @@
     "lb": 2.5,
     "kg": 1.13398093,
     "tier": "documented",
-    "basis": "Instruction for Field Artillery 1863 service charge (drill/ordnance_tables.json ORD-CHG-FA); the kit table agrees"
+    "basis": "Instruction for Field Artillery 1863 service charge (drill/ordnance_tables.json ORD-CHG-FA); the kit table agrees",
+    "sources": [
+     "FIELDART-1863"
+    ],
+    "sources_basis": "the printed work that this record's own basis names"
    },
    "charge_by_proj": {
     "shell": {
@@ -710,14 +1058,22 @@
     "lb": 1,
     "kg": 0.45359237,
     "tier": "documented",
-    "basis": "Instruction for Field Artillery 1863 service charge (drill/ordnance_tables.json ORD-CHG-FA); the kit table agrees"
+    "basis": "Instruction for Field Artillery 1863 service charge (drill/ordnance_tables.json ORD-CHG-FA); the kit table agrees",
+    "sources": [
+     "FIELDART-1863"
+    ],
+    "sources_basis": "the printed work that this record's own basis names"
    },
    "charge_by_proj": {
     "case": {
      "lb": 0.75,
      "kg": 0.340194278,
      "tier": "documented",
-     "basis": "Gibbon 1860 ORD-RNG-GB-12HOW: spherical case 0.75 lb"
+     "basis": "Gibbon 1860 ORD-RNG-GB-12HOW: spherical case 0.75 lb",
+     "sources": [
+      "GIBBON-1860"
+     ],
+     "sources_basis": "the printed work that this record's own basis names"
     }
    },
    "rifled": false,
@@ -753,7 +1109,11 @@
     "lb": 2,
     "kg": 0.90718474,
     "tier": "documented",
-    "basis": "Instruction for Field Artillery 1863 service charge (drill/ordnance_tables.json ORD-CHG-FA); the kit table agrees"
+    "basis": "Instruction for Field Artillery 1863 service charge (drill/ordnance_tables.json ORD-CHG-FA); the kit table agrees",
+    "sources": [
+     "FIELDART-1863"
+    ],
+    "sources_basis": "the printed work that this record's own basis names"
    },
    "charge_by_proj": {},
    "rifled": false,
@@ -771,7 +1131,11 @@
     "lb": 1,
     "kg": 0.45359237,
     "tier": "documented",
-    "basis": "Instruction for Field Artillery (War Dept. adoption 1863-03-03; New York 1864), printed p. 7 note: charge of the 10-pounder Parrott and 3-inch gun one pound, of the 20-pounder Parrott two pounds (OCR of archive.org instructionforf03deptgoog; page by OCR running head; the 3-inch ordnance gun named p. 6 note); the kit table agrees"
+    "basis": "Instruction for Field Artillery (War Dept. adoption 1863-03-03; New York 1864), printed p. 7 note: charge of the 10-pounder Parrott and 3-inch gun one pound, of the 20-pounder Parrott two pounds (OCR of archive.org instructionforf03deptgoog; page by OCR running head; the 3-inch ordnance gun named p. 6 note); the kit table agrees",
+    "sources": [
+     "FIELDART-1863"
+    ],
+    "sources_basis": "the printed work that this record's own basis names"
    },
    "charge_by_proj": {},
    "rifled": true,
@@ -789,7 +1153,11 @@
     "lb": 1,
     "kg": 0.45359237,
     "tier": "documented",
-    "basis": "Instruction for Field Artillery (War Dept. adoption 1863-03-03; New York 1864), printed p. 7 note: charge of the 10-pounder Parrott and 3-inch gun one pound, of the 20-pounder Parrott two pounds (OCR of archive.org instructionforf03deptgoog; page by OCR running head; the 3-inch ordnance gun named p. 6 note); the kit table agrees"
+    "basis": "Instruction for Field Artillery (War Dept. adoption 1863-03-03; New York 1864), printed p. 7 note: charge of the 10-pounder Parrott and 3-inch gun one pound, of the 20-pounder Parrott two pounds (OCR of archive.org instructionforf03deptgoog; page by OCR running head; the 3-inch ordnance gun named p. 6 note); the kit table agrees",
+    "sources": [
+     "FIELDART-1863"
+    ],
+    "sources_basis": "the printed work that this record's own basis names"
    },
    "charge_by_proj": {},
    "rifled": true,
@@ -825,7 +1193,11 @@
     "lb": 2,
     "kg": 0.90718474,
     "tier": "documented",
-    "basis": "Instruction for Field Artillery (War Dept. adoption 1863-03-03; New York 1864), printed p. 7 note: charge of the 10-pounder Parrott and 3-inch gun one pound, of the 20-pounder Parrott two pounds (OCR of archive.org instructionforf03deptgoog; page by OCR running head; the 3-inch ordnance gun named p. 6 note); the kit table agrees"
+    "basis": "Instruction for Field Artillery (War Dept. adoption 1863-03-03; New York 1864), printed p. 7 note: charge of the 10-pounder Parrott and 3-inch gun one pound, of the 20-pounder Parrott two pounds (OCR of archive.org instructionforf03deptgoog; page by OCR running head; the 3-inch ordnance gun named p. 6 note); the kit table agrees",
+    "sources": [
+     "FIELDART-1863"
+    ],
+    "sources_basis": "the printed work that this record's own basis names"
    },
    "charge_by_proj": {},
    "rifled": true,
@@ -860,7 +1232,16 @@
     "lb": 1,
     "kg": 0.45359237,
     "tier": "plausible-procedural",
-    "basis": "piece is a gap row in the kit data (no table): stand-in 1.0 lb (open gap FX-G10)"
+    "basis": "piece is a gap row in the kit data (no table): stand-in 1.0 lb (open gap FX-G10)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: a fixed stand-in charge of 1.0 lb for a gun whose kit row is a gap with no table",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: piece is a gap row in the kit data (no table): stand-in 1.0 lb (open gap FX-G10)",
+     "substitute": "the stand-in stays plausible-procedural; no charge is printed for the piece in a held manual (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "charge_by_proj": {},
    "rifled": true
@@ -874,7 +1255,16 @@
     "lb": 1,
     "kg": 0.45359237,
     "tier": "plausible-procedural",
-    "basis": "piece is a gap row in the kit data (no table): stand-in 1.0 lb (open gap FX-G10)"
+    "basis": "piece is a gap row in the kit data (no table): stand-in 1.0 lb (open gap FX-G10)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: a fixed stand-in charge of 1.0 lb for a gun whose kit row is a gap with no table",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: piece is a gap row in the kit data (no table): stand-in 1.0 lb (open gap FX-G10)",
+     "substitute": "the stand-in stays plausible-procedural; no charge is printed for the piece in a held manual (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "charge_by_proj": {},
    "rifled": true
@@ -888,7 +1278,16 @@
     "lb": 1,
     "kg": 0.45359237,
     "tier": "plausible-procedural",
-    "basis": "piece is a gap row in the kit data (no table): stand-in 1.0 lb (open gap FX-G10)"
+    "basis": "piece is a gap row in the kit data (no table): stand-in 1.0 lb (open gap FX-G10)",
+    "procedural": {
+     "generator": "docs/battle-theatre/app/tools/build-fx3d-data.mjs: a fixed stand-in charge of 1.0 lb for a gun whose kit row is a gap with no table",
+     "seed": "no random draw: a fixed rule applied once per weapon; the same kit row gives the same value",
+     "distribution": "none applies: one value per weapon",
+     "documented_context": "the record's own basis: piece is a gap row in the kit data (no table): stand-in 1.0 lb (open gap FX-G10)",
+     "substitute": "the stand-in stays plausible-procedural; no charge is printed for the piece in a held manual (open gap FX-G10)",
+     "recorded_by": "DEC-RECON-Q02Q19-4"
+    },
+    "register": "EG-FX-G10"
    },
    "charge_by_proj": {},
    "rifled": true
