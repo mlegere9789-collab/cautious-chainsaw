@@ -18,6 +18,7 @@ test('every fire window with a conflict puts the conflict in the dependency list
 // DEC-RECON-ROSTER-2: the separation rule (cinema9: standing units do not overlap) moves a unit whose place overlaps another's, and the vector depends on where the others stand. The four batteries of Jones' battalion stand at Barlow's Knoll with twenty
 // regiments of Early's division and their stops are moved by the rule (`separation.moved`): when CF-ROAD-11C-ARTY takes the Emmitsburg Road the vectors of the batteries (a few metres) and the sigmas of their paths (2 to 7 m) change with it. The list of
 // unitDeps (the gate's own file, not edited) has no entry for a unit that the separation rule moved; the measurement accepts exactly that coupling, for a unit whose stop was moved by the rule, and counts the pairs it took.
+// DEC-RECON-Q06-1: the facing of a group at its place is read from the roads of the starting views (placement.mjs planTracks `headingPlans`), so a road conflict no longer turns the groups beside its units: the coupling is gone and the count is asserted to be 0.
 const movedBySeparation = id => (((P.layer.plans.get(id) || {}).stops) || []).some(st => st.separation && st.separation.moved), coupled = new Set();
 const sharesAPlace = id => movedBySeparation(id);
 test('measured: every unit whose behaviour changes when one conflict changes depends on that conflict (the factorisation check\'s own definition), for every linked conflict and every option', () => {
@@ -27,7 +28,7 @@ test('measured: every unit whose behaviour changes when one conflict changes dep
     for (const u of U) if (h.get(u.id) !== base.get(u.id)) { changedUnits++; if (!(deps.get(u.id) || []).includes(c) && sharesAPlace(u.id, c)) { coupled.add(`${u.id}|${c}`); continue; } assert.ok((deps.get(u.id) || []).includes(c), `${u.id} changes with ${c}=${o.key} and does not list it`); }
   }
   assert.ok(checked > 100 && changedUnits > 100, `options checked ${checked}, unit changes seen ${changedUnits}`);
-  assert.ok(coupled.size <= 4, 'pairs (unit, conflict) accepted for a shared place: ' + [...coupled].join(', '));      // the four batteries of Jones' battalion with CF-ROAD-11C-ARTY: nothing else
+  assert.equal(coupled.size, 0, 'pairs (unit, conflict) accepted for a shared place: ' + [...coupled].join(', '));      // DEC-RECON-ROSTER-2 accepted up to 4 (the batteries of Jones' battalion with CF-ROAD-11C-ARTY); DEC-RECON-Q06-1 removes the cause
 });
 
 test('the groups follow: a conflict that bears on a unit together with another is in that unit\'s group (the Washington Artillery signal guns join the step-off group)', () => {
