@@ -43120,6 +43120,22 @@
 },
 {
 "at_stored_offset": true,
+"claim_id": "CL-KIT-cs-mclaws:0177",
+"datum_id": "kit:cs-1c-mclaws-kershaw-8sc:strength",
+"fragment": 0,
+"hits": 1,
+"independence_group": "src:cs-mclaws:0176",
+"length": 82,
+"match": "verbatim",
+"offset": 567429,
+"page": null,
+"quote": "The regiment went in action with 215 in ranks, and lost more than half its number.",
+"record_id": null,
+"text_id": "cs-mclaws:0176",
+"via": "exact"
+},
+{
+"at_stored_offset": true,
 "claim_id": "CL-KIT-cs-pender:0008",
 "corrected_quote": "PENDER'S DIVISION. Maj. Gen. William D. Pender.",
 "datum_id": "kit:cs-3c-pender:roster",
@@ -297836,6 +297852,35 @@
 "status": "span",
 "text": "{\"name\": \"W. H. Luse\", \"order\": 2, \"rank\": \"Lieutenant Colonel\", \"rank_printed\": \"Lieut. Col.\", \"role\": \"lieutenant colonel; listed after Col. T. M. Griffin under the 18th Mississippi\"}",
 "tier": "documented"
+},
+{
+"as_of": "1863-07-02",
+"claim_id": "CL-KIT-cs-mclaws:0177",
+"datum_id": "kit:cs-1c-mclaws-kershaw-8sc:strength",
+"independence_basis": "source_id_only",
+"independence_group": "src:cs-mclaws:0176",
+"kind": "kit-evidence:strength",
+"no_span_reason": null,
+"origin": {
+"file": "docs/battle-theatre/kit/evidence/cs-mclaws.jsonl",
+"id": "cs-mclaws:0177"
+},
+"source_id": "cs-mclaws:0176",
+"span": {
+"at_stored_offset": true,
+"hits": 1,
+"length": 82,
+"match": "verbatim",
+"offset": 567429,
+"page": null,
+"quote": "The regiment went in action with 215 in ranks, and lost more than half its number.",
+"record_id": null,
+"text_id": "cs-mclaws:0176",
+"via": "exact"
+},
+"status": "span",
+"text": "{\"high\": 215, \"low\": 215, \"men\": \"not_stated\", \"scope\": \"regiment\", \"text_figure\": \"215 in ranks\"}",
+"tier": "inferred"
 },
 {
 "as_of": "1863-07-01/1863-07-03",
@@ -624771,9 +624816,9 @@
 "with_span": 612
 },
 "kit-evidence": {
-"claims": 7059,
+"claims": 7060,
 "no_span": 148,
-"with_span": 6911
+"with_span": 6912
 },
 "position": {
 "claims": 3711,
@@ -624786,10 +624831,10 @@
 "with_span": 1396
 }
 },
-"claim_support_rows": 13345,
-"claims": 14286,
+"claim_support_rows": 13346,
+"claims": 14287,
 "conflicts": 47,
-"input_hash": "639caec7ce0c920b24bed4356cc77e8f3255a79dd8cadbd1edc0f29735b38285",
+"input_hash": "b4f3f62de8ba03e78ee2f6460f41981f33980a995752a16fd8feaf9cb6576a66",
 "inputs_not_read": [
 "register entries (GOVERNANCE/register)",
 "rosters",
@@ -625026,6 +625071,6 @@
 "note": "A claim with no re-findable span has span null and status no-span; it is counted and fails Q19.7 (P.4). Nothing here is a finding of independence.",
 "ocr_aligned_spans": 208,
 "schema": "claim-ledger-1",
-"with_span": 12482
+"with_span": 12483
 }
 }

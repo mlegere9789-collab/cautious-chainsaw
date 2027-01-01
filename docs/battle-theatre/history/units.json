@@ -51,19 +51,19 @@
   "regimental_commanders": "not in the PDF (stripped from the fetched order of battle, B.3); none supplied from the PDF. Commanders and strengths that the verified table (kit/verified_oob.json, Official Records and state volumes) documents are in commanders_verified and strength_verified (oob_adoption below)",
   "oob_adoption": {
    "applied": true,
-   "table_sha256": "70f8cfe3aa56df84bea5f25f8301e61fcd52ba5dd914e29c3cfbc03efec34e61",
+   "table_sha256": "4fa9be1fbf1d17356eb045c9a43711db3cc6038f508d8136dd0bf78dd9d067e6",
    "counts": {
     "commanders": 806,
-    "strength_adopted": 186,
+    "strength_adopted": 187,
     "strength_conflict": 36,
     "strength_bound_only": 6,
     "strength_no_eligible_figure": 12,
     "strength_no_documented_range": 34,
-    "strength_adopted_inferred": 89,
+    "strength_adopted_inferred": 90,
     "strength_bound_only_inferred": 4,
     "commanders_inferred_only": 122,
     "strength_conflict_formation": 12,
-    "strength_reconstructed": 353,
+    "strength_reconstructed": 352,
     "strength_aggregate_proxy": 4,
     "strength_reconstruction_open": 36
    },
@@ -38624,8 +38624,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 348,
-    "max": 409,
+    "min": 342,
+    "max": 414,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -38635,7 +38635,7 @@
      "peer_set": "corps",
      "peer_set_unit": "cs-1c",
      "cross_army": false,
-     "n_peers": 22,
+     "n_peers": 23,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -38647,6 +38647,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -38662,6 +38663,7 @@
      ],
      "peer_values": [
       200,
+      215,
       275,
       335,
       340,
@@ -38684,7 +38686,7 @@
       518,
       640
      ],
-     "p25": 348,
+     "p25": 342,
      "p75": 440
     },
     "caps": [
@@ -38699,13 +38701,13 @@
       "total_as_of": null,
       "total_tier": "inferred",
       "total_source": "PDF-B3 (Stone Sentinels, weak)",
-      "siblings_adopted": 10,
-      "siblings_min_sum": 3901,
-      "reconstructed_under_owner": 41,
-      "value": 409
+      "siblings_adopted": 11,
+      "siblings_min_sum": 4116,
+      "reconstructed_under_owner": 40,
+      "value": 414
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 348 to 409 = the interquartile range of the strengths of its peers (22 units of the same army, level and arm in its corps, strengths 200, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 348 and 440); capped by parent total 409. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 342 to 414 = the interquartile range of the strengths of its peers (23 units of the same army, level and arm in its corps, strengths 200, 215, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 342 and 440); capped by parent total 414. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -38757,8 +38759,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 348,
-    "max": 409,
+    "min": 342,
+    "max": 414,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -38768,7 +38770,7 @@
      "peer_set": "corps",
      "peer_set_unit": "cs-1c",
      "cross_army": false,
-     "n_peers": 22,
+     "n_peers": 23,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -38780,6 +38782,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -38795,6 +38798,7 @@
      ],
      "peer_values": [
       200,
+      215,
       275,
       335,
       340,
@@ -38817,7 +38821,7 @@
       518,
       640
      ],
-     "p25": 348,
+     "p25": 342,
      "p75": 440
     },
     "caps": [
@@ -38832,13 +38836,13 @@
       "total_as_of": null,
       "total_tier": "inferred",
       "total_source": "PDF-B3 (Stone Sentinels, weak)",
-      "siblings_adopted": 10,
-      "siblings_min_sum": 3901,
-      "reconstructed_under_owner": 41,
-      "value": 409
+      "siblings_adopted": 11,
+      "siblings_min_sum": 4116,
+      "reconstructed_under_owner": 40,
+      "value": 414
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 348 to 409 = the interquartile range of the strengths of its peers (22 units of the same army, level and arm in its corps, strengths 200, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 348 and 440); capped by parent total 409. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 342 to 414 = the interquartile range of the strengths of its peers (23 units of the same army, level and arm in its corps, strengths 200, 215, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 342 and 440); capped by parent total 414. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -38876,8 +38880,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 348,
-    "max": 409,
+    "min": 342,
+    "max": 414,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -38887,7 +38891,7 @@
      "peer_set": "corps",
      "peer_set_unit": "cs-1c",
      "cross_army": false,
-     "n_peers": 22,
+     "n_peers": 23,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -38899,6 +38903,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -38914,6 +38919,7 @@
      ],
      "peer_values": [
       200,
+      215,
       275,
       335,
       340,
@@ -38936,7 +38942,7 @@
       518,
       640
      ],
-     "p25": 348,
+     "p25": 342,
      "p75": 440
     },
     "caps": [
@@ -38951,13 +38957,13 @@
       "total_as_of": null,
       "total_tier": "inferred",
       "total_source": "PDF-B3 (Stone Sentinels, weak)",
-      "siblings_adopted": 10,
-      "siblings_min_sum": 3901,
-      "reconstructed_under_owner": 41,
-      "value": 409
+      "siblings_adopted": 11,
+      "siblings_min_sum": 4116,
+      "reconstructed_under_owner": 40,
+      "value": 414
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 348 to 409 = the interquartile range of the strengths of its peers (22 units of the same army, level and arm in its corps, strengths 200, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 348 and 440); capped by parent total 409. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 342 to 414 = the interquartile range of the strengths of its peers (23 units of the same army, level and arm in its corps, strengths 200, 215, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 342 and 440); capped by parent total 414. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -38992,91 +38998,48 @@
     }
    ],
    "strength_verified": {
-    "status": "reconstructed",
-    "method": "peer_quartiles",
-    "tier": "plausible-procedural",
-    "min": 348,
-    "max": 409,
-    "sources": [
-     "KIT-OOB-RECON"
-    ],
-    "evidence_ids": [],
-    "register": "EG-RECON-STR-1",
-    "inputs": {
-     "peer_set": "corps",
-     "peer_set_unit": "cs-1c",
-     "cross_army": false,
-     "n_peers": 22,
-     "peer_ids": [
-      "cs-1c-hood-anderson-9ga",
-      "cs-1c-hood-benning-15ga",
-      "cs-1c-hood-benning-17ga",
-      "cs-1c-hood-benning-20ga",
-      "cs-1c-hood-benning-2ga",
-      "cs-1c-hood-law-15al",
-      "cs-1c-hood-law-44al",
-      "cs-1c-hood-law-48al",
-      "cs-1c-hood-robertson-1tx",
-      "cs-1c-hood-robertson-3ar",
-      "cs-1c-pickett-armistead-14va",
-      "cs-1c-pickett-armistead-38va",
-      "cs-1c-pickett-armistead-53va",
-      "cs-1c-pickett-armistead-57va",
-      "cs-1c-pickett-garnett-18va",
-      "cs-1c-pickett-garnett-28va",
-      "cs-1c-pickett-garnett-8va",
-      "cs-1c-pickett-kemper-11va",
-      "cs-1c-pickett-kemper-1va",
-      "cs-1c-pickett-kemper-24va",
-      "cs-1c-pickett-kemper-3va",
-      "cs-1c-pickett-kemper-7va"
-     ],
-     "peer_values": [
-      200,
-      275,
-      335,
-      340,
-      342,
-      348,
-      348,
-      350,
-      350,
-      360,
-      361,
-      363,
-      382,
-      409,
-      426,
-      428,
-      440,
-      445,
-      452,
-      479,
-      518,
-      640
-     ],
-     "p25": 348,
-     "p75": 440
-    },
-    "caps": [
+    "status": "adopted",
+    "basis_key": "taken_into_action|not_stated",
+    "min": 215,
+    "max": 215,
+    "tier": "inferred",
+    "basis": "INFERRED, not documented (every table line of this figure that is not documented is tier inferred: the report prints the figure, but the unit, the day or the claim is read from the page and is not stated in the quoted words): the report says the unit went into action with N; not stated; as of 1863-07-02; 1 line; range 215 to 215 on 1863-07-02. Drawn: the top of the declared range (selection rule: units.json meta.oob_adoption.selection).",
+    "sources": [],
+    "cites": [
      {
-      "cap": "parent_total",
-      "owner": "cs-1c",
-      "total": [
-       20704,
-       20704
-      ],
-      "total_basis": "printed",
-      "total_as_of": null,
-      "total_tier": "inferred",
-      "total_source": "PDF-B3 (Stone Sentinels, weak)",
-      "siblings_adopted": 10,
-      "siblings_min_sum": 3901,
-      "reconstructed_under_owner": 41,
-      "value": 409
+      "printed_page": 239,
+      "evidence_id": "cs-mclaws:0177"
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 348 to 409 = the interquartile range of the strengths of its peers (22 units of the same army, level and arm in its corps, strengths 200, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 348 and 440); capped by parent total 409. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "evidence_ids": [
+     "cs-mclaws:0177"
+    ],
+    "alternatives": [
+     {
+      "key": "taken_into_action|not_stated",
+      "low": 215,
+      "high": 215,
+      "tier": "inferred",
+      "spans_dates": false,
+      "by_as_of": {
+       "1863-07-02": [
+        215,
+        215
+       ]
+      },
+      "by_as_of_status": {
+       "1863-07-02": {
+        "eligible": true
+       }
+      }
+     }
+    ],
+    "figure_kind": "not_stated",
+    "exact": true,
+    "as_of": "1863-07-02",
+    "inferred_lines": [
+     "cs-mclaws:0177"
+    ]
    }
   },
   {
@@ -39126,8 +39089,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 348,
-    "max": 409,
+    "min": 342,
+    "max": 414,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -39137,7 +39100,7 @@
      "peer_set": "corps",
      "peer_set_unit": "cs-1c",
      "cross_army": false,
-     "n_peers": 22,
+     "n_peers": 23,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -39149,6 +39112,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -39164,6 +39128,7 @@
      ],
      "peer_values": [
       200,
+      215,
       275,
       335,
       340,
@@ -39186,7 +39151,7 @@
       518,
       640
      ],
-     "p25": 348,
+     "p25": 342,
      "p75": 440
     },
     "caps": [
@@ -39201,13 +39166,13 @@
       "total_as_of": null,
       "total_tier": "inferred",
       "total_source": "PDF-B3 (Stone Sentinels, weak)",
-      "siblings_adopted": 10,
-      "siblings_min_sum": 3901,
-      "reconstructed_under_owner": 41,
-      "value": 409
+      "siblings_adopted": 11,
+      "siblings_min_sum": 4116,
+      "reconstructed_under_owner": 40,
+      "value": 414
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 348 to 409 = the interquartile range of the strengths of its peers (22 units of the same army, level and arm in its corps, strengths 200, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 348 and 440); capped by parent total 409. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 342 to 414 = the interquartile range of the strengths of its peers (23 units of the same army, level and arm in its corps, strengths 200, 215, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 342 and 440); capped by parent total 414. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -39369,7 +39334,7 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 348,
+    "min": 342,
     "max": 405,
     "sources": [
      "KIT-OOB-RECON"
@@ -39380,7 +39345,7 @@
      "peer_set": "corps",
      "peer_set_unit": "cs-1c",
      "cross_army": false,
-     "n_peers": 22,
+     "n_peers": 23,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -39392,6 +39357,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -39407,6 +39373,7 @@
      ],
      "peer_values": [
       200,
+      215,
       275,
       335,
       340,
@@ -39429,7 +39396,7 @@
       518,
       640
      ],
-     "p25": 348,
+     "p25": 342,
      "p75": 440
     },
     "caps": [
@@ -39450,7 +39417,7 @@
       "value": 405
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 348 to 405 = the interquartile range of the strengths of its peers (22 units of the same army, level and arm in its corps, strengths 200, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 348 and 440); capped by parent total 405. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 342 to 405 = the interquartile range of the strengths of its peers (23 units of the same army, level and arm in its corps, strengths 200, 215, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 342 and 440); capped by parent total 405. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -39516,7 +39483,7 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 348,
+    "min": 342,
     "max": 405,
     "sources": [
      "KIT-OOB-RECON"
@@ -39527,7 +39494,7 @@
      "peer_set": "corps",
      "peer_set_unit": "cs-1c",
      "cross_army": false,
-     "n_peers": 22,
+     "n_peers": 23,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -39539,6 +39506,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -39554,6 +39522,7 @@
      ],
      "peer_values": [
       200,
+      215,
       275,
       335,
       340,
@@ -39576,7 +39545,7 @@
       518,
       640
      ],
-     "p25": 348,
+     "p25": 342,
      "p75": 440
     },
     "caps": [
@@ -39597,7 +39566,7 @@
       "value": 405
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 348 to 405 = the interquartile range of the strengths of its peers (22 units of the same army, level and arm in its corps, strengths 200, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 348 and 440); capped by parent total 405. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 342 to 405 = the interquartile range of the strengths of its peers (23 units of the same army, level and arm in its corps, strengths 200, 215, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 342 and 440); capped by parent total 405. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -39663,7 +39632,7 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 348,
+    "min": 342,
     "max": 405,
     "sources": [
      "KIT-OOB-RECON"
@@ -39674,7 +39643,7 @@
      "peer_set": "corps",
      "peer_set_unit": "cs-1c",
      "cross_army": false,
-     "n_peers": 22,
+     "n_peers": 23,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -39686,6 +39655,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -39701,6 +39671,7 @@
      ],
      "peer_values": [
       200,
+      215,
       275,
       335,
       340,
@@ -39723,7 +39694,7 @@
       518,
       640
      ],
-     "p25": 348,
+     "p25": 342,
      "p75": 440
     },
     "caps": [
@@ -39744,7 +39715,7 @@
       "value": 405
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 348 to 405 = the interquartile range of the strengths of its peers (22 units of the same army, level and arm in its corps, strengths 200, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 348 and 440); capped by parent total 405. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 342 to 405 = the interquartile range of the strengths of its peers (23 units of the same army, level and arm in its corps, strengths 200, 215, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 342 and 440); capped by parent total 405. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -39798,7 +39769,7 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 348,
+    "min": 342,
     "max": 405,
     "sources": [
      "KIT-OOB-RECON"
@@ -39809,7 +39780,7 @@
      "peer_set": "corps",
      "peer_set_unit": "cs-1c",
      "cross_army": false,
-     "n_peers": 22,
+     "n_peers": 23,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -39821,6 +39792,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -39836,6 +39808,7 @@
      ],
      "peer_values": [
       200,
+      215,
       275,
       335,
       340,
@@ -39858,7 +39831,7 @@
       518,
       640
      ],
-     "p25": 348,
+     "p25": 342,
      "p75": 440
     },
     "caps": [
@@ -39879,7 +39852,7 @@
       "value": 405
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 348 to 405 = the interquartile range of the strengths of its peers (22 units of the same army, level and arm in its corps, strengths 200, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 348 and 440); capped by parent total 405. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 342 to 405 = the interquartile range of the strengths of its peers (23 units of the same army, level and arm in its corps, strengths 200, 215, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 342 and 440); capped by parent total 405. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -39969,8 +39942,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 348,
-    "max": 409,
+    "min": 342,
+    "max": 414,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -39980,7 +39953,7 @@
      "peer_set": "corps",
      "peer_set_unit": "cs-1c",
      "cross_army": false,
-     "n_peers": 22,
+     "n_peers": 23,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -39992,6 +39965,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -40007,6 +39981,7 @@
      ],
      "peer_values": [
       200,
+      215,
       275,
       335,
       340,
@@ -40029,7 +40004,7 @@
       518,
       640
      ],
-     "p25": 348,
+     "p25": 342,
      "p75": 440
     },
     "caps": [
@@ -40044,13 +40019,13 @@
       "total_as_of": null,
       "total_tier": "inferred",
       "total_source": "PDF-B3 (Stone Sentinels, weak)",
-      "siblings_adopted": 10,
-      "siblings_min_sum": 3901,
-      "reconstructed_under_owner": 41,
-      "value": 409
+      "siblings_adopted": 11,
+      "siblings_min_sum": 4116,
+      "reconstructed_under_owner": 40,
+      "value": 414
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 348 to 409 = the interquartile range of the strengths of its peers (22 units of the same army, level and arm in its corps, strengths 200, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 348 and 440); capped by parent total 409. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 342 to 414 = the interquartile range of the strengths of its peers (23 units of the same army, level and arm in its corps, strengths 200, 215, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 342 and 440); capped by parent total 414. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -40088,8 +40063,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 348,
-    "max": 409,
+    "min": 342,
+    "max": 414,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -40099,7 +40074,7 @@
      "peer_set": "corps",
      "peer_set_unit": "cs-1c",
      "cross_army": false,
-     "n_peers": 22,
+     "n_peers": 23,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -40111,6 +40086,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -40126,6 +40102,7 @@
      ],
      "peer_values": [
       200,
+      215,
       275,
       335,
       340,
@@ -40148,7 +40125,7 @@
       518,
       640
      ],
-     "p25": 348,
+     "p25": 342,
      "p75": 440
     },
     "caps": [
@@ -40163,13 +40140,13 @@
       "total_as_of": null,
       "total_tier": "inferred",
       "total_source": "PDF-B3 (Stone Sentinels, weak)",
-      "siblings_adopted": 10,
-      "siblings_min_sum": 3901,
-      "reconstructed_under_owner": 41,
-      "value": 409
+      "siblings_adopted": 11,
+      "siblings_min_sum": 4116,
+      "reconstructed_under_owner": 40,
+      "value": 414
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 348 to 409 = the interquartile range of the strengths of its peers (22 units of the same army, level and arm in its corps, strengths 200, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 348 and 440); capped by parent total 409. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 342 to 414 = the interquartile range of the strengths of its peers (23 units of the same army, level and arm in its corps, strengths 200, 215, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 342 and 440); capped by parent total 414. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -40225,8 +40202,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 348,
-    "max": 409,
+    "min": 342,
+    "max": 414,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -40236,7 +40213,7 @@
      "peer_set": "corps",
      "peer_set_unit": "cs-1c",
      "cross_army": false,
-     "n_peers": 22,
+     "n_peers": 23,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -40248,6 +40225,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -40263,6 +40241,7 @@
      ],
      "peer_values": [
       200,
+      215,
       275,
       335,
       340,
@@ -40285,7 +40264,7 @@
       518,
       640
      ],
-     "p25": 348,
+     "p25": 342,
      "p75": 440
     },
     "caps": [
@@ -40300,13 +40279,13 @@
       "total_as_of": null,
       "total_tier": "inferred",
       "total_source": "PDF-B3 (Stone Sentinels, weak)",
-      "siblings_adopted": 10,
-      "siblings_min_sum": 3901,
-      "reconstructed_under_owner": 41,
-      "value": 409
+      "siblings_adopted": 11,
+      "siblings_min_sum": 4116,
+      "reconstructed_under_owner": 40,
+      "value": 414
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 348 to 409 = the interquartile range of the strengths of its peers (22 units of the same army, level and arm in its corps, strengths 200, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 348 and 440); capped by parent total 409. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 342 to 414 = the interquartile range of the strengths of its peers (23 units of the same army, level and arm in its corps, strengths 200, 215, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 342 and 440); capped by parent total 414. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -40342,8 +40321,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 348,
-    "max": 409,
+    "min": 342,
+    "max": 414,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -40353,7 +40332,7 @@
      "peer_set": "corps",
      "peer_set_unit": "cs-1c",
      "cross_army": false,
-     "n_peers": 22,
+     "n_peers": 23,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -40365,6 +40344,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -40380,6 +40360,7 @@
      ],
      "peer_values": [
       200,
+      215,
       275,
       335,
       340,
@@ -40402,7 +40383,7 @@
       518,
       640
      ],
-     "p25": 348,
+     "p25": 342,
      "p75": 440
     },
     "caps": [
@@ -40417,13 +40398,13 @@
       "total_as_of": null,
       "total_tier": "inferred",
       "total_source": "PDF-B3 (Stone Sentinels, weak)",
-      "siblings_adopted": 10,
-      "siblings_min_sum": 3901,
-      "reconstructed_under_owner": 41,
-      "value": 409
+      "siblings_adopted": 11,
+      "siblings_min_sum": 4116,
+      "reconstructed_under_owner": 40,
+      "value": 414
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 348 to 409 = the interquartile range of the strengths of its peers (22 units of the same army, level and arm in its corps, strengths 200, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 348 and 440); capped by parent total 409. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 342 to 414 = the interquartile range of the strengths of its peers (23 units of the same army, level and arm in its corps, strengths 200, 215, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 342 and 440); capped by parent total 414. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -40518,8 +40499,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 348,
-    "max": 409,
+    "min": 342,
+    "max": 414,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -40529,7 +40510,7 @@
      "peer_set": "corps",
      "peer_set_unit": "cs-1c",
      "cross_army": false,
-     "n_peers": 22,
+     "n_peers": 23,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -40541,6 +40522,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -40556,6 +40538,7 @@
      ],
      "peer_values": [
       200,
+      215,
       275,
       335,
       340,
@@ -40578,7 +40561,7 @@
       518,
       640
      ],
-     "p25": 348,
+     "p25": 342,
      "p75": 440
     },
     "caps": [
@@ -40593,13 +40576,13 @@
       "total_as_of": null,
       "total_tier": "inferred",
       "total_source": "PDF-B3 (Stone Sentinels, weak)",
-      "siblings_adopted": 10,
-      "siblings_min_sum": 3901,
-      "reconstructed_under_owner": 41,
-      "value": 409
+      "siblings_adopted": 11,
+      "siblings_min_sum": 4116,
+      "reconstructed_under_owner": 40,
+      "value": 414
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 348 to 409 = the interquartile range of the strengths of its peers (22 units of the same army, level and arm in its corps, strengths 200, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 348 and 440); capped by parent total 409. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 342 to 414 = the interquartile range of the strengths of its peers (23 units of the same army, level and arm in its corps, strengths 200, 215, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 342 and 440); capped by parent total 414. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -40655,8 +40638,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 348,
-    "max": 409,
+    "min": 342,
+    "max": 414,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -40666,7 +40649,7 @@
      "peer_set": "corps",
      "peer_set_unit": "cs-1c",
      "cross_army": false,
-     "n_peers": 22,
+     "n_peers": 23,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -40678,6 +40661,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -40693,6 +40677,7 @@
      ],
      "peer_values": [
       200,
+      215,
       275,
       335,
       340,
@@ -40715,7 +40700,7 @@
       518,
       640
      ],
-     "p25": 348,
+     "p25": 342,
      "p75": 440
     },
     "caps": [
@@ -40730,13 +40715,13 @@
       "total_as_of": null,
       "total_tier": "inferred",
       "total_source": "PDF-B3 (Stone Sentinels, weak)",
-      "siblings_adopted": 10,
-      "siblings_min_sum": 3901,
-      "reconstructed_under_owner": 41,
-      "value": 409
+      "siblings_adopted": 11,
+      "siblings_min_sum": 4116,
+      "reconstructed_under_owner": 40,
+      "value": 414
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 348 to 409 = the interquartile range of the strengths of its peers (22 units of the same army, level and arm in its corps, strengths 200, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 348 and 440); capped by parent total 409. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 342 to 414 = the interquartile range of the strengths of its peers (23 units of the same army, level and arm in its corps, strengths 200, 215, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 342 and 440); capped by parent total 414. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -40772,8 +40757,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 348,
-    "max": 409,
+    "min": 342,
+    "max": 414,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -40783,7 +40768,7 @@
      "peer_set": "corps",
      "peer_set_unit": "cs-1c",
      "cross_army": false,
-     "n_peers": 22,
+     "n_peers": 23,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -40795,6 +40780,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -40810,6 +40796,7 @@
      ],
      "peer_values": [
       200,
+      215,
       275,
       335,
       340,
@@ -40832,7 +40819,7 @@
       518,
       640
      ],
-     "p25": 348,
+     "p25": 342,
      "p75": 440
     },
     "caps": [
@@ -40847,13 +40834,13 @@
       "total_as_of": null,
       "total_tier": "inferred",
       "total_source": "PDF-B3 (Stone Sentinels, weak)",
-      "siblings_adopted": 10,
-      "siblings_min_sum": 3901,
-      "reconstructed_under_owner": 41,
-      "value": 409
+      "siblings_adopted": 11,
+      "siblings_min_sum": 4116,
+      "reconstructed_under_owner": 40,
+      "value": 414
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 348 to 409 = the interquartile range of the strengths of its peers (22 units of the same army, level and arm in its corps, strengths 200, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 348 and 440); capped by parent total 409. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 342 to 414 = the interquartile range of the strengths of its peers (23 units of the same army, level and arm in its corps, strengths 200, 215, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 342 and 440); capped by parent total 414. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -40891,8 +40878,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 348,
-    "max": 409,
+    "min": 342,
+    "max": 414,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -40902,7 +40889,7 @@
      "peer_set": "corps",
      "peer_set_unit": "cs-1c",
      "cross_army": false,
-     "n_peers": 22,
+     "n_peers": 23,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -40914,6 +40901,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -40929,6 +40917,7 @@
      ],
      "peer_values": [
       200,
+      215,
       275,
       335,
       340,
@@ -40951,7 +40940,7 @@
       518,
       640
      ],
-     "p25": 348,
+     "p25": 342,
      "p75": 440
     },
     "caps": [
@@ -40966,13 +40955,13 @@
       "total_as_of": null,
       "total_tier": "inferred",
       "total_source": "PDF-B3 (Stone Sentinels, weak)",
-      "siblings_adopted": 10,
-      "siblings_min_sum": 3901,
-      "reconstructed_under_owner": 41,
-      "value": 409
+      "siblings_adopted": 11,
+      "siblings_min_sum": 4116,
+      "reconstructed_under_owner": 40,
+      "value": 414
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 348 to 409 = the interquartile range of the strengths of its peers (22 units of the same army, level and arm in its corps, strengths 200, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 348 and 440); capped by parent total 409. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 342 to 414 = the interquartile range of the strengths of its peers (23 units of the same army, level and arm in its corps, strengths 200, 215, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 342 and 440); capped by parent total 414. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -41008,8 +40997,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 348,
-    "max": 409,
+    "min": 342,
+    "max": 414,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -41019,7 +41008,7 @@
      "peer_set": "corps",
      "peer_set_unit": "cs-1c",
      "cross_army": false,
-     "n_peers": 22,
+     "n_peers": 23,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -41031,6 +41020,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -41046,6 +41036,7 @@
      ],
      "peer_values": [
       200,
+      215,
       275,
       335,
       340,
@@ -41068,7 +41059,7 @@
       518,
       640
      ],
-     "p25": 348,
+     "p25": 342,
      "p75": 440
     },
     "caps": [
@@ -41083,13 +41074,13 @@
       "total_as_of": null,
       "total_tier": "inferred",
       "total_source": "PDF-B3 (Stone Sentinels, weak)",
-      "siblings_adopted": 10,
-      "siblings_min_sum": 3901,
-      "reconstructed_under_owner": 41,
-      "value": 409
+      "siblings_adopted": 11,
+      "siblings_min_sum": 4116,
+      "reconstructed_under_owner": 40,
+      "value": 414
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 348 to 409 = the interquartile range of the strengths of its peers (22 units of the same army, level and arm in its corps, strengths 200, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 348 and 440); capped by parent total 409. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 342 to 414 = the interquartile range of the strengths of its peers (23 units of the same army, level and arm in its corps, strengths 200, 215, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 342 and 440); capped by parent total 414. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -41126,8 +41117,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 348,
-    "max": 409,
+    "min": 342,
+    "max": 414,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -41137,7 +41128,7 @@
      "peer_set": "corps",
      "peer_set_unit": "cs-1c",
      "cross_army": false,
-     "n_peers": 22,
+     "n_peers": 23,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -41149,6 +41140,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -41164,6 +41156,7 @@
      ],
      "peer_values": [
       200,
+      215,
       275,
       335,
       340,
@@ -41186,7 +41179,7 @@
       518,
       640
      ],
-     "p25": 348,
+     "p25": 342,
      "p75": 440
     },
     "caps": [
@@ -41201,13 +41194,13 @@
       "total_as_of": null,
       "total_tier": "inferred",
       "total_source": "PDF-B3 (Stone Sentinels, weak)",
-      "siblings_adopted": 10,
-      "siblings_min_sum": 3901,
-      "reconstructed_under_owner": 41,
-      "value": 409
+      "siblings_adopted": 11,
+      "siblings_min_sum": 4116,
+      "reconstructed_under_owner": 40,
+      "value": 414
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 348 to 409 = the interquartile range of the strengths of its peers (22 units of the same army, level and arm in its corps, strengths 200, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 348 and 440); capped by parent total 409. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 342 to 414 = the interquartile range of the strengths of its peers (23 units of the same army, level and arm in its corps, strengths 200, 215, 275, 335, 340, 342, 348, 348, 350, 350, 360, 361, 363, 382, 409, 426, 428, 440, 445, 452, 479, 518, 640; 25th and 75th percentile 342 and 440); capped by parent total 414. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -43256,7 +43249,7 @@
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
     "min": 275,
-    "max": 409,
+    "max": 414,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -43292,13 +43285,13 @@
       "total_as_of": null,
       "total_tier": "inferred",
       "total_source": "PDF-B3 (Stone Sentinels, weak)",
-      "siblings_adopted": 10,
-      "siblings_min_sum": 3901,
-      "reconstructed_under_owner": 41,
-      "value": 409
+      "siblings_adopted": 11,
+      "siblings_min_sum": 4116,
+      "reconstructed_under_owner": 40,
+      "value": 414
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 275 to 409 = the interquartile range of the strengths of its peers (3 units of the same army, level and arm in its brigade, strengths 275, 363, 640; 25th and 75th percentile 275 and 640); capped by parent total 409. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 275 to 414 = the interquartile range of the strengths of its peers (3 units of the same army, level and arm in its brigade, strengths 275, 363, 640; 25th and 75th percentile 275 and 640); capped by parent total 414. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -43923,7 +43916,7 @@
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
     "min": 340,
-    "max": 409,
+    "max": 414,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -43973,13 +43966,13 @@
       "total_as_of": null,
       "total_tier": "inferred",
       "total_source": "PDF-B3 (Stone Sentinels, weak)",
-      "siblings_adopted": 10,
-      "siblings_min_sum": 3901,
-      "reconstructed_under_owner": 41,
-      "value": 409
+      "siblings_adopted": 11,
+      "siblings_min_sum": 4116,
+      "reconstructed_under_owner": 40,
+      "value": 414
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 409 = the interquartile range of the strengths of its peers (10 units of the same army, level and arm in its division, strengths 275, 335, 340, 348, 350, 350, 363, 426, 479, 640; 25th and 75th percentile 340 and 426); capped by parent total 409. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 414 = the interquartile range of the strengths of its peers (10 units of the same army, level and arm in its division, strengths 275, 335, 340, 348, 350, 350, 363, 426, 479, 640; 25th and 75th percentile 340 and 426); capped by parent total 414. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -44046,7 +44039,7 @@
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
     "min": 340,
-    "max": 409,
+    "max": 414,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -44096,13 +44089,13 @@
       "total_as_of": null,
       "total_tier": "inferred",
       "total_source": "PDF-B3 (Stone Sentinels, weak)",
-      "siblings_adopted": 10,
-      "siblings_min_sum": 3901,
-      "reconstructed_under_owner": 41,
-      "value": 409
+      "siblings_adopted": 11,
+      "siblings_min_sum": 4116,
+      "reconstructed_under_owner": 40,
+      "value": 414
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 409 = the interquartile range of the strengths of its peers (10 units of the same army, level and arm in its division, strengths 275, 335, 340, 348, 350, 350, 363, 426, 479, 640; 25th and 75th percentile 340 and 426); capped by parent total 409. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 414 = the interquartile range of the strengths of its peers (10 units of the same army, level and arm in its division, strengths 275, 335, 340, 348, 350, 350, 363, 426, 479, 640; 25th and 75th percentile 340 and 426); capped by parent total 414. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -44210,7 +44203,7 @@
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
     "min": 340,
-    "max": 409,
+    "max": 414,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -44260,13 +44253,13 @@
       "total_as_of": null,
       "total_tier": "inferred",
       "total_source": "PDF-B3 (Stone Sentinels, weak)",
-      "siblings_adopted": 10,
-      "siblings_min_sum": 3901,
-      "reconstructed_under_owner": 41,
-      "value": 409
+      "siblings_adopted": 11,
+      "siblings_min_sum": 4116,
+      "reconstructed_under_owner": 40,
+      "value": 414
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 409 = the interquartile range of the strengths of its peers (10 units of the same army, level and arm in its division, strengths 275, 335, 340, 348, 350, 350, 363, 426, 479, 640; 25th and 75th percentile 340 and 426); capped by parent total 409. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 414 = the interquartile range of the strengths of its peers (10 units of the same army, level and arm in its division, strengths 275, 335, 340, 348, 350, 350, 363, 426, 479, 640; 25th and 75th percentile 340 and 426); capped by parent total 414. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -44305,7 +44298,7 @@
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
     "min": 340,
-    "max": 409,
+    "max": 414,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -44355,13 +44348,13 @@
       "total_as_of": null,
       "total_tier": "inferred",
       "total_source": "PDF-B3 (Stone Sentinels, weak)",
-      "siblings_adopted": 10,
-      "siblings_min_sum": 3901,
-      "reconstructed_under_owner": 41,
-      "value": 409
+      "siblings_adopted": 11,
+      "siblings_min_sum": 4116,
+      "reconstructed_under_owner": 40,
+      "value": 414
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 409 = the interquartile range of the strengths of its peers (10 units of the same army, level and arm in its division, strengths 275, 335, 340, 348, 350, 350, 363, 426, 479, 640; 25th and 75th percentile 340 and 426); capped by parent total 409. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 414 = the interquartile range of the strengths of its peers (10 units of the same army, level and arm in its division, strengths 275, 335, 340, 348, 350, 350, 363, 426, 479, 640; 25th and 75th percentile 340 and 426); capped by parent total 414. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -44543,7 +44536,7 @@
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
     "min": 340,
-    "max": 409,
+    "max": 414,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -44593,13 +44586,13 @@
       "total_as_of": null,
       "total_tier": "inferred",
       "total_source": "PDF-B3 (Stone Sentinels, weak)",
-      "siblings_adopted": 10,
-      "siblings_min_sum": 3901,
-      "reconstructed_under_owner": 41,
-      "value": 409
+      "siblings_adopted": 11,
+      "siblings_min_sum": 4116,
+      "reconstructed_under_owner": 40,
+      "value": 414
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 409 = the interquartile range of the strengths of its peers (10 units of the same army, level and arm in its division, strengths 275, 335, 340, 348, 350, 350, 363, 426, 479, 640; 25th and 75th percentile 340 and 426); capped by parent total 409. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 414 = the interquartile range of the strengths of its peers (10 units of the same army, level and arm in its division, strengths 275, 335, 340, 348, 350, 350, 363, 426, 479, 640; 25th and 75th percentile 340 and 426); capped by parent total 414. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -44655,7 +44648,7 @@
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
     "min": 340,
-    "max": 409,
+    "max": 414,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -44705,13 +44698,13 @@
       "total_as_of": null,
       "total_tier": "inferred",
       "total_source": "PDF-B3 (Stone Sentinels, weak)",
-      "siblings_adopted": 10,
-      "siblings_min_sum": 3901,
-      "reconstructed_under_owner": 41,
-      "value": 409
+      "siblings_adopted": 11,
+      "siblings_min_sum": 4116,
+      "reconstructed_under_owner": 40,
+      "value": 414
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 409 = the interquartile range of the strengths of its peers (10 units of the same army, level and arm in its division, strengths 275, 335, 340, 348, 350, 350, 363, 426, 479, 640; 25th and 75th percentile 340 and 426); capped by parent total 409. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 414 = the interquartile range of the strengths of its peers (10 units of the same army, level and arm in its division, strengths 275, 335, 340, 348, 350, 350, 363, 426, 479, 640; 25th and 75th percentile 340 and 426); capped by parent total 414. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -52372,7 +52365,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -52384,6 +52377,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -52410,6 +52404,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -52439,8 +52434,8 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [
      {
@@ -52460,7 +52455,7 @@
       "value": 240
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 240 to 240 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428); capped by parent total 240. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 240 to 240 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426); capped by parent total 240. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -52515,7 +52510,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -52527,6 +52522,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -52553,6 +52549,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -52582,8 +52579,8 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [
      {
@@ -52603,7 +52600,7 @@
       "value": 240
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 240 to 240 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428); capped by parent total 240. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 240 to 240 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426); capped by parent total 240. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -52672,7 +52669,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -52684,6 +52681,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -52710,6 +52708,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -52739,8 +52738,8 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [
      {
@@ -52760,7 +52759,7 @@
       "value": 240
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 240 to 240 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428); capped by parent total 240. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 240 to 240 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426); capped by parent total 240. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -52829,7 +52828,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -52841,6 +52840,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -52867,6 +52867,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -52896,8 +52897,8 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [
      {
@@ -52917,7 +52918,7 @@
       "value": 240
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 240 to 240 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428); capped by parent total 240. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 240 to 240 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426); capped by parent total 240. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -52983,7 +52984,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -52995,6 +52996,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -53021,6 +53023,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -53050,8 +53053,8 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [
      {
@@ -53071,7 +53074,7 @@
       "value": 240
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 240 to 240 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428); capped by parent total 240. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 240 to 240 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426); capped by parent total 240. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -53147,8 +53150,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -53158,7 +53161,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -53170,6 +53173,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -53196,6 +53200,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -53225,11 +53230,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -53267,8 +53272,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -53278,7 +53283,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -53290,6 +53295,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -53316,6 +53322,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -53345,11 +53352,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -53387,8 +53394,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -53398,7 +53405,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -53410,6 +53417,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -53436,6 +53444,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -53465,11 +53474,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -53507,8 +53516,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -53518,7 +53527,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -53530,6 +53539,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -53556,6 +53566,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -53585,11 +53596,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -53625,8 +53636,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -53636,7 +53647,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -53648,6 +53659,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -53674,6 +53686,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -53703,11 +53716,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -53990,8 +54003,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -54001,7 +54014,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -54013,6 +54026,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -54039,6 +54053,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -54068,11 +54083,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -54147,8 +54162,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -54158,7 +54173,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -54170,6 +54185,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -54196,6 +54212,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -54225,11 +54242,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -54297,8 +54314,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -54308,7 +54325,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -54320,6 +54337,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -54346,6 +54364,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -54375,11 +54394,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -54542,7 +54561,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -54554,6 +54573,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -54580,6 +54600,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -54609,8 +54630,8 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [
      {
@@ -54630,7 +54651,7 @@
       "value": 233
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 233 to 233 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428); capped by parent total 233. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 233 to 233 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426); capped by parent total 233. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -54698,7 +54719,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -54710,6 +54731,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -54736,6 +54758,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -54765,8 +54788,8 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [
      {
@@ -54786,7 +54809,7 @@
       "value": 233
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 233 to 233 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428); capped by parent total 233. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 233 to 233 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426); capped by parent total 233. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -54843,7 +54866,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -54855,6 +54878,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -54881,6 +54905,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -54910,8 +54935,8 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [
      {
@@ -54931,7 +54956,7 @@
       "value": 233
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 233 to 233 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428); capped by parent total 233. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 233 to 233 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426); capped by parent total 233. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -55006,8 +55031,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -55017,7 +55042,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -55029,6 +55054,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -55055,6 +55081,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -55084,11 +55111,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -55126,8 +55153,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -55137,7 +55164,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -55149,6 +55176,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -55175,6 +55203,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -55204,11 +55233,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -55246,8 +55275,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -55257,7 +55286,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -55269,6 +55298,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -55295,6 +55325,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -55324,11 +55355,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -55364,8 +55395,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -55375,7 +55406,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -55387,6 +55418,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -55413,6 +55445,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -55442,11 +55475,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -55965,8 +55998,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -55976,7 +56009,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -55988,6 +56021,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -56014,6 +56048,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -56043,11 +56078,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -56097,8 +56132,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -56108,7 +56143,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -56120,6 +56155,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -56146,6 +56182,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -56175,11 +56212,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -56272,7 +56309,7 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
+    "min": 335,
     "max": 366,
     "sources": [
      "KIT-OOB-RECON"
@@ -56283,7 +56320,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -56295,6 +56332,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -56321,6 +56359,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -56350,8 +56389,8 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [
      {
@@ -56371,7 +56410,7 @@
       "value": 366
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 366 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428); capped by parent total 366. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 366 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426); capped by parent total 366. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -56409,7 +56448,7 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
+    "min": 335,
     "max": 366,
     "sources": [
      "KIT-OOB-RECON"
@@ -56420,7 +56459,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -56432,6 +56471,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -56458,6 +56498,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -56487,8 +56528,8 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [
      {
@@ -56508,7 +56549,7 @@
       "value": 366
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 366 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428); capped by parent total 366. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 366 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426); capped by parent total 366. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -56546,7 +56587,7 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
+    "min": 335,
     "max": 366,
     "sources": [
      "KIT-OOB-RECON"
@@ -56557,7 +56598,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -56569,6 +56610,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -56595,6 +56637,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -56624,8 +56667,8 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [
      {
@@ -56645,7 +56688,7 @@
       "value": 366
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 366 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428); capped by parent total 366. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 366 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426); capped by parent total 366. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -56806,7 +56849,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -56818,6 +56861,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -56844,6 +56888,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -56873,8 +56918,8 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [
      {
@@ -56894,7 +56939,7 @@
       "value": 224
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 224 to 224 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428); capped by parent total 224. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 224 to 224 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426); capped by parent total 224. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -56975,7 +57020,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -56987,6 +57032,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -57013,6 +57059,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -57042,8 +57089,8 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [
      {
@@ -57063,7 +57110,7 @@
       "value": 224
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 224 to 224 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428); capped by parent total 224. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 224 to 224 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426); capped by parent total 224. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -57112,7 +57159,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -57124,6 +57171,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -57150,6 +57198,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -57179,8 +57228,8 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [
      {
@@ -57200,7 +57249,7 @@
       "value": 224
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 224 to 224 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428); capped by parent total 224. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 224 to 224 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426); capped by parent total 224. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -57357,8 +57406,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -57368,7 +57417,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -57380,6 +57429,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -57406,6 +57456,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -57435,11 +57486,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -57477,8 +57528,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -57488,7 +57539,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -57500,6 +57551,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -57526,6 +57578,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -57555,11 +57608,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -57595,8 +57648,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -57606,7 +57659,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -57618,6 +57671,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -57644,6 +57698,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -57673,11 +57728,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -57732,8 +57787,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -57743,7 +57798,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -57755,6 +57810,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -57781,6 +57837,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -57810,11 +57867,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -58017,8 +58074,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -58028,7 +58085,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -58040,6 +58097,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -58066,6 +58124,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -58095,11 +58154,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -58135,8 +58194,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -58146,7 +58205,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -58158,6 +58217,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -58184,6 +58244,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -58213,11 +58274,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -58255,8 +58316,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -58266,7 +58327,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -58278,6 +58339,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -58304,6 +58366,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -58333,11 +58396,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -58375,8 +58438,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -58386,7 +58449,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -58398,6 +58461,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -58424,6 +58488,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -58453,11 +58518,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -58497,8 +58562,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -58508,7 +58573,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -58520,6 +58585,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -58546,6 +58612,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -58575,11 +58642,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -58716,7 +58783,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -58728,6 +58795,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -58754,6 +58822,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -58783,8 +58852,8 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [
      {
@@ -58804,7 +58873,7 @@
       "value": 271
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 271 to 271 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428); capped by parent total 271. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 271 to 271 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426); capped by parent total 271. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -58853,7 +58922,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -58865,6 +58934,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -58891,6 +58961,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -58920,8 +58991,8 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [
      {
@@ -58941,7 +59012,7 @@
       "value": 271
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 271 to 271 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428); capped by parent total 271. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 271 to 271 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426); capped by parent total 271. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -59004,7 +59075,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -59016,6 +59087,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -59042,6 +59114,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -59071,8 +59144,8 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [
      {
@@ -59092,7 +59165,7 @@
       "value": 271
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 271 to 271 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428); capped by parent total 271. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 271 to 271 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426); capped by parent total 271. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -59141,7 +59214,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -59153,6 +59226,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -59179,6 +59253,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -59208,8 +59283,8 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [
      {
@@ -59229,7 +59304,7 @@
       "value": 271
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 271 to 271 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428); capped by parent total 271. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 271 to 271 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426); capped by parent total 271. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -59276,7 +59351,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -59288,6 +59363,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -59314,6 +59390,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -59343,8 +59420,8 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [
      {
@@ -59364,7 +59441,7 @@
       "value": 271
      }
     ],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 271 to 271 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428); capped by parent total 271. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 271 to 271 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426); capped by parent total 271. Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -59439,8 +59516,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -59450,7 +59527,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -59462,6 +59539,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -59488,6 +59566,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -59517,11 +59596,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -59559,8 +59638,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -59570,7 +59649,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -59582,6 +59661,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -59608,6 +59688,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -59637,11 +59718,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -59679,8 +59760,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -59690,7 +59771,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -59702,6 +59783,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -59728,6 +59810,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -59757,11 +59840,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -59797,8 +59880,8 @@
     "status": "reconstructed",
     "method": "peer_quartiles",
     "tier": "plausible-procedural",
-    "min": 340,
-    "max": 428,
+    "min": 335,
+    "max": 426,
     "sources": [
      "KIT-OOB-RECON"
     ],
@@ -59808,7 +59891,7 @@
      "peer_set": "army",
      "peer_set_unit": "cs-anv",
      "cross_army": false,
-     "n_peers": 31,
+     "n_peers": 32,
      "peer_ids": [
       "cs-1c-hood-anderson-9ga",
       "cs-1c-hood-benning-15ga",
@@ -59820,6 +59903,7 @@
       "cs-1c-hood-law-48al",
       "cs-1c-hood-robertson-1tx",
       "cs-1c-hood-robertson-3ar",
+      "cs-1c-mclaws-kershaw-8sc",
       "cs-1c-pickett-armistead-14va",
       "cs-1c-pickett-armistead-38va",
       "cs-1c-pickett-armistead-53va",
@@ -59846,6 +59930,7 @@
       114,
       200,
       210,
+      215,
       271,
       275,
       312,
@@ -59875,11 +59960,11 @@
       550,
       640
      ],
-     "p25": 340,
-     "p75": 428
+     "p25": 335,
+     "p75": 426
     },
     "caps": [],
-    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 340 to 428 = the interquartile range of the strengths of its peers (31 units of the same army, level and arm in its army, strengths 114, 200, 210, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 340 and 428). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
+    "basis": "RECONSTRUCTED, not documented: no report or return held prints this unit's strength. Range 335 to 426 = the interquartile range of the strengths of its peers (32 units of the same army, level and arm in its army, strengths 114, 200, 210, 215, 271, 275, 312, 335, 340, 342, 348, 348, 350, 350, 350, 350, 360, 361, 363, 375, 382, 383, 409, 426, 428, 440, 445, 452, 479, 518, 550, 640; 25th and 75th percentile 335 and 426). Nothing is claimed about this unit; it is drawn at the top of the range, as every range is, and it is never above the total of the formation it sits in. Register EG-RECON-STR-1."
    }
   },
   {
@@ -59992,7 +60077,7 @@
    ],
    "strength_reconstruction_open": {
     "why": "blocked_parent_total",
-    "detail": "the total of cs-3c-pender-scales (table 500, estimate_in_report|not_stated) leaves 100 men for each of the 5 unit(s) to reconstruct, less than half the lower quartile of their peers (340): the total and the documented siblings do not fit the peers, so no range is built (a figure that small would claim a precision the record does not have); the unit keeps the layer's procedural share",
+    "detail": "the total of cs-3c-pender-scales (table 500, estimate_in_report|not_stated) leaves 100 men for each of the 5 unit(s) to reconstruct, less than half the lower quartile of their peers (335): the total and the documented siblings do not fit the peers, so no range is built (a figure that small would claim a precision the record does not have); the unit keeps the layer's procedural share",
     "owner": "cs-3c-pender-scales"
    }
   },
@@ -60029,7 +60114,7 @@
    ],
    "strength_reconstruction_open": {
     "why": "blocked_parent_total",
-    "detail": "the total of cs-3c-pender-scales (table 500, estimate_in_report|not_stated) leaves 100 men for each of the 5 unit(s) to reconstruct, less than half the lower quartile of their peers (340): the total and the documented siblings do not fit the peers, so no range is built (a figure that small would claim a precision the record does not have); the unit keeps the layer's procedural share",
+    "detail": "the total of cs-3c-pender-scales (table 500, estimate_in_report|not_stated) leaves 100 men for each of the 5 unit(s) to reconstruct, less than half the lower quartile of their peers (335): the total and the documented siblings do not fit the peers, so no range is built (a figure that small would claim a precision the record does not have); the unit keeps the layer's procedural share",
     "owner": "cs-3c-pender-scales"
    }
   },
@@ -60066,7 +60151,7 @@
    ],
    "strength_reconstruction_open": {
     "why": "blocked_parent_total",
-    "detail": "the total of cs-3c-pender-scales (table 500, estimate_in_report|not_stated) leaves 100 men for each of the 5 unit(s) to reconstruct, less than half the lower quartile of their peers (340): the total and the documented siblings do not fit the peers, so no range is built (a figure that small would claim a precision the record does not have); the unit keeps the layer's procedural share",
+    "detail": "the total of cs-3c-pender-scales (table 500, estimate_in_report|not_stated) leaves 100 men for each of the 5 unit(s) to reconstruct, less than half the lower quartile of their peers (335): the total and the documented siblings do not fit the peers, so no range is built (a figure that small would claim a precision the record does not have); the unit keeps the layer's procedural share",
     "owner": "cs-3c-pender-scales"
    }
   },
@@ -60112,7 +60197,7 @@
    ],
    "strength_reconstruction_open": {
     "why": "blocked_parent_total",
-    "detail": "the total of cs-3c-pender-scales (table 500, estimate_in_report|not_stated) leaves 100 men for each of the 5 unit(s) to reconstruct, less than half the lower quartile of their peers (340): the total and the documented siblings do not fit the peers, so no range is built (a figure that small would claim a precision the record does not have); the unit keeps the layer's procedural share",
+    "detail": "the total of cs-3c-pender-scales (table 500, estimate_in_report|not_stated) leaves 100 men for each of the 5 unit(s) to reconstruct, less than half the lower quartile of their peers (335): the total and the documented siblings do not fit the peers, so no range is built (a figure that small would claim a precision the record does not have); the unit keeps the layer's procedural share",
     "owner": "cs-3c-pender-scales"
    }
   },
@@ -60156,7 +60241,7 @@
    ],
    "strength_reconstruction_open": {
     "why": "blocked_parent_total",
-    "detail": "the total of cs-3c-pender-scales (table 500, estimate_in_report|not_stated) leaves 100 men for each of the 5 unit(s) to reconstruct, less than half the lower quartile of their peers (340): the total and the documented siblings do not fit the peers, so no range is built (a figure that small would claim a precision the record does not have); the unit keeps the layer's procedural share",
+    "detail": "the total of cs-3c-pender-scales (table 500, estimate_in_report|not_stated) leaves 100 men for each of the 5 unit(s) to reconstruct, less than half the lower quartile of their peers (335): the total and the documented siblings do not fit the peers, so no range is built (a figure that small would claim a precision the record does not have); the unit keeps the layer's procedural share",
     "owner": "cs-3c-pender-scales"
    }
   },
