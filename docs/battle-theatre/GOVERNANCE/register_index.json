@@ -29870,6 +29870,29 @@
   "source_file": "tools/bt/register_recon_q06_1.py"
  },
  {
+  "id": "EG-RECON-Q14-4",
+  "title": "A gun whose nearest enemy unit lies within the position uncertainty plays its fire with no round, range or target (74 pieces of 12 batteries in the default scenario, among them 13 pieces of Cabell's battalion that a 14 m shift of layout put inside the uncertainty); the stretch list is published, marked",
+  "rids": [
+   "R04",
+   "R10",
+   "R12"
+  ],
+  "cat": "precision (positional uncertainty of the range basis)",
+  "desc": "Rule of the crowd driver (src/crowd/gun-slices.mjs, EG-GUN-04): the distance from a piece to the centre of the nearest enemy unit is used as a range only where it exceeds the combined 1-sigma position uncertainty of the two ends; inside it no round, no range, no target and no melee is claimed and the piece still fires (the record says the unit fired). The re-run of the downstream chain at commit 5c64ec32 (the 8th South Carolina entered at 215, and the peer-quartile ranges of 76 further reconstructed units re-computed) changed the widths of the Confederate units, the packing and separation of the layout moved the 7th New Jersey (Burling) by 14 m, and the distance of Cabell's pieces (1st North Carolina A 3 pieces, 1st Richmond Howitzers 4, Pulaski Georgia 4, Troup Georgia 2 of 4) to it fell from 98 m to 84 m against a combined sigma of 84 m: the 13 target-bearing fire plans they had (canister at the unit centre) are no longer emitted, so 46 Q14.2/Q14.3 items of the gate are no longer produced (Q14 default 790 items / PASS 733 to 764 / PASS 707, FAIL 7 unchanged).",
+  "why": "No source held prints the target or the range of these batteries for these minutes; the only range was the distance between two placed points, and the old 98 m lay 1.2 sigma from the boundary, so it was as unresolved in substance as the 84 m is by the rule: a claim that flips on a 14 m change of a procedural layout is not evidence. The rule of EG-GUN-04 (review of 18d9e829: XII Corps guns fired canister at \"101 to 143 m\", two point estimates 490 m and 125 m uncertain) stays; a target inside the uncertainty is not restored, and gates and thresholds are not touched.",
+  "searched": "2027-01-01 No report text searched: the entry records where the layer's own rule withholds a claim. Differential run in the product (three builds of history/units.json: the committed file of 7f564bb8, the committed file of 5c64ec32, and each of the two halves of their difference); see register/search_logs/EG-RECON-Q14-4.json and DEC-RECON-Q14-4.",
+  "subst": "The product is unchanged: the pieces fire, with the cycle and stock of their type, without a round and a target. The list of every such stretch (battery, piece, window, nearest enemy, distance, sigma) is generated from the product by tools/bt/gun_unresolved.mjs into GOVERNANCE/gun_fire_unresolved.json (idempotent, --check), so the withheld claims are counted and named, not silent.",
+  "recon": "None added. A target is drawn only where the distance exceeds the uncertainty or a report prints the range (gun-fire-record.json windows); neither holds for these stretches.",
+  "tier": "plausible-procedural",
+  "competing": "The nearest-centre target at 98 m (old layout) against none at 84 m (new layout): the same evidence, a layout change of 14 m; neither is a reading of a source.",
+  "marking": "This entry and the published list; EG-GUN-04 for the class. The fire plan of each piece carries its round basis text (FirePlan.roundBasis).",
+  "impact": "The pieces listed show the cycle of fire with no shell flight, round named or impact; the default scenario otherwise unchanged.",
+  "owner_q": "None as an owner act. Delegated decision DEC-RECON-Q14-4, reversible (delete the tool, the list, this entry and the test).",
+  "rec": "Accept. A report that prints the range or the target of Cabell's battalion on the afternoon of 2 July, or a placement source that narrows the position uncertainty of the batteries or of Burling's brigade below the distance, would restore the target on evidence.",
+  "status": "open",
+  "source_file": "tools/bt/register_recon_q14_4.py"
+ },
+ {
   "id": "EG-RECON-Q14-3",
   "title": "I Corps artillery total read as the sum of its five battalions; the Q14 items that stay open (4th US G, 2nd Maine B, Q14.7 state 11, G-04, G-08, army totals, Spencer rate)",
   "rids": [

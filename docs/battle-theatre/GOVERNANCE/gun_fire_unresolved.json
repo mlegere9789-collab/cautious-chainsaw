@@ -1,0 +1,763 @@
+{
+ "schema": "bt-gun-fire-unresolved/1",
+ "scenario": "default",
+ "register": "EG-RECON-Q14-4",
+ "rule": "gun-slices.mjs: the nearest enemy centre lies within the combined 1-sigma position uncertainty of the piece and that unit (distance_m <= sigma_m): no round, no range, no target; the fire is played",
+ "pieces": 74,
+ "batteries": {
+  "cs-1c-mclaws-cabell-1ncarta": 3,
+  "cs-1c-mclaws-cabell-1richmondhowitzers": 4,
+  "cs-1c-mclaws-cabell-pulaskiga": 4,
+  "cs-1c-mclaws-cabell-troupga": 2,
+  "cs-3c-anderson-cutts-coa": 5,
+  "cs-3c-anderson-cutts-coc": 5,
+  "us-12c-art-1nym": 8,
+  "us-12c-art-4usf": 12,
+  "us-12c-art-5usk": 8,
+  "us-12c-art-pae": 12,
+  "us-art-reserve-taft-2ct": 6,
+  "us-art-reserve-taft-5ny": 5
+ },
+ "rows": [
+  {
+   "battery": "cs-1c-mclaws-cabell-1ncarta",
+   "piece": "cs-1c-mclaws-cabell-1ncarta#gun294",
+   "seg": 2,
+   "start_s": 2815212,
+   "end_s": 2818800,
+   "nearest_enemy": "us-3c-2d-burling-8nj",
+   "distance_m": 81.4,
+   "sigma_m": 84.2
+  },
+  {
+   "battery": "cs-1c-mclaws-cabell-1ncarta",
+   "piece": "cs-1c-mclaws-cabell-1ncarta#gun295",
+   "seg": 2,
+   "start_s": 2815212,
+   "end_s": 2818800,
+   "nearest_enemy": "us-3c-2d-burling-115pa",
+   "distance_m": 81.9,
+   "sigma_m": 84.2
+  },
+  {
+   "battery": "cs-1c-mclaws-cabell-1ncarta",
+   "piece": "cs-1c-mclaws-cabell-1ncarta#gun296",
+   "seg": 2,
+   "start_s": 2815212,
+   "end_s": 2818800,
+   "nearest_enemy": "us-3c-2d-burling-115pa",
+   "distance_m": 82.4,
+   "sigma_m": 84.2
+  },
+  {
+   "battery": "cs-1c-mclaws-cabell-1richmondhowitzers",
+   "piece": "cs-1c-mclaws-cabell-1richmondhowitzers#gun297",
+   "seg": 2,
+   "start_s": 2815212,
+   "end_s": 2818800,
+   "nearest_enemy": "us-3c-2d-burling-7nj",
+   "distance_m": 79.8,
+   "sigma_m": 84.2
+  },
+  {
+   "battery": "cs-1c-mclaws-cabell-1richmondhowitzers",
+   "piece": "cs-1c-mclaws-cabell-1richmondhowitzers#gun298",
+   "seg": 2,
+   "start_s": 2815212,
+   "end_s": 2818800,
+   "nearest_enemy": "us-3c-2d-burling-7nj",
+   "distance_m": 80.6,
+   "sigma_m": 84.2
+  },
+  {
+   "battery": "cs-1c-mclaws-cabell-1richmondhowitzers",
+   "piece": "cs-1c-mclaws-cabell-1richmondhowitzers#gun299",
+   "seg": 2,
+   "start_s": 2815212,
+   "end_s": 2818800,
+   "nearest_enemy": "us-3c-2d-burling-8nj",
+   "distance_m": 80.3,
+   "sigma_m": 84.2
+  },
+  {
+   "battery": "cs-1c-mclaws-cabell-1richmondhowitzers",
+   "piece": "cs-1c-mclaws-cabell-1richmondhowitzers#gun300",
+   "seg": 2,
+   "start_s": 2815212,
+   "end_s": 2818800,
+   "nearest_enemy": "us-3c-2d-burling-115pa",
+   "distance_m": 81,
+   "sigma_m": 84.2
+  },
+  {
+   "battery": "cs-1c-mclaws-cabell-pulaskiga",
+   "piece": "cs-1c-mclaws-cabell-pulaskiga#gun301",
+   "seg": 2,
+   "start_s": 2815212,
+   "end_s": 2818800,
+   "nearest_enemy": "us-3c-2d-burling-7nj",
+   "distance_m": 83.6,
+   "sigma_m": 84.2
+  },
+  {
+   "battery": "cs-1c-mclaws-cabell-pulaskiga",
+   "piece": "cs-1c-mclaws-cabell-pulaskiga#gun302",
+   "seg": 2,
+   "start_s": 2815212,
+   "end_s": 2818800,
+   "nearest_enemy": "us-3c-2d-burling-7nj",
+   "distance_m": 80.5,
+   "sigma_m": 84.2
+  },
+  {
+   "battery": "cs-1c-mclaws-cabell-pulaskiga",
+   "piece": "cs-1c-mclaws-cabell-pulaskiga#gun303",
+   "seg": 2,
+   "start_s": 2815212,
+   "end_s": 2818800,
+   "nearest_enemy": "us-3c-2d-burling-7nj",
+   "distance_m": 79.8,
+   "sigma_m": 84.2
+  },
+  {
+   "battery": "cs-1c-mclaws-cabell-pulaskiga",
+   "piece": "cs-1c-mclaws-cabell-pulaskiga#gun304",
+   "seg": 2,
+   "start_s": 2815212,
+   "end_s": 2818800,
+   "nearest_enemy": "us-3c-2d-burling-8nj",
+   "distance_m": 80.4,
+   "sigma_m": 84.2
+  },
+  {
+   "battery": "cs-1c-mclaws-cabell-troupga",
+   "piece": "cs-1c-mclaws-cabell-troupga#gun307",
+   "seg": 2,
+   "start_s": 2815212,
+   "end_s": 2818800,
+   "nearest_enemy": "us-3c-2d-burling-7nj",
+   "distance_m": 82,
+   "sigma_m": 84.2
+  },
+  {
+   "battery": "cs-1c-mclaws-cabell-troupga",
+   "piece": "cs-1c-mclaws-cabell-troupga#gun308",
+   "seg": 2,
+   "start_s": 2815212,
+   "end_s": 2818800,
+   "nearest_enemy": "us-3c-2d-burling-7nj",
+   "distance_m": 79.9,
+   "sigma_m": 84.2
+  },
+  {
+   "battery": "cs-3c-anderson-cutts-coa",
+   "piece": "cs-3c-anderson-cutts-coa#gun414",
+   "seg": 2,
+   "start_s": 2815212,
+   "end_s": 2818800,
+   "nearest_enemy": "us-1c-1d-meredith-7wi",
+   "distance_m": 92.3,
+   "sigma_m": 499.9
+  },
+  {
+   "battery": "cs-3c-anderson-cutts-coa",
+   "piece": "cs-3c-anderson-cutts-coa#gun415",
+   "seg": 2,
+   "start_s": 2815212,
+   "end_s": 2818800,
+   "nearest_enemy": "us-1c-1d-meredith-7wi",
+   "distance_m": 95.7,
+   "sigma_m": 499.9
+  },
+  {
+   "battery": "cs-3c-anderson-cutts-coa",
+   "piece": "cs-3c-anderson-cutts-coa#gun416",
+   "seg": 2,
+   "start_s": 2815212,
+   "end_s": 2818800,
+   "nearest_enemy": "us-1c-1d-meredith-7wi",
+   "distance_m": 101,
+   "sigma_m": 499.9
+  },
+  {
+   "battery": "cs-3c-anderson-cutts-coa",
+   "piece": "cs-3c-anderson-cutts-coa#gun417",
+   "seg": 2,
+   "start_s": 2815212,
+   "end_s": 2818800,
+   "nearest_enemy": "us-1c-1d-meredith-7wi",
+   "distance_m": 107.8,
+   "sigma_m": 499.9
+  },
+  {
+   "battery": "cs-3c-anderson-cutts-coa",
+   "piece": "cs-3c-anderson-cutts-coa#gun418",
+   "seg": 2,
+   "start_s": 2815212,
+   "end_s": 2818800,
+   "nearest_enemy": "us-1c-1d-meredith-7wi",
+   "distance_m": 116,
+   "sigma_m": 499.9
+  },
+  {
+   "battery": "cs-3c-anderson-cutts-coc",
+   "piece": "cs-3c-anderson-cutts-coc#gun425",
+   "seg": 2,
+   "start_s": 2815212,
+   "end_s": 2818800,
+   "nearest_enemy": "us-1c-1d-meredith-6wi",
+   "distance_m": 91.4,
+   "sigma_m": 499.9
+  },
+  {
+   "battery": "cs-3c-anderson-cutts-coc",
+   "piece": "cs-3c-anderson-cutts-coc#gun426",
+   "seg": 2,
+   "start_s": 2815212,
+   "end_s": 2818800,
+   "nearest_enemy": "us-1c-1d-meredith-6wi",
+   "distance_m": 91.5,
+   "sigma_m": 499.9
+  },
+  {
+   "battery": "cs-3c-anderson-cutts-coc",
+   "piece": "cs-3c-anderson-cutts-coc#gun427",
+   "seg": 2,
+   "start_s": 2815212,
+   "end_s": 2818800,
+   "nearest_enemy": "us-1c-1d-meredith-7wi",
+   "distance_m": 90.8,
+   "sigma_m": 499.9
+  },
+  {
+   "battery": "cs-3c-anderson-cutts-coc",
+   "piece": "cs-3c-anderson-cutts-coc#gun428",
+   "seg": 2,
+   "start_s": 2815212,
+   "end_s": 2818800,
+   "nearest_enemy": "us-1c-1d-meredith-7wi",
+   "distance_m": 91.7,
+   "sigma_m": 499.9
+  },
+  {
+   "battery": "cs-3c-anderson-cutts-coc",
+   "piece": "cs-3c-anderson-cutts-coc#gun429",
+   "seg": 2,
+   "start_s": 2815212,
+   "end_s": 2818800,
+   "nearest_enemy": "us-1c-1d-meredith-7wi",
+   "distance_m": 94.8,
+   "sigma_m": 499.9
+  },
+  {
+   "battery": "us-12c-art-1nym",
+   "piece": "us-12c-art-1nym#gun136",
+   "seg": 5,
+   "start_s": 2781012,
+   "end_s": 2781900,
+   "nearest_enemy": "cs-2c-early-smith-31va",
+   "distance_m": 109.1,
+   "sigma_m": 492.2
+  },
+  {
+   "battery": "us-12c-art-1nym",
+   "piece": "us-12c-art-1nym#gun136",
+   "seg": 7,
+   "start_s": 2784612,
+   "end_s": 2800800,
+   "nearest_enemy": "cs-2c-early-smith-31va",
+   "distance_m": 109.1,
+   "sigma_m": 492.2
+  },
+  {
+   "battery": "us-12c-art-1nym",
+   "piece": "us-12c-art-1nym#gun137",
+   "seg": 5,
+   "start_s": 2781012,
+   "end_s": 2781900,
+   "nearest_enemy": "cs-2c-early-smith-31va",
+   "distance_m": 97.7,
+   "sigma_m": 492.2
+  },
+  {
+   "battery": "us-12c-art-1nym",
+   "piece": "us-12c-art-1nym#gun137",
+   "seg": 7,
+   "start_s": 2784612,
+   "end_s": 2800800,
+   "nearest_enemy": "cs-2c-early-smith-31va",
+   "distance_m": 97.7,
+   "sigma_m": 492.2
+  },
+  {
+   "battery": "us-12c-art-1nym",
+   "piece": "us-12c-art-1nym#gun138",
+   "seg": 5,
+   "start_s": 2781012,
+   "end_s": 2781900,
+   "nearest_enemy": "cs-2c-early-smith-31va",
+   "distance_m": 87.1,
+   "sigma_m": 492.2
+  },
+  {
+   "battery": "us-12c-art-1nym",
+   "piece": "us-12c-art-1nym#gun138",
+   "seg": 7,
+   "start_s": 2784612,
+   "end_s": 2800800,
+   "nearest_enemy": "cs-2c-early-smith-31va",
+   "distance_m": 87.1,
+   "sigma_m": 492.2
+  },
+  {
+   "battery": "us-12c-art-1nym",
+   "piece": "us-12c-art-1nym#gun139",
+   "seg": 5,
+   "start_s": 2781012,
+   "end_s": 2781900,
+   "nearest_enemy": "cs-2c-early-smith-31va",
+   "distance_m": 77.6,
+   "sigma_m": 492.2
+  },
+  {
+   "battery": "us-12c-art-1nym",
+   "piece": "us-12c-art-1nym#gun139",
+   "seg": 7,
+   "start_s": 2784612,
+   "end_s": 2800800,
+   "nearest_enemy": "cs-2c-early-smith-31va",
+   "distance_m": 77.6,
+   "sigma_m": 492.2
+  },
+  {
+   "battery": "us-12c-art-4usf",
+   "piece": "us-12c-art-4usf#gun146",
+   "seg": 5,
+   "start_s": 2781012,
+   "end_s": 2781900,
+   "nearest_enemy": "cs-2c-rodes-daniel-43nc",
+   "distance_m": 107.7,
+   "sigma_m": 505.7
+  },
+  {
+   "battery": "us-12c-art-4usf",
+   "piece": "us-12c-art-4usf#gun146",
+   "seg": 7,
+   "start_s": 2784612,
+   "end_s": 2800800,
+   "nearest_enemy": "cs-2c-rodes-daniel-43nc",
+   "distance_m": 107.7,
+   "sigma_m": 505.7
+  },
+  {
+   "battery": "us-12c-art-4usf",
+   "piece": "us-12c-art-4usf#gun147",
+   "seg": 5,
+   "start_s": 2781012,
+   "end_s": 2781900,
+   "nearest_enemy": "cs-2c-rodes-daniel-45nc",
+   "distance_m": 120,
+   "sigma_m": 505.7
+  },
+  {
+   "battery": "us-12c-art-4usf",
+   "piece": "us-12c-art-4usf#gun147",
+   "seg": 7,
+   "start_s": 2784612,
+   "end_s": 2800800,
+   "nearest_enemy": "cs-2c-rodes-daniel-45nc",
+   "distance_m": 120,
+   "sigma_m": 505.7
+  },
+  {
+   "battery": "us-12c-art-4usf",
+   "piece": "us-12c-art-4usf#gun148",
+   "seg": 5,
+   "start_s": 2781012,
+   "end_s": 2781900,
+   "nearest_enemy": "cs-2c-rodes-daniel-45nc",
+   "distance_m": 129.2,
+   "sigma_m": 505.7
+  },
+  {
+   "battery": "us-12c-art-4usf",
+   "piece": "us-12c-art-4usf#gun148",
+   "seg": 7,
+   "start_s": 2784612,
+   "end_s": 2800800,
+   "nearest_enemy": "cs-2c-rodes-daniel-45nc",
+   "distance_m": 129.2,
+   "sigma_m": 505.7
+  },
+  {
+   "battery": "us-12c-art-4usf",
+   "piece": "us-12c-art-4usf#gun149",
+   "seg": 5,
+   "start_s": 2781012,
+   "end_s": 2781900,
+   "nearest_enemy": "cs-2c-early-smith-31va",
+   "distance_m": 124.6,
+   "sigma_m": 492.2
+  },
+  {
+   "battery": "us-12c-art-4usf",
+   "piece": "us-12c-art-4usf#gun149",
+   "seg": 7,
+   "start_s": 2784612,
+   "end_s": 2800800,
+   "nearest_enemy": "cs-2c-early-smith-31va",
+   "distance_m": 124.6,
+   "sigma_m": 492.2
+  },
+  {
+   "battery": "us-12c-art-4usf",
+   "piece": "us-12c-art-4usf#gun150",
+   "seg": 5,
+   "start_s": 2781012,
+   "end_s": 2781900,
+   "nearest_enemy": "cs-2c-early-smith-31va",
+   "distance_m": 112.7,
+   "sigma_m": 492.2
+  },
+  {
+   "battery": "us-12c-art-4usf",
+   "piece": "us-12c-art-4usf#gun150",
+   "seg": 7,
+   "start_s": 2784612,
+   "end_s": 2800800,
+   "nearest_enemy": "cs-2c-early-smith-31va",
+   "distance_m": 112.7,
+   "sigma_m": 492.2
+  },
+  {
+   "battery": "us-12c-art-4usf",
+   "piece": "us-12c-art-4usf#gun151",
+   "seg": 5,
+   "start_s": 2781012,
+   "end_s": 2781900,
+   "nearest_enemy": "cs-2c-early-smith-31va",
+   "distance_m": 101.4,
+   "sigma_m": 492.2
+  },
+  {
+   "battery": "us-12c-art-4usf",
+   "piece": "us-12c-art-4usf#gun151",
+   "seg": 7,
+   "start_s": 2784612,
+   "end_s": 2800800,
+   "nearest_enemy": "cs-2c-early-smith-31va",
+   "distance_m": 101.4,
+   "sigma_m": 492.2
+  },
+  {
+   "battery": "us-12c-art-5usk",
+   "piece": "us-12c-art-5usk#gun152",
+   "seg": 5,
+   "start_s": 2781012,
+   "end_s": 2781900,
+   "nearest_enemy": "cs-2c-rodes-daniel-43nc",
+   "distance_m": 99.5,
+   "sigma_m": 505.7
+  },
+  {
+   "battery": "us-12c-art-5usk",
+   "piece": "us-12c-art-5usk#gun152",
+   "seg": 7,
+   "start_s": 2784612,
+   "end_s": 2800800,
+   "nearest_enemy": "cs-2c-rodes-daniel-43nc",
+   "distance_m": 99.5,
+   "sigma_m": 505.7
+  },
+  {
+   "battery": "us-12c-art-5usk",
+   "piece": "us-12c-art-5usk#gun153",
+   "seg": 5,
+   "start_s": 2781012,
+   "end_s": 2781900,
+   "nearest_enemy": "cs-2c-rodes-daniel-45nc",
+   "distance_m": 112.9,
+   "sigma_m": 505.7
+  },
+  {
+   "battery": "us-12c-art-5usk",
+   "piece": "us-12c-art-5usk#gun153",
+   "seg": 7,
+   "start_s": 2784612,
+   "end_s": 2800800,
+   "nearest_enemy": "cs-2c-rodes-daniel-45nc",
+   "distance_m": 112.9,
+   "sigma_m": 505.7
+  },
+  {
+   "battery": "us-12c-art-5usk",
+   "piece": "us-12c-art-5usk#gun154",
+   "seg": 5,
+   "start_s": 2781012,
+   "end_s": 2781900,
+   "nearest_enemy": "cs-2c-rodes-daniel-45nc",
+   "distance_m": 121.7,
+   "sigma_m": 505.7
+  },
+  {
+   "battery": "us-12c-art-5usk",
+   "piece": "us-12c-art-5usk#gun154",
+   "seg": 7,
+   "start_s": 2784612,
+   "end_s": 2800800,
+   "nearest_enemy": "cs-2c-rodes-daniel-45nc",
+   "distance_m": 121.7,
+   "sigma_m": 505.7
+  },
+  {
+   "battery": "us-12c-art-5usk",
+   "piece": "us-12c-art-5usk#gun155",
+   "seg": 5,
+   "start_s": 2781012,
+   "end_s": 2781900,
+   "nearest_enemy": "cs-2c-early-smith-31va",
+   "distance_m": 130.8,
+   "sigma_m": 492.2
+  },
+  {
+   "battery": "us-12c-art-5usk",
+   "piece": "us-12c-art-5usk#gun155",
+   "seg": 7,
+   "start_s": 2784612,
+   "end_s": 2800800,
+   "nearest_enemy": "cs-2c-early-smith-31va",
+   "distance_m": 130.8,
+   "sigma_m": 492.2
+  },
+  {
+   "battery": "us-12c-art-pae",
+   "piece": "us-12c-art-pae#gun140",
+   "seg": 5,
+   "start_s": 2781012,
+   "end_s": 2781900,
+   "nearest_enemy": "cs-2c-rodes-daniel-45nc",
+   "distance_m": 125.4,
+   "sigma_m": 505.7
+  },
+  {
+   "battery": "us-12c-art-pae",
+   "piece": "us-12c-art-pae#gun140",
+   "seg": 7,
+   "start_s": 2784612,
+   "end_s": 2800800,
+   "nearest_enemy": "cs-2c-rodes-daniel-45nc",
+   "distance_m": 125.4,
+   "sigma_m": 505.7
+  },
+  {
+   "battery": "us-12c-art-pae",
+   "piece": "us-12c-art-pae#gun141",
+   "seg": 5,
+   "start_s": 2781012,
+   "end_s": 2781900,
+   "nearest_enemy": "cs-2c-early-smith-31va",
+   "distance_m": 129.5,
+   "sigma_m": 492.2
+  },
+  {
+   "battery": "us-12c-art-pae",
+   "piece": "us-12c-art-pae#gun141",
+   "seg": 7,
+   "start_s": 2784612,
+   "end_s": 2800800,
+   "nearest_enemy": "cs-2c-early-smith-31va",
+   "distance_m": 129.5,
+   "sigma_m": 492.2
+  },
+  {
+   "battery": "us-12c-art-pae",
+   "piece": "us-12c-art-pae#gun142",
+   "seg": 5,
+   "start_s": 2781012,
+   "end_s": 2781900,
+   "nearest_enemy": "cs-2c-early-smith-31va",
+   "distance_m": 117.5,
+   "sigma_m": 492.2
+  },
+  {
+   "battery": "us-12c-art-pae",
+   "piece": "us-12c-art-pae#gun142",
+   "seg": 7,
+   "start_s": 2784612,
+   "end_s": 2800800,
+   "nearest_enemy": "cs-2c-early-smith-31va",
+   "distance_m": 117.5,
+   "sigma_m": 492.2
+  },
+  {
+   "battery": "us-12c-art-pae",
+   "piece": "us-12c-art-pae#gun143",
+   "seg": 5,
+   "start_s": 2781012,
+   "end_s": 2781900,
+   "nearest_enemy": "cs-2c-early-smith-31va",
+   "distance_m": 105.9,
+   "sigma_m": 492.2
+  },
+  {
+   "battery": "us-12c-art-pae",
+   "piece": "us-12c-art-pae#gun143",
+   "seg": 7,
+   "start_s": 2784612,
+   "end_s": 2800800,
+   "nearest_enemy": "cs-2c-early-smith-31va",
+   "distance_m": 105.9,
+   "sigma_m": 492.2
+  },
+  {
+   "battery": "us-12c-art-pae",
+   "piece": "us-12c-art-pae#gun144",
+   "seg": 5,
+   "start_s": 2781012,
+   "end_s": 2781900,
+   "nearest_enemy": "cs-2c-early-smith-31va",
+   "distance_m": 95,
+   "sigma_m": 492.2
+  },
+  {
+   "battery": "us-12c-art-pae",
+   "piece": "us-12c-art-pae#gun144",
+   "seg": 7,
+   "start_s": 2784612,
+   "end_s": 2800800,
+   "nearest_enemy": "cs-2c-early-smith-31va",
+   "distance_m": 95,
+   "sigma_m": 492.2
+  },
+  {
+   "battery": "us-12c-art-pae",
+   "piece": "us-12c-art-pae#gun145",
+   "seg": 5,
+   "start_s": 2781012,
+   "end_s": 2781900,
+   "nearest_enemy": "cs-2c-early-smith-31va",
+   "distance_m": 85,
+   "sigma_m": 492.2
+  },
+  {
+   "battery": "us-12c-art-pae",
+   "piece": "us-12c-art-pae#gun145",
+   "seg": 7,
+   "start_s": 2784612,
+   "end_s": 2800800,
+   "nearest_enemy": "cs-2c-early-smith-31va",
+   "distance_m": 85,
+   "sigma_m": 492.2
+  },
+  {
+   "battery": "us-art-reserve-taft-2ct",
+   "piece": "us-art-reserve-taft-2ct#gun202",
+   "seg": 3,
+   "start_s": 2815212,
+   "end_s": 2817000,
+   "nearest_enemy": "cs-1c-pickett-armistead-53va",
+   "distance_m": 140.1,
+   "sigma_m": 142.6
+  },
+  {
+   "battery": "us-art-reserve-taft-2ct",
+   "piece": "us-art-reserve-taft-2ct#gun203",
+   "seg": 3,
+   "start_s": 2815212,
+   "end_s": 2817000,
+   "nearest_enemy": "cs-1c-pickett-armistead-53va",
+   "distance_m": 134.1,
+   "sigma_m": 142.6
+  },
+  {
+   "battery": "us-art-reserve-taft-2ct",
+   "piece": "us-art-reserve-taft-2ct#gun204",
+   "seg": 3,
+   "start_s": 2815212,
+   "end_s": 2817000,
+   "nearest_enemy": "cs-1c-pickett-armistead-53va",
+   "distance_m": 129.3,
+   "sigma_m": 142.6
+  },
+  {
+   "battery": "us-art-reserve-taft-2ct",
+   "piece": "us-art-reserve-taft-2ct#gun205",
+   "seg": 3,
+   "start_s": 2815212,
+   "end_s": 2817000,
+   "nearest_enemy": "cs-1c-pickett-armistead-53va",
+   "distance_m": 125.9,
+   "sigma_m": 142.6
+  },
+  {
+   "battery": "us-art-reserve-taft-2ct",
+   "piece": "us-art-reserve-taft-2ct#gun206",
+   "seg": 3,
+   "start_s": 2815212,
+   "end_s": 2817000,
+   "nearest_enemy": "cs-1c-pickett-armistead-53va",
+   "distance_m": 124,
+   "sigma_m": 142.6
+  },
+  {
+   "battery": "us-art-reserve-taft-2ct",
+   "piece": "us-art-reserve-taft-2ct#gun207",
+   "seg": 3,
+   "start_s": 2815212,
+   "end_s": 2817000,
+   "nearest_enemy": "cs-1c-pickett-kemper-1va",
+   "distance_m": 119.9,
+   "sigma_m": 142.6
+  },
+  {
+   "battery": "us-art-reserve-taft-5ny",
+   "piece": "us-art-reserve-taft-5ny#gun208",
+   "seg": 6,
+   "start_s": 2813412,
+   "end_s": 2817000,
+   "nearest_enemy": "cs-1c-pickett-armistead-38va",
+   "distance_m": 130.4,
+   "sigma_m": 142.6
+  },
+  {
+   "battery": "us-art-reserve-taft-5ny",
+   "piece": "us-art-reserve-taft-5ny#gun209",
+   "seg": 6,
+   "start_s": 2813412,
+   "end_s": 2817000,
+   "nearest_enemy": "cs-1c-pickett-armistead-38va",
+   "distance_m": 138.8,
+   "sigma_m": 142.6
+  },
+  {
+   "battery": "us-art-reserve-taft-5ny",
+   "piece": "us-art-reserve-taft-5ny#gun210",
+   "seg": 6,
+   "start_s": 2813412,
+   "end_s": 2817000,
+   "nearest_enemy": "cs-1c-pickett-armistead-53va",
+   "distance_m": 137.5,
+   "sigma_m": 142.6
+  },
+  {
+   "battery": "us-art-reserve-taft-5ny",
+   "piece": "us-art-reserve-taft-5ny#gun211",
+   "seg": 6,
+   "start_s": 2813412,
+   "end_s": 2817000,
+   "nearest_enemy": "cs-1c-pickett-armistead-53va",
+   "distance_m": 132,
+   "sigma_m": 142.6
+  },
+  {
+   "battery": "us-art-reserve-taft-5ny",
+   "piece": "us-art-reserve-taft-5ny#gun212",
+   "seg": 6,
+   "start_s": 2813412,
+   "end_s": 2817000,
+   "nearest_enemy": "cs-1c-pickett-armistead-53va",
+   "distance_m": 127.8,
+   "sigma_m": 142.6
+  }
+ ]
+}

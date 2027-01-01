@@ -1,0 +1,23 @@
+[
+ {
+  "source_id": "differential, history/units.json of 7f564bb8 against 5c64ec32",
+  "locator": "nearest enemy of cs-1c-mclaws-cabell-pulaskiga#gun301 at 2815212 s",
+  "date_searched": "2027-01-01",
+  "result": "found: us-3c-2d-burling-7nj, centre (-2918,3126) m, distance 98 m, sigma 84 m (7f564bb8); centre (-2927,3137) m, distance 84 m, sigma 84 m (5c64ec32); gun at (-2977,3203) in both",
+  "note": "the gun does not move; the enemy centre does"
+ },
+ {
+  "source_id": "differential, only the 8th South Carolina entry taken from 5c64ec32",
+  "locator": "same",
+  "date_searched": "2027-01-01",
+  "result": "found: distance 98 m, target kept",
+  "note": "the entry alone does not flip it"
+ },
+ {
+  "source_id": "differential, everything but the 8th South Carolina entry taken from 5c64ec32",
+  "locator": "same",
+  "date_searched": "2027-01-01",
+  "result": "found: distance 101 m, target kept",
+  "note": "the 76 re-computed ranges alone do not flip it; the two together do (84 m): an interaction through the width of the units in the packing"
+ }
+]
