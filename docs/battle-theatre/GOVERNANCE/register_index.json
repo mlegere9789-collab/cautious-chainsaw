@@ -29847,6 +29847,29 @@
   "source_file": "tools/bt/register_recon_q06_9ma.py"
  },
  {
+  "id": "EG-RECON-Q06-1",
+  "title": "The facing of a group at its place does not follow the road a scenario chooses (the cavalry at the East Cavalry Field, four batteries of the First Virginia Artillery, one battery of the Eleventh Corps); a procedural facing, marked",
+  "rids": [
+   "R04",
+   "R10",
+   "R16"
+  ],
+  "cat": "evidence missing (reconstructed)",
+  "desc": "Where several units stand at one place (a ledger stop of the layer), the layer turns the group by the bearing from where the first unit of the group leaves its road to the place, and packs the units on that facing; the separation rule then moves whole groups that cross. Under a road conflict (CF-ROAD-STUART-FLEE, CF-ROAD-2C-RESERVE, CF-ROAD-11C-ARTY and the others) the first unit of the group came by another road, so the group turned, the pack changed and the separation moved the group by another vector: the fighting position of every unit of the group differed from its position on the starting views (gate Q06.1: the last leg of the chain ended 279 to 365 m from the fighting position for the ten units of the East Cavalry Field (65 to 156 scenario classes each), 4 to 46 m for the four batteries of the First Virginia Artillery, 10 m for one battery of the Eleventh Corps).",
+  "why": "The reports give the road or the direction by which a unit came and the place where it stood; none of the sources held for these units prints the compass facing of a regiment or battery at its place, so the facing is a tuning choice of the layer in every reading (the start views included). It cannot be documented; it can be made independent of a choice that the scenario makes about something else. The repository carries one documented facing for the neighbouring group (Stuart's words for the horse artillery, RC-HORSEART-1, fixed at 225 degrees by the builder for the same reason).",
+  "searched": "2027-01-01 No report text searched: the entry records a rule of the layer. Read in the repository: data/placement.json PO-61 (East Cavalry Field, 3 July 11:00, inferred, no facing field); data/reconstructions.json RC-HORSEART-1 (heading_deg 225 with its basis, fixed so that the slot does not depend on the road); src/history/placement.mjs planTracks (the facing is the bearing from the first unit's road to the place). See register/search_logs/EG-RECON-Q06-1.json.",
+  "subst": "src/history/placement.mjs planTracks takes `headingPlans` (the plans of the starting views); the group facing of ledger places and of day positions is read from the road line of the first unit of the group that has one in those plans. real.mjs passes them when it plans a scenario with chosen readings. On the starting views nothing changes (the same plans are read).",
+  "recon": "The facing of a group at its place is the bearing from the road of the starting view to the place, for every reading of every road conflict. The road, the entry and the route of the unit still follow the chosen reading; only the turn of the group at its place does not.",
+  "tier": "plausible-procedural",
+  "competing": "The facing that a scenario's own road would give (carried until now, and the cause of the moved positions): not drawn any more; a unit whose road is the choice is drawn marching in by that road and standing where it stands on the starting views.",
+  "marking": "The card of each stop keeps its tier and the note of its place; the road conflict card keeps the label \"Default chosen under delegated authority, reversible by the owner\". This entry is named in DEC-RECON-Q06-1.",
+  "impact": "Under the non-default readings of the road conflicts no unit stands elsewhere than on the starting views (the fighting positions are equal in every combination of readings tested); the default scenarios are unchanged (same plans).",
+  "owner_q": "None as an owner act. Delegated decision DEC-RECON-Q06-1, reversible: delete the `headingPlans` argument of planTracks and its use in real.mjs plansFor.",
+  "rec": "Accept. A report or map that prints the facing of the cavalry at the East Cavalry Field (Gregg, Custer, Hampton, Chambliss, Fitz Lee) would replace the procedural facing at that place.",
+  "status": "open",
+  "source_file": "tools/bt/register_recon_q06_1.py"
+ },
+ {
   "id": "EG-RECON-Q14-3",
   "title": "I Corps artillery total read as the sum of its five battalions; the Q14 items that stay open (4th US G, 2nd Maine B, Q14.7 state 11, G-04, G-08, army totals, Spencer rate)",
   "rids": [

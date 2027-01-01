@@ -1,0 +1,16 @@
+# Q06.5 on the non-default readings of the road conflicts: the gate compares the scenario's entry with the DEFAULT plan's road (2026-01-01 measurement, tip ee177ee4)
+
+Status: STAGED, NOT APPLIED. `tools/bt/gates/q06*`, thresholds and `gate_results` were not edited (Law cl. 8; the gate's owner applies it). Recorded in `decision_log.md` as DEC-RECON-Q06-1 (the product side of the same run: Q06.1 is fixed there by a reconstruction, EG-RECON-Q06-1). Not an owner decision; no reconstruction is involved in this staged change, so no EG-* entry.
+
+## What the gate does
+`tools/bt/gates/q06_path.mjs` `recordsFor(sc, ...)` reads the unit's plan with `layer.plans.get(id)`: the plans of the STARTING views of the road conflicts, whichever scenario `sc` is. The enter event and the legs come from the scenario (`B.eventsOf`). Q06.5 (`q06_path.py`) then requires the entry to be within 1 m of that plan's road line (`entry.d_road_m`, `nearestOnLine(plan.line, enter.at)`), and `plan.road` is the road named in the verdict.
+
+## Why that cannot pass on a non-default reading
+A scenario that chooses another road for a unit (CF-ROAD-*, e.g. `CF-ROAD-STUART-WLEE=harrisburg-road`) puts the unit's entry on that road by design (`layer.plansFor(scenario)` gives the plan with that road's line). The distance to the default plan's line (York Pike) is then the distance between two roads: 2,197 to 5,402 m. The product gives the unit a path from the chosen road to the same fighting position (Q06.1 passes once the positions agree: DEC-RECON-Q06-1); the entry is where the chosen road leaves the ground. Nothing on the product side can make two different roads coincide, and moving `layer.plans` with the scenario (a mutable "current scenario" on the layer) would make the record depend on the order of calls: not done.
+
+## The measured items (the last full run of the tip 541f4ed8, read only: `horde/cinema-2026-12-20/round16/gates/q06/Q06.json` of the gates worktree; the tip ee177ee4 differs by gate tooling and documents only)
+1,132 Q06.5 items (48 units), all of the form "the entry is N m from the road of approach": the ten units of the East Cavalry Field, the six horse batteries and the six units of Jenkins' brigade (York Pike), the seven reserve batteries of the Second Corps (Chambersburg Pike, 3,558 and 4,935 m), the four of Jones' battalion (Harrisburg Road, 3,845 m), the three of the Eleventh Corps' artillery (Taneytown Road, 3,909 m), Custer's four regiments (Baltimore Pike, 3,534 m) and the eight cavalry batteries (Taneytown Road, 5,402 m). No Q06.5 item fails for a unit that is on its starting view.
+
+## The staged change: `q06-plan-of-scenario.patch` (1 line, `git apply --check` clean on ee177ee4)
+`recordsFor` reads `layer.plansFor({ choices: sc.choices, optionText: sc.optionText })` (the plan of the scenario it judges; `layer.plans` when the layer has no `plansFor`). No threshold, check or expected value changes: the entry is still required within 1 m of the road line of the scenario's own plan, the legs still within 1 m of each other, the last leg still within 1 m of the fighting position.
+Apply: `git apply docs/battle-theatre/GOVERNANCE/horde/q06-staging/q06-plan-of-scenario.patch`, run the gate and `tests/governance/test_q06_staging.py`.

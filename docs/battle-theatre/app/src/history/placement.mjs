@@ -450,8 +450,11 @@ export class Placement {
 //   dayPos (optional, daypos.mjs DayPositions): the day-level positions of the troop maps (contract 1.5). A plan then also carries `days` (one entry per day the unit has a usable single-label position, plus the
 //   hour-sheet stop where it may be used) and the ledger stops that AGREE with a day position (the ledger place and the position overlap within their stated sigmas) take the slot inside the position.
 //   The times of a day entry belong to real.mjs; here only geometry and the rules that do not depend on a scenario. startOf(id): the default-scenario start of the unit (for the status only).
-export function planTracks({ leaves, placement, gaz, box, unitById, dayPos = null, startOf = null, marchMps = 1.25 }) {
+export function planTracks({ leaves, placement, gaz, box, unitById, dayPos = null, startOf = null, marchMps = 1.25, headingPlans = null }) {
   const plans = new Map(), groups = new Map();                                    // approach id -> leaves in column order
+  // DEC-RECON-Q06-1: the facing of a group at its place (and so the lay-out of its pack and the separation of the groups that cross) is read from the road of the STARTING reading of a road conflict, not from the reading a scenario chooses:
+  // `headingPlans` are the plans of the starting views. The road a unit came by is a choice of the scenario; where the group stands and how it faces is not (plausible-procedural, EG-RECON-Q06-1).
+  const headPlan = (ls, own) => { if (!headingPlans) return own; const h = ls.map(l => headingPlans.get(l.id)).find(p => p && p.line); return h || own; };
   // round 12 (DEC-CIN12-10): a regiment with a printed or reconstructed change to a line is packed at the width of its line, not of its column: laid out side by side at column width, its deployed lines crossed (cinema9-placement counted 67 crossing pairs once the plate followed the deployment, 57 of them with such a regiment)
   for (const L of leaves) L.deployKind = placement.formationsOf(L.id).some(f => f.formation === 'line') ? 'line' : null;
   for (const L of leaves) {
@@ -519,7 +522,7 @@ export function planTracks({ leaves, placement, gaz, box, unitById, dayPos = nul
       const c = g.claim, ctr = { lng: c.lng, lat: c.lat }, ls = g.leaves, depthMax = Math.max(...ls.map(l => l.depth));
       Object.assign(g, { center: ctr, sigma: c.sigma_m, window: dayWindow(c.date), feasible: false, why_not: null, heading: 0, pack: null });
       if (!DayPositions.fits(c, box, 60 + depthMax / 2)) { g.why_not = 'the position lies outside the loaded ground, or too close to its edge for the column'; continue; }
-      const p0 = plans.get(ls[0].id), from = lastDaySlot.get(ls[0].id) || pointAt(p0.line, Math.min(lineLength(p0.line), nearestOnLine(p0.line, ctr).s));
+      const p0 = headPlan(ls, plans.get(ls[0].id)), from = lastDaySlot.get(ls[0].id) || pointAt(p0.line, Math.min(lineLength(p0.line), nearestOnLine(p0.line, ctr).s));
       g.heading = distM(from, ctr) > 30 ? bearingDegLL(from, ctr) : tangentDeg(p0.line, ctr); g.pack = packGroup({ target: ctr, sigma: c.sigma_m, hd: g.heading, ls });
       if (ls.some(l => !insideBox(g.pack.get(l.id).slot, box, l.depth / 2 + 10))) { g.why_not = 'part of the laid-out column would stand outside the loaded ground'; g.pack = null; continue; }
       g.feasible = true; for (const l of ls) lastDaySlot.set(l.id, g.pack.get(l.id).slot);
@@ -542,7 +545,7 @@ export function planTracks({ leaves, placement, gaz, box, unitById, dayPos = nul
   for (const [poId, ls] of carried) {
     const e = placement.po.find(p => p.id === poId), place = gaz.resolve(e.place);
     // heading: the way the group approaches the place (from the end of its road / from where it stood), else the bearing from the road's crossing
-    const L0 = ls[0], p0 = plans.get(L0.id); let from = p0.start;
+    const L0 = ls[0], p0 = headPlan(ls, plans.get(L0.id)); let from = p0.start;
     const prev = stopsOf.get(L0.id).findIndex(x => x.id === poId);
     if (prev > 0) from = slotOf.get(`${stopsOf.get(L0.id)[prev - 1].id}|${L0.id}`)?.slot || from; else if (p0.line) from = pointAt(p0.line, Math.min(lineLength(p0.line), nearestOnLine(p0.line, place.center).s));
     let target = place.center;

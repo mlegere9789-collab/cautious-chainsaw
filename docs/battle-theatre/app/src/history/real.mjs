@@ -132,7 +132,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
     if (!sel.size) return plans;
     const k = [...sel].map(([c, r]) => c + '=' + r).sort().join('|');
     if (!planSets.has(k)) {
-      const alt = planTracks({ ...planArgs, placement: placement.variant(sel) });
+      const alt = planTracks({ ...planArgs, placement: placement.variant(sel), headingPlans: plans });   // DEC-RECON-Q06-1: the facing of a group at its place follows the starting views' roads, whichever reading is chosen
       // round 17 (DEC-RECON-ARRIVALS-2): only the units of a road conflict take the plan of the chosen readings. The whole re-plan also moves neighbours that stand at a shared place by a few metres (the lay-out of a group at a place follows its heading, which follows the road it came by,
       // and the separation rule moves the groups that cross): a unit outside every conflict keeps its plan of the starting views, so that the factorisation the gates rely on (a unit changes only with the conflicts it lists, tests/q456-deps14.test.mjs) holds by construction
       const inRc = new Set(placement.rc.flatMap(r => r.units || [])), merged = new Map(plans); for (const id of inRc) if (alt.has(id)) merged.set(id, alt.get(id));
@@ -695,6 +695,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
     // introspection for tests and the notes
     focus: Math.max(0, units.findIndex(u => u.drawn && u.render.status === 'moving')),
     counts: ((c) => { for (const u of units) c[u.render.status] = (c[u.render.status] || 0) + 1; c.total = units.length; c.drawn = (c.moving || 0) + (c.edge_only || 0); c.not_drawn = c.not_drawn || 0; c.documented_absent = absentBy.size; return c; })({}),
+    plansVariant: (sel, { headed = true } = {}) => planTracks({ ...planArgs, placement: placement.variant(new Map(sel)), ...(headed ? { headingPlans: plans } : {}) }),      // for the tests (tests/road-conflict-slots.test.mjs): the plans of chosen readings with and without the facing rule of DEC-RECON-Q06-1
     plans, plansFor, roadConflicts: placement.rc, pools, lossPools: lp.pools, fateModel: fm, planOf, gunData: bg, gazetteer: gaz, placement, model: am, strengths, speed: SPEED, plan: PLAN, drawnIds,
     report: (scenario = {}) => both(scenario).report,
   };

@@ -1,0 +1,23 @@
+[
+ {
+  "source_id": "data/placement.json PO-61",
+  "locator": "East Cavalry Field, 3 July 11:00, units cs-cav-flee-chambliss",
+  "date_searched": "2027-01-01",
+  "result": "found: tier inferred, no facing, no heading field",
+  "note": "the facing of the group at this place is not held as a value"
+ },
+ {
+  "source_id": "data/reconstructions.json RC-HORSEART-1",
+  "locator": "a facing fixed against the road",
+  "date_searched": "2027-01-01",
+  "result": "found: heading_deg 225, heading_basis says it is fixed so that the slot does not depend on the road the unit came by",
+  "note": "the precedent of this entry for the same ground"
+ },
+ {
+  "source_id": "src/history/placement.mjs planTracks",
+  "locator": "how a group is turned at its place",
+  "date_searched": "2027-01-01",
+  "result": "found: the bearing from the point of the first unit's road nearest to the place (`from`) to the place; `face_to` and a reconstructed `heading_deg` override it",
+  "note": "the source of the scenario dependence of the slot"
+ }
+]

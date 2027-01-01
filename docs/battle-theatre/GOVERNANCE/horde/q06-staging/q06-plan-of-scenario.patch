@@ -1,0 +1,11 @@
+--- a/tools/bt/gates/q06_path.mjs
++++ b/tools/bt/gates/q06_path.mjs
+@@ -42,7 +42,7 @@
+   for (const id of need) {
+     const i = idx.get(id), u = U[i];
+     if (u.children.length) continue;
+-    const plan = layer.plans.get(id) || null, evs = B.eventsOf.get(id) || [], { legs, enter } = legsOf(evs), a = B.arrivalOf.get(id) || null, w = world.units[i];
++    const plan = (layer.plansFor ? layer.plansFor({ choices: sc.choices, optionText: sc.optionText }) : layer.plans).get(id) || null, evs = B.eventsOf.get(id) || [], { legs, enter } = legsOf(evs), a = B.arrivalOf.get(id) || null, w = world.units[i];
+     const ap = u.approach ? { id: u.approach.id, road: u.approach.road, tier: u.approach.tier, owner: u.approach.owner, owner_level: u.approach.owner_level, inherited: !!u.approach.inherited, modelled: !!u.approach.modelled, register: u.approach.register || null, claim: u.approach.claim || null, row: u.approach.row || null, kind: u.approach.kind || null, has_sources: !!(u.approach.claim || u.approach.row || (u.approach.siblings && u.approach.siblings.length)) } : null;
+     const slot = layer.slotOf(id), slotXZ = slot ? geo.xz(slot.lng, slot.lat) : null;
+     const joins = legs.map((l, k) => { const prev = k ? legs[k - 1] : null, from = prev ? prev.end : enter ? geo.xz(enter.at.lng, enter.at.lat) : null, tPrev = prev ? prev.t1 : enter ? enter.t : null; return { i: k, d_m: from ? r6(Math.hypot(l.start[0] - from[0], l.start[1] - from[1])) : null, gap_s: tPrev != null ? r6((l.t0 - tPrev) * 60) : null, after: prev ? 'leg' : 'entry' }; });
