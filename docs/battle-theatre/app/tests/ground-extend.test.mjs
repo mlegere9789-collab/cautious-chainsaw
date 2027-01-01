@@ -28,7 +28,7 @@ test('terrain: the old ground keeps its samples exactly; the strips are the near
   assert.equal(crypto.createHash('sha256').update(srcH).digest('hex'), hl.source.sha256, 'the source copy is the audited source');
   let diff = 0; for (let i = 0; i < N * N; i++) if (u16[i] !== srcU[i]) diff++;
   assert.equal(diff, hl.features_applied.cells_changed, 'the corrected grid differs from the source in exactly the audited cells');
-  assert.ok(diff > 0 && diff < N * N * 0.05, 'a correction exists and is local');
+  assert.ok(diff > 0 && diff < N * N * 0.10, 'a correction exists and is local (DEC-GROUND-CORRECT-2: 5.05 percent of the samples after the 14 Warren-unresolved polygons were levelled; the bound is 10 percent)');
   assert.equal(checkStrips(u16, N, ADD), null, 'every strip sample is the sample of the nearest old edge: no relief is invented');
   assert.equal(meta.extension.tier, 'plausible-procedural'); assert.ok(meta.register.includes('EG-GROUND-EXTEND-1')); assert.match(meta.extension.heights, /not measured/); assert.match(meta.procedural.substitute, /no measured height/);
   assert.ok(meta.lng1 > OLD_BOX.lng1 + 0.03 && meta.lat1 > OLD_BOX.lat1 + 0.02, 'east and north are extended'); assert.equal(meta.lng0, OLD_BOX.lng0); assert.equal(meta.lat0, OLD_BOX.lat0);
@@ -42,7 +42,17 @@ test('negative controls: a changed strip sample, a changed old sample and an unm
   const u = new Uint16Array(u16); u[(ADD + 100) * N + 100] += 1; assert.notEqual(crypto.createHash('sha256').update(oldGrid(u, N, ADD)).digest('hex'), meta.extension.old_height_sha256, 'a changed old sample is found');
   const v = new Uint16Array(u16); v[(ADD + 100) * N + 100] += 1; assert.equal(checkStrips(v, N, ADD), null, 'the strip rule alone does not see an old-grid change (the hash does)');
   const cfg = fs.readFileSync(path.join(BT, 'app/src/config.mjs'), 'utf8'), note = /GROUND_NOTE\s*=\s*'((?:[^'\\]|\\.)*)'/.exec(cfg)[1];
-  assert.match(note, /not the 1863 landscape/); assert.match(note, /strips added to the east and north/); assert.match(note, /not measured/); assert.match(note, /no building or marker stands on them/); assert.match(note, /plausible-procedural/);
+  // DEC-GROUND-CORRECT-2: the note states a reconstruction (not a record of 1863), what is corrected with the audited counts, and what is not; it no longer calls the ground the modern landscape because the audit counts no unhandled mapped feature
+  assert.match(note, /reconstruction, not a record of 1863/); assert.match(note, /RECONSTRUCTED, not documented/); assert.match(note, /NOT corrected/); assert.match(note, /Warren/);
+  assert.ok(!/modern (landscape|ground|terrain|aerial)|not the 1863 landscape/i.test(note), 'the note must not say the ground is modern while the audit says every mapped feature is treated');
+  const audit2 = JSON.parse(fs.readFileSync(path.join(BT, 'GOVERNANCE/ground_audit/audit.json'), 'utf8')), hl = audit2.layers.find(l => l.id === 'height');
+  const cs = JSON.parse(fs.readFileSync(path.join(BT, 'GOVERNANCE/ground_audit/correction_summary.json'), 'utf8')), fmt = n => n.toLocaleString('en-US');
+  assert.ok(note.includes(`${fmt(cs.aerial.features_touching_aerial - cs.aerial.features_not_pictured)} (`), 'the aerial count of the note'); assert.ok(note.includes(`${cs.height.polygons_applied} earthwork polygons and ${cs.height.candidates_applied} road cut or fill candidates`), 'the height counts of the note are those of the correction summary');
+  assert.equal(hl.unhandled_modern_features, 0, 'the audit counts no unhandled mapped feature in the height')
+  const na = hl.features_not_applicable_in_derived_strip; assert.ok(na.length > 0 && note.includes(`${na.filter(f => f.id.startsWith('DM-')).length} polygons and ${na.filter(f => !f.id.startsWith('DM-')).length} candidates lie wholly`), 'the strip counts of the note are those of the audit');
+  const hf = JSON.parse(fs.readFileSync(path.join(BT, 'GOVERNANCE/ground_audit/height_features.json'), 'utf8'));
+  for (const f of na) { const sc = hf.polygons.concat(hf.candidates).find(x => x.id === f.id).strip_check; assert.equal(sc.cells_equal_to_continued_edge_sample, sc.cells_on_grid, f.id + ': every cell is the continued edge sample'); assert.equal(sc.cells_in_strip, sc.cells_on_grid); assert.equal(sc.edge_samples_inside_an_uncorrected_held_feature, 0); }
+  assert.match(note, /strips added to the east and north/); assert.match(note, /not measured/); assert.match(note, /no building or marker stands on them/); assert.match(note, /plausible-procedural/);
   assert.ok(!/strips/.test(note.replace(/The strips added.*$/, '')), 'the strip sentence is the only mention');
 });
 

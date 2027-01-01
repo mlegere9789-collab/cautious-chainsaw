@@ -9,8 +9,11 @@ What it says (Law clause 3, 4, 7):
     (GOVERNANCE/ground_audit/aerial_features.jsonl.gz, height_features.json, aerial_class_mask.png, correction_summary.json). This generator turns those records into audit.json.
   * A feature is listed with action removed / painted_out / replaced only if its record says its pixels (or cells) changed in the file the page loads; the corrected sha256 written here is that of the
     file on disk now, and this generator refuses to write if the file on disk is not the one the records describe.
-  * Whatever is NOT corrected is counted as unhandled (`unhandled_modern_features`) and listed with its reason in `open_gaps`; nothing is hidden to reach zero. The de-modernization polygons that lie in the
-    unmeasured strips or that Warren tests as unsupported, and the terrain-change candidates in the strips, stay unhandled for the height layer.
+  * Whatever is NOT corrected is counted as unhandled (`unhandled_modern_features`) and listed with its reason in `open_gaps`; nothing is hidden to reach zero.
+  * A polygon or candidate wholly inside the derived strips (flat continuation of the measured edge) is NOT counted as corrected and NOT hidden: it is listed apart in the height layer
+    (`features_not_applicable_in_derived_strip`) with the measurement that shows the loaded height holds no relief of it (tools/bt/ground_correct.py, record status
+    not_applicable_in_derived_strip). A feature whose check failed would stay unhandled. The 1863 ground of the strips stays an open gap (EG-GROUND-EXTEND-1).
+  * A polygon that Warren cannot resolve is levelled like the others; the open Warren conflict is listed (`open_conflicts`) and is not an unhandled feature.
   * If the records are absent the generator falls back to the uncorrected statement (action none), which the gate reports as FAIL.
 """
 import argparse
@@ -134,10 +137,19 @@ def main():
         good_h = [h for h in polys + cands if h['status'] == 'applied']
         mf_h = [{'id': h['id'], 'class': h.get('kind'), 'action': 'replaced', 'correction_record': '%s#%s' % (hrel, h['id'])} for h in good_h]
         gk = lambda h: h.get('gap_kind')
-        unhandled_h = [h for h in polys if h['status'] == 'open_gap' and gk(h) in ('unmeasured_strip', 'warren_unsupported', 'no_change')] + [h for h in cands if h['status'] == 'open_gap' and gk(h) == 'unmeasured_strip']
+        unhandled_h = [h for h in polys if h['status'] == 'open_gap' and gk(h) in ('unmeasured_strip', 'warren_unsupported', 'no_change')] + [h for h in cands if h['status'] == 'open_gap' and gk(h) in ('unmeasured_strip', 'no_change')]
+        na_h = [h for h in polys + cands if h['status'] == 'not_applicable_in_derived_strip']
+        conflicts = [h for h in polys if h.get('warren_conflict')]
+        na_rec = [{'id': h['id'], 'kind': h.get('kind'), 'status': 'not_applicable_in_derived_strip', 'cells_on_grid': h['strip_check']['cells_on_grid'], 'cells_equal_to_continued_edge_sample': h['strip_check']['cells_equal_to_continued_edge_sample'],
+                   'edge_samples_inside_an_uncorrected_held_feature': h['strip_check']['edge_samples_inside_an_uncorrected_held_feature'], 'record': '%s#%s' % (hrel, h['id'])} for h in na_h]
+        conf_rec = [{'id': h['id'], 'kind': h.get('kind'), 'warren_decision': h['warren_conflict']['warren_decision'], 'n_valid_warren_cells': h['warren_conflict']['n_valid_warren_cells'], 'mean_change_m': h.get('mean_change_m'), 'cells_changed': h.get('cells_changed'),
+                     'record': '%s#%s' % (hrel, h['id']), 'status': 'open conflict, no default chosen (Law cl. 6)'} for h in conflicts]
+        xc = {x['id']: x for x in ch['warren_cross_check']}
         off_page = [h for h in polys + cands if h['status'] == 'open_gap' and gk(h) == 'outside_grid']
         within_err = [h for h in cands if h['status'] == 'open_gap' and gk(h) == 'within_error']
         open_gaps['height_unhandled_by_reason'] = dict(collections.Counter('%s:%s' % ('polygon' if h in polys else 'candidate', gk(h)) for h in unhandled_h))
+        open_gaps['height_not_applicable_in_derived_strip'] = dict(collections.Counter('polygon' if h in polys else 'candidate' for h in na_h))
+        open_gaps['height_open_warren_conflicts'] = {'polygons_levelled_though_warren_cannot_resolve_them': [h['id'] for h in conflicts], 'polygons_edited_in_the_warren_surface_whose_fill_disagrees_with_their_recorded_warren_mean_offset': sorted(xc)}
         open_gaps['height_not_on_the_page_grid'] = len(off_page)
         open_gaps['height_candidates_within_their_own_error_not_applied'] = len(within_err)
         layers = [
@@ -155,18 +167,21 @@ def main():
              'unhandled_unit': 'classified features (touching the aerial) whose painted pixels did not change',
              'method': 'painting width per class and a 1 px building dilation are procedural render parameters (correction_summary.json); replacement = multi-scale fill from clean unmasked ground of the same 1863 land-cover group plus zero-mean texture of a clean patch; residual grey / shadow pixels touching a painted pixel are painted too (record GROUND-HALO-1)',
              'registered_as': ['EG-0956', 'EG-GROUND-EXTEND-1', 'EG-GROUND-AUDIT-1', 'EG-GROUND-CORRECT-1'], 'tier': 'plausible-procedural: RECONSTRUCTED, not documented'},
-            {'id': 'height', 'role': 'height', 'era': 'USGS 3DEP bare earth (lidar 2017) with the held de-modernization polygons and terrain-change candidates that lie on the measured grid replaced by the harmonic surface the ground around them defines: RECONSTRUCTED, not documented; the strips east and north are unmeasured',
+            {'id': 'height', 'role': 'height', 'era': 'USGS 3DEP bare earth (lidar 2017) with every held de-modernization polygon and terrain-change candidate that lies on the measured grid replaced by the harmonic surface the ground around them defines (RECONSTRUCTED, not documented); the strips east and north are unmeasured, flat continuations of the edge that hold no relief of the features lying in them',
              'source': {'path': ch['source_path'], 'sha256': ch['source_sha256'], 'note': 'byte-identical copy of the height grid the page loaded before the correction, untouched'},
              'corrected': {'path': rel(height), 'sha256': sha(height)},
              'classified': True,
-             'classified_note': 'polygon classification: the %d held de-modernization polygons (%d edited in the held Warren candidate surface, whose raster is not held; %d not edited for lack of trusted Warren coverage, %d not edited unresolved) and the %d held terrain-change candidates are each recorded with an action or with the reason for none. Other modern terrain change not in those layers (12 unexplained regions, monument bases, railroad profile) is not classified' % (
+             'classified_note': 'polygon classification: the %d held de-modernization polygons (%d edited in the held Warren candidate surface, whose raster is not held; %d not edited for lack of trusted Warren coverage, %d not edited unresolved; all of them that lie on the measured grid are levelled here, the Warren conflicts are listed in open_conflicts) and the %d held terrain-change candidates are each recorded with an action or with the reason for none. Other modern terrain change not in those layers (12 unexplained regions, monument bases, railroad profile) is not classified' % (
                 dm['summary']['n_polygons'], dm['summary']['edited'], dm['summary']['not_edited_no_coverage'], dm['summary']['not_edited_unresolved'], len(tc)),
              'classification': {'path': ch['records_path'], 'sha256': ch['records_sha256'], 'polygons_source': {'path': rel(dm_fn), 'sha256': sha(dm_fn), 'polygons': dm['summary']['n_polygons']}},
              'terrain_change_candidates_by_kind': dict(sorted(tck.items())),
              'modern_features': mf_h,
              'features_applied': {'polygons': ch['polygons_applied'], 'candidates': ch['candidates_applied'], 'candidates_carried_by_a_polygon': ch['candidates_carried_by_polygon'], 'cells_changed': ch['cells_changed'], 'max_abs_change_m': ch['max_abs_change_m']},
              'unhandled_modern_features': len(unhandled_h),
-             'unhandled_unit': 'de-modernization polygons and candidates on the page grid that are not applied: %s' % json.dumps(open_gaps['height_unhandled_by_reason'], sort_keys=True),
+             'unhandled_unit': 'de-modernization polygons and candidates on the page grid that are neither applied nor shown not applicable: %s' % json.dumps(open_gaps['height_unhandled_by_reason'], sort_keys=True),
+             'features_not_applicable_in_derived_strip': na_rec,
+             'not_applicable_note': 'wholly inside the derived strips (east and north), where the loaded height is the flat continuation of the nearest measured edge sample: for each, every cell of the feature on the page grid was read from the written height.bin and equals the edge sample it continues, and none of the edge samples it continues lies in an uncorrected held feature (tools/bt/ground_correct.py strip_check, cells_sha256 in height_features.json). The loaded height therefore carries no relief of the feature; NOT a correction and NOT counted in modern_features. The 1863 ground there is not known (EG-GROUND-EXTEND-1)',
+             'open_conflicts': conf_rec,
              'warren_cross_check': ch['warren_cross_check'],
              'method': ch['method'],
              'registered_as': ['EG-0956', 'EG-0027', 'EG-GROUND-EXTEND-1', 'EG-GROUND-AUDIT-1', 'EG-GROUND-CORRECT-1'], 'tier': 'plausible-procedural: RECONSTRUCTED, not documented'},
@@ -177,7 +192,7 @@ def main():
              'modern_features': feats_aerial, 'unhandled_modern_features': sum(inbox[f['class']] for f in feats_aerial if f['counted_as_modern'])},
             {'id': 'height', 'role': 'height', 'era': 'modern (3DEP 2017)', 'source': {'path': rel(height), 'sha256': sha(height)}, 'corrected': {'path': rel(height), 'sha256': sha(height)}, 'classified': False,
              'modern_features': feats_height, 'unhandled_modern_features': dm['summary']['n_polygons']}]
-    meta = {'id': 'terrain.json', 'role': 'metadata', 'not_a_ground_layer': True, 'path': rel(terr), 'sha256': sha(terr), 'says': 'modern ground, not the 1863 landscape; registers EG-0956, EG-0027, EG-GROUND-EXTEND-1'}
+    meta = {'id': 'terrain.json', 'role': 'metadata', 'not_a_ground_layer': True, 'path': rel(terr), 'sha256': sha(terr), 'says': 'sources are the 2022 aerial and 2017 lidar, corrected in part, not the 1863 landscape; registers EG-0956, EG-0027, EG-GROUND-EXTEND-1'}
     # the layers drawn ON the ground (1863 reconstruction layers): held files, measured counts
     drawn = []
 
@@ -196,17 +211,18 @@ def main():
     mem = os.path.join(BT, 'app', 'data', 'site-memorials.json')
     drawn.append({'layer': 'site-memorials (later memorial layer)', 'path': rel(mem), 'sha256': sha(mem), 'count': cnt(mem, lambda d: len(d['monuments'])), 'era': 'post-1863; off at entry, never part of the scene, marked "later memorial" when shown (Q03.4 memorial-layer)'})
     rest = {'schema': 'bt-ground-audit/1', 'generated_by': 'tools/bt/ground_audit.py (deterministic; re-run after any change to the loaded layers)',
-            'status': ('PARTIAL: the mapped modern features are corrected in the aerial; the height is corrected where the grid is measured and the evidence allows; the rest is listed in open_gaps and counted as unhandled. Everything corrected is RECONSTRUCTED, not documented.' if have else 'INCOMPLETE: no correction records are held; nothing is corrected.'),
+            'status': ('PARTIAL: every mapped modern feature of the held layers is corrected in the aerial and (on the measured grid) in the height; the features wholly in the derived strips are listed as not applicable, the Warren conflicts and every other limit are in open_gaps / what_remains. Everything corrected is RECONSTRUCTED, not documented.' if have else 'INCOMPLETE: no correction records are held; nothing is corrected.'),
             'open_gaps': open_gaps,
             'inventory_classes': feats_aerial,
             'box_the_page_loads': {'lng0': box[0], 'lng1': box[1], 'lat0': box[2], 'lat1': box[3], 'N': T['N'], 'sampleM': T['sampleM']},
             'layers': layers,
             'descriptor': meta,
             'layers_drawn_on_the_ground': drawn,
-            'what_remains': ['height: polygons and candidates in the unmeasured strips, and polygons that Warren tests as unsupported, are NOT corrected and are counted unhandled (open_gaps); the Warren-derived candidate surface (dem_1863_candidate.tif) is not held, so the four polygons Warren edited are filled from the surrounding ground and the result disagrees with Warren recorded mean offsets (warren_cross_check)',
+            'what_remains': ['height: the strips east and north are flat continuations, not measured and not 1863 (3DEP of the strips is not held); the polygons and candidates lying wholly in them are listed apart as not applicable (the loaded height holds no relief of them), not corrected; 26 candidates within their own stated error are not applied',
+                               'height: the Warren-derived candidate surface (dem_1863_candidate.tif) is not held and no public source for it exists (search log EG-GROUND-CORRECT-1): the four polygons Warren edited are filled from the surrounding ground and the result disagrees with their recorded Warren mean offsets (warren_cross_check), and 14 polygons that Warren cannot resolve are filled too; both are open conflicts, no default chosen (open_conflicts)',
                                'aerial: modern things in none of the held layers remain in the picture (features built after the 2023 outlines, canopy the held layer does not reach, fences, tracks, rail, ponds, cemeteries of unknown age); trees present in 1863 but absent now are not added; the 1863 town, roads and structures are drawn on top by the structures layer',
-                               'GROUND_NOTE still says the ground is modern (the height is mostly 3DEP 2017 and the strips are flat); ground-disclosure stays FAIL until that is no longer true'],
-            'register': ['EG-0956', 'EG-0027', 'EG-GROUND-EXTEND-1', 'EG-GROUND-AUDIT-1'], 'decision': ['DEC-GROUND-AUDIT-1', 'DEC-GROUND-CORRECT-1'] if have else 'DEC-GROUND-AUDIT-1', 'label': 'RECONSTRUCTED, not documented (where a layer is drawn); the loaded ground itself is modern and is disclosed as such'}
+                               'GROUND_NOTE says the ground is a reconstruction, not a record of 1863, lists what is corrected with counts, and what is NOT: whatever is in none of the held layers, trees of 1863 that are gone, the true 1863 shape of the ground'],
+            'register': ['EG-0956', 'EG-0027', 'EG-GROUND-EXTEND-1', 'EG-GROUND-AUDIT-1'], 'decision': ['DEC-GROUND-AUDIT-1', 'DEC-GROUND-CORRECT-1', 'DEC-GROUND-CORRECT-2'] if have else 'DEC-GROUND-AUDIT-1', 'label': 'RECONSTRUCTED, not documented: every mapped feature of the held layers on the measured ground is corrected; the strips and anything in no held layer are not, and are disclosed'}
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(rest, f, indent=1, sort_keys=False)
