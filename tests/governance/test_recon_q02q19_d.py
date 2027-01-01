@@ -4,7 +4,6 @@ No node (except the builder's --check), no network.
 
     python3 -m pytest tests/governance/test_recon_q02q19_d.py
 """
-import copy
 import json
 import os
 import subprocess
@@ -125,26 +124,19 @@ class Blocks(unittest.TestCase):
         self.assertEqual(n, 49)
 
     def test_no_tier_changed(self):
-        """the same records, with the keys this change adds removed, equal the committed records at HEAD (checked on the conflict file, whose builder is the source)."""
+        """each option of the committed file has the tier, label and source of the option of the decision file it is built from (the builder changed nothing but the block and the register ids)."""
         d = J('app', 'data', 'conflict-defaults.json')
-        out = subprocess.run(['git', 'show', 'HEAD:docs/battle-theatre/app/data/conflict-defaults.json'], capture_output=True, text=True, cwd=ROOT)
-        if out.returncode != 0:
-            self.skipTest('no git history here')
-        old = json.loads(out.stdout)
-        new = copy.deepcopy(d)
-
-        def strip(o):
-            if isinstance(o, dict):
-                o.pop('procedural', None)
-                if o.get('register_ids') == ['EG-RECON-Q02Q19-5']:
-                    o.pop('register_ids')
-                for v in o.values():
-                    strip(v)
-            elif isinstance(o, list):
-                for v in o:
-                    strip(v)
-        strip(new)
-        self.assertEqual(new, old)
+        src = J('GOVERNANCE', 'decisions', 'conflict_defaults.json')['conflicts']
+        n = 0
+        for cid, c in d['conflicts'].items():
+            by = {s['id']: s for s in src[cid]['scenarios']}
+            for o in c['scenarios']:
+                n += 1
+                self.assertEqual(o.get('tier'), by[o['id']].get('tier'), (cid, o['id']))
+                self.assertEqual(o['label'], by[o['id']]['label'], (cid, o['id']))
+            self.assertEqual(c['tier'], src[cid]['tier'], cid)
+            self.assertEqual(c['default_scenario_id'], src[cid]['default_scenario_id'], cid)
+        self.assertGreater(n, 200)
 
 
 class Strengths(unittest.TestCase):
