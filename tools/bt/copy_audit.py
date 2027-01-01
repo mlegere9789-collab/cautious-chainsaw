@@ -106,6 +106,7 @@ RULE_IDS = [r.id for r in RULES] + ['internal-file', 'zip-comment', 'scan-error'
 _QUICK = re.compile('|'.join(re.escape(h) for h in sorted({h for r in RULES for h in r.hints}, key=len, reverse=True)))
 assert all(r.hints or r.cs_hints for r in RULES), 'a rule without hints would defeat the quick check'
 CORE_IDS = frozenset(['claude-md', 'session-id', 'claude', 'anthropic', 'claude-product', 'subagent', 'horde', 'shard', 'workstream', 'task-brief', 'qc-sweep', 'day-read', 'llm', 'gpt', 'ai-product', 'language-model'])
+NUMERIC_RASTERS = ('render/prototype/data/height.bin',)     # raw numeric rasters: no text inside
 BINARY_SKIP = {'ai', 'owner-marker', 'tool-name', 'script-name', 'tmp-path', 'tool-path'}      # not searched in the strings of bytes (they match at random in compressed data)
 
 INTERNAL_FILE = re.compile(r'(^|/)(readme|notes?|changelog|todo|handoff|progress|decision_log)(\.(md|markdown|txt|rst))?$|\.md$|\.map$|(^|/)\.git(/|ignore$|attributes$)|(^|/)\.DS_Store$|(^|/)Thumbs\.db$|(^|/)\.env', re.I)
@@ -532,6 +533,8 @@ def printable_strings(buf, minlen=8):
 
 
 def scan_strings(strings, rel, where, hits, binary=True):
+    if rel.replace('\\', '/').endswith(NUMERIC_RASTERS):    # a raw float32 height grid has no text; its bytes read as ASCII at random (a three-letter rule matched 'lLm?nLoZo^oNo'); its metadata sits in terrain.json, which is scanned as text
+        return
     for s in strings:
         tmp = []
         match_rules(s, rel, where, lambda i: None, tmp, skip=BINARY_SKIP if binary else (), ambiguous=not binary)
