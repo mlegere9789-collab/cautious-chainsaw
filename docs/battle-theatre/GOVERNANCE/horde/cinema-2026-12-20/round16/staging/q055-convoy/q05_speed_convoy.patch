@@ -1,0 +1,41 @@
+--- a/tools/bt/gates/q05_speed.py	2027-01-01 21:28:53.349858669 +0000
++++ b/tools/bt/gates/q05_speed.py	2027-01-01 21:28:53.369014816 +0000
+@@ -61,7 +61,17 @@
+     bases = {k: v['speeds_ms'] for k, v in gs['bases'].items() if v.get('speeds_ms')}
+     return {'foot': {'march': march, 'double_quick': dq, 'upper': dq[1], 'sources': {'march': m['common_time']['src'] + m['quick_time']['src'] + m['route_step']['src'], 'double_quick': m['double_quick']['src'] + m['double_quick_urgent']['src']}},
+             'cavalry': {'upper': min(b['gallop'] for b in bases.values()), 'bases': {k: dict(v) for k, v in bases.items()}, 'walk_range': [min(b['walk'] for b in bases.values()), max(b['walk'] for b in bases.values())]},
+-            'team': {'upper': bases['fa_1863']['gallop'], 'basis': 'fa_1863 (Instruction for Field Artillery 1863, p. 47: a horse travels 400 yards at a gallop in 1 minute)'}}
++            'team': {'upper': bases['fa_1863']['gallop'], 'basis': 'fa_1863 (Instruction for Field Artillery 1863, p. 47: a horse travels 400 yards at a gallop in 1 minute)'},
++            'convoy': convoy_input(rec, env)}
++
++
++def convoy_input(rec, env):
++    """The printed convoy rates of Gibbon 1860 p. 393 (app/data/anim3d/convoy-sources.json, DEC-Q055-SEARCH-1): None while the file is absent, so the gate is unchanged until the data is adopted."""
++    path = env.btp('app/data/anim3d/convoy-sources.json')
++    if not os.path.exists(path):
++        return None
++    cs = rec.read_json(path, 'data')
++    return {'usual': cs['convoy']['usual_ms'], 'upper': cs['convoy']['upper_ms'], 'basis': cs['convoy']['basis']}
+ 
+ 
+ def evaluate(rec, env, D, K):
+@@ -251,12 +261,16 @@
+             over = m['max_ms'] > cons
+             what = 'no documented range of movement exists for the %s (the plan gives none for limbers or wagons and the gait tables are for horses); the fastest measured entity moves at %.3f m/s' % (klass, m['max_ms'])
+         ok, reasons, states = cover(env, ids)
+-        ev5 = {'class': klass, 'measured': measured, 'conservative_bound_ms': round(cons, 6), 'register_ids': ids, 'register': [{'id': s['id'], 'open': s['open'], 'link_level': s.get('link_level')} for s in states], 'reasons': reasons}
++        bound, bound_basis = cons, 'the conservative bound (the foot range, tier inferred)'
++        if klass == 'wagon-forge' and ok and doc.get('convoy'):
++            bound, bound_basis = doc['convoy']['upper'] * FACTOR, 'the documented convoy ceiling (%s; tier documented for a convoy on the march)' % doc['convoy']['basis']
++            over = m['max_ms'] > bound
++        ev5 = {'class': klass, 'measured': measured, 'conservative_bound_ms': round(cons, 6), 'bound_ms': round(bound, 6), 'bound_basis': bound_basis, 'register_ids': ids, 'register': [{'id': s['id'], 'open': s['open'], 'link_level': s.get('link_level')} for s in states], 'reasons': reasons}
+         iid = 'Q05/Q05.5/%s' % klass
+         if over:
+-            rec.item(iid, 'FAIL', '%s; the conservative bound (the foot range, tier inferred) is %.4f m/s and the class is above it' % (what, cons), ev5, check='Q05.5', sub_requirements=rows, register_ids=ids)
++            rec.item(iid, 'FAIL', '%s; %s is %.4f m/s and the class is above it' % (what, bound_basis, bound), ev5, check='Q05.5', sub_requirements=rows, register_ids=ids)
+         elif ok:
+-            rec.item(iid, 'COVERED', '%s; an open register entry of level L3 holds the gap and the conservative bound is respected (COVERED until a source is read; the verdict stays INCOMPLETE, K3)' % what, ev5, check='Q05.5', sub_requirements=rows, register_ids=ids)
++            rec.item(iid, 'COVERED', '%s; an open register entry of level L3 holds the gap and %s is respected (COVERED until a source is read; the verdict stays INCOMPLETE, K3)' % (what, bound_basis), ev5, check='Q05.5', sub_requirements=rows, register_ids=ids)
+         else:
+             rec.item(iid, 'BLOCKED-INPUT', 'input missing: a documented range of movement for the class %s: %s; %s' % (klass, what, '; '.join(reasons) or 'no register entry names this gap'), ev5, check='Q05.5', sub_requirements=rows, register_ids=ids)
+     rec.owe('Q05.4: an open register entry, with the dated search log of GATE-SPEC 1.4, that records the offsets of the layer (report().offsets, defects and state_offsets: a documented time that the documented rate cannot meet), so that the lateness items can be COVERED instead of BLOCKED-INPUT')

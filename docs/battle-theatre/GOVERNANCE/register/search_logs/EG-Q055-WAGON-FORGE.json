@@ -201,5 +201,103 @@
   "date_searched": "2026-12-30",
   "result": "unreachable",
   "note": "not re-read: the two texts are absent from the checkout this pass ran in (tmp/library/misc is not held there), so the passages of the rows above were NOT re-checked on 2026-12-30; they stand as read on 2026-12-22. No network was used."
+ },
+ {
+  "source_id": "ALL-HELD-TEXTS-2027-01-01",
+  "locator": "python3 -I tools/bt/q055_vehicle_search.py scan: 632 distinct texts under tmp/ (held library, tmp/src-txt, kit libs), whitespace-normalised, hyphenation joined; regex: a rate (miles an|per|in an hour; miles a|per|each day; yards|feet a|per minute|second; rate of march|travel|speed|movement; walk|trot|gallop with yards|miles|minutes|hour within 80 characters) with a vehicle word (caisson, limber, forge, gun carriage, field piece, battery wagon, baggage or army wagon, wagon train, supply train, ammunition train, carriages, wagon, train) within 200 characters either side",
+  "date_searched": "2027-01-01",
+  "result": "negative",
+  "note": "72 regex hits (with duplicates of the same passage), all read by hand. Printed and usable: Gibbon 1860 p. 393 (convoy of carriages, forges named: usual 2 1/2 miles an hour, ceiling 5 miles an hour at a slow trot, half the distances); Instruction for Field Artillery 1863 p. 47 and Gibbon appendix p. 54 (horse speeds over 400 yards). Everything else is narrative (regimental histories: a day's march of infantry or a train on a railway, \"a mile an hour\" through mud, \"a trot for two and a half miles\"), a daily distance, or a railway speed. No held text prints a speed or range of movement of a gun carriage, limber, caisson, battery wagon or forge in action or manoeuvring; the School of the Battery (FA 1863 Nos. 281-525) names the gaits (walk, trot, brisk trot) and gives no rate."
+ },
+ {
+  "source_id": "archive.org/cors/ordnancemanualfo00unit",
+  "locator": "https://archive.org/cors/ordnancemanualfo00unit/ordnancemanualfo00unit_djvu.txt (plain GET, generic user agent library-research-client/1.0, one request per 2.2 s, DEC-ACQUIRE-CORS-1); The Ordnance Manual ... United States Army, Richmond: Johnston, 1861; text sha256 254660f502523478726b60cafb0eb637e9c0c473687ee37c11523fe21736f5c7; same regex as above plus 400 yards, slow trot, single file",
+  "date_searched": "2027-01-01",
+  "result": "negative",
+  "note": "the first attempt was cut by the peer (connection reset, not a 403 or 429); one retry answered 200. The only rate printed is the appendix table of the horse (400 yards: walk 4 1/2 minutes, trot 2, gallop 1; OCR \"4J\") and the man 3.7 miles an hour: no carriage or convoy rate."
+ },
+ {
+  "source_id": "archive.org/cors/ordnancemanualfo00conf",
+  "locator": "https://archive.org/cors/ordnancemanualfo00conf/ordnancemanualfo00conf_djvu.txt (same limits); Ordnance Manual for the Use of the Officers of the Confederate States Army, Charleston 1863; text sha256 5c0f549050c287c8fdfc49a1e7f1bf7c8c5ade75ba125a2ae2ba30129efce022",
+  "date_searched": "2027-01-01",
+  "result": "negative",
+  "note": "p. 438 (OCR running heads 438 before and 439 after): the same horse table and \"A draught horse can draw 1,600 lbs. 23 miles a day, weight of carriage included\"; no convoy, carriage or wagon rate (searched: rapid rate, convoy, slow trot, single file, miles an hour, miles a day)."
+ },
+ {
+  "source_id": "archive.org/cors/instructionforfi00unit",
+  "locator": "https://archive.org/cors/instructionforfi00unit/instructionforfi00unit_djvu.txt (same limits); Instruction for Field Artillery, Horse and Foot, Baltimore: Robinson, 1850 (War Dept. order of 1845); text sha256 77b1fd56500850371f10989d542dbae81a60e392577c0476b0b2d98774ba130a",
+  "date_searched": "2027-01-01",
+  "result": "negative",
+  "note": "the field-service text (\"the artillery should be allowed to regulate its own rate of marching\") has no figure; the horse table of the 1863 book is not in this edition; no rate of a carriage."
+ },
+ {
+  "source_id": "archive.org/cors (ids tried without result)",
+  "locator": "instructionforfie01unit, instructionsforfi00unit, manualforlightar00unit, regulationsforar00unit_0, regulationsforar00unit: HTTP 404 (an HTML error page, not an item); ordnancemanualfo00unit first attempt and regulationsforar00unit first attempt: connection reset by the peer, no 403, no 429, no challenge; regulationsforar00unit retried once: 404",
+  "date_searched": "2027-01-01",
+  "result": "unreachable",
+  "note": "the identifiers were guessed from memory, not from the catalogue; the Regulations for the Army of 1861 and the 1861 Instruction for Field Artillery (Hunt board) are NOT obtained and their text is NOT read; a correct identifier is owed. No other route, mirror or host was tried."
+ },
+ {
+  "source_id": "gibbon.pdf leaves 419, 420, 583",
+  "locator": "tmp/q14rev/gibbon.pdf sha256 c96909b26efd040e5cec697b316d94f62e33f74f98cb1474edd25d3ee3dfc55f; pdftoppm 200 dpi",
+  "date_searched": "2027-01-01",
+  "result": "found",
+  "note": "p. 393 (leaf 420) read on the scan: \"The carriages march usually in single file, at about 2 1/2 miles an hour\" (the OCR lost the number) and \"The most rapid rate at which a well-harnessed convoy can travel, marching at a slow trot, is 5 miles an hour. This gait can be kept up only for half the marching distances\"; the appendix page 54 (leaf 583) carries the horse table."
+ },
+ {
+  "source_id": "archive.org/cors/revisedunitedsta00unitrich",
+  "locator": "plain GET https://archive.org/cors/revisedunitedsta00unitrich/revisedunitedsta00unitrich_djvu.txt, user agent library-research-client/1.0, one request per 2.2 s (DEC-ACQUIRE-CORS-1); identifiers from the catalogue advancedsearch.php; text sha256 39cec096426bab4e49dd6102a7f822f42a1792eefea990095ae2e39d328066a2; held at tmp/src-new/",
+  "date_searched": "2027-01-01",
+  "result": "negative",
+  "note": "Revised United States Army Regulations of 1861 (GPO 1863, with appendix to 25 June 1863). Read: the only \"rate of travel\" is a mounted orderly's (par. 496, no figure) and pay-travel allowances (50 or 20 miles a day, money). No march rate or gait speed of any carriage, limber, caisson, forge or wagon. The artillery chapters of the Regulations give no rates (regex: miles/yards a|per|in an hour|minute|day, rate of march/travel, trot/gallop/walk with yards|miles|minutes). The 1861 Peterson edition (revisedregulatio1862unit) and a second scan of 1863 (revisedusarmy00artirich) give the same text for those passages."
+ },
+ {
+  "source_id": "archive.org/cors/revisedregulatio1862unit",
+  "locator": "plain GET https://archive.org/cors/revisedregulatio1862unit/revisedregulatio1862unit_djvu.txt, user agent library-research-client/1.0, one request per 2.2 s (DEC-ACQUIRE-CORS-1); identifiers from the catalogue advancedsearch.php; text sha256 8fd4cbb18611482ead8ba8846851a7df6356c2c4874d7861d19f7104c8fb517f; held at tmp/src-new/",
+  "date_searched": "2027-01-01",
+  "result": "negative",
+  "note": "Revised Regulations for the Army of the United States, 1861 (Peterson, with full index); same negative result as revisedunitedsta00unitrich."
+ },
+ {
+  "source_id": "archive.org/cors/revisedusarmy00artirich",
+  "locator": "plain GET https://archive.org/cors/revisedusarmy00artirich/revisedusarmy00artirich_djvu.txt, user agent library-research-client/1.0, one request per 2.2 s (DEC-ACQUIRE-CORS-1); identifiers from the catalogue advancedsearch.php; text sha256 767d27a96414063fa02a3b7a69a43a68c6fef228fe393a699e38188e5d7855db; held at tmp/src-new/",
+  "date_searched": "2027-01-01",
+  "result": "negative",
+  "note": "second scan of the 1861 Regulations with the 1863 appendix; same negative result."
+ },
+ {
+  "source_id": "archive.org/cors/instructionforf00frengoog",
+  "locator": "plain GET https://archive.org/cors/instructionforf00frengoog/instructionforf00frengoog_djvu.txt, user agent library-research-client/1.0, one request per 2.2 s (DEC-ACQUIRE-CORS-1); identifiers from the catalogue advancedsearch.php; text sha256 0f02701c57a97421c7338a39925b3e30547e91fb21f690fbc963b6680e2c5d3d; held at tmp/src-new/",
+  "date_searched": "2027-01-01",
+  "result": "negative",
+  "note": "Instruction for Field Artillery, 1860 (French-Barry-Hunt board; Google scan). Field-service text: \"the artillery should be allowed to regulate its own rate of marching\" (no figure); cavalry charge timing (400 yards at a walk 4 1/2 minutes, 400 at a round trot a little over 2, 200 at a gallop half a minute) is the speed of the enemy cavalry horse, not of a carriage; horse table not legible by OCR in this scan. No carriage, limber, caisson, battery wagon or forge rate."
+ },
+ {
+  "source_id": "archive.org/cors/instructionforf00huntgoog",
+  "locator": "plain GET https://archive.org/cors/instructionforf00huntgoog/instructionforf00huntgoog_djvu.txt, user agent library-research-client/1.0, one request per 2.2 s (DEC-ACQUIRE-CORS-1); identifiers from the catalogue advancedsearch.php; text sha256 a1371bb15c464a774b73a5059f68ec902f0122490ce96894f6be9694ffe8e646; held at tmp/src-new/",
+  "date_searched": "2027-01-01",
+  "result": "negative",
+  "note": "Instruction for Field Artillery, 1864 printing of the Hunt-board text (Google scan). Same passages plus \"A horse travels the distance of 400 yards at a walk in 4 1/2 minutes; at a trot, in 2 minutes; at a gallop, in 1 minute\" and \"A draught horse can draw 1,600 pounds 23 miles a day, weight of carriage included\" (horse, already in DEC-Q055-SEARCH-1). School of the Battery names gaits (pivot carriage at a walk, others at a trot; caissons pass their pieces at a brisk trot) and gives no rate of a vehicle."
+ },
+ {
+  "source_id": "archive.org/cors/instructionforf03deptgoog",
+  "locator": "plain GET https://archive.org/cors/instructionforf03deptgoog/instructionforf03deptgoog_djvu.txt, user agent library-research-client/1.0, one request per 2.2 s (DEC-ACQUIRE-CORS-1); identifiers from the catalogue advancedsearch.php; text sha256 b34955ca888c69df091a364019daa0679464fe39199b833041d0c748db5db1fe; held at tmp/src-new/",
+  "date_searched": "2027-01-01",
+  "result": "negative",
+  "note": "Instruction for Field Artillery (Google scan, 1864 catalogue date); same text as instructionforf00huntgoog, same result."
+ },
+ {
+  "source_id": "archive.org/cors/armyregulationsconf",
+  "locator": "plain GET https://archive.org/cors/<id>/<id>_djvu.txt for armyregulationsconf, armyregulationsa00confrich, regulationsfora00conf (same limits)",
+  "date_searched": "2027-01-01",
+  "result": "negative",
+  "note": "Army Regulations adopted for the use of the Army of the Confederate States (1861, Georgia copy; also armyregulationsa00confrich and regulationsfora00conf, Regulations for the Army of the Confederate States 1863, Richmond): searched for miles/yards per hour|minute|day, rate of march, slow trot, gallop. Only hit: par. 707 \"should be instructed not to take the gallop until\" (cavalry). No carriage or wagon rate. These are not the Confederate Instruction for Field Artillery 1864 (Stark) or the Gorgas ordnance appendices."
+ },
+ {
+  "source_id": "archive.org/cors/101556516.nlm.nih.gov",
+  "locator": "GET https://archive.org/cors/101556516.nlm.nih.gov/101556516.nlm.nih.gov_djvu.txt (NLM copy of the 1861 Regulations), same limits",
+  "date_searched": "2027-01-01",
+  "result": "unreachable",
+  "note": "HTTP 302 (redirect to a data host, not followed, DEC-ACQUIRE-CORS-1); not read. The Regulations were read from three other archive.org items. Not obtained for this lane: Confederate Instruction for Field Artillery 1864 (Stark, Richmond: no archive.org item found in the catalogue or by web search), Gorgas/Richmond Ordnance Manual appendix beyond the 1861 and 1863 manuals already read."
  }
 ]

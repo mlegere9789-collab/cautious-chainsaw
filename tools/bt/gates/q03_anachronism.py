@@ -747,7 +747,7 @@ def regression(V, rec, kit, env, dump, exp, pop, R):
     named = []
     if roster is not None:
         for u in (roster if isinstance(roster, list) else roster.get('units', [])):
-            if (u.get('arm') in (None, 'infantry')) and re.search(r'\b5th (New York|N\.?Y\.?)\b(?!.*Cavalry)', u.get('name', '')) and u.get('level') == 'regiment':
+            if u.get('status') != 'never_on_field' and (u.get('arm') in (None, 'infantry')) and re.search(r'\b5th (New York|N\.?Y\.?)\b(?!.*Cavalry)', u.get('name', '')) and u.get('level') == 'regiment':
                 named.append(u['id'])
     drawn5 = sorted(u['id'] for u in ((exp or {}).get('units') or []) if u.get('kit_unit') == 'US.5NY_INF')
     refused = False

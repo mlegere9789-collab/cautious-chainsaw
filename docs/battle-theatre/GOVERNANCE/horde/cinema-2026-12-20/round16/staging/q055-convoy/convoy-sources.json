@@ -1,0 +1,57 @@
+{
+ "schema": "anim3d-convoy-sources-1",
+ "note": "STAGED, not adopted (DEC-Q055-SEARCH-1). Printed rates of a horse-drawn convoy of carriages on the march. Copy to docs/battle-theatre/app/data/anim3d/convoy-sources.json only together with q05_speed_convoy.patch and an owner go-ahead; nothing reads this file while it stays here. It is NOT a rate for a gun, limber or caisson in action: no held or acquired source prints one.",
+ "convoy": {
+  "usual_mph": 2.5,
+  "usual_ms": 1.1176,
+  "upper_mph": 5,
+  "upper_ms": 2.2352,
+  "tier": "documented (for a convoy of carriages on the march: the carriages and the forges of the passage; not for a battery in action)",
+  "basis": "Gibbon, The Artillerist's Manual (New York 1860), p. 393: usual 2 1/2 miles an hour in single file; ceiling 5 miles an hour at a slow trot, kept up for half the marching distances only",
+  "sources": [
+   {
+    "id": "GS-GIBBON-1860-CONVOY",
+    "work": "Gibbon, John. The Artillerist's Manual. New York: D. Van Nostrand, 1860 (Harvard copy digitised by Google, archive.org id bub_gb_8FEkwTZd9FMC).",
+    "ref": "chapter Field Artillery, 'Marches', printed p. 393 (running head INSPECTION OF CONVOYS 393; leaf 420 of tmp/q14rev/gibbon.pdf, sha256 c96909b26efd040e5cec697b316d94f62e33f74f98cb1474edd25d3ee3dfc55f)",
+    "quotes": [
+     "The carriages march usually in single file, at about 2½ miles an hour.",
+     "The distance between the carriages on good roads, is one yard; on bad roads, from five to six yards.",
+     "The forges are placed at the end of the column, in order to facilitate the necessary repairs.",
+     "The most rapid rate at which a well-harnessed convoy can travel, marching at a slow trot, is 5 miles an hour. This gait can be kept up only for half the marching distances, and the teams should be brought to a walk an hour before reaching camp, and 15 or 20 minutes before each halt."
+    ],
+    "read_on": "2027-01-01, by eye on a 200 dpi render of leaf 420 (the 2½ and the 5 are legible on the scan; the text layer has them lost or damaged: 'about miles an hour', '5 mile* an hour')",
+    "not_printed": "any speed for a gun, limber or caisson in action or manoeuvring; any speed at the gallop for a carriage"
+   }
+  ],
+  "conversion": "1 mile = 1609.344 m; 5 mph = 2.2352 m/s; 2.5 mph = 1.1176 m/s"
+ },
+ "horse_speed_witnesses": {
+  "note": "the same printed horse speeds (400 yards: walk 4 1/2 min, trot 2 min, gallop 1 min = 1.355, 3.048, 6.096 m/s) stand in four held or acquired books; a speed of a HORSE, no load stated; not a rate for a vehicle",
+  "items": [
+   {
+    "work": "Instruction for Field Artillery 1863 (held: cu31924030759330)",
+    "ref": "Management of a Battery, p. 47"
+   },
+   {
+    "work": "Gibbon, The Artillerist's Manual 1860 (held: bub_gb_8FEkwTZd9FMC)",
+    "ref": "Appendix, Physical data, p. 54 (printed page confirmed on leaf 583 of gibbon.pdf, 2027-01-01)"
+   },
+   {
+    "work": "The Ordnance Manual for the Use of the Officers of the United States Army, Richmond: Johnston, 1861 (acquired 2027-01-01: archive.org ordnancemanualfo00unit, sha256 of the text 254660f5...)",
+    "ref": "Appendix, Physical data, Working power of men and horses (page number illegible in the OCR; the passage reads 'A horse travel.- the distance of 400 yards, at • walk, in 4J minutes; at a trot, in 2 minutes; at a gallop, in 1 minute', OCR of '4 1/2')"
+   },
+   {
+    "work": "The Ordnance Manual for the Use of the Officers of the Confederate States Army, Charleston: Evans & Cogswell, 1863 (acquired 2027-01-01: archive.org ordnancemanualfo00conf, sha256 of the text 5c0f5490...)",
+    "ref": "p. 438, Physical data (running head 438 before the passage, 439 after; by the OCR, not on a scan)"
+   }
+  ]
+ },
+ "daily_distances": {
+  "note": "a distance per day, not a speed of movement",
+  "items": [
+   "a draught horse can draw 1,600 lbs 23 miles a day, weight of carriage included (FA 1863 p. 47; Gibbon 1860 appendix p. 54; both Ordnance Manuals)",
+   "Gibbon 1860 p. 392: a horse of medium strength can draw 3,000 lbs from 20 to 23 miles per day over a paved road; the off-horse at a trot 'at the rate of 20 miles a day'",
+   "Gibbon 1860 p. 395: a horse in harness 'cannot travel more than 35 or 40 miles a day'"
+  ]
+ }
+}
