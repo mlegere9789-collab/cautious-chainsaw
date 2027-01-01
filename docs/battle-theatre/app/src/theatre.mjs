@@ -311,7 +311,7 @@ export class Theatre {
     if (this.focusOverrideM != null) { this._focus = this.focusOverrideM; R.focus = Math.max(FOCUS_MIN_M, this.focusOverrideM); return; }       // a scripted camera (a review harness, a later beat) names its own focus distance in metres; null: the lens finds it
     const rack = d && d.active && d.rackM != null ? d.rackM : null; if (rack != null) { this._focus = rack; R.focus = Math.max(FOCUS_MIN_M, rack); return; }       // a rack focus (the director's shot pulls it, round 7): the pull is the shot's own easing, not the lens's smoothing
     if (d && d.active && d.pos) target = Math.hypot(d.pos.x - c.x, this.T.h(d.pos.x, d.pos.z) + 3 - c.y, d.pos.z - c.z);
-    else target = focusDistance(c, this.T.h.bind(this.T), this.nearFootprints(c, 400));       // round 8: the first rank of men the centre ray passes through, else the ground (lens-focus.mjs)
+    else target = focusDistance(c, this.T.h.bind(this.T), this.nearFootprints(c, 400), { fov: c.fov, aspect: R.H ? R.W / R.H : 16 / 9 });       // round 8: the first rank of men the centre ray passes through, else the ground (lens-focus.mjs)
     const k = this._focus == null ? 1 : 1 - Math.exp(-Math.min(dt, 0.1) / 0.35); this._focus = (this._focus ?? target) + (target - (this._focus ?? target)) * k; R.focus = Math.max(FOCUS_MIN_M, this._focus);
   }
   // sun flare and lens fringe of the cinema view (cinema-fx.mjs): two overlay layers above the vignette, drawn only in the cinema view, never under reduced motion, each with its own Settings switch. A look, not a record.
