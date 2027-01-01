@@ -1,0 +1,64 @@
+{
+ "N": 2249,
+ "hmin": 72.0,
+ "hmax": 240.0,
+ "widthM": 9020.867018092027,
+ "heightM": 8967.123395702441,
+ "lng0": -77.272,
+ "lng1": -77.16652443199283,
+ "lat0": 39.783,
+ "lat1": 39.863536374454576,
+ "z15box": [
+  4787471,
+  6359797.979804561,
+  4916.31009771987,
+  4887.02019543974
+ ],
+ "groundMPerZ15Px": 1.8348856843419632,
+ "sampleM": [
+  4.012841200218873,
+  3.988933894885428
+ ],
+ "tier": "plausible-procedural (the ground is the modern landscape: the USGS 3DEP bare-earth DEM and the USDA NAIP 2022 aerial stand in for the ground of 1863, which is not recorded as a raster; no ground audit yet; register entries EG-0956 and EG-0027); the strips added east and north (DEC-GROUND-EXTEND-1) have continued, not measured, heights and a filled aerial corner (EG-GROUND-EXTEND-1)",
+ "register": [
+  "EG-0956",
+  "EG-0027",
+  "EG-GROUND-EXTEND-1"
+ ],
+ "sources": "USGS 3DEP bare-earth DEM (public domain), USDA NAIP aerial 2022 via USGS (public domain): modern ground, not the 1863 landscape",
+ "procedural": {
+  "generator": "docs/battle-theatre/render/prototype/tools/extend-terrain.py: the old grid (3DEP resampled, N=1536) is kept sample for sample; 713 columns east and 713 rows north are added by copying the nearest edge sample (N=2249, sampleM about 4.0 m)",
+  "seed": "no random draw: a fixed value written in this file (nothing is drawn per run)",
+  "distribution": "none applies: one height per grid cell; no per-run variation",
+  "documented_context": "USGS 3DEP bare-earth DEM (public domain), USDA NAIP aerial 2022 via USGS (public domain): modern ground, not the 1863 landscape",
+  "substitute": "the modern ground stands in for the ground of 1863, which is not recorded as a raster (EG-0956, EG-0027); the added strips carry no measured height: flat continuation of the edge (EG-GROUND-EXTEND-1)",
+  "recorded_by": "DEC-RECON-Q02Q19-1"
+ },
+ "extension": {
+  "decision": "DEC-GROUND-EXTEND-1",
+  "register": "EG-GROUND-EXTEND-1",
+  "tier": "plausible-procedural",
+  "old_N": 1536,
+  "old_widthM": 6159.71124233597,
+  "old_heightM": 6123.013528649131,
+  "old_z15box": [
+   4787471,
+   6361348,
+   3357,
+   3337
+  ],
+  "old_height_sha256": "a0a00ba55b5de6f4ed58f4751f852a4986884a6ce131b9e1f6c15694f7dd8eba",
+  "old_box": {
+   "lng0": -77.272,
+   "lng1": -77.2,
+   "lat0": 39.783,
+   "lat1": 39.838
+  },
+  "added_columns_east": 713,
+  "added_rows_north": 713,
+  "heights": "the strips east and north of the old ground take the height of the nearest sample of the old edge (not measured: the 3DEP elevation of the strips is not held); the old ground keeps its exact samples",
+  "aerial": "USDA NAIP 2022 z15 tiles held in docs/pitch/anim2/basemap/assets/aerial/15; 10.0 percent of the new box has no held tile and is filled from the nearest held pixel, blurred",
+  "aerial_px": 3072,
+  "aerial_fill_fraction": 0.1002
+ }
+}

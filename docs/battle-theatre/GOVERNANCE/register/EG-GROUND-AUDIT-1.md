@@ -17,5 +17,5 @@
 | Review status | internal review only (DEC-006: no public review label) |
 | Owner decision requested | none (see EG-0956 for the scope question on correcting the aerial) |
 | Agent recommendation | Do the correction work in the terrain lane; re-run tools/bt/ground_audit.py afterwards. |
-| Status | open |
+| Status | open (partly superseded by EG-GROUND-CORRECT-1: the correction was done in part; the audit now lists corrected features and counts the rest as unhandled) |
 | Owner decision and date | (filled only from the Decision Log; see DEC-GROUND-AUDIT-1) |

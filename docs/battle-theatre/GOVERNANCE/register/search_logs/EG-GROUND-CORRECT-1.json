@@ -1,0 +1,44 @@
+[
+ {
+  "source_id": "INVENTORY",
+  "locator": "docs/basemap1863/modern/data/inventory_features.geojson.gz, MODERN-FEATURES.md section 1",
+  "date_searched": "2027-01-01",
+  "result": "found",
+  "note": "25,246 features, 32 classes; classes with policy REMOVE or REMOVE_REPLACE are corrected; UNKNOWN and KEEP classes (track, rail, fences, ponds, cemeteries, streams, land cover, quarry) are not established as post-1863 and are left."
+ },
+ {
+  "source_id": "LANDCOVER-1863",
+  "locator": "docs/basemap1863/features/landcover/*.geojson",
+  "date_searched": "2027-01-01",
+  "result": "found",
+  "note": "woods, orchards, scattered trees, marsh, boulder, open ground and the town block decide the land-cover group of the replacement; change_remove_modern_canopy (1,492 polygons) is painted out; change_add_1863_tree_cover (707) is not applied."
+ },
+ {
+  "source_id": "DEMOD-POLYGONS",
+  "locator": "docs/battle-theatre/terrain/elev1863/demodernization_polygons.json",
+  "date_searched": "2027-01-01",
+  "result": "found",
+  "note": "371 polygons in UTM 18N; 4 carry a Warren edit whose raster is not held."
+ },
+ {
+  "source_id": "WARREN-CANDIDATE-RASTER",
+  "locator": "dem_1863_candidate.tif, warren_tin_1863.tif (tmp/b1863/..., ELEV-NOTES.md section 5)",
+  "date_searched": "2027-01-01",
+  "result": "negative",
+  "note": "Not in the repository or in the working tree: the Warren-derived surface cannot be applied; the ring fill is used and disagrees with the recorded Warren means for the four edited polygons."
+ },
+ {
+  "source_id": "3DEP-STRIPS",
+  "locator": "3DEP blocks of the strips east and north",
+  "date_searched": "2027-01-01",
+  "result": "negative",
+  "note": "Not held; no network used. Polygons and candidates inside the strips stay uncorrected (EG-GROUND-EXTEND-1)."
+ },
+ {
+  "source_id": "REMOVAL-MASK-1M",
+  "locator": "docs/basemap1863/modern/data/removal_mask_1m.png",
+  "date_searched": "2027-01-01",
+  "result": "found",
+  "note": "Held per-pixel mask of the 2013 1 m photograph; not used to paint the 2022 aerial (different vintage); the per-feature inventory is used instead."
+ }
+]

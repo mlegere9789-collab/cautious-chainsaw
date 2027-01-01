@@ -20,7 +20,15 @@ const oldGrid = (a, n, add) => { const out = Buffer.alloc((n - add) * (n - add) 
 
 test('terrain: the old ground keeps its samples exactly; the strips are the nearest-edge continuation; the file sizes, grid and box agree', () => {
   assert.equal(N0, 1536); assert.equal(N, N0 + ADD); assert.equal(heights.length, N * N * 2);
-  assert.equal(crypto.createHash('sha256').update(oldGrid(u16, N, ADD)).digest('hex'), meta.extension.old_height_sha256, 'every old sample is unchanged (sha256 of the old grid)');
+  // DEC-GROUND-CORRECT-1: height.bin is the corrected grid; the old samples are unchanged in the untouched SOURCE copy, and the corrected grid differs from it only where the audit records a correction
+  const srcH = fs.readFileSync(path.join(D, 'source/height_3dep2017_ext_src.bin')), srcU = new Uint16Array(srcH.buffer, srcH.byteOffset, N * N);
+  assert.equal(crypto.createHash('sha256').update(oldGrid(srcU, N, ADD)).digest('hex'), meta.extension.old_height_sha256, 'every old sample of the SOURCE grid is unchanged (sha256 of the old grid)');
+  const audit = JSON.parse(fs.readFileSync(path.join(BT, 'GOVERNANCE/ground_audit/audit.json'), 'utf8')), hl = audit.layers.find(l => l.id === 'height');
+  assert.equal(crypto.createHash('sha256').update(heights).digest('hex'), hl.corrected.sha256, 'the loaded height.bin is the audited corrected file');
+  assert.equal(crypto.createHash('sha256').update(srcH).digest('hex'), hl.source.sha256, 'the source copy is the audited source');
+  let diff = 0; for (let i = 0; i < N * N; i++) if (u16[i] !== srcU[i]) diff++;
+  assert.equal(diff, hl.features_applied.cells_changed, 'the corrected grid differs from the source in exactly the audited cells');
+  assert.ok(diff > 0 && diff < N * N * 0.05, 'a correction exists and is local');
   assert.equal(checkStrips(u16, N, ADD), null, 'every strip sample is the sample of the nearest old edge: no relief is invented');
   assert.equal(meta.extension.tier, 'plausible-procedural'); assert.ok(meta.register.includes('EG-GROUND-EXTEND-1')); assert.match(meta.extension.heights, /not measured/); assert.match(meta.procedural.substitute, /no measured height/);
   assert.ok(meta.lng1 > OLD_BOX.lng1 + 0.03 && meta.lat1 > OLD_BOX.lat1 + 0.02, 'east and north are extended'); assert.equal(meta.lng0, OLD_BOX.lng0); assert.equal(meta.lat0, OLD_BOX.lat0);
