@@ -1,0 +1,1029 @@
+{
+ "baseline": "baseline/dist",
+ "browser_pass": {},
+ "candidate": "deliver/gettysburg-R1h-69b0ea3c-PRODUCTION.zip",
+ "candidate_sha256": "0e53784e2607f15ca4f6527d64ef149ee4b020d392353256cccc840aab9b22a5",
+ "consecutive_clean_after": 0,
+ "items": [
+  {
+   "defects": [],
+   "id": "P0",
+   "not_run_parts": [],
+   "notes": [
+    "gate verdicts themselves are not judged here: a FAIL in gate_results is the project state, listed in REQUIREMENTS-STATUS.md; the Section Z milestone claim needs the gates run"
+   ],
+   "status": "PASS",
+   "title": "Governance integrity (gates never edited or lowered)"
+  },
+  {
+   "defects": [],
+   "id": "1",
+   "not_run_parts": [
+    "rebuild from source with the deterministic packer (tools/ship/pack_zip.py) and hash comparison: pass --rebuilt-zip <zip packed in a clean checkout>"
+   ],
+   "notes": [],
+   "status": "NOT-RUN",
+   "title": "Candidate identity"
+  },
+  {
+   "defects": [],
+   "id": "2",
+   "not_run_parts": [
+    "console errors/warnings on load, failed requests, JS parse and unresolved globals, service-worker install/update path: browser check 2 of run_pass.mjs (import with --browser-pass)"
+   ],
+   "notes": [
+    "26 html pages parsed"
+   ],
+   "status": "NOT-RUN",
+   "title": "Static hygiene (local half)"
+  },
+  {
+   "defects": [
+    {
+     "code": "data-regressed",
+     "detail": "/notable_intensity_notes/highest_single_regiment_rate: key removed",
+     "where": "data/casualty_apportionment.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[4]/flag: key removed",
+     "where": "data/chronology_day1.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[5]/flag: key removed",
+     "where": "data/chronology_day1.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[6]/flag: key removed",
+     "where": "data/chronology_day1.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[11]/flag: key removed",
+     "where": "data/chronology_day1.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[12]/flag: key removed",
+     "where": "data/chronology_day1.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[13]/flag: key removed",
+     "where": "data/chronology_day1.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[15]/flag: key removed",
+     "where": "data/chronology_day1.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[18]/flag: key removed",
+     "where": "data/chronology_day1.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[19]/flag: key removed",
+     "where": "data/chronology_day1.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[23]/flag: key removed",
+     "where": "data/chronology_day1.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[25]/flag: key removed",
+     "where": "data/chronology_day1.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[26]/flag: key removed",
+     "where": "data/chronology_day1.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[28]/flag: key removed",
+     "where": "data/chronology_day1.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[29]/flag: key removed",
+     "where": "data/chronology_day1.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[30]/flag: key removed",
+     "where": "data/chronology_day1.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[32]/flag: key removed",
+     "where": "data/chronology_day1.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[33]/flag: key removed",
+     "where": "data/chronology_day1.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[34]/flag: key removed",
+     "where": "data/chronology_day1.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[35]/flag: key removed",
+     "where": "data/chronology_day1.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[41]/narrative: key removed",
+     "where": "data/chronology_day1.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events: array shrank 49 -> 46",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[3]/flag: key removed",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[5]/flag: key removed",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[7]/flag: key removed",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[8]/flag: key removed",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[13]/flag: key removed",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[14]/flag: key removed",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[15]/flag: key removed",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[16]/flag: key removed",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[17]/flag: key removed",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[18]/flag: key removed",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[19]/flag: key removed",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[20]/flag: key removed",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[24]/flag: key removed",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[25]/flag: key removed",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[26]/flag: key removed",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[27]/flag: key removed",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[28]/flag: key removed",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[29]/flag: key removed",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[30]/flag: key removed",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[31]/flag: key removed",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[32]/flag: key removed",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[35]/flag: key removed",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[39]/flag: key removed",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[41]/flag: key removed",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[44]/units_involved: array shrank 3 -> 2",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[45]/narrative: key removed",
+     "where": "data/chronology_day2.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[0]/flag: key removed",
+     "where": "data/chronology_day3.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[2]/units_involved: array shrank 2 -> 1",
+     "where": "data/chronology_day3.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[2]/flag: key removed",
+     "where": "data/chronology_day3.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[5]/units_involved: array shrank 4 -> 2",
+     "where": "data/chronology_day3.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[7]/flag: key removed",
+     "where": "data/chronology_day3.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[10]/narrative: key removed",
+     "where": "data/chronology_day3.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[11]/flag: key removed",
+     "where": "data/chronology_day3.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[12]/flag: key removed",
+     "where": "data/chronology_day3.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[19]/flag: key removed",
+     "where": "data/chronology_day3.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[21]/flag: key removed",
+     "where": "data/chronology_day3.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[23]/flag: key removed",
+     "where": "data/chronology_day3.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[26]/flag: key removed",
+     "where": "data/chronology_day3.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[27]/flag: key removed",
+     "where": "data/chronology_day3.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[28]/flag: key removed",
+     "where": "data/chronology_day3.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[29]/flag: key removed",
+     "where": "data/chronology_day3.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[30]/flag: key removed",
+     "where": "data/chronology_day3.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[31]/flag: key removed",
+     "where": "data/chronology_day3.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[32]/flag: key removed",
+     "where": "data/chronology_day3.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[34]/flag: key removed",
+     "where": "data/chronology_day3.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[35]/flag: key removed",
+     "where": "data/chronology_day3.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[36]/flag: key removed",
+     "where": "data/chronology_day3.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[39]/flag: key removed",
+     "where": "data/chronology_day3.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/events[40]/narrative: key removed",
+     "where": "data/chronology_day3.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements: array shrank 36 -> 35",
+     "where": "data/density_artillery_positions.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[9]/notes: key removed",
+     "where": "data/density_artillery_positions.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[14]/notes: key removed",
+     "where": "data/density_artillery_positions.json"
+    },
+    {
+     "code": "file-shrank",
+     "detail": "4077 -> 753 bytes (more than half lost)",
+     "where": "data/density_day1_ironbrigade.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements: array shrank 16 -> 1",
+     "where": "data/density_day1_ironbrigade.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements: array shrank 17 -> 11",
+     "where": "data/density_day1_iverson.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements: array shrank 27 -> 24",
+     "where": "data/density_day1_lateafternoon.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[8]/notes: key removed",
+     "where": "data/density_day1_lateafternoon.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements: array shrank 22 -> 19",
+     "where": "data/density_day1_opening.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements: array shrank 16 -> 15",
+     "where": "data/density_day1_railroadcut.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements: array shrank 75 -> 65",
+     "where": "data/density_day1_ticks1_50.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[21]/notes: key removed",
+     "where": "data/density_day1_ticks1_50.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[46]/notes: key removed",
+     "where": "data/density_day1_ticks1_50.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements: array shrank 21 -> 18",
+     "where": "data/density_day3_cavalry.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements: array shrank 15 -> 14",
+     "where": "data/density_day3_hancock.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements: array shrank 24 -> 21",
+     "where": "data/density_day3_retreat.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements: array shrank 26 -> 24",
+     "where": "data/density_reserves.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements: array shrank 31 -> 25",
+     "where": "data/density_skirmishers.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[17]/notes: key removed",
+     "where": "data/density_skirmishers.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/metadata/total_guns_approximately: key removed",
+     "where": "data/oob/confederate_artillery.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/metadata/alexander_cannonade_notes/total_confederate_guns_engaged: key removed",
+     "where": "data/oob/confederate_artillery.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/second_corps_artillery/battalions[1]/batteries[2]/commander/fate: key removed",
+     "where": "data/oob/confederate_artillery.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/second_corps_artillery/battalions[1]/batteries[3]/commander/fate: key removed",
+     "where": "data/oob/confederate_artillery.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/third_corps_artillery/battalions[1]/batteries[2]/commander/fate: key removed",
+     "where": "data/oob/confederate_artillery.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[4]/commander/fate: key removed",
+     "where": "data/oob/confederate_regiments_first_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[13]/commander/fate: key removed",
+     "where": "data/oob/confederate_regiments_first_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[19]/commander/fate: key removed",
+     "where": "data/oob/confederate_regiments_first_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[22]/commander/fate: key removed",
+     "where": "data/oob/confederate_regiments_first_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[48]/commander/fate: key removed",
+     "where": "data/oob/confederate_regiments_first_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[11]/commander/fate: key removed",
+     "where": "data/oob/confederate_regiments_second_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[21]/commander/fate: key removed",
+     "where": "data/oob/confederate_regiments_second_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[27]/commander/fate: key removed",
+     "where": "data/oob/confederate_regiments_second_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[28]/commander/fate: key removed",
+     "where": "data/oob/confederate_regiments_second_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[29]/commander/fate: key removed",
+     "where": "data/oob/confederate_regiments_second_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[33]/commander/fate: key removed",
+     "where": "data/oob/confederate_regiments_second_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[39]/commander/fate: key removed",
+     "where": "data/oob/confederate_regiments_second_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[44]/commander/fate: key removed",
+     "where": "data/oob/confederate_regiments_second_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[45]/commander/fate: key removed",
+     "where": "data/oob/confederate_regiments_second_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[48]/commander/fate: key removed",
+     "where": "data/oob/confederate_regiments_second_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[10]/commander/fate: key removed",
+     "where": "data/oob/confederate_regiments_third_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[19]/commander/fate: key removed",
+     "where": "data/oob/confederate_regiments_third_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[20]/commander/fate: key removed",
+     "where": "data/oob/confederate_regiments_third_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[28]/commander/fate: key removed",
+     "where": "data/oob/confederate_regiments_third_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[32]/commander/fate: key removed",
+     "where": "data/oob/confederate_regiments_third_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[38]/commander/fate: key removed",
+     "where": "data/oob/confederate_regiments_third_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[43]/commander/fate: key removed",
+     "where": "data/oob/confederate_regiments_third_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[46]/commander/fate: key removed",
+     "where": "data/oob/confederate_regiments_third_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[47]/commander/fate: key removed",
+     "where": "data/oob/confederate_regiments_third_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[48]/commander/fate: key removed",
+     "where": "data/oob/confederate_regiments_third_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/corps_artillery_brigades[5]/batteries[3]/commander/fate: key removed",
+     "where": "data/oob/union_artillery.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[7]/commander/fate: key removed",
+     "where": "data/oob/union_cavalry_artillery.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[15]/commander/fate: key removed",
+     "where": "data/oob/union_cavalry_artillery.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[17]/commander/fate: key removed",
+     "where": "data/oob/union_cavalry_artillery.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[19]/commander/fate: key removed",
+     "where": "data/oob/union_cavalry_artillery.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[22]/commander/fate: key removed",
+     "where": "data/oob/union_cavalry_artillery.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[32]/commander/fate: key removed",
+     "where": "data/oob/union_cavalry_artillery.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[32]/commander/successor: key removed",
+     "where": "data/oob/union_cavalry_artillery.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/brigades[4]/commander/successor: key removed",
+     "where": "data/oob/union_oob_brigades.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[10]/commander/fate: key removed",
+     "where": "data/oob/union_regiments_i_ii_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[15]/commander/fate: key removed",
+     "where": "data/oob/union_regiments_i_ii_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[42]/commander/fate: key removed",
+     "where": "data/oob/union_regiments_i_ii_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[7]/commander/fate: key removed",
+     "where": "data/oob/union_regiments_iii_v_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[22]/commander/fate: key removed",
+     "where": "data/oob/union_regiments_iii_v_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[27]/commander/fate: key removed",
+     "where": "data/oob/union_regiments_iii_v_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[34]/commander/fate: key removed",
+     "where": "data/oob/union_regiments_iii_v_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[47]/commander/fate: key removed",
+     "where": "data/oob/union_regiments_iii_v_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[48]/commander/fate: key removed",
+     "where": "data/oob/union_regiments_iii_v_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[2]/commander/fate: key removed",
+     "where": "data/oob/union_regiments_vi_xi_xii_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[3]/commander/fate: key removed",
+     "where": "data/oob/union_regiments_vi_xi_xii_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[7]/commander/fate: key removed",
+     "where": "data/oob/union_regiments_vi_xi_xii_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[8]/commander/fate: key removed",
+     "where": "data/oob/union_regiments_vi_xi_xii_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[14]/commander/fate: key removed",
+     "where": "data/oob/union_regiments_vi_xi_xii_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[17]/commander/fate: key removed",
+     "where": "data/oob/union_regiments_vi_xi_xii_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[26]/commander/fate: key removed",
+     "where": "data/oob/union_regiments_vi_xi_xii_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[32]/commander/fate: key removed",
+     "where": "data/oob/union_regiments_vi_xi_xii_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/regiments[44]/commander/fate: key removed",
+     "where": "data/oob/union_regiments_vi_xi_xii_corps.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements: array shrank 107 -> 83",
+     "where": "data/placements_day1_ticks101_225.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[23]/notes: key removed",
+     "where": "data/placements_day1_ticks101_225.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[29]/notes: key removed",
+     "where": "data/placements_day1_ticks101_225.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[30]/notes: key removed",
+     "where": "data/placements_day1_ticks101_225.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[31]/notes: key removed",
+     "where": "data/placements_day1_ticks101_225.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[33]/notes: key removed",
+     "where": "data/placements_day1_ticks101_225.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[44]/notes: key removed",
+     "where": "data/placements_day1_ticks101_225.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements: array shrank 100 -> 66",
+     "where": "data/placements_day1_ticks1_50.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[31]/notes: key removed",
+     "where": "data/placements_day1_ticks51_100.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[18]/notes: key removed",
+     "where": "data/placements_day2_ticks226_300.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[20]/notes: key removed",
+     "where": "data/placements_day2_ticks226_300.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[21]/notes: key removed",
+     "where": "data/placements_day2_ticks226_300.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[22]/notes: key removed",
+     "where": "data/placements_day2_ticks226_300.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[39]/notes: key removed",
+     "where": "data/placements_day2_ticks226_300.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[43]/notes: key removed",
+     "where": "data/placements_day2_ticks226_300.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[44]/notes: key removed",
+     "where": "data/placements_day2_ticks226_300.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[44]/notes: key removed",
+     "where": "data/placements_day2_ticks301_375.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[45]/notes: key removed",
+     "where": "data/placements_day2_ticks301_375.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[46]/notes: key removed",
+     "where": "data/placements_day2_ticks301_375.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[47]/notes: key removed",
+     "where": "data/placements_day2_ticks301_375.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[9]/notes: key removed",
+     "where": "data/placements_day2_ticks376_450.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[14]/notes: key removed",
+     "where": "data/placements_day2_ticks376_450.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[30]/notes: key removed",
+     "where": "data/placements_day2_ticks376_450.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[34]/notes: key removed",
+     "where": "data/placements_day2_ticks376_450.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[38]/notes: key removed",
+     "where": "data/placements_day2_ticks376_450.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[9]/notes: key removed",
+     "where": "data/placements_day3_ticks601_675.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[15]/notes: key removed",
+     "where": "data/placements_day3_ticks601_675.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[16]/notes: key removed",
+     "where": "data/placements_day3_ticks601_675.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[17]/notes: key removed",
+     "where": "data/placements_day3_ticks601_675.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[18]/notes: key removed",
+     "where": "data/placements_day3_ticks601_675.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[40]/vignette_trigger: key removed",
+     "where": "data/placements_day3_ticks601_675.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/placements[46]/vignette_trigger: key removed",
+     "where": "data/placements_day3_ticks601_675.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/orientation: key removed",
+     "where": "manifest.json"
+    },
+    {
+     "code": "data-regressed",
+     "detail": "/screenshots: key removed",
+     "where": "manifest.json"
+    }
+   ],
+   "id": "3",
+   "not_run_parts": [
+    "routes/features/screenshot and text diffs against the published build: browser check 3 of run_pass.mjs"
+   ],
+   "notes": [
+    "9 waived by tools/accept/regression_waivers.json (read only); 1897 files only in the candidate"
+   ],
+   "status": "DEFECT",
+   "title": "Regression vs published build (static half)"
+  },
+  {
+   "defects": [],
+   "id": "4",
+   "not_run_parts": [
+    "every control/key/drag/wheel/pinch with latency: browser check 4 (run_pass.mjs), plus real phones are not covered"
+   ],
+   "notes": [],
+   "status": "NOT-RUN",
+   "title": "Input matrix, desktop and phone"
+  },
+  {
+   "defects": [],
+   "id": "5",
+   "not_run_parts": [
+    "Lighthouse-style metrics, frame time at 1x/4x, 10-minute soak: browser check 5 (run_pass.mjs); GPU frame times need real_gpu_kit"
+   ],
+   "notes": [],
+   "status": "NOT-RUN",
+   "title": "Performance and 10-minute soak"
+  },
+  {
+   "defects": [],
+   "id": "6",
+   "not_run_parts": [
+    "tools/t0/run_suites.mjs, verify_release.mjs, clock oracle, monuments checks: browser/node check 6 (run_pass.mjs)"
+   ],
+   "notes": [],
+   "status": "NOT-RUN",
+   "title": "Accuracy (data checks, suites, clock oracle)"
+  },
+  {
+   "defects": [],
+   "id": "7",
+   "not_run_parts": [
+    "six widths, contrast, clipped text, layout shift: browser check 7 (run_pass.mjs)"
+   ],
+   "notes": [],
+   "status": "NOT-RUN",
+   "title": "Visual QA at 360-1920"
+  },
+  {
+   "defects": [],
+   "id": "8",
+   "not_run_parts": [
+    "full byte-class copy audit (JS string literals via acorn, images EXIF/XMP, source maps, fonts, audio tags): tools/accept/copy_audit.mjs, check 8 of run_pass.mjs (import with --browser-pass)"
+   ],
+   "notes": [],
+   "status": "NOT-RUN",
+   "title": "Copy audit (local half)"
+  },
+  {
+   "defects": [],
+   "id": "T",
+   "not_run_parts": [
+    "that the tutorial text matches every changed control, screen and feature of the candidate (page-by-page read against the shipped UI, current screenshots, links click-tested, accessibility tags) needs a person or the browser lane"
+   ],
+   "notes": [
+    "9 pages, sha256 def07763e9fed8341da97161a7b3679b18dada44f4754a75e7cecb6a37984d26"
+   ],
+   "status": "NOT-RUN",
+   "title": "Tutorial PDF built, byte-stable and metadata-clean"
+  }
+ ],
+ "not_covered": [
+  "real devices",
+  "Safari and Firefox unless a browser pass states them",
+  "human ear (audio), historian review"
+ ],
+ "pass": 1,
+ "schema": "accept-pass/1",
+ "verdict": "DEFECTS"
+}
