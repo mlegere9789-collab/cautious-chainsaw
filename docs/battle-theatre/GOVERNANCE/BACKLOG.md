@@ -1,0 +1,15 @@
+# Backlog (the open work; read by the hourly self-wake; update as lanes land)
+Rule: a turn does not end while this list has open items and no lane is running. Human-only items never block the rest.
+
+## Open, doable by lanes
+1. Q20 (35 FAIL): US.CAV.3WV duplicate row (needs the evidence matrix re-run), the 16 horse batteries' crews and arms where held text supports them, the 35th Virginia (first action before the arrival day), per-unit state schedule G-ANIM-07.
+2. Q14 (7 FAIL) and Q01 (126 FAIL), Q02 (160), Q19 (114): every source or reconstruction route that is legitimate; the 70 lowered batteries could be lifted by a hand check of the listed OR27 lines.
+3. Q05.5: search the held sources for a DOCUMENTED range of movement of limbers, caissons, wagons and gun pieces (not the horse gallop); if found, stage the patch with the source; if not, record the failed lookup. Never lower the bound without a source.
+4. Q03.4 ground audit (`GOVERNANCE/ground_audit/audit.json` does not exist): what can be built legitimately from held data (classification of the terrain and aerial layers, record of modern features), through the sanctioned acquisition route only for anything new.
+5. Gate-side corrections (each judged a non-loosening correction): Q03.6 skip `never_on_field` rows; Q04 restriction check: leave the grid-dependent `samples` out of the comparison. Try once each; record the classifier's answer. (Editing Q04's .mjs changes the scan: the chunk 0 of Q04 must be re-run afterwards.)
+6. Q03.1 5th Michigan: the shell re-dress by scene day (crowd/data.mjs, figures3d/index.mjs) is a large keyed change; plan it with the gate premise.
+7. Cinematic polish that needs no GPU; tutorial PDF at release; site regression vs published build (deploy 6abd6d62); FINAL-ACCEPTANCE (8 clean passes) when the verdicts allow.
+8. After any keyed change (app/src, kit data): the downstream chain, then warm (~3 h), Q06/Q03/Q23, and the resumable Q05/Q04 (chunks in parallel; Q05 ~8 h, Q04 ~10 h).
+
+## Human-only (report once, never block)
+Real-GPU run; human ear for audio; licensed scans (Busey & Martin, Freeman vol. 3); publishing the zips.
