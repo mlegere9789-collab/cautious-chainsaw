@@ -76,8 +76,15 @@ def compare(base, cand, waivers):
             if w.get('kind') == kind and fnmatch.fnmatch(target, w.get('target', '')):
                 return w
         return None
+    def waived_key(target, detail):
+        # kind "data-key": one narrowly scoped entry per file; it waives only the defects whose detail text fully matches its
+        # "detail_re" (an entry without detail_re waives nothing). The browser half does not read this kind.
+        for w in waivers:
+            if w.get('kind') == 'data-key' and w.get('detail_re') and fnmatch.fnmatch(target, w.get('target', '')) and re.fullmatch(w['detail_re'], detail):
+                return w
+        return None
     def d(code, where, detail, kind='file'):
-        w = waived(kind, where)
+        w = waived(kind, where) or waived_key(where, detail)
         (notes if w else defects).append({'code': code + (':waived' if w else ''), 'where': where, 'detail': detail + (f' -- WAIVED: {w["reason"]}' if w else '')})
     bn = [n for n in base.names if not CONFIG.search(n)]
     cmap = {unhash(n): n for n in cand.names}
