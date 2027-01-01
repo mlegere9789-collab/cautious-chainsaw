@@ -83,6 +83,11 @@ def derive():
     for old, new in SUBS:
         assert p['repl'].count(old) == 1, 'anchor not unique/missing: %r' % old[:70]
         p['repl'] = p['repl'].replace(old, new)
+    # copy audit: the comment that heads the shell stylesheet block names no build path (a shipped page says nothing about how it was made)
+    old_c = 'shell pass: Extra Features overlay + phone onboarding (group SHELL, tools/t0/patches/SHELL.json) ====='
+    hits = [q for q in d['patches'] if old_c in q['repl']]
+    assert len(hits) == 1 and hits[0]['repl'].count(old_c) == 1, 'shell block comment not unique'
+    hits[0]['repl'] = hits[0]['repl'].replace(old_c, 'shell pass: Extra Features overlay + phone onboarding =====')
     p['note'] = p['note'] + '; R1h (MFIX-11): clearBadge keeps the pills below the day badge when its warning line makes it taller (tools/t0/r1h_sync.py)'
     return json.dumps(d, indent=1, ensure_ascii=False) + '\n'
 

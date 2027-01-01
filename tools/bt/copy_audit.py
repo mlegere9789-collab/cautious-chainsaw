@@ -173,6 +173,24 @@ ALLOW = [
           r"|\b(?:Confederate|Union|army|Lee[’']s|Warren[’']s) engineers\b|\bengineers?" + SP + r"(?:reports?|names)\b|\b[Pp]ioneers(?: and |/)engineers\b|\bengineers yellow chevrons\b|\bEngineers?:? (?:yellow|Brigade|Battalion|Corps|Monument)\b|\b(?:NY|New York|US|U\.S\.|Chief of|chief) [Ee]ngineers?\b|\bengineer yellow chevrons\b|\bpioneers, engineers, teamsters\b|\bUS\.SUP\.ENGINEER\b)",
           'an engineer of the army of 1863 (Lee\'s or Warren\'s engineers, a former civil or railroad engineer, the Engineer Brigade, the 15th/50th NY Engineers, the branch colour of the engineers): history, not the maker of the site',
           files=DATA_FILES, flags=0),
+    # ---- the main site's own shipped content: exact file, exact phrase (each entry names one sentence of one shipped file of the site; nothing else in that file passes)
+    Allow('site-engineer-warren-js', ('engineer',), r"Meade[’']s chief engineer, (?:Gouverneur )?Warren, (?:saw|rode)\b|\b15th & 50th New York Engineers(?: Monument)?\b",
+          'the main site\'s own narrative and monument list: Meade\'s chief engineer Gouverneur Warren at Little Round Top, and the 15th & 50th New York Engineers Monument (history, not the maker of the site)',
+          files=r'^assets/index-[0-9a-f]{8}\.js$', flags=0),
+    Allow('site-engineer-chronology-day2', ('engineer',), r"\bThe route the engineers chose would have shown\b",
+          'chronology_day2.json: the Confederate engineers who chose the flank-march route of July 2 (history)', files=r'^data/chronology_day2\.json$', flags=0),
+    Allow('site-model-camera-color', ('model',), r"\bdawn/day/dusk/night color model -- not meteorological data\b",
+          'camera.html: a code comment naming the sky-colour model the page computes (the product describing its own computation), which says it is not meteorological data', files=r'^camera\.html$'),
+    Allow('site-model-dashboard-decline', ('model',), r"\bwithin a day is a model, a smooth drop around a peak moment, not a record\b",
+          'dashboard.html: the page tells the reader that the shape of each daily decline is a model and not a record (an evidence-tier statement about the data)', files=r'^dashboard\.html$'),
+    Allow('site-model-casualty-bell-curve', ('model',), r"\bbell-curve intensity model weighted toward peak action\b",
+          'casualty_apportionment.json: the data file states the method of its apportionment of casualties over the ticks of an engagement (a statistical model of the battle)', files=r'^data/casualty_apportionment\.json$'),
+    Allow('site-model-placement-schema', ('model',), r"\bUnit Placement Schema and Data Model\b",
+          'placement_schema.json: the title of the data schema (a data model in the database sense)', files=r'^data/placement_schema\.json$', flags=0),
+    Allow('site-automated-terms', ('automated',), r"\(automated hammering of the map or data endpoints\b",
+          'terms.html: the terms of use ask visitors not to hammer the endpoints with automated requests (a term for visitors, not how the site was made)', files=r'^terms\.html$'),
+    Allow('site-user-agent-robots', ('agent',), r"\bUser-agent: \*",
+          'robots.txt: the directive name User-agent of the robots exclusion standard', files=r'^robots\.txt$'),
 ]
 
 # ------------------------------------------------------------------------------------------------ hits and report

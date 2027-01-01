@@ -47,6 +47,6 @@ const man = JSON.parse(fs.readFileSync(mp, 'utf8'));
 const g = man.groups.find((x) => x.path === '/tiles1863/*');
 if (g) g.cache = IMMUTABLE;
 man.sha256._headers = crypto.createHash('sha256').update(text).digest('hex');
-man.base1863 = { note: 'tools/t0/base1863/config_hook.mjs added Cache-Control immutable to /tiles1863/* (versioned directories)' };
+man.base1863 = { note: 'Cache-Control immutable added to /tiles1863/* (versioned directories)' };
 fs.writeFileSync(mp, JSON.stringify(man, null, 2) + '\n');
 console.log('base1863 config: /tiles1863/* is immutable (versioned directories), invariant re-proved');

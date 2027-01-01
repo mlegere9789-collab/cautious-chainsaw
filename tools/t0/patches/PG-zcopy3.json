@@ -1,0 +1,15 @@
+{
+ "group": "PG-zcopy3",
+ "description": "Copy audit fix for train R1h: a code comment of index.html that says how a past attempt was investigated ('a background/automated browser context') is reworded to a plain description of the browser behaviour. Comment only; no behaviour changes.",
+ "patches": [
+  {
+   "id": "COPY3-index-comment-browser-context",
+   "target": "index.html",
+   "find": "unreliable early in the page's life in a background/automated browser context.",
+   "repl": "unreliable early in the page's life in a background or headless browser context.",
+   "expect": 1,
+   "note": "copy audit: a shipped comment says nothing about how the page was tested"
+  }
+ ],
+ "train": "R1h"
+}
