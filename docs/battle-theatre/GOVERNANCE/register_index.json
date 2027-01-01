@@ -30691,5 +30691,91 @@
   "rec": "Build mounted horse-artillery crews as a separate lane; give them the revolver only for the 6th New York Battery and mark the rest.",
   "status": "open",
   "source_file": "tools/bt/register_recon_q20b.py"
+ },
+ {
+  "id": "EG-RECON-Q02Q19-4",
+  "title": "The voice of the command phrases: no recording of an 1863 voice, accent or cadence exists, so the utterance is synthesised from printed manual words and authored gaps",
+  "rids": [
+   "R06"
+  ],
+  "cat": "evidence missing (reconstructed)",
+  "desc": "The 8 command phrases of app/data/audio3d/commands.json (fire by squad, by company, commence and cease firing, bayonet, charge bayonet, artillery load, artillery ready-fire) say printed manual words (each word is printed in the drill manual item the phrase cites). How a parade-ground voice sounded in 1863, its accent, pitch and the gaps between the words, is not recorded anywhere held.",
+  "why": "No recording of an 1863 voice exists and no held text states pitch, accent or cadence; the file's own statement is that the utterance is a reconstruction (tier plausible-procedural) and the words are documented.",
+  "searched": "2026-12-31 No new source search: the statements are copied from the file's own _doc, tier_words and tier_voice, from src/audio3d/synth-voice.mjs and src/audio3d/bank.mjs (pitch 135 + 18 x (variant mod 3) Hz, gaps listed in each phrase). Audio gap EG-AUD-G09 records that nobody has listened to the voices.",
+  "subst": "The phrase is voiced by the formant synthesiser from its words and gaps; it is marked plausible-procedural in the sound panel and never offered as a recording or as the words of a person.",
+  "recon": "The words are the manual's; the voice is a synthesiser's stand-in. The entry says so and adds nothing else.",
+  "tier": "plausible-procedural",
+  "competing": "-",
+  "marking": "The tier pill of the sound family (plausible-procedural) and this entry named in each phrase's procedural block.",
+  "impact": "none: the values drawn are unchanged; only the statement of how each was made is added to the record.",
+  "owner_q": "none (work continues).",
+  "rec": "Keep the marked reconstruction until a printed source for the value is read; never read it as history.",
+  "status": "open",
+  "source_file": "tools/bt/recon_q02q19_d.py"
+ },
+ {
+  "id": "EG-RECON-Q02Q19-5",
+  "title": "Conflict options and defaults of tier plausible-procedural that no held source prints: each states in its record how its value stands, from its own label, source and reason",
+  "rids": [
+   "R03"
+  ],
+  "cat": "evidence missing (reconstructed)",
+  "desc": "49 members of app/data/conflict-defaults.json (24 scenarios, 15 positions, 8 previous defaults, 2 conflict-level defaults) are tier plausible-procedural: the plan's own midpoint, a first delegated default kept selectable, or a stand-in range. Their records already say why (reason_not_chosen, label, basis); the builder now copies that into a procedural block.",
+  "why": "No held report, diary or book prints these values as such (the records' own reasons); some are the plan's midpoints of two printed values.",
+  "searched": "2026-12-31 No new search: the statements are copied from each record's own label, source, reason_not_chosen and basis by tools/bt/build_conflict_defaults.mjs; the searches are those of the conflict's resolution file (resolution_file of the conflict) and of the entries that CONFLICT_REGISTER names.",
+  "subst": "Each option stays as written, selectable and marked plausible-procedural; none is made documented and no default among conflicting sources is picked or changed.",
+  "recon": "The record's own reason, stated as documented_context; nothing is added.",
+  "tier": "plausible-procedural",
+  "competing": "-",
+  "marking": "The tier pill of the scenario in the conflict panel; this entry named in each block.",
+  "impact": "none: the values drawn are unchanged; only the statement of how each was made is added to the record.",
+  "owner_q": "none (work continues); the owner decides defaults of conflicting sources, none is taken here.",
+  "rec": "Keep the marked reconstruction until a printed source for the value is read; never read it as history.",
+  "status": "open",
+  "source_file": "tools/bt/recon_q02q19_d.py"
+ },
+ {
+  "id": "EG-GROUND-AUDIT-1",
+  "title": "The ground audit records modern features in the loaded ground and no correction of them",
+  "rids": [
+   "R02",
+   "R12"
+  ],
+  "cat": "evidence missing (reconstructed)",
+  "desc": "GOVERNANCE/ground_audit/audit.json (generator tools/bt/ground_audit.py) classifies the layers the page loads by era and counts the modern features of the held inventory inside the ground box: 15,183 inventory features of 25,246 (14,021 of classes the held base-map build marks post-1863), 371 de-modernization polygons, 287 terrain-change candidates. The loaded aerial.jpg (NAIP 2022) and height.bin (3DEP 2017) are unchanged, so every feature is recorded with action none.",
+  "why": "No 1863 aerial exists. The 1863 ground must be reconstructed from Warren (1868-69), Bachelder and the 1863 layers; the Warren-derived surface covers about 10 percent of the prototype box with a level and none of East Cavalry Field, and a per-pixel classification of the 2022 photograph is not held. Acquisition steps (3DEP, NAIP) are network steps not taken.",
+  "searched": "The files named in the audit with their sha256; docs/basemap1863/modern/MODERN-FEATURES.md; terrain/elev1863/ELEV-NOTES.md; terrain/terrain_pipeline_status.md. A dated search log is owed (GATE-SPEC 1.4).",
+  "subst": "The ground note discloses that the ground is the modern landscape; the 1863 structures, roads and fences are drawn on it from the 1863 layers (RECONSTRUCTED, not documented).",
+  "recon": "Paint out or replace each classified modern feature of the aerial from the 1863 layers, apply the de-modernization polygons to the height where Warren coverage exists and mark the rest, and write the corrected files and their hashes into the audit.",
+  "tier": "plausible-procedural",
+  "competing": "none",
+  "marking": "GROUND_NOTE states the reconstruction and what is not corrected (see EG-GROUND-CORRECT-1).",
+  "impact": "none yet",
+  "owner_q": "none (see EG-0956 for the scope question on correcting the aerial)",
+  "rec": "Do the correction work in the terrain lane; re-run tools/bt/ground_audit.py afterwards.",
+  "status": "open",
+  "source_file": "tools/bt/ground_audit.py"
+ },
+ {
+  "id": "EG-GROUND-CORRECT-1",
+  "title": "The ground the page loads is corrected in part: mapped modern features are painted out of the aerial and modern earthworks are levelled in the heights where the grid is measured; the rest is an open gap",
+  "rids": [
+   "R02",
+   "R12"
+  ],
+  "cat": "evidence missing (reconstructed)",
+  "desc": "tools/bt/ground_correct.py wrote the corrected aerial.jpg and height.bin (same paths, so the page loads them; the untouched sources are data/source/aerial_naip2022_src.jpg and height_3dep2017_ext_src.bin, sha256 in audit.json). AERIAL: 15,941 held features that touch the page aerial (8,886 buildings, 1,443 service roads, 1,163 modern-canopy polygons of the 1863 land-cover change layer, 912 monuments, 827 paths, 765 street furniture, 707 detected-unmapped surfaces, 488 local and 236 arterial road lines, 123 parking lots, 108 sports and 76 developed-land areas, poles, signs, towers, golf, airfield, modern water, and the like; class table in audit.json) plus one record of residual grey and shadow pixels that touch a painted pixel (GROUND-HALO-1) are replaced; 32.9 percent of the aerial pixels are replaced. HEIGHT (DEC-GROUND-CORRECT-2): 176 of the 371 de-modernization polygons and 22 of the 287 terrain-change candidates (94 more are the source of polygons) are replaced by the harmonic surface of the ground around them: 255,551 of 5,057,001 samples change, by at most 79.4 m (the 37.6 ha quarry DM-0447). The 176 include the 14 polygons that Warren cannot resolve (contrast below the placebo threshold: Warren neither shows nor refutes the change): levelled, open conflict recorded per polygon (warren_conflict in height_features.json). 156 polygons and 36 candidates lie wholly in the derived strips: not changed, recorded as not_applicable_in_derived_strip after a cell-by-cell check of the written height.bin (every cell equals the edge sample it continues, none of the edge samples lies in an uncorrected held feature): the loaded height holds no relief of them. 148 polygons and candidates lie outside the page grid and 26 candidates are within their own stated error: not applied. Per-feature records: GOVERNANCE/ground_audit/aerial_features.jsonl.gz (action, pixel count, sha256 of the source and the corrected pixels), height_features.json (per polygon and candidate, action or the reason for none), aerial_class_mask.png, correction_summary.json.",
+  "why": "No 1863 photograph exists. The replacement is the ground the same 2022 photograph shows next to the feature (same 1863 land-cover group from the held Warren-derived layers), not a record of 1863. The Warren-derived candidate surface (dem_1863_candidate.tif) is not held in the repository and no public source for it exists (it is a local output of tools/bt/elev1863_s10_polygons.py from the Warren scan, the lidar and hand-read contour labels; lookup recorded as failed, search log): the four polygons Warren edited cannot be reproduced from it: this fill changes them by +0.60, +2.87, +1.53 and +0.01 m on average where the recorded Warren edits are +6.30, +6.66, -3.26 and -6.06 m (they disagree: carried as an open conflict, not settled; the means moved from the first run because the 14 newly levelled polygons share clusters with DM-0051, DM-0052 and DM-0408). The 3DEP elevation of the strips east and north is not held: the strips are flat continuations, so the real ground shape there (1863 or modern) is not shown at all (gap kept under EG-GROUND-EXTEND-1).",
+  "searched": "Held files only, no network: docs/basemap1863/modern (inventory 25,246 features, MODERN-FEATURES.md policy per class, detected_unmapped, terrain_candidates), docs/basemap1863/features/landcover (woods, orchards, open ground, modern-canopy change layer, town block), terrain/elev1863/demodernization_polygons.json. Search log: register/search_logs/EG-GROUND-CORRECT-1.json.",
+  "subst": "Neighbouring-ground replacement of the same photograph (aerial) and harmonic ring interpolation (heights), both deterministic. Painting widths per class and a 1 px building dilation are procedural render parameters, not measured.",
+  "recon": "As applied. What would improve it: the Warren candidate raster (tmp, not held) to replace the ring fill inside Warren coverage; the 3DEP blocks of the strips; a per-pixel detector run on the 2022 image itself; adding the leaf-on 1863 tree cover where the held layer says woods stood (707 polygons, +-30 m positional error, not done).",
+  "tier": "plausible-procedural",
+  "competing": "Warren-derived offset versus ring fill for the four polygons Warren edited, and Warren-cannot-resolve versus ring fill for 14 polygons (see above); none chosen as default.",
+  "marking": "GROUND_NOTE (app/src/config.mjs) says the ground is a reconstruction, not a record of 1863, with the counts of what is corrected and the list of what is NOT (features in no held layer, trees of 1863 that are gone, the true 1863 shape of the ground, the strips); terrain.json carries a correction block.",
+  "impact": "The aerial the terrain shows has no town, roads, parking, buildings, monuments or modern canopy where held layers mark them; the 1863 structures and roads are drawn on top by the structures layer. Heights change on 5.05 percent of the samples.",
+  "owner_q": "none (reversible: restore aerial.jpg and height.bin from data/source/ and terrain.json from git; DEC-GROUND-CORRECT-1, DEC-GROUND-CORRECT-2).",
+  "rec": "Keep the open gaps listed; never claim the ground is 1863: the audit reports zero unhandled mapped features and the note says reconstruction, not a record, and what is not corrected. The owner may direct measured strip heights (3DEP, a network step) or the leaf-on 1863 trees.",
+  "status": "open",
+  "source_file": "tools/bt/ground_correct.py"
  }
 ]

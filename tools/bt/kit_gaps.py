@@ -36,6 +36,8 @@ DEVILS_DEN = {
     "values": {"photo_date": "1863-07-06", "attributed_to": "Timothy O'Sullivan (per Frassanito)", "gardner_arrived": "1863-07-05", "body_moved_yd": "more than 40", "staged": True},
     "rule": "no 'sharpshooter's lair' scene; the dead man's clothing and the prop rifle are open (G15): no kit record may be invented for them",
     "source_keys": ["Wiki-HomeRebel", "Prologue"], "gap_ids": ["G15"], "tier": "open_gap", "tier_note": "clothing and prop rifle type: gap (no tier)",
+    # DEC-RECON-Q02Q19-4: every source key is a lead, so the record is flagged weak (tools/bt/recon_q02q19_d.py writes the same two keys into kit_specs.json)
+    "weak_source": True, "weak_source_basis": "every source key of the record is a lead (Wikipedia article, Prologue magazine page); the record states an open gap (G15) and carries no kit value",
 }
 ENTRY_TEST = {
     "id": "CONF-BERDAN-ENTRY-TEST", "topic": "Berdan's Sharpshooters entry test, ten shots at 200 yd: group size",

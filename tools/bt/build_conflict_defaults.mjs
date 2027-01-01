@@ -18,7 +18,18 @@ export const CONFLICT_REGISTER = {
   'C-019': ['EG-D16-04'], 'C-020': ['EG-0105'], 'C-021': ['EG-0245'], 'C-025': ['EG-0290'], 'C-026': ['EG-0347'], 'C-029': ['EG-0333'], 'C-036': ['EG-0377'], 'C-037': ['EG-0114'], 'C-038': ['EG-0550', 'EG-0485'],
   'C-040': ['EG-0115'], 'C-042': ['EG-0198', 'EG-0470'], 'C-044': ['EG-0379'], 'C-045': ['EG-FX-G09', 'EG-0257'], 'C-046': ['EG-0118'], 'C-047': ['EG-0119'],
 };
-const reg = (id, o) => { if (o.tier === 'open gap') { if (!CONFLICT_REGISTER[id]) throw new Error(id + ': an open-gap option and no register entry in CONFLICT_REGISTER'); o.register = CONFLICT_REGISTER[id].slice(); } return o; };
+// DEC-RECON-Q02Q19-4 (Q02.5): an option whose tier is plausible-procedural states how its value stands, from its own label, source and reason, and names the open register entry EG-RECON-Q02Q19-5.
+// The statement begins with the repo path of the file that holds the value (the pack removes a maker member whose value is a path; the copy audit finds none in the shipped copy).
+const PROC_REG = 'EG-RECON-Q02Q19-5';
+const proc = (id, o) => {
+  const label = o.label || o.default_label || '', what = o.id ? id + ' option ' + o.id : id + ' ' + (o.date ? 'previous default of ' + o.date : 'conflict-level default');
+  o.procedural = { generator: 'docs/battle-theatre/app/data/conflict-defaults.json: ' + what + ' is carried as written in GOVERNANCE/decisions/conflict_defaults.json by tools/bt/build_conflict_defaults.mjs (value "' + label + '"' + (o.source ? ', source field "' + o.source + '"' : '') + ')',
+    seed: 'no random draw: a fixed value written in this record', distribution: 'none applies: one value, or one selectable option',
+    documented_context: o.reason_not_chosen ? 'the record\'s own reason: ' + o.reason_not_chosen : 'the record\'s own label' + (o.basis ? ' and basis "' + o.basis + '"' : '') + ': ' + label,
+    substitute: 'the value is carried marked plausible-procedural and selectable; the record\'s own tier statement is that it is not documented, and it is never read as documented', recorded_by: 'DEC-RECON-Q02Q19-4' };
+  o.register_ids = [PROC_REG];
+};
+const reg = (id, o) => { if (o.tier === 'open gap') { if (!CONFLICT_REGISTER[id]) throw new Error(id + ': an open-gap option and no register entry in CONFLICT_REGISTER'); o.register = CONFLICT_REGISTER[id].slice(); } if (o.tier === 'plausible-procedural') proc(id, o); return o; };
 const reasonOf = r => (r && (r.text || r)) || null;
 export function build(src) {
   const out = { label: src.label, version: src.version || 1, conflicts: {} };
@@ -38,6 +49,7 @@ export function build(src) {
       if (c.drawn_clamped) e.drawn_clamped = c.drawn_clamped;
       if (c.owner_note) e.owner_note = sc(c.owner_note);
     }
+    if (e.tier === 'plausible-procedural') proc(id, e);
     out.conflicts[id] = e;
   }
   return out;

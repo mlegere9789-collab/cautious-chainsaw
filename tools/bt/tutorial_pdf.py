@@ -11,6 +11,8 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import BaseDocTemplate, PageTemplate, Frame, Paragraph, Spacer, Table, TableStyle, ListFlowable, ListItem, KeepTogether
 
+from reportlab import rl_config
+rl_config.useA85 = 0  # binary Flate streams: the ASCII85 text form can contain letter runs that a raw-byte copy audit mistakes for words
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 SRC = os.path.join(REPO, 'docs/battle-theatre/app/docs/TUTORIAL.md'); OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(REPO, 'deliver/Battle-Theatre-Tutorial.pdf')
 FD = '/usr/share/fonts/truetype/'

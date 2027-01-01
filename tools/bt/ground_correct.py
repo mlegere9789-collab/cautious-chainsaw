@@ -16,7 +16,7 @@ AERIAL. Every inventory feature of a class the held base-map build marks REMOVE 
 surface the same photograph shows on the neighbouring ground of the same 1863 land-cover group (woods / open; the held 1863 layers decide the group): a multi-scale fill from the unmasked
 neighbouring pixels of that group, plus fine texture taken at a fixed pseudo-offset from unmasked pixels of that group inside big areas. It is a RECONSTRUCTION (plausible-procedural), not a record of 1863.
 HEIGHT. The held de-modernization polygons (371) and terrain-change candidates (287) that lie on the measured grid are replaced by the harmonic (Laplace) surface that the unmasked ground around
-them defines; polygons that Warren tested and found unsupported, and everything in the unmeasured strips or outside the grid, are NOT changed and are listed as open gaps.
+them defines; polygons that Warren cannot resolve (contrast below its placebo threshold: Warren neither shows nor refutes the change) are replaced too and the open conflict is recorded on each record (DEC-GROUND-CORRECT-2); polygons and candidates whose every cell lies in the unmeasured strips are not changed: the strip height is itself the flat continuation of the measured edge, so it holds no relief of the feature (checked cell by cell on the written grid, record status not_applicable_in_derived_strip, only if the check passes; otherwise an open gap); features outside the grid are not the page's ground.
 """
 import argparse, collections, gzip, hashlib, io, json, math, os, re, sys
 import numpy as np
@@ -512,6 +512,7 @@ def main():
     cand = jl(os.path.join(MOD, 'data', 'terrain_candidates.geojson.gz'), gz=True)['features']
     cand_by_id = {f['properties']['id']: f for f in cand}
     poly_source_ids = set()
+    uncorrected = np.zeros((N, N), bool)     # measured-grid cells inside a held feature that is left uncorrected (candidates within their own error)
 
     def cells_poly(polys_lnglat):
         ps = []
@@ -538,10 +539,11 @@ def main():
         cov = full & measured
         rec['cells_on_grid'] = int(full.sum()); rec['cells_on_measured_grid'] = int(cov.sum())
         if not cov.any():
-            rec.update(action='none', status='open_gap', gap_kind='unmeasured_strip', reason='every cell the polygon covers lies in the unmeasured strips (flat continuation, EG-GROUND-EXTEND-1)'); hrecs.append(rec); continue
+            rec.update(action='none', status='open_gap', gap_kind='unmeasured_strip', reason='every cell the polygon covers lies in the unmeasured strips (flat continuation, EG-GROUND-EXTEND-1)', _strip=np.flatnonzero(full)); hrecs.append(rec); continue
         if tested_unsupported:
-            rec.update(action='none', status='open_gap', gap_kind='warren_unsupported', reason='Warren coverage exists inside the polygon and tests it as not supported (%s): the only 1863 evidence does not show a change, so the modern surface is left (not presented as 1863)' % p['edit_decision'][:90]); hrecs.append(rec); continue
-        rec.update(action='replaced', status='applied', cells_applied=int(cov.sum()), _cov=cov)
+            rec['warren_conflict'] = {'n_valid_warren_cells': p['n_valid_warren_cells'], 'warren_decision': p['edit_decision'],
+                                      'statement': 'OPEN CONFLICT, no default chosen: the Warren 1868-69 surface was tested inside this polygon and its local contrast is below the placebo threshold, so Warren neither shows the change nor refutes it (ELEV-NOTES.md section 5: at its measured accuracy Warren cannot confirm cuts, fills and pads of 1 to 4 m); the held inventory dates the feature after 1863. The smooth surface of the ground around the polygon is applied (same method as every other polygon); the Warren-derived raster dem_1863_candidate.tif is not held, so the two cannot be compared cell by cell.'}
+        rec.update(action='replaced', status='applied', cells_applied=int(cov.sum()), _cov=np.flatnonzero(cov))
         hmask |= cov
         hrecs.append(rec)
     # terrain-change candidates that are road cut/fill or basin/quarry and not already a polygon
@@ -561,7 +563,13 @@ def main():
             rec.update(action='none', status='carried_by_polygon', reason='already a de-modernization polygon (see DM records); not applied twice'); crecs.append(rec); continue
         est = pr.get('median_h_m') if pr['kind'] in ('road_cut', 'road_fill') else pr.get('depth_m')
         if est is None or abs(est) < (pr.get('error_m') or 1.2):
-            rec.update(action='none', status='open_gap', gap_kind='within_error', reason='the estimate (%s m) is within its own stated error (%s m): it is not distinguishable from zero, nothing applied' % (est, pr.get('error_m'))); crecs.append(rec); continue
+            rec.update(action='none', status='open_gap', gap_kind='within_error', reason='the estimate (%s m) is within its own stated error (%s m): it is not distinguishable from zero, nothing applied' % (est, pr.get('error_m'))); crecs.append(rec)
+            _r = raster_feature(coords_parts(f['geometry']), pr['kind'], to_cell, N, line_px=max(1, int(round(road_w / cell_m))))
+            if _r is not None:
+                _y0, _x0, _m = _r
+                _full = np.zeros((N, N), bool); _full[_y0:_y0 + _m.shape[0], _x0:_x0 + _m.shape[1]] = _m
+                uncorrected |= (_full & measured)
+            continue
         parts = coords_parts(f['geometry'])
         lw = max(1, int(round(road_w / cell_m)))
         r = raster_feature(parts, pr['kind'], to_cell, N, line_px=lw)
@@ -571,8 +579,8 @@ def main():
         full = np.zeros((N, N), bool); full[y0:y0 + m.shape[0], x0:x0 + m.shape[1]] = m
         cov = full & measured
         if not cov.any():
-            rec.update(action='none', status='open_gap', gap_kind='unmeasured_strip', reason='only in the unmeasured strips'); crecs.append(rec); continue
-        rec.update(action='replaced', status='applied', cells_applied=int(cov.sum()), buffer_m=round(road_w, 1), _cov=cov)
+            rec.update(action='none', status='open_gap', gap_kind='unmeasured_strip', reason='only in the unmeasured strips', _strip=np.flatnonzero(full)); crecs.append(rec); continue
+        rec.update(action='replaced', status='applied', cells_applied=int(cov.sum()), buffer_m=round(road_w, 1), _cov=np.flatnonzero(cov))
         hmask |= cov; crecs.append(rec)
     # solve on the measured old ground only (the strips are re-derived from its edge afterwards)
     z = u0.astype(np.float64).copy()
@@ -586,16 +594,38 @@ def main():
     u1 = newgrid[np.ix_(ri, ci)].astype('<u2')
     assert np.array_equal(u1[ADD:, :N0], newgrid.astype('<u2'))
     delta_m = (u1.astype(np.float64) - u0.astype(np.float64)) * hsc
+    dflat, u0f, u1f = delta_m.ravel(), u0.ravel(), u1.ravel()
     for rec in hrecs + crecs:
         cov = rec.pop('_cov', None)
         if cov is None:
             continue
-        d = delta_m[cov]
+        d = dflat[cov]
         rec['mean_change_m'] = round(float(d.mean()), 3); rec['max_abs_change_m'] = round(float(np.abs(d).max()), 3)
-        rec['source_cells_sha256'] = sha_b(u0[cov].tobytes()); rec['corrected_cells_sha256'] = sha_b(u1[cov].tobytes())
-        rec['cells_changed'] = int((u1[cov] != u0[cov]).sum())
+        rec['source_cells_sha256'] = sha_b(u0f[cov].tobytes()); rec['corrected_cells_sha256'] = sha_b(u1f[cov].tobytes())
+        rec['cells_changed'] = int((u1f[cov] != u0f[cov]).sum())
         if rec['cells_changed'] == 0:
             rec['action'] = 'none'; rec['status'] = 'open_gap'; rec['gap_kind'] = 'no_change'; rec['reason'] = 'the surface that the surrounding ground defines equals the modern surface: no cell changed'
+    # features whose every cell lies in the derived strips: the height there is the nearest-edge continuation of the measured grid. Not applicable only if MEASURED so on the grid written below:
+    #  (1) every strip cell of the feature equals the continued edge sample (no relief of the feature is in the loaded height), (2) the edge samples it continues from lie in no uncorrected held feature
+    #  (after the corrections above the edge samples inside applied footprints are the corrected surface), (3) the cell is in the strip (row < ADD or column >= N0). Otherwise the feature stays an open gap, counted unhandled.
+    for rec in hrecs + crecs:
+        idx = rec.pop('_strip', None)
+        if idx is None:
+            continue
+        rr, cc = idx // N, idx % N
+        in_strip = (rr < ADD) | (cc >= N0)
+        er, ec = np.maximum(rr, ADD), np.minimum(cc, N0 - 1)          # the measured edge sample each strip cell continues
+        same = u1[rr, cc] == u1[er, ec]
+        src_bad = uncorrected[er, ec]
+        rec['strip_check'] = {'cells_in_strip': int(in_strip.sum()), 'cells_on_grid': int(len(idx)), 'cells_equal_to_continued_edge_sample': int(same.sum()),
+                              'distinct_edge_samples_continued': int(np.unique(er * N + ec).size), 'edge_samples_inside_an_uncorrected_held_feature': int(np.unique(er[src_bad] * N + ec[src_bad]).size),
+                              'height_range_m_in_strip_cells': round(float((int(u1[rr, cc].max()) - int(u1[rr, cc].min())) * hsc), 3),
+                              'cells_sha256': sha_b(u1[rr, cc].tobytes())}
+        sc = rec['strip_check']
+        if sc['cells_in_strip'] == sc['cells_on_grid'] and sc['cells_equal_to_continued_edge_sample'] == sc['cells_on_grid'] and sc['edge_samples_inside_an_uncorrected_held_feature'] == 0:
+            rec['action'] = 'none'; rec['status'] = 'not_applicable_in_derived_strip'; rec['gap_kind'] = 'unmeasured_strip'
+            rec['reason'] = ('every cell of the feature on the page grid lies in the derived strip, where the loaded height is the flat continuation of the measured edge (checked: all %d cells equal the edge sample they continue, none of the %d edge samples lies in an uncorrected held feature): '
+                             'the loaded height carries no relief of this feature, so there is nothing to level. The 1863 ground of the strip is NOT known (strip heights are not measured, EG-GROUND-EXTEND-1)') % (sc['cells_on_grid'], sc['distinct_edge_samples_continued'])
     # cross-check against the four Warren-edited polygons (the recorded mean offsets are from the Warren surface, not held; compare, do not copy)
     xcheck = []
     for p in dm:
@@ -624,9 +654,15 @@ def main():
         f.write(jpg_bytes)
     u1.tofile(os.path.join(D, 'height.bin'))
     Image.fromarray(class_mask, 'L').save(os.path.join(GA, 'aerial_class_mask.png'), optimize=True)
-    with gzip.open(os.path.join(GA, 'aerial_features.jsonl.gz'), 'wt', encoding='utf-8', newline='\n', compresslevel=9) as f:
-        for r in recs:
-            f.write(json.dumps(r, sort_keys=True, separators=(',', ':')) + '\n')
+    _rec_fn = os.path.join(GA, 'aerial_features.jsonl.gz')
+    _rec_txt = ''.join(json.dumps(r, sort_keys=True, separators=(',', ':')) + '\n' for r in recs)
+    _same = False
+    if os.path.isfile(_rec_fn):       # the gzip header carries a time stamp: an unchanged record set keeps its file (and its sha256)
+        with gzip.open(_rec_fn, 'rt', encoding='utf-8') as f:
+            _same = f.read() == _rec_txt
+    if not _same:
+        with gzip.open(_rec_fn, 'wt', encoding='utf-8', newline='\n', compresslevel=9) as f:
+            f.write(_rec_txt)
     summary['aerial']['class_mask_path'] = 'docs/battle-theatre/GOVERNANCE/ground_audit/aerial_class_mask.png'
     summary['aerial']['class_mask_sha256'] = sha(os.path.join(GA, 'aerial_class_mask.png'))
     summary['aerial']['records_path'] = 'docs/battle-theatre/GOVERNANCE/ground_audit/aerial_features.jsonl.gz'

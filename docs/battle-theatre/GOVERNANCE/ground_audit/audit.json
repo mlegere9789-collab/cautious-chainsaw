@@ -1,13 +1,37 @@
 {
  "schema": "bt-ground-audit/1",
  "generated_by": "tools/bt/ground_audit.py (deterministic; re-run after any change to the loaded layers)",
- "status": "PARTIAL: the mapped modern features are corrected in the aerial; the height is corrected where the grid is measured and the evidence allows; the rest is listed in open_gaps and counted as unhandled. Everything corrected is RECONSTRUCTED, not documented.",
+ "status": "PARTIAL: every mapped modern feature of the held layers is corrected in the aerial and (on the measured grid) in the height; the features wholly in the derived strips are listed as not applicable, the Warren conflicts and every other limit are in open_gaps / what_remains. Everything corrected is RECONSTRUCTED, not documented.",
  "open_gaps": {
   "aerial_not_changed": [],
-  "height_unhandled_by_reason": {
-   "polygon:warren_unsupported": 14,
-   "polygon:unmeasured_strip": 156,
-   "candidate:unmeasured_strip": 36
+  "height_unhandled_by_reason": {},
+  "height_not_applicable_in_derived_strip": {
+   "polygon": 156,
+   "candidate": 36
+  },
+  "height_open_warren_conflicts": {
+   "polygons_levelled_though_warren_cannot_resolve_them": [
+    "DM-0053",
+    "DM-0054",
+    "DM-0202",
+    "DM-0203",
+    "DM-0204",
+    "DM-0320",
+    "DM-0321",
+    "DM-0327",
+    "DM-0352",
+    "DM-0402",
+    "DM-0510",
+    "DM-0528",
+    "DM-0532",
+    "DM-0537"
+   ],
+   "polygons_edited_in_the_warren_surface_whose_fill_disagrees_with_their_recorded_warren_mean_offset": [
+    "DM-0051",
+    "DM-0052",
+    "DM-0408",
+    "DM-0526"
+   ]
   },
   "height_not_on_the_page_grid": 148,
   "height_candidates_within_their_own_error_not_applied": 26
@@ -96235,7 +96259,7 @@
   {
    "id": "height",
    "role": "height",
-   "era": "USGS 3DEP bare earth (lidar 2017) with the held de-modernization polygons and terrain-change candidates that lie on the measured grid replaced by the harmonic surface the ground around them defines: RECONSTRUCTED, not documented; the strips east and north are unmeasured",
+   "era": "USGS 3DEP bare earth (lidar 2017) with every held de-modernization polygon and terrain-change candidate that lies on the measured grid replaced by the harmonic surface the ground around them defines (RECONSTRUCTED, not documented); the strips east and north are unmeasured, flat continuations of the edge that hold no relief of the features lying in them",
    "source": {
     "path": "docs/battle-theatre/render/prototype/data/source/height_3dep2017_ext_src.bin",
     "sha256": "491f58549d580a84635b94089205cc2b194a60a3db4e958ebee16da4d86d4e5a",
@@ -96243,13 +96267,13 @@
    },
    "corrected": {
     "path": "docs/battle-theatre/render/prototype/data/height.bin",
-    "sha256": "0454c485aefca707cd8a91c8ab358add94c4565d8fdb80bfb2edc0d50e062813"
+    "sha256": "f75faaba6b73fc38baa0e176d0c64df721ad8bf264ec8bbcf6a045181c2473c9"
    },
    "classified": true,
-   "classified_note": "polygon classification: the 371 held de-modernization polygons (4 edited in the held Warren candidate surface, whose raster is not held; 314 not edited for lack of trusted Warren coverage, 53 not edited unresolved) and the 287 held terrain-change candidates are each recorded with an action or with the reason for none. Other modern terrain change not in those layers (12 unexplained regions, monument bases, railroad profile) is not classified",
+   "classified_note": "polygon classification: the 371 held de-modernization polygons (4 edited in the held Warren candidate surface, whose raster is not held; 314 not edited for lack of trusted Warren coverage, 53 not edited unresolved; all of them that lie on the measured grid are levelled here, the Warren conflicts are listed in open_conflicts) and the 287 held terrain-change candidates are each recorded with an action or with the reason for none. Other modern terrain change not in those layers (12 unexplained regions, monument bases, railroad profile) is not classified",
    "classification": {
     "path": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json",
-    "sha256": "f07688ee25187c2ff3a00ac6176cf5ca03d0d0ef6bed39dc4115a1b785eb1d2f",
+    "sha256": "d9309a6ab8eb565591fb2baa5c14ceab4d2fb94bbed64aa860b856c0d2c338ae",
     "polygons_source": {
      "path": "docs/battle-theatre/terrain/elev1863/demodernization_polygons.json",
      "sha256": "f03165cee8f5dea7724beddf7fc57838b3d66780c62e92b77f168484dfc43806",
@@ -96324,6 +96348,18 @@
      "correction_record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0052"
     },
     {
+     "id": "DM-0053",
+     "class": "US15",
+     "action": "replaced",
+     "correction_record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0053"
+    },
+    {
+     "id": "DM-0054",
+     "class": "US15",
+     "action": "replaced",
+     "correction_record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0054"
+    },
+    {
      "id": "DM-0193",
      "class": "US15",
      "action": "replaced",
@@ -96376,6 +96412,24 @@
      "class": "US15",
      "action": "replaced",
      "correction_record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0201"
+    },
+    {
+     "id": "DM-0202",
+     "class": "US15",
+     "action": "replaced",
+     "correction_record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0202"
+    },
+    {
+     "id": "DM-0203",
+     "class": "US15",
+     "action": "replaced",
+     "correction_record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0203"
+    },
+    {
+     "id": "DM-0204",
+     "class": "US15",
+     "action": "replaced",
+     "correction_record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0204"
     },
     {
      "id": "DM-0302",
@@ -96462,6 +96516,18 @@
      "correction_record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0318"
     },
     {
+     "id": "DM-0320",
+     "class": "AVE",
+     "action": "replaced",
+     "correction_record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0320"
+    },
+    {
+     "id": "DM-0321",
+     "class": "AVE",
+     "action": "replaced",
+     "correction_record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0321"
+    },
+    {
      "id": "DM-0322",
      "class": "AVE",
      "action": "replaced",
@@ -96484,6 +96550,12 @@
      "class": "AVE",
      "action": "replaced",
      "correction_record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0326"
+    },
+    {
+     "id": "DM-0327",
+     "class": "AVE",
+     "action": "replaced",
+     "correction_record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0327"
     },
     {
      "id": "DM-0328",
@@ -96540,6 +96612,12 @@
      "correction_record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0350"
     },
     {
+     "id": "DM-0352",
+     "class": "RDC",
+     "action": "replaced",
+     "correction_record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0352"
+    },
+    {
      "id": "DM-0353",
      "class": "RDC",
      "action": "replaced",
@@ -96574,6 +96652,12 @@
      "class": "RDC",
      "action": "replaced",
      "correction_record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0397"
+    },
+    {
+     "id": "DM-0402",
+     "class": "RDC",
+     "action": "replaced",
+     "correction_record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0402"
     },
     {
      "id": "DM-0403",
@@ -96888,6 +96972,12 @@
      "correction_record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0505"
     },
     {
+     "id": "DM-0510",
+     "class": "PRK",
+     "action": "replaced",
+     "correction_record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0510"
+    },
+    {
      "id": "DM-0511",
      "class": "PRK",
      "action": "replaced",
@@ -96936,6 +97026,12 @@
      "correction_record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0527"
     },
     {
+     "id": "DM-0528",
+     "class": "PRK",
+     "action": "replaced",
+     "correction_record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0528"
+    },
+    {
      "id": "DM-0529",
      "class": "PRK",
      "action": "replaced",
@@ -96954,6 +97050,12 @@
      "correction_record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0531"
     },
     {
+     "id": "DM-0532",
+     "class": "PRK",
+     "action": "replaced",
+     "correction_record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0532"
+    },
+    {
      "id": "DM-0533",
      "class": "PRK",
      "action": "replaced",
@@ -96964,6 +97066,12 @@
      "class": "PRK",
      "action": "replaced",
      "correction_record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0536"
+    },
+    {
+     "id": "DM-0537",
+     "class": "PRK",
+     "action": "replaced",
+     "correction_record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0537"
     },
     {
      "id": "DM-0538",
@@ -97369,31 +97477,1904 @@
     }
    ],
    "features_applied": {
-    "polygons": 162,
+    "polygons": 176,
     "candidates": 22,
     "candidates_carried_by_a_polygon": 94,
-    "cells_changed": 201844,
-    "max_abs_change_m": 80.005
+    "cells_changed": 255551,
+    "max_abs_change_m": 79.41
    },
-   "unhandled_modern_features": 206,
-   "unhandled_unit": "de-modernization polygons and candidates on the page grid that are not applied: {\"candidate:unmeasured_strip\": 36, \"polygon:unmeasured_strip\": 156, \"polygon:warren_unsupported\": 14}",
+   "unhandled_modern_features": 0,
+   "unhandled_unit": "de-modernization polygons and candidates on the page grid that are neither applied nor shown not applicable: {}",
+   "features_not_applicable_in_derived_strip": [
+    {
+     "id": "DM-0055",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1877,
+     "cells_equal_to_continued_edge_sample": 1877,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0055"
+    },
+    {
+     "id": "DM-0056",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1877,
+     "cells_equal_to_continued_edge_sample": 1877,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0056"
+    },
+    {
+     "id": "DM-0057",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1869,
+     "cells_equal_to_continued_edge_sample": 1869,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0057"
+    },
+    {
+     "id": "DM-0058",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1879,
+     "cells_equal_to_continued_edge_sample": 1879,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0058"
+    },
+    {
+     "id": "DM-0059",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1893,
+     "cells_equal_to_continued_edge_sample": 1893,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0059"
+    },
+    {
+     "id": "DM-0060",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1867,
+     "cells_equal_to_continued_edge_sample": 1867,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0060"
+    },
+    {
+     "id": "DM-0061",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1834,
+     "cells_equal_to_continued_edge_sample": 1834,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0061"
+    },
+    {
+     "id": "DM-0062",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1842,
+     "cells_equal_to_continued_edge_sample": 1842,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0062"
+    },
+    {
+     "id": "DM-0063",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1849,
+     "cells_equal_to_continued_edge_sample": 1849,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0063"
+    },
+    {
+     "id": "DM-0064",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1854,
+     "cells_equal_to_continued_edge_sample": 1854,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0064"
+    },
+    {
+     "id": "DM-0065",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1897,
+     "cells_equal_to_continued_edge_sample": 1897,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0065"
+    },
+    {
+     "id": "DM-0066",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1870,
+     "cells_equal_to_continued_edge_sample": 1870,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0066"
+    },
+    {
+     "id": "DM-0067",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1854,
+     "cells_equal_to_continued_edge_sample": 1854,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0067"
+    },
+    {
+     "id": "DM-0068",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1877,
+     "cells_equal_to_continued_edge_sample": 1877,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0068"
+    },
+    {
+     "id": "DM-0069",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1854,
+     "cells_equal_to_continued_edge_sample": 1854,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0069"
+    },
+    {
+     "id": "DM-0070",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1854,
+     "cells_equal_to_continued_edge_sample": 1854,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0070"
+    },
+    {
+     "id": "DM-0071",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1863,
+     "cells_equal_to_continued_edge_sample": 1863,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0071"
+    },
+    {
+     "id": "DM-0072",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1882,
+     "cells_equal_to_continued_edge_sample": 1882,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0072"
+    },
+    {
+     "id": "DM-0073",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1887,
+     "cells_equal_to_continued_edge_sample": 1887,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0073"
+    },
+    {
+     "id": "DM-0074",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1916,
+     "cells_equal_to_continued_edge_sample": 1916,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0074"
+    },
+    {
+     "id": "DM-0075",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1850,
+     "cells_equal_to_continued_edge_sample": 1850,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0075"
+    },
+    {
+     "id": "DM-0076",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1886,
+     "cells_equal_to_continued_edge_sample": 1886,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0076"
+    },
+    {
+     "id": "DM-0077",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1886,
+     "cells_equal_to_continued_edge_sample": 1886,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0077"
+    },
+    {
+     "id": "DM-0078",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1855,
+     "cells_equal_to_continued_edge_sample": 1855,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0078"
+    },
+    {
+     "id": "DM-0079",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1885,
+     "cells_equal_to_continued_edge_sample": 1885,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0079"
+    },
+    {
+     "id": "DM-0080",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1881,
+     "cells_equal_to_continued_edge_sample": 1881,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0080"
+    },
+    {
+     "id": "DM-0081",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1885,
+     "cells_equal_to_continued_edge_sample": 1885,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0081"
+    },
+    {
+     "id": "DM-0082",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1634,
+     "cells_equal_to_continued_edge_sample": 1634,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0082"
+    },
+    {
+     "id": "DM-0083",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 156,
+     "cells_equal_to_continued_edge_sample": 156,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0083"
+    },
+    {
+     "id": "DM-0205",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1881,
+     "cells_equal_to_continued_edge_sample": 1881,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0205"
+    },
+    {
+     "id": "DM-0206",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1872,
+     "cells_equal_to_continued_edge_sample": 1872,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0206"
+    },
+    {
+     "id": "DM-0207",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1854,
+     "cells_equal_to_continued_edge_sample": 1854,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0207"
+    },
+    {
+     "id": "DM-0208",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1861,
+     "cells_equal_to_continued_edge_sample": 1861,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0208"
+    },
+    {
+     "id": "DM-0209",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1885,
+     "cells_equal_to_continued_edge_sample": 1885,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0209"
+    },
+    {
+     "id": "DM-0210",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1893,
+     "cells_equal_to_continued_edge_sample": 1893,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0210"
+    },
+    {
+     "id": "DM-0211",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1865,
+     "cells_equal_to_continued_edge_sample": 1865,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0211"
+    },
+    {
+     "id": "DM-0212",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1877,
+     "cells_equal_to_continued_edge_sample": 1877,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0212"
+    },
+    {
+     "id": "DM-0213",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1884,
+     "cells_equal_to_continued_edge_sample": 1884,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0213"
+    },
+    {
+     "id": "DM-0214",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1861,
+     "cells_equal_to_continued_edge_sample": 1861,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0214"
+    },
+    {
+     "id": "DM-0215",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1857,
+     "cells_equal_to_continued_edge_sample": 1857,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0215"
+    },
+    {
+     "id": "DM-0216",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1872,
+     "cells_equal_to_continued_edge_sample": 1872,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0216"
+    },
+    {
+     "id": "DM-0217",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1865,
+     "cells_equal_to_continued_edge_sample": 1865,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0217"
+    },
+    {
+     "id": "DM-0218",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1891,
+     "cells_equal_to_continued_edge_sample": 1891,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0218"
+    },
+    {
+     "id": "DM-0219",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1892,
+     "cells_equal_to_continued_edge_sample": 1892,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0219"
+    },
+    {
+     "id": "DM-0220",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1864,
+     "cells_equal_to_continued_edge_sample": 1864,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0220"
+    },
+    {
+     "id": "DM-0221",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1876,
+     "cells_equal_to_continued_edge_sample": 1876,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0221"
+    },
+    {
+     "id": "DM-0222",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1880,
+     "cells_equal_to_continued_edge_sample": 1880,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0222"
+    },
+    {
+     "id": "DM-0223",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1878,
+     "cells_equal_to_continued_edge_sample": 1878,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0223"
+    },
+    {
+     "id": "DM-0224",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1872,
+     "cells_equal_to_continued_edge_sample": 1872,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0224"
+    },
+    {
+     "id": "DM-0225",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1916,
+     "cells_equal_to_continued_edge_sample": 1916,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0225"
+    },
+    {
+     "id": "DM-0226",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1881,
+     "cells_equal_to_continued_edge_sample": 1881,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0226"
+    },
+    {
+     "id": "DM-0227",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1884,
+     "cells_equal_to_continued_edge_sample": 1884,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0227"
+    },
+    {
+     "id": "DM-0228",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1882,
+     "cells_equal_to_continued_edge_sample": 1882,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0228"
+    },
+    {
+     "id": "DM-0229",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1872,
+     "cells_equal_to_continued_edge_sample": 1872,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0229"
+    },
+    {
+     "id": "DM-0230",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1881,
+     "cells_equal_to_continued_edge_sample": 1881,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0230"
+    },
+    {
+     "id": "DM-0231",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1890,
+     "cells_equal_to_continued_edge_sample": 1890,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0231"
+    },
+    {
+     "id": "DM-0232",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1604,
+     "cells_equal_to_continued_edge_sample": 1604,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0232"
+    },
+    {
+     "id": "DM-0233",
+     "kind": "US15",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 143,
+     "cells_equal_to_continued_edge_sample": 143,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0233"
+    },
+    {
+     "id": "DM-0301",
+     "kind": "AVE",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 2224,
+     "cells_equal_to_continued_edge_sample": 2224,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0301"
+    },
+    {
+     "id": "DM-0304",
+     "kind": "AVE",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1246,
+     "cells_equal_to_continued_edge_sample": 1246,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0304"
+    },
+    {
+     "id": "DM-0311",
+     "kind": "AVE",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 3247,
+     "cells_equal_to_continued_edge_sample": 3247,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0311"
+    },
+    {
+     "id": "DM-0314",
+     "kind": "AVE",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1004,
+     "cells_equal_to_continued_edge_sample": 1004,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0314"
+    },
+    {
+     "id": "DM-0319",
+     "kind": "AVE",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 575,
+     "cells_equal_to_continued_edge_sample": 575,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0319"
+    },
+    {
+     "id": "DM-0323",
+     "kind": "AVE",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 332,
+     "cells_equal_to_continued_edge_sample": 332,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0323"
+    },
+    {
+     "id": "DM-0331",
+     "kind": "AVE",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 103,
+     "cells_equal_to_continued_edge_sample": 103,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0331"
+    },
+    {
+     "id": "DM-0332",
+     "kind": "AVE",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 579,
+     "cells_equal_to_continued_edge_sample": 579,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0332"
+    },
+    {
+     "id": "DM-0335",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 169,
+     "cells_equal_to_continued_edge_sample": 169,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0335"
+    },
+    {
+     "id": "DM-0336",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 157,
+     "cells_equal_to_continued_edge_sample": 157,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0336"
+    },
+    {
+     "id": "DM-0337",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 119,
+     "cells_equal_to_continued_edge_sample": 119,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0337"
+    },
+    {
+     "id": "DM-0338",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 119,
+     "cells_equal_to_continued_edge_sample": 119,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0338"
+    },
+    {
+     "id": "DM-0339",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 125,
+     "cells_equal_to_continued_edge_sample": 125,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0339"
+    },
+    {
+     "id": "DM-0340",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 201,
+     "cells_equal_to_continued_edge_sample": 201,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0340"
+    },
+    {
+     "id": "DM-0341",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 377,
+     "cells_equal_to_continued_edge_sample": 377,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0341"
+    },
+    {
+     "id": "DM-0343",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 117,
+     "cells_equal_to_continued_edge_sample": 117,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0343"
+    },
+    {
+     "id": "DM-0344",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 439,
+     "cells_equal_to_continued_edge_sample": 439,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0344"
+    },
+    {
+     "id": "DM-0347",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 353,
+     "cells_equal_to_continued_edge_sample": 353,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0347"
+    },
+    {
+     "id": "DM-0348",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 121,
+     "cells_equal_to_continued_edge_sample": 121,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0348"
+    },
+    {
+     "id": "DM-0356",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 335,
+     "cells_equal_to_continued_edge_sample": 335,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0356"
+    },
+    {
+     "id": "DM-0357",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 326,
+     "cells_equal_to_continued_edge_sample": 326,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0357"
+    },
+    {
+     "id": "DM-0366",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 209,
+     "cells_equal_to_continued_edge_sample": 209,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0366"
+    },
+    {
+     "id": "DM-0367",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 205,
+     "cells_equal_to_continued_edge_sample": 205,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0367"
+    },
+    {
+     "id": "DM-0368",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 605,
+     "cells_equal_to_continued_edge_sample": 605,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0368"
+    },
+    {
+     "id": "DM-0369",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 120,
+     "cells_equal_to_continued_edge_sample": 120,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0369"
+    },
+    {
+     "id": "DM-0370",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 116,
+     "cells_equal_to_continued_edge_sample": 116,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0370"
+    },
+    {
+     "id": "DM-0381",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 170,
+     "cells_equal_to_continued_edge_sample": 170,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0381"
+    },
+    {
+     "id": "DM-0382",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 124,
+     "cells_equal_to_continued_edge_sample": 124,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0382"
+    },
+    {
+     "id": "DM-0383",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 125,
+     "cells_equal_to_continued_edge_sample": 125,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0383"
+    },
+    {
+     "id": "DM-0384",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 267,
+     "cells_equal_to_continued_edge_sample": 267,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0384"
+    },
+    {
+     "id": "DM-0385",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 125,
+     "cells_equal_to_continued_edge_sample": 125,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0385"
+    },
+    {
+     "id": "DM-0386",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 116,
+     "cells_equal_to_continued_edge_sample": 116,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0386"
+    },
+    {
+     "id": "DM-0387",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 121,
+     "cells_equal_to_continued_edge_sample": 121,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0387"
+    },
+    {
+     "id": "DM-0389",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 425,
+     "cells_equal_to_continued_edge_sample": 425,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0389"
+    },
+    {
+     "id": "DM-0391",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 168,
+     "cells_equal_to_continued_edge_sample": 168,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0391"
+    },
+    {
+     "id": "DM-0392",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 212,
+     "cells_equal_to_continued_edge_sample": 212,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0392"
+    },
+    {
+     "id": "DM-0393",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 204,
+     "cells_equal_to_continued_edge_sample": 204,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0393"
+    },
+    {
+     "id": "DM-0394",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 116,
+     "cells_equal_to_continued_edge_sample": 116,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0394"
+    },
+    {
+     "id": "DM-0395",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 168,
+     "cells_equal_to_continued_edge_sample": 168,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0395"
+    },
+    {
+     "id": "DM-0396",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 331,
+     "cells_equal_to_continued_edge_sample": 331,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0396"
+    },
+    {
+     "id": "DM-0398",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 126,
+     "cells_equal_to_continued_edge_sample": 126,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0398"
+    },
+    {
+     "id": "DM-0399",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 117,
+     "cells_equal_to_continued_edge_sample": 117,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0399"
+    },
+    {
+     "id": "DM-0400",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 114,
+     "cells_equal_to_continued_edge_sample": 114,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0400"
+    },
+    {
+     "id": "DM-0401",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 122,
+     "cells_equal_to_continued_edge_sample": 122,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0401"
+    },
+    {
+     "id": "DM-0409",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 116,
+     "cells_equal_to_continued_edge_sample": 116,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0409"
+    },
+    {
+     "id": "DM-0425",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 492,
+     "cells_equal_to_continued_edge_sample": 492,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0425"
+    },
+    {
+     "id": "DM-0426",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 604,
+     "cells_equal_to_continued_edge_sample": 604,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0426"
+    },
+    {
+     "id": "DM-0429",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 216,
+     "cells_equal_to_continued_edge_sample": 216,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0429"
+    },
+    {
+     "id": "DM-0430",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 120,
+     "cells_equal_to_continued_edge_sample": 120,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0430"
+    },
+    {
+     "id": "DM-0431",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 123,
+     "cells_equal_to_continued_edge_sample": 123,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0431"
+    },
+    {
+     "id": "DM-0432",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 240,
+     "cells_equal_to_continued_edge_sample": 240,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0432"
+    },
+    {
+     "id": "DM-0433",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 245,
+     "cells_equal_to_continued_edge_sample": 245,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0433"
+    },
+    {
+     "id": "DM-0434",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 255,
+     "cells_equal_to_continued_edge_sample": 255,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0434"
+    },
+    {
+     "id": "DM-0435",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 121,
+     "cells_equal_to_continued_edge_sample": 121,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0435"
+    },
+    {
+     "id": "DM-0438",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 151,
+     "cells_equal_to_continued_edge_sample": 151,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0438"
+    },
+    {
+     "id": "DM-0439",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 111,
+     "cells_equal_to_continued_edge_sample": 111,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0439"
+    },
+    {
+     "id": "DM-0443",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 113,
+     "cells_equal_to_continued_edge_sample": 113,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0443"
+    },
+    {
+     "id": "DM-0445",
+     "kind": "RDC",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 322,
+     "cells_equal_to_continued_edge_sample": 322,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0445"
+    },
+    {
+     "id": "DM-0446",
+     "kind": "QRY",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 36344,
+     "cells_equal_to_continued_edge_sample": 36344,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0446"
+    },
+    {
+     "id": "DM-0454",
+     "kind": "QRY",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 79,
+     "cells_equal_to_continued_edge_sample": 79,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0454"
+    },
+    {
+     "id": "DM-0465",
+     "kind": "QRY",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 72,
+     "cells_equal_to_continued_edge_sample": 72,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0465"
+    },
+    {
+     "id": "DM-0472",
+     "kind": "QRY",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 159,
+     "cells_equal_to_continued_edge_sample": 159,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0472"
+    },
+    {
+     "id": "DM-0474",
+     "kind": "QRY",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 32,
+     "cells_equal_to_continued_edge_sample": 32,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0474"
+    },
+    {
+     "id": "DM-0478",
+     "kind": "QRY",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 40,
+     "cells_equal_to_continued_edge_sample": 40,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0478"
+    },
+    {
+     "id": "DM-0483",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 26,
+     "cells_equal_to_continued_edge_sample": 26,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0483"
+    },
+    {
+     "id": "DM-0490",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 59,
+     "cells_equal_to_continued_edge_sample": 59,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0490"
+    },
+    {
+     "id": "DM-0498",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 33,
+     "cells_equal_to_continued_edge_sample": 33,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0498"
+    },
+    {
+     "id": "DM-0499",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 1337,
+     "cells_equal_to_continued_edge_sample": 1337,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0499"
+    },
+    {
+     "id": "DM-0516",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 59,
+     "cells_equal_to_continued_edge_sample": 59,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0516"
+    },
+    {
+     "id": "DM-0517",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 397,
+     "cells_equal_to_continued_edge_sample": 397,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0517"
+    },
+    {
+     "id": "DM-0518",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 198,
+     "cells_equal_to_continued_edge_sample": 198,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0518"
+    },
+    {
+     "id": "DM-0534",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 230,
+     "cells_equal_to_continued_edge_sample": 230,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0534"
+    },
+    {
+     "id": "DM-0535",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 40,
+     "cells_equal_to_continued_edge_sample": 40,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0535"
+    },
+    {
+     "id": "DM-0546",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 69,
+     "cells_equal_to_continued_edge_sample": 69,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0546"
+    },
+    {
+     "id": "DM-0547",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 252,
+     "cells_equal_to_continued_edge_sample": 252,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0547"
+    },
+    {
+     "id": "DM-0555",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 254,
+     "cells_equal_to_continued_edge_sample": 254,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0555"
+    },
+    {
+     "id": "DM-0556",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 19,
+     "cells_equal_to_continued_edge_sample": 19,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0556"
+    },
+    {
+     "id": "DM-0557",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 55,
+     "cells_equal_to_continued_edge_sample": 55,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0557"
+    },
+    {
+     "id": "DM-0558",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 31,
+     "cells_equal_to_continued_edge_sample": 31,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0558"
+    },
+    {
+     "id": "DM-0559",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 17,
+     "cells_equal_to_continued_edge_sample": 17,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0559"
+    },
+    {
+     "id": "DM-0560",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 45,
+     "cells_equal_to_continued_edge_sample": 45,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0560"
+    },
+    {
+     "id": "DM-0561",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 51,
+     "cells_equal_to_continued_edge_sample": 51,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0561"
+    },
+    {
+     "id": "DM-0562",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 119,
+     "cells_equal_to_continued_edge_sample": 119,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0562"
+    },
+    {
+     "id": "DM-0575",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 528,
+     "cells_equal_to_continued_edge_sample": 528,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0575"
+    },
+    {
+     "id": "DM-0577",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 82,
+     "cells_equal_to_continued_edge_sample": 82,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0577"
+    },
+    {
+     "id": "DM-0578",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 89,
+     "cells_equal_to_continued_edge_sample": 89,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0578"
+    },
+    {
+     "id": "DM-0579",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 47,
+     "cells_equal_to_continued_edge_sample": 47,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0579"
+    },
+    {
+     "id": "DM-0580",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 89,
+     "cells_equal_to_continued_edge_sample": 89,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0580"
+    },
+    {
+     "id": "DM-0581",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 169,
+     "cells_equal_to_continued_edge_sample": 169,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0581"
+    },
+    {
+     "id": "DM-0582",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 219,
+     "cells_equal_to_continued_edge_sample": 219,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0582"
+    },
+    {
+     "id": "DM-0588",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 36,
+     "cells_equal_to_continued_edge_sample": 36,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0588"
+    },
+    {
+     "id": "DM-0589",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 118,
+     "cells_equal_to_continued_edge_sample": 118,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0589"
+    },
+    {
+     "id": "DM-0593",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 38,
+     "cells_equal_to_continued_edge_sample": 38,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0593"
+    },
+    {
+     "id": "DM-0594",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 158,
+     "cells_equal_to_continued_edge_sample": 158,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0594"
+    },
+    {
+     "id": "DM-0595",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 69,
+     "cells_equal_to_continued_edge_sample": 69,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0595"
+    },
+    {
+     "id": "DM-0597",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 98,
+     "cells_equal_to_continued_edge_sample": 98,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0597"
+    },
+    {
+     "id": "DM-0610",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 61,
+     "cells_equal_to_continued_edge_sample": 61,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0610"
+    },
+    {
+     "id": "DM-0611",
+     "kind": "PRK",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 26,
+     "cells_equal_to_continued_edge_sample": 26,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0611"
+    },
+    {
+     "id": "MOD-TERRAIN-0017",
+     "kind": "road_cut",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 399,
+     "cells_equal_to_continued_edge_sample": 399,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0017"
+    },
+    {
+     "id": "MOD-TERRAIN-0022",
+     "kind": "road_cut",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 95,
+     "cells_equal_to_continued_edge_sample": 95,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0022"
+    },
+    {
+     "id": "MOD-TERRAIN-0030",
+     "kind": "road_cut",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 87,
+     "cells_equal_to_continued_edge_sample": 87,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0030"
+    },
+    {
+     "id": "MOD-TERRAIN-0036",
+     "kind": "road_fill",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 92,
+     "cells_equal_to_continued_edge_sample": 92,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0036"
+    },
+    {
+     "id": "MOD-TERRAIN-0040",
+     "kind": "road_fill",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 181,
+     "cells_equal_to_continued_edge_sample": 181,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0040"
+    },
+    {
+     "id": "MOD-TERRAIN-0044",
+     "kind": "road_cut",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 216,
+     "cells_equal_to_continued_edge_sample": 216,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0044"
+    },
+    {
+     "id": "MOD-TERRAIN-0049",
+     "kind": "road_cut",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 133,
+     "cells_equal_to_continued_edge_sample": 133,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0049"
+    },
+    {
+     "id": "MOD-TERRAIN-0059",
+     "kind": "road_fill",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 172,
+     "cells_equal_to_continued_edge_sample": 172,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0059"
+    },
+    {
+     "id": "MOD-TERRAIN-0060",
+     "kind": "road_fill",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 252,
+     "cells_equal_to_continued_edge_sample": 252,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0060"
+    },
+    {
+     "id": "MOD-TERRAIN-0098",
+     "kind": "road_fill",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 88,
+     "cells_equal_to_continued_edge_sample": 88,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0098"
+    },
+    {
+     "id": "MOD-TERRAIN-0121",
+     "kind": "road_fill",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 109,
+     "cells_equal_to_continued_edge_sample": 109,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0121"
+    },
+    {
+     "id": "MOD-TERRAIN-0122",
+     "kind": "road_fill",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 131,
+     "cells_equal_to_continued_edge_sample": 131,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0122"
+    },
+    {
+     "id": "MOD-TERRAIN-0123",
+     "kind": "road_fill",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 90,
+     "cells_equal_to_continued_edge_sample": 90,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0123"
+    },
+    {
+     "id": "MOD-TERRAIN-0124",
+     "kind": "road_fill",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 312,
+     "cells_equal_to_continued_edge_sample": 312,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0124"
+    },
+    {
+     "id": "MOD-TERRAIN-0125",
+     "kind": "road_cut",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 178,
+     "cells_equal_to_continued_edge_sample": 178,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0125"
+    },
+    {
+     "id": "MOD-TERRAIN-0127",
+     "kind": "road_fill",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 137,
+     "cells_equal_to_continued_edge_sample": 137,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0127"
+    },
+    {
+     "id": "MOD-TERRAIN-0143",
+     "kind": "road_fill",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 81,
+     "cells_equal_to_continued_edge_sample": 81,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0143"
+    },
+    {
+     "id": "MOD-TERRAIN-0153",
+     "kind": "road_cut",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 94,
+     "cells_equal_to_continued_edge_sample": 94,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0153"
+    },
+    {
+     "id": "MOD-TERRAIN-0179",
+     "kind": "road_fill",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 130,
+     "cells_equal_to_continued_edge_sample": 130,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0179"
+    },
+    {
+     "id": "MOD-TERRAIN-0183",
+     "kind": "road_fill",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 90,
+     "cells_equal_to_continued_edge_sample": 90,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0183"
+    },
+    {
+     "id": "MOD-TERRAIN-0185",
+     "kind": "road_fill",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 410,
+     "cells_equal_to_continued_edge_sample": 410,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0185"
+    },
+    {
+     "id": "MOD-TERRAIN-0192",
+     "kind": "road_cut",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 90,
+     "cells_equal_to_continued_edge_sample": 90,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0192"
+    },
+    {
+     "id": "MOD-TERRAIN-0207",
+     "kind": "road_fill",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 96,
+     "cells_equal_to_continued_edge_sample": 96,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0207"
+    },
+    {
+     "id": "MOD-TERRAIN-0225",
+     "kind": "road_fill",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 164,
+     "cells_equal_to_continued_edge_sample": 164,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0225"
+    },
+    {
+     "id": "MOD-TERRAIN-0226",
+     "kind": "road_fill",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 87,
+     "cells_equal_to_continued_edge_sample": 87,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0226"
+    },
+    {
+     "id": "MOD-TERRAIN-0227",
+     "kind": "road_fill",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 458,
+     "cells_equal_to_continued_edge_sample": 458,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0227"
+    },
+    {
+     "id": "MOD-TERRAIN-0232",
+     "kind": "road_cut",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 95,
+     "cells_equal_to_continued_edge_sample": 95,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0232"
+    },
+    {
+     "id": "MOD-TERRAIN-0237",
+     "kind": "road_cut",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 81,
+     "cells_equal_to_continued_edge_sample": 81,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0237"
+    },
+    {
+     "id": "MOD-TERRAIN-0239",
+     "kind": "road_fill",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 164,
+     "cells_equal_to_continued_edge_sample": 164,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0239"
+    },
+    {
+     "id": "MOD-TERRAIN-0240",
+     "kind": "road_fill",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 87,
+     "cells_equal_to_continued_edge_sample": 87,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0240"
+    },
+    {
+     "id": "MOD-TERRAIN-0241",
+     "kind": "road_fill",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 458,
+     "cells_equal_to_continued_edge_sample": 458,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0241"
+    },
+    {
+     "id": "MOD-TERRAIN-0246",
+     "kind": "road_fill",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 164,
+     "cells_equal_to_continued_edge_sample": 164,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0246"
+    },
+    {
+     "id": "MOD-TERRAIN-0247",
+     "kind": "road_fill",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 87,
+     "cells_equal_to_continued_edge_sample": 87,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0247"
+    },
+    {
+     "id": "MOD-TERRAIN-0248",
+     "kind": "road_fill",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 458,
+     "cells_equal_to_continued_edge_sample": 458,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-TERRAIN-0248"
+    },
+    {
+     "id": "MOD-WATER_MODERN-00001",
+     "kind": "water_modern",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 36368,
+     "cells_equal_to_continued_edge_sample": 36368,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-WATER_MODERN-00001"
+    },
+    {
+     "id": "MOD-WATER_MODERN-00022",
+     "kind": "water_modern",
+     "status": "not_applicable_in_derived_strip",
+     "cells_on_grid": 72,
+     "cells_equal_to_continued_edge_sample": 72,
+     "edge_samples_inside_an_uncorrected_held_feature": 0,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#MOD-WATER_MODERN-00022"
+    }
+   ],
+   "not_applicable_note": "wholly inside the derived strips (east and north), where the loaded height is the flat continuation of the nearest measured edge sample: for each, every cell of the feature on the page grid was read from the written height.bin and equals the edge sample it continues, and none of the edge samples it continues lies in an uncorrected held feature (tools/bt/ground_correct.py strip_check, cells_sha256 in height_features.json). The loaded height therefore carries no relief of the feature; NOT a correction and NOT counted in modern_features. The 1863 ground there is not known (EG-GROUND-EXTEND-1)",
+   "open_conflicts": [
+    {
+     "id": "DM-0053",
+     "kind": "US15",
+     "warren_decision": "NOT EDITED: |local contrast| 2.55 m below the threshold 6.0 m (Warren cannot resolve it)",
+     "n_valid_warren_cells": 9324,
+     "mean_change_m": 2.976,
+     "cells_changed": 1812,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0053",
+     "status": "open conflict, no default chosen (Law cl. 6)"
+    },
+    {
+     "id": "DM-0054",
+     "kind": "US15",
+     "warren_decision": "NOT EDITED: |local contrast| 2.84 m below the threshold 6.0 m (Warren cannot resolve it)",
+     "n_valid_warren_cells": 8962,
+     "mean_change_m": 1.94,
+     "cells_changed": 540,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0054",
+     "status": "open conflict, no default chosen (Law cl. 6)"
+    },
+    {
+     "id": "DM-0202",
+     "kind": "US15",
+     "warren_decision": "NOT EDITED: |local contrast| 5.30 m below the threshold 6.0 m (Warren cannot resolve it)",
+     "n_valid_warren_cells": 1943,
+     "mean_change_m": 3.097,
+     "cells_changed": 1883,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0202",
+     "status": "open conflict, no default chosen (Law cl. 6)"
+    },
+    {
+     "id": "DM-0203",
+     "kind": "US15",
+     "warren_decision": "NOT EDITED: |local contrast| 2.31 m below the threshold 6.0 m (Warren cannot resolve it)",
+     "n_valid_warren_cells": 17551,
+     "mean_change_m": 3.35,
+     "cells_changed": 1507,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0203",
+     "status": "open conflict, no default chosen (Law cl. 6)"
+    },
+    {
+     "id": "DM-0204",
+     "kind": "US15",
+     "warren_decision": "NOT EDITED: |local contrast| 2.01 m below the threshold 6.0 m (Warren cannot resolve it)",
+     "n_valid_warren_cells": 13731,
+     "mean_change_m": 3.195,
+     "cells_changed": 144,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0204",
+     "status": "open conflict, no default chosen (Law cl. 6)"
+    },
+    {
+     "id": "DM-0320",
+     "kind": "AVE",
+     "warren_decision": "NOT EDITED: |local contrast| 1.97 m below the threshold 6.0 m (Warren cannot resolve it)",
+     "n_valid_warren_cells": 18187,
+     "mean_change_m": -0.047,
+     "cells_changed": 5170,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0320",
+     "status": "open conflict, no default chosen (Law cl. 6)"
+    },
+    {
+     "id": "DM-0321",
+     "kind": "AVE",
+     "warren_decision": "NOT EDITED: |local contrast| 2.41 m below the threshold 6.0 m (Warren cannot resolve it)",
+     "n_valid_warren_cells": 20288,
+     "mean_change_m": -0.242,
+     "cells_changed": 7110,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0321",
+     "status": "open conflict, no default chosen (Law cl. 6)"
+    },
+    {
+     "id": "DM-0327",
+     "kind": "AVE",
+     "warren_decision": "NOT EDITED: |local contrast| 5.12 m below the threshold 6.0 m (Warren cannot resolve it)",
+     "n_valid_warren_cells": 475,
+     "mean_change_m": -0.154,
+     "cells_changed": 2225,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0327",
+     "status": "open conflict, no default chosen (Law cl. 6)"
+    },
+    {
+     "id": "DM-0352",
+     "kind": "RDC",
+     "warren_decision": "NOT EDITED: |local contrast| 1.89 m below the threshold 6.0 m (Warren cannot resolve it)",
+     "n_valid_warren_cells": 1456,
+     "mean_change_m": 0.563,
+     "cells_changed": 126,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0352",
+     "status": "open conflict, no default chosen (Law cl. 6)"
+    },
+    {
+     "id": "DM-0402",
+     "kind": "RDC",
+     "warren_decision": "NOT EDITED: |local contrast| 2.18 m below the threshold 6.0 m (Warren cannot resolve it)",
+     "n_valid_warren_cells": 1210,
+     "mean_change_m": 3.931,
+     "cells_changed": 194,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0402",
+     "status": "open conflict, no default chosen (Law cl. 6)"
+    },
+    {
+     "id": "DM-0510",
+     "kind": "PRK",
+     "warren_decision": "NOT EDITED: |local contrast| 0.11 m below the threshold 6.0 m (Warren cannot resolve it); residual sign not consistent (57 percent)",
+     "n_valid_warren_cells": 2079,
+     "mean_change_m": 0.07,
+     "cells_changed": 297,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0510",
+     "status": "open conflict, no default chosen (Law cl. 6)"
+    },
+    {
+     "id": "DM-0528",
+     "kind": "PRK",
+     "warren_decision": "NOT EDITED: |local contrast| 3.27 m below the threshold 6.0 m (Warren cannot resolve it)",
+     "n_valid_warren_cells": 761,
+     "mean_change_m": 0.172,
+     "cells_changed": 216,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0528",
+     "status": "open conflict, no default chosen (Law cl. 6)"
+    },
+    {
+     "id": "DM-0532",
+     "kind": "PRK",
+     "warren_decision": "NOT EDITED: |local contrast| 5.00 m below the threshold 6.0 m (Warren cannot resolve it)",
+     "n_valid_warren_cells": 796,
+     "mean_change_m": 0.232,
+     "cells_changed": 1260,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0532",
+     "status": "open conflict, no default chosen (Law cl. 6)"
+    },
+    {
+     "id": "DM-0537",
+     "kind": "PRK",
+     "warren_decision": "NOT EDITED: |local contrast| 0.04 m below the threshold 6.0 m (Warren cannot resolve it); residual sign not consistent (55 percent)",
+     "n_valid_warren_cells": 781,
+     "mean_change_m": 0.142,
+     "cells_changed": 310,
+     "record": "docs/battle-theatre/GOVERNANCE/ground_audit/height_features.json#DM-0537",
+     "status": "open conflict, no default chosen (Law cl. 6)"
+    }
+   ],
    "warren_cross_check": [
     {
      "id": "DM-0051",
      "note": "the Warren-derived surface itself (dem_1863_candidate.tif) is not held in the repository; the comparison is of means only",
-     "this_fill_mean_change_m": 0.271,
+     "this_fill_mean_change_m": 0.599,
      "warren_recorded_mean_offset_m": 6.301
     },
     {
      "id": "DM-0052",
      "note": "the Warren-derived surface itself (dem_1863_candidate.tif) is not held in the repository; the comparison is of means only",
-     "this_fill_mean_change_m": 1.379,
+     "this_fill_mean_change_m": 2.865,
      "warren_recorded_mean_offset_m": 6.657
     },
     {
      "id": "DM-0408",
      "note": "the Warren-derived surface itself (dem_1863_candidate.tif) is not held in the repository; the comparison is of means only",
-     "this_fill_mean_change_m": -0.958,
+     "this_fill_mean_change_m": 1.526,
      "warren_recorded_mean_offset_m": -3.255
     },
     {
@@ -97419,8 +99400,8 @@
   "role": "metadata",
   "not_a_ground_layer": true,
   "path": "docs/battle-theatre/render/prototype/data/terrain.json",
-  "sha256": "bc38ea60176b3d361f00152534dd223b0a49beb2ca9c0e8b8df1787cc86b3ccc",
-  "says": "modern ground, not the 1863 landscape; registers EG-0956, EG-0027, EG-GROUND-EXTEND-1"
+  "sha256": "9ccf893bbeb4c07e4c58d5c8e65519aa18787233ca6a6152aaa71a1dc6b9c51c",
+  "says": "sources are the 2022 aerial and 2017 lidar, corrected in part, not the 1863 landscape; registers EG-0956, EG-0027, EG-GROUND-EXTEND-1"
  },
  "layers_drawn_on_the_ground": [
   {
@@ -97460,9 +99441,10 @@
   }
  ],
  "what_remains": [
-  "height: polygons and candidates in the unmeasured strips, and polygons that Warren tests as unsupported, are NOT corrected and are counted unhandled (open_gaps); the Warren-derived candidate surface (dem_1863_candidate.tif) is not held, so the four polygons Warren edited are filled from the surrounding ground and the result disagrees with Warren recorded mean offsets (warren_cross_check)",
+  "height: the strips east and north are flat continuations, not measured and not 1863 (3DEP of the strips is not held); the polygons and candidates lying wholly in them are listed apart as not applicable (the loaded height holds no relief of them), not corrected; 26 candidates within their own stated error are not applied",
+  "height: the Warren-derived candidate surface (dem_1863_candidate.tif) is not held and no public source for it exists (search log EG-GROUND-CORRECT-1): the four polygons Warren edited are filled from the surrounding ground and the result disagrees with their recorded Warren mean offsets (warren_cross_check), and 14 polygons that Warren cannot resolve are filled too; both are open conflicts, no default chosen (open_conflicts)",
   "aerial: modern things in none of the held layers remain in the picture (features built after the 2023 outlines, canopy the held layer does not reach, fences, tracks, rail, ponds, cemeteries of unknown age); trees present in 1863 but absent now are not added; the 1863 town, roads and structures are drawn on top by the structures layer",
-  "GROUND_NOTE still says the ground is modern (the height is mostly 3DEP 2017 and the strips are flat); ground-disclosure stays FAIL until that is no longer true"
+  "GROUND_NOTE says the ground is a reconstruction, not a record of 1863, lists what is corrected with counts, and what is NOT: whatever is in none of the held layers, trees of 1863 that are gone, the true 1863 shape of the ground"
  ],
  "register": [
   "EG-0956",
@@ -97472,7 +99454,8 @@
  ],
  "decision": [
   "DEC-GROUND-AUDIT-1",
-  "DEC-GROUND-CORRECT-1"
+  "DEC-GROUND-CORRECT-1",
+  "DEC-GROUND-CORRECT-2"
  ],
- "label": "RECONSTRUCTED, not documented (where a layer is drawn); the loaded ground itself is modern and is disclosed as such"
+ "label": "RECONSTRUCTED, not documented: every mapped feature of the held layers on the measured ground is corrected; the strips and anything in no held layer are not, and are disclosed"
 }

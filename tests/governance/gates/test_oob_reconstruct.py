@@ -220,7 +220,8 @@ class OnTheRealData(unittest.TestCase):
             self.assertLessEqual(r['min'], r['max'], uid)
             self.assertGreaterEqual(r['min'], 1, uid)
             self.assertEqual(r['sources'], [R.SOURCE_KEY], uid)
-            self.assertEqual(r['register'], R.REGISTER, uid)
+            # DEC-RECON-ROSTER-3: a headquarters/command/group drawn as its named persons carries EG-RECON-ROSTER-8; every other method carries EG-RECON-STR-1
+            self.assertEqual(r['register'], R.REGISTER_STAFF if r['method'] == 'named_persons' else R.REGISTER, uid)
             self.assertFalse(self.by[uid]['children'], uid)
             self.assertIn(self.by[uid]['status'], ('on_field', 'partly_on_field'), uid)
 
