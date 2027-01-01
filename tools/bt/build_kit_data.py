@@ -196,6 +196,8 @@ def build():
     _raw, _out = RG.run_weapons(None, kit_dir=OUT)
     if _raw != _out:
         open(os.path.join(OUT, "weapons.json"), "w", encoding="utf-8", newline="\n").write(_out)
+    import recon_q02q19_b as RB                                    # DEC-RECON-Q02Q19-2: the weak-source flags and the lowering of lead-only members of weapons.json (the last pass, so that --check and a rebuild give the committed file)
+    RB.apply_kit_weapons(OUT)
     kit_specs, weapons = json.load(open(os.path.join(OUT, "kit_specs.json"), encoding="utf-8")), json.load(open(os.path.join(OUT, "weapons.json"), encoding="utf-8"))
     return paths, kit_specs, weapons, artillery, cavalry
 

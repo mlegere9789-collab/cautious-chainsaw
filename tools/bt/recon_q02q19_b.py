@@ -183,6 +183,20 @@ def patches():
     return out
 
 
+def apply_kit_weapons(kit_dir):
+    """The weak-source flags and the lowering of item 4 on kit/weapons.json, applied to the weapons.json that tools/bt/build_kit_data.py has just written into kit_dir (idempotent; the builder calls it last, so that
+    regenerating the kit tables gives the committed file). Returns True if the file changed."""
+    p = os.path.join(kit_dir, 'weapons.json')
+    fn = dict(patches())['kit/weapons.json']
+    d, fmt = load(p), fmt_of(p)
+    before = json.dumps(d, sort_keys=True)
+    fn(d)
+    if json.dumps(d, sort_keys=True) == before:
+        return False
+    dump(p, d, fmt)
+    return True
+
+
 def ephemeris_text(raw):
     """environment/ephemeris_1863.json is one compact line of 750 kB (its builder tools/bt/ephemeris.py): the two keys are inserted after `tier` as text so that nothing else moves."""
     d = json.loads(raw)
