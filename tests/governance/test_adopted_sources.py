@@ -18,12 +18,20 @@ def sha(p):
         return hashlib.sha256(f.read()).hexdigest()
 
 
+def held(*rel):
+    """DEC-TEST-RED-1: the held texts live in tmp/library (gitignored, the owner's machine). A test that re-reads them skips where a file is not on this machine; a file that IS here must match its recorded hash."""
+    missing = [r for r in rel if not os.path.isfile(os.path.join(ROOT, r))]
+    if missing:
+        raise unittest.SkipTest('held text not on this machine: %s' % missing[0])
+
+
 class Records(unittest.TestCase):
     def test_every_adopted_source_is_held_with_its_recorded_hashes_and_its_old_id_differs(self):
         d = load('adopted_sources_2026-12-20.json')
         self.assertGreater(len(d['adopted']), 0)
         for a in d['adopted']:
             self.assertEqual(a['id'], a['replaces'] + '@2026-12-20')
+            held(a['text_path'], a['html_path'])
             self.assertEqual(sha(os.path.join(ROOT, a['text_path'])), a['text_sha256'], a['id'])
             self.assertEqual(sha(os.path.join(ROOT, a['html_path'])), a['html_sha256'], a['id'])
             self.assertNotEqual(a['html_sha256'], a['replaced']['html_sha256'], 'a page with the recorded hash is restored, not adopted: ' + a['id'])
@@ -35,7 +43,12 @@ class Records(unittest.TestCase):
             self.assertFalse(os.path.exists(os.path.join(ROOT, a['replaced']['text_path'])), 'the old id is NOT HELD: its file must not stand in the library: ' + a['replaces'])
 
     def test_every_restored_member_has_the_recorded_hash(self):
-        for r in load('adopted_sources_2026-12-20.json')['restored']:
+        rs = load('adopted_sources_2026-12-20.json')['restored']
+        if not any(os.path.isfile(os.path.join(ROOT, r['text_path'])) for r in rs):
+            raise unittest.SkipTest('no restored text on this machine')
+        for r in rs:
+            if not os.path.isfile(os.path.join(ROOT, r['text_path'])):
+                continue
             self.assertEqual(sha(os.path.join(ROOT, r['text_path'])), r['text_sha256'], r['id'])
 
     def test_every_member_is_accounted_for_once(self):
@@ -56,6 +69,7 @@ class Records(unittest.TestCase):
             if q['outcome'] == 'moved':
                 n += 1
                 src = a[q['new_source_id']]
+                held(src['text_path'])
                 self.assertEqual(q['new_file_sha256'], src['text_sha256'])
                 spans = T.find_all(os.path.join(ROOT, src['text_path']), q['quote_start'])
                 self.assertIn(q['new_offset'], [s[0] for s in spans], q['file'] + ' ' + str(q.get('record')))

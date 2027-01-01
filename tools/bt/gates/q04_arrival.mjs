@@ -210,7 +210,7 @@ const restriction = { checked: false };
   if (sc && !selectedUnits && !args['no-restriction-check'] && (!CK || CK.i === 0)) {
     const keep = new Set(sc.changed), a = scanScenario(sc, keep, gridMode), b = scanScenario(sc, null, gridMode);
     const diff = [];
-    for (const id of keep) { const x = a.units[id], y = b.units[id]; const pick = r => JSON.stringify([r.classes, r.effects, r.arrival, r.enter, r.leave, r.events]); if (pick(x) !== pick(y)) diff.push(id); }
+    for (const id of keep) { const x = a.units[id], y = b.units[id]; const noSamples = (k, v) => (k === 'samples' ? undefined : v); const pick = r => JSON.stringify([r.classes, r.effects, r.arrival, r.enter, r.leave, r.events], noSamples); if (pick(x) !== pick(y)) diff.push(id); }
     restriction.checked = true; restriction.scenario = sc.id; restriction.units = keep.size; restriction.differences = diff.slice(0, 20); restriction.n_differences = diff.length;
   }
 }

@@ -132,16 +132,33 @@ class OobTable(unittest.TestCase):
                 self.assertEqual(t['units'][u]['entry']['members'], e['units'])
         self.assertFalse([u for u, r in t['units'].items() if r.get('entry') and u not in {x for g in self.GROUPS for x in g}], 'no other unit is a member of an entry')
 
+    @staticmethod
+    def _core(x):
+        """The gate's own reading of "held alike" (tools/bt/gates/q01_oob.py _core): a line without its evidence ids, id and member list. Citation and quote stay in: two printed letters are two lines."""
+        if isinstance(x, dict):
+            return {k: OobTable._core(v) for k, v in x.items() if k not in ('evidence_ids', 'shared_with', 'id')}
+        if isinstance(x, list):
+            return [OobTable._core(v) for v in x]
+        return x
+
     def test_every_figure_of_a_member_that_the_members_hold_alike_is_marked(self):
+        """DEC-TEST-RED-1: "alike" is the gate's definition (identical line, citation included), computed from the data. Batteries C and F of the Pennsylvania Light hold the consolidated
+        effective strength from two letters of the Adjutant General (PA-GB-1914-v2 pp. 1157 and 1159): two printings, two citations, so the line is not held identically and the gate refuses to mark it."""
         t = self.t()
         for grp in self.GROUPS:
             for u in grp:
                 r = t['units'][u]
                 other = [x for x in grp if x != u]
+                holders = lambda x, f: (((x.get(f) or {}).get('figures')) or []) if f in ('strength', 'casualties') else (x.get(f) or [])
+                for f in ('strength', 'casualties', 'horses'):
+                    for fg in holders(r, f):
+                        alike = all(any(self._core(g) == self._core(fg) for g in holders(t['units'][m], f)) for m in other)
+                        self.assertEqual(fg.get('shared_with'), other if alike else None, (u, f, fg.get('evidence_ids')))
                 for k, rg in ((r.get('strength') or {}).get('ranges') or {}).items():
-                    self.assertEqual(rg.get('shared_with'), other, (u, k))
-                for f in ((r.get('strength') or {}).get('figures') or []) + ((r.get('casualties') or {}).get('figures') or []) + (r.get('horses') or []):
-                    self.assertEqual(f.get('shared_with'), other, (u, f.get('evidence_ids')))
+                    basis, men = k.split('|')
+                    figs = [g for g in holders(r, 'strength') if g.get('basis') == basis and g.get('men') == men]
+                    every = all(g.get('shared_with') == other for g in figs)
+                    self.assertEqual(rg.get('shared_with'), other if figs and every else None, (u, k))
 
     def test_the_figures_of_the_pairs(self):
         t = self.t()

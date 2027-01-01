@@ -12,10 +12,10 @@
 | Strongest evidence-based reconstruction | Paint out or replace each classified modern feature of the aerial from the 1863 layers, apply the de-modernization polygons to the height where Warren coverage exists and mark the rest, and write the corrected files and their hashes into the audit. |
 | Confidence tier | plausible-procedural |
 | Competing values | none |
-| Product marking | GROUND_NOTE stays until the audit passes; Q03 ground-disclosure and ground-audit stay FAIL. |
+| Product marking | GROUND_NOTE states the reconstruction and what is not corrected (see EG-GROUND-CORRECT-1). |
 | Visual and audio impact | none yet |
 | Review status | internal review only (DEC-006: no public review label) |
 | Owner decision requested | none (see EG-0956 for the scope question on correcting the aerial) |
 | Agent recommendation | Do the correction work in the terrain lane; re-run tools/bt/ground_audit.py afterwards. |
-| Status | open |
+| Status | open (superseded by EG-GROUND-CORRECT-1 and DEC-GROUND-CORRECT-2: the audit lists the corrected features, lists the 192 features wholly in the derived strips apart as not applicable (measured), lists the open Warren conflicts, and counts 0 unhandled; the limits in open_gaps and what_remains stay) |
 | Owner decision and date | (filled only from the Decision Log; see DEC-GROUND-AUDIT-1) |

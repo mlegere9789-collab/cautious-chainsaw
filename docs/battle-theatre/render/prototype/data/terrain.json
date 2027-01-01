@@ -19,18 +19,20 @@
   4.012841200218873,
   3.988933894885428
  ],
- "tier": "plausible-procedural (the ground is the modern landscape: the USGS 3DEP bare-earth DEM and the USDA NAIP 2022 aerial stand in for the ground of 1863, which is not recorded as a raster; no ground audit yet; register entries EG-0956 and EG-0027); the strips added east and north (DEC-GROUND-EXTEND-1) have continued, not measured, heights and a filled aerial corner (EG-GROUND-EXTEND-1)",
+ "tier": "plausible-procedural (the ground is a reconstruction on modern sources: the USGS 3DEP bare-earth DEM and the USDA NAIP 2022 aerial stand in for the ground of 1863, which is not recorded as a raster; ground corrected in part (DEC-GROUND-CORRECT-1: RECONSTRUCTED, not documented; the audit lists what is not corrected); register entries EG-0956 and EG-0027); the strips added east and north (DEC-GROUND-EXTEND-1) have continued, not measured, heights and a filled aerial corner (EG-GROUND-EXTEND-1)",
  "register": [
   "EG-0956",
   "EG-0027",
-  "EG-GROUND-EXTEND-1"
+  "EG-GROUND-EXTEND-1",
+  "EG-GROUND-CORRECT-1",
+  "EG-GROUND-AUDIT-1"
  ],
- "sources": "USGS 3DEP bare-earth DEM (public domain), USDA NAIP aerial 2022 via USGS (public domain): modern ground, not the 1863 landscape",
+ "sources": "USGS 3DEP bare-earth DEM (public domain), USDA NAIP aerial 2022 via USGS (public domain): sources are the 2022 aerial and the 2017 lidar, corrected in part; not the 1863 landscape",
  "procedural": {
   "generator": "docs/battle-theatre/render/prototype/tools/extend-terrain.py: the old grid (3DEP resampled, N=1536) is kept sample for sample; 713 columns east and 713 rows north are added by copying the nearest edge sample (N=2249, sampleM about 4.0 m)",
   "seed": "no random draw: a fixed value written in this file (nothing is drawn per run)",
   "distribution": "none applies: one height per grid cell; no per-run variation",
-  "documented_context": "USGS 3DEP bare-earth DEM (public domain), USDA NAIP aerial 2022 via USGS (public domain): modern ground, not the 1863 landscape",
+  "documented_context": "USGS 3DEP bare-earth DEM (public domain), USDA NAIP aerial 2022 via USGS (public domain): sources are the 2022 aerial and the 2017 lidar, corrected in part; not the 1863 landscape",
   "substitute": "the modern ground stands in for the ground of 1863, which is not recorded as a raster (EG-0956, EG-0027); the added strips carry no measured height: flat continuation of the edge (EG-GROUND-EXTEND-1)",
   "recorded_by": "DEC-RECON-Q02Q19-1"
  },
@@ -60,5 +62,33 @@
   "aerial": "USDA NAIP 2022 z15 tiles held in docs/pitch/anim2/basemap/assets/aerial/15; 10.0 percent of the new box has no held tile and is filled from the nearest held pixel, blurred",
   "aerial_px": 3072,
   "aerial_fill_fraction": 0.1002
+ },
+ "correction": {
+  "decision": "DEC-GROUND-CORRECT-1",
+  "register": [
+   "EG-GROUND-CORRECT-1",
+   "EG-GROUND-AUDIT-1"
+  ],
+  "tier": "plausible-procedural",
+  "label": "RECONSTRUCTED, not documented",
+  "generator": "tools/bt/ground_correct.py (offline, deterministic); audit: docs/battle-theatre/GOVERNANCE/ground_audit/audit.json",
+  "aerial": {
+   "source": "docs/battle-theatre/render/prototype/data/source/aerial_naip2022_src.jpg",
+   "source_sha256": "016ce2de3c65c93a07e080796a6a9a7e265dda4cff183fc0a7f9e34c71d0752c",
+   "features_corrected": 15941,
+   "painted_fraction": 0.3294,
+   "note": "mapped modern features (buildings, roads, paths, parking, monuments, signs, poles and towers, golf and sports land, developed land, modern water, detected unmapped surfaces, canopy absent in 1863) are painted out with ground from the same photograph; trees of 1863 that are absent now are not added; modern things in none of the held layers remain"
+  },
+  "height": {
+   "source": "docs/battle-theatre/render/prototype/data/source/height_3dep2017_ext_src.bin",
+   "source_sha256": "491f58549d580a84635b94089205cc2b194a60a3db4e958ebee16da4d86d4e5a",
+   "polygons_applied": 176,
+   "candidates_applied": 22,
+   "cells_changed": 255551,
+   "max_abs_change_m": 79.41,
+   "open_gaps": "the 156 polygons and 36 candidates wholly in the derived strips are not corrected and not changed: the strip height is the flat continuation of the measured edge and holds no relief of them (listed as not applicable in the audit, checked cell by cell); 26 candidates are within their own stated error and are not applied; the 14 polygons that Warren cannot resolve are levelled and the Warren conflict is open (DEC-GROUND-CORRECT-2); the heights outside the corrected polygons are the 3DEP 2017 bare earth, which keeps any change no held layer maps"
+  },
+  "marked_in_product": "GROUND_NOTE (app/src/config.mjs)",
+  "decision_2": "DEC-GROUND-CORRECT-2"
  }
 }
