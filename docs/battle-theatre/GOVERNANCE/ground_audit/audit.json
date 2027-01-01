@@ -1,0 +1,618 @@
+{
+ "schema": "bt-ground-audit/1",
+ "generated_by": "tools/bt/ground_audit.py (deterministic; re-run after any change to the loaded layers)",
+ "status": "INCOMPLETE BY DESIGN OF THE EVIDENCE: the classification is measured and listed, the correction is not done. Nothing is claimed as 1863 ground.",
+ "box_the_page_loads": {
+  "lng0": -77.272,
+  "lng1": -77.16652443199283,
+  "lat0": 39.783,
+  "lat1": 39.863536374454576,
+  "N": 2249,
+  "sampleM": [
+   4.012841200218873,
+   3.988933894885428
+  ]
+ },
+ "layers": [
+  {
+   "id": "aerial",
+   "role": "aerial",
+   "era": "modern (NAIP 2022 photograph; the extension strips carry held NAIP tiles and a nearest-pixel fill for a corner: EG-GROUND-EXTEND-1)",
+   "source": {
+    "path": "docs/battle-theatre/render/prototype/data/aerial.jpg",
+    "sha256": "016ce2de3c65c93a07e080796a6a9a7e265dda4cff183fc0a7f9e34c71d0752c",
+    "note": "no pre-correction copy exists: the file the page loads IS the source (nothing was corrected)"
+   },
+   "corrected": {
+    "path": "docs/battle-theatre/render/prototype/data/aerial.jpg",
+    "sha256": "016ce2de3c65c93a07e080796a6a9a7e265dda4cff183fc0a7f9e34c71d0752c"
+   },
+   "classified": false,
+   "classified_note": "there is no per-pixel or per-polygon classification of this 2022 photograph; the held inventory (docs/basemap1863/modern) is per feature, of earlier data vintages (OSM, Adams County 2023 outlines, TIGER, NHD, Wikipedia list), and is counted here, not claimed as a classification of the image",
+   "classification": {
+    "path": "docs/basemap1863/modern/data/inventory_features.geojson.gz",
+    "sha256": "f4eb5ae82d4c666df4d3fee299339f0b0afd887d5a035d75219b627738760826",
+    "features": 25246,
+    "note": "per-feature inventory, not a classification of the loaded pixels"
+   },
+   "modern_features": [
+    {
+     "id": "inventory/BUILDING",
+     "class": "BUILDING",
+     "era": "post-1863 (the held build marks it for removal: REMOVE_REPLACE)",
+     "counted_as_modern": true,
+     "count_in_inventory_box": 16258,
+     "count_in_page_ground_box": 8870,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "REMOVE_REPLACE",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/ROAD_SERVICE",
+     "class": "ROAD_SERVICE",
+     "era": "post-1863 (the held build marks it for removal: REMOVE)",
+     "counted_as_modern": true,
+     "count_in_inventory_box": 2559,
+     "count_in_page_ground_box": 1439,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "REMOVE",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/MONUMENT",
+     "class": "MONUMENT",
+     "era": "post-1863 (the held build marks it for removal: REMOVE)",
+     "counted_as_modern": true,
+     "count_in_inventory_box": 938,
+     "count_in_page_ground_box": 912,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "REMOVE",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/PATH",
+     "class": "PATH",
+     "era": "post-1863 (the held build marks it for removal: REMOVE)",
+     "counted_as_modern": true,
+     "count_in_inventory_box": 936,
+     "count_in_page_ground_box": 827,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "REMOVE",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/SITE_FURNITURE",
+     "class": "SITE_FURNITURE",
+     "era": "post-1863 (the held build marks it for removal: REMOVE)",
+     "counted_as_modern": true,
+     "count_in_inventory_box": 820,
+     "count_in_page_ground_box": 765,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "REMOVE",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/FENCE_WALL",
+     "class": "FENCE_WALL",
+     "era": "not established as post-1863 (policy UNKNOWN): may be 1863-consistent, not counted as a modern feature",
+     "counted_as_modern": false,
+     "count_in_inventory_box": 714,
+     "count_in_page_ground_box": 629,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "UNKNOWN",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/ROAD_LOCAL",
+     "class": "ROAD_LOCAL",
+     "era": "post-1863 (the held build marks it for removal: REMOVE_REPLACE)",
+     "counted_as_modern": true,
+     "count_in_inventory_box": 784,
+     "count_in_page_ground_box": 473,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "REMOVE_REPLACE",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/HYDRO_STREAM",
+     "class": "HYDRO_STREAM",
+     "era": "not established as post-1863 (policy KEEP): may be 1863-consistent, not counted as a modern feature",
+     "counted_as_modern": false,
+     "count_in_inventory_box": 373,
+     "count_in_page_ground_box": 269,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "KEEP",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/ROAD_ARTERIAL",
+     "class": "ROAD_ARTERIAL",
+     "era": "post-1863 (the held build marks it for removal: REMOVE_REPLACE)",
+     "counted_as_modern": true,
+     "count_in_inventory_box": 301,
+     "count_in_page_ground_box": 229,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "REMOVE_REPLACE",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/PARKING",
+     "class": "PARKING",
+     "era": "post-1863 (the held build marks it for removal: REMOVE)",
+     "counted_as_modern": true,
+     "count_in_inventory_box": 131,
+     "count_in_page_ground_box": 123,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "REMOVE",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/LANDCOVER_OSM",
+     "class": "LANDCOVER_OSM",
+     "era": "not established as post-1863 (policy KEEP): may be 1863-consistent, not counted as a modern feature",
+     "counted_as_modern": false,
+     "count_in_inventory_box": 175,
+     "count_in_page_ground_box": 108,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "KEEP",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/SPORTS_REC",
+     "class": "SPORTS_REC",
+     "era": "post-1863 (the held build marks it for removal: REMOVE)",
+     "counted_as_modern": true,
+     "count_in_inventory_box": 174,
+     "count_in_page_ground_box": 108,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "REMOVE",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/WATER_POND",
+     "class": "WATER_POND",
+     "era": "not established as post-1863 (policy UNKNOWN): may be 1863-consistent, not counted as a modern feature",
+     "counted_as_modern": false,
+     "count_in_inventory_box": 332,
+     "count_in_page_ground_box": 102,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "UNKNOWN",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/POWER_SUPPORT",
+     "class": "POWER_SUPPORT",
+     "era": "post-1863 (the held build marks it for removal: REMOVE)",
+     "counted_as_modern": true,
+     "count_in_inventory_box": 284,
+     "count_in_page_ground_box": 75,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "REMOVE",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/DEVELOPED_LAND",
+     "class": "DEVELOPED_LAND",
+     "era": "post-1863 (the held build marks it for removal: REMOVE_REPLACE)",
+     "counted_as_modern": true,
+     "count_in_inventory_box": 85,
+     "count_in_page_ground_box": 70,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "REMOVE_REPLACE",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/RAIL",
+     "class": "RAIL",
+     "era": "not established as post-1863 (policy UNKNOWN): may be 1863-consistent, not counted as a modern feature",
+     "counted_as_modern": false,
+     "count_in_inventory_box": 42,
+     "count_in_page_ground_box": 31,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "UNKNOWN",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/INFO_SIGN",
+     "class": "INFO_SIGN",
+     "era": "post-1863 (the held build marks it for removal: REMOVE)",
+     "counted_as_modern": true,
+     "count_in_inventory_box": 28,
+     "count_in_page_ground_box": 27,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "REMOVE",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/WATER_MODERN",
+     "class": "WATER_MODERN",
+     "era": "post-1863 (the held build marks it for removal: REMOVE)",
+     "counted_as_modern": true,
+     "count_in_inventory_box": 42,
+     "count_in_page_ground_box": 22,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "REMOVE",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/AIRFIELD",
+     "class": "AIRFIELD",
+     "era": "post-1863 (the held build marks it for removal: REMOVE)",
+     "counted_as_modern": true,
+     "count_in_inventory_box": 29,
+     "count_in_page_ground_box": 21,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "REMOVE",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/FLAGPOLE",
+     "class": "FLAGPOLE",
+     "era": "post-1863 (the held build marks it for removal: REMOVE)",
+     "counted_as_modern": true,
+     "count_in_inventory_box": 19,
+     "count_in_page_ground_box": 19,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "REMOVE",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/STRUCTURE_OTHER",
+     "class": "STRUCTURE_OTHER",
+     "era": "post-1863 (the held build marks it for removal: REMOVE)",
+     "counted_as_modern": true,
+     "count_in_inventory_box": 47,
+     "count_in_page_ground_box": 13,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "REMOVE",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/POWER_LINE",
+     "class": "POWER_LINE",
+     "era": "post-1863 (the held build marks it for removal: REMOVE)",
+     "counted_as_modern": true,
+     "count_in_inventory_box": 51,
+     "count_in_page_ground_box": 11,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "REMOVE",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/TRACK",
+     "class": "TRACK",
+     "era": "not established as post-1863 (policy UNKNOWN): may be 1863-consistent, not counted as a modern feature",
+     "counted_as_modern": false,
+     "count_in_inventory_box": 29,
+     "count_in_page_ground_box": 8,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "UNKNOWN",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/CEMETERY",
+     "class": "CEMETERY",
+     "era": "not established as post-1863 (policy UNKNOWN): may be 1863-consistent, not counted as a modern feature",
+     "counted_as_modern": false,
+     "count_in_inventory_box": 13,
+     "count_in_page_ground_box": 7,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "UNKNOWN",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/TOWER_COMM",
+     "class": "TOWER_COMM",
+     "era": "post-1863 (the held build marks it for removal: REMOVE)",
+     "counted_as_modern": true,
+     "count_in_inventory_box": 18,
+     "count_in_page_ground_box": 7,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "REMOVE",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/HISTORIC_OTHER",
+     "class": "HISTORIC_OTHER",
+     "era": "not established as post-1863 (policy UNKNOWN): may be 1863-consistent, not counted as a modern feature",
+     "counted_as_modern": false,
+     "count_in_inventory_box": 9,
+     "count_in_page_ground_box": 5,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "UNKNOWN",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/POWER_SITE",
+     "class": "POWER_SITE",
+     "era": "post-1863 (the held build marks it for removal: REMOVE)",
+     "counted_as_modern": true,
+     "count_in_inventory_box": 15,
+     "count_in_page_ground_box": 3,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "REMOVE",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/TOWER_OBS",
+     "class": "TOWER_OBS",
+     "era": "post-1863 (the held build marks it for removal: REMOVE)",
+     "counted_as_modern": true,
+     "count_in_inventory_box": 3,
+     "count_in_page_ground_box": 3,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "REMOVE",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/GOLF",
+     "class": "GOLF",
+     "era": "post-1863 (the held build marks it for removal: REMOVE)",
+     "counted_as_modern": true,
+     "count_in_inventory_box": 31,
+     "count_in_page_ground_box": 2,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "REMOVE",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/OTHER",
+     "class": "OTHER",
+     "era": "not established as post-1863 (policy UNKNOWN): may be 1863-consistent, not counted as a modern feature",
+     "counted_as_modern": false,
+     "count_in_inventory_box": 2,
+     "count_in_page_ground_box": 2,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "UNKNOWN",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/WATER_TOWER",
+     "class": "WATER_TOWER",
+     "era": "post-1863 (the held build marks it for removal: REMOVE)",
+     "counted_as_modern": true,
+     "count_in_inventory_box": 3,
+     "count_in_page_ground_box": 2,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "REMOVE",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    },
+    {
+     "id": "inventory/QUARRY_LANDFILL",
+     "class": "QUARRY_LANDFILL",
+     "era": "not established as post-1863 (policy UNKNOWN): may be 1863-consistent, not counted as a modern feature",
+     "counted_as_modern": false,
+     "count_in_inventory_box": 1,
+     "count_in_page_ground_box": 1,
+     "action": "none",
+     "action_note": "not removed, painted out or replaced in the aerial the page loads (aerial.jpg is the NAIP 2022 photograph, unchanged)",
+     "basemap1863_policy_for_the_2d_map": "UNKNOWN",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded aerial"
+    }
+   ],
+   "unhandled_modern_features": 14021,
+   "unhandled_unit": "inventory features of classes the held build marks post-1863 (REMOVE, REMOVE_REPLACE) inside the page ground box, none of them removed in the loaded aerial",
+   "registered_as": [
+    "EG-0956",
+    "EG-GROUND-EXTEND-1",
+    "EG-GROUND-AUDIT-1"
+   ],
+   "tier": "plausible-procedural: the ground is the modern landscape, marked on screen (GROUND_NOTE)"
+  },
+  {
+   "id": "height",
+   "role": "height",
+   "era": "modern (USGS 3DEP bare earth, lidar 2017); the extension strips are the edge sample continued flat (EG-GROUND-EXTEND-1)",
+   "source": {
+    "path": "docs/battle-theatre/render/prototype/data/height.bin",
+    "sha256": "491f58549d580a84635b94089205cc2b194a60a3db4e958ebee16da4d86d4e5a",
+    "note": "no pre-correction copy exists: the file the page loads IS the source (nothing was corrected)"
+   },
+   "corrected": {
+    "path": "docs/battle-theatre/render/prototype/data/height.bin",
+    "sha256": "491f58549d580a84635b94089205cc2b194a60a3db4e958ebee16da4d86d4e5a"
+   },
+   "classified": false,
+   "classified_note": "the terrain-change candidates (287 cut/fill/quarry/basin candidates) and the 371 de-modernization polygons (4 edited in a candidate surface, 314 not edited for lack of trusted Warren coverage, 53 not edited unresolved) are measurements on a different grid (tmp, not loaded); they classify 371 polygons, not the loaded samples",
+   "classification": {
+    "path": "docs/battle-theatre/terrain/elev1863/demodernization_polygons.json",
+    "sha256": "f03165cee8f5dea7724beddf7fc57838b3d66780c62e92b77f168484dfc43806",
+    "polygons": 371
+   },
+   "terrain_change_candidates_by_kind": {
+    "quarry_landfill": 1,
+    "road_cut": 115,
+    "road_fill": 137,
+    "water_modern": 34
+   },
+   "modern_features": [
+    {
+     "id": "demodernization/AVE",
+     "class": "AVE",
+     "polygons": 34,
+     "polygons_edited_in_a_candidate_surface": 0,
+     "polygons_with_trusted_warren_coverage": 3,
+     "action": "none",
+     "action_note": "the candidate polygons (terrain/elev1863) are a measurement; no edit is written into height.bin (3DEP 2017 bare earth, unchanged)",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded height"
+    },
+    {
+     "id": "demodernization/PRK",
+     "class": "PRK",
+     "polygons": 117,
+     "polygons_edited_in_a_candidate_surface": 1,
+     "polygons_with_trusted_warren_coverage": 7,
+     "action": "none",
+     "action_note": "the candidate polygons (terrain/elev1863) are a measurement; no edit is written into height.bin (3DEP 2017 bare earth, unchanged)",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded height"
+    },
+    {
+     "id": "demodernization/QRY",
+     "class": "QRY",
+     "polygons": 24,
+     "polygons_edited_in_a_candidate_surface": 0,
+     "polygons_with_trusted_warren_coverage": 0,
+     "action": "none",
+     "action_note": "the candidate polygons (terrain/elev1863) are a measurement; no edit is written into height.bin (3DEP 2017 bare earth, unchanged)",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded height"
+    },
+    {
+     "id": "demodernization/RDC",
+     "class": "RDC",
+     "polygons": 94,
+     "polygons_edited_in_a_candidate_surface": 1,
+     "polygons_with_trusted_warren_coverage": 19,
+     "action": "none",
+     "action_note": "the candidate polygons (terrain/elev1863) are a measurement; no edit is written into height.bin (3DEP 2017 bare earth, unchanged)",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded height"
+    },
+    {
+     "id": "demodernization/US15",
+     "class": "US15",
+     "polygons": 102,
+     "polygons_edited_in_a_candidate_surface": 2,
+     "polygons_with_trusted_warren_coverage": 28,
+     "action": "none",
+     "action_note": "the candidate polygons (terrain/elev1863) are a measurement; no edit is written into height.bin (3DEP 2017 bare earth, unchanged)",
+     "correction_record": null,
+     "status": "UNHANDLED in the loaded height"
+    }
+   ],
+   "unhandled_modern_features": 371,
+   "unhandled_unit": "de-modernization polygons (371 = 102 US15 + 34 AVE + 94 RDC + 24 QRY + 117 PRK), none applied to the loaded height",
+   "registered_as": [
+    "EG-0956",
+    "EG-0027",
+    "EG-GROUND-EXTEND-1",
+    "EG-GROUND-AUDIT-1"
+   ],
+   "tier": "plausible-procedural: the ground is the modern landscape, marked on screen (GROUND_NOTE)"
+  }
+ ],
+ "descriptor": {
+  "id": "terrain.json",
+  "role": "metadata",
+  "not_a_ground_layer": true,
+  "path": "docs/battle-theatre/render/prototype/data/terrain.json",
+  "sha256": "a5e9c16869e9ec111f9deb7f109802b0cc7bed83c4a5c7a52e0754efee690279",
+  "says": "modern ground, not the 1863 landscape; registers EG-0956, EG-0027, EG-GROUND-EXTEND-1"
+ },
+ "layers_drawn_on_the_ground": [
+  {
+   "layer": "structures3d/fences",
+   "path": "docs/battle-theatre/app/data/structures3d.json",
+   "sha256": "388a8032c2f39ea2599420e1439b453252d51bf3e70143a0346a7d0b219c7052",
+   "count": 30,
+   "era": "1863 reconstruction from docs/basemap1863/features (period maps); drawn on top of the modern aerial; it does not remove what the aerial shows underneath"
+  },
+  {
+   "layer": "structures3d/buildings",
+   "path": "docs/battle-theatre/app/data/structures3d.json",
+   "sha256": "388a8032c2f39ea2599420e1439b453252d51bf3e70143a0346a7d0b219c7052",
+   "count": 266,
+   "era": "1863 reconstruction from docs/basemap1863/features (period maps); drawn on top of the modern aerial; it does not remove what the aerial shows underneath"
+  },
+  {
+   "layer": "structures3d/points",
+   "path": "docs/battle-theatre/app/data/structures3d.json",
+   "sha256": "388a8032c2f39ea2599420e1439b453252d51bf3e70143a0346a7d0b219c7052",
+   "count": 117,
+   "era": "1863 reconstruction from docs/basemap1863/features (period maps); drawn on top of the modern aerial; it does not remove what the aerial shows underneath"
+  },
+  {
+   "layer": "structures3d/roads",
+   "path": "docs/battle-theatre/app/data/structures3d.json",
+   "sha256": "388a8032c2f39ea2599420e1439b453252d51bf3e70143a0346a7d0b219c7052",
+   "count": 30,
+   "era": "1863 reconstruction from docs/basemap1863/features (period maps); drawn on top of the modern aerial; it does not remove what the aerial shows underneath"
+  },
+  {
+   "layer": "site-memorials (later memorial layer)",
+   "path": "docs/battle-theatre/app/data/site-memorials.json",
+   "sha256": "f6703cc8f72dfe4a8990cc2446794c4de053c72769b60adbe4eae60774d57b77",
+   "count": 512,
+   "era": "post-1863; off at entry, never part of the scene, marked \"later memorial\" when shown (Q03.4 memorial-layer)"
+  }
+ ],
+ "why_no_layer_is_corrected": "The page loads aerial.jpg (NAIP 2022) and height.bin (3DEP 2017) as acquired. The 1863 material held in the repository (docs/basemap1863 feature layers and 2D map with modern features removed; terrain/elev1863 candidate surface covering 10.0 percent (3.77 km2) of the prototype box, provenance cells 0 trusted 9945781, 2 outside trusted Warren 110987428) is not the ground the page loads, does not cover the extension strips (East Cavalry Field has no Warren data), and is registered as a candidate, not a verified 1863 ground.",
+ "what_a_pass_needs": [
+  "a per-pixel or per-polygon classification of the loaded 2022 aerial with a recorded correction for each modern feature (paint-out or replacement from the 1863 layers) and the corrected aerial.jpg written and loaded",
+  "a corrected height.bin with the de-modernization polygons applied and the uncovered remainder marked (Warren coverage is about one tenth of the battlefield)",
+  "GROUND_NOTE stops calling the ground modern only when that is true; it is not reworded before"
+ ],
+ "register": [
+  "EG-0956",
+  "EG-0027",
+  "EG-GROUND-EXTEND-1",
+  "EG-GROUND-AUDIT-1"
+ ],
+ "decision": "DEC-GROUND-AUDIT-1",
+ "label": "RECONSTRUCTED, not documented (where a layer is drawn); the loaded ground itself is modern and is disclosed as such"
+}
