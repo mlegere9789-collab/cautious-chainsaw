@@ -5,7 +5,7 @@ import test from 'node:test'; import assert from 'node:assert/strict'; import fs
 import { createFigureSystem, buildSkeletonJson, humanRig, horseRig, gunRig, WEAPON_VISUALS, FLAG_EVIDENCE, flagPattern, resolveColours, unpackInstance, VARIANT_ROW_BYTES } from '../src/figures3d/index.mjs';
 import { checkMesh, packMesh } from '../src/figures3d/meshkit.mjs';
 import { buildCatalog } from '../src/figures3d/catalog.mjs';
-import { ITEM_VISUALS, ACC_CLASSES } from '../src/figures3d/visuals.mjs';
+import { ITEM_VISUALS, ACC_CLASSES, EPILOGUE_ITEM_VISUALS } from '../src/figures3d/visuals.mjs';
 import { Kit, manifestFor } from '../src/history/manifest.mjs';
 import { partsForFigure, partsAtLod, FigureLibrary } from '../src/figures3d/library.mjs';
 import { headParams, scalpMorphMax, buildHeadSkin, N_HEADS, shellStats, HEAD_C, HEAD_R } from '../src/figures3d/head.mjs';
@@ -19,7 +19,7 @@ import { skinMatrices, poseFromClip } from '../tools/fig-anim-pose.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), APP = path.join(here, '..'), BT = path.join(APP, '..'), DATA = path.join(APP, 'data/figures3d');
 const J = f => JSON.parse(fs.readFileSync(path.join(BT, 'kit', f), 'utf8')), sha = b => crypto.createHash('sha256').update(b).digest('hex');
-const specs = J('kit_specs.json'), weapons = J('weapons.json'), kit = new Kit({ specs, weapons, artillery: J('artillery_batteries.json'), cavalry: J('cavalry_units.json') });
+const specs = J('kit_specs.json'), weapons = J('weapons.json'), epiKit = J('epilogue_kit.json'), kit = new Kit({ specs, weapons, artillery: J('artillery_batteries.json'), cavalry: J('cavalry_units.json') });
 const catalog = buildCatalog(), sys = createFigureSystem(), lib = sys.lib;
 
 // the population sample used by several tests: every unit present at Gettysburg (both variants of a disputed unit) x 2 ranks x 2 dates x 6 men
@@ -77,10 +77,14 @@ test('body shape keys: every body-conforming part has the same topology at every
   for (const id of ['coat:sack', 'coat:frock', 'coat:zouave', 'coat:shirt', 'trousers:straight:0:0', 'trousers:baggy:1:1', 'foot:brogan', 'foot:gaiter', 'acc:belt:oval_us', 'acc:sash:w', 'acc:blanket_roll', 'acc:knapsack:std']) for (const lod of [0, 1]) { const p = lib.part(id, lod); assert.ok(p.deltas, `deltas for ${id}@${lod}`); assert.equal(p.deltas.length, SHAPE_KEYS.length * p.mesh.nv * 3); let mx = 0; for (const v of p.deltas) { assert.ok(Number.isFinite(v)); mx = Math.max(mx, Math.abs(v)); } assert.ok((mx > 1e-4 || !/^(coat|trousers|foot)/.test(id)) && mx < 0.09, `${id}@${lod} max delta ${mx}`); }
 });
 
-test('every catalogue item (192) and every weapon record (45) has a visual; every kit variant of the whole population resolves; no barred or reference-only item is ever drawn; every part id asked for is in the catalogue', () => {
-  assert.equal(Object.keys(specs.items).length, 192);       // 192: DEC-RECON-Q20-1 added weapon_none_officer_no_long_arm (an officer figure's explicit no-long-arm item), 191 before assert.equal(Object.keys(weapons.weapons).length, 45);
-  for (const k of Object.keys(specs.items)) assert.ok(ITEM_VISUALS[k], 'no visual for item ' + k); for (const k of Object.keys(weapons.weapons)) assert.ok(WEAPON_VISUALS[k], 'no visual for weapon ' + k);
-  for (const k of Object.keys(ITEM_VISUALS)) assert.ok(specs.items[k], 'visual for an item the kit does not have: ' + k);
+test('every catalogue item (192 of the battle + 27 of the epilogue kit = 219) and every weapon record (45) has a visual; every kit variant of the whole population resolves; no barred or reference-only item is ever drawn; every part id asked for is in the catalogue', () => {
+  assert.equal(Object.keys(specs.items).length, 192);       // 192: DEC-RECON-Q20-1 added weapon_none_officer_no_long_arm (an officer figure's explicit no-long-arm item), 191 before
+  assert.equal(Object.keys(epiKit.items).length, 27);       // 27: the epilogue kit (DEC-R22-EPILOGUE-KIT-1); their visuals are the extension of DEC-R22-EPILOGUE-DRESS-1: 192 + 27 = 219, and no item of either table is without a visual
+  assert.equal(Object.keys(EPILOGUE_ITEM_VISUALS).length, 27); assert.equal(Object.keys(ITEM_VISUALS).length, 219);
+  assert.equal(Object.keys(weapons.weapons).length, 45);
+  for (const k of [...Object.keys(specs.items), ...Object.keys(epiKit.items)]) assert.ok(ITEM_VISUALS[k], 'no visual for item ' + k); for (const k of Object.keys(weapons.weapons)) assert.ok(WEAPON_VISUALS[k], 'no visual for weapon ' + k);
+  for (const k of Object.keys(ITEM_VISUALS)) assert.ok(specs.items[k] || epiKit.items[k], 'visual for an item the kit does not have: ' + k);
+  for (const k of Object.keys(epiKit.items)) { const v = ITEM_VISUALS[k]; assert.ok(v.epilogue === true && v.colour_tier === 'plausible-procedural' && /RECONSTRUCTED, not documented/.test(v.colour_marker), 'epilogue item not tiered and marked: ' + k); }
   const cat = new Set(catalog), unknownParts = new Set(), barred = []; let n = 0;
   for (const m of POP) { const r = sys.instance(m); n++; if (r.variant.barred.length) barred.push(r.variant.barred[0]); const list = partsForFigure(r.variant, r.variant.mask, r.words[3] & 255, r.identity); for (const p of list) if (!cat.has(p.id)) unknownParts.add(p.id);
     for (const slot of ['COAT', 'TROUSERS']) if (r.variant.parts[slot.toLowerCase()] && !r.variant.palette[MAT[slot]]) assert.fail('no palette colour for ' + slot + ' ' + JSON.stringify(r.variant.items)); }

@@ -6,7 +6,7 @@ import { BT } from './node-world.mjs';
 import * as E from '../src/epilogue-scene.mjs';
 import { panelHTML, hudHTML, jumpCaptions, soundLine } from '../src/ext/epilogue/panel.mjs';
 import { veilAt, turnAt } from '../src/ext/epilogue/swirl.mjs';
-import { figureMesh, BOX } from '../src/ext/epilogue/gl.mjs';
+import { figureMesh, figureMeshFar, PARTS, BOX } from '../src/ext/epilogue/gl.mjs';
 import { speedOfSound } from '../src/audio3d/physics.mjs';
 
 const ROOT = path.resolve(BT, '../..'), SCENE = JSON.parse(fs.readFileSync(path.join(BT, 'app/data/epilogue-scene.json'), 'utf8'));
@@ -118,7 +118,12 @@ test('the swirl is a device and says so; the veil is whole, then clears; the arm
   const html = jumpCaptions(SCENE, tm); assert.match(html, /time jump \(a presentation device, not history\)/); assert.equal((html.match(/data-epi-jump-state/g) || []).length, 5); assert.deepEqual(SCENE.jump.states.map(s => s.id), ['S-080', 'S-081', 'S-082', 'S-083', 'S-085']);
 });
 test('the figure mesh and the box are closed, indexed and finite', () => {
-  const m = figureMesh(); assert.ok(m.verts.length % 4 === 0 && m.idx.length % 3 === 0 && m.idx.length / 3 < 300); const nv = m.verts.length / 4; assert.ok(Array.from(m.idx).every(i => i < nv)); assert.ok(m.verts.every(Number.isFinite));
+  const m = figureMesh(); assert.ok(m.verts.length % 4 === 0 && m.idx.length % 3 === 0 && m.idx.length / 3 < 520); const nv = m.verts.length / 4; assert.ok(Array.from(m.idx).every(i => i < nv)); assert.ok(m.verts.every(Number.isFinite));
+  // phase D: hair, hands, a nose and the bandage are parts of the near figure; every part has faces; the far figure keeps one band per part (no person is removed, only faces)
+  const tri = {}; for (let i = 0; i < m.idx.length; i += 3) { const p = m.verts[m.idx[i] * 4 + 3]; tri[p] = (tri[p] || 0) + 1; }
+  assert.equal(PARTS.length, 8); PARTS.forEach((n, p) => assert.ok(tri[p] > 0, 'part ' + n + ' has faces')); assert.deepEqual(Object.keys(tri).map(Number).sort(), [0, 1, 2, 3, 4, 5, 6, 7]);
+  assert.equal(Array.from(figureMesh().verts).join(), Array.from(m.verts).join(), 'the mesh is deterministic'); assert.equal(tri[6], 60, 'two hands');
+  const fm = figureMeshFar(); assert.ok(fm.idx.length < m.idx.length / 6);
   assert.equal(BOX.idx.length, 30); assert.ok(Array.from(BOX.idx).every(i => i < BOX.verts.length / 3));
 });
 
@@ -127,6 +132,7 @@ test('the panel: every set with its radios, every group, programme row, actor an
   let calls = 0; const mk = t => { calls++; return tm(t); };
   const html = panelHTML({ S: SCENE, st, tm: mk, N: 15000, rows, layout: { area_m2: 14239 }, pw, now: null, api: 'webgl2', problems: [], placed: true, dist: 6.6, addr });
   assert.equal((html.match(/data-epi-block=/g) || []).length, 12); assert.equal((html.match(/data-epi-set=/g) || []).length, SCENE.scenarios.arrival.options.length + Object.values(SCENE.scenarios).slice(1).reduce((a, s) => a + s.options.length, 0));
+  assert.match(html, /data-epi-look[^>]*>The figure's hair, hands, face/); assert.match(html, /RECONSTRUCTED, not documented \(register EG-1001\)/); assert.match(html, /no face is a likeness, Lincoln's included/); assert.match(html, /without his hat/);
   assert.equal((html.match(/data-epi-group=/g) || []).length, 13); assert.equal((html.match(/data-epi-row=/g) || []).length, 8); assert.equal((html.match(/data-epi-state=/g) || []).length, 9); assert.equal((html.match(/data-epi-actor=/g) || []).length, 5);
   assert.match(html, /display start, not a chosen default/); assert.doesNotMatch(html, /your choice/); assert.match(html, /RECONSTRUCTED, not documented/); assert.match(html, /NOT ESTABLISHED/); assert.ok(calls > 60);
   const off = panelHTML({ S: SCENE, st, tm: mk, N: 15000, rows, layout: null, pw, now: null, api: 'webgpu', problems: [], placed: true, dist: null, addr }); assert.match(off, /NOT drawn/);

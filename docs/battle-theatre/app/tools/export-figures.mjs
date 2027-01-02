@@ -14,12 +14,17 @@ const sha = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 24
 // the most persons of its dress class at the largest drawable crowd figure (the manifests are made per index 0..n-1 and a smaller crowd draws the first indices of its unit); the five platform figures
 // are the generic civilian class. Their manifests are those of the kit (kit/epilogue_kit.json) on the day, made with the same generator and seed as the battle's. A unit the scene names and does not draw (no count) has no record.
 const BT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..'), J = (...f) => JSON.parse(fs.readFileSync(path.join(BT, ...f), 'utf8'));
-export function epilogueUnits() {
+// the kit, the scene and the most persons of each kit unit over the drawable crowd figures (R22 phase C reads the same counts to bake the dress of every person: tools/build-epilogue-dress.mjs)
+export function epilogueMost() {
   const S = J('app', 'data', 'epilogue-scene.json'), ek = J('kit', 'epilogue_kit.json');
   const kit = new Kit({ specs: J('kit', 'kit_specs.json'), weapons: J('kit', 'weapons.json'), artillery: J('kit', 'artillery_batteries.json'), cavalry: J('kit', 'cavalry_units.json'), epilogue: ek });
   const kitOf = Object.fromEntries(S.dress_classes.map(d => [d.id, d.kit_unit])), opts = S.scenarios.crowd.options.filter(o => o.drawable !== false).map(o => o.value);
   const byN = {}, most = {};
   for (const N of opts) { const c = {}; for (const r of composition(S, N)) if (r.count > 0) c[kitOf[r.dress_class]] = (c[kitOf[r.dress_class]] || 0) + r.count; for (const a of S.actors) c[kitOf[a.dress_class]] = (c[kitOf[a.dress_class]] || 0) + 1; byN[N] = c; for (const [k, v] of Object.entries(c)) most[k] = Math.max(most[k] || 0, v); }
+  return { S, ek, kit, kitOf, opts, byN, most };
+}
+export function epilogueUnits() {
+  const { S, kit, kitOf, opts, byN, most } = epilogueMost();
   const e = DAY + S.crowd_window.from_min, date = '1863-11-19', out = [];
   for (const ku of Object.keys(most).sort()) {
     const n = most[ku], ent = kit.units[ku], chain = []; for (let k = 0; k < n; k++) chain.push(sha(canon(manifestFor(kit, { soldierId: `${ku}:${String(k).padStart(4, '0')}`, unitId: ku, seed: 1863, date, rank: 'private', role: 'rifleman' }))));

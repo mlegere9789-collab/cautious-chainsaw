@@ -13,6 +13,10 @@ export const SWIRL_LABEL = 'time jump (a presentation device, not history)';
 export const JUMP_TEXT = 'time jump';
 const KIND_CODE = Object.fromEntries(KINDS.map((k, i) => [k, i]));
 export const kindCode = k => KIND_CODE[k] ?? 0;
+// the code of a figure (one float of its instance record, exact below 2^24): kind in bits 0-3, the dress row (epilogue-dress.json, R22 phase C) in bits 4-8 and 11-22, sitting 512, standing on the deck 1024
+export const SIT = 512, ON_DECK = 1024;
+export const packCode = (kind, row = 0, flags = 0) => kindCode(kind) + 16 * (row & 31) + (flags & (SIT | ON_DECK)) + 2048 * (row >> 5);
+export const rowOfCode = c => ((c >> 4) & 31) | ((c >> 11) << 5);
 
 // ---- a small seeded generator and hash (mulberry32, as render/prototype/src/math.mjs); the seed is a constant of the scene, so a picture is a function of the data
 export function rng(seed) { let a = seed | 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -186,13 +190,15 @@ export function layoutCrowd(S, N, frame, startMin, opts = {}) {
   // to world, arrival times and entry points
   const out = new Float32Array(all.length * 8), grpIndex = new Uint8Array(all.length), gids = rows.map(x => x.id), counts = Object.fromEntries(gids.map(g => [g, 0]));
   const t0min = S.crowd_window.from_min;                               // a figure walks in at 1.25 m/s: 75 m a minute (procedural)
+  // person k of a kit unit is the kit manifest of that index (opts.dress: epilogue-dress.mjs EpilogueDress): the dress of every person is its own, in the order of the layout, the first indices first
+  const kitOf = Object.fromEntries(S.dress_classes.map(d => [d.id, d.kit_unit])), dressOfGrp = Object.fromEntries(rows.map(r => [r.id, kitOf[r.dress_class]])), seq = {};
   all.forEach((p, i) => {
     const w = toWorld(frame, p.a, p.b), face = faceYaw(w, toWorld(frame, 0, 0)) + (rnd() - .5) * .25, dir = { x: w.x - frame.x, z: w.z - frame.z }, L = Math.hypot(dir.x, dir.z) || 1, away = 60 + rnd() * 70;
     const ex = w.x + dir.x / L * away, ez = w.z + dir.z / L * away, dur = Math.hypot(ex - w.x, ez - w.z) / 75, latest = Math.max(t0min, startMin - DAY - dur - 1);
-    const t0 = t0min + rnd() * (latest - t0min), variant = Math.floor(rnd() * 8), code = kindCode(p.kind) + 16 * variant;
+    const t0 = t0min + rnd() * (latest - t0min), variant = Math.floor(rnd() * 8), ku = dressOfGrp[p.grp], k = seq[ku] = (seq[ku] ?? -1) + 1, code = packCode(p.kind, opts.dress ? opts.dress.rowOf(ku, k) : variant);
     out.set([w.x, w.z, face, code, ex, ez, t0, dur], i * 8); const gi = gids.indexOf(p.grp); grpIndex[i] = gi; counts[p.grp]++;
   });
-  return { n: all.length, data: out, groups: gids, groupOf: grpIndex, counts, radius: R, ringRadius: nRing ? ringRadius : null, ringFigures: nRing, area_m2: Math.round(0.5 * th * (R * R - r0 * r0)), rows };
+  return { n: all.length, data: out, groups: gids, groupOf: grpIndex, counts, dressCount: Object.fromEntries(Object.entries(seq).map(([u, k]) => [u, k + 1])), radius: R, ringRadius: nRing ? ringRadius : null, ringFigures: nRing, area_m2: Math.round(0.5 * th * (R * R - r0 * r0)), rows };
 }
 
 // ---- the programme on the clock
