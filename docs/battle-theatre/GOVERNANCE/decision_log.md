@@ -5434,3 +5434,7 @@ The copy audit of the R1h main-site dist (`RC-R1h-69b0ea3c-2027-01-01.md`) repor
 - Found on the way: `check_kit.manifest_for` refuses units whose presence status is not `present_at_gettysburg` and the Q03.2 battle-date loop walks every such unit, so epilogue kit units need a presence status both honour (input-domain widening, no check lowered) before Q03.2 1863-11-18/19 can leave BLOCKED-INPUT.
 - PENDING OWNER: default address version and the defaults of the other scenario sets; the voice source; the likeness and photograph licences; whether a crowd that the frame budget cannot hold may be capped (no capping without an owner decision); whether NPS 1962 and Bartlett count as two sources for the text of the address.
 - Reversible: yes (delete `horde/r22-2027-01-02/` and this entry). Basis: Law cl. 1, 3, 4, 6, 7, 8.
+
+## DEC-QC26A-CROPS-2 (2027-01-02): the second-engine crop table is completed for the 35th Virginia digit crop (delegated, reversible)
+- `test_every_image_read_crop_is_in_the_table` was red because `cs-cav:0307` (the 35th Virginia Battalion 250, read on the scan, DEC-SOURCES-5) has a stored crop whose words were not in `qc26/CROPTOKENS.json`. The engine (tesseract 5.3.4) was installed in this container and `kit_evidence_qc26a.build_table()` was run as its own docstring directs; the file gains entries only (55 insertions, no existing entry changed). `test_kit_evidence_qc26a.py`: 22 passed.
+- Reversible: yes (revert the file).
