@@ -9,7 +9,7 @@ import { hash4 } from '../../../sim/rng.mjs';
 import { roleOfFigure } from './colours.mjs';
 import { staffOfFigure, rankOfPrinted } from './ranks.mjs';
 import { OFFICERS } from './manifest.mjs';
-import { parts } from '../clock.mjs';
+import { parts, isoToMin, BATTLE, EPILOGUE } from '../clock.mjs';
 
 export const FIGURE_SEED = 1863;
 export const RENDERER_SUPPORT = {
@@ -40,6 +40,22 @@ export function createFigures({ raw, units, enterOf }) {
     if (m.role === 'trumpeter') { m.fields.flag_or_instrument = { items: ['bugle'], tier: 'plausible-procedural', source_keys: [], weak_source: null, owner: 'rule:trumpeter figure (DEC-RECON-Q20-1)', assignment_id: null, captured: u.side === 'confederate' ? ['bugle'] : [], pile_ids: [] }; m.tier_map.flag_or_instrument = 'plausible-procedural'; m.flags.push('RECONSTRUCTED_not_documented:trumpeter_figure(EG-CAV-09)'); }
     if (OFFICERS.includes(m.rank)) { m.fields.weapon = { items: ['weapon_none_officer_no_long_arm'], tier: 'inferred', source_keys: [], weak_source: null, owner: 'rule:no long arm', assignment_id: null, captured: [], pile_ids: [] }; m.tier_map.weapon = 'inferred'; m.flags.push('RECONSTRUCTED_not_documented:officer_figure_is_the_printed_commander(EG-CAV-09)'); }
     m.flags = [...new Set(m.flags)].sort(); return m;
+  }
+  // DRESS BY SCENE DAY (DEC-DRESS-DAY-1). The dates after a unit's first scene day on which the kit changes which of its items are valid: every entry the unit's manifest can draw from (its own record and the chain it inherits,
+  // its disputed variants, soldier variants, the army's officer default, the army's default colours) names its window with valid_from / valid_to / only_on; the validity of an entry flips on valid_from, on the day after valid_to,
+  // and on only_on and the day after it. Between two such dates the set of valid items is constant, so the dress of the unit is the same on every day in between. Only dates inside the scene ranges (the campaign and
+  // the epilogue) are returned, sorted. Nothing is widened and nothing is invented: a date comes only from a date the kit record itself states.
+  const nextDay = d => { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + 1); return t.toISOString().slice(0, 10); };
+  const inScene = d => { const m = isoToMin(d); return m !== null && ((m >= BATTLE.from && m < BATTLE.to) || (m >= EPILOGUE.from && m < EPILOGUE.to)); };
+  const dressMemo = new Map();
+  function dressDates(unitId) {
+    const u = by.get(unitId); if (!u || !u.drawn) return [];
+    const ku = kitUnitOf(unitId), ent = kit.units[ku.kit_unit]; if (!ent || ent.variants || ent.presence.status !== 'present_at_gettysburg') return [];
+    if (dressMemo.has(ku.kit_unit)) return dressMemo.get(ku.kit_unit);
+    const fieldSets = [...kit.chain(ku.kit_unit).map(n => n.fields), ...Object.values(ent.soldier_variants || []).map(v => v.fields), kit.officerDefault(ent.army).fields, (kit.defaults[`default.${ent.army}.${ent.branch === 'cavalry' ? 'cavalry' : 'infantry'}`] || {}).fields];
+    const out = new Set(), flips = e => { if (e.valid_from) out.add(e.valid_from); if (e.valid_to) out.add(nextDay(e.valid_to)); if (e.only_on) { out.add(e.only_on); out.add(nextDay(e.only_on)); } };
+    for (const fs of fieldSets) for (const sp of Object.values(fs || {})) for (const e of (sp && sp.allowed) || []) flips(e);
+    const list = [...out].filter(inScene).sort(); dressMemo.set(ku.kit_unit, list); return list;
   }
   const idOf = (unitId, k) => `${unitId}:${String(k).padStart(4, '0')}`;
   const dateFor = (unitId, tMin, scenario) => iso(tMin != null ? tMin : enterOf(unitId, scenario));
@@ -83,5 +99,5 @@ export function createFigures({ raw, units, enterOf }) {
     }
     return { ...base, present: true, disputed: false, by_field: Object.fromEntries(Object.entries(by_field).map(([f, mp]) => [f, [...mp.values()].sort((a, b) => b.count - a.count)])), tiers, flags, weakest_tier: weakest };
   }
-  return { kit, kitUnitOf, manifest, staffOf: (unitId, k) => { const u = by.get(unitId); return u ? staffOfFigure(u.side, u.arm, u.strength.drawn, k, printedRank(unitId)) : null; }, roleOf: (unitId, k) => { const u = by.get(unitId); return u ? roleOfFigure(u.side, u.arm, u.strength.drawn, k) : 'rifleman'; }, vari, summary, idOf, dateFor, crosswalk: cw, soldierSeed };
+  return { kit, kitUnitOf, manifest, staffOf: (unitId, k) => { const u = by.get(unitId); return u ? staffOfFigure(u.side, u.arm, u.strength.drawn, k, printedRank(unitId)) : null; }, roleOf: (unitId, k) => { const u = by.get(unitId); return u ? roleOfFigure(u.side, u.arm, u.strength.drawn, k) : 'rifleman'; }, vari, summary, idOf, dateFor, dressDates, crosswalk: cw, soldierSeed };
 }
