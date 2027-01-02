@@ -125,6 +125,71 @@
    "basis": "damp air: smoke stays near the ground (ground-hugging)",
    "sources": []
   },
+  "smoke_bank.bank_share": {
+   "tier": "plausible-procedural",
+   "basis": "RECONSTRUCTED, not documented: the share of a gun discharge's smoke mass that goes into the low smoke bank of its battery instead of the quick plume; the rest (1 minus this) stays the per-shot puff. The accounts give no split; the total per shot stays charge * yield (tested). Chosen so that a battery firing at the documented mean rate (Gibbon 1860 p. 271: one shot a minute, two or three pressed) obscures the field in about the quarter hour the accounts give",
+   "sources": [
+    "smoke-evidence.json E-SMITH-CUSHING",
+    "smoke-evidence.json E-HASKELL-DEEPENS"
+   ]
+  },
+  "smoke_bank.tick_s": {
+   "tier": "plausible-procedural",
+   "basis": "RECONSTRUCTED: the shots of a 10 s slice and one 32 m cell make one bank deposit (a bookkeeping step of the deterministic calculation, not physics; every deposit is stamped at its last shot, so nothing exists before its cause)",
+   "sources": []
+  },
+  "smoke_bank.cell_m": {
+   "tier": "plausible-procedural",
+   "basis": "RECONSTRUCTED: the ground cell that collects the deposits of nearby guns (a battery of six pieces at 14 yd interval covers about 3 cells)",
+   "sources": []
+  },
+  "smoke_bank.sigma0_m": {
+   "tier": "plausible-procedural",
+   "basis": "RECONSTRUCTED: the smallest initial size of a bank deposit (horizontal and vertical sigma); larger when the guns that made it stand further apart",
+   "sources": []
+  },
+  "smoke_bank.rise_ms": {
+   "tier": "plausible-procedural",
+   "basis": "RECONSTRUCTED: initial lift of the warm smoke of a volley; with rise_tau_s the bank settles about 20 m above the guns (\"the smoke had a tendency to settle upon a higher plain than where we were ... we could see near the ground distinctly\", Haskell p. 104: a canopy over the field, clear air at the ground outside the batteries)",
+   "sources": [
+    "smoke-evidence.json E-HASKELL-SETTLE"
+   ]
+  },
+  "smoke_bank.rise_tau_s": {
+   "tier": "plausible-procedural",
+   "basis": "RECONSTRUCTED: the time in which the lift dies away (the bank then stays level)",
+   "sources": []
+  },
+  "smoke_bank.K_h_m2s": {
+   "tier": "plausible-procedural",
+   "basis": "RECONSTRUCTED: slow horizontal spreading of a bank (sigma^2 = s0^2 + 2 K t); no cubic growth term, so a bank keeps its body (the per-shot puff has the Richardson term beta and fades in seconds to minutes)",
+   "sources": []
+  },
+  "smoke_bank.tau_breeze_s": {
+   "tier": "plausible-procedural",
+   "basis": "RECONSTRUCTED: e-folding time of bank smoke with the wind at or above the reference speed (smoke_bank has the same reference wind as smoke.dissipation_tau_s); a fresh breeze clears a bank in a few minutes. The accounts are of calm to \"soft light\" air (Fremantle: \"little wind to drive it away\"; Pennsylvania at Gettysburg: \"a soft light breeze\")",
+   "sources": [
+    "smoke-evidence.json E-FREMANTLE-2JUL",
+    "smoke-evidence.json E-PA-BREEZE"
+   ]
+  },
+  "smoke_bank.tau_calm_s": {
+   "tier": "plausible-procedural",
+   "basis": "RECONSTRUCTED: e-folding time of bank smoke in nearly windless humid air; the accounts say the smoke hung through the two hours of the cannonade and \"had scarcely cleared away\" when the infantry came on (Curtis, 7th Michigan, OR 27 pt 1 p. 448); no number is printed",
+   "sources": [
+    "smoke-evidence.json E-CURTIS-CLEARED"
+   ]
+  },
+  "smoke_bank.max_life_s": {
+   "tier": "plausible-procedural",
+   "basis": "RECONSTRUCTED: longest life of one bank deposit in the store (a bank is fed again every tick while the guns fire)",
+   "sources": []
+  },
+  "smoke_bank.visible_floor_od": {
+   "tier": "plausible-procedural",
+   "basis": "RECONSTRUCTED: a deposit leaves the store when the optical depth through its centre falls below this (one tenth of smoke.visible_od)",
+   "sources": []
+  },
   "classes.rifle_musket.flash.jet_k_m_per_cbrt_kg": {
    "tier": "plausible-procedural",
    "basis": "visible flame jet length L = k * cbrt(charge in kg); 60 grains gives about 0.6 m; scaled so a 2.5 lb gun gives about 4 m (\"several metres\", audio/contract/FIRE_EVENT.md)",

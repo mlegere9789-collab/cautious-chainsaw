@@ -12,6 +12,7 @@ import { FX_SEED, strHash, u01 } from './core.mjs';
 import { Store, F, STRIDE, T, CLASS_OF, SMOKE_TYPES } from './store.mjs';
 import { Emitter, resolveWeapon, isGunClass, airFor } from './emit.mjs';
 import { FogAggregator, FogMap, sightlineOD, visibilityM } from './fog.mjs';
+import { BankAggregator } from './bank.mjs';
 import { marchDust } from './dust.mjs';
 import { Fires } from './fire.mjs';
 import { FxEnv } from './env.mjs';
@@ -35,7 +36,9 @@ export function createFx(opts) {
   const fxenv = opts.fxenv || new FxEnv(environment, P, { choices, seed });
   const wind = fxenv.wind;
   const store = new Store(budget.maxEvents); store.wind = wind;
-  const emitter = new Emitter(data, r => store.push(r), { seed, choices });
+  // smoke banks of a sustained cannonade (bank.mjs, DEC-SMOKE-BANK-1): on unless the scenario choice smokeBank is 'off' (the earlier per-shot smoke only, kept for comparison and for the owner to take back)
+  const bankOn = choices.smokeBank !== 'off' && !!P.smoke_bank, bank = bankOn ? new BankAggregator(r => store.push(r), P) : null;
+  const emitter = new Emitter(data, r => store.push(r), { seed, choices, bank: bank ? i => bank.add(i) : null });
   const agg = new FogAggregator(r => store.push(r));
   const fires = new Fires(data.fires, P, { toXZ: geo ? geo.xz : null, groundAt, scenario: fireScenario, contact });
   const gov = new Governor(P, budget.ms);
@@ -44,6 +47,9 @@ export function createFx(opts) {
   const evBuf = new Float32Array(budget.maxEvents * GSTRIDE + 64 * GSTRIDE), cumBuf = new Uint32Array(budget.maxEvents + 64 + 1), lightBuf = new Float32Array(budget.lights * LIGHT_STRIDE);
   const histBuf = new Float32Array(2 * WIND_HIST_N), keyBuf = new Float64Array(budget.maxEvents), idxBuf = new Int32Array(budget.maxEvents), nBuf = new Int32Array(budget.maxEvents);
 
+  // what the product says about the banks (the tier mark, in words; the About panel row reads TIERS.json and GAPS.json FX-G17 the same way)
+  const BANK_TEXT = 'Smoke banks of sustained fire are a RECONSTRUCTION, not documented (plausible-procedural; gap FX-G17): the accounts say the smoke gathered and hung, no source gives how thick or how long.';
+  const bankInfo = () => ({ on: bankOn, tier: 'plausible-procedural', gap: 'FX-G17', text: bankOn ? BANK_TEXT : 'Smoke banks are switched off (scenario choice smokeBank = off): per-shot smoke only.', deposits: bank ? bank.events : 0, massKg: bank ? bank.massIn : 0 });
   const envAt = t => { const q = Math.floor(t); if (q !== S.envSec) { S.env = fxenv.at(q, S.envObj); S.envSec = q; } return S.env; };
   const camDist = (p) => { const c = S.cam; if (!c) return 0; return Math.hypot(p[0] - c.pos[0], p[1] - c.pos[1], p[2] - c.pos[2]); };
 
@@ -96,7 +102,7 @@ export function createFx(opts) {
     const subs = [['fire', onFire], ['misfire', onMisfire], ['fall', onFall], ['unit_march', onUnitMarch], ['impact', onImpact]]; for (const [n, f] of subs) bus.on(n, f);
     return () => { for (const [n, f] of subs) bus.off && bus.off(n, f); };
   }
-  function seek(t) { store.clear(); agg.clear(); S.marchT.clear(); S.plumeT = t - 240; S.t = t; S.seeks++; S.needsReplay = { from: t - REPLAY_S, to: t }; return S.needsReplay; }
+  function seek(t) { store.clear(); agg.clear(); if (bank) bank.clear(); S.marchT.clear(); S.plumeT = t - 240; S.t = t; S.seeks++; S.needsReplay = { from: t - REPLAY_S, to: t }; return S.needsReplay; }
 
   function update(t, camera = null, uo = {}) {
     if (camera) S.cam = camera;
@@ -105,7 +111,7 @@ export function createFx(opts) {
     if (t < S.t - 1e-6 || t - S.t > 900) seek(t);
     const env = envAt(t), air = airFor(P, env);
     if (S.plumeT < t) { fires.emitPlume(S.plumeT, t, r => store.push(r), air); S.plumeT = t; }
-    agg.flush(t); store.expire(t); S.t = t; S.frames++;
+    agg.flush(t); if (bank) bank.flush(t); store.expire(t); S.t = t; S.frames++;
     const cam = S.cam, tBase = tBaseOf(t); wind.history(t, histBuf);
     if (uo.gpuCull) return gpuFrame(t, tBase);
     const demand = {}, cand = []; let pending = 0;
@@ -153,6 +159,7 @@ export function createFx(opts) {
     const nEv = slot, nSprites = cumulative(evBuf, nEv, cumBuf), nLights = collectLights(store, act, P, t, cam ? cam.pos : [0, 0, 0], budget.lights, lightBuf);
     const frame = S.last = {
       t, tBase, now: t - tBase, events: evBuf, nEvents: nEv, cum: cumBuf, nSprites, windHist: histBuf, lights: lightBuf, nLights, ranges: { smoke: rangeSmoke, additive: rangeAdd },
+      bank: bankInfo(),
       env: { wind: env.wind, windSpeed: env.windSpeed, windFromDeg: env.windFromDeg, damp: env.damp, wetness: env.wetness, darkness: env.darkness, lighting: env.lighting, precip: env.precip },
       budget: { tier, api, cap, want: A.want, granted: A.total, share: A.share, capped: A.capped, perClass: A.granted, demand, scale: A.scale, modelMs: costMs(P, A.total, tier), ms: budget.ms, text: uiStatement(A, tier, opts.soldiers) },
       fires: act.map(f => ({ id: f.id, kind: f.kind, flame: f.flame, smoke: f.smoke, uncertain: f.uncertain, phase: f.phase })), uncertainFires: uncertain, pending, liveEvents: store.n,
@@ -182,8 +189,8 @@ export function createFx(opts) {
     ignite: (id, t) => fires.ignite(id, t), addFire: s => fires.addHost(s), fires,
     fogMap: fogAt, sightlineOD: (a, b) => sightlineOD(store, P, S.t, wind, a, b), visibility: (a, u, maxM) => visibilityM(store, P, S.t, wind, a, u, maxM),
     massAt: (t, types) => store.massAt(t, types), store, emitter, agg, wind, env: fxenv, P, budget, tier, api,
-    flush: () => agg.flush(S.t ?? 0, true), replayWindow: () => S.needsReplay || null,
-    stats: () => ({ ...emitter.stats, live: store.n, merged: store.merged, evicted: store.evicted || 0, pushed: store.pushed, expired: store.expired, aggMass: agg.massIn, aggEvents: agg.events, refusedFires: fires.refused.length, frames: S.frames, seeks: S.seeks, govScale: S.govScale, last: S.last ? S.last.budget : null }),
+    flush: () => agg.flush(S.t ?? 0, true) + (bank ? bank.flush(S.t ?? 0, true) : 0), bank, replayWindow: () => S.needsReplay || null,
+    stats: () => ({ ...emitter.stats, bankOn, bankEvents: bank ? bank.events : 0, bankMass: bank ? bank.massIn : 0, bankBatteries: bank ? bank.units.size : 0, live: store.n, merged: store.merged, evicted: store.evicted || 0, pushed: store.pushed, expired: store.expired, aggMass: agg.massIn, aggEvents: agg.events, refusedFires: fires.refused.length, frames: S.frames, seeks: S.seeks, govScale: S.govScale, last: S.last ? S.last.budget : null }),
   };
 }
 export { GF, GSTRIDE, LIGHT_STRIDE, T, F, STRIDE, FX_SEED };

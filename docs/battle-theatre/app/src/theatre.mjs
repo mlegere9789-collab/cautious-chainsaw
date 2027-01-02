@@ -118,7 +118,7 @@ export class Theatre {
       if (this.structs && this.host.crowd) this.host.crowd.setExtrasSource(tMin => { const L = this.structs.drawLists(tMin); if (L.error) return L; const w = this.structs.ws6().works; return { ...L, workMesh: L.works && L.works.segs && L.works.segs.length ? w.mesh(L.works) : null }; });
       try {                                         // effects (weather, smoke, dust: src/fx-host.mjs) and sound (src/audio-host.mjs)
         const anim = this.host.crowd ? this.host.crowd.driver.anim : null; this.anim3d = anim;
-        this.fxOn = qs.get('fx') === 'off' ? null : await fxHost.init(this.host, { environment: this.env, anim, choices: () => this.state.scenario.choices, nightFloor: S.nightFloor });
+        this.fxOn = qs.get('fx') === 'off' ? null : await fxHost.init(this.host, { environment: this.env, anim, choices: () => (qs.get('smokebank') === 'off' ? { ...this.state.scenario.choices, smokeBank: 'off' } : this.state.scenario.choices), nightFloor: S.nightFloor });   // ?smokebank=off: the per-shot smoke of before DEC-SMOKE-BANK-1 (comparison)
         this.audio = AudioHost.init({ scope: sc, bus: anim ? anim.bus : null, replay: anim ? (a, b) => anim.advance(a, b) : null, T: this.T, search: location.search });
       } catch (e) { console.warn('effects or sound not started:', e); this.fxOn = null; }
       step('Building the controls', 0.9); await idle(); if (this.dead) return;

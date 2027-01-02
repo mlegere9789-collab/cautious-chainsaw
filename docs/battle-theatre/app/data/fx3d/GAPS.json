@@ -257,6 +257,27 @@
    ],
    "status": "open",
    "register": "EG-FX-G16"
+  },
+  {
+   "id": "FX-G17",
+   "title": "Smoke banks of a sustained cannonade (render gap G3)",
+   "description": "Render gap G3: at a sustained cannonade (3 July 13:00 to 15:00) the picture showed almost no smoke banks although the accounts describe the field hidden by smoke. What the held accounts say is in data/fx3d/smoke-evidence.json (22 quotes with printed page): banks formed and deepened within about a quarter of an hour, the smoke stood as a cover over the valley on a higher level than a man at the ground in front of the line (Haskell) while it lay on the ground at the guns, it hung in little wind and drifted north-east with the south-south-west wind, and it had 'scarcely cleared' two hours on. NOT FOUND in any held source (recorded as failed lookups NF-1 to NF-6): a smoke yield, an extinction, a persistence time, a height or thickness of a bank, the wind SPEED of the cannonade (CF-WIND-SPEED 2 or 12 mph stays PENDING OWNER), a sector-by-sector account. Found on the way: with the conflict CF-GUN-WASH-3JUL at its range_end rule (14:00) no battery fires at 13:20; with the choice one_pm the layer gives 507 gun shots in the 300 s before 13:20.",
+   "substitute": "RECONSTRUCTED, not documented: a bank reconstruction (fx3d/bank.mjs; params.smoke_bank, every leaf plausible-procedural in TIERS.json): each gun gives bank_share 0.6 of its charge*yield smoke to a low, slowly spreading, long-lived deposit of its 32 m cell and 10 s slice (the puff keeps 0.4; the total per shot is unchanged), carried by the recorded wind and thinned faster by a breeze than in calm air. Calibrated only to the order of magnitude the accounts give (at least half of a sight fan across the valley hidden by the banks by about 15 minutes at the documented mean rate of one shot a minute, Gibbon 1860 p. 271; thicker at 20 m than at the ground); switch: scenario choice smokeBank = off. Small-arms volley smoke keeps the earlier smoke (per-shot puffs and far battle fog) and gets no bank here.",
+   "tier": "plausible-procedural",
+   "requirement_ids": [
+    "R13",
+    "R17"
+   ],
+   "status": "open",
+   "register": "EG-FX-G17",
+   "procedural": {
+    "generator": "docs/battle-theatre/app/src/fx3d/bank.mjs with docs/battle-theatre/app/data/fx3d/params.json smoke_bank (tiers in TIERS.json)",
+    "seed": "no random draw: a fixed rule; deposits are stamped at their last shot and bucketed by 32 m cell and 10 s slice, so the same shots give bit-identical deposits",
+    "distribution": "none applies: one value per parameter",
+    "documented_context": "the accounts of smoke-evidence.json give qualitative behaviour only (gathering within a quarter hour, a cover over the valley, hanging in little wind, drift north-east, slow clearing); no number",
+    "substitute": "the reconstruction named above; every number is a look parameter",
+    "recorded_by": "DEC-SMOKE-BANK-1"
+   }
   }
  ]
 }

@@ -78,7 +78,10 @@ test('golden: a fixed set of shots hashes to the recorded digest (catches silent
   if (!fs.existsSync(g)) fs.writeFileSync(g, JSON.stringify({ note: 'sha256 of the Float64 event store after shotSet() in tests/fx3d.test.mjs; regenerate by deleting this file when the spawn model is changed ON PURPOSE', digest: h, events: fx.store.n }, null, 1) + '\n');
   // DEC-GROUND-EXTEND-1: the exact digest was recorded on the old terrain grid (N 1536); the extended grid (N 2249) moves the last bits of the Float64 heights it samples at the same places, so the model is held by the digest of the values rounded to 1e-6, which is the same on both grids (recorded from the old tree)
   const hr = sha(Float64Array.from(fx.store.a.slice(0, fx.store.n * STRIDE), v => Math.round(v * 1e6) / 1e6)), rec0 = JSON.parse(fs.readFileSync(g, 'utf8'));
-  assert.equal(hr, rec0.digest_rounded_1e6, 'spawn model changed; if intended delete tests/fx3d-golden.json'); assert.equal(fx.store.n, rec0.events); if (!terrain.meta.extension) assert.equal(h, rec0.digest, 'on the old grid the exact digest holds too');
+  assert.equal(hr, rec0.digest_rounded_1e6, 'spawn model changed; if intended delete tests/fx3d-golden.json'); assert.equal(fx.store.n, rec0.events);
+  // DEC-SMOKE-BANK-1: the default spawn model now gives a gun discharge's smoke in two parts (the puff and the bank share), so digest_rounded_1e6 was re-recorded ON PURPOSE; the model before it is the scenario choice smokeBank = 'off', held by its own digest, and by the exact digest on the old grid
+  const off = shotSet(mkFx({ choices: { smokeBank: 'off' } })), hoff = sha(Float64Array.from(off.store.a.slice(0, off.store.n * STRIDE), v => Math.round(v * 1e6) / 1e6)); assert.equal(hoff, rec0.digest_rounded_1e6_smokebank_off, 'the model with the banks off is the model of before DEC-SMOKE-BANK-1');
+  if (!terrain.meta.extension) assert.equal(sha(off.store.a.slice(0, off.store.n * STRIDE)), rec0.digest, 'on the old grid the exact digest of the bank-off model holds too');
 });
 
 // ------------------------------------------------------------------------------------------------------------------------------------ wind advection
@@ -343,7 +346,7 @@ test('battle fog: a sustained cannonade hides the far end of a sight line (tens 
   for (let k = 0; k < 40; k++) for (let g = 0; g < 6; g++) { const ts = t - 600 + k * 15 + g * 2.5; fx.update(ts, cam); fx.onFire('B' + g, g, ts, 'napoleon_12pdr_m1857', [g * 18 - 45, gy + 1.5, 10], [0, 0, 1], { proj: 'solid' }); }   // six guns, 4 rounds a minute each, 10 minutes, nearly windless (Jul 3)
   fx.update(t, cam); const vis = fx.visibility([0, gy + 1.6, -40], [0, 0, 1], 600), visBack = fx.visibility([0, gy + 1.6, -40], [0, 0, -1], 600);
   assert.ok(vis < 300, 'sight line through the battery is obscured: ' + vis + ' m'); assert.ok(visBack > vis, 'the air behind the guns is clearer: ' + visBack);
-  const fm = fx.fogMap(-400, -400, 800), live = fx.massAt(t, new Set([T.GUN, T.RING])); near(fm.mass / live, 1, 0.05, 'fog map keeps the mass of the guns in its box'); assert.ok(Math.max(...fm.od) > 0.5); assert.ok(fm.splats > 0 && fm.sz.some(v => v > 0));
+  fx.flush(); const fm = fx.fogMap(-400, -400, 800), live = fx.massAt(t, new Set([T.GUN, T.RING, T.FOG]));   // DEC-SMOKE-BANK-1: the guns' smoke is the puffs plus the bank deposits (type FOG) near(fm.mass / live, 1, 0.05, 'fog map keeps the mass of the guns in its box'); assert.ok(Math.max(...fm.od) > 0.5); assert.ok(fm.splats > 0 && fm.sz.some(v => v > 0));
   process.stdout.write(`# battle fog diagnostic: visibility through a 6-gun battery after 10 min = ${vis.toFixed(0)} m, behind it ${visBack.toFixed(0)} m (model output, not a validation: T2-122 is plausible-procedural)
 `);
 });

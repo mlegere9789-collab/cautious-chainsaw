@@ -43,7 +43,7 @@ export function airFor(P, env) {
   const calm = 1 - clamp(ws / S.dissipation_tau_s.ref_wind_ms, 0, 1);
   return {
     K: S.diffusion.K_h_m2s, beta: S.diffusion.beta_h_m2s3, vr: lerp(S.diffusion.vertical_ratio_open, S.diffusion.vertical_ratio_damp, damp),
-    tauDis: lerp(S.dissipation_tau_s.breeze, S.dissipation_tau_s.calm, calm), buoy: lerp(S.buoyancy_scale.dry, S.buoyancy_scale.damp, damp),
+    tauDis: lerp(S.dissipation_tau_s.breeze, S.dissipation_tau_s.calm, calm), buoy: lerp(S.buoyancy_scale.dry, S.buoyancy_scale.damp, damp), calm,
   };
 }
 
@@ -56,7 +56,8 @@ function smokeLife(P, mass0, sigma0, K, beta, tauDis, kappa = P.smoke.kappa_m2_p
 }
 
 export class Emitter {
-  constructor(data, sink, { seed = FX_SEED, choices = {} } = {}) { this.d = data; this.P = data.params; this.choices = choices; this.sink = sink; this.seed = seed; this.stats = { shots: 0, misfires: 0, unknownWeapon: 0, rejectedBursts: 0, orphanBursts: 0, byType: {} }; this.causes = new Map(); }
+  // bank: optional (info) => void; when given, a gun discharge hands params.smoke_bank.bank_share of its smoke mass to it (smoke banks of a sustained cannonade, DEC-SMOKE-BANK-1) and draws the rest as its own puff
+  constructor(data, sink, { seed = FX_SEED, choices = {}, bank = null } = {}) { this.d = data; this.P = data.params; this.choices = choices; this.sink = sink; this.seed = seed; this.bank = bank; this.stats = { shots: 0, misfires: 0, unknownWeapon: 0, rejectedBursts: 0, orphanBursts: 0, bankShots: 0, byType: {} }; this.causes = new Map(); }
   _push(r) { this.sink(r); const n = r[F.TYPE]; this.stats.byType[n] = (this.stats.byType[n] || 0) + 1; }
   shotSeed(unitId, figureIdx, t, wid) { return (strHash(String(unitId)) ^ Math.imul(figureIdx + 1, 0x9e3779b1) ^ Math.imul(Math.floor(t * 100) + 1, 0x85ebca6b) ^ Math.imul(wid + 1, 0xc2b2ae35) ^ this.seed) >>> 0; }
 
@@ -66,8 +67,9 @@ export class Emitter {
     const cls = P.classes[w.class], gun = isGunClass(w.class); const proj0 = ROUND_TO_PROJ[extra.round] || projCode(extra.proj) || (gun ? 'solid' : 'ball'); let proj = PROJ_ALIAS[proj0] || proj0;
     const seed = this.shotSeed(unitId, figureIdx, t, strHash(rw.id) & 0xffff), u = k => u01(seed, k, 0, 5), air = airFor(P, env);
     const cause = extra.shotId != null ? extra.shotId >>> 0 : seed; this.stats.shots++; this.causes.set(cause, t); if (this.causes.size > 8192) this.causes.delete(this.causes.keys().next().value);
-    const ck = chargeKg(w, proj), m = P.smoke.yield_frac * ck, [dx, dy, dz] = dir, L = Math.hypot(dx, dy, dz) || 1, ux = dx / L, uy = dy / L, uz = dz / L;
+    const ck = chargeKg(w, proj), mTot = P.smoke.yield_frac * ck, [dx, dy, dz] = dir, L = Math.hypot(dx, dy, dz) || 1, ux = dx / L, uy = dy / L, uz = dz / L;
     const misfire = !!extra.misfire; if (misfire) this.stats.misfires++;
+    const mb = this.bank && gun && !misfire && mode !== 'fog' && P.smoke_bank ? mTot * P.smoke_bank.bank_share : 0, m = mTot - mb;   // the puff keeps m; the bank gets mb; together charge * yield
     const lead = (cls.flash.cap_flash_lead_ms[0] + (cls.flash.cap_flash_lead_ms[1] - cls.flash.cap_flash_lead_ms[0]) * u(1)) / 1000;
     const tm = t + lead;                                                    // charge ignition follows the cap by `lead`; the cap flash is at t, so nothing precedes the cause
     const mx = pos[0] + ux * 0.4, my = pos[1] + uy * 0.4, mz = pos[2] + uz * 0.4;
@@ -100,6 +102,7 @@ export class Emitter {
       out.push(rec({ X: fx, Y: ground, Z: fz, T0: ta, TYPE: T.CANISTER, SEED: seed, MASS: 0.03 * (1 - 0.7 * wet) * (proj0 === 'double_canister' ? 2 : 1), SIG: 3 + P.projectile.canister_sigma_per_halfwidth * canisterHalfWidth(P, rr, this.choices), VX: ux * 4, VY: 1.5, VZ: uz * 4, TAUD: 0.6, VB: 0.4, TAUB: 1.5, TAUDIS: P.dust.dissipation_tau_s, K: P.smoke.diffusion.K_h_m2s, BETA: P.smoke.diffusion.beta_h_m2s3, VR: 0.4, G: ground, LIFE: 25, A1: rr, A2: this.choices.canisterSpread === 'wide' ? Math.atan(P.projectile.canister_spread_frac_alt / 2) * 180 / Math.PI : P.projectile.canister_cone_deg, CAUSE: cause }));
     }
     for (const r of out) this._push(r);
+    if (mb > 0) { this.stats.bankShots++; this.bank({ tm, pos: [mx, my, mz], mass: mb, sigma0: s0, ground, seed, calm: air.calm, vr: air.vr, unitId }); }
     return out;
   }
 

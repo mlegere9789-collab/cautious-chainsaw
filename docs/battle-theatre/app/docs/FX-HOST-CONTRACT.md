@@ -30,7 +30,7 @@ fxHost.dispose();
 
 `update(frame)`: `frame.tMin` (minutes, the theatre's `state.t`) **or** `frame.tSec`; `frame.cam` = the prototype `Camera` (fields `x y z fov near far`, `fwd`, `right()`, `up()`, the same object you pass to `host.frame`); optional `frame.choices`, `aspect`, `heightPx`. It returns (or `null` after a failed draw):
 
-`{ t, driveState ('live' | 'replayed' | 'suspended' | 'no-anim'), weather, statement, effects: {text, tier, nEvents, nSprites, liveEvents, pending, uncertainFires, fires}, temp, wind, replayWindow, stats, log }`.
+`{ t, driveState ('live' | 'replayed' | 'suspended' | 'no-anim'), weather, statement, effects: {text, tier, bank ({on, tier, gap, text, deposits, massKg}: the smoke banks of sustained fire, a reconstruction, gap FX-G17), nEvents, nSprites, liveEvents, pending, uncertainFires, fires}, temp, wind, replayWindow, stats, log }`.
 
 * `info.effects.text` is the sentence for the effects panel ("Smoke, flash and dust effects are drawn at N percent of full density ... Soldiers are not reduced"). `info.effects.uncertainFires` = ids of fires drawn at half intensity, to be shown as "time uncertain".
 * `info.statement` is the weather sentence (which parts are inferred / plausible-procedural and which gaps are open); `info.weather.marks[]` is the per-field tier list `{field, tier, basis, gap}` for the tier overlay; `info.weather.gaps[]` the open gap ids (EG-W3D-G01..G08).

@@ -148,7 +148,7 @@ export class FxHost {
     const state = this._drive(tSec), W = this.weather.at(tSec, this._W || (this._W = {}));
     const camFx = cam ? { pos: [cam.x, cam.y, cam.z], fwd: cam.fwd, fovY: cam.fov, aspect: frame.aspect || (this._R ? this._R.W / this._R.H : 1.78), heightPx: frame.heightPx || (this._R ? this._R.H : 1080) } : null;
     const fr = this.fx.update(tSec, camFx); fr.kappa = this.kappa; this.cur = { W, fr, cam }; this.statsOut.frames++;
-    return { t: tSec, driveState: state, weather: W, statement: weatherStatement(W), effects: { text: fr.budget.text, tier: fr.budget.tier, nEvents: fr.nEvents, nSprites: fr.nSprites, liveEvents: fr.liveEvents, pending: fr.pending, uncertainFires: fr.uncertainFires, fires: fr.fires },
+    return { t: tSec, driveState: state, weather: W, statement: weatherStatement(W), effects: { text: fr.budget.text, tier: fr.budget.tier, bank: fr.bank || null, nEvents: fr.nEvents, nSprites: fr.nSprites, liveEvents: fr.liveEvents, pending: fr.pending, uncertainFires: fr.uncertainFires, fires: fr.fires },
       temp: W.temp, wind: W.wind, replayWindow: this.fx.replayWindow(), stats: { ...this.statsOut, gl: this.gl ? { ...this.gl.stats } : null, gpu: this.gpu ? { ...this.gpu.stats } : null, fx: this.fx.stats() }, log: this.log };
   }
   // what is being drawn right now, for the shell's ribbon and About text: { api: 'webgpu' | 'webgl2' | 'none', weather, effects (true = this layer draws them, false = the prototype's own sky and particles do, or nothing), stopped, failed, log }
