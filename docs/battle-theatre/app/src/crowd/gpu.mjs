@@ -2,7 +2,7 @@
 import { common } from '../../../render/prototype/src/shaders.mjs';
 import { wgsl } from './shaders-wgsl.mjs';
 import { VERTEX_STRIDE } from './meshes.mjs';
-import { farClothVertices } from './far-cloth.mjs';
+import { farClothVertices, instRows } from './far-cloth.mjs';
 
 export class CrowdGPU {
   constructor(host, crowd) { this.host = host; this.R = host.R; this.d = host.R.dev; this.crowd = crowd; this.dead = false; this.mem = 0; this.meshVer = -1; this.stats = { draws: 0, tris: 0, instances: 0 }; this.instCap = 0; this.bufs = []; this.texs = []; }
@@ -12,6 +12,7 @@ export class CrowdGPU {
     const tex = (name, w, h, layers, format, data, bpp, rowBytes) => { const t = d.createTexture({ label: 'crowd.' + name, size: [w, h, layers], format, usage: TU.TEXTURE_BINDING | TU.COPY_DST }); this.texs.push(t); if (data) d.queue.writeTexture({ texture: t }, data, { bytesPerRow: rowBytes ?? w * bpp, rowsPerImage: h }, [w, h, layers]); this.track('textures', name, w * h * layers * bpp); return t; };
     const nI = S.count, rowsI = Math.ceil(nI / 4096), nV = S.nVariants, rowsV = Math.ceil(nV / 4096), rowsP = Math.ceil(nV * S.nslot / 4096), pad = (a, rows, C, per) => { const o = new C(4096 * rows * per); o.set(a); return o; };
     this.setPalette = a => { const rows = Math.ceil(nV * S.nslot / 4096), o = new Uint8Array(4096 * rows * 4); o.set(a); d.queue.writeTexture({ texture: this.tex.varPal }, o, { bytesPerRow: 4096 * 4, rowsPerImage: rows }, [4096, rows, 1]); };      // round 12: the film view's palette table
+    this.updateInst = ranges => { for (const [r0, r1, tmp] of instRows(S.inst, ranges)) d.queue.writeTexture({ texture: this.tex.inst, origin: [0, r0, 0] }, tmp, { bytesPerRow: 4096 * 16, rowsPerImage: r1 - r0 }, [4096, r1 - r0, 1]); };      // dress by scene day (data.mjs dress.apply): the rows of the instance table that changed
     this.tex = {
       inst: tex('inst', 4096, rowsI, 1, 'rgba32uint', pad(S.inst, rowsI, Uint32Array, 4), 16), varInfo: tex('varInfo', 4096, rowsV, 1, 'rgba16uint', pad(S.varInfo, rowsV, Uint16Array, 4), 8),
       varPal: tex('varPal', 4096, rowsP, 1, 'rgba8unorm-srgb', pad(S.varPal, rowsP, Uint8Array, 4), 4), pal: tex('pal', S.palW, S.palH, 1, 'rgba32float', S.pal, 16),

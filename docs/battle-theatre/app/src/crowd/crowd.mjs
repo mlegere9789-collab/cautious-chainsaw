@@ -24,6 +24,8 @@ import { FigureList, LOD_BASE, LOD0_BUDGET, lodOptions, lodRadii, selectFigures,
 
 export { LOD_BASE, LOD0_BUDGET };                         // metres at 1080p, 60 degrees (figures3d handover.json); men at LOD0 at once (WebGL2 triangle-budget rule)
 const REC = 12;                                           // words per instance record (48 bytes)
+import { parts } from '../clock.mjs';
+const isoDate = tMin => { const p = parts(tMin); return `1863-${String(p.month).padStart(2, '0')}-${String(p.dom).padStart(2, '0')}`; };
 const tick = () => new Promise(r => setTimeout(r, 0));
 
 export class Crowd {
@@ -78,11 +80,17 @@ export class Crowd {
   shadow(p, c) { if (!this.dead && this.be) this.be.shadow(p, c); }
 
   // ---------------------------------------------------------------------------------------------------- per frame
+  // dress by scene day (data.mjs dress.apply): when the scene clock passes into another calendar day the figures whose kit items change on that day are re-dressed from the manifest of the day (the rows of the instance table are rewritten in place and uploaded; one record per figure as before)
+  _dress(tMin) {
+    const D = this.D, dr = D && D.dress; if (!dr || !dr.units.length || !this.be) return; const date = isoDate(tMin); if (date === this.dressDate) return;
+    this.dressDate = date; const ranges = dr.apply(date); this.stats.dressDate = date; if (ranges.length && this.be.updateInst) this.be.updateInst(ranges);
+  }
   radii() { const R = this.host.R; return lodRadii(R.H || 1080, this.cam.fov, this.settings); }
   _frustum(cam, aspect) { const a = this.pl, f = cam.fwd; lookAt([cam.x, cam.y, cam.z], [cam.x + f[0], cam.y + f[1], cam.z + f[2]], [0, 1, 0], a.view); perspective(cam.fov, aspect, cam.near, cam.far, a.proj); mul(a.proj, a.view, a.vp); frustumPlanes(a.vp, a.planes); return a.planes; }
   // select the figures near the camera, evaluate their animation, build the instance records and the draw list for both backends
   prepare(cam, animT) {
     if (this.dead || !this.be) return; this.cam = cam; const st = this.stage, w = this.world, T = this.T, R = this.host.R, t0 = performance.now(), tSec = (st.tNow ?? 0) * 60, L = this.fl;
+    this._dress(st.tNow ?? 0);
     const rad = this.lastR = this.radii(), planes = this._frustum(cam, R.W / R.H);
     // which figures are listed, at which levels and with which dither ranges: a pure function of (time, camera, settings) (lod.mjs); a figure inside a cross-fade is listed at two levels
     const n = selectFigures(L, { world: w, T, present: st.present, cam, planes, rad, animT, opt: this.lod, nUnits: this.nUnits }), ls = L.stats;
