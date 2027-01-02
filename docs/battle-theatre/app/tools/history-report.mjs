@@ -56,7 +56,7 @@ function contract13(L, raw, rep) {
       pools: L.lossPools, clauses: cl.length, clause_units: new Set(cl.flatMap(c => c.units)).size, verdicts, fate_model: fm, per_unit: cas },
     guns: { batteries_in_roster: batteries.length, stated_in_kit: (L.gunData && L.gunData.kit_counts ? L.gunData.kit_counts.with_stated_guns : 0), matched: g.matched.length, combined: g.combined.length, unmatched: g.unmatched.length, batteries_with_stated_count: stated.length, drawn_batteries: drawn.filter(u => u.arm === 'artillery').length, batteries_with_guns_drawn: gunsDrawn.length, guns_drawn: gunsDrawn.reduce((a, u) => a + u.guns.count, 0),
       drawn_battery_ids: drawn.filter(u => u.arm === 'artillery').map(u => u.id), combined_list: g.combined.map(c => ({ kit: c.kit, history: c.history })), unmatched_list: g.unmatched.map(c => c.kit) },
-    figures: { drawn_units: drawn.length, figures: drawn.reduce((a, u) => a + u.strength.drawn, 0), by_how: how, crosswalk_counts: raw.kitCrosswalk ? raw.kitCrosswalk.counts : null, validation: fv ? { figures: fv.totals.figures, fail: fv.totals.fail, flag: fv.totals.flag, flag_codes: fv.totals.flag_codes, units: fv.totals.units, export_digest: fv.export_digest } : null },
+    figures: { drawn_units: drawn.length, figures: drawn.reduce((a, u) => a + u.strength.drawn, 0), by_how: how, crosswalk_counts: raw.kitCrosswalk ? raw.kitCrosswalk.counts : null, validation: fv ? { figures: fv.totals.figures, epilogue_figures: fv.totals.epilogue_figures || 0, fail: fv.totals.fail, flag: fv.totals.flag, flag_codes: fv.totals.flag_codes, units: fv.totals.units, export_digest: fv.export_digest } : null },
     formations,
   };
 }

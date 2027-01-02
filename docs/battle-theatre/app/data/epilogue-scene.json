@@ -1366,7 +1366,7 @@
     "id": "G-WOUNDED-YORK",
     "label": "Wounded soldiers of the Army of the Potomac from the York Hospital",
     "kind": "wounded",
-    "dress_class": "dc-soldier",
+    "dress_class": "dc-wounded",
     "count": {
      "min": 50,
      "max": 50
@@ -1628,7 +1628,8 @@
    "gap": "EG-0994",
    "note": "no held text describes what the crowd wore (F-12)",
    "marker": "RECONSTRUCTED, not documented",
-   "palette": null
+   "palette": null,
+   "kit_unit": "EPI.CIV.MAN"
   },
   {
    "id": "dc-civ-woman",
@@ -1643,7 +1644,8 @@
    "gap": "EG-0994",
    "note": "no held text (F-12)",
    "marker": "RECONSTRUCTED, not documented",
-   "palette": null
+   "palette": null,
+   "kit_unit": "EPI.CIV.WOMAN"
   },
   {
    "id": "dc-widow",
@@ -1657,7 +1659,8 @@
    "gap": "EG-0994",
    "note": "the plan names widows (lead); no held text describes their dress (F-12)",
    "marker": "RECONSTRUCTED, not documented",
-   "palette": null
+   "palette": null,
+   "kit_unit": "EPI.CIV.WIDOW"
   },
   {
    "id": "dc-boy",
@@ -1671,7 +1674,8 @@
    "gap": "EG-0994",
    "note": "no held text (F-12)",
    "marker": "RECONSTRUCTED, not documented",
-   "palette": null
+   "palette": null,
+   "kit_unit": "EPI.CIV.BOY"
   },
   {
    "id": "dc-soldier",
@@ -1687,7 +1691,26 @@
    "gap": "EG-0953",
    "note": "the kit has no November dress record for the escort units (EG-0953)",
    "marker": "RECONSTRUCTED, not documented",
-   "palette": null
+   "palette": null,
+   "kit_unit": "EPI.SOLDIER"
+  },
+  {
+   "id": "dc-wounded",
+   "label": "Wounded soldier of the York Hospital delegation",
+   "garments": [
+    "dark blue coat",
+    "forage cap",
+    "a crutch or an arm in a sling"
+   ],
+   "tier": "plausible-procedural",
+   "sources": [
+    "EV-17"
+   ],
+   "gap": "EG-0953",
+   "note": "the delegation and its count are documented (EV-17); its dress and aids are not (EG-0953)",
+   "marker": "RECONSTRUCTED, not documented",
+   "palette": null,
+   "kit_unit": "EPI.WOUNDED"
   },
   {
    "id": "dc-marshal",
@@ -1706,7 +1729,8 @@
    "gap": null,
    "note": "the PRESCRIBED dress of the marshals (circular of 10 November); whether each marshal wore it is not stated",
    "marker": "the PRESCRIBED dress of the marshals (circular of 10 November); whether each marshal wore it is not stated",
-   "palette": null
+   "palette": null,
+   "kit_unit": "EPI.MARSHAL"
   },
   {
    "id": "dc-generic-civilian",
@@ -1721,7 +1745,8 @@
    "gap": "EG-0996",
    "note": "used for Lincoln: his clothing is NOT ESTABLISHED in any held source (F-02); the commonly cited costume is not used until two sources are read",
    "marker": "RECONSTRUCTED, not documented",
-   "palette": null
+   "palette": null,
+   "kit_unit": "EPI.CIV.GENERIC"
   }
  ],
  "actors": [

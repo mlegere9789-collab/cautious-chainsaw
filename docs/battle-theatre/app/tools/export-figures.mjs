@@ -6,7 +6,28 @@ import { loadRawFromDisk, terrainMeta } from './history-report.mjs';
 import { createRealHistory } from '../src/history/real.mjs';
 import { canon } from '../../sim/cache.mjs';
 import { fmtShort, parts } from '../src/clock.mjs';
+import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import { Kit, manifestFor } from '../src/history/manifest.mjs';
+import { composition, DAY } from '../src/epilogue-scene.mjs';
 const sha = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 24);
+// R22 phase B (DEC-R22-EPILOGUE-KIT-1): the people the epilogue scene draws (app/data/epilogue-scene.json), one record per kit unit, dated 1863-11-19. The scene draws one figure to a person, so the figure count of a kit unit is
+// the most persons of its dress class at the largest drawable crowd figure (the manifests are made per index 0..n-1 and a smaller crowd draws the first indices of its unit); the five platform figures
+// are the generic civilian class. Their manifests are those of the kit (kit/epilogue_kit.json) on the day, made with the same generator and seed as the battle's. A unit the scene names and does not draw (no count) has no record.
+const BT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..'), J = (...f) => JSON.parse(fs.readFileSync(path.join(BT, ...f), 'utf8'));
+export function epilogueUnits() {
+  const S = J('app', 'data', 'epilogue-scene.json'), ek = J('kit', 'epilogue_kit.json');
+  const kit = new Kit({ specs: J('kit', 'kit_specs.json'), weapons: J('kit', 'weapons.json'), artillery: J('kit', 'artillery_batteries.json'), cavalry: J('kit', 'cavalry_units.json'), epilogue: ek });
+  const kitOf = Object.fromEntries(S.dress_classes.map(d => [d.id, d.kit_unit])), opts = S.scenarios.crowd.options.filter(o => o.drawable !== false).map(o => o.value);
+  const byN = {}, most = {};
+  for (const N of opts) { const c = {}; for (const r of composition(S, N)) if (r.count > 0) c[kitOf[r.dress_class]] = (c[kitOf[r.dress_class]] || 0) + r.count; for (const a of S.actors) c[kitOf[a.dress_class]] = (c[kitOf[a.dress_class]] || 0) + 1; byN[N] = c; for (const [k, v] of Object.entries(c)) most[k] = Math.max(most[k] || 0, v); }
+  const e = DAY + S.crowd_window.from_min, date = '1863-11-19', out = [];
+  for (const ku of Object.keys(most).sort()) {
+    const n = most[ku], ent = kit.units[ku], chain = []; for (let k = 0; k < n; k++) chain.push(sha(canon(manifestFor(kit, { soldierId: `${ku}:${String(k).padStart(4, '0')}`, unitId: ku, seed: 1863, date, rank: 'private', role: 'rifleman' }))));
+    out.push({ id: ku, bearers: {}, staff: {}, name: ent.name, side: ent.army, arm: 'epilogue', figures: n, kit_unit: ku, how: 'dress class of the epilogue scene (kit/epilogue_kit.json)', default: false, date, earliest_min: e, earliest: fmtShort(e),
+      earliest_iso: new Date(Date.UTC(1863, 5, 1) + Math.round(e) * 60000).toISOString().slice(0, 16), disputed: false, variants: null, digest: sha(chain.join('')), epilogue: true, figures_by_crowd_option: Object.fromEntries(opts.map(N => [N, byN[N][ku] || 0])) });
+  }
+  return out;
+}
 export function exportFigures() {
   const L = createRealHistory({ raw: loadRawFromDisk(), T: terrainMeta(), helpers: { civilDawn: m => m + 4 * 60 + 3 } }), F = L.figures;
   if (!F) throw new Error('the layer has no figures (kit data missing)');
@@ -20,6 +41,7 @@ export function exportFigures() {
     else { for (let k = 0; k < n; k++) chain.push(sha(canon(L.figureManifest(u.id, k, e)))); rec.digest = sha(chain.join('')); }
     units.push(rec);
   }
+  units.push(...epilogueUnits());
   const doc = { seed: 1863, soldier_id: '<history unit id>:<index, 4 digits>', rank: 'private', role: 'rifleman', role_note: 'every figure is a rifleman except the figures named in a unit\'s bearers (index -> role, round 11: the colour guard)', units };
   doc.export_digest = sha(units.map(u => `${u.id}|${u.figures}|${u.kit_unit}|${u.date}|${u.digest}|${JSON.stringify(u.bearers)}|${JSON.stringify(u.staff)}|${JSON.stringify(u.variant_digests || null)}`).join('\n'));
   return doc;

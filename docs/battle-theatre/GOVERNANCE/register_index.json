@@ -30892,5 +30892,28 @@
   "owner_q": "none to keep working; the owner may supply the sources named, or decide the defaults (Law cl. 6)",
   "status": "open",
   "proposed_file": "register/proposed/r22-2027/r22-2027-eg-05.md"
+ },
+ {
+  "id": "EG-0999",
+  "proposed_id": "r22-2027b-eg-01",
+  "title": "Epilogue kit: the dress of the people of 19 November 1863 is a reconstruction; 18 November presence of the soldier, wounded and marshal units; windows of the items (evidence missing)",
+  "rows": [],
+  "rids": [
+   "R22",
+   "R14"
+  ],
+  "cat": "evidence missing",
+  "desc": "The epilogue kit (kit/epilogue_kit.json, eight units, 27 items, tools/bt/build_epilogue_kit.py) dresses the crowd, the widows, the boys, Lincoln's stand-in, the marshals, the soldiers and the wounded of the scene. (1) No held text says what any person of the crowd wore (F-12): the civilian garments are dated only by advertisements of Gettysburg shops in the Compiler of 16 November and the Sentinel of 17 November 1863 (a class on sale on that date: EPK-01 to EPK-12, OCR text layers, page not marked, page image not read), never by a statement that a person wore them. (2) Widows' black, the veil, the boys' trousers and the aids of the wounded (crutch, sling) have no source: plausible-procedural, their window is the two scene days. (3) The marshals' dress is the PRESCRIBED dress of the circular of 10 November (EPK-13 to EPK-16): whether each marshal wore it is not stated. (4) The presence of the soldier, wounded and marshal units on 18 November is not stated in any held text (the civilians: EPK-17, EPK-18); the unit records list 18 November as a reconstruction so that the dress table is valid on both scene days of the gate Q03.2. (5) The arms of the soldiers are not assigned (the Sentinel speaks of bayonets, EPK-20, and names no pattern). (6) The existing catalogue items of the army are reused for the soldiers and the wounded; their wear in November 1863 is not documented. (7) The browser does not load kit/epilogue_kit.json: the scene draws by class and not by manifest yet.",
+  "why": "No dated fashion plate, museum catalogue, photograph or diary entry of the crowd's dress is held; the text layers of the 1863 newspapers carry no page numbers and garble words; a page image is not held.",
+  "searched": "evidence.json F-11 and F-12 of the R22 ledger; the four 1863 issues (Sentinel 17 and 24 November, Compiler 16 and 23 November) for garments, gloves, bonnets, shawls, mourning, crape, boys' wear; Bartlett 1874, Everett 1864, the 1865 Indiana volume and NPS Handbook 9 for dress words (no hit other than the marshals' circular).",
+  "subst": "Period-correct classes built from what the shops advertised, marked inferred where an advertisement dates the class and plausible-procedural where nothing does; every manifest carries the tier of each field; the class of each group is named in the product.",
+  "recon": "Every item carries valid_from, valid_to, validity_tier and validity_basis; an item without a source has the scene days as its window and says so; a quotation that is a line of an OCR text layer is marked noisy.",
+  "tier": "plausible-procedural",
+  "competing": "-",
+  "marking": "Every unit record and field says RECONSTRUCTED, not documented where it is; the manifests carry the tier map; the card of a class in the panel shows its kit unit.",
+  "impact": "The dress of every person of the epilogue crowd and platform.",
+  "owner_q": "none to keep working; the owner may supply the sources named, or decide the defaults (Law cl. 6)",
+  "status": "open",
+  "proposed_file": "register/proposed/r22-2027b/r22-2027b-eg-01.md"
  }
 ]

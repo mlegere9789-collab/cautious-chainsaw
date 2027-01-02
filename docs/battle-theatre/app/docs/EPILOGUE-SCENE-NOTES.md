@@ -13,6 +13,8 @@ What is drawn, what it stands on, and what is open. The record of the run is `GO
 | `app/src/ext/epilogue/swirl.mjs` | the swirl, labelled as a device. |
 | `app/tests/epilogue-scene.test.mjs` | unit tests and 34 mutation cases. |
 | `app/tests/epilogue-scene-browser.mjs` | browser harness on software GL; writes pictures. |
+| `kit/epilogue_kit.json` | phase B: the kit units and items that dress the people of the scene (`kit_unit` on each dress class), built by `tools/bt/build_epilogue_kit.py`; see `kit/KIT-NOTES.md` section 10. |
+| `app/tests/epilogue-kit.test.mjs` | the JS port, the scene's `kit_unit` links and the export of the epilogue units. |
 
 ## Rules the scene keeps
 - **No default.** Twelve sets of sources that conflict (`scenarios`); every option has `default: false`. Until the viewer chooses, the picture uses the set's `display_start` (the option with a non-lead source that the plan row lists first) and the note and the panel say "display start, not a chosen default". The conflicts are also in `GOVERNANCE/conflicts/epilogue-scenarios.json` (EC-01 to EC-12), beside the 47 of `conflict_register.json`.
@@ -24,3 +26,6 @@ What is drawn, what it stands on, and what is open. The record of the run is `GO
 
 ## Open (each with its register entry)
 WebGPU drawing of the scene; weather scenarios are shown but do not drive the sky; intelligibility at the front row is not computed; photographs not held (photo-match not run); page-image read of the 1863 newspapers; layout of the plots (S-082) not drawn; the crowd casts no shadows (shadow pass over tens of thousands of figures not drawn); frame time on a real GPU not measured (the harness is software GL).
+
+## Kit (phase B)
+Every dress class names a kit unit (`kit_unit`); `app/tools/export-figures.mjs` emits one record per kit unit the scene draws (dated 1863-11-19, first drawn minute 09:00, figures = the most persons of the class at the largest crowd figure, plus the five platform figures for the generic civilian class), so that the gate Q03.2 for 18 and 19 November has a domain and `tools/bt/check_figures.py` validates every manifest. The marshals have a kit unit and no count in any held source: not drawn, no export record. The scene's `dc-marshal` card says `documented` (phase A: a prescription quoted from the 1863 Sentinel); the kit unit says `inferred` (OCR text layer, page image not read): the kit's tier is the stricter and the difference is open (the card is phase A's file).

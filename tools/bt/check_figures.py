@@ -70,7 +70,7 @@ def main(argv):
     GG.add_defaults(kit)
     seed = exp['seed']
     kp = KP.make_presence_fn()
-    problems, units_out, tot, flag_codes = [], {}, {'figures': 0, 'fail': 0, 'flag': 0}, {}
+    problems, units_out, tot, flag_codes = [], {}, {'figures': 0, 'fail': 0, 'flag': 0, 'epilogue_units': 0, 'epilogue_figures': 0}, {}
     for u in exp['units']:
         hid, ku, date, n = u['id'], u['kit_unit'], u['date'], u['figures']
 
@@ -125,6 +125,9 @@ def main(argv):
             rec['kit_presence_agrees'] = None
         units_out[hid] = rec
         tot['figures'] += n * len(variants)
+        if u.get('epilogue'):      # R22 phase B: the people of the epilogue scene (kit/epilogue_kit.json) are counted in the total and named apart, so that the battle's own figures stay readable
+            tot['epilogue_units'] += 1
+            tot['epilogue_figures'] += n * len(variants)
         tot['fail'] += rec['fail']
         tot['flag'] += rec['flag']
     doc = {'_doc': 'The B.6.12 validator run over every figure the shell draws. export_digest ties it to the shell figures (a changed unit, figure count, kit unit or manifest changes the digest and the test fails until this is re-run).',
