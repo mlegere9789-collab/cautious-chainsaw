@@ -30,7 +30,7 @@ Useful additions to the address:
 |---|---|
 | `#theatre` | opens straight into the theatre |
 | `?api=webgl2` | the WebGL2 renderer. **This is the default**: it is the only one that draws the weather and effects (see section 8), so the page opens on it without this addition |
-| `?api=webgpu` | asks for the WebGPU renderer instead. The weather and effects are not drawn there and the picture has not been seen (section 8); the ribbon at the top says so on a window wider than about 1,700 pixels (on a narrower one that warning is in the hidden part of the ribbon; the About panel says it on any width) |
+| `?api=webgpu` | asks for the WebGPU renderer instead. The weather and effects are not drawn there and the picture has not been seen (section 8); a notice in its own box under the top bar says so at every window width (top of the picture on a wide window, just above the time bar on a narrow one); the About panel says it too |
 | `?api=auto` | WebGPU first, WebGL2 if WebGPU is not available |
 | `?audioLabel=pdf` or `?audioLabel=panel-only` | previews either sound-marking option; the default is `pdf`, the badge on the sound (section 6) |
 | `?structures=off` | leaves the reconstructed structures out for this visit (the Views drawer then says so) |
@@ -219,7 +219,7 @@ Please read this section. The build is a staging copy for your test, and it has 
 
 **Nothing has been timed or seen on a real graphics card.** Everything was run in software rendering or in code tests. There is no real-GPU frame timing. The performance targets (smooth frames with every figure drawn at 1080p and 4K, phone budgets) are modelled on paper and unmeasured. Your first run on your own machine is the first real measurement.
 
-**WebGPU has not been seen, so the page opens on WebGL2.** The weather and effects layers (sky, clouds, stars, mist, wet ground, smoke, flashes, dust, fires) are drawn only on WebGL2; on WebGPU their state is computed but nothing is drawn, and in the software test the WebGPU picture could not be captured, so nobody has looked at it. By a delegated decision (DD-27, reversible) the page therefore uses WebGL2 unless the address says `?api=webgpu` (or `?api=auto`). The About panel and, on WebGPU and on a window wider than about 1,700 pixels, the ribbon at the top say which renderer is running and that the weather and effects are not drawn on WebGPU.
+**WebGPU has not been seen, so the page opens on WebGL2.** The weather and effects layers (sky, clouds, stars, mist, wet ground, smoke, flashes, dust, fires) are drawn only on WebGL2; on WebGPU their state is computed but nothing is drawn, and in the software test the WebGPU picture could not be captured, so nobody has looked at it. By a delegated decision (DD-27, reversible) the page therefore uses WebGL2 unless the address says `?api=webgpu` (or `?api=auto`). The About panel and, on WebGPU, a notice in its own box (always shown, at every window width, not part of the ribbon that shortens on narrower windows) say which renderer is running and that the weather and effects are not drawn on WebGPU.
 
 **The modded ACW meshes are not used.** Every soldier, officer, flag, gun and horse is a procedural figure. The mod's meshes carry base-game parts or have no ownership record, so none could be cleared. Only 24 texture sheets (Confederate shell-jacket colours) are cleared and held as lead swatches; the viewer does not use them by default. The rights rest on the mod author's verbal permission, with no written text on file. Pending: a short written statement from the author of which files are his own work.
 
@@ -305,7 +305,7 @@ Tick each line. If a result differs, note the line number, the date and time sho
 - [ ] Go to a night hour. *Expected: stars and a moon disc; the picture is dim but never black.*
 - [ ] Settings: lower **Night floor** to its minimum. *Expected: darker, still not black.*
 - [ ] Go to 4 July afternoon. *Expected: a rain or storm chip and rain streaks unless Reduce motion is on. (The timing of the 4 July rain is itself one of the conflicts in Sources, so the choice there moves it.)*
-- [ ] Open the same time on the `?api=webgpu` address. *Expected, as stated in section 8: no weather or effects drawn, and the ribbon says so on a window wider than about 1,700 pixels (the About panel says it on any width).*
+- [ ] Open the same time on the `?api=webgpu` address. *Expected, as stated in section 8: no weather or effects drawn, and a notice in its own box says so at every window width (the About panel says it too).*
 
 **Sound**
 

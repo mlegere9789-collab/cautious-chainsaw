@@ -148,9 +148,9 @@ export function validateEvents(events, unitIds, presence) {
     if (e.type === 'activity' && !(e.activity in ACTIVITIES)) err.push(`${at}: unknown activity ${e.activity}`);
     // contract 1.3: a change of formation names a formation and may name its length in seconds (the stage blends the figures from the one layout to the other, never a snap)
     if (e.type === 'formation') { if (!FORMATIONS.includes(e.formation)) err.push(`${at}: formation ${e.formation}`); if (e.duration_s != null && !(isNum(e.duration_s) && e.duration_s > 0)) err.push(`${at}: duration_s`); }
-    // contract 1.3: a state event is one figure leaving the line (agent = the figure's index inside the unit, 0 .. drawn - 1) and the unit's running counts as RANGES
+    // contract 1.3: a state event is one figure leaving the line (the event's figure field = the figure's index inside the unit, 0 .. drawn - 1) and the unit's running counts as RANGES
     if (e.type === 'state') {
-      if (!Number.isInteger(e.agent) || e.agent < 0) err.push(`${at}: state needs the integer index of the figure (agent)`);
+      if (!Number.isInteger(e.agent) || e.agent < 0) err.push(`${at}: state needs the integer index of the figure (the event's figure field)`);
       if (!FATES.includes(e.fate)) err.push(`${at}: state fate ${e.fate}`);
       for (const k of ['strength_now', 'killed', 'wounded', 'missing']) { const r = e[k]; if (!r || !isNum(r.min) || !isNum(r.max) || r.min > r.max || r.min < 0) err.push(`${at}: state ${k} must be a range {min,max} with 0 <= min <= max`); }
       if (e.tier === 'documented') err.push(`${at}: a procedural loss event cannot be documented`);

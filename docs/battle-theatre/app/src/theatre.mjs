@@ -1,6 +1,6 @@
 // One visit to the Battle Theatre: builds the page, loads the data, starts the renderer and the frame loop, and tears all of it down again.
 // A Theatre owns a Scope; leaving the theatre disposes the scope, destroys the GPU device, removes the DOM and returns the page to its landing state.
-import { ribbonGap } from './ribbon.mjs';
+import { ribbonGap, rendererWarning } from './ribbon.mjs';
 import { URLS, DEFAULTS, SEED, SIM_CODE, chooseApi } from './config.mjs';
 import { Scope, Bus } from './scope.mjs';
 import { loadTerrain, buildWorld } from '../../render/prototype/src/world.mjs';
@@ -103,7 +103,7 @@ export class Theatre {
       const o = this.opts, api = chooseApi(location.search), S = this.state.settings;
       const ropts = { base: URLS.proto, nearQ: +qs.get('nearQ') || 1, midQ: +qs.get('midQ') || .35, nearR: +qs.get('nearR') || S.nearR, midR: +qs.get('midR') || S.midR, shadowSize: +qs.get('shadow') || 2048, midMode: qs.get('mid') || 'vat', fxAlpha: .75, exposure: 1 };
       this.host = await RenderHost.create({ canvas: this.els.canvas, world: this.world, api, opts: ropts, replaceCanvas: () => this.replaceCanvas() }); if (this.dead) { this.host.destroy(); this.host = null; return; }
-      if (this.host.api === 'webgpu') { const rb = this.root.querySelector('#bt-ribbon'); if (rb) rb.insertAdjacentHTML('beforeend', '<span class="ribbon-long"> · WebGPU: weather and effects are not drawn, they have not been seen on this path (WebGL2 is the default)</span>'); }
+      { const w = this.root.querySelector('#bt-renderer-warn'), msg = rendererWarning(this.host.api); if (w) { w.textContent = msg; w.hidden = !msg; } }      // its own always-shown element: the ribbon's long part is hidden on windows of 1700 px and below (Law clause 7)
       const r0 = performance.now(); this.els.canvas = this.host.canvas; this.sizeCanvas(true); this.perf.resizeMs = performance.now() - r0;
       // the figures: every drawn figure with the figures3d models and the anim3d state machine (the placeholder layer has no kit manifests and keeps the prototype's soldier; ?crowd=off keeps it on the real layer too)
       if (!this.layer.meta.stub && this.layer.figures && qs.get('crowd') !== 'off') {

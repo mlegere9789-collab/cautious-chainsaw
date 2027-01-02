@@ -55,6 +55,28 @@ export const RULES = [
   { id: '(unspecified)', re: /\(unspecified\)/gi },
   { id: 'how-it-was-built label (DEC-006)', re: /reviewed by automated|not reviewed by a historian|automated subagents?/gi },
 ];
+
+// Raw numeric rasters carry no text: their bytes read as ASCII at random (a three-letter rule matched 'lLm?nLoZo^oNo' in the float32 height grid). Equivalent of NUMERIC_RASTERS in
+// tools/bt/copy_audit.py (DEC-COPYAUDIT-RASTER-1). Exact paths only; its metadata sits in terrain.json, which is scanned as text. Listed in the notes, never silent.
+export const NUMERIC_RASTERS = ['render/prototype/data/height.bin'];
+export const isNumericRaster = (rel) => NUMERIC_RASTERS.some((r) => rel === r || rel.endsWith('/' + r));
+
+// Reviewed exceptions for an AMBIGUOUS rule (the way tools/bt/copy_audit.py has its `site-*` entries): `file` must match exactly, `pat` must match text that COVERS the matched word,
+// and every occurrence of the matched word in the finding's context must lie inside such a match. Nothing else in the file or on the line is allowed; no rule is weakened.
+export const ALLOW = [
+  { id: 'site-agent-huse-weapons', file: /^kit\/weapons\.json$/, rule: 'agent (as AI)', pat: /\bConfederate agent Huse\b|"confederate_agent_huse_approx"/i,
+    why: 'a historical purchasing agent (Huse, as the weapons record words it) in the weapons record text and its data key; the record text is not changed' },
+];
+export function allowEntry(f, allow = ALLOW) {
+  for (const a of allow) {
+    if (a.file.test(f.file) && a.rule === f.rule && f.match) {
+      const ctx = f.context, spans = [...ctx.matchAll(new RegExp(a.pat.source, a.pat.flags.includes('g') ? a.pat.flags : a.pat.flags + 'g'))].map((m) => [m.index, m.index + m[0].length]);
+      const hits = [...ctx.matchAll(new RegExp(f.match.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'))].map((m) => m.index);
+      if (hits.length && hits.every((i) => spans.some(([a0, a1]) => i >= a0 && i + f.match.length <= a1))) return a;
+    }
+  }
+  return null;
+}
 const SITE_NAME = 'Gettysburg Interactive Map';
 const PDF_TOOL =/reportlab|pdflib|fpdf|itext|wkhtmltopdf|skia|cairo|ghostscript|libreoffice|openoffice|microsoft|\bword\b|pypdf|pdfkit|weasyprint|prince|latex|pdftex|xetex|pdfmake|jspdf|puppeteer|chrom(?:e|ium)|quartz|acrobat|indesign|canva|mupdf|pdfium|python|typst|pandoc|docraptor|aspose|openpdf|tcpdf|dompdf|mpdf|opensource/i;
 const INTERNAL_FILE = /(^|\/)(readme|notes?|changelog|todo|handoff|progress|decision_log)[^/]*$|\.md$|\.map$|(^|\/)\.git|(^|\/)\.DS_Store$|(^|\/)Thumbs\.db$|(^|\/)\.env/i;
@@ -276,6 +298,7 @@ export function audit({ zip = null, dir = null, whitelist = [] } = {}) {
       if (ext === '.js' || ext === '.mjs' || ext === '.cjs') scanJs(buf.toString('utf8'), { file: rel }, raw);
       else if (ext === '.html' || ext === '.htm') scanHtml(buf.toString('utf8'), { file: rel }, raw);
       else if (ext === '.pdf') auditPdf(rel, abs, raw, notes);
+      else if (isNumericRaster(rel)) notes.push({ file: rel, skipped: 'numeric raster: no text inside (DEC-COPYAUDIT-RASTER-1)' });
       else if (IMG_EXT.has(ext)) {
         for (const s of imageSegments(ext, buf)) scanText(s.text, { file: rel, where: s.kind }, raw);
       } else if (TEXT_EXT.has(ext) || ext === '' || /^_(headers|redirects)$/.test(rel)) {
@@ -295,7 +318,8 @@ export function audit({ zip = null, dir = null, whitelist = [] } = {}) {
     if (seen.has(key)) continue; seen.add(key);
     if (f.severity === 'info') { f.informational = true; }
     const w = whitelist.find((e) => e.fileRe.test(f.file) && (!e.rule || e.rule === f.rule) && (e.re.test(f.tight || f.context) || e.re.test(f.match)));
-    if (w) whitelisted.push({ ...f, whitelistReason: w.reason }); else findings.push(f);
+    const al = w ? null : allowEntry(f);
+    if (w) whitelisted.push({ ...f, whitelistReason: w.reason }); else if (al) whitelisted.push({ ...f, whitelistReason: `${al.id}: ${al.why}` }); else findings.push(f);
   }
   if (tmp) { try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { /* best effort */ } }
   const blocking = findings.filter((f) => !f.informational && f.rule !== 'scan-error' || f.rule === 'scan-error');

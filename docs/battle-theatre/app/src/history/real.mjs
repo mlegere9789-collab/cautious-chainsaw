@@ -417,7 +417,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
   // Two kinds of lateness are kept apart. OFFSET (a data property): the unit enters the map at the gate where its road leaves the loaded ground; the ledger time of its FIRST place refers to a place that is
   // kilometres farther on, so at drill speed it reaches the place later than the ledger time. The gate is NOT moved (Q04: nothing earlier than the earliest), the march is not shortened, and the difference is
   // reported in report.offsets and printed on the card. DEFECT: a later leg that is late for another reason (a chosen step-off clock leaves too little time). A leg late only because the leg before it was an offset is a 'cascade' offset.
-  // the solver’s plan of a drawn unit (scenario independent: times from the printed windows and the counter-based RNG): [{agent, fate, t}] in minutes, or [] where there is no window
+  // the solver’s plan of a drawn unit (scenario independent: times from the printed windows and the counter-based RNG): [{figure index, fate, t}] in minutes, or [] where there is no window
   const planCache = new Map();
   function planOf(id) {
     if (planCache.has(id)) return planCache.get(id);

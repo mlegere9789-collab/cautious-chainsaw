@@ -1,5 +1,5 @@
 // Counter-based deterministic RNG (PDF D.3.2 "Determinism"): every draw is addressed by (runSeed, agentId, timeBucket, stream),
-// so any agent's state at any time is computable and repeatable without replaying from the start. Integer-only mixing (Math.imul, >>> 0)
+// so any actor's state at any time is computable and repeatable without replaying from the start. Integer-only mixing (Math.imul, >>> 0)
 // so results are bit-identical on every machine/engine (no floating-point state).
 export function fmix32(h) {
   h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b);

@@ -89,7 +89,7 @@ export function windowsOf(id, byId, index) {
   for (const w of iv) { const l = merged[merged.length - 1]; if (l && w.from <= l.to) { l.to = Math.max(l.to, w.to); l.clauses.push(...w.clauses); } else merged.push({ ...w, clauses: [...w.clauses] }); }
   return { clauses: clauses.map(c => c.id), windows: merged };
 }
-// the sim solver, on minute windows -> events in minutes {agent, fate, t}; the weights are all 1 (no printed intensity), so a longer window takes more of the losses
+// the sim solver, on minute windows -> events in minutes {figure index, fate, t}; the weights are all 1 (no printed intensity), so a longer window takes more of the losses
 export function solvePlan({ unitId, strength, point, windows, seed }) {
   if (!windows.length) return [];
   const ev = solveLosses({ unitId, strength, killed: point.killed, wounded: point.wounded, missing: point.missing, windows: windows.map(w => ({ t0: w.from * 60, t1: w.to * 60, w: 1 })), seed });
