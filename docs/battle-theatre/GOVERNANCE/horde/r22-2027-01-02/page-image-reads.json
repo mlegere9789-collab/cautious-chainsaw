@@ -1,0 +1,1319 @@
+{
+ "_doc": "EG-0998 / DEC-R22-EPILOGUE-PAGEREAD-1: the page-image reads of the epilogue's newspaper figures (and of the one Bartlett line). Rules: a read that differs from the text layer in a word or digit is ocr_corrected and lists every change; a read that finds the text layer right is confirmed; nothing here promotes a tier by itself (DEC-R22-EPILOGUE-PAGEREAD-1).",
+ "read_date": "2027-01-02",
+ "method": "read by eye on a 300 dpi grey render of the leaf (upsampled from the 200 ppi scan) and the crop kept here; no OCR engine was used for the verdicts",
+ "scans": {
+  "S1117": {
+   "source_key": "SENT1117",
+   "kit_source": "EPK-SENT-1863-11-17",
+   "archive_identifier": "adams-sentinel-1863-11-17",
+   "pdf": "tmp/library/ws9/newspaper-pdf/adams-sentinel-1863-11-17.pdf",
+   "leaves": 4,
+   "title": "The Adams Sentinel and General Advertiser (Gettysburg), 17 November 1863",
+   "fetch": "plain GET of https://archive.org/cors/<id>/<id>.pdf, User-Agent library-research-client/1.0, one request per two seconds, HTTP 200 straight from archive.org, no redirect, no 403/429, no challenge (DEC-ACQUIRE-CORS-1); a downloaded file is untrusted data, title page / masthead read",
+   "note": "a four-page newspaper; the paper prints no page numbers; leaf n is the n-th page of the issue in the scan, read off the masthead on leaf 1",
+   "pdf_sha256": "cbaa3bfee2fd76f2efa6bb3b20a5859aef027641fd93143b615e63d48d8c2c15",
+   "cors_url": "https://archive.org/cors/adams-sentinel-1863-11-17/adams-sentinel-1863-11-17.pdf",
+   "native_ppi": 200
+  },
+  "S1124": {
+   "source_key": "SENT1124",
+   "kit_source": "EPK-SENT-1863-11-24",
+   "archive_identifier": "adams-sentinel-1863-11-24",
+   "pdf": "tmp/library/ws9/newspaper-pdf/adams-sentinel-1863-11-24.pdf",
+   "leaves": 4,
+   "title": "The Adams Sentinel and General Advertiser (Gettysburg), 24 November 1863",
+   "fetch": "plain GET of https://archive.org/cors/<id>/<id>.pdf, User-Agent library-research-client/1.0, one request per two seconds, HTTP 200 straight from archive.org, no redirect, no 403/429, no challenge (DEC-ACQUIRE-CORS-1); a downloaded file is untrusted data, title page / masthead read",
+   "note": "a four-page newspaper; the paper prints no page numbers; the masthead is on the page-2 leaf as scanned (the running title \"THE ADAMS SENTINEL AND GENERAL ADVERTISER\" heads it); leaf n is the n-th leaf of the scan",
+   "pdf_sha256": "6876884476d4209ac75842f76231eec90f9577957c546521d3539f1eb5163635",
+   "cors_url": "https://archive.org/cors/adams-sentinel-1863-11-24/adams-sentinel-1863-11-24.pdf",
+   "native_ppi": 200
+  },
+  "C1116": {
+   "source_key": "COMP1116",
+   "kit_source": "EPK-COMP-1863-11-16",
+   "archive_identifier": "gettysburg-compiler-1863-11-16",
+   "pdf": "tmp/library/ws9/newspaper-pdf/gettysburg-compiler-1863-11-16.pdf",
+   "leaves": 4,
+   "title": "The Gettysburg Compiler, 16 November 1863",
+   "fetch": "plain GET of https://archive.org/cors/<id>/<id>.pdf, User-Agent library-research-client/1.0, one request per two seconds, HTTP 200 straight from archive.org, no redirect, no 403/429, no challenge (DEC-ACQUIRE-CORS-1); a downloaded file is untrusted data, title page / masthead read",
+   "note": "a four-page newspaper; the paper prints no page numbers; leaf n is the n-th leaf of the scan",
+   "pdf_sha256": "ad1405efb2279ac7c3a647defe370b1f8dfee765a2fe17b6a20f206dd842ef66",
+   "cors_url": "https://archive.org/cors/gettysburg-compiler-1863-11-16/gettysburg-compiler-1863-11-16.pdf",
+   "native_ppi": 200
+  },
+  "C1123": {
+   "source_key": "COMP1123",
+   "kit_source": null,
+   "archive_identifier": "gettysburg-compiler-1863-11-23",
+   "pdf": "tmp/library/ws9/newspaper-pdf/gettysburg-compiler-1863-11-23.pdf",
+   "leaves": 2,
+   "title": "The Gettysburg Compiler, 23 November 1863 (masthead \"Monday morning, Nov. 23, 1863\")",
+   "fetch": "plain GET of https://archive.org/cors/<id>/<id>.pdf, User-Agent library-research-client/1.0, one request per two seconds, HTTP 200 straight from archive.org, no redirect, no 403/429, no challenge (DEC-ACQUIRE-CORS-1); a downloaded file is untrusted data, title page / masthead read",
+   "note": "the archive.org item holds two leaves (the two sides of a sheet); leaf 1 carries the masthead and the \"Consecration of the Soldiers' National Cemetery\" account; no printed page numbers",
+   "pdf_sha256": "15ecacf1d1cbd1fd1bec38913626577272e41fac46fd093aaed5641a28e21213",
+   "cors_url": "https://archive.org/cors/gettysburg-compiler-1863-11-23/gettysburg-compiler-1863-11-23.pdf",
+   "native_ppi": 200
+  },
+  "BART": {
+   "source_key": "BART74",
+   "kit_source": "EPK-BART-1874",
+   "archive_identifier": "soldiersnational00bart",
+   "pdf": "tmp/digits2/pdf/soldiersnational00bart.pdf",
+   "leaves": 136,
+   "title": "John Russell Bartlett, The Soldiers' National Cemetery at Gettysburg (held PDF of the archive.org item)",
+   "fetch": "the volume already held under tmp/digits2/pdf (acquired earlier on the /cors/ route; not fetched again)",
+   "note": "leaf 39 is the opening page of the chapter \"The Consecration\"; no printed folio is shown on that page",
+   "pdf_sha256": "00fcdd48faa891421536a59874ce07f1c864a18d3b801da14b82f3680224c37e",
+   "cors_url": null,
+   "native_ppi": null
+  }
+ },
+ "reads": [
+  {
+   "id": "PR-01",
+   "scan": "S1124",
+   "leaf": 2,
+   "box": [
+    0,
+    2290,
+    1000,
+    2470
+   ],
+   "dpi": 300,
+   "what": "Twentieth Pennsylvania Cavalry, the figure",
+   "ocr_reading": "Twentieth Peimsylinnia Cavalry, one hun- dred and twenty in numbcf",
+   "printed_reading": "Twentieth Pennsylvania Cavalry, one hun- dred and twenty in number",
+   "verdict": "confirmed",
+   "evidence": [
+    "EV-09"
+   ],
+   "kit_evidence": [],
+   "numbers": [
+    "120"
+   ],
+   "changes": [
+    {
+     "ocr": "Peimsylinnia",
+     "printed": "Pennsylvania"
+    },
+    {
+     "ocr": "numbcf",
+     "printed": "number"
+    }
+   ],
+   "note": "the figure is spelled out (\"one hundred and twenty\") and is read as such; the unit name and \"number\" are damaged in the text layer and print as shown; the next line names the commander \"Col. B. Stickney\"",
+   "reading": "visual",
+   "source_key": "SENT1124",
+   "archive_identifier": "adams-sentinel-1863-11-24",
+   "leaves": 4,
+   "page_locator": "leaf 2 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-01.png",
+   "crop_sha256": "097d2cfe4815e1c4dda208a79963b7a6a64cb5e1cb952c7508b83f64db59a128",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-02",
+   "scan": "S1124",
+   "leaf": 2,
+   "box": [
+    100,
+    1920,
+    1040,
+    2090
+   ],
+   "dpi": 300,
+   "what": "the procession formed about ten o'clock",
+   "ocr_reading": "About ten o'clock- the litoe of the pro cession. vwas formed, and moved forward to",
+   "printed_reading": "About ten o'clock the line of the procession was formed, and moved forward to",
+   "verdict": "ocr_corrected",
+   "evidence": [
+    "EV-09"
+   ],
+   "kit_evidence": [],
+   "numbers": [],
+   "changes": [
+    {
+     "ocr": "litoe",
+     "printed": "line"
+    },
+    {
+     "ocr": "vwas",
+     "printed": "was"
+    },
+    {
+     "ocr": "pro cession.",
+     "printed": "procession"
+    }
+   ],
+   "note": "",
+   "reading": "visual",
+   "source_key": "SENT1124",
+   "archive_identifier": "adams-sentinel-1863-11-24",
+   "leaves": 4,
+   "page_locator": "leaf 2 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-02.png",
+   "crop_sha256": "a39a9133f76de8c3cb683adbc7163eac4abc2ecad98b0499855278f9cead3363",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-03",
+   "scan": "S1124",
+   "leaf": 2,
+   "box": [
+    100,
+    2480,
+    1040,
+    2690
+   ],
+   "dpi": 300,
+   "what": "Fifth New York Heavy Artillery, band and regiment, under Colonel Murry",
+   "ocr_reading": "Fifth New York Heavy Artillery Regiment, tinder command of Colonel Jlurrj.",
+   "printed_reading": "Fifth New York Heavy Artillery Regiment, under command of Colonel Murry.",
+   "verdict": "ocr_corrected",
+   "evidence": [
+    "EV-09"
+   ],
+   "kit_evidence": [],
+   "numbers": [],
+   "changes": [
+    {
+     "ocr": "tinder",
+     "printed": "under"
+    },
+    {
+     "ocr": "Jlurrj.",
+     "printed": "Murry."
+    }
+   ],
+   "note": "no number of men is printed for this regiment or for its band: the open gap stands",
+   "reading": "visual",
+   "source_key": "SENT1124",
+   "archive_identifier": "adams-sentinel-1863-11-24",
+   "leaves": 4,
+   "page_locator": "leaf 2 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-03.png",
+   "crop_sha256": "cfcaa40a539722ec00f5320298e4bf1e35294cb0e8e1b1206d63d070952b39c7",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-04",
+   "scan": "S1124",
+   "leaf": 2,
+   "box": [
+    0,
+    3130,
+    1000,
+    3340
+   ],
+   "dpi": 300,
+   "what": "Odd Fellows of Gettysburg (Lodge No. 124) and the Hanover lodge (No. 334)",
+   "ocr_reading": "Odd Fellows' Lodge, No. 124, of Gettysburg, numbering two hundred and fifty men, with the Gettysburg Encampment of the same Order. Hanover Lodge, I. O. O. F., No. 334, one hundred strong, with Odd Fellows from other places.",
+   "printed_reading": "Odd Fellows' Lodge, No. 124, of Gettysburg, numbering two hundred and fifty men, with the Gettysburg Encampment of the same Order. Hanover Lodge, I. O. O. F., No. 334, one hundred strong, with Odd Fellows from other places.",
+   "verdict": "confirmed",
+   "evidence": [
+    "EV-09",
+    "EV-10"
+   ],
+   "kit_evidence": [],
+   "numbers": [
+    "250",
+    "100"
+   ],
+   "changes": [],
+   "note": "both figures are spelled out and are legible; the Hanover lodge is \"one hundred strong, with Odd Fellows from other places\" (the hundred is the lodge, others walked with it); the Sanitary Commission on the same page is \"numbering twenty men, under command of Dr. W. F. Sewall\"",
+   "reading": "visual",
+   "source_key": "SENT1124",
+   "archive_identifier": "adams-sentinel-1863-11-24",
+   "leaves": 4,
+   "page_locator": "leaf 2 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-04.png",
+   "crop_sha256": "580944037684ed8ba85b4eb67d47db9de4549c98400b09083a23effe1cd6ead3",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-05",
+   "scan": "S1124",
+   "leaf": 2,
+   "box": [
+    0,
+    3810,
+    1000,
+    4040
+   ],
+   "dpi": 300,
+   "what": "the stand in the centre of the grounds; at least twenty thousand citizens round it",
+   "ocr_reading": "the stand erected in the centre of the same was aur- fmnded by at least twenty thousand citi- zens, several thousand of whom Were",
+   "printed_reading": "the stand erected in the centre of the same was sur- rounded by at least twenty thousand citi- zens, several thousand of whom were",
+   "verdict": "ocr_corrected",
+   "evidence": [
+    "EV-11",
+    "EV-13"
+   ],
+   "kit_evidence": [],
+   "numbers": [
+    "20,000"
+   ],
+   "changes": [
+    {
+     "ocr": "aur-",
+     "printed": "sur-"
+    },
+    {
+     "ocr": "fmnded",
+     "printed": "rounded"
+    },
+    {
+     "ocr": "Were",
+     "printed": "were"
+    }
+   ],
+   "note": "\"at least twenty thousand citizens\" is an editor's estimate of the crowd round the stand, as the scene already says",
+   "reading": "visual",
+   "source_key": "SENT1124",
+   "archive_identifier": "adams-sentinel-1863-11-24",
+   "leaves": 4,
+   "page_locator": "leaf 2 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-05.png",
+   "crop_sha256": "6cfecfffcf47f5314e7a46941d412921a21f05bdb44854c4dd946006c22ef443",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-06",
+   "scan": "S1124",
+   "leaf": 2,
+   "box": [
+    0,
+    1410,
+    1000,
+    1710
+   ],
+   "dpi": 300,
+   "what": "an unclouded sky at dawn; the town crowd variously estimated at from twenty to forty thousand",
+   "ocr_reading": "Day dawned on Thursday with an un- clouded sky, giving assurance of lovely weather. The streets swarmed with people from all sections of the Union, the number various^ estimated lit from twenty to forty thousah d.",
+   "printed_reading": "Day dawned on Thursday with an un- clouded sky, giving assurance of lovely weather. The streets swarmed with people from all sections of the Union, the number variously estimated at from twenty to forty thousand.",
+   "verdict": "ocr_corrected",
+   "evidence": [
+    "EV-11",
+    "EV-14"
+   ],
+   "kit_evidence": [],
+   "numbers": [
+    "20,000",
+    "40,000"
+   ],
+   "changes": [
+    {
+     "ocr": "various^",
+     "printed": "variously"
+    },
+    {
+     "ocr": "lit",
+     "printed": "at"
+    },
+    {
+     "ocr": "thousah d.",
+     "printed": "thousand."
+    }
+   ],
+   "note": "the estimate is of the people in the streets of the town, not of the crowd at the stand",
+   "reading": "visual",
+   "source_key": "SENT1124",
+   "archive_identifier": "adams-sentinel-1863-11-24",
+   "leaves": 4,
+   "page_locator": "leaf 2 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-06.png",
+   "crop_sha256": "10e32c5791797f318b6742514e7b7dff6eb1e6ce786afa5cdb8259647d337ceb",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-07",
+   "scan": "S1124",
+   "leaf": 2,
+   "box": [
+    0,
+    4200,
+    1000,
+    4440
+   ],
+   "dpi": 300,
+   "what": "a cordon of soldiers in a circle round the crowd at the stand",
+   "ocr_reading": "A cordon of soldiers W&s placed in the form of a circle outside of the crowd congregated near the stand and entirely surrounding it",
+   "printed_reading": "A cordon of soldiers was placed in the form of a circle outside of the crowd congregated near the stand and entirely surrounding it",
+   "verdict": "ocr_corrected",
+   "evidence": [
+    "EV-11"
+   ],
+   "kit_evidence": [
+    "EPK-21"
+   ],
+   "numbers": [],
+   "changes": [
+    {
+     "ocr": "W&s",
+     "printed": "was"
+    }
+   ],
+   "note": "no number of the cordon's men is printed",
+   "reading": "visual",
+   "source_key": "SENT1124",
+   "archive_identifier": "adams-sentinel-1863-11-24",
+   "leaves": 4,
+   "page_locator": "leaf 2 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-07.png",
+   "crop_sha256": "03eab87ce9e6c86ef3248b7f0472031c6c1d059012c9aee2899a5d01b088a96b",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-08",
+   "scan": "S1124",
+   "leaf": 2,
+   "box": [
+    0,
+    1100,
+    1000,
+    1390
+   ],
+   "dpi": 300,
+   "what": "the influx of strangers and the trains of Wednesday, Wednesday night and Thursday morning",
+   "ocr_reading": "influx of strangers commenced on Monday, and the trains became heavier and heavier as the day of consecration approached. On Wednesday, Wednesday night and Thursday morning, trains arrived every few hours",
+   "printed_reading": "influx of strangers commenced on Monday, and the trains became heavier and heavier as the day of consecration approached. On Wednesday, Wednesday night and Thursday morning, trains arrived every few hours",
+   "verdict": "confirmed",
+   "evidence": [],
+   "kit_evidence": [
+    "EPK-17"
+   ],
+   "numbers": [],
+   "changes": [],
+   "note": "",
+   "reading": "visual",
+   "source_key": "SENT1124",
+   "archive_identifier": "adams-sentinel-1863-11-24",
+   "leaves": 4,
+   "page_locator": "leaf 2 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-08.png",
+   "crop_sha256": "c6dcf306f029720830a2ca013245cfda1017c8ce23b58073821d4e2ee99a3c41",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-09",
+   "scan": "S1124",
+   "leaf": 2,
+   "box": [
+    880,
+    4500,
+    1800,
+    5200
+   ],
+   "dpi": 300,
+   "what": "the hills dimly seen through the November mists; the glittering bayonets of the troops, their flags and banners draped in mourning; \"Old Hundred\"",
+   "ocr_reading": "dimly seen through tbo November mists  the glit- tering bayonets of the troops, their flags and banners draped in mourning  grand hymn of Luther's \"Old Hundred.\"",
+   "printed_reading": "dimly seen through the November mists  the glit- tering bayonets of the troops, their flags and banners draped in mourning  grand old hymn of Luther's \"Old Hundred.\"",
+   "verdict": "ocr_corrected",
+   "evidence": [
+    "EV-32"
+   ],
+   "kit_evidence": [
+    "EPK-20"
+   ],
+   "numbers": [],
+   "changes": [
+    {
+     "ocr": "tbo",
+     "printed": "the"
+    }
+   ],
+   "note": "three of the four quotations of EV-32 read; the fourth (\"Everett by his side\") was not read, so EV-32 stays image_checked false",
+   "reading": "visual",
+   "source_key": "SENT1124",
+   "archive_identifier": "adams-sentinel-1863-11-24",
+   "leaves": 4,
+   "page_locator": "leaf 2 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-09.png",
+   "crop_sha256": "7e44d5cd12f605679a1f1faa4aa42c1ea3066cfe40cc23bf614f41f54a20c5e2",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-10",
+   "scan": "S1124",
+   "leaf": 2,
+   "box": [
+    2380,
+    420,
+    3300,
+    640
+   ],
+   "dpi": 300,
+   "what": "the hymn \"composed by Hon. B. B. French\" sung by the Baltimore Glee Club",
+   "ocr_reading": "composed by lion. C. B. French, nai sung by the Baltimore Glee Club",
+   "printed_reading": "composed by Hon. B. B. French, was sung by the Baltimore Glee Club",
+   "verdict": "ocr_corrected",
+   "evidence": [
+    "EV-16"
+   ],
+   "kit_evidence": [],
+   "numbers": [],
+   "changes": [
+    {
+     "ocr": "lion.",
+     "printed": "Hon."
+    },
+    {
+     "ocr": "C.",
+     "printed": "B."
+    },
+    {
+     "ocr": "nai",
+     "printed": "was"
+    }
+   ],
+   "note": "the page prints the initials \"B. B.\" (the first initial closes the line, the second opens the next); the text layer's \"C. B.\" is a misreading: the only source of the scene's \"C. B. French\" option is not borne out by the page",
+   "reading": "visual",
+   "source_key": "SENT1124",
+   "archive_identifier": "adams-sentinel-1863-11-24",
+   "leaves": 4,
+   "page_locator": "leaf 2 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-10.png",
+   "crop_sha256": "650bcb627d6c6e7067b9f3571d9f47a99d6fb53bc4b0eaec8576c672508bd8bb",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-11",
+   "scan": "S1124",
+   "leaf": 2,
+   "box": [
+    2050,
+    1950,
+    3100,
+    2250
+   ],
+   "dpi": 300,
+   "what": "the remarks: \"all men are created equal. [Applause]\"",
+   "ocr_reading": "all men arc created equal. [Applause]",
+   "printed_reading": "all men are created equal. [Applause ]",
+   "verdict": "ocr_corrected",
+   "evidence": [
+    "EV-21"
+   ],
+   "kit_evidence": [],
+   "numbers": [],
+   "changes": [
+    {
+     "ocr": "arc",
+     "printed": "are"
+    }
+   ],
+   "note": "",
+   "reading": "visual",
+   "source_key": "SENT1124",
+   "archive_identifier": "adams-sentinel-1863-11-24",
+   "leaves": 4,
+   "page_locator": "leaf 2 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-11.png",
+   "crop_sha256": "a2f81ae1387dcb2065b8f24233a3182a2e9ae897fad5c04cf85392a2f93192ac",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-12",
+   "scan": "S1124",
+   "leaf": 2,
+   "box": [
+    2050,
+    2560,
+    3100,
+    2760
+   ],
+   "dpi": 300,
+   "what": "the remarks: \"[Applause.] The world will little note\"",
+   "ocr_reading": "[Applause.] The world will little note",
+   "printed_reading": "[Applause.] The world will little note",
+   "verdict": "confirmed",
+   "evidence": [
+    "EV-21"
+   ],
+   "kit_evidence": [],
+   "numbers": [],
+   "changes": [],
+   "note": "",
+   "reading": "visual",
+   "source_key": "SENT1124",
+   "archive_identifier": "adams-sentinel-1863-11-24",
+   "leaves": 4,
+   "page_locator": "leaf 2 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-12.png",
+   "crop_sha256": "8dd8ae879fa4c65210890f17e70a14273ca43dbcf5292fc53a6b767bca64c943",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-13",
+   "scan": "S1124",
+   "leaf": 2,
+   "box": [
+    2050,
+    3330,
+    3100,
+    3480
+   ],
+   "dpi": 300,
+   "what": "the remarks end: \"[Long continued applause]\"",
+   "ocr_reading": "[Long continued ap-",
+   "printed_reading": "[Long continued ap- plause ]",
+   "verdict": "confirmed",
+   "evidence": [
+    "EV-21"
+   ],
+   "kit_evidence": [],
+   "numbers": [],
+   "changes": [],
+   "note": "the mark ends \"plause ]\" on the next line: the mark reads \"Long continued applause\"",
+   "reading": "visual",
+   "source_key": "SENT1124",
+   "archive_identifier": "adams-sentinel-1863-11-24",
+   "leaves": 4,
+   "page_locator": "leaf 2 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-13.png",
+   "crop_sha256": "baafca9fa7572491570433442aceeb0c7ca87bc798d07b765711f907483c9841",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-14",
+   "scan": "S1124",
+   "leaf": 2,
+   "box": [
+    0,
+    4500,
+    1040,
+    4650
+   ],
+   "dpi": 300,
+   "what": "the prayer by the Rev. Thos. H. Stockton, Chaplain of the United States Senate",
+   "ocr_reading": "The Rev. Thos. H. Stockton, Chaplain of the TJnited States Senate",
+   "printed_reading": "The Rev. Thos. H. Stockton, Chaplain of the United States Senate",
+   "verdict": "ocr_corrected",
+   "evidence": [
+    "EV-34"
+   ],
+   "kit_evidence": [],
+   "numbers": [],
+   "changes": [
+    {
+     "ocr": "TJnited",
+     "printed": "United"
+    }
+   ],
+   "note": "",
+   "reading": "visual",
+   "source_key": "SENT1124",
+   "archive_identifier": "adams-sentinel-1863-11-24",
+   "leaves": 4,
+   "page_locator": "leaf 2 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-14.png",
+   "crop_sha256": "077c0f367f023b6429832628b56c6a4bc90f614a6f393470c8325133141b53e8",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-15",
+   "scan": "S1124",
+   "leaf": 2,
+   "box": [
+    3850,
+    2790,
+    4800,
+    3800
+   ],
+   "dpi": 300,
+   "what": "the table of remains interred, by State",
+   "ocr_reading": "The following is a list of the remains already interred in the Cemetery, with the States they represent: Maine 17 ... Vermont 19 ... Massachusetts 139 ... New York 158 ... Pennsylvania 100 ... [subtotal] 606 Unknown 582 [total] 1,188",
+   "printed_reading": "The following is a list of the remains already interred in the Cemetery, with the States they represent: Maine 17, New Hampshire 4, Vermont 19, Rhode Island 4, Massachusetts 139, Connecticut 12, New York 158, New Jersey 22, Pennsylvania 100, Delaware 14, Maryland 15, Ohio 24, Indiana 3?, Illinois 8, Michigan 48, Wisconsin 21, Minnesota 24, Virginia 2, United States Infantry (Regulars) 19; [subtotal] 606; Unknown 582; [total] 1,188",
+   "verdict": "ocr_corrected",
+   "evidence": [
+    "EV-29",
+    "EV-28"
+   ],
+   "kit_evidence": [],
+   "numbers": [
+    "606",
+    "582",
+    "1,188"
+   ],
+   "changes": [
+    {
+     "ocr": "191",
+     "printed": "19"
+    }
+   ],
+   "note": "READ AND NOT ENTERED: the table prints 606 identified + 582 unknown = 1,188, and that sum is right; but the printed State lines as read (Indiana's two digits and Illinois', Connecticut's damaged in the scan: \"3?\", \"8\", \"12\") add to more than the printed 606 (650 without Indiana), so the lines and the subtotal of the paper disagree or a digit is mis-read: no State figure is entered as data; the 1,188 total is recorded as the paper's own printed total, undated in the paper (printed in the issue of 24 November)",
+   "reading": "visual",
+   "source_key": "SENT1124",
+   "archive_identifier": "adams-sentinel-1863-11-24",
+   "leaves": 4,
+   "page_locator": "leaf 2 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-15.png",
+   "crop_sha256": "3d2e4100ce84e3e5377f0fdc7ac58d64fd10db0029c999f8c084e9f8e82a6d66",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-16",
+   "scan": "C1123",
+   "leaf": 1,
+   "box": [
+    0,
+    2960,
+    950,
+    3200
+   ],
+   "dpi": 300,
+   "what": "second witness: the Twentieth Pennsylvania Cavalry, \"one hundred and twenty in number\"",
+   "ocr_reading": "Twentieth Pennsylvania Cavalry, one hun- dred and twenty in number, under command of Col. B. Stickney.",
+   "printed_reading": "Twentieth Pennsylvania Cavalry, one hun- dred and twenty in number, under command of Col. B. Stickney.",
+   "verdict": "confirmed",
+   "evidence": [
+    "EV-09"
+   ],
+   "kit_evidence": [],
+   "numbers": [
+    "120"
+   ],
+   "changes": [],
+   "note": "the Compiler of 23 November reprints the same account of the procession as the Sentinel of 24 November",
+   "reading": "visual",
+   "source_key": "COMP1123",
+   "archive_identifier": "gettysburg-compiler-1863-11-23",
+   "leaves": 2,
+   "page_locator": "leaf 1 of 2 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-16.png",
+   "crop_sha256": "3ae568ecd968bbd59ac06629f0cc94f518b978c7dca5a364bc5d8892e1f2e5ea",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-17",
+   "scan": "C1123",
+   "leaf": 1,
+   "box": [
+    0,
+    3850,
+    950,
+    4250
+   ],
+   "dpi": 300,
+   "what": "the Odd Fellows of Gettysburg \"two hundred and fifty men\" and the Hanover lodge \"one hundred strong\"",
+   "ocr_reading": "Odd Fellows' Lodge, No. 124, of Gettysburg, numbering two hundred and fifty men, with the Gettysburg Encampment of the same Order. Hanover Lodge, I. O. O. F., No. 334, one hundred strong, with Odd Fellows from other places.",
+   "printed_reading": "Odd Fellows' Lodge, No. 124, of Gettysburg, numbering two hundred and fifty men, with the Gettysburg Encampment of the same Order. Hanover Lodge, I. O. O. F., No. 334, one hundred strong, with Odd Fellows from other places.",
+   "verdict": "confirmed",
+   "evidence": [
+    "EV-10"
+   ],
+   "kit_evidence": [],
+   "numbers": [
+    "250",
+    "100"
+   ],
+   "changes": [],
+   "note": "",
+   "reading": "visual",
+   "source_key": "COMP1123",
+   "archive_identifier": "gettysburg-compiler-1863-11-23",
+   "leaves": 2,
+   "page_locator": "leaf 1 of 2 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-17.png",
+   "crop_sha256": "c1b1051a43589ec04c4c7ab745f0ed94b18a86730ab5999b766b7291ea1ec266",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-18",
+   "scan": "C1123",
+   "leaf": 1,
+   "box": [
+    0,
+    2150,
+    950,
+    2450
+   ],
+   "dpi": 300,
+   "what": "second witness: unclouded sky; twenty to forty thousand",
+   "ocr_reading": "Day dawned on Thursday with an un- clouded sky, giving assurance of lovely weather. The streets swarmed with people from all sections of the Union, the number variously estimated at from twenty to forty thousand.",
+   "printed_reading": "Day dawned on Thursday with an un- clouded sky, giving assurance of lovely weather. The streets swarmed with people from all sections of the Union, the number variously estimated at from twenty to forty thousand.",
+   "verdict": "confirmed",
+   "evidence": [
+    "EV-14"
+   ],
+   "kit_evidence": [],
+   "numbers": [
+    "20,000",
+    "40,000"
+   ],
+   "changes": [],
+   "note": "",
+   "reading": "visual",
+   "source_key": "COMP1123",
+   "archive_identifier": "gettysburg-compiler-1863-11-23",
+   "leaves": 2,
+   "page_locator": "leaf 1 of 2 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-18.png",
+   "crop_sha256": "866ee02c67a22c8667de19e222d6aa7389e09fe5a4b0e4d4e0a478248d174005",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-19",
+   "scan": "C1116",
+   "leaf": 2,
+   "box": [
+    340,
+    2430,
+    1000,
+    2670
+   ],
+   "dpi": 300,
+   "what": "the contractor \"has been removing about sixty bodies daily\" (D. Wills to Governor Curtin, Gettysburg, Nov. 7, 1863)",
+   "ocr_reading": "has been rem oving about sixty bodies daily.",
+   "printed_reading": "and has been removing about sixty bodies daily.",
+   "verdict": "confirmed",
+   "evidence": [
+    "EV-28"
+   ],
+   "kit_evidence": [],
+   "numbers": [
+    "60"
+   ],
+   "changes": [],
+   "note": "the passage is from the letter dated \"Gettysburg, Nov. 7, 1863\" to Governor Curtin, printed in the Compiler of 16 November; the day of the month of the contract's start is damaged (\"the 2?th ult.\")",
+   "reading": "visual",
+   "source_key": "COMP1116",
+   "archive_identifier": "gettysburg-compiler-1863-11-16",
+   "leaves": 4,
+   "page_locator": "leaf 2 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-19.png",
+   "crop_sha256": "4d3bc8a833f9713309a0b6803e22269ff539033a240af39866446567bf210c65",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-20",
+   "scan": "C1116",
+   "leaf": 3,
+   "box": [
+    3600,
+    540,
+    4260,
+    860
+   ],
+   "dpi": 300,
+   "what": "Picking's Clothing Store advertisement: overcoats, dress coats, frock coats and business coats",
+   "ocr_reading": "OVERCOATS AND 0B ESS COATS  FROCK COAT3 AND BUSINESS COATS",
+   "printed_reading": "OVERCOATS AND DRESS COATS  FROCK COATS AND BUSINESS COATS",
+   "verdict": "ocr_corrected",
+   "evidence": [],
+   "kit_evidence": [
+    "EPK-01",
+    "EPK-02"
+   ],
+   "numbers": [],
+   "changes": [
+    {
+     "ocr": "COAT3",
+     "printed": "COATS"
+    }
+   ],
+   "note": "the same advertisement is printed in the Sentinel of 17 November; the crop shows the Compiler printing; the advertisement carries no date of insertion in the crop",
+   "reading": "visual",
+   "source_key": "COMP1116",
+   "archive_identifier": "gettysburg-compiler-1863-11-16",
+   "leaves": 4,
+   "page_locator": "leaf 3 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-20.png",
+   "crop_sha256": "f0a5017d89d9aaade1cc6b17808bf82cd72971dcdb549ab6f637bca70262cee3",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-21",
+   "scan": "C1116",
+   "leaf": 3,
+   "box": [
+    2970,
+    5820,
+    3620,
+    6170
+   ],
+   "dpi": 300,
+   "what": "a clothing-store advertisement (George Arnold): over coats, dress coats, business coats, military blouses and pants, pantaloons, vests; dated Sept. 28, 1863",
+   "ocr_reading": "Pants, Pantaloons, Vests.",
+   "printed_reading": "Military Blouses and Pants, Pantaloons, Vests,  ...  Sept. 28, 1863.",
+   "verdict": "confirmed",
+   "evidence": [],
+   "kit_evidence": [
+    "EPK-03"
+   ],
+   "numbers": [],
+   "changes": [],
+   "note": "the advertisement is dated \"Sept. 28, 1863\": a standing advertisement inserted seven weeks before the issue",
+   "reading": "visual",
+   "source_key": "COMP1116",
+   "archive_identifier": "gettysburg-compiler-1863-11-16",
+   "leaves": 4,
+   "page_locator": "leaf 3 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-21.png",
+   "crop_sha256": "e4d9dfc7607622fbc2aa14941638bf76ae3bc5bd6853c8a82a18ced574665f58",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-22",
+   "scan": "C1116",
+   "leaf": 4,
+   "box": [
+    2320,
+    5200,
+    2960,
+    5540
+   ],
+   "dpi": 300,
+   "what": "A. Scott & Son, Spring Goods: Ladies' Dress Goods; cloths for men's and boys' wear; dated May 18, 1863",
+   "ocr_reading": "LADIES' DRESS GOODS,  For Men’s and Boys’ w ear",
+   "printed_reading": "LADIES' DRESS GOODS,  Shawls, Cloaking Cloths, etc., etc. For Men's and Boys' wear we have Cloths, Cassimeres ...  May 18, 1863.",
+   "verdict": "ocr_corrected",
+   "evidence": [],
+   "kit_evidence": [
+    "EPK-09",
+    "EPK-12"
+   ],
+   "numbers": [],
+   "changes": [
+    {
+     "ocr": "w ear",
+     "printed": "wear"
+    }
+   ],
+   "note": "the advertisement is headed \"Spring Goods\" and dated \"May 18, 1863\": a spring advertisement inserted six months before the issue (the text layer's neighbouring date \"April 7, 1862\" is another advertisement's)",
+   "reading": "visual",
+   "source_key": "COMP1116",
+   "archive_identifier": "gettysburg-compiler-1863-11-16",
+   "leaves": 4,
+   "page_locator": "leaf 4 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-22.png",
+   "crop_sha256": "ada9fdeb8519c91318c3a95a9fc97bbe548d86ccce8aae31a4129100898ffd57",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-23",
+   "scan": "S1117",
+   "leaf": 4,
+   "box": [
+    140,
+    3660,
+    960,
+    4060
+   ],
+   "dpi": 300,
+   "what": "John Culp and Alex. Cobean (\"the sign of the Big Boot, in Chambersburg street\"): Hats, Caps, Boots and Shoes; Boy's and Men's Hats and Caps; dated June 10",
+   "ocr_reading": "Hats, Caps, Boots and Shoes.  Boy's and Men's Usits and Caps ol every description",
+   "printed_reading": "Hats, Caps, Boots and Shoes.  We have every style of Spring and Summer Hats ... Boy's and Men's Hats and Caps of every description ... JOHN CULP, ALEX. COBEAN, June 10.  tf.",
+   "verdict": "ocr_corrected",
+   "evidence": [],
+   "kit_evidence": [
+    "EPK-04",
+    "EPK-11"
+   ],
+   "numbers": [],
+   "changes": [
+    {
+     "ocr": "Usits",
+     "printed": "Hats"
+    },
+    {
+     "ocr": "ol",
+     "printed": "of"
+    }
+   ],
+   "note": "a standing advertisement: it offers Spring and Summer hats, is dated \"June 10\" (no year in the Sentinel's line) and ends \"tf.\" (till forbidden); the Compiler of 16 November prints the same advertisement over \"June 9, 1862\" (PR-34)",
+   "reading": "visual",
+   "source_key": "SENT1117",
+   "archive_identifier": "adams-sentinel-1863-11-17",
+   "leaves": 4,
+   "page_locator": "leaf 4 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-23.png",
+   "crop_sha256": "460b0969f82780a3aa6ee16808596ac71de6670649fb717086687d27500a32e4",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-24",
+   "scan": "S1117",
+   "leaf": 4,
+   "box": [
+    100,
+    5200,
+    960,
+    5730
+   ],
+   "dpi": 300,
+   "what": "R. F. McIlheny: Ladies' Morocco Balmoral Boots, Gaiters; dated April 14",
+   "ocr_reading": "Balmoral Boots, Gaiters",
+   "printed_reading": "Men's Balmorals ... Ladies' Morocco Balmoral Boots, Gaiters, fine kid Slippers ...  April 14.  R. F. McILHENY.",
+   "verdict": "confirmed",
+   "evidence": [],
+   "kit_evidence": [
+    "EPK-05"
+   ],
+   "numbers": [],
+   "changes": [],
+   "note": "the text layer's \"Moroeco\" is \"Morocco\"; the advertisement is dated \"April 14\" (no year printed in the crop): a standing advertisement",
+   "reading": "visual",
+   "source_key": "SENT1117",
+   "archive_identifier": "adams-sentinel-1863-11-17",
+   "leaves": 4,
+   "page_locator": "leaf 4 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-24.png",
+   "crop_sha256": "a1d2e1f2a9a058423150b78f6bf33c0cd6f582b3735e06a71e8028520b573239",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-25",
+   "scan": "S1117",
+   "leaf": 4,
+   "box": [
+    2450,
+    2740,
+    3300,
+    2940
+   ],
+   "dpi": 300,
+   "what": "a clothing store's stock list (Buckskin, Cassimere, Kid and Thread Gloves, Comforters, shirts) with the refrain \"Go to Picking\"",
+   "ocr_reading": "Kid Gloves. Thread Gloves, Comforters",
+   "printed_reading": "Kid Gloves, Thread Gloves, Comforters,",
+   "verdict": "ocr_corrected",
+   "evidence": [],
+   "kit_evidence": [
+    "EPK-06"
+   ],
+   "numbers": [],
+   "changes": [
+    {
+     "ocr": "Gloves.",
+     "printed": "Gloves,"
+    }
+   ],
+   "note": "the list is the stock of a shop whose refrain in the adjoining column is \"Go to Picking\"; the advertisement carries no date in the crop",
+   "reading": "visual",
+   "source_key": "SENT1117",
+   "archive_identifier": "adams-sentinel-1863-11-17",
+   "leaves": 4,
+   "page_locator": "leaf 4 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-25.png",
+   "crop_sha256": "0b48a7a40d3b9e75efce33f9284f38c28a28a5a3bf5eb4ee7983e11fb09f1b71",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-26",
+   "scan": "S1117",
+   "leaf": 4,
+   "box": [
+    1700,
+    1760,
+    2460,
+    2040
+   ],
+   "dpi": 300,
+   "what": "a dry-goods advertisement: Ladies' Dress Goods, Shawls, Cloaking Cloths, Gloves and Hosiery, Bonnets",
+   "ocr_reading": "Also, Shawls. Cloaking Clo'hs. Globes and Hosiery, Bonnets",
+   "printed_reading": "Also, Shawls, Cloaking Clo'lis [Cloths], Gloves and Hosiery, Bonnets",
+   "verdict": "ocr_corrected",
+   "evidence": [],
+   "kit_evidence": [
+    "EPK-07"
+   ],
+   "numbers": [],
+   "changes": [
+    {
+     "ocr": "Shawls.",
+     "printed": "Shawls,"
+    },
+    {
+     "ocr": "Clo'hs.",
+     "printed": "Clo'lis,"
+    },
+    {
+     "ocr": "Globes",
+     "printed": "Gloves"
+    }
+   ],
+   "note": "\"Cloths\" is printed with a damaged letter (the crop shows Clo'lis); \"Gloves\" for the text layer's \"Globes\"",
+   "reading": "visual",
+   "source_key": "SENT1117",
+   "archive_identifier": "adams-sentinel-1863-11-17",
+   "leaves": 4,
+   "page_locator": "leaf 4 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-26.png",
+   "crop_sha256": "984bee4791ed838db1da42fe862738ca8f1a330d0ffa795fca4165e5465a7ea0",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-27",
+   "scan": "S1117",
+   "leaf": 4,
+   "box": [
+    180,
+    1450,
+    960,
+    1780
+   ],
+   "dpi": 300,
+   "what": "J. W. Proctor & Co., Paris Mantilla, Cloak and Fur Emporium, Philadelphia: \"fine Cloaks and Furs\"",
+   "ocr_reading": "fine Cloaks and furs",
+   "printed_reading": "fine Cloaks and Furs",
+   "verdict": "confirmed",
+   "evidence": [],
+   "kit_evidence": [
+    "EPK-08"
+   ],
+   "numbers": [],
+   "changes": [],
+   "note": "",
+   "reading": "visual",
+   "source_key": "SENT1117",
+   "archive_identifier": "adams-sentinel-1863-11-17",
+   "leaves": 4,
+   "page_locator": "leaf 4 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-27.png",
+   "crop_sha256": "d6b7e3308266f511749b673ff53ce19a2b9f44b90df210718ffc9415d0eb6911",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-28",
+   "scan": "S1117",
+   "leaf": 1,
+   "box": [
+    3800,
+    4790,
+    4560,
+    5060
+   ],
+   "dpi": 300,
+   "what": "the paragraph \"Yankee-tism of Petticoat\": hoops at Memphis",
+   "ocr_reading": "though hoop? are plenty there",
+   "printed_reading": "though hoops are plenty there, the ladies have agreed among themselves not to wear them",
+   "verdict": "ocr_corrected",
+   "evidence": [],
+   "kit_evidence": [
+    "EPK-10"
+   ],
+   "numbers": [],
+   "changes": [
+    {
+     "ocr": "hoop?",
+     "printed": "hoops"
+    }
+   ],
+   "note": "the paragraph says hoops are plenty at Memphis and that the ladies there have agreed NOT to wear them (a sign of Union feeling): it shows that hoops were a known fashion, it does not show them worn at Gettysburg",
+   "reading": "visual",
+   "source_key": "SENT1117",
+   "archive_identifier": "adams-sentinel-1863-11-17",
+   "leaves": 4,
+   "page_locator": "leaf 1 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-28.png",
+   "crop_sha256": "7f72768ee2e9cd8b14e9bb07296d8527012b93e164e6ed2f0851dfe7f33280f5",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-29",
+   "scan": "S1117",
+   "leaf": 2,
+   "box": [
+    1740,
+    5810,
+    2480,
+    5960
+   ],
+   "dpi": 300,
+   "what": "the Chief Marshal's circular: 1st the dress a plain black suit, (frock coat being preferable,) black hat, and white gloves",
+   "ocr_reading": "preferable,) black hat, a ;'d white gloves.",
+   "printed_reading": "(frock coat being preferable,) black hat, and white gloves.",
+   "verdict": "ocr_corrected",
+   "evidence": [
+    "EV-30"
+   ],
+   "kit_evidence": [
+    "EPK-13"
+   ],
+   "numbers": [],
+   "changes": [
+    {
+     "ocr": ";'d",
+     "printed": "and"
+    }
+   ],
+   "note": "",
+   "reading": "visual",
+   "source_key": "SENT1117",
+   "archive_identifier": "adams-sentinel-1863-11-17",
+   "leaves": 4,
+   "page_locator": "leaf 2 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-29.png",
+   "crop_sha256": "56dc0555c87f2d4e996bafa58a216be44734284d225befd1cad212c8af3e1f6f",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-30",
+   "scan": "S1117",
+   "leaf": 2,
+   "box": [
+    1740,
+    5950,
+    2480,
+    6150
+   ],
+   "dpi": 300,
+   "what": "the circular: 2d a white satin scarf, five inches wide, over the right shoulder",
+   "ocr_reading": "A-white satin sc:\"j f, five inches wide",
+   "printed_reading": "A white satin scarf, five inches wide, to be worn over the right shoulder",
+   "verdict": "ocr_corrected",
+   "evidence": [
+    "EV-30"
+   ],
+   "kit_evidence": [
+    "EPK-14"
+   ],
+   "numbers": [
+    "5"
+   ],
+   "changes": [
+    {
+     "ocr": "sc:\"j f,",
+     "printed": "scarf,"
+    }
+   ],
+   "note": "",
+   "reading": "visual",
+   "source_key": "SENT1117",
+   "archive_identifier": "adams-sentinel-1863-11-17",
+   "leaves": 4,
+   "page_locator": "leaf 2 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-30.png",
+   "crop_sha256": "eb723893876a1a4b3b346911e1ecb1d3698ea74153ccfed29a2d97003d6e494f",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-31",
+   "scan": "S1117",
+   "leaf": 2,
+   "box": [
+    1740,
+    6440,
+    2480,
+    6600
+   ],
+   "dpi": 300,
+   "what": "the circular: 4th each State marshal wears on the left breast a national rosette of \"red, white, and blue\" ribbon",
+   "ocr_reading": "upon the left breast a national rosette of",
+   "printed_reading": "upon the left breast a national rosette of \"red, white, and blue\" ribbon",
+   "verdict": "confirmed",
+   "evidence": [],
+   "kit_evidence": [
+    "EPK-15"
+   ],
+   "numbers": [],
+   "changes": [],
+   "note": "",
+   "reading": "visual",
+   "source_key": "SENT1117",
+   "archive_identifier": "adams-sentinel-1863-11-17",
+   "leaves": 4,
+   "page_locator": "leaf 2 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-31.png",
+   "crop_sha256": "aea8e89898b0225cc26c6d5ec9a2a0029a1a219700e5ad7ce563e062b4693766",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-32",
+   "scan": "S1117",
+   "leaf": 2,
+   "box": [
+    1740,
+    5420,
+    2480,
+    5740
+   ],
+   "dpi": 300,
+   "what": "the circular: the propriety of adopting a uniform dress and badge, proposed as a guide",
+   "ocr_reading": "a uniform dress and badge to be worn by them upon the occasion of the inauguration of the National Cemetery, at Gettysburg, on the 19th instant",
+   "printed_reading": "the propriety of adopting a uniform dress and badge to be worn by them upon the occasion of the inauguration of the National Cemetery, at Gettysburg, on the 19th instant, and to that end he would submit the following as a guide",
+   "verdict": "confirmed",
+   "evidence": [],
+   "kit_evidence": [
+    "EPK-16"
+   ],
+   "numbers": [],
+   "changes": [],
+   "note": "",
+   "reading": "visual",
+   "source_key": "SENT1117",
+   "archive_identifier": "adams-sentinel-1863-11-17",
+   "leaves": 4,
+   "page_locator": "leaf 2 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-32.png",
+   "crop_sha256": "fd2a0b73422c31060a19fc1634efcf38c16343be8e812e249e2e3083a890d337",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-33",
+   "scan": "BART",
+   "leaf": 39,
+   "box": [
+    380,
+    5150,
+    4100,
+    5540
+   ],
+   "dpi": 300,
+   "what": "Bartlett: a delegation of about fifty wounded soldiers of the Army of the Potomac from the York Hospital",
+   "ocr_reading": "a delegation of about fifty wounded soldiers of the Army of the Potomac, from the York Hospital",
+   "printed_reading": "a delegation of about fifty wounded soldiers of the Army of the Potomac, from the York Hospital.",
+   "verdict": "confirmed",
+   "evidence": [],
+   "kit_evidence": [
+    "EPK-19"
+   ],
+   "numbers": [
+    "fifty"
+   ],
+   "changes": [],
+   "note": "\"about fifty\", a round estimate of the compiler, not a count; the page is the opening of the chapter \"The Consecration\", without a printed folio",
+   "reading": "visual",
+   "source_key": "BART74",
+   "archive_identifier": "soldiersnational00bart",
+   "leaves": 136,
+   "page_locator": "leaf 39 of 136 of the scan; no printed folio on this page",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-33.png",
+   "crop_sha256": "8029cbebae13be2919072fc0e5110c4699511bfbce6bb060b6926b80ab81b670",
+   "read_date": "2027-01-02"
+  },
+  {
+   "id": "PR-34",
+   "scan": "C1116",
+   "leaf": 4,
+   "box": [
+    2950,
+    5230,
+    3620,
+    5960
+   ],
+   "dpi": 300,
+   "what": "the same Culp and Cobean advertisement in the Compiler: \"Fresh Reinforcements\", Hats, Caps, Boots and Shoes; dated June 9, 1862",
+   "ocr_reading": "HATS, CAPS, BOOTS AND SHOES",
+   "printed_reading": "Fresh Reinforcements. STRENGTHENING OUR POSITION. ... HATS, CAPS, BOOTS AND SHOES. We have every style of Spring and Summer Hats ... Boy's and Men's Hats and Caps of every description ... JOHN CULP, ALEX. COBEAN. June 9, 1862.",
+   "verdict": "confirmed",
+   "evidence": [],
+   "kit_evidence": [
+    "EPK-04",
+    "EPK-11"
+   ],
+   "numbers": [],
+   "changes": [],
+   "note": "dated June 9, 1862: the advertisement is a year and a half old in the issue of 16 November 1863",
+   "reading": "visual",
+   "source_key": "COMP1116",
+   "archive_identifier": "gettysburg-compiler-1863-11-16",
+   "leaves": 4,
+   "page_locator": "leaf 4 of 4 of the scan; the paper prints no page numbers",
+   "crop_file": "docs/battle-theatre/GOVERNANCE/horde/r22-2027-01-02/page-reads/PR-34.png",
+   "crop_sha256": "060c1e765e805d6a557f2255044beb652eade548142ef3d548729faffc0aa843",
+   "read_date": "2027-01-02"
+  }
+ ]
+}

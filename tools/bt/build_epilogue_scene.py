@@ -21,6 +21,14 @@ RECON = 'RECONSTRUCTED, not documented'
 norm = lambda s: re.sub(r'\s+', ' ', s).strip()
 ev = json.load(open(os.path.join(H, 'evidence.json'), encoding='utf-8'))
 EV = {e['id']: e for e in ev['evidence']}
+PR = json.load(open(os.path.join(H, 'page-image-reads.json'), encoding='utf-8'))
+PRD = {r['id']: r for r in PR['reads']}
+# evidence items whose every quotation was read on the page image (DEC-R22-EPILOGUE-PAGEREAD-1); EV-30 (third quotation) and EV-32 (fourth) were read in part only
+FULLY_READ = {'EV-09', 'EV-10', 'EV-11', 'EV-13', 'EV-14', 'EV-16', 'EV-21', 'EV-28', 'EV-29', 'EV-34'}
+
+
+def reads_of(evid):
+    return [r['id'] for r in PR['reads'] if evid in r['evidence']]
 
 
 def held(key):
@@ -67,7 +75,7 @@ def address_versions():
     hb9['differs_from'] = dict(version='ADDR-EV64', hunks=hunks, places=len(hunks), words_everett_side=sum(len(h['everett'].split()) for h in hunks), words_nps_side=sum(len(h['nps1962'].split()) for h in hunks),
                                note='the word-level places where the NPS 1962 printing differs from Everett 1864 (lower-cased words; punctuation, hyphenation and capitals not compared)')
     sent = dict(id='ADDR-SENT1863', source='SENT1124', page=None, text=None, selectable=False, default=False, tier='documented',
-                marker='registered, not selectable yet: the 1863 Adams Sentinel prints the remarks with [Applause] marks (EV-21) in an OCR text layer with interleaved columns; a transcription needs the page image (r22-2027-eg-05)')
+                marker='registered, not selectable yet: the 1863 Adams Sentinel prints the remarks with [Applause] marks (EV-21); the three marks were read on the page image (PR-11, PR-12, PR-13: "[Applause ]" after "created equal.", "[Applause.]" after "detract.", "[Long continued applause ]" at the end); the whole of the remarks has not been transcribed from the page, which is still owed (r22-2027-eg-05)')
     return [ev64, bart, hb9, sent]
 
 
@@ -101,24 +109,24 @@ def scenarios():
         opt('dirge-first', 'A dirge opens the ceremonies (then the prayer)', 'dirge-prayer', ['EV-05'], 'documented', NONLEAD, 'NPS Handbook 9'),
         opt('dirge-after-prayer', 'The prayer, then a dirge', 'prayer-dirge', ['EV-15'], 'documented', NONLEAD, 'the 1863 Compiler, OCR')], display_start='dirge-programme')
     S['platform'] = dict(id='EC-05', label='Position of the platform', rows=['E-011'], register='EG-0022', options=[
-        opt('plat-centre', 'In the centre of the cemetery grounds', 'centre', ['EV-13'], 'documented', NONLEAD, 'the 1863 Adams Sentinel, OCR'),
+        opt('plat-centre', 'In the centre of the cemetery grounds', 'centre', ['EV-13'], 'documented', NONLEAD, 'the 1863 Adams Sentinel, page image read (PR-05)'),
         opt('plat-evergreen', 'On the Evergreen Cemetery side of the dividing fence', 'evergreen', ['PDF B.12.3 S-083'], P, LEAD, 'Wills (1992) and Frassanito (1995) as the plan cites them; neither is held')], display_start='plat-centre')
     S['weather'] = dict(id='EC-06', label='Weather on 19 November', rows=['E-007'], register='EG-0022', options=[
-        opt('wx-clear', 'A clear sky at dawn, hills dim in November mists', 'clear', ['EV-14', 'EV-32'], 'documented', NONLEAD, 'the 1863 Adams Sentinel, OCR'),
+        opt('wx-clear', 'A clear sky at dawn, hills dim in November mists', 'clear', ['EV-14', 'EV-32'], 'documented', NONLEAD, 'the 1863 Adams Sentinel, page image read (PR-06, PR-09; a second printing in the Compiler of 23 November, PR-18)'),
         opt('wx-cloudy', 'Cloudy, clearing at the prayer', 'cloudy-clearing', ['PDF B.12.2 E-007'], P, LEAD, 'Wikipedia via the plan'),
         opt('wx-perfect', 'A "perfect" morning', 'perfect', ['PDF B.12.2 E-007'], P, LEAD, 'the student blog post of the plan')], display_start='wx-clear', effect='recorded and shown; the sky layer does not read it yet (open gap, see the panel)')
     S['reaction'] = dict(id='EC-07', label="Reaction to the President's remarks", rows=['E-011'], register='EG-0022', options=[
-        opt('rx-applause', 'Applause marked in the report of the day', 'applause', ['EV-21'], 'documented', NONLEAD, 'the 1863 Adams Sentinel prints [Applause] marks; a report, not a measurement of volume'),
+        opt('rx-applause', 'Applause marked in the report of the day', 'applause', ['EV-21'], 'documented', NONLEAD, 'the 1863 Adams Sentinel prints [Applause] marks (page image read, PR-11 to PR-13); a report, not a measurement of volume'),
         opt('rx-muted', 'A muted reaction', 'muted', ['PDF B.12.2 E-011'], P, LEAD, 'Eyewitness to History via the plan')], display_start='rx-applause')
     S['crowd'] = dict(id='EC-08', label='Size of the crowd at the stand', rows=['E-011'], register='EG-0919', unit='persons', options=[
         opt('crowd-15000', '15,000', 15000, ['EV-12'], 'documented', NONLEAD, 'NPS Handbook 9, caption of the Bachrach photograph: the audience "estimated at 15,000" (an estimate, not a count)'),
-        opt('crowd-20000', 'At least 20,000', 20000, ['EV-11'], 'documented', NONLEAD, 'the 1863 Adams Sentinel: "at least twenty thousand citizens" round the stand (an editor\'s estimate)'),
-        opt('crowd-40000', 'Up to 40,000 (the town crowd)', 40000, ['EV-11'], 'documented', NONLEAD, 'the 1863 Adams Sentinel: the number "variously estimated at from twenty to forty thousand" is the town crowd, not the crowd at the stand')], display_start='crowd-15000')
+        opt('crowd-20000', 'At least 20,000', 20000, ['EV-11'], 'documented', NONLEAD, 'the 1863 Adams Sentinel: "at least twenty thousand citizens" round the stand (an editor\'s estimate; page image read, PR-05)'),
+        opt('crowd-40000', 'Up to 40,000 (the town crowd)', 40000, ['EV-11'], 'documented', NONLEAD, 'the 1863 Adams Sentinel: the number "variously estimated at from twenty to forty thousand" is the town crowd, not the crowd at the stand (page image read, PR-06; the Compiler of 23 November prints the same words, PR-18)')], display_start='crowd-15000')
     S['hymn'] = dict(id='EC-09', label="Initials of the hymn's author", rows=['E-010'], register='EG-0022', options=[
-        opt('hymn-bb', 'B. B. French', 'B. B. French', ['EV-07'], 'documented', NONLEAD, 'the printed programme'),
-        opt('hymn-cb', 'C. B. French', 'C. B. French', ['EV-16'], 'documented', NONLEAD, 'the 1863 Adams Sentinel, OCR')], display_start='hymn-bb')
+        opt('hymn-bb', 'B. B. French', 'B. B. French', ['EV-07', 'EV-16'], 'documented', NONLEAD, 'the printed programme; the 1863 Adams Sentinel prints "composed by Hon. B. B. French" (page image read, PR-10)'),
+        opt('hymn-cb', 'C. B. French', 'C. B. French', ['EV-16'], 'inferred', NONLEAD, 'WITHDRAWN BY THE PAGE READ, kept listed for the owner (only the owner removes an option, Law cl. 6): the text layer of the 1863 Adams Sentinel reads "C. B.", the page prints "B. B." (PR-10); no held source prints "C. B. French"')], display_start='hymn-bb')
     S['stockton'] = dict(id='EC-10', label="Stockton's office", rows=['E-007'], register='EG-0022', options=[
-        opt('stk-senate', 'Chaplain of the Senate', 'Senate', ['EV-34'], 'documented', NONLEAD, 'the 1863 Adams Sentinel, OCR'),
+        opt('stk-senate', 'Chaplain of the Senate', 'Senate', ['EV-34'], 'documented', NONLEAD, 'the 1863 Adams Sentinel, page image read (PR-14)'),
         opt('stk-house', 'Chaplain of the House of Representatives', 'House', ['EV-35'], 'documented', NONLEAD, 'NPS Handbook 9')], display_start='stk-senate')
     S['address'] = dict(id='EC-11', label='Wording of the remarks shown', rows=['E-011'], register='EG-0022', note='the plan recommends the text the reporters printed on the day: PENDING OWNER', options=[
         opt('addr-ev64', 'Everett 1864, p. 84', 'ADDR-EV64', ['EV-18'], 'documented', NONLEAD, 'identical, word for word, to Bartlett 1874 p. 59'),
@@ -144,17 +152,17 @@ def groups():
                     instancing='one-to-one up to the figure; never capped', image_check_owed=image_checked, note=note)
     return [
         g('G-WOUNDED-YORK', 'Wounded soldiers of the Army of the Potomac from the York Hospital', 'wounded', 'dc-wounded', z(50), ['EV-17'], 'documented', 'in the procession and on the grounds (EV-17); drawn at the front on the left of the stand: the space of the military (EV-06)',
-          'count "about fifty" documented; dress not stated: ' + RECON, ['S-087', 'E-005'], 'r22-2027-eg-01', note='"about fifty": drawn as 50'),
+          'count "about fifty" documented (Bartlett, page image read, PR-33: "about fifty wounded soldiers of the Army of the Potomac, from the York Hospital"; a round estimate of the compiler, not a count); dress not stated: ' + RECON, ['S-087', 'E-005'], 'r22-2027-eg-01', note='"about fifty": drawn as 50'),
         g('G-CAV-20PA', 'Twentieth Pennsylvania Cavalry', 'soldier', 'dc-soldier', z(120), ['EV-09'], 'documented', 'the military close up on the left of the stand (EV-06); drawn on foot: mounted or on foot is not stated',
-          '"one hundred and twenty in number" in the OCR of the 1863 Sentinel (page-image read owed); dress and mount: ' + RECON, ['S-087', 'E-004'], 'r22-2027-eg-01', image_checked=True),
+          '"one hundred and twenty in number", printed in the 1863 Sentinel of 24 November (page image read, PR-01; the same line in the Compiler of 23 November, PR-16); dress and mount: ' + RECON, ['S-087', 'E-004'], 'r22-2027-eg-01'),
         g('G-ODD-GBG', 'Odd Fellows of Gettysburg', 'civ-man', 'dc-civ-man', z(250), ['EV-10'], 'documented', 'the civic procession advances and occupies the area in front of the stand (EV-06)',
-          '"two hundred and fifty men" in the OCR of the 1863 Compiler (page-image read owed); regalia and dress not stated: ' + RECON, ['S-087'], 'r22-2027-eg-01', image_checked=True),
+          '"two hundred and fifty men", printed in the 1863 Sentinel (page image read, PR-04) and the 1863 Compiler (PR-17); regalia and dress not stated: ' + RECON, ['S-087'], 'r22-2027-eg-01'),
         g('G-ODD-HANOVER', 'Hanover Lodge of Odd Fellows', 'civ-man', 'dc-civ-man', z(100), ['EV-09'], 'documented', 'the civic procession, in front of the stand (EV-06)',
-          '"one hundred strong" in the OCR of the 1863 Sentinel (page-image read owed); dress not stated: ' + RECON, ['S-087'], 'r22-2027-eg-01', image_checked=True),
+          '"one hundred strong, with Odd Fellows from other places", printed in the 1863 Sentinel (page image read, PR-04) and the Compiler (PR-17); dress not stated: ' + RECON, ['S-087'], 'r22-2027-eg-01'),
         g('G-CORDON', 'Soldiers of the cordon round the crowd at the stand', 'soldier', 'dc-soldier', None, ['EV-11'], 'documented', 'a cordon "in the form of a circle outside of the crowd congregated near the stand and entirely surrounding it" (EV-11)',
-          'the cordon is documented; the number of its men is not stated: the cordon is drawn from the share of soldiers of the unnamed remainder (' + RECON + ')', ['S-087'], 'r22-2027-eg-01'),
+          'the cordon is documented (page image read, PR-07); the number of its men is not stated: the cordon is drawn from the share of soldiers of the unnamed remainder (' + RECON + ')', ['S-087'], 'r22-2027-eg-01'),
         g('G-5NYHA', 'Fifth New York Heavy Artillery, band and regiment', 'soldier', 'dc-soldier', None, ['EV-09'], 'documented', 'the military, on the left of the stand (EV-06)',
-          'presence documented (OCR); the number of men is not stated: not drawn as a separate body (open gap, r22-2027-eg-05); no July army unit is drawn', ['S-087', 'E-004'], 'r22-2027-eg-05', image_checked=True),
+          'presence documented (page image read, PR-03: "Fifth New York Heavy Artillery Regiment, under command of Colonel Murry", with its band); the page prints no number of men: not drawn as a separate body (open gap, r22-2027-eg-05); no July army unit is drawn', ['S-087', 'E-004'], 'r22-2027-eg-05'),
         g('G-BANDS', "Birgfeld's Band of Philadelphia and the Marine Band", 'musician', 'dc-soldier', None, ['EV-02', 'EV-07'], 'documented', 'the band of the printed order (EV-07)',
           'presence documented; the number of players is not stated: not drawn (open gap, EG-0127)', ['E-006', 'E-008'], 'EG-0127'),
         g('G-MARSHALS', 'Marshals of the civic procession', 'marshal', 'dc-marshal', None, ['EV-01', 'EV-30'], 'documented', 'the civic procession',
@@ -245,7 +253,7 @@ def build():
             for m in re.findall(r'\bEV-\d\d\b', o): used.add(m)
     S, Gr, Rm, Dr, Ac, Pg, Gd, Av = scenarios(), groups(), residual(), dress(), actors(), program(), ground(), address_versions()
     for x in (S, Gr, Rm, Dr, Ac, Pg, Gd): walk(x)
-    evid = [dict(id=e['id'], source=e['source'], claim=e['claim'], quotes=e['quotes'], printed_page=e['printed_page'], ocr_quality=e['ocr_quality'], image_checked=False, rows=e['rows'], note=e.get('note', ''), ledger_tier=e['proposed_tier']) for e in ev['evidence']]
+    evid = [dict(id=e['id'], source=e['source'], claim=e['claim'], quotes=e['quotes'], printed_page=e['printed_page'], ocr_quality=e['ocr_quality'], image_checked=e['id'] in FULLY_READ, page_image_reads=reads_of(e['id']), page_read=[dict(id=i, leaf=PRD[i]['leaf'], of=PRD[i]['leaves'], verdict=PRD[i]['verdict'], printed_reading=PRD[i]['printed_reading'], note=PRD[i]['note']) for i in reads_of(e['id'])], rows=e['rows'], note=e.get('note', ''), ledger_tier=e['proposed_tier']) for e in ev['evidence']]
     have = {e['id'] for e in evid}
     assert used <= have, sorted(used - have)
     return dict(
@@ -257,7 +265,7 @@ def build():
         evidence=evid, failed_lookups=[dict(id=f['id'], looked_for=f['looked_for'], note=f.get('note', '')) for f in ev['failed_lookups']],
         scenarios=S,
         crowd=dict(range=dict(min=15000, max=40000, unit='persons', tier='documented', basis=['EV-11', 'EV-12'],
-                              basis_text='estimates of the day and of a later handbook, not counts: 15,000 (the audience of the Bachrach photograph, NPS Handbook 9), "at least twenty thousand" round the stand and "from twenty to forty thousand" in the town (the 1863 Adams Sentinel). No source counts the crowd (F-11).'),
+                              basis_text='estimates of the day and of a later handbook, not counts: 15,000 (the audience of the Bachrach photograph, NPS Handbook 9), "at least twenty thousand" round the stand and "from twenty to forty thousand" in the town (the 1863 Adams Sentinel, page image read, PR-05 and PR-06). No source counts the crowd (F-11).'),
                    named=Gr, remainder=Rm, density=dict(persons_per_m2_front=1.6, persons_per_m2_back=0.7, tier=P, note='the density falls from the front of the stand to the edge of the crowd; procedural, ' + RECON + '; the area grows with the figure and the figure is never capped'),
                    front_row_m=5.0, cordon_ring_m=4.0),
         dress_classes=Dr, actors=Ac, program=Pg, address_versions=Av,

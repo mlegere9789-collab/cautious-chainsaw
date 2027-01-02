@@ -16,7 +16,7 @@ What the units are (one per dress class of app/data/epilogue-scene.json, `kit_un
 What is sourced and what is not (Law cl. 3, 4, 7):
   * An item is dated by what the held 1863 newspapers print: an advertisement of a Gettysburg shop in the Gettysburg Compiler of 16 November or the Adams Sentinel of 17 November 1863 shows the class of garment on sale in
     the town on that date. valid_from is that issue date (the first day the held text shows it; nothing earlier is claimed), valid_to 'open' (no held source ends it). validity_tier 'inferred': a line of an OCR text layer,
-    page image not read, page number not marked in the text layer (page null, the reason in the record). Nothing is 'documented' by it: that a person of the crowd wore the garment is not stated by any source.
+    page image read 2027-01-02 (DEC-R22-EPILOGUE-PAGEREAD-1), page number: the papers print none (the leaf of the scan is in the record). Nothing is 'documented' by it: that a person of the crowd wore the garment is not stated by any source.
   * The marshals' dress is the PRESCRIBED dress of the circular of 10 November (Sentinel of 17 November): tier inferred (a prescription, text layer noisy, whether each marshal wore it is not stated).
   * An item with no source (widows' black, the crape veil, the boys' trousers, the injured men's aids) is plausible-procedural 'RECONSTRUCTED, not documented', its window is the two scene days themselves (a window
     of the scene, not a measurement of the item) and the register entry is named on it.
@@ -30,6 +30,7 @@ OUT = os.path.join(ROOT, 'docs', 'battle-theatre', 'kit', 'epilogue_kit.json')
 TMP = os.path.join(ROOT, 'tmp')
 SCENE_DAYS = ['1863-11-18', '1863-11-19']
 SHARE_WEIGHT = {'all': 1.0, 'most': 6.0, 'majority': 6.0, 'minority': 2.0, 'some': 2.0, 'few': 1.0, 'rare': 0.5}
+PAGE_READS = os.path.join(ROOT, 'docs', 'battle-theatre', 'GOVERNANCE', 'horde', 'r22-2027-01-02', 'page-image-reads.json')
 NO_PAGE = 'page not marked in the text layer of the issue (a four-page newspaper, OCR of the scan); page-image read owed (EG-0998)'
 
 SOURCES = {
@@ -42,18 +43,18 @@ SOURCES = {
 
 # id: (source, quote, issue date or None, printed page or None, ocr quality, what it shows and what it does not)
 EVIDENCE = {
-    'EPK-01': ('EPK-COMP-1863-11-16', 'FROCK COAT3 AND BUSINESS COATS', 'noisy', 'an advertisement of a clothing store: frock coats and business coats on sale in Gettysburg on 16 November 1863 (the digit 3 is the text layer\'s)'),
+    'EPK-01': ('EPK-COMP-1863-11-16', 'FROCK COAT3 AND BUSINESS COATS', 'noisy', 'an advertisement of a clothing store (Picking\'s Clothing Store, Baltimore Street): frock coats and business coats on sale in Gettysburg on 16 November 1863 (the page prints COATS: the 3 is the text layer\'s misreading of S)'),
     'EPK-02': ('EPK-COMP-1863-11-16', 'OVERCOATS AND', 'noisy', 'the same advertisement: overcoats on sale on 16 November 1863'),
-    'EPK-03': ('EPK-COMP-1863-11-16', 'Pants, Pantaloons, Vests.', 'noisy', 'a dry-goods advertisement: pants and pantaloons on sale on 16 November 1863'),
-    'EPK-04': ('EPK-SENT-1863-11-17', 'Hats, Caps, Boots and Shoes.', 'noisy', 'a shop advertisement: hats, caps, boots and shoes on sale on 17 November 1863 (the advertisement also speaks of spring and summer hats: it may be a standing one)'),
-    'EPK-05': ('EPK-SENT-1863-11-17', 'Balmoral Boots, Gaiters', 'noisy', 'a shop advertisement (the text layer reads the preceding word as Moroeco: Morocco): ladies\' Balmoral boots and gaiters on sale on 17 November 1863'),
-    'EPK-06': ('EPK-SENT-1863-11-17', 'Kid Gloves. Thread Gloves, Comforters', 'noisy', 'an advertisement: kid and thread gloves and comforters on sale on 17 November 1863'),
-    'EPK-07': ('EPK-SENT-1863-11-17', "Also, Shawls. Cloaking Clo'hs. Globes and Hosiery, Bonnets", 'noisy', 'a dry-goods advertisement (the text layer reads Clo\'hs for Cloths and Globes for Gloves): shawls and bonnets on sale on 17 November 1863'),
+    'EPK-03': ('EPK-COMP-1863-11-16', 'Pants, Pantaloons, Vests.', 'noisy', 'a dry-goods advertisement: pants and pantaloons on sale on 16 November 1863 (page read: the advertisement is George Arnold\'s, it lists over coats, dress coats, business coats, military blouses and pants, pantaloons and vests, and is dated Sept. 28, 1863 on the page: a standing advertisement)'),
+    'EPK-04': ('EPK-SENT-1863-11-17', 'Hats, Caps, Boots and Shoes.', 'noisy', 'a shop advertisement: hats, caps, boots and shoes on sale on 17 November 1863 (page read: the advertisement of John Culp and Alex. Cobean, Big Boot, Chambersburg street; it speaks of spring and summer hats, is dated June 10 in the Sentinel and June 9, 1862 in the Compiler: a STANDING advertisement, not a sign of the stock of November 1863)'),
+    'EPK-05': ('EPK-SENT-1863-11-17', 'Balmoral Boots, Gaiters', 'noisy', 'a shop advertisement (the page prints Morocco where the text layer reads Moroeco): ladies\' Morocco Balmoral boots and gaiters on sale on 17 November 1863 (page read: the advertisement is R. F. McIlheny\'s and is dated April 14: a standing advertisement)'),
+    'EPK-06': ('EPK-SENT-1863-11-17', 'Kid Gloves. Thread Gloves, Comforters', 'noisy', 'an advertisement (a clothing store whose refrain is "Go to Picking"): kid and thread gloves and comforters on sale on 17 November 1863 (page read: the stock list also has buckskin and cassimere gloves, shirts and suspenders)'),
+    'EPK-07': ('EPK-SENT-1863-11-17', "Also, Shawls. Cloaking Clo'hs. Globes and Hosiery, Bonnets", 'noisy', 'a dry-goods advertisement (page read: the text layer\'s Globes is Gloves, its Clo\'hs is Cloths, the letters of the last being damaged in the print): shawls and bonnets on sale on 17 November 1863'),
     'EPK-08': ('EPK-SENT-1863-11-17', 'fine Cloaks and furs', 'noisy', 'a Philadelphia house\'s advertisement in the Gettysburg paper: cloaks and furs on sale on 17 November 1863'),
-    'EPK-09': ('EPK-COMP-1863-11-16', "LADIES' DRESS GOODS", 'noisy', 'a dry-goods advertisement: cloth for ladies\' dresses on sale on 16 November 1863 (the cloth, not the made dress)'),
-    'EPK-10': ('EPK-SENT-1863-11-17', 'though hoop? are plenty there', 'noisy', 'a newspaper paragraph about the ladies of Memphis: hoops (hooped skirts) were in fashion in the United States in November 1863; it does not speak of Gettysburg'),
-    'EPK-11': ('EPK-SENT-1863-11-17', "Boy's and Men's Usits and Caps ol every description", 'noisy', 'a shop advertisement (the text layer reads Usits for Hats): boys\' and men\'s hats and caps on sale on 17 November 1863'),
-    'EPK-12': ('EPK-COMP-1863-11-16', 'For Men’s and Boys’ w ear', 'noisy', 'a dry-goods advertisement: cloth for men\'s and boys\' wear on sale on 16 November 1863'),
+    'EPK-09': ('EPK-COMP-1863-11-16', "LADIES' DRESS GOODS", 'noisy', 'a dry-goods advertisement: cloth for ladies\' dresses on sale on 16 November 1863 (the cloth, not the made dress; page read: A. Scott & Son\'s Spring Goods advertisement, dated May 18, 1863 on the page: a standing advertisement)'),
+    'EPK-10': ('EPK-SENT-1863-11-17', 'though hoop? are plenty there', 'noisy', 'a newspaper paragraph, Yankee-tism of Petticoat, about the ladies of Memphis (page read): hoops are "plenty there" but the ladies have agreed among themselves not to wear them, as a sign of Union feeling; it shows hooped skirts as a known fashion that can be bought, it does not show them worn, and it does not speak of Gettysburg'),
+    'EPK-11': ('EPK-SENT-1863-11-17', "Boy's and Men's Usits and Caps ol every description", 'noisy', 'a shop advertisement (page read: the text layer\'s Usits is Hats and its ol is of; the same standing Culp and Cobean advertisement as EPK-04): boys\' and men\'s hats and caps on sale on 17 November 1863'),
+    'EPK-12': ('EPK-COMP-1863-11-16', 'For Men’s and Boys’ w ear', 'noisy', 'a dry-goods advertisement: cloth for men\'s and boys\' wear on sale on 16 November 1863 (page read: the same Scott & Son advertisement as EPK-09, dated May 18, 1863)'),
     'EPK-13': ('EPK-SENT-1863-11-17', "preferable,) black hat, a ;'d white gloves.", 'noisy', 'the Chief Marshal\'s circular of 10 November, printed on 17 November: the prescribed dress of the State marshals (a plain black suit, a frock coat preferable, a black hat and white gloves; the text layer garbles the words between)'),
     'EPK-14': ('EPK-SENT-1863-11-17', 'five inches wide', 'noisy', 'the same circular: the white satin scarf, five inches wide, worn over the right shoulder (the words white satin sc are garbled in the text layer)'),
     'EPK-15': ('EPK-SENT-1863-11-17', 'upon the left breast a national rosette of', 'noisy', 'the same circular: each State marshal wears a national rosette of red, white and blue ribbon on the left breast'),
@@ -75,7 +76,7 @@ def item(iid, kind, army, label, tags, ev=(), basis='', gap=None):
     d = {'kind': kind, 'army': army, 'label': label, 'tags': sorted(tags), 'epilogue': True}
     if dates and dates[0] <= SCENE_DAYS[0]:
         d.update(valid_from=dates[0], valid_to='open', validity_rule='RX-EPI', validity_tier='inferred',
-                 validity_basis='first day the held 1863 newspapers print the class on sale in the town (%s); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image is not read (%s)' % (dates[0], ', '.join(ev)))
+                 validity_basis='first day the held 1863 newspapers print the class on sale in the town (%s); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image was read (DEC-R22-EPILOGUE-PAGEREAD-1) and the advertisement\'s own printed insertion date, where the page has one, is on the evidence line and does not move valid_from (%s)' % (dates[0], ', '.join(ev)))
     else:
         d.update(valid_from=SCENE_DAYS[0], valid_to=SCENE_DAYS[1], validity_rule='RX-EPI', validity_tier='plausible-procedural',
                  validity_basis='no held source dates the item: the window is the two scene days themselves, a window of the scene and not a measurement of the item (%s)' % (basis or gap or EG_KIT))
@@ -265,6 +266,16 @@ reg(unit('EPI.WOUNDED', 'Wounded soldiers of the Army of the Potomac from the Yo
     EG_KIT, {'documented': 'the delegation and its count (Bartlett)', 'open': 'dress and aids', 'default': 'the army\'s dress with the marked aids', 'tier': 'plausible-procedural', 'register': [EG_KIT, 'EG-0953']}))
 
 
+_READS = None
+
+
+def reads_of(eid):
+    global _READS
+    if _READS is None:
+        _READS = json.load(open(PAGE_READS, encoding='utf-8'))['reads']
+    return [r for r in _READS if eid in r['kit_evidence']]
+
+
 def build():
     srcs = {}
     for k, s in SOURCES.items():
@@ -272,9 +283,14 @@ def build():
     ev = {}
     for eid, (sk, quote, q, shows) in EVIDENCE.items():
         ev[eid] = {'source': sk, 'quote': quote, 'printed_page': EVIDENCE_PAGES.get(eid), 'page_status': 'read from a running head in the text' if eid in EVIDENCE_PAGES else NO_PAGE, 'ocr_quality': q, 'shows': shows}
+        rd = reads_of(eid)
+        if rd:
+            ev[eid]['page_status'] = 'page image read (DEC-R22-EPILOGUE-PAGEREAD-1): ' + '; '.join('%s: leaf %d of %d of the archive.org scan %s, %s, box %s of the 300 dpi render, crop %s' % (r['id'], r['leaf'], r['leaves'], r['archive_identifier'], r['verdict'], r['box'], r['crop_file'].rsplit('/', 1)[-1]) for r in rd)
+            ev[eid]['page_locator'] = '; '.join('leaf %d of %d (%s)' % (r['leaf'], r['leaves'], 'no printed page number' if r['scan'] != 'BART' else 'no printed folio on the page') for r in rd)
+            ev[eid]['page_image_read'] = {'reads': [r['id'] for r in rd], 'verdicts': sorted({r['verdict'] for r in rd}), 'printed_reading': ' | '.join(r['printed_reading'] for r in rd)}
     return {'meta': {'schema': 'kit-1', 'kind': 'epilogue_kit', 'note': 'kit data of the epilogue (18 and 19 November 1863): every entry carries its tier, its evidence and its register entry',
                      'counts': {'units': len(UNITS), 'items': len(ITEMS), 'evidence': len(ev), 'sources': len(srcs)},
-                     'rule': 'no item is documented: a held advertisement shows a class on sale on a date (inferred, OCR, page image not read); that a person wore it is in no held source (F-12); an item without a source is plausible-procedural, RECONSTRUCTED, not documented, with a window equal to the two scene days',
+                     'rule': 'no item is documented: a held advertisement shows a class on sale on a date (inferred; the page image was read on 2027-01-02 and several advertisements are standing ones that carry their own older insertion date); that a person wore it is in no held source (F-12); an item without a source is plausible-procedural, RECONSTRUCTED, not documented, with a window equal to the two scene days',
                      'presence_status': 'present_at_dedication_1863_11', 'scene_days': SCENE_DAYS},
             'sources': srcs, 'evidence': ev, 'items': dict(sorted(ITEMS.items())), 'units': UNITS}
 
