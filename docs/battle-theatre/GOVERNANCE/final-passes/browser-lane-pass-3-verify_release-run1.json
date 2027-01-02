@@ -1,0 +1,83 @@
+[
+ {
+  "train": "R1h",
+  "failures": [],
+  "checks": {
+   "manifest": {
+    "files": 2013,
+    "listed": 2013,
+    "extra": [],
+    "lost": [],
+    "bad": [],
+    "tree": "6c98928f972b5da01127336bbe649bbacf9ef50525abeecc66d0ac7d69f7cc8e",
+    "fileCount": 2013
+   },
+   "inheritedList": [],
+   "crawl": {
+    "files": 2013,
+    "references": 224,
+    "nonReferenceStringsIgnored": 29,
+    "uniqueTargets": 53,
+    "pagesFetched": 49,
+    "pagesNot200": [],
+    "newMissing": [],
+    "inheritedMissing": 0,
+    "unknownPathStatus": 404
+   },
+   "devpages": {
+    "status": {
+     "/diagnostics.html": 404,
+     "/diagnostics": 404,
+     "/unit-rendering-reference.html": 404,
+     "/unit-rendering-reference": 404
+    },
+    "expected": 404
+   },
+   "identity": {
+    "pagesCompared": 27,
+    "differences": []
+   },
+   "release": "69b0ea3c",
+   "assets": 4
+  }
+ },
+ {
+  "train": "cumulative",
+  "failures": [],
+  "checks": {}
+ },
+ {
+  "train": "all",
+  "failures": [],
+  "checks": {
+   "namesAcrossTrains": 4,
+   "releaseNames": {
+    "R1h": [
+     "index-69b0ea3c.js",
+     "HelpModal-69b0ea3c.js",
+     "BookmarkPanel-69b0ea3c.js"
+    ]
+   },
+   "legacy": {
+    "treeSha256": "90d819d0a948e0e0164333ab519f3941ab78ac147f4c93d8e18802dfb253905d",
+    "pinnedTree": "90d819d0a948e0e0164333ab519f3941ab78ac147f4c93d8e18802dfb253905d",
+    "entryMd5": "7ef75b95f4c02700430b8aa91e3a7459",
+    "pinnedEntryMd5": "7ef75b95f4c02700430b8aa91e3a7459",
+    "files": 119
+   },
+   "baseline": {
+    "tree": "d2b126e99a88cbd9d708c0db237d2fd1dfbe7a3bf8c8d41c473536d3f727be6d",
+    "locked": "d2b126e99a88cbd9d708c0db237d2fd1dfbe7a3bf8c8d41c473536d3f727be6d",
+    "files": 119,
+    "differsFromLegacy": [
+     "data/terrain.json",
+     "index.html"
+    ],
+    "lockedDrift": [
+     "data/terrain.json",
+     "index.html"
+    ]
+   }
+  }
+ }
+]

@@ -4,6 +4,7 @@
 // PNG files named NN-name.png plus shots.json (name, file, what it shows). The pictures are for the tutorial: they are looked at by a person before they are used.
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { pathToFileURL } from 'node:url';
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
+const EPI = process.argv.includes('--epi-only');      // --epi-only : skip every picture step but the epilogue scene ones (use with --first N)
 const ONLY = arg('only', '') ? arg('only').split(',') : null;      // --only a,b : take just these pictures (the other steps run with few frames)
 const REPO = path.resolve(arg('repo', '.')), OUT = path.resolve(arg('out', 'shots')), [VW, VH] = arg('viewport', '1440x810').split('x').map(Number), FRAMES = +arg('frames', 24);
 const ROOT = path.join(REPO, 'docs/battle-theatre');
@@ -16,7 +17,7 @@ const srv = http.createServer((q, s) => {
 await new Promise(r => srv.listen(0, '127.0.0.1', r)); const base = `http://127.0.0.1:${srv.address().port}`;
 const { chromium } = await import(pathToFileURL(path.join(REPO, 'node_modules/playwright-core/index.mjs')).href);
 const ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
-fs.mkdirSync(OUT, { recursive: true }); const list = []; let n = 0;
+fs.mkdirSync(OUT, { recursive: true }); const list = []; let n = +arg('first', 1) - 1;
 const br = await chromium.launch({ channel: 'chrome', headless: true, args: ARGS }).catch(() => chromium.launch({ headless: true, args: ARGS }));
 const ctx = await br.newContext({ viewport: { width: VW, height: VH }, reducedMotion: 'no-preference' }); ctx.setDefaultTimeout(600000);
 const page = await ctx.newPage(); const errors = []; page.on('pageerror', e => errors.push(String(e.message || e).slice(0, 200))); page.on('console', m => { if (m.type() === 'error') errors.push(m.text().slice(0, 200)); });
@@ -28,7 +29,7 @@ const at = (d, h, m = 0) => page.evaluate(([d, h, m]) => import(new URL('./src/c
 const closeDrawer = async () => { await page.evaluate(() => { const b = document.querySelector('#bt-drawer-close'); if (b && !document.querySelector('#bt-drawer').hidden) b.click(); }); await fr(3); };
 const drawer = async (name, extra) => { await closeDrawer(); await page.click(`[data-panel="${name}"]`); await fr(4); if (extra) await extra(); await page.waitForTimeout(400); };
 try {
-  await page.goto(base + '/app/index.html', { waitUntil: 'load' }); await page.waitForTimeout(800); await shot('landing', 'The landing page of the Battle Theatre: title, the three facts and the two buttons');
+  await page.goto(base + '/app/index.html', { waitUntil: 'load' }); await page.waitForTimeout(800); if (!EPI) await shot('landing', 'The landing page of the Battle Theatre: title, the three facts and the two buttons');
   await page.click('[data-bt-enter]'); await page.waitForFunction(() => window.btApp && window.btApp.ready, null, { timeout: 900000, polling: 1000 }); console.log('entered');
   await page.evaluate(() => window.btApp.frames(6));
   probe = await page.evaluate(() => { const a = window.btApp, th = a.theatre, o = {}; const g = f => { try { return f(); } catch (e) { return 'ERR ' + e.message; } };
@@ -37,6 +38,7 @@ try {
     o.structs = g(() => th.structs.model.counts); o.header = g(() => a.stage.header()); o.stats = g(() => th.stats); o.ext = g(() => a.ext.status().map(m => ({ path: m.path, state: m.state, panels: m.panels, toggles: m.toggles }))); o.api = a.api; o.settings = g(() => th.state.settings);
     o.tlOverlay = g(() => Object.keys(th.tlOverlay || {})); o.epilogueRows = g(() => (th.epilogueRows || []).length); o.ribbon = g(() => document.querySelector('#bt-ribbon').textContent); o.tools = [...document.querySelectorAll('.tool')].map(b => ({ text: b.textContent.trim(), label: b.getAttribute('aria-label'), hidden: b.hidden })); o.chapterBtn = document.querySelector('#bt-chapter').textContent; o.stamp = g(() => document.body.innerText.match(/staging build[^\n]*/i)?.[0] || null); return o; });
   save(); console.log('probe saved');
+  if (!EPI) {
   await at(3, 13, 30); await fr(); await shot('overview', 'The whole field on 3 July at 13:30: the top bar, the clock face, the conditions, the evidence marks and their legend, and the time dock');
   // a unit close up, selected
   const ui = await page.evaluate(() => { const a = window.btApp, L = a.layer, w = a.theatre.world, f = w.unitF; for (let i = 0; i < L.units.length; i++) if (a.stage.present[i] && w.units[i].count > 20) return i; return -1; });
@@ -66,6 +68,20 @@ try {
   await at(3, 13, 30); await fr();
   await page.click('#bt-cinema'); await page.waitForTimeout(6000); await fr(6); await shot('cinema', 'The cinema view: panels hidden, the frame closed in, a caption naming the timeline row the shot is anchored to and its tier, and the chapter chips of the film');
   await page.keyboard.press('Escape'); await fr(4);
+  }
+  // the epilogue scene of 19 November 1863 (R22), reached the way a visitor reaches it: the dock button (the time jump veil is held for the picture), then the panel's own camera buttons. Epilogue clock minutes: 171 days x 1440 + the time of day.
+  const epiAt = async (h, m = 0) => { await page.evaluate(([t]) => { const a = window.btApp; a.setPlaying(false); a.setTime(t, { chapter: 'epilogue' }); }, [171 * 1440 + h * 60 + m]); await fr(6); };
+  const epiAct = async act => { await page.evaluate(a => { const b = document.querySelector(`[data-epi-act="${a}"]`); if (b) b.click(); }, act); await fr(8); };
+  await page.evaluate(() => { const a = window.btApp; a.setPlaying(false); a.setTime(33 * 1440 + 21 * 60, { chapter: 'battle' }); }); await fr(3);
+  await page.evaluate(() => { window.btApp.theatre.epilogueScene.swirl().ms = 600000; });      // the veil is held so that it can be photographed; it is stopped right after
+  await page.click('#bt-chapter'); await page.waitForFunction(() => !!document.querySelector('[data-epi-swirl]'), null, { timeout: 30000 }).catch(() => { }); await page.waitForTimeout(500);
+  await shot('time-jump', 'The time jump from the battle to the epilogue: the veil over the field with its label saying it is a presentation device and not history, and the documented states of 19 November beside their tier marks');
+  await page.evaluate(() => { const w = window.btApp.theatre.epilogueScene.swirl(); w.ms = 3600; w.stop(); }); await page.waitForFunction(() => !document.querySelector('[data-epi-swirl]'), null, { timeout: 60000 }).catch(() => { }); await fr(4);
+  await epiAt(13, 30);
+  await drawer('more'); await page.evaluate(() => { const b = document.querySelector('[data-xpanel="epilogue-scene"]'); if (b) b.click(); }); await fr(4); await page.waitForTimeout(500);
+  await shot('epilogue-panel', 'The Epilogue scene panel opened from More: the front-row and stand-from-above buttons, the source conflicts as choices with none chosen, the crowd range, the programme and the marked gaps');
+  await epiAct('overview'); await closeDrawer(); await fr(6); await shot('epilogue-crowd', 'The epilogue at 13:30 on 19 November 1863 seen from above the stand: the crowd drawn one figure to a person, the platform, and the note of the scene on the picture');
+  await drawer('more'); await page.evaluate(() => { const b = document.querySelector('[data-xpanel="epilogue-scene"]'); if (b) b.click(); }); await fr(3); await epiAct('front-row'); await closeDrawer(); await fr(6); await shot('epilogue-front-row', 'The front-row view of the epilogue scene: the platform party and the lectern seen from among the crowd');
   console.log('errors', errors.length);
 } catch (e) { console.log('FAILED', e.message); process.exitCode = 1; }
-finally { fs.writeFileSync(path.join(OUT, 'shots.json'), JSON.stringify({ viewport: [VW, VH], shots: list, pageErrors: errors }, null, 1)); await br.close().catch(() => { }); srv.close(); }
+finally { save(); await br.close().catch(() => { }); srv.close(); }

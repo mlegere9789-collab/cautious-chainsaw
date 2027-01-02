@@ -1,0 +1,11 @@
+--- a/docs/battle-theatre/app/src/ext/epilogue/index.mjs
++++ b/docs/battle-theatre/app/src/ext/epilogue/index.mjs
+@@ -101,7 +101,7 @@
+ function mountHud(s) {
+   const stage = document.getElementById('bt-canvas')?.parentElement; if (!stage) return;
+   const el = s.hud = document.createElement('div'); el.id = 'epi-hud'; el.setAttribute('data-epi-hud', ''); el.setAttribute('aria-live', 'off'); el.hidden = true;
+-  el.style.cssText = 'position:absolute;left:50%;transform:translateX(-50%);bottom:104px;max-width:min(640px,64%);max-height:34%;overflow:hidden;background:rgba(16,14,10,.74);color:#f1e6c8;padding:6px 10px;border:1px solid #8a7a52;border-radius:6px;font-size:12px;line-height:1.3;pointer-events:none;z-index:20';
++  el.style.cssText = 'position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--dock-h,118px) + var(--safe-b,0px) + 72px);max-width:min(640px,calc(100% - 2 * (var(--gut,16px) + 380px + 14px)));max-height:34%;overflow:hidden;background:rgba(16,14,10,.74);color:#f1e6c8;padding:6px 10px;border:1px solid #8a7a52;border-radius:6px;font-size:12px;line-height:1.3;pointer-events:none;z-index:20';
+   stage.appendChild(el);
+ }
+ function updateHud(s) {

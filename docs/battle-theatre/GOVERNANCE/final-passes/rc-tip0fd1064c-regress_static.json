@@ -1,0 +1,960 @@
+{
+ "schema": "accept-regress-static/1",
+ "baseline": "baseline/dist",
+ "candidate": "deliver/gettysburg-R1h-69b0ea3c-tip0fd1064c-PRODUCTION.zip",
+ "defects": [],
+ "notes": [
+  {
+   "code": "file-missing:waived",
+   "where": "assets/InterpolationWorker-ufiwa2-e.js",
+   "detail": "in the published build, absent from the candidate -- WAIVED: Orphan build artefact deleted on purpose by the R0 mechanism: the 672-byte script (a main-thread-free lerp of lat/lng/bearing/strength between two ticks) is named by no file of the published build (not the entry bundle, not index.html, not sw.js), so the published app never started it. The map animation is the bundle's own requestAnimationFrame loop, which the candidate keeps (groups B and later change what it draws, not that it exists)."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/casualty_apportionment.json",
+   "detail": "/notable_intensity_notes/highest_single_regiment_rate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day1.json",
+   "detail": "/events[4]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day1.json",
+   "detail": "/events[5]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day1.json",
+   "detail": "/events[6]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day1.json",
+   "detail": "/events[11]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day1.json",
+   "detail": "/events[12]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day1.json",
+   "detail": "/events[13]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day1.json",
+   "detail": "/events[15]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day1.json",
+   "detail": "/events[18]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day1.json",
+   "detail": "/events[19]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day1.json",
+   "detail": "/events[23]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day1.json",
+   "detail": "/events[25]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day1.json",
+   "detail": "/events[26]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day1.json",
+   "detail": "/events[28]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day1.json",
+   "detail": "/events[29]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day1.json",
+   "detail": "/events[30]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day1.json",
+   "detail": "/events[32]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day1.json",
+   "detail": "/events[33]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day1.json",
+   "detail": "/events[34]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day1.json",
+   "detail": "/events[35]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day1.json",
+   "detail": "/events[41]/narrative: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events: array shrank 49 -> 46 -- WAIVED: Rows deleted on purpose by DATA patches (pos-del: impossible or contradicted position; pre: unit shown before its documented arrival; cav3-del / chr-del: wrong day or time), each with its source in docs/data-audit/fixes.json. The arithmetic (shrink = deleting patches minus adding patches) was verified; the patch ids are listed."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events[3]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events[5]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events[7]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events[8]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events[13]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events[14]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events[15]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events[16]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events[17]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events[18]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events[19]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events[20]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events[24]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events[25]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events[26]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events[27]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events[28]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events[29]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events[30]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events[31]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events[32]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events[35]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events[39]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events[41]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events[44]/units_involved: array shrank 3 -> 2 -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day2.json",
+   "detail": "/events[45]/narrative: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day3.json",
+   "detail": "/events[0]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day3.json",
+   "detail": "/events[2]/units_involved: array shrank 2 -> 1 -- WAIVED: NOT a loss. The comparator pairs array elements by index; DATA patches deleted or added rows above this one, so the published value sits at another index of the same file; the identical key and value were verified present in the candidate file."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day3.json",
+   "detail": "/events[2]/flag: key removed -- WAIVED: NOT a loss. The comparator pairs array elements by index; DATA patches deleted or added rows above this one, so the published value sits at another index of the same file; the identical key and value were verified present in the candidate file."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day3.json",
+   "detail": "/events[5]/units_involved: array shrank 4 -> 2 -- WAIVED: NOT a loss. The comparator pairs array elements by index; DATA patches deleted or added rows above this one, so the published value sits at another index of the same file; the identical key and value were verified present in the candidate file."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day3.json",
+   "detail": "/events[7]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day3.json",
+   "detail": "/events[10]/narrative: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day3.json",
+   "detail": "/events[11]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day3.json",
+   "detail": "/events[12]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day3.json",
+   "detail": "/events[19]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day3.json",
+   "detail": "/events[21]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day3.json",
+   "detail": "/events[23]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day3.json",
+   "detail": "/events[26]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day3.json",
+   "detail": "/events[27]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day3.json",
+   "detail": "/events[28]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day3.json",
+   "detail": "/events[29]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day3.json",
+   "detail": "/events[30]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day3.json",
+   "detail": "/events[31]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day3.json",
+   "detail": "/events[32]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day3.json",
+   "detail": "/events[34]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day3.json",
+   "detail": "/events[35]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day3.json",
+   "detail": "/events[36]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day3.json",
+   "detail": "/events[39]/flag: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/chronology_day3.json",
+   "detail": "/events[40]/narrative: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/density_artillery_positions.json",
+   "detail": "/placements: array shrank 36 -> 35 -- WAIVED: Rows deleted on purpose by DATA patches (pos-del: impossible or contradicted position; pre: unit shown before its documented arrival; cav3-del / chr-del: wrong day or time), each with its source in docs/data-audit/fixes.json. The arithmetic (shrink = deleting patches minus adding patches) was verified; the patch ids are listed."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/density_artillery_positions.json",
+   "detail": "/placements[9]/notes: key removed -- WAIVED: NOT a loss. The comparator pairs array elements by index; DATA patches deleted or added rows above this one, so the published value sits at another index of the same file; the identical key and value were verified present in the candidate file."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/density_artillery_positions.json",
+   "detail": "/placements[14]/notes: key removed -- WAIVED: NOT a loss. The row shifted index (see cause moved) and its note was rewritten by a DATA note patch (regex find/replace in fixes.json, ids in patch_ids); the row keeps a `notes` value."
+  },
+  {
+   "code": "file-shrank:waived",
+   "where": "data/density_day1_ironbrigade.json",
+   "detail": "4077 -> 753 bytes (more than half lost) -- WAIVED: Rows deleted on purpose by DATA patches (pos-del: impossible or contradicted position; pre: unit shown before its documented arrival; cav3-del / chr-del: wrong day or time), each with its source in docs/data-audit/fixes.json. The arithmetic (shrink = deleting patches minus adding patches) was verified; the patch ids are listed."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/density_day1_ironbrigade.json",
+   "detail": "/placements: array shrank 16 -> 1 -- WAIVED: Rows deleted on purpose by DATA patches (pos-del: impossible or contradicted position; pre: unit shown before its documented arrival; cav3-del / chr-del: wrong day or time), each with its source in docs/data-audit/fixes.json. The arithmetic (shrink = deleting patches minus adding patches) was verified; the patch ids are listed."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/density_day1_iverson.json",
+   "detail": "/placements: array shrank 17 -> 11 -- WAIVED: Rows deleted on purpose by DATA patches (pos-del: impossible or contradicted position; pre: unit shown before its documented arrival; cav3-del / chr-del: wrong day or time), each with its source in docs/data-audit/fixes.json. The arithmetic (shrink = deleting patches minus adding patches) was verified; the patch ids are listed."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/density_day1_lateafternoon.json",
+   "detail": "/placements: array shrank 27 -> 24 -- WAIVED: Rows deleted on purpose by DATA patches (pos-del: impossible or contradicted position; pre: unit shown before its documented arrival; cav3-del / chr-del: wrong day or time), each with its source in docs/data-audit/fixes.json. The arithmetic (shrink = deleting patches minus adding patches) was verified; the patch ids are listed."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/density_day1_lateafternoon.json",
+   "detail": "/placements[8]/notes: key removed -- WAIVED: NOT a loss. The comparator pairs array elements by index; DATA patches deleted or added rows above this one, so the published value sits at another index of the same file; the identical key and value were verified present in the candidate file."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/density_day1_opening.json",
+   "detail": "/placements: array shrank 22 -> 19 -- WAIVED: Rows deleted on purpose by DATA patches (pos-del: impossible or contradicted position; pre: unit shown before its documented arrival; cav3-del / chr-del: wrong day or time), each with its source in docs/data-audit/fixes.json. The arithmetic (shrink = deleting patches minus adding patches) was verified; the patch ids are listed."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/density_day1_railroadcut.json",
+   "detail": "/placements: array shrank 16 -> 15 -- WAIVED: Rows deleted on purpose by DATA patches (pos-del: impossible or contradicted position; pre: unit shown before its documented arrival; cav3-del / chr-del: wrong day or time), each with its source in docs/data-audit/fixes.json. The arithmetic (shrink = deleting patches minus adding patches) was verified; the patch ids are listed."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/density_day1_ticks1_50.json",
+   "detail": "/placements: array shrank 75 -> 65 -- WAIVED: Rows deleted on purpose by DATA patches (pos-del: impossible or contradicted position; pre: unit shown before its documented arrival; cav3-del / chr-del: wrong day or time), each with its source in docs/data-audit/fixes.json. The arithmetic (shrink = deleting patches minus adding patches) was verified; the patch ids are listed."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/density_day1_ticks1_50.json",
+   "detail": "/placements[21]/notes: key removed -- WAIVED: NOT a loss. The row shifted index (see cause moved) and its note was rewritten by a DATA note patch (regex find/replace in fixes.json, ids in patch_ids); the row keeps a `notes` value."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/density_day1_ticks1_50.json",
+   "detail": "/placements[46]/notes: key removed -- WAIVED: NOT a loss. The row shifted index (see cause moved) and its note was rewritten by a DATA note patch (regex find/replace in fixes.json, ids in patch_ids); the row keeps a `notes` value."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/density_day3_cavalry.json",
+   "detail": "/placements: array shrank 21 -> 18 -- WAIVED: Rows deleted on purpose by DATA patches (pos-del: impossible or contradicted position; pre: unit shown before its documented arrival; cav3-del / chr-del: wrong day or time), each with its source in docs/data-audit/fixes.json. The arithmetic (shrink = deleting patches minus adding patches) was verified; the patch ids are listed."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/density_day3_hancock.json",
+   "detail": "/placements: array shrank 15 -> 14 -- WAIVED: Rows deleted on purpose by DATA patches (pos-del: impossible or contradicted position; pre: unit shown before its documented arrival; cav3-del / chr-del: wrong day or time), each with its source in docs/data-audit/fixes.json. The arithmetic (shrink = deleting patches minus adding patches) was verified; the patch ids are listed."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/density_day3_retreat.json",
+   "detail": "/placements: array shrank 24 -> 21 -- WAIVED: Rows deleted on purpose by DATA patches (pos-del: impossible or contradicted position; pre: unit shown before its documented arrival; cav3-del / chr-del: wrong day or time), each with its source in docs/data-audit/fixes.json. The arithmetic (shrink = deleting patches minus adding patches) was verified; the patch ids are listed."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/density_reserves.json",
+   "detail": "/placements: array shrank 26 -> 24 -- WAIVED: Rows deleted on purpose by DATA patches (pos-del: impossible or contradicted position; pre: unit shown before its documented arrival; cav3-del / chr-del: wrong day or time), each with its source in docs/data-audit/fixes.json. The arithmetic (shrink = deleting patches minus adding patches) was verified; the patch ids are listed."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/density_skirmishers.json",
+   "detail": "/placements: array shrank 31 -> 25 -- WAIVED: Rows deleted on purpose by DATA patches (pos-del: impossible or contradicted position; pre: unit shown before its documented arrival; cav3-del / chr-del: wrong day or time), each with its source in docs/data-audit/fixes.json. The arithmetic (shrink = deleting patches minus adding patches) was verified; the patch ids are listed."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/density_skirmishers.json",
+   "detail": "/placements[17]/notes: key removed -- WAIVED: NOT a loss. The comparator pairs array elements by index; DATA patches deleted or added rows above this one, so the published value sits at another index of the same file; the identical key and value were verified present in the candidate file."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_artillery.json",
+   "detail": "/metadata/total_guns_approximately: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_artillery.json",
+   "detail": "/metadata/alexander_cannonade_notes/total_confederate_guns_engaged: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_artillery.json",
+   "detail": "/second_corps_artillery/battalions[1]/batteries[2]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_artillery.json",
+   "detail": "/second_corps_artillery/battalions[1]/batteries[3]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_artillery.json",
+   "detail": "/third_corps_artillery/battalions[1]/batteries[2]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_regiments_first_corps.json",
+   "detail": "/regiments[4]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_regiments_first_corps.json",
+   "detail": "/regiments[13]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_regiments_first_corps.json",
+   "detail": "/regiments[19]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_regiments_first_corps.json",
+   "detail": "/regiments[22]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_regiments_first_corps.json",
+   "detail": "/regiments[48]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_regiments_second_corps.json",
+   "detail": "/regiments[11]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_regiments_second_corps.json",
+   "detail": "/regiments[21]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_regiments_second_corps.json",
+   "detail": "/regiments[27]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_regiments_second_corps.json",
+   "detail": "/regiments[28]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_regiments_second_corps.json",
+   "detail": "/regiments[29]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_regiments_second_corps.json",
+   "detail": "/regiments[33]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_regiments_second_corps.json",
+   "detail": "/regiments[39]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_regiments_second_corps.json",
+   "detail": "/regiments[44]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_regiments_second_corps.json",
+   "detail": "/regiments[45]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_regiments_second_corps.json",
+   "detail": "/regiments[48]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_regiments_third_corps.json",
+   "detail": "/regiments[10]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_regiments_third_corps.json",
+   "detail": "/regiments[19]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_regiments_third_corps.json",
+   "detail": "/regiments[20]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_regiments_third_corps.json",
+   "detail": "/regiments[28]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_regiments_third_corps.json",
+   "detail": "/regiments[32]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_regiments_third_corps.json",
+   "detail": "/regiments[38]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_regiments_third_corps.json",
+   "detail": "/regiments[43]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_regiments_third_corps.json",
+   "detail": "/regiments[46]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_regiments_third_corps.json",
+   "detail": "/regiments[47]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/confederate_regiments_third_corps.json",
+   "detail": "/regiments[48]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_artillery.json",
+   "detail": "/corps_artillery_brigades[5]/batteries[3]/commander/fate: key removed -- WAIVED: NOT a loss. The comparator pairs array elements by index; DATA patches deleted or added rows above this one, so the published value sits at another index of the same file; the identical key and value were verified present in the candidate file."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_cavalry_artillery.json",
+   "detail": "/regiments[7]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_cavalry_artillery.json",
+   "detail": "/regiments[15]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_cavalry_artillery.json",
+   "detail": "/regiments[17]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_cavalry_artillery.json",
+   "detail": "/regiments[19]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_cavalry_artillery.json",
+   "detail": "/regiments[22]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_cavalry_artillery.json",
+   "detail": "/regiments[32]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_cavalry_artillery.json",
+   "detail": "/regiments[32]/commander/successor: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_oob_brigades.json",
+   "detail": "/brigades[4]/commander/successor: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_regiments_i_ii_corps.json",
+   "detail": "/regiments[10]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_regiments_i_ii_corps.json",
+   "detail": "/regiments[15]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_regiments_i_ii_corps.json",
+   "detail": "/regiments[42]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_regiments_iii_v_corps.json",
+   "detail": "/regiments[7]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_regiments_iii_v_corps.json",
+   "detail": "/regiments[22]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_regiments_iii_v_corps.json",
+   "detail": "/regiments[27]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_regiments_iii_v_corps.json",
+   "detail": "/regiments[34]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_regiments_iii_v_corps.json",
+   "detail": "/regiments[47]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_regiments_iii_v_corps.json",
+   "detail": "/regiments[48]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_regiments_vi_xi_xii_corps.json",
+   "detail": "/regiments[2]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_regiments_vi_xi_xii_corps.json",
+   "detail": "/regiments[3]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_regiments_vi_xi_xii_corps.json",
+   "detail": "/regiments[7]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_regiments_vi_xi_xii_corps.json",
+   "detail": "/regiments[8]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_regiments_vi_xi_xii_corps.json",
+   "detail": "/regiments[14]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_regiments_vi_xi_xii_corps.json",
+   "detail": "/regiments[17]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_regiments_vi_xi_xii_corps.json",
+   "detail": "/regiments[26]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_regiments_vi_xi_xii_corps.json",
+   "detail": "/regiments[32]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/oob/union_regiments_vi_xi_xii_corps.json",
+   "detail": "/regiments[44]/commander/fate: key removed -- WAIVED: A DATA patch (docs/data-audit/fixes.json, ids in patch_ids) rewrote the published object and its replacement deliberately omits this key (an unsupported or wrong statement removed, or the event replaced by a sourced one). No text of the candidate is invented."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day1_ticks101_225.json",
+   "detail": "/placements: array shrank 107 -> 83 -- WAIVED: Rows deleted on purpose by DATA patches (pos-del: impossible or contradicted position; pre: unit shown before its documented arrival; cav3-del / chr-del: wrong day or time), each with its source in docs/data-audit/fixes.json. The arithmetic (shrink = deleting patches minus adding patches) was verified; the patch ids are listed."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day1_ticks101_225.json",
+   "detail": "/placements[23]/notes: key removed -- WAIVED: NOT a loss. The row shifted index (see cause moved) and its note was rewritten by a DATA note patch (regex find/replace in fixes.json, ids in patch_ids); the row keeps a `notes` value."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day1_ticks101_225.json",
+   "detail": "/placements[29]/notes: key removed -- WAIVED: NOT a loss. The comparator pairs array elements by index; DATA patches deleted or added rows above this one, so the published value sits at another index of the same file; the identical key and value were verified present in the candidate file."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day1_ticks101_225.json",
+   "detail": "/placements[30]/notes: key removed -- WAIVED: NOT a loss. The comparator pairs array elements by index; DATA patches deleted or added rows above this one, so the published value sits at another index of the same file; the identical key and value were verified present in the candidate file."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day1_ticks101_225.json",
+   "detail": "/placements[31]/notes: key removed -- WAIVED: NOT a loss. The comparator pairs array elements by index; DATA patches deleted or added rows above this one, so the published value sits at another index of the same file; the identical key and value were verified present in the candidate file."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day1_ticks101_225.json",
+   "detail": "/placements[33]/notes: key removed -- WAIVED: NOT a loss. The comparator pairs array elements by index; DATA patches deleted or added rows above this one, so the published value sits at another index of the same file; the identical key and value were verified present in the candidate file."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day1_ticks101_225.json",
+   "detail": "/placements[44]/notes: key removed -- WAIVED: NOT a loss. The row shifted index (see cause moved) and its note was rewritten by a DATA note patch (regex find/replace in fixes.json, ids in patch_ids); the row keeps a `notes` value."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day1_ticks1_50.json",
+   "detail": "/placements: array shrank 100 -> 66 -- WAIVED: Rows deleted on purpose by DATA patches (pos-del: impossible or contradicted position; pre: unit shown before its documented arrival; cav3-del / chr-del: wrong day or time), each with its source in docs/data-audit/fixes.json. The arithmetic (shrink = deleting patches minus adding patches) was verified; the patch ids are listed."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day1_ticks51_100.json",
+   "detail": "/placements[31]/notes: key removed -- WAIVED: NOT a loss. The row shifted index (see cause moved) and its note was rewritten by a DATA note patch (regex find/replace in fixes.json, ids in patch_ids); the row keeps a `notes` value."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day2_ticks226_300.json",
+   "detail": "/placements[18]/notes: key removed -- WAIVED: NOT a loss. The comparator pairs array elements by index; DATA patches deleted or added rows above this one, so the published value sits at another index of the same file; the identical key and value were verified present in the candidate file."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day2_ticks226_300.json",
+   "detail": "/placements[20]/notes: key removed -- WAIVED: NOT a loss. The comparator pairs array elements by index; DATA patches deleted or added rows above this one, so the published value sits at another index of the same file; the identical key and value were verified present in the candidate file."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day2_ticks226_300.json",
+   "detail": "/placements[21]/notes: key removed -- WAIVED: NOT a loss. The comparator pairs array elements by index; DATA patches deleted or added rows above this one, so the published value sits at another index of the same file; the identical key and value were verified present in the candidate file."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day2_ticks226_300.json",
+   "detail": "/placements[22]/notes: key removed -- WAIVED: NOT a loss. The comparator pairs array elements by index; DATA patches deleted or added rows above this one, so the published value sits at another index of the same file; the identical key and value were verified present in the candidate file."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day2_ticks226_300.json",
+   "detail": "/placements[39]/notes: key removed -- WAIVED: NOT a loss. The row shifted index (see cause moved) and its note was rewritten by a DATA note patch (regex find/replace in fixes.json, ids in patch_ids); the row keeps a `notes` value."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day2_ticks226_300.json",
+   "detail": "/placements[43]/notes: key removed -- WAIVED: NOT a loss. The row shifted index (see cause moved) and its note was rewritten by a DATA note patch (regex find/replace in fixes.json, ids in patch_ids); the row keeps a `notes` value."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day2_ticks226_300.json",
+   "detail": "/placements[44]/notes: key removed -- WAIVED: NOT a loss. The comparator pairs array elements by index; DATA patches deleted or added rows above this one, so the published value sits at another index of the same file; the identical key and value were verified present in the candidate file."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day2_ticks301_375.json",
+   "detail": "/placements[44]/notes: key removed -- WAIVED: NOT a loss. The row shifted index (see cause moved) and its note was rewritten by a DATA note patch (regex find/replace in fixes.json, ids in patch_ids); the row keeps a `notes` value."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day2_ticks301_375.json",
+   "detail": "/placements[45]/notes: key removed -- WAIVED: NOT a loss. The row shifted index (see cause moved) and its note was rewritten by a DATA note patch (regex find/replace in fixes.json, ids in patch_ids); the row keeps a `notes` value."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day2_ticks301_375.json",
+   "detail": "/placements[46]/notes: key removed -- WAIVED: NOT a loss. The row shifted index (see cause moved) and its note was rewritten by a DATA note patch (regex find/replace in fixes.json, ids in patch_ids); the row keeps a `notes` value."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day2_ticks301_375.json",
+   "detail": "/placements[47]/notes: key removed -- WAIVED: NOT a loss. The comparator pairs array elements by index; DATA patches deleted or added rows above this one, so the published value sits at another index of the same file; the identical key and value were verified present in the candidate file."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day2_ticks376_450.json",
+   "detail": "/placements[9]/notes: key removed -- WAIVED: NOT a loss. The comparator pairs array elements by index; DATA patches deleted or added rows above this one, so the published value sits at another index of the same file; the identical key and value were verified present in the candidate file."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day2_ticks376_450.json",
+   "detail": "/placements[14]/notes: key removed -- WAIVED: NOT a loss. The comparator pairs array elements by index; DATA patches deleted or added rows above this one, so the published value sits at another index of the same file; the identical key and value were verified present in the candidate file."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day2_ticks376_450.json",
+   "detail": "/placements[30]/notes: key removed -- WAIVED: NOT a loss. The row shifted index (see cause moved) and its note was rewritten by a DATA note patch (regex find/replace in fixes.json, ids in patch_ids); the row keeps a `notes` value."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day2_ticks376_450.json",
+   "detail": "/placements[34]/notes: key removed -- WAIVED: NOT a loss. The row shifted index (see cause moved) and its note was rewritten by a DATA note patch (regex find/replace in fixes.json, ids in patch_ids); the row keeps a `notes` value."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day2_ticks376_450.json",
+   "detail": "/placements[38]/notes: key removed -- WAIVED: NOT a loss. The row shifted index (see cause moved) and its note was rewritten by a DATA note patch (regex find/replace in fixes.json, ids in patch_ids); the row keeps a `notes` value."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day3_ticks601_675.json",
+   "detail": "/placements[9]/notes: key removed -- WAIVED: NOT a loss. The row shifted index (see cause moved) and its note was rewritten by a DATA note patch (regex find/replace in fixes.json, ids in patch_ids); the row keeps a `notes` value."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day3_ticks601_675.json",
+   "detail": "/placements[15]/notes: key removed -- WAIVED: NOT a loss. The row shifted index (see cause moved) and its note was rewritten by a DATA note patch (regex find/replace in fixes.json, ids in patch_ids); the row keeps a `notes` value."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day3_ticks601_675.json",
+   "detail": "/placements[16]/notes: key removed -- WAIVED: NOT a loss. The comparator pairs array elements by index; DATA patches deleted or added rows above this one, so the published value sits at another index of the same file; the identical key and value were verified present in the candidate file."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day3_ticks601_675.json",
+   "detail": "/placements[17]/notes: key removed -- WAIVED: NOT a loss. The row shifted index (see cause moved) and its note was rewritten by a DATA note patch (regex find/replace in fixes.json, ids in patch_ids); the row keeps a `notes` value."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day3_ticks601_675.json",
+   "detail": "/placements[18]/notes: key removed -- WAIVED: NOT a loss. The comparator pairs array elements by index; DATA patches deleted or added rows above this one, so the published value sits at another index of the same file; the identical key and value were verified present in the candidate file."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day3_ticks601_675.json",
+   "detail": "/placements[40]/vignette_trigger: key removed -- WAIVED: NOT a loss. The comparator pairs array elements by index; DATA patches deleted or added rows above this one, so the published value sits at another index of the same file; the identical key and value were verified present in the candidate file."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "data/placements_day3_ticks601_675.json",
+   "detail": "/placements[46]/vignette_trigger: key removed -- WAIVED: NOT a loss. The comparator pairs array elements by index; DATA patches deleted or added rows above this one, so the published value sits at another index of the same file; the identical key and value were verified present in the candidate file."
+  },
+  {
+   "code": "file-missing:waived",
+   "where": "diagnostics.html",
+   "detail": "in the published build, absent from the candidate -- WAIVED: Developer page removed on purpose (see the route waiver above)."
+  },
+  {
+   "code": "route-missing:waived",
+   "where": "/diagnostics",
+   "detail": "published route has no page in the candidate -- WAIVED: Developer page removed on purpose: _redirects force-404s /diagnostics and /diagnostics.html (see the generated _redirects of every train; tools/t0/verify_release.mjs check V3 asserts it)."
+  },
+  {
+   "code": "file-missing:waived",
+   "where": "icons/icon-192.png",
+   "detail": "in the published build, absent from the candidate -- WAIVED: the generic star icon, replaced by the real-photograph icon set (IMG, tools/t0/images/IMG-overlay.json remove_from_overlay + manifest rows; owner decision 2026-10-19 item 2: the site uses only actual images of Gettysburg)"
+  },
+  {
+   "code": "file-missing:waived",
+   "where": "icons/icon-512.png",
+   "detail": "in the published build, absent from the candidate -- WAIVED: same: generic star icon replaced (IMG)"
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "manifest.json",
+   "detail": "/orientation: key removed -- WAIVED: Same change as the existing entry W-data-manifest: the published \"orientation\": \"landscape\" locks an installed PWA to landscape (WCAG 1.3.4); removed on purpose, basis B plan default WP-T0-14 / D-SHELL, deviation row 8."
+  },
+  {
+   "code": "data-regressed:waived",
+   "where": "manifest.json",
+   "detail": "/screenshots: key removed -- WAIVED: The two listed images (screenshots/day1.png, day3.png) are corrupt files that production named in the manifest; they are waived as files (W file entries, group IMG, owner decision 2026-10-19 item 2) and replaced by og/gettysburg-card.jpg, so the manifest no longer lists them."
+  },
+  {
+   "code": "file-missing:waived",
+   "where": "screenshots/day1.png",
+   "detail": "in the published build, absent from the candidate -- WAIVED: a corrupt \"screenshot\" that production named in og:image and the PWA manifest; replaced by og/gettysburg-card.jpg (IMG, owner decision 2026-10-19 item 2)"
+  },
+  {
+   "code": "file-missing:waived",
+   "where": "screenshots/day3.png",
+   "detail": "in the published build, absent from the candidate -- WAIVED: same as screenshots/day1.png (IMG)"
+  },
+  {
+   "code": "file-missing:waived",
+   "where": "unit-rendering-reference.html",
+   "detail": "in the published build, absent from the candidate -- WAIVED: Developer page removed on purpose (see the route waiver above)."
+  },
+  {
+   "code": "route-missing:waived",
+   "where": "/unit-rendering-reference",
+   "detail": "published route has no page in the candidate -- WAIVED: Developer page removed on purpose: _redirects force-404s it (verify_release V3)."
+  }
+ ],
+ "additions": 1897,
+ "verdict": "CLEAN (static half only)"
+}
