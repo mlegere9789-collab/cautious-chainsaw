@@ -251,7 +251,9 @@ suite.test('T0-J3', 'J3 pan by real mouse drag, wheel zoom, pinch zoom (CDP touc
   const c = await cdpFor(p); await c.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
   await touchPinch(p, [700, 420], 80, 150); await sleep(900);
   const v3 = await mapView(p);
-  await touchSwipe(p, [900, 520], [800, 470]); await sleep(900);
+  // the swipe starts on the map at the height of the other gestures (y 420), not at a fixed y 520: the timeline panel is 184 px tall and starts at innerHeight - 184, so on a 700 px viewport (headless Chrome under a
+  // 800x600 virtual screen) y 520 is a tap on the panel, which is a control and not the map (DEC-ACCEPT-J3-1)
+  await touchSwipe(p, [900, 420], [800, 370]); await sleep(900);
   const v4 = await mapView(p);
   await c.send('Emulation.setTouchEmulationEnabled', { enabled: false });
   t.note('drag moved (m)', Math.round(mv(v0, v1))); t.note('zoom after wheel', +v2.zoom.toFixed(2)); t.note('zoom after pinch', +v3.zoom.toFixed(2)); t.note('swipe moved (m)', Math.round(mv(v3, v4)));

@@ -11,6 +11,7 @@
 //  * 'formation' events: the figures of a unit blend from one slot layout (column of fours) to the other (line) over duration_s with a smoothstep: no snap. Only column_fours and line on a foot unit that has both
 //    layouts are drawn; any other value is listed in `unsupported` (never dropped silently).
 //  * guns and their crews (world.extra) follow their battery; limbers, caissons and teams have no model in the renderer and are not drawn.
+import { BATTLE } from './clock.mjs';
 import { EventCache, hashState } from '../../sim/cache.mjs';
 import { fmix32 } from '../../sim/rng.mjs';
 import { hsh } from '../../render/prototype/src/math.mjs';
@@ -135,7 +136,9 @@ export class Stage {
     for (const i of this.detail) this._restoreUnit(i);                // a unit the previous scenario rewrote goes back to the slots as built
     const presence = {}, lastLeave = new Map();
     for (const e of events) if (e.type === 'leave') lastLeave.set(e.unit, e.t * 60);
-    for (const a of arrivals) presence[a.unit] = { from: a.earliest * 60, to: lastLeave.has(a.unit) ? lastLeave.get(a.unit) : null };
+    // a unit with no documented leave is on the field to the end of the campaign chapter (the last minute the record covers: 15 July 00:00), and not beyond it: nothing in the record puts an army unit at Gettysburg on 18 or 19 November 1863
+    // (the armies left in July), so the epilogue chapter draws none (open gap, docs/battle-theatre/GOVERNANCE/final-passes/ui-defects-2027-01-02.md)
+    for (const a of arrivals) presence[a.unit] = { from: a.earliest * 60, to: lastLeave.has(a.unit) ? lastLeave.get(a.unit) : BATTLE.to * 60 };
     this.presence = presence; this.arrivals = new Map(arrivals.map(a => [a.unit, a]));
     const idx = this.index;
     const reducer = (state, e) => { const i = idx.get(e.unit), cur = state.u[i]; const nxt = this._step(cur, e); if (nxt === cur) return state; const u = state.u.slice(); u[i] = nxt; return { u }; };

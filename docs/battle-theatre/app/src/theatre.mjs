@@ -1,5 +1,6 @@
 // One visit to the Battle Theatre: builds the page, loads the data, starts the renderer and the frame loop, and tears all of it down again.
 // A Theatre owns a Scope; leaving the theatre disposes the scope, destroys the GPU device, removes the DOM and returns the page to its landing state.
+import { ribbonGap } from './ribbon.mjs';
 import { URLS, DEFAULTS, SEED, SIM_CODE, chooseApi } from './config.mjs';
 import { Scope, Bus } from './scope.mjs';
 import { loadTerrain, buildWorld } from '../../render/prototype/src/world.mjs';
@@ -92,7 +93,7 @@ export class Theatre {
         this.layer = createRealHistory({ raw, T: this.T, helpers: { civilDawn } });
         this.world = worldFromUnits(this.T, this.geo, this.layer, { crewPerGun: +qs.get('crew') || undefined });      // ?crew=8 draws the plan's eight at the piece; the default is the manual's nine (selectable, gate Q14.7)
       }
-      if (!this.layer.meta.stub) { const rb = this.root.querySelector('#bt-ribbon'); if (rb) rb.innerHTML = '<span class="ribbon-dot" aria-hidden="true"></span><strong>Version 0 of the record</strong><span class="ribbon-long"> · most units have no place yet (open gap); losses and kit are procedural shares</span>'; }
+      if (!this.layer.meta.stub) { const rb = this.root.querySelector('#bt-ribbon'); if (rb) rb.innerHTML = '<span class="ribbon-dot" aria-hidden="true"></span><strong>Version 0 of the record</strong><span class="ribbon-long"> · ' + ribbonGap(this.layer.counts) + '; losses and kit are procedural shares</span>'; }
       const bad = [...validateLayer(this.layer), ...validateUnits(this.layer.units)]; if (bad.length) throw new Error('history layer breaks the contract: ' + bad.slice(0, 3).join('; '));
       this.stage = new Stage({ layer: this.layer, world: this.world, T: this.T, geo: this.geo });
       this.applyScenario(false);
@@ -364,3 +365,4 @@ export class Theatre {
     for (const k of Object.keys(this)) if (k !== 'dead') this[k] = null;       // a finished visit holds nothing: no DOM, no closure over the DOM
   }
 }
+

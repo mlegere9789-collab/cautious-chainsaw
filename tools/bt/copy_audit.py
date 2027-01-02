@@ -86,6 +86,10 @@ _add('tmp-path', r'(?<![A-Za-z0-9_])tmp/[\w.-]+', note='a working folder of the 
 _add('tool-path', r'(?<![A-Za-z0-9_])(?:[\w.-]+/)*tools/[\w.-]+(?:/[\w.*-]+)*', note='a program of the repository', hints=('tools/',))
 _add('script-name', r'(?<![A-Za-z0-9_/.-])[\w-]+\.(?:py|sh|ps1)(?![A-Za-z0-9])', note='the name of a build or check script (the site itself ships no .py/.sh)', hints=('.py', '.sh', '.ps1'))
 _add('tool-name', r'(?i)(?<![A-Za-z])(?:python3?|pytest|playwright|puppeteer|tesseract|ffmpeg|imagemagick|numpy|scipy|opencv|jupyter|webpack|esbuild|pandoc)(?![a-z])', note='a program used to make the site', hints=('python', 'pytest', 'playwright', 'puppeteer', 'tesseract', 'ffmpeg', 'imagemagick', 'numpy', 'scipy', 'opencv', 'jupyter', 'webpack', 'esbuild', 'pandoc'))
+# SCOPED: only searched where the text is read by a visitor (the words of an HTML page, the prose of a string or template of a shipped program), never in comments, data keys or import paths.
+_add('ui-source-name', r'(?<=[\s(\[\u201c\u2018])[A-Za-z][\w-]*\.(?:mjs|cjs)(?![\w/])', note='a source-file name in words a visitor reads', hints=('.mjs', '.cjs'))
+SCOPED_IDS = frozenset(['ui-source-name'])
+_SHADER_SRC = re.compile(r'\b(?:vec[234]|mat[234]|uniform|varying|void main|@group|@vertex|@fragment|array<f32>)\b|\bfn \w+\(')      # a template that is shader source: its comments are code comments, not words a visitor reads
 # AMBIGUOUS: a plain historical or technical sense exists; only an ALLOW entry lets a match pass.
 # The AI senses of the word "model" come first (they win the span over the bare word) and are strict.
 _add('ai-model', r"(?i)(?<![A-Za-z])(?:AI|LLM|GPT|language|chat|generative|neural|foundation|frontier|reasoning|machine[- ]learning|ML)[- ]models?\b|\bmodels? (?:output|response|card|hallucinat\w*|was prompted|wrote|summari[sz]ed)\b|\bthe model (?:read|wrote|said|found|decided|chose|judged|guessed|estimated|extracted|summari[sz]ed|proposed|suggested)\b|\bmodel[- ](?:generated|written|authored)\b", hints=('model',))
@@ -277,14 +281,14 @@ def _ctx(text, lo, hi, n=60):
     return _WS.sub(' ', text[max(0, lo - n):hi + n]).strip()
 
 
-def match_rules(text, rel, where, base_line_of, hits, offset=0, ambiguous=True, skip=()):
+def match_rules(text, rel, where, base_line_of, hits, offset=0, ambiguous=True, skip=(), scoped=False):
     """All matches of the rules in `text`; overlapping matches keep the earlier rule. line = base_line_of(position in text). `skip`: rule ids not searched in this text."""
     found = []
     low = text.lower()
     if not (_QUICK.search(low) or 'AI' in text or 'A.I.' in text):
         return hits
     for pri, r in enumerate(RULES):
-        if r.id in skip or (not ambiguous and not r.strict) or not r.possible(text, low):
+        if r.id in skip or (r.id in SCOPED_IDS and not scoped) or (not ambiguous and not r.strict) or not r.possible(text, low):
             continue
         for m in r.re.finditer(text):
             if m.end() == m.start():
@@ -495,7 +499,7 @@ def scan_js(src, rel, hits, where='js'):
     for kind, lo, hi in pieces:
         text = src[lo:hi]
         tmp = []
-        match_rules(text, rel, kind, lambda i, lo=lo: line_of(lo + i), tmp, skip=CORE_IDS)
+        match_rules(text, rel, kind, lambda i, lo=lo: line_of(lo + i), tmp, skip=CORE_IDS, scoped=kind == 'js-string' or (kind == 'js-template' and not _SHADER_SRC.search(text)))
         for h in tmp:
             h.lo += lo; h.hi += lo; h.context = _ctx(src, h.lo, h.hi)
         hits.extend(tmp)
@@ -535,7 +539,7 @@ def scan_html(src, rel, hits):
     rest = ''.join(blank)
     meta_spans = [(m.start(), m.end()) for m in _META.finditer(rest)]
     tmp = []
-    match_rules(rest, rel, 'html', line_of, tmp)
+    match_rules(rest, rel, 'html', line_of, tmp, scoped=True)
     for h in tmp:
         if any(a <= h.lo < b for a, b in meta_spans):
             h.where = 'html-meta'

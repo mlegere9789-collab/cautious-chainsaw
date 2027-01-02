@@ -33,6 +33,11 @@ export function applyDelegatedDefaults(conflicts, file) {
   return conflicts;
 }
 export const withDefault = conflicts => conflicts.filter(c => c.delegated);
+// the intro of the Sources drawer, counted from the list itself: which entries open on a delegated default and which (the weather, gun and fire-time entries among them) open on the plan's value, pending the owner
+export function sourcesIntro(conflicts) {
+  const nDef = withDefault(conflicts).length, rest = conflicts.length - nDef;
+  return { nDef, rest, text: `Each entry is a place where the sources give different values. ${nDef === conflicts.length ? 'Every entry opens' : nDef + ' of the ' + conflicts.length + ' entries open'} on a default chosen under delegated authority, reversible by the owner, shown with its tier.${rest ? ` The other ${rest} have no delegated default yet: each opens on the plan's own recommended value, pending the owner's decision.` : ''} Every other value, including the plan's own recommended value, stays selectable. Pick any value to see the theatre follow it where it can; entries marked "Used in this preview" change what you see, the rest are carried and listed.` };
+}
 // round 16 (DEC-CIN16-ENGINE-1): a ROAD conflict (CF-ROAD-*, kind 'road') has no value in the plan: the PDF prints no road for these units, so nothing is "pending the owner" as the plan's value. Its starting view is a delegated choice
 // like the others; "the plan's recommended value" for it is the same starting view (`noPdfDefault`).
 // whether the delegated defaults of the REGISTER conflicts were read (a road conflict has its own starting view whether or not the defaults file is there: it does not make the plan's values a delegated view)

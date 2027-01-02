@@ -113,3 +113,11 @@ test('floor holds: C-005, C-007, C-021 and C-023 each carry a drawn_clamped reco
   assert.deepEqual(k.clamped.rows, ['cs-cav-flee-chambliss', 'cs-cav-hampton', 'cs-cav-jenkins']);
   const src = fs.readFileSync(path.join(BT, 'app/src/ui/panels.mjs'), 'utf8'); assert.match(src, /d\.clamped\.resolution_at \?/); assert.match(src, /The sources give no hour for this, so none is drawn here/);
 });
+
+test('the Sources intro is counted from the list: it does not say every entry opens on a delegated default when some do not', async () => {
+  const { sourcesIntro } = await import('../src/scenario-defaults.mjs'); const { loadConflicts } = await import('../src/data.mjs');
+  const C = await loadConflicts(); const r = sourcesIntro(C);
+  assert.equal(r.nDef + r.rest, C.length); assert.ok(r.rest > 0, 'weather, gun and fire-time entries have none');
+  assert.doesNotMatch(r.text, /^Each entry is a place where the sources give different values\. Every entry opens/); assert.match(r.text, new RegExp(`${r.nDef} of the ${C.length} entries`)); assert.match(r.text, new RegExp(`other ${r.rest} have no delegated default`));
+  assert.match(sourcesIntro([{ delegated: {} }, { delegated: {} }]).text, /Every entry opens/); assert.doesNotMatch(sourcesIntro([{ delegated: {} }]).text, /other \d+ have no/);
+});
