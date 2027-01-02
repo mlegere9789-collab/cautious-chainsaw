@@ -1,6 +1,6 @@
 # Battle Theatre: owner tutorial
 
-Staging build bb0d74d2 · Gettysburg, 26 June to 14 July 1863 · written 11 November 2026
+Staging build (its 8-character id is in the zip file name and in the page's lower-left corner) · Gettysburg, 26 June to 14 July 1863 · written 11 November 2026, revised 2 January 2027 against the controls the page now has
 
 This guide is for you, the owner. It assumes no programming. It says what the Battle Theatre is, how to open the test copy, what every control does, what the marks mean, what this build does not do yet, how to put it on Netlify by drag and drop, and what to check afterwards. Where something is built but not yet seen working on real hardware, the guide says so in plain words.
 
@@ -11,16 +11,18 @@ The Battle Theatre is a separate page, apart from the Gettysburg Interactive Map
 Three things to hold on to:
 
 - **Nothing is hidden.** What the record does not give is shown as an open gap, not guessed.
-- **The ground is modern.** It is a 2022 aerial photograph on 3D Elevation Program terrain, not the 1863 landscape. The page says so.
+- **The ground is a reconstruction, not a record of 1863.** It starts from a 2022 aerial photograph and 3D Elevation Program heights. Mapped later features (buildings, roads, paths, monuments and the like) are painted out of the photograph and recorded earthworks and road cuts are levelled, but whatever those layers do not map (later fences, tracks, ponds, grading) still shows, and 1863 trees that are gone are not added. The About drawer gives the full statement and its open gaps.
 - **The map site is untouched.** The Virtual Walkthrough and Monuments sections are used only as places to fly to. Nothing in them is changed.
 
 ## 2. Opening the test copy (staging site)
 
 1. Deploy the zip to a new throwaway Netlify site (section 9). Netlify gives you an address ending in `netlify.app`.
 2. Open that address. The root page forwards to `/app/index.html`.
-3. Press **Enter the Battle Theatre**. The first visit takes a while while the figures are built (about 12 seconds on the machine it was developed on, time-sliced so the page stays responsive; your machine may differ).
+3. Press **Enter the Battle Theatre**. The first visit takes a while while the figures are built, and the loading card says which step it is on. The time has not been measured on a real graphics card; in software rendering on a busy machine it took several minutes.
 4. The lower-left corner shows "Battle Theatre staging build" and an 8-character id. It must match the id in the zip file name. This tells you which build you are looking at.
 5. **Return to the map** (landing page) and **Back** (top bar) leave the theatre.
+
+![The landing page on a dark background: the small line Gettysburg, Pennsylvania, 26 June to 14 July 1863, the large title Battle Theatre, a short description, a gold button Enter the Battle Theatre and an outlined button Return to the map. Below them three columns headed Ground, Figures and Time say that the terrain is modern, that a unit is drawn only where the record gives it a road and a place and the rest are marked open gap, and that time is local mean time with night dimmed, never black.](tutorial-shots/01-landing.jpg)
 
 Useful additions to the address:
 
@@ -30,18 +32,28 @@ Useful additions to the address:
 | `?api=webgl2` | the WebGL2 renderer. **This is the default**: it is the only one that draws the weather and effects (see section 8), so the page opens on it without this addition |
 | `?api=webgpu` | asks for the WebGPU renderer instead. The weather and effects are not drawn there and the picture has not been seen (section 8); the ribbon at the top says so |
 | `?api=auto` | WebGPU first, WebGL2 if WebGPU is not available |
-| `?audioLabel=pdf` or `?audioLabel=panel-only` | previews either sound-marking option; the default is `panel-only` (section 6) |
+| `?audioLabel=pdf` or `?audioLabel=panel-only` | previews either sound-marking option; the default is `pdf`, the badge on the sound (section 6) |
+| `?structures=off` | leaves the reconstructed structures out for this visit (the Views drawer then says so) |
+| `?ext=off` | leaves out the added layers and panels for this visit |
 | `?history=stub` | the older placeholder layer: 992 stand-in units, every one labelled "Modelled placeholder". For comparison only |
 
 Use a desktop browser, Chrome preferred. The page works on a phone (a touch pad appears), but it has been checked only in software rendering and emulation.
 
 ## 3. The screen
 
-- **Top bar.** Back, the title, a ribbon (it reads "Version 0 of the record" in the real layer), and six tools: Events, Views, Sources, Evidence, About, Settings.
+- **Top bar.** Back, the title, a ribbon (it reads "Version 0 of the record"; its wording after that still says most units have no place yet, which is older than the count line on the clock face, and the count line is the current figure), and the tools: Events, Views, Sources, Evidence, a film button (an icon only; its screen-reader name is "Film"), About and Settings. A further tool, **More**, stays hidden until a layer or panel has been added to the visit, or a part of the page failed to start; it then lists them, with the switches of the added layers.
 - **Clock face, upper left.** Date, time (local mean time; no standard time existed in 1863), the conditions chips (sun, moon, sky, rain, temperature) and a count line: how many figures in how many placed units are on the field now, and how many units have no place in the record.
-- **Time dock, bottom.** Play and pause, previous and next event, slower and faster, the speed readout, the scrubber with its day-and-night strip, and the "Latest event" line.
-- **Card, left.** Appears when you click a unit or a structure.
+- **Time dock, bottom.** Play and pause, previous and next event, slower and faster, the speed readout, the scrubber with its day-and-night strip, the "Latest event" line and the chapter button at the right (Epilogue, section 4).
+- **Position not documented strip, just above the dock.** Shown while the Evidence marks are on. It lists, as open-gap marks, the units for which the record gives no place. It is labelled as not the field: a mark here has no position, is not counted as present, and opens the unit's card (whose Fly to and Follow buttons are then greyed out).
+- **Vegetation notice, left, under the clock face.** While the vegetation of July 1863 is shown it carries a plausible-procedural mark and the words "Vegetation of 1863 shown" (on WebGPU it says the vegetation is not drawn, because it is drawn on WebGL2 only). It reads in full for about eight seconds and then folds to one line; **Details** unfolds it again, and **Fold** folds it. Unfolded it says how many fields are documented, how many are placed by a rule and how many are drawn from the district's crop mix, and offers **About it**, **Show tiers** and **Hide**. Near the men it adds that crowns are thinned where you look so the men under them show; no tree is moved or removed.
+- **Evidence legend, left, under the notices.** The four tier marks and "Click a mark for its sources", shown while Evidence is on.
+- **Open-gap note, lower right.** While Evidence is on, a note names what the record has no place for and so is not drawn (for example a work with no place) and says where it is listed.
+- **Card, left.** Appears when you click a unit or a structure (below the clock face). A unit's card has a close button, Fly to and Follow; a structure's card has Fly to and, where the record gives more than one reading, a drop-down of readings.
 - **Drawer, right.** Opens when you press a tool. One drawer at a time; Esc closes it.
+
+![The Battle Theatre seen from above at 13:30 on Friday 3 July 1863: modelled fields and woods around Gettysburg with many small purple triangle marks (the plausible-procedural tier) and green and dashed gold outlines on the units. The top bar shows Back, the title, a ribbon, and the tools Events, Views, Sources, Evidence (switched on), a film icon, About, Settings and More. At upper left the clock face shows 13:30 with chips for day, moon, mostly cloudy and about 86 degrees, and the line 168,819 figures, 620 units placed on the field. Below it are the vegetation notice, the evidence legend with Documented, Inferred, Plausible-procedural and Open gap, and at lower right a note about an open gap. The time dock at the bottom has play, previous and next event, speed 1x, the Latest event line, the Epilogue button and the scrubber from 26 June to 14 July.](tutorial-shots/02-overview.jpg)
+
+![A close view over a road on the field: a column of many small soldier figures marches in file beside long lines of figures, with labels 19 IN on the column and labels for a wall and a building. At left, under the clock and the vegetation notice, stands the card of 19th IN (Meredith's Iron Brigade) with a close button and a note headed Placed that explains its approach road and says the slot and formation are plausible-procedural. The evidence legend is below the card.](tutorial-shots/03-unit-card.jpg)
 
 ## 4. Controls
 
@@ -57,6 +69,8 @@ Use a desktop browser, Chrome preferred. The page works on a phone (a touch pad 
 | Home | back to the whole field |
 | touch | a round pad (move) and two buttons (rise, sink) |
 | click or tap a unit or structure | opens its card; Esc clears it |
+| Fly to, Follow (on a unit's card) | Fly to moves the camera to the unit; Follow keeps the camera on it as it moves, and any camera input ends the flight or the following |
+| Whole field (Views drawer) | the same as Home |
 
 ### Time
 
@@ -67,67 +81,98 @@ Use a desktop browser, Chrome preferred. The page works on a phone (a touch pad 
 | , and . | 10 minutes back or forward (with Shift, one hour) |
 | [ and ] , or the previous and next buttons | jump to the previous or next timeline event |
 | Speed | slower and faster buttons, or the - and + keys. Steps: 0.25, 0.5, 1, 2, 4, 8, 15, 30, 60 times real time. Seconds show on the clock only at 1x or slower, or when paused |
-| Epilogue button | at the right of the dock; goes to 19 November 1863 and back to the night of 4 July. The timeline file records no time of day and no events for the epilogue, so it opens at midnight and says so |
+| Epilogue button | at the right of the dock, labelled "Epilogue · 19 Nov 1863 ▸"; goes to 19 November 1863. In the epilogue it reads "◂ The campaign and battle" and goes back to the night of 4 July. The epilogue rows carry no time of day that the record establishes, so it opens at midnight and says so. The scrubber then covers 18 to 19 November and the "Latest event" line names the last epilogue row placed on the clock, or says that no row is placed before that time |
 
-The strip behind the scrubber shades day and night, draws the moon, and marks each timeline event with a tick in its tier colour. Selecting an event shows its window as a pale band.
+The strip behind the scrubber shades day and night, draws the moon, and marks each timeline event with a tick in its tier colour. Selecting an event shows its window as a pale band. A dashed line with a small marker stands at the night of 4 July, where the epilogue chapter is entered, and is labelled "Epilogue chapter ▸ 19 Nov" when the strip is wide enough. The day labels (26 Jun, 27, 28 ... 14) thin out on a narrow screen.
+
+![The epilogue chapter at 00:00 on Thursday 19 November 1863. The clock face reads Local mean time, epilogue chapter, with chips for night, the moon and No weather record. The field is dark. The Latest event line reads 18 Nov 23:00, Lincoln goes to Seward, and the Glee Club serenades. The button at the right of the dock reads The campaign and battle, and the scrubber covers 18 and 19 November.](tutorial-shots/12-epilogue.jpg)
 
 ### Cinema view and the director's film
 
-Press **C**, or the film button in the top bar, to hide the panels and close the frame in (letterbox, vignette). The film is a short list of shots; each caption names the timeline row it is anchored to, that row's own tier, and says the camera is the director's choice (nothing about where the camera stood is in the record). A screen reader announces each shot as "Shot n of N".
+Press **C** to enter or leave the cinema view, which hides the panels and closes the frame in (letterbox, vignette). The film button in the top bar enters the cinema view and starts the director's film; pressed again it leaves. The film is a short list of shots; each caption names the timeline row it is anchored to, that row's own tier, and says the camera is the director's choice (nothing about where the camera stood is in the record). A shot of a registered gap says so on the picture for as long as it runs, and a short "beat" at the same moment as the shot before it is described as another way of looking at it, not a new event. A screen reader announces each shot as "Shot n of N".
+
+Move the mouse in the cinema view and a row of numbered chapter chips appears, one per shot, with a **Pause** chip (it reads **Resume** while paused) and a **Leave the film Esc** button; choosing a chip plays the film from that shot on. The chips stay while one of them has the keyboard focus.
 
 | Key | In the cinema view |
 |---|---|
 | C | enter or leave |
-| [ and ] | previous or next shot |
+| [ and ] | previous or next shot (with no film running, ] starts the film at the first shot and [ at the last chapter) |
 | P | pause or resume the film |
 | M | the mark on each man: light or full strength (it stays on every man) |
 | Esc | leave |
 
 Touching the camera, the keyboard or the mouse stops the film at once. Every camera effect (blur, depth of field, handheld drift, flare, fringe, blast jolt) has its own switch in Settings, is marked there as a director's effect, and is off under Reduce motion. None adds or hides a unit, mark or gap.
 
+![The cinema view. Black bars close the frame above and below a low view over fields and a wood. At lower left the caption reads Wednesday 1 July 1863, 10:00:02 local mean time, McPherson Ridge: Cutler's brigade north and south of the pike, anchored to timeline row T1-097 (documented, seeded_unverified), with the lines that camera, cut and pacing are the director's choice and that the record gives no viewpoint. The vegetation notice and the evidence legend stay at lower right, and an open-gap note at upper right.](tutorial-shots/15-cinema.jpg)
+
+### More (drawer), the added layers and panels
+
+**More** appears in the top bar once the page has added layers or panels. Its drawer, "More layers and panels", holds the layer switches, the list of added panels, and, if any part could not start, a list "Not running in this visit" with the reason (leaving the theatre and entering again starts them afresh). The same switches are repeated in Views under the structure switches, headed "More layers". In this build:
+
+- **Later memorials (post-battle; not part of the 1863 scene)** is a switch that is off at every entry. Switched on, it draws the site's monuments, memorials, markers and tablets as flat marks over the picture, each labelled as a later memorial; the year each was put up is not in the site's data and is an open gap. Its panel is "Later memorials".
+- **Tour stops** is a panel only: the 16 stops of the site's Virtual Walkthrough as camera positions. Choosing a stop flies there and puts one labelled pin over the picture; the pin has a close button.
+- **Vegetation of July 1863** is on at entry. Its switches are the vegetation itself, "show the tier on the ground" (off at entry), the ground cover (fields, woodlot floors) and the trees (both on at entry) and, on WebGL2, "standing crops near the camera" (off at entry). Its panel holds the source conflicts about the vegetation as choices, a card for the ground under the cross-hair, places to look at, the tiers and the gaps.
+
+![The More drawer, titled More layers and panels. Under Layers are tick boxes for Later memorials (unticked), Vegetation of July 1863 (ticked), its tier on the ground (unticked), its ground cover and trees (ticked) and standing crops near the camera (unticked). Under Panels are the entries Later memorials, Tour stops and Vegetation of July 1863.](tutorial-shots/08-more.jpg)
+
+![The panel Vegetation of July 1863 with a button back to all added layers and panels, a note that everything drawn is a reconstruction and carries its tier, and tick boxes to show the vegetation, the ground cover, the trees, the tier on the ground, standing crops near the camera, and a feathering option.](tutorial-shots/09-vegetation-panel.jpg)
+
 ### Events (drawer)
 
-Lists all timeline rows. Search by words or id, filter by tier, pick a day, or show timed rows only. Click a row to jump to its time. A row with no clock time shows "Time not recorded" with the printed phrase, and is not placed on the minute scale. The selected event shows its text, the time as printed, its window, other times given, the plan page, and a link to its evidence-gap entry if it has one. Every row is marked "Seeded, unverified" until checked against a primary source.
+Titled "Timeline events". It lists all timeline rows (this build: 691 plan rows and 14 rows of the epilogue chapter), with a count line and a note that the rows are plan rows and not distinct events, because the plan's tables overlap, and a note of how many rows and how many parts of rows are source-checked. Search by words or id, filter by tier (four buttons, one per mark), pick a day ("All days" by default), or tick **Timed only**. A block at the top counts the open gaps of the epilogue chapter; its rows are listed under their own dates. Click a row to jump to its time. A row with no clock time shows "Time not recorded" with the printed phrase, and is not placed on the minute scale. The selected event shows its text, the time as printed, its window, other times given, the plan page, and a link to its evidence-gap entry if it has one. Every row is marked "Seeded, unverified" until checked against a primary source (a row that has been checked says "Source-checked"). Where the timeline audit found competing values for a row, or gave it a tier of its own, the selected event also shows "Audit tier" and a table of the competing values with none chosen; the choice is made in Sources and does not change the theatre.
+
+![The Events drawer, titled Timeline events, open at the right of the field. It holds a search box, four tier filter buttons (Documented, Inferred, Plausible-procedural, Open gap), an All days drop-down, a Timed only tick box, a folded block on the epilogue chapter's 10 open gaps, a note that 691 rows are plan rows and not distinct events with a link to register entry EG-0006, a note on how many rows are source-checked, and the first date heading of the list.](tutorial-shots/04-events.jpg)
 
 ### Views (drawer)
 
-Four tabs: **Tour stops** (16, from the site's Virtual Walkthrough), **Monuments** (512, with search and a Union, Confederate or Other filter), **Units** (search the units on the field right now; a unit is listed only while it is present) and **Saved** (save the current camera; saved views stay in this browser only). Places outside the loaded ground are greyed out.
+Four tabs: **Tour stops** (from the site's Virtual Walkthrough, with a **Whole field** button), **Monuments** (with search, a Union, Confederate or Other filter and Show more), **Units** (search the units on the field right now; a unit is listed only while it is present, and below them the units with no documented place are listed as open gaps with their register entries) and **Saved** (**Save this view** stores the current camera; each saved view has a remove button; saved views stay in this browser only). The tab names show the counts of tour stops and monuments. Places outside the loaded ground are greyed out and say so.
 
-At the top of Views is **Structures (reconstruction)**: switches for roads and rail, fences and walls, buildings, borough masses, labelled poles (places known only as a point) and works, with counts, and a folded list of what is not drawn and why. A pole is never a building.
+At the top of Views is **Structures (reconstruction)**: switches for roads and rail, fences and walls, buildings, borough masses, markers (labelled poles for places known only as a point, bridges and fords) and works, each with its count, and a folded list, "Not drawn, and why". A pole is never a building. Layers added to the visit get their own switches just under these.
+
+![The Views drawer open at the right. Under the heading Structures (reconstruction) are tick boxes for Roads, lanes and railway, Fences and walls, Buildings, Borough building masses, Markers and Works, each with its count, and a folded line Not drawn, and why. Under More layers are the switches Later memorials (unticked) and Vegetation of July 1863 (ticked).](tutorial-shots/05-views.jpg)
+
+![A low view along a fence of rails running across a field, labelled Fence line FN-0014. At left is the card Fence line FN-0014 with a note on what fences and walls are, the plausible-procedural tier mark, the identifiers FN-0014 and FEN-rx-nps-rot-lines, and the rows Time, State now (Standing, placed by rule, no transition printed) and Shown as.](tutorial-shots/11-structure-card.jpg)
 
 ### Evidence (button, or the O key)
 
-Outlines every unit by tier and shows a legend. Click a mark for its sources and its evidence-gap entry. Colour is never the only signal: each tier also has its own shape and line pattern.
+Outlines every unit by tier and shows a legend. **The marks are on when the page opens**; the button switches them off and on, and announces the change to a screen reader. Click a mark for its sources and its evidence-gap entry. Colour is never the only signal: each tier also has its own shape and line pattern. In the cinema view the marks stay on (M makes them light or full).
 
 ### About (button, or ? or H)
 
-Explains what you are seeing, how a unit comes to be placed, the tier definitions, the key list, and a data table: source of units, events accepted and refused by the arrival rule, seed, input hash, current source choices and the renderer in use.
+Titled "What you are seeing". It explains what is placed and what is an open gap, modelled approaches, what comes from records (sky, conditions, timeline, places to fly to), the ground and the structures, the tier definitions, a block of scene marks for the minute on the clock, the key list, and a data table: source of units, events accepted and refused by the arrival rule, seed, input hash, current source choices and the renderer in use.
+
+![The About drawer, titled What you are seeing. It opens with a paragraph describing the model, a box headed Right now giving the time and the count of 168,819 figures in 620 placed units, and the start of the section What is placed, and what is an open gap.](tutorial-shots/07-about.jpg)
 
 ### Settings (drawer)
 
 | Setting | Meaning |
 |---|---|
-| Night floor | the darkest the picture may get (15 to 60 percent; default 34). Night is dimmed, never black |
+| Night floor (never black) | the darkest the picture may get (15 to 60 percent; default 38). Night is dimmed, never black |
+| Low-light adaptation | on by default, with its tier mark. Lifts only the darkest minutes (a low moon, starlight alone); bright nights, twilight and day are unchanged and the colour stays blue |
 | Resolution | 50 to 100 percent of the screen size. Lower it on a slow machine |
 | Close-up and mid detail distance | how far from the camera the detailed and middle-detail soldier drawings reach |
-| Show works | fences and earthworks on or off |
-| Reduce motion | no flights, no rain streaks; follows your system setting until you change it |
+| Show works (fences, earthworks) | on or off; the same switch as Works in Views |
+| Reduce motion (no flights, no rain streaks) | follows your system setting until you change it |
 | Cinema view: depth of field, motion blur | a soft distance behind the subject, and blur from the camera's own moves. The lens focuses on the first rank of men in the middle of the picture; when none stands there it now focuses on the nearest unit in the picture, so the men you are looking at stay sharp and the far ground and sky soften. Cinema view only; off under Reduce motion |
 | Cinema view: handheld drift | a very slight sway of the camera, as if held. Repeats exactly when you scrub back to the same minute. Off at faster than real time and under Reduce motion. A director's effect, not a measurement |
 | Cinema view: sun lens flare | a soft glare and a few ghosts when the sun is in the picture and not hidden by the ground; weaker under cloud. Off under Reduce motion. A director's effect, not a measurement |
 | Cinema view: colour fringe | a faint red and blue-green tint at the edge of the frame, like a lens. Off under Reduce motion. A director's effect, not a measurement |
 | Cinema view: gun blast jolt | a nearby gun jolts the camera when its sound arrives (distance divided by the speed of sound). Needs sound on; off above 8x. A director's effect, not a measurement |
-| Sound | the whole sound panel is repeated at the foot of Settings (section 6) |
+| Sound | the whole sound panel is at the foot of Settings (section 6) |
 
-## 5. Where the sources disagree (47 conflicts)
+![The Settings drawer scrolled to its Picture part, open at the right of the field: sliders for Resolution (100 percent), Close-up detail distance (40 m) and Mid detail distance (300 m), then tick boxes, all ticked, for the cinema-view effects: depth of field, motion blur, a slight handheld drift, sun lens flare, colour fringe and a nearby gun's blast jolt, each of the last four marked as a director's effect, not a measurement. The heading Marks is just visible at the foot.](tutorial-shots/10-settings.jpg)
 
-Open **Sources**. There is one entry for each of the 47 conflicts C-001 to C-047 in the plan, plus the weather conflicts (five), and a block of readings for how the structures follow them. Each entry shows the values as printed, the value the plan recommends, and a drop-down.
+## 5. Where the sources disagree (68 conflicts)
 
-- **Every entry opens on a default chosen under delegated authority, reversible by you.** On 11 November 2026 the pending decisions were delegated, and the 47 defaults are recorded in `GOVERNANCE/decisions/conflict_defaults.json` and in the delegated-decisions file. For most conflicts the default follows the Official Records value; where no source supports any value, the plan's value stays first and is marked plausible-procedural with its gap. Each entry shows its tier mark and the words "Default chosen under delegated authority, reversible by the owner", with the reason under "Why this default". These are not your decisions; you can overrule any of them.
-- **Nothing is removed.** The plan's recommended value, every printed value and the values added from the record stay in the drop-down. The weather conflicts, which have no delegated default, still open on the plan's value.
-- **To see the plan's values instead:** press **Switch to the PDF's recommended values** (every entry at once, 47 of them), or "Use the PDF's recommended value" under one entry.
+Open **Sources** (its title is "Where sources disagree"). This build lists 68 conflicts: the 47 of the plan, C-001 to C-047; five weather conflicts; the carried conflicts about gun detachment distance and about when batteries fired (nine); and seven conflicts about the road a unit came by. Below them come the timeline rows with competing values (14 in this build; no default is chosen for any), a source catalog (sources the record names but the project has not read, each with its tier and register entry) and a block of readings for how the structures follow the conflicts. Search the list by id or topic; the line under the search box counts what matches. Each entry shows the values as printed, the value the plan recommends, and a drop-down. Some entries carry a chip that says how the default is drawn: Window, Range, Unresolved set or Gap.
+
+![The Sources drawer, titled Where sources disagree. It explains that each entry opens on a default chosen under delegated authority, reversible by the owner, and shows the label Delegated defaults, the buttons Back to the delegated defaults and Switch to the PDF's recommended values, a search box reading Search 68 conflicts, the count 68 of 68 conflicts and 14 of 14 timeline rows, and the first entry, C-001 Meade reaches Gettysburg, with its printed values and a drop-down.](tutorial-shots/06-sources.jpg)
+
+- **Entries with a delegated default open on it, and it is reversible by you.** On 11 November 2026 the pending decisions were delegated, and the 47 defaults are recorded in `GOVERNANCE/decisions/conflict_defaults.json` and in the delegated-decisions file. For most conflicts the default follows the Official Records value; where no source supports any value, the plan's value stays first and is marked plausible-procedural with its gap. Each entry shows its tier mark and the words "Default chosen under delegated authority, reversible by the owner", with the reason under "Why this default". These are not your decisions; you can overrule any of them.
+- **Nothing is removed.** The plan's recommended value, every printed value and the values added from the record stay in the drop-down. The weather, gun and fire-time conflicts, which have no delegated default, open on the plan's value or on the stated rule view (no report preferred). For a conflict about a unit's road, the starting view is the delegated choice and every other road stays selectable.
+- **To see the plan's values instead:** press **Switch to the PDF's recommended values** (every entry at once), or "Use the PDF's recommended value" under one entry.
 - **To switch the view:** pick another value in the drop-down. The label at the top shows how many choices differ from the delegated defaults. The theatre follows the choice where it can: entries marked "Used in this preview" change what you see (they move the arrival gates linked to them, by a clock the value prints or a labelled convention). The rest are carried and listed but do not yet change the picture. A value with no clock, such as "mid-afternoon", leaves the gate where it is and the card says so.
-- **To go back:** **Back to the delegated defaults** returns every entry to its default ("Use the delegated default" does one entry). Search the list by id or topic.
+- **To go back:** **Back to the delegated defaults** returns every entry to its default ("Use the delegated default" does one entry).
 - **Your choices are not remembered.** They last for the visit. There is no button yet that makes a new default for everyone.
 - **A default can move the picture.** Where a default prints a clock (for example II Corps at 06:30 on 2 July, Humphreys at 01:00), the units linked to that conflict arrive by it, never earlier than the record allows; a default with no clock leaves the arrival gate where it is, and the card says so. Switching to the plan's values moves them back.
 - **Other delegated defaults.** Gait basis (Wheeler 1863 for cavalry, the 1863 artillery manual for horse artillery), the Confederate battle flag with 13 stars (12 stays selectable), the works defaults of DD-02 to DD-05 (breastworks built on screen in the Official Records window; walls that already existed get no construction), and the sound marking (section 6) are likewise delegated and reversible.
@@ -140,10 +185,10 @@ Open **Settings**, then scroll to **Sound**. (There is no separate toolbar butto
 - **Levels:** Master, Music (bugle and drum signals), Effects, Voices.
 - **When it is silent on purpose:** while time is paused, while you drag the scrubber (nothing from the future is played), and above 8x speed. Slow down to hear it. After a jump in time, sounds already in the air arrive on schedule. Sound travels at the speed of sound: a gun 2 km away is heard about 5.8 seconds after the flash at normal speed.
 - **Marking of the sound.** The panel offers two options, always both:
-  1. *PDF rule:* audio is labelled as modern reconstruction. A one-line badge reads "Audio: modern reconstruction. No recording of 1863 exists." and each sound carries a tag.
+  1. *PDF rule:* audio is labelled as modern reconstruction. A one-line badge, lower left above the dock, reads "Audio: modern reconstruction. No recording of 1863 exists." while sound is running, and each sound carries a tag.
   2. *Disclosure in the panel:* nothing is printed on the sound; it is disclosed in the panel list and the evidence overlay only.
 
-  The list "What is in this build" is identical in both options: every sound family, whether it is a real recording, a reconstruction or synthesised, its tier, licence and gap. Only the badge and the tags change. Your pick is remembered in this browser only. **Shipped default in this build: option 2, disclosure in the panel** (a delegated decision, DEC-001 option a, reversible by you). Modern recordings are never called period sound, and the tier marks on non-documented content stay. The PDF rule is one choice away in the panel (or `?audioLabel=pdf`); changing the shipped default back is a one-line change.
+  The list "What is in this build" is identical in both options: every sound family, whether it is a real recording, a reconstruction or synthesised, its tier, licence and gap. Only the badge and the tags change. Your pick is remembered in this browser only, and the note under the two options says whether the setting is your choice or the shipped default. **Shipped default in this build: option 1, the PDF rule** (the PDF governs; DEC-001 was settled by delegation on 4 December 2026 and is reversible by you). Modern recordings are never called period sound, and the tier marks on non-documented content stay. Disclosure in the panel alone is one choice away in the panel (or `?audioLabel=panel-only`).
 
 ## 7. What the marks mean
 
@@ -157,18 +202,22 @@ Open **Settings**, then scroll to **Sound**. (There is no separate toolbar butto
 Worked examples from this build:
 
 - **Arrival windows** come from the plan's arrival ledger. A regiment's own arrival inherits its division's or corps' window where the plan gives none, and is marked inferred.
-- **Strengths.** Printed figures exist for 13 corps rows and 8 brigades. Everything below is a procedural share, marked plausible-procedural. Strengths and casualties are ranges with a stated basis, never a single invented number.
-- **Placement.** 439 units are drawn, 418 of them placed by a road of approach and a dated place; 108 regiments, battalions and batteries have no road in the record and are listed as open gaps. 213 are drawn by an inferred approach and 226 by a plausible-procedural one. A unit enters along its road at its gate and marches in; its arrival is never a spawn.
+- **Strengths.** Printed figures exist only for corps rows and a few brigades. Everything below is a procedural share, marked plausible-procedural. Strengths and casualties are ranges with a stated basis, never a single invented number.
+- **Placement.** This build holds 832 units. 625 are drawn as moving units, each placed by a road of approach and a dated place; 184 are shown as formations; 23 are marked "Not on the field"; and 1, the 84th Pennsylvania with the supply train, is documented absent and neither drawn nor counted. At present every unit has a place, so the "Position not documented" strip and the open-gap list in Views stay empty; they list any unit that has none, and the count line on the clock face says how many. A unit enters along its road at its gate and marches in; its arrival is never a spawn.
 - **Modelled approaches.** Some units' reports name no road. Their road is the one every documented sibling formation of the same corps names. Their cards say "Modelled approach" and list the siblings.
-- **Casualties** appear on a unit's card under **Losses**: procedural shares of printed losses, placed only inside printed fight windows (31 timeline rows print a window). Men who fall lie where they fell. No regimental casualty number exists in what has been read.
-- **Structures** are drawn from the 1863 base-map layers: 30 fence and wall lines confirmed by the 1868-69 survey, 40 building footprints, 229 borough masses, 117 poles. Each has a card with its geometry source, error and tier. No footprint or dimension is invented. Earthworks are built on screen in their sourced window; walls that already existed (the Angle wall, for example) never get a construction animation.
-- **Weather** follows the weather record loaded with the page, with the sky, clouds, mist, stars and wet ground derived from it. Readings are secondary sources (marked inferred); stars, cloud shape, mist and puddles are plausible-procedural. The record has clouds only from 1 July 21:00 to 3 July 21:00; elsewhere the chip says "No weather record" or "Sky not recorded".
+- **Casualties** appear on a unit's card under **Losses**: procedural shares of printed losses, placed only inside printed fight windows. Men who fall lie where they fell. No regimental casualty number exists in what has been read.
+- **Structures** are drawn from the 1863 base-map layers: 30 fence and wall lines confirmed by the 1868-69 survey, 38 building footprints, 228 borough masses, 117 markers (poles) and 30 roads, lanes and rail lines. Works are rings at the places named; Views gives their count. Each has a card with its geometry source, error and tier. No footprint or dimension is invented. Earthworks are built on screen in their sourced window; walls that already existed (the Angle wall, for example) never get a construction animation.
+- **Weather** follows the weather record loaded with the page, with the sky, clouds, mist, stars and wet ground derived from it. Readings are secondary sources (marked inferred); stars, cloud shape, mist and puddles are plausible-procedural. Where the record has nothing for a minute the chip says "No weather record" or "Sky not recorded".
+
+![The field at 23:00 on Friday 3 July 1863. The picture is dim and bluish but not black. The clock face shows Night with the sun 25 degrees below the horizon and the moon 88 percent lit and 17 degrees up. The outline marks and the evidence legend stay on.](tutorial-shots/13-night.jpg)
+
+![The field at 15:00 on Saturday 4 July 1863 under rain: a dark, wet-looking ground with faint rain streaks. The conditions chip reads Rain, heaviest from afternoon to night, and another gives about 72 degrees.](tutorial-shots/14-rain.jpg)
 
 ## 8. What is NOT in this build
 
 Please read this section. The build is a staging copy for your test, and it has not been accepted.
 
-**Nothing has been timed or seen on a real graphics card.** Everything was run in software rendering or in code tests. There is no real-GPU frame timing. The performance targets (smooth frames with all 127,572 figures at 1080p and 4K, phone budgets) are modelled on paper and unmeasured. Your first run on your own machine is the first real measurement.
+**Nothing has been timed or seen on a real graphics card.** Everything was run in software rendering or in code tests. There is no real-GPU frame timing. The performance targets (smooth frames with every figure drawn at 1080p and 4K, phone budgets) are modelled on paper and unmeasured. Your first run on your own machine is the first real measurement.
 
 **WebGPU has not been seen, so the page opens on WebGL2.** The weather and effects layers (sky, clouds, stars, mist, wet ground, smoke, flashes, dust, fires) are drawn only on WebGL2; on WebGPU their state is computed but nothing is drawn, and in the software test the WebGPU picture could not be captured, so nobody has looked at it. By a delegated decision (DD-27, reversible) the page therefore uses WebGL2 unless the address says `?api=webgpu` (or `?api=auto`). The About panel and, on WebGPU, the ribbon at the top say which renderer is running and that the weather and effects are not drawn on WebGPU.
 
@@ -185,16 +234,16 @@ Please read this section. The build is a staging copy for your test, and it has 
 **Sound has not been heard by anyone.** The engine passes its tests, but no listening check has been done. No licensed recordings are loaded unless the panel list says "(loaded)". Most families are synthesised, and the panel says so. The sound data files (`app/data/audio3d`) and the animation data (`app/data/anim3d`) are in the zip: the packing tool now follows those loads, and a real run of the packed site (figures on, sound started, the scene run for some frames, the browser's request log compared with the zip) found no missing file. Please report what the "What is in this build" list shows.
 
 **Places and units not in the picture:**
-- 108 leaf units have no road of approach and are not drawn (open gaps; reasons on their cards and in `HISTORY-LAYER-NOTES.md`).
+- In this build no unit is left without a place (see section 7). The count line on the clock face, the strip above the dock and the Units tab of Views show any unit that has none, as an open gap with its register entry.
 - The 84th Pennsylvania is documented absent (with the supply train at Taneytown): not drawn and not counted.
 - 12 place names printed in the ledger and 20 others are not in the repository's files (for example Moritz's Tavern, Goulden Road, Taneytown, Westminster) and stay unresolved. Seminary Ridge and Herr Ridge are proxies, marked.
 - Works with no mapped line stay rings at the place named.
 
-**Evidence status of the Official Records.** Volume 27 parts 1 to 3 are read. Four position ledgers hold 3,503 claims; only claims whose quote was re-checked against the text and whose fidelity check passed are used, and each card lists the report, printed page, quoted words, tier and checks. State regimental volumes (ledger E) are admitted by the same rules. Where reports disagree the card lists them without choosing. Not read: the Official Records Atlas is only partly read; Busey and Martin (print only) was not read, so there are no regimental casualty numbers; the hour-labelled sheets of the 1886 troop map are blocked (the originals' location is not established; a purchase of the reprint would be your decision). The Bachelder 1876 map day-positions (484 claims) place a unit for the day, with the time modelled. About 500 evidence-gap entries are registered; they are the honest list of what is missing.
+**Evidence status of the Official Records.** Volume 27 parts 1 to 3 are read. Five position ledgers (four from the Official Records, one from the state regimental volumes) hold 3,711 claims; only claims whose quote was re-checked against the text and whose fidelity check passed are used, and each card lists the report, printed page, quoted words, tier and checks. State regimental volumes (ledger E, 202 of those claims) are admitted by the same rules. Where reports disagree the card lists them without choosing. Not read: the Official Records Atlas is only partly read; Busey and Martin (print only) was not read, so there are no regimental casualty numbers; the hour-labelled sheets of the 1886 troop map are blocked (the originals' location is not established; a purchase of the reprint would be your decision). The Bachelder 1876 map day-positions place a unit for the day, with the time modelled. About 1,300 register entries are held, most of them evidence gaps; they are the honest list of what is missing.
 
 **The timeline** rows are each "seeded, unverified" until checked against a primary source. Tier changes recorded for some rows are in the decision log.
 
-**Smaller items:** the per-minute sky table ends on 6 July (the page computes the sun and moon beyond it); the ground is the modern landscape; the 1886 hourly sheets are missing; the final eight-clean-passes acceptance run has not been done on this build.
+**Smaller items:** the per-minute sky table ends on 6 July (the page computes the sun and moon beyond it); the ground is a reconstruction whose base is modern (section 1); the 1886 hourly sheets are missing; the final eight-clean-passes acceptance run has not been done on this build.
 
 ## 9. Deploying by drag and drop to Netlify
 
@@ -202,9 +251,7 @@ Netlify screens change names from time to time. **Every Netlify label below is f
 
 **Do not drop this zip onto your real site.** The theatre is a separate site and has not passed final acceptance.
 
-1. In `deliver/`, find the newest `gettysburg-BT-staging-<id>.zip`. The id at the time of writing is `bb0d74d2`. Its checksum file sits beside it. SHA-256 of that zip:
-   `8c9df2c4f73c9a56f724ce29e9695d3bcd4e3a91bac08d9c3bd239bc306dd774`
-   (238 files, about 7.2 MB zipped, 16 MB unzipped.) To check on Windows, open a command window in `deliver` and run `certutil -hashfile gettysburg-BT-staging-bb0d74d2.zip SHA256`; it must equal the line above and the `.sha256` file.
+1. In `deliver/`, find the newest `gettysburg-BT-staging-<id>.zip`; `<id>` is its 8-character build id. Its checksum file, `gettysburg-BT-staging-<id>.zip.sha256`, sits beside it and holds the SHA-256 of that zip. The id and the checksum change with every build, so this guide does not print them; use the ones in the file name and the `.sha256` file of the zip you are about to drop. To check on Windows, open a command window in `deliver` and run `certutil -hashfile gettysburg-BT-staging-<id>.zip SHA256` (with the real id in place of `<id>`); the result must equal the line in the `.sha256` file.
 2. In Netlify, add a **new site by dropping a folder or zip**. Drop the zip, or the unzipped `dist` folder from `deliver/bt-staging`. Netlify gives a random `netlify.app` address.
 3. Open it and follow the checklist in section 10.
 4. Send the address back so the same checks can be run against it.
@@ -219,7 +266,7 @@ Tick each line. If a result differs, note the line number, the date and time sho
 **Start**
 
 - [ ] The address opens the landing page: "Battle Theatre", the three facts (Ground, Figures, Time) and two buttons. *Expected: no error text.*
-- [ ] The lower-left stamp shows the same id as the zip. *Expected: `bb0d74d2`.*
+- [ ] The lower-left stamp shows the same id as the zip. *Expected: the 8-character id in the zip file name.*
 - [ ] Press **Enter the Battle Theatre**. *Expected: a status line while loading, then the landscape with the top bar, clock face and dock. A first visit can take many seconds.*
 - [ ] Open the browser's console (F12). *Expected: no red errors. Warnings about effects or sound not started are worth reporting.*
 
@@ -229,12 +276,12 @@ Tick each line. If a result differs, note the line number, the date and time sho
 - [ ] Drag the scrubber to the middle and release. *Expected: the date and time follow; the picture changes at once.*
 - [ ] Press , then . *Expected: 10 minutes back, then forward.*
 - [ ] Press **faster** until 60x. *Expected: speeds 2, 4, 8, 15, 30, 60; the faster button greys out at 60x; seconds disappear from the clock above 1x.*
-- [ ] Press **Epilogue**. *Expected: 19 November 1863, 00:00, readout "Epilogue: the timeline file lists no events for November 1863". Press again to return to the night of 4 July.*
+- [ ] Press **Epilogue · 19 Nov 1863**. *Expected: Thursday 19 November 1863, 00:00, with "Local mean time · epilogue chapter" under the clock; the scrubber now spans 18 to 19 November; the "Latest event" line names the last epilogue row placed on the clock before that time (on this build: "18 Nov 23:00 · Lincoln goes to Seward, and the Glee Club serenades."); the conditions chip says "No weather record". The button now reads "The campaign and battle"; press it to return to the night of 4 July.*
 - [ ] Press ] repeatedly. *Expected: the clock jumps to successive timeline events.*
 
 **Arrival rule**
 
-- [ ] Scrub to 26 June. *Expected: the count line says no placed unit is on the field.*
+- [ ] Scrub to 26 June. *Expected: only units whose arrival window has opened are counted; when none has arrived yet the count line reads "No placed unit is on the field at this time".*
 - [ ] Open Events, pick a day, press a row. *Expected: the clock jumps and the selected event's details show.*
 - [ ] Watch a unit arrive at 1x. *Expected: it enters along a road at the edge of the loaded ground and moves in; it does not appear in the middle.*
 
@@ -247,14 +294,14 @@ Tick each line. If a result differs, note the line number, the date and time sho
 
 **Sources**
 
-- [ ] Open Sources. *Expected: 47 conflicts plus the weather ones; the label reads "Delegated defaults (reversible by the owner)"; each of the 47 shows a tier mark and "Default chosen under delegated authority, reversible by the owner"; "Back to the delegated defaults" is greyed.*
+- [ ] Open Sources. *Expected: "Search 68 conflicts" in the search box; the label reads "Delegated defaults (reversible by the owner)"; each of the 47 plan conflicts shows a tier mark and "Default chosen under delegated authority, reversible by the owner"; below the list come the timeline rows with competing values, the source catalog and the structure readings; "Back to the delegated defaults" is greyed.*
 - [ ] Change one entry marked "Used in this preview". *Expected: the label reads "Custom: 1 choice differs from the delegated defaults"; the count of events refused by the arrival rule in About may change; the button becomes active.*
-- [ ] Press **Switch to the PDF's recommended values**. *Expected: every one of the 47 reads "PDF recommended, pending owner"; the label reads "PDF recommended values, pending owner".*
+- [ ] Press **Switch to the PDF's recommended values**. *Expected: the entries read "PDF recommended, pending owner"; the label reads "PDF recommended values, pending owner".*
 - [ ] Press **Back to the delegated defaults**. *Expected: back to the defaults.*
 
 **Weather** (the default WebGL2 address; the About panel's Renderer row reads webgl2)
 
-- [ ] Go to 3 July 14:00. *Expected: a partly cloudy sky; the chip shows the temperature as "about" a figure.*
+- [ ] Go to 3 July 13:30. *Expected: a sky chip with a cloud word from the weather record ("Mostly cloudy" on this build) and a chip that shows the temperature as "about" a figure (86 °F on this build).*
 - [ ] Go to a night hour. *Expected: stars and a moon disc; the picture is dim but never black.*
 - [ ] Settings: lower **Night floor** to its minimum. *Expected: darker, still not black.*
 - [ ] Go to 4 July afternoon. *Expected: a rain or storm chip and rain streaks unless Reduce motion is on. (The timing of the 4 July rain is itself one of the conflicts in Sources, so the choice there moves it.)*
@@ -264,7 +311,7 @@ Tick each line. If a result differs, note the line number, the date and time sho
 
 - [ ] Settings, Sound: press **Start sound**, press Play near a battery on 3 July afternoon. *Expected: the state line says sound is running; guns are heard late in proportion to their distance.*
 - [ ] Drag the scrubber. *Expected: silence while dragging.*
-- [ ] Choose each marking option. *Expected: no badge on the default (disclosure in the panel); the badge appears with the PDF rule; the list of sounds is the same.*
+- [ ] Choose each marking option. *Expected: the badge appears on the default (the PDF rule) while sound is running; it is gone with "disclosure in the panel"; the list of sounds is the same.*
 - [ ] Reload and open Settings. *Expected: your level, mute and marking choice are remembered; sound itself is off.*
 
 **Settings and phone**

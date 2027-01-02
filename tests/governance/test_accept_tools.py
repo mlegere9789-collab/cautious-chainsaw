@@ -140,3 +140,13 @@ def test_tutorial_audit_rejects_tool_names(tmp_path):
     tc = load('tutorial_pdf_check')
     assert tc.BAD.search('Producer: ReportLab') and tc.BAD.search('made by Claude') and tc.BAD.search('an AI tool')
     assert not tc.BAD.search('Cemetery Ridge and the Plum Run valley')
+
+
+def test_tutorial_audit_requires_tags_language_and_alt_text(tmp_path):
+    tc = load('tutorial_pdf_check')
+    from reportlab.pdfgen import canvas
+    from pypdf import PdfReader
+    p = tmp_path / 'plain.pdf'; c = canvas.Canvas(str(p)); c.drawString(72, 720, 'Plain untagged page'); c.save()
+    out, meta = tc.audit_access(PdfReader(str(p)))
+    codes = {d[0] for d in out}
+    assert {'no-language', 'not-marked', 'no-structure-tree', 'no-outline', 'no-title-display'} <= codes, codes
