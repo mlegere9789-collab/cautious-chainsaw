@@ -1,0 +1,122 @@
+{
+ "_doc": "Schema proposal for app/data/epilogue-scene.json (R22). A proposal only: nothing in app/ was changed. Every value below is either a field description or a placeholder string naming where its value comes from; no number, name or quote is invented here.",
+ "version": 1,
+ "evidence": [
+  {
+   "id": "EV-nn (from GOVERNANCE/horde/r22-2027-01-02/evidence.json)",
+   "source": "source key",
+   "quote": "verbatim, as held",
+   "ocr_quality": "clean|noisy",
+   "printed_page": "string or null",
+   "image_checked": "false until a person or verifier read the leaf",
+   "rows": [
+    "E-0nn|S-0nn"
+   ]
+  }
+ ],
+ "scenarios": {
+  "<set id: arrival|lodging|start|dirge-order|platform|weather|reaction|crowd|address|hymn>": [
+   {
+    "id": "string",
+    "label": "string",
+    "value": "typed by the set",
+    "basis": [
+     "EV ids or PDF lead keys"
+    ],
+    "default": false,
+    "default_note": "PENDING OWNER until a decision id is recorded"
+   }
+  ]
+ },
+ "groups": [
+  {
+   "id": "string",
+   "label": "string",
+   "count": {
+    "min": "int or null",
+    "max": "int or null",
+    "basis": [
+     "EV ids"
+    ]
+   },
+   "rule": "position rule relative to the platform (EV-06 text) or plausible-procedural",
+   "dress_class": "id or null",
+   "dress_gap": "EG id when null",
+   "tier": "documented|inferred|plausible-procedural",
+   "marker": "text shown in the viewer",
+   "instancing": "one-to-one up to the selected scenario figure; no cap"
+  }
+ ],
+ "actors": [
+  {
+   "id": "string",
+   "name": "string (only if printed in an evidence quote)",
+   "role": "string",
+   "rows": [
+    "E-0nn"
+   ],
+   "evidence": [
+    "EV ids"
+   ],
+   "appearance": null,
+   "appearance_gap": "EG id",
+   "voice": "synthesized, labeled; never a recording"
+  }
+ ],
+ "program": [
+  {
+   "row": "E-006..E-013",
+   "order": "int (EV-07)",
+   "window": {
+    "from": "clock or null",
+    "to": "clock or null",
+    "depends_on": "scenario set id"
+   },
+   "shown_as": "real-time|compressed-with-skip|brief"
+  }
+ ],
+ "address_versions": [
+  {
+   "id": "ADDR-*",
+   "source": "source key",
+   "page": "string",
+   "text": "the held printing, as printed",
+   "selectable": true,
+   "default": false
+  }
+ ],
+ "jump": {
+  "label": "time jump (a presentation device, not history)",
+  "tier": "plausible-procedural",
+  "states": [
+   "S-080",
+   "S-081",
+   "S-082",
+   "S-083",
+   "S-085"
+  ],
+  "from": "night of 4 July",
+  "to": "19 November 1863"
+ },
+ "dress_classes": [
+  {
+   "id": "string",
+   "garments": [
+    "string"
+   ],
+   "sources": [
+    "EV ids"
+   ],
+   "gap": "EG id if none"
+  }
+ ],
+ "kit_units": {
+  "note": "scope 'epilogue'; ids EPI.*; read by q03_anachronism.epilogue_domain; needs a presence status the manifest generator honours (plan section 6)",
+  "examples_by_evidence": [
+   "EPI.MARSHALS (EV-30)",
+   "EPI.WOUNDED.YORK (EV-17)",
+   "EPI.ESCORT.* (EV-09)",
+   "EPI.CIV.* (plausible-procedural, gap-marked)"
+  ]
+ }
+}
