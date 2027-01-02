@@ -1,0 +1,897 @@
+{
+ "_doc": "Evidence ledger for the R22 epilogue plan (staged 2027-01-02). Every quote is re-found by verify_evidence.py in the held file named by its source key (whitespace-normalised only; OCR noise is the file's). A quote is a line of evidence for exactly the claim beside it; \"note\" says what it does not show. Proposed tiers are proposals, not register entries; nothing here changed a product file.",
+ "sources": {
+  "EV64": {
+   "file": "library/ws9/EVERETT-1864__addressofhone3521ever_djvu.txt",
+   "title": "Edward Everett, Address at the consecration of the National Cemetery at Gettysburg, 19th November 1863, with the dedicatory speech of President Lincoln and the other exercises; with an account of the origin of the undertaking; Boston, Little, Brown and Co., 1864 (published for the Cemetery Monument Fund; the book prints the committee's Order of Procession and Programme)",
+   "class": "contemporary printed book, official programme reprinted; non-lead"
+  },
+  "BART74": {
+   "file": "src-txt/soldiersnational00bart.txt",
+   "title": "John Russell Bartlett, The Soldiers' National Cemetery at Gettysburg, with the proceedings at its consecration, at the laying of the corner-stone of the monument and at its dedication (held file name: 1874)",
+   "class": "printed compilation of the official proceedings; non-lead"
+  },
+  "IND65": {
+   "file": "src-txt/soldiersnational00indi.txt",
+   "title": "Soldiers' National Cemetery, Gettysburg, Pennsylvania (Indianapolis, W. R. Holloway, State Printer, 1865): letters, the report of David Wills, the Governor of Pennsylvania's message",
+   "class": "official state report; non-lead"
+  },
+  "SENT1117": {
+   "file": "library/ws9/ADAMS-SENTINEL-1863-11-17__adams-sentinel-1863-11-17_djvu.txt",
+   "title": "The Adams Sentinel and General Advertiser (Gettysburg), 17 Nov 1863 (issue OCR; page numbers not marked in the text layer)",
+   "class": "contemporary local newspaper; non-lead (OCR noisy)"
+  },
+  "SENT1124": {
+   "file": "library/ws9/ADAMS-SENTINEL-1863-11-24__adams-sentinel-1863-11-24_djvu.txt",
+   "title": "The Adams Sentinel and General Advertiser (Gettysburg), 24 Nov 1863 (issue OCR; page numbers not marked; columns interleaved)",
+   "class": "contemporary local newspaper; non-lead (OCR noisy)"
+  },
+  "COMP1116": {
+   "file": "library/ws9/GBG-COMPILER-1863-11-16__gettysburg-compiler-1863-11-16_djvu.txt",
+   "title": "The Gettysburg Compiler, 16 Nov 1863 (issue OCR)",
+   "class": "contemporary local newspaper; non-lead (OCR noisy)"
+  },
+  "COMP1123": {
+   "file": "library/ws9/GBG-COMPILER-1863-11-23__gettysburg-compiler-1863-11-23_djvu.txt",
+   "title": "The Gettysburg Compiler, 23 Nov 1863 (issue OCR; columns interleaved). NOT the student blog post \"GC-COMP\" that PDF B.12 cites: this is the 1863 newspaper itself",
+   "class": "contemporary local newspaper; non-lead (OCR noisy)"
+  },
+  "HB9": {
+   "file": "library/web/nps/NPS-HB9-1962/NPS-HB9-1962.txt",
+   "title": "National Park Service Historical Handbook No. 9, Gettysburg National Military Park (1962), section \"Lincoln and Gettysburg\" (contents list: Dedication of the Cemetery p. 39)",
+   "class": "official secondary; non-lead"
+  }
+ },
+ "evidence": [
+  {
+   "id": "EV-01",
+   "claim": "Lamon was Chief Marshal of the civic procession; Couch had the military.",
+   "rows": [
+    "E-004",
+    "E-009"
+   ],
+   "source": "EV64",
+   "quotes": [
+    "was selected as the Chief Marshal of the civic procession, and to Major-Gen- eral D. N. Couch, commanding the department of the Susque- hannah, were committed the arrangements for the military"
+   ],
+   "printed_page": "origin narrative (page not read from a running head)",
+   "ocr_quality": "clean",
+   "proposed_tier": "documented",
+   "note": ""
+  },
+  {
+   "id": "EV-02",
+   "claim": "Music: Birgfield's Brigade Band of Philadelphia for the ceremony; the Marine Band accompanied the Presidential party; a brass band from Fort McHenry attended the military detachment.",
+   "rows": [
+    "E-006",
+    "E-008"
+   ],
+   "source": "EV64",
+   "quotes": [
+    "Birgfield's Brigade Band of Philadelphia was invited to furnish the music for the ceremonial of consecration",
+    "The Presidential party was accompanied by the Marine Band from the Navy Yard at Washington, and the military detach- ment was attended by the Brass Band from Fort McHenry, Baltimore."
+   ],
+   "printed_page": "origin narrative (page not read)",
+   "ocr_quality": "clean",
+   "proposed_tier": "documented",
+   "note": ""
+  },
+  {
+   "id": "EV-03",
+   "claim": "President and party arrived on the afternoon of 18 November by special train; the President and Seward were serenaded that evening.",
+   "rows": [
+    "E-001",
+    "E-002",
+    "S-088"
+   ],
+   "source": "EV64",
+   "quotes": [
+    "In the afternoon of the 18th, the President and the dis- tinguished personages accompanying him arrived at Gettys- burg, by a special train. In the course of the evening, the President and Secretary of State were serenaded"
+   ],
+   "printed_page": "p. 20 (contents: Speech of Hon. W. H. Seward 20; the sentence precedes it)",
+   "ocr_quality": "clean",
+   "proposed_tier": "documented",
+   "note": "Gives \"afternoon\", no clock time. The PDF E-001 \"about 18:00\" rests on a lead; HB9 says \"at dusk\". No held source prints an hour (failed lookup F-01)."
+  },
+  {
+   "id": "EV-04",
+   "claim": "Same statement in the Bartlett compilation.",
+   "rows": [
+    "E-001"
+   ],
+   "source": "BART74",
+   "quotes": [
+    "In the afternoon of the eighteenth, the President and the distinguished personages accompanying him arrived at Gettysburg by a special train."
+   ],
+   "printed_page": null,
+   "ocr_quality": "clean",
+   "proposed_tier": "documented",
+   "note": "Second independent printing of the same official statement (not an independent witness)."
+  },
+  {
+   "id": "EV-05",
+   "claim": "Arrival at dusk; escorted to the Wills house on the Square; serenaded later; procession set for 10 o'clock; Lamon marshalled; the President rode horseback; an hour's delay; ceremonies began at noon with a dirge; Everett spoke nearly two hours.",
+   "rows": [
+    "E-001",
+    "E-004",
+    "E-009"
+   ],
+   "source": "HB9",
+   "quotes": [
+    "Throngs filled the town on the evening of November 18. The special train from Washington bearing the President arrived in Gettysburg at dusk. Mr. Lincoln was escorted to the spacious home of Mr. Wills on Center Square.",
+    "At 10 o'clock on the following morning, the appointed time for the procession to begin, Mr. Lincoln was ready. The various units of the long procession, marshaled by Ward Lamon, began moving on Baltimore Street, the President riding horse- back.",
+    "Difficulty in getting the procession under way and the tardy return of Mr. Everett from his drive over the battleground accounted for a delay of an hour in the proceedings. At high noon, with thousands scurrying about for points of vantage, the ceremonies were begun with the playing of a dirge by one of the bands.",
+    "For nearly 2 hours he reviewed the funeral customs of Athens"
+   ],
+   "printed_page": "pp. 39-40 (text ref. \"Dedication of the Cemetery 39\"; inline page numbers 40 and 42 follow)",
+   "ocr_quality": "clean",
+   "proposed_tier": "documented",
+   "note": "Supports the Wills-house claim that the PDF says fails verification on Wikipedia. Conflicts with Sentinel/Compiler (Seward \"at his lodgings in the Square\"; the President \"serenaded at D. Wills'\"): carry both. \"A dirge first at noon, then the prayer\" conflicts with the Compiler order (prayer, then dirge)."
+  },
+  {
+   "id": "EV-06",
+   "claim": "Printed programme: military forms at 9, head of column moves at precisely 10 a.m., route Baltimore St, Emmitsburg road, Taneytown road; military forms to salute the President; ladies on the right of the stand; exercises follow \"as soon as the military and civic bodies are in position\".",
+   "rows": [
+    "E-004",
+    "E-005"
+   ],
+   "source": "EV64",
+   "quotes": [
+    "The military will form in Gettysburg at nine o'clock, a. m.",
+    "The head of the column will move at precisely ten o'clock, A. M. The route will be up Baltimore Street to the Emmittsburg road, thence to the junction of the Taneytown road, thence, by the latter road, to the Cemetery, where the military will form in line, as the General in command may order, for the purpose of saluthig the President of the United States.",
+    "The ladies will occupy the right of the stand",
+    "The exercises will take place as soon as the military and civic bodies are m position",
+    "The military will then close up, and occupy the space on the left of the stand. The civic procession will advance and occupy the area in front of the stand",
+    "An appropriate salute will be fired in Gettysburg on the day of the celebration, under the direction of Major-General Couch."
+   ],
+   "printed_page": "pp. 24-25 (contents: Programme of Arrangements 24; running head \"25\" inside)",
+   "ocr_quality": "clean",
+   "proposed_tier": "documented",
+   "note": "The printed plan fixes no start time for the exercises (resolves E-006 \"start time not found\" as: none was printed; derive from the record of the day)."
+  },
+  {
+   "id": "EV-07",
+   "claim": "Printed order of exercises: music (Birgfield), prayer (Stockton), music (Marine Band), oration (Everett), hymn (French), dedicatory remarks (President), dirge (choir), benediction (Baugher).",
+   "rows": [
+    "E-006",
+    "E-007",
+    "E-008",
+    "E-009",
+    "E-010",
+    "E-011",
+    "E-012",
+    "E-013"
+   ],
+   "source": "EV64",
+   "quotes": [
+    "Music, by Birgfield's Band. Prayer, by Rev. T. H. Stockton, D. D. Music, by the Marine Band. Oration, by Hon. Edward Everett. Music, Hymn composed by B. B. French, Esq. Dedicatory Remarks, by the President of the United States. Dirge, sung by Choir selected for the occasion. Benediction, by Rev. H. L. Baugher, D. D."
+   ],
+   "printed_page": "p. 25",
+   "ocr_quality": "clean",
+   "proposed_tier": "documented",
+   "note": "Supports the order of E-006..E-013 from a non-lead source; the PDF's \"Glee Club sings French's ode\" alternative is compatible (Sentinel names the singers) and is not an order conflict."
+  },
+  {
+   "id": "EV-08",
+   "claim": "Printed order of procession (who was invited to walk): military; Meade and the Army of the Potomac; the President; Cabinet; judges; Everett; governors; commissioners; flags of the States; Congress; sanitary commission; benevolent societies; the press; fire companies; citizens by State.",
+   "rows": [
+    "E-004",
+    "S-087"
+   ],
+   "source": "EV64",
+   "quotes": [
+    "Military, under command of Major-General Couch. Major-General Meade and Staff, and the Officers and Soldiers of the Army of the Potomac.",
+    "The Press. Officers and Members of Loyal Leagues. Fire Companies. Citizens of the State of Pennsylvania. Citizens of other States. Citizens of the District of Columbia. Citizens of the several Territories."
+   ],
+   "printed_page": "pp. 22-23",
+   "ocr_quality": "clean",
+   "proposed_tier": "documented (the plan printed in advance; what marched is the Sentinel list, EV-09)",
+   "note": ""
+  },
+  {
+   "id": "EV-09",
+   "claim": "What marched (Sentinel list): Marine Band; 2nd US Artillery; US Regular Cavalry from Carlisle Barracks; Couch and staff; Stahl and staff; 20th Pennsylvania Cavalry (one hundred and twenty); Battery A, 5th US; Schenck and staff; band and regiment of the 5th New York Heavy Artillery; the President with Vice President Hamlin and Cabinet members; Odd Fellows (Gettysburg 250, Hanover 100); Baltimore delegation; Birgfield's Band; college faculty and students.",
+   "rows": [
+    "E-004",
+    "E-005",
+    "S-087"
+   ],
+   "source": "SENT1124",
+   "quotes": [
+    "About ten o'clock- the litoe of the pro cession. vwas formed, and moved forward to thegrolinds of the Cemetery",
+    "Twentieth Peimsylinnia Cavalry, one hun- dred and twenty in numbcf",
+    "Fifth New York Heavy Artillery Regiment, tinder command of Colonel Jlurrj.",
+    "Hanover Lodge, I. 0. 0. F., No. 334, one ] hundred stroag",
+    "Birgfield's Bind) ot PhilndslpiiiB."
+   ],
+   "printed_page": null,
+   "ocr_quality": "noisy",
+   "proposed_tier": "documented (contemporary; OCR noisy, numbers need a page-image read)",
+   "note": "These are garrison and escort units of November 1863, not July units: no July 1863 army unit may be drawn here (the d4e4ff32 rule stands). The list names units (Regular artillery, Carlisle cavalry, 20th Pa Cav, 5th NY Heavy Art) for which the kit has no November dress record (EG-0953)."
+  },
+  {
+   "id": "EV-10",
+   "claim": "Second copy of the list: Odd Fellows of Gettysburg \"two hundred and fifty men\".",
+   "rows": [
+    "S-087"
+   ],
+   "source": "COMP1123",
+   "quotes": [
+    "numbering two hundred and fifty men, with the Gettysburg Ancampmept of the eame Order."
+   ],
+   "printed_page": null,
+   "ocr_quality": "noisy",
+   "proposed_tier": "documented",
+   "note": ""
+  },
+  {
+   "id": "EV-11",
+   "claim": "Crowd: the town crowd \"variously estimated at from twenty to forty thousand\"; around the stand \"at least twenty thousand citizens, several thousand immediately in front\"; a cordon of soldiers encircled the crowd at the stand.",
+   "rows": [
+    "S-087"
+   ],
+   "source": "SENT1124",
+   "quotes": [
+    "the number various^ estimated lit from twenty to forty thousah d",
+    "by at least twenty thousand citi- zens, several thousand of whom Were con- gregated immediately ia front of the stand",
+    "A cordon of soldiers W&s placed in the form of a circle outside of the crowd con- gregated near the stand and ehtifely sur- roundingit"
+   ],
+   "printed_page": null,
+   "ocr_quality": "noisy",
+   "proposed_tier": "documented, range (estimates of the day; the basis is an editor's estimate, not a count)",
+   "note": "PDF S-087: \"about 15,000 (W-CONS) to 15,000 to 20,000 (EWH)\". HB9 (EV-12) gives 15,000 for the audience in the photograph. So the held record spans 15,000 (photograph, 1962 handbook) to \"at least 20,000\" at the stand (1863 local paper) to 20,000-40,000 in the town. Carry as selectable crowd-size scenarios; no default chosen."
+  },
+  {
+   "id": "EV-12",
+   "claim": "HB9 photograph caption: the only known close-up photograph of the rostrum; the view shows part of an audience \"estimated at 15,000\" (Bachrach).",
+   "rows": [
+    "S-087",
+    "S-083"
+   ],
+   "source": "HB9",
+   "quotes": [
+    "This is the only known close-up photographic view of the rostrum (upper left) at the dedication of the National Cemetery. The view shows a part of the audience which was estimated at 15,000."
+   ],
+   "printed_page": "p. 40-41 (caption)",
+   "ocr_quality": "clean",
+   "proposed_tier": "documented",
+   "note": "A photograph exists (Bachrach) and is named by a non-lead source; the image itself is not held as pixels in the library (no photo-match input yet)."
+  },
+  {
+   "id": "EV-13",
+   "claim": "Platform: \"the stand erected in the centre of the same\" (the cemetery grounds).",
+   "rows": [
+    "S-083"
+   ],
+   "source": "SENT1124",
+   "quotes": [
+    "the stand erected in the centre of the same was aur- fmnded by"
+   ],
+   "printed_page": null,
+   "ocr_quality": "noisy",
+   "proposed_tier": "documented (1863 paper) vs PDF: Evergreen-side (Wills 1992, Frassanito 1995)",
+   "note": "A source conflict to carry as a scenario: the 1863 paper says the stand was in the centre of the cemetery grounds; the PDF (secondary authors, not held) says on the Evergreen side of the fence. No default chosen (Law cl. 6)."
+  },
+  {
+   "id": "EV-14",
+   "claim": "Weather and sky on 19 Nov: \"an unclouded sky\" at dawn (Sentinel; the Compiler OCR reads the same sentence).",
+   "rows": [
+    "S-086",
+    "E-007"
+   ],
+   "source": "SENT1124",
+   "quotes": [
+    "fray dawned on ^Thursday With an tin- clouded sky, giving assurance of lovely"
+   ],
+   "printed_page": null,
+   "ocr_quality": "noisy",
+   "proposed_tier": "documented (1863 paper), conflicts with the PDF default (cloudy, clearing at the prayer)",
+   "note": "PDF E-007 carries \"cloudy clearing during the prayer\" (NYT via Wikipedia) vs \"perfect\" (GC-COMP). The 1863 local paper supports the clear-sky reading. Carry as scenarios."
+  },
+  {
+   "id": "EV-15",
+   "claim": "The prayer was followed by a dirge; Lamon then read a letter (Scott) and next introduced Everett.",
+   "rows": [
+    "E-007",
+    "E-009",
+    "E-012"
+   ],
+   "source": "COMP1123",
+   "quotes": [
+    "A t the close-of the prayer th e band played a dirge.",
+    "M arshal Lam on n ex t introduced the H on, Edw ard E verett"
+   ],
+   "printed_page": null,
+   "ocr_quality": "noisy",
+   "proposed_tier": "documented",
+   "note": "Supports Lamon introducing Everett (the PDF attributes it to GC-COMP only; this is the 1863 newspaper). Order \"prayer, then dirge\" conflicts with HB9 (\"ceremonies begun with a dirge\") and with the printed programme (no dirge before the oration): carry."
+  },
+  {
+   "id": "EV-16",
+   "claim": "The hymn of B. B. French was sung by the Baltimore Glee Club after the oration (1863 paper).",
+   "rows": [
+    "E-010"
+   ],
+   "source": "SENT1124",
+   "quotes": [
+    "composed by lion. C. B. French, nai sung by the Baltimore Glee Club, in a manuer that elicited the ad- miration of all"
+   ],
+   "printed_page": null,
+   "ocr_quality": "noisy",
+   "proposed_tier": "documented",
+   "note": "The paper prints \"C. B. French\"; the programme prints \"B. B. French\". Not reconciled here; both kept."
+  },
+  {
+   "id": "EV-17",
+   "claim": "A delegation of about fifty wounded soldiers of the Army of the Potomac from the York Hospital was in the procession and on the grounds.",
+   "rows": [
+    "S-087",
+    "E-005"
+   ],
+   "source": "BART74",
+   "quotes": [
+    "a delegation of about fifty wounded soldiers of the Army of the Potomac, from the York Hospital"
+   ],
+   "printed_page": null,
+   "ocr_quality": "clean",
+   "proposed_tier": "documented",
+   "note": "This is the documented July-wounded presence on 19 Nov (a group, count \"about fifty\", dress not stated)."
+  },
+  {
+   "id": "EV-18",
+   "claim": "Lincoln's text as printed: Everett 1864 (p. 84) and Bartlett 1874 (p. 59) agree word for word (punctuation and hyphenation not compared); HB9 (1962) prints a different wording in 18 places; the 1863 Sentinel prints it with [Applause] marks.",
+   "rows": [
+    "E-011",
+    "EG-0022"
+   ],
+   "source": "EV64",
+   "quotes": [
+    "We are met to dedicate a portion of it as the final resting- place of those who here gave their lives that that nation might live.",
+    "that the nation shall, under God, have a new birth of freedom, and that the government of the people, by the people, and for the people, shall not perish from the earth."
+   ],
+   "printed_page": "p. 84 (contents)",
+   "ocr_quality": "clean",
+   "proposed_tier": "documented",
+   "note": "See address_versions in this file."
+  },
+  {
+   "id": "EV-19",
+   "claim": "Bartlett's printing.",
+   "rows": [
+    "E-011"
+   ],
+   "source": "BART74",
+   "quotes": [
+    "We are met to dedicate a portion of it as the final resting- place of those who here gave their lives that that nation might live."
+   ],
+   "printed_page": "p. 59 (contents)",
+   "ocr_quality": "clean",
+   "proposed_tier": "documented",
+   "note": ""
+  },
+  {
+   "id": "EV-20",
+   "claim": "NPS handbook printing (a later wording).",
+   "rows": [
+    "E-011"
+   ],
+   "source": "HB9",
+   "quotes": [
+    "We have come to dedicate a portion of that field, as a final resting place for those who here gave their lives that that nation might live.",
+    "that this nation, under God, shall have a new birth of freedom— and that government of the people, by the people, for the people, shall not perish from the earth."
+   ],
+   "printed_page": "pp. 41-42",
+   "ocr_quality": "clean",
+   "proposed_tier": "documented",
+   "note": ""
+  },
+  {
+   "id": "EV-21",
+   "claim": "The 1863 Sentinel prints [Applause] marks inside the President's remarks and \"[Long continued ap-\" after them; Everett 1864, Bartlett 1874 and HB9 print none.",
+   "rows": [
+    "E-011"
+   ],
+   "source": "SENT1124",
+   "quotes": [
+    "all men arc created equal. [Applause]",
+    "[Applause.] The world will little note",
+    "[Long continued ap-"
+   ],
+   "printed_page": null,
+   "ocr_quality": "noisy",
+   "proposed_tier": "documented",
+   "note": "Bears on the PDF reaction conflict (applause per GC-COMP vs muted per EWH): an 1863 newspaper prints applause. The reporter's marks are a report, not a measurement of volume. Carry both scenarios; no default chosen."
+  },
+  {
+   "id": "EV-22",
+   "claim": "President Lincoln visited John Burns; went to church with Burns and Seward in the evening; the evening address by Col. Anderson was at 5 o'clock in the Presbyterian church with the President on the pulpit seats; the President and party left late in the evening in a special car.",
+   "rows": [
+    "E-014"
+   ],
+   "source": "SENT1124",
+   "quotes": [
+    "Arm in arm with the President and the Secretary of State, John Burns went to chnreh iu the evening",
+    "The Pretident of the Uni'pd States and suite, with seve- ral of the Governors of the States, occupied seats in the pulpit.",
+    "President Lincoln and party left late in the evening in a special car."
+   ],
+   "printed_page": null,
+   "ocr_quality": "noisy",
+   "proposed_tier": "documented",
+   "note": "\"late in the evening\" conflicts with the PDF \"about 18:00\" departure; the Sentinel also places the church address at 5 p.m. and Burns \"in the evening\": sequence to be read from page images."
+  },
+  {
+   "id": "EV-23",
+   "claim": "Seward was serenaded at his lodgings in the Square; the President was serenaded at D. Wills' on Wednesday evening and said he had no speech to make (Compiler, columns interleaved).",
+   "rows": [
+    "E-001",
+    "E-002",
+    "S-088"
+   ],
+   "source": "SENT1124",
+   "quotes": [
+    "was serenaded at his lodging3 in the Square"
+   ],
+   "printed_page": null,
+   "ocr_quality": "noisy",
+   "proposed_tier": "documented",
+   "note": ""
+  },
+  {
+   "id": "EV-24",
+   "claim": "Compiler on the serenade.",
+   "rows": [
+    "E-001",
+    "E-002"
+   ],
+   "source": "COMP1123",
+   "quotes": [
+    "serenaded a t D. W ills’, and cam e",
+    "had no speech to m ake"
+   ],
+   "printed_page": null,
+   "ocr_quality": "noisy",
+   "proposed_tier": "documented but OCR-ambiguous (who is serenaded is inferred from neighbouring fragments \"W ednesday evening, th e P\")",
+   "note": "Does not confirm a Baltimore Glee Club serenade at the Harper house at 23:00 (E-002): failed lookup F-05."
+  },
+  {
+   "id": "EV-25",
+   "claim": "Meade, Scott, Stewart and Chase wrote regretting inability to attend; the Army of the Potomac was invited through Meade.",
+   "rows": [
+    "E-005"
+   ],
+   "source": "BART74",
+   "quotes": [
+    "from Major- General Meade, Lieutenant-General Scott, Admiral Stewart, and the Secretary of the Treasury, Hon. Salmon P. Chase, regretting their inability to be present"
+   ],
+   "printed_page": null,
+   "ocr_quality": "clean",
+   "proposed_tier": "documented",
+   "note": "No held source says the Army of the Potomac's July units were present on 19 Nov; the delegation of wounded (EV-17) and the escort units (EV-09) are what the record names."
+  },
+  {
+   "id": "EV-26",
+   "claim": "Land: five lots on Cemetery Hill, about seventeen acres, prices per acre, bought in August after the July proposal; total cost $2,475.87 (Governor's message).",
+   "rows": [
+    "S-080"
+   ],
+   "source": "IND65",
+   "quotes": [
+    "The whole embraces about seventeen acres",
+    "Two lots were bought at the rate of $225 per acre; one for $200 per acre; one for $150 per acre, and one for $135 per acre.",
+    "but was not consummated by the purchaseof the groundsfor the purpose, until August.",
+    "a site was purchasedat a cost of two thousand four hundred and seventy-five dollars and eighty-seven cents"
+   ],
+   "printed_page": null,
+   "ocr_quality": "clean",
+   "proposed_tier": "documented",
+   "note": "Confirms 17 acres, the price and \"August\" from a non-lead official source (the PDF S-080 cites leads). \"Late July\" is the proposal, not the purchase."
+  },
+  {
+   "id": "EV-27",
+   "claim": "Layout: grounds laid out in State lots by William Saunders, sized by the number of marked graves; contractor Biesecker at $1.59 per body; total removals 3,512 (the final count).",
+   "rows": [
+    "S-081",
+    "S-082"
+   ],
+   "source": "IND65",
+   "quotes": [
+    "lay out the grounds in State lots, apportioned in size according to the number of marked graves",
+    "I awarded the work to",
+    "makes the number of removals thirty-five hundred and twelve (3512) bodies"
+   ],
+   "printed_page": null,
+   "ocr_quality": "clean",
+   "proposed_tier": "documented",
+   "note": "3,512 is the final removal total in the report, not the count by 19 Nov (PDF S-081 \"1,258 by Nov 19\" is not in this report; F-06). The semicircular plots: no held text states the shape; the Saunders plan is a printed plate (page-image read owed)."
+  },
+  {
+   "id": "EV-28",
+   "claim": "Reburial pace and the table of remains interred at the time: \"about sixty bodies daily\" (Compiler 16 Nov); a table of interments by State (Sentinel 24 Nov).",
+   "rows": [
+    "S-081"
+   ],
+   "source": "COMP1116",
+   "quotes": [
+    "has been rem oving about sixty bodies daily"
+   ],
+   "printed_page": null,
+   "ocr_quality": "noisy",
+   "proposed_tier": "documented",
+   "note": ""
+  },
+  {
+   "id": "EV-29",
+   "claim": "The Sentinel table of remains interred by State (values garbled in the OCR, e.g. \"Vermont 191\", \"Unknown 582\"; not used).",
+   "rows": [
+    "S-081"
+   ],
+   "source": "SENT1124",
+   "quotes": [
+    "The following is a list of the remains al- ready interred io tho Cemetery"
+   ],
+   "printed_page": null,
+   "ocr_quality": "noisy",
+   "proposed_tier": "documented (table exists); values NOT extracted",
+   "note": "Numbers must be read from the page image before any figure is entered."
+  },
+  {
+   "id": "EV-30",
+   "claim": "The Chief Marshal's circular of 10 Nov 1863: State marshals to wear a plain black suit (frock coat preferable), black hat and white gloves, a white satin scarf over the right shoulder, and a national rosette; marshals to furnish their own horses.",
+   "rows": [
+    "E-004",
+    "S-087"
+   ],
+   "source": "SENT1117",
+   "quotes": [
+    "That the dress bo a plain bhclc suit, (f;ock coat bi-ing preferable,) black hat, a ;'d white gloves.",
+    "A-white satin sc:\"j f, five inches wide",
+    "Thoiinar.shals of the Stales will be required to Aim1'1!!! their own lior«os"
+   ],
+   "printed_page": null,
+   "ocr_quality": "noisy",
+   "proposed_tier": "documented as PRESCRIBED dress of marshals; whether each marshal wore it is not stated",
+   "note": "This is the ONLY dress text for 19 Nov in the held library, and it is the marshals' (not Lincoln's, not the crowd's). It is not evidence for what Lincoln wore (F-02)."
+  },
+  {
+   "id": "EV-31",
+   "claim": "Everett's oration: two hours (HB9); the measured length of the held printing is given in measured.everett_oration_words.",
+   "rows": [
+    "E-009"
+   ],
+   "source": "HB9",
+   "quotes": [
+    "For nearly 2 hours he reviewed the funeral customs of Athens"
+   ],
+   "printed_page": "p. 40",
+   "ocr_quality": "clean",
+   "proposed_tier": "documented",
+   "note": ""
+  },
+  {
+   "id": "EV-32",
+   "claim": "Scene at the stand (Sentinel): hills \"dimly seen through the November mists\"; troops' bayonets and their flags and banners draped in mourning; the band performed \"Old Hundred\" at the end of the prayer; the President had Everett \"by his side\"; from the platform the whole battlefield was in view.",
+   "rows": [
+    "S-083",
+    "S-084",
+    "S-086",
+    "E-007",
+    "E-011"
+   ],
+   "source": "SENT1124",
+   "quotes": [
+    "dimly seen through tbo November mists",
+    "the glit- tering bayonets of the troops, their flags and banners draped in mourning",
+    "At the conclusion of the prayer the band very appropriately performed the grand old hymn of Luther's \"Old Hundred.\"",
+    "Hon. Edward Everett, who was by his side",
+    "Standing . upon the platform, the whole battlefield lay spread out like a panorama"
+   ],
+   "printed_page": null,
+   "ocr_quality": "noisy",
+   "proposed_tier": "documented (1863 paper)",
+   "note": "Mists in the distance vs \"unclouded sky\" at dawn (EV-14) vs the PDF default; flags draped in mourning is a dress/decoration fact for the military; \"by his side\" is the only held statement about a neighbour of the President on the platform (EPG-05 stays open for the exact seat)."
+  },
+  {
+   "id": "EV-33",
+   "claim": "Lincoln made the second draft on the morning of 19 Nov and held it while speaking (NPS caption).",
+   "rows": [
+    "E-003",
+    "E-011"
+   ],
+   "source": "HB9",
+   "quotes": [
+    "This copy, made by Lincoln on the morning of November 19, was held in his hand while delivering his address."
+   ],
+   "printed_page": "p. 40 (caption)",
+   "ocr_quality": "clean",
+   "proposed_tier": "documented",
+   "note": "Supports \"Lincoln writing on the morning\" (E-003) from a non-lead source, without Nicolay or the hour."
+  },
+  {
+   "id": "EV-34",
+   "claim": "Stockton's office: Senate chaplain (1863 Sentinel) vs House chaplain (HB9).",
+   "rows": [
+    "E-007"
+   ],
+   "source": "SENT1124",
+   "quotes": [
+    "The Rev. Thos. H. Stockton, Chaplain of the TJnited States Senate"
+   ],
+   "printed_page": null,
+   "ocr_quality": "noisy",
+   "proposed_tier": "documented",
+   "note": "HB9 (next item) says House of Representatives: a conflict of detail, carried."
+  },
+  {
+   "id": "EV-35",
+   "claim": "HB9 on Stockton.",
+   "rows": [
+    "E-007"
+   ],
+   "source": "HB9",
+   "quotes": [
+    "a prayer was offered by Rev. Thomas H. Stockton, Chaplain of the House of Representatives"
+   ],
+   "printed_page": "p. 40",
+   "ocr_quality": "clean",
+   "proposed_tier": "documented",
+   "note": ""
+  }
+ ],
+ "measured": {
+  "everett_oration_words": {
+   "value": 14426,
+   "method": "alphabetic tokens in the held OCR of Everett 1864 from \"Standing beneath this serene sky\" to the hymn heading, including footnote text and running heads",
+   "use": "a measure of the held printing, not the \"13,607\" of the PDF (no held source prints that number: F-04). Running heads and footnotes are counted, so it is an upper bound."
+  }
+ },
+ "address_versions": {
+  "note": "word-level comparison of three held printings of the 19 November remarks (lower-cased words only; punctuation, hyphenation and capitals not compared). The 1863 Sentinel and Compiler printings are OCR with interleaved columns and are not compared word for word.",
+  "versions": [
+   {
+    "id": "ADDR-EV64",
+    "source": "EV64",
+    "page": 84,
+    "words": 269
+   },
+   {
+    "id": "ADDR-BART74",
+    "source": "BART74",
+    "page": 59,
+    "words": 266
+   },
+   {
+    "id": "ADDR-HB9",
+    "source": "HB9",
+    "page": "41-42",
+    "words": 268
+   }
+  ],
+  "identical_word_for_word": [
+   "ADDR-EV64",
+   "ADDR-BART74"
+  ],
+  "differences_HB9_vs_EV64": [
+   "upon this continent | on this continent",
+   "we are met to dedicate a portion of it as the | we have come to dedicate a portion of that field as a",
+   "of those who | for those who",
+   "our power | our poor power",
+   "that they have thus far so nobly carried on | which they who fought here have thus far so nobly advanced",
+   "the cause | that cause",
+   "for which they here gave | for which they gave",
+   "that the dead | that these dead",
+   "that the nation shall, under God, have | that this nation, under God, shall have",
+   "and that the government | and that government",
+   "by the people, and for the people | by the people, for the people"
+  ]
+ },
+ "failed_lookups": [
+  {
+   "id": "F-01",
+   "looked_for": "A clock time for the arrival of Lincoln's train on 18 Nov",
+   "regex": "(?i)(special train|arrived).{0,120}(\\d{1,2}[.:]\\d\\d|o.clock)",
+   "hits_per_file": {
+    "EV64": 3,
+    "BART74": 3,
+    "IND65": 0,
+    "SENT1117": 0,
+    "SENT1124": 0,
+    "COMP1116": 0,
+    "COMP1123": 0,
+    "HB9": 0
+   },
+   "note": "The regex hits are July movements (Howard 11:30, Meade 1 a.m., Sedgwick 2 p.m.). No held source prints the hour of the President's train. The sentence of Bartlett/Everett has no hour (\"afternoon\"); HB9 says \"at dusk\". The Sentinel timetables (regular trains, 1 pm and 6:30/7:30 pm arrivals) are the ordinary schedule and are NOT evidence for the special train."
+  },
+  {
+   "id": "F-02",
+   "looked_for": "What Lincoln wore on 19 Nov (hat, gloves, suit, mourning band, boots)",
+   "regex": "(?i)(white gloves|stove.?pipe|tall (silk )?hat|silk hat|mourning (band|crape)|crape|black (suit|coat)|frock)",
+   "hits_per_file": {
+    "EV64": 0,
+    "BART74": 0,
+    "IND65": 0,
+    "SENT1117": 1,
+    "SENT1124": 1,
+    "COMP1116": 1,
+    "COMP1123": 0,
+    "HB9": 0
+   },
+   "note": "Hits reviewed: the marshals' circular (Sentinel 17 Nov, EV-30) and clothier advertisements (Sentinel 24 Nov, Compiler 16 Nov). Nothing states what Lincoln wore. Stays an open gap (EG-0022)."
+  },
+  {
+   "id": "F-03",
+   "looked_for": "Reporter texts (Hale, Boston Advertiser, Associated Press, Philadelphia Press)",
+   "regex": "(?i)(\\bHale\\b|Boston Advertiser|Associated Press|Philadelphia Press|Gilbert of)",
+   "hits_per_file": {
+    "EV64": 0,
+    "BART74": 0,
+    "IND65": 0,
+    "SENT1117": 0,
+    "SENT1124": 0,
+    "COMP1116": 2,
+    "COMP1123": 0,
+    "HB9": 0
+   },
+   "note": "Hale and the other reporters are not in the held texts (the two hits are \"R. C. Hale, deceased\", Quartermaster General, and the word \"whale\"). The PDF's primary targets (Hale, AP, Philadelphia Press) are NOT held; they are on Chronicling America, whose pages the library status records as not restorable here - owed as a page-image read."
+  },
+  {
+   "id": "F-04",
+   "looked_for": "The \"13,607 words\" count and the \"under two minutes\" duration",
+   "regex": "(?i)(13,?607|two minutes|three minutes|ten minutes)",
+   "hits_per_file": {
+    "EV64": 0,
+    "BART74": 0,
+    "IND65": 0,
+    "SENT1117": 1,
+    "SENT1124": 2,
+    "COMP1116": 0,
+    "COMP1123": 0,
+    "HB9": 0
+   },
+   "note": "Hits reviewed: patent-medicine advertisements (\"in three minutes\", \"in ten minutes\"). Neither number is printed for the 19 Nov remarks or the oration."
+  },
+  {
+   "id": "F-05",
+   "looked_for": "Harper house / Baltimore Glee Club serenade at 23:00 / the two Bigham brothers as guards",
+   "regex": "(?i)(Harper house|Bigham)",
+   "hits_per_file": {
+    "EV64": 0,
+    "BART74": 0,
+    "IND65": 0,
+    "SENT1117": 0,
+    "SENT1124": 0,
+    "COMP1116": 0,
+    "COMP1123": 0,
+    "HB9": 0
+   },
+   "note": "Not found in any held source."
+  },
+  {
+   "id": "F-06",
+   "looked_for": "1,258 reburied by 19 Nov / first removal 27 Oct",
+   "regex": "(?i)(1,?258|twenty-seventh of October|October 27)",
+   "hits_per_file": {
+    "EV64": 0,
+    "BART74": 0,
+    "IND65": 0,
+    "SENT1117": 0,
+    "SENT1124": 0,
+    "COMP1116": 0,
+    "COMP1123": 0,
+    "HB9": 0
+   },
+   "note": "Not found. 3,512 is the final total (EV-27)."
+  },
+  {
+   "id": "F-07",
+   "looked_for": "Lincoln's horse colour or the riding order (Seward, Blair, Usher, Lamon)",
+   "regex": "(?i)(chestnut bay|bay horse|on Lincoln.s right|Usher and Lamon)",
+   "hits_per_file": {
+    "EV64": 0,
+    "BART74": 0,
+    "IND65": 0,
+    "SENT1117": 0,
+    "SENT1124": 0,
+    "COMP1116": 0,
+    "COMP1123": 0,
+    "HB9": 0
+   },
+   "note": "Only HB9 says \"riding horseback\" (EV-05); no colour."
+  },
+  {
+   "id": "F-08",
+   "looked_for": "Lincoln's voice (Kentucky accent), height or gait",
+   "regex": "(?i)(Kentucky accent|high.pitched|six feet four|tall and)",
+   "hits_per_file": {
+    "EV64": 0,
+    "BART74": 0,
+    "IND65": 0,
+    "SENT1117": 0,
+    "SENT1124": 0,
+    "COMP1116": 0,
+    "COMP1123": 0,
+    "HB9": 0
+   },
+   "note": "No description of Lincoln's person or voice in the held texts. One Kentucky hit in the Sentinel is the Kentucky election."
+  },
+  {
+   "id": "F-09",
+   "looked_for": "Minute guns on the Emmitsburg road; an eight-shot salute by a 5th New York battery",
+   "regex": "(?i)(minute.?guns?|eight.shot)",
+   "hits_per_file": {
+    "EV64": 0,
+    "BART74": 0,
+    "IND65": 0,
+    "SENT1117": 0,
+    "SENT1124": 0,
+    "COMP1116": 0,
+    "COMP1123": 0,
+    "HB9": 0
+   },
+   "note": "Not found; the printed programme says \"An appropriate salute will be fired in Gettysburg on the day of the celebration, under the direction of Major-General Couch\" (EV64 p. 25), no number of guns."
+  },
+  {
+   "id": "F-10",
+   "looked_for": "Where Lincoln sat on the platform / who sat beside him; platform height or bunting",
+   "regex": "(?i)(sat (at|on|beside)|seated (at|on|beside)|bunting|draped|rostrum)",
+   "hits_per_file": {
+    "EV64": 0,
+    "BART74": 0,
+    "IND65": 0,
+    "SENT1117": 0,
+    "SENT1124": 2,
+    "COMP1116": 0,
+    "COMP1123": 0,
+    "HB9": 1
+   },
+   "note": "Hits reviewed: HB9 caption (\"rostrum\"); Sentinel 24 Nov \"flags and banners draped in mourning\" (EV-32) and a line about sunshine on a balustrade elsewhere in the issue. No held text says where Lincoln sat, the height of the stand or its bunting (the stand's position: EV-13)."
+  },
+  {
+   "id": "F-11",
+   "looked_for": "The number of the crowd as a count by a named counter (not an estimate)",
+   "regex": "(?i)(counted|census of the crowd)",
+   "hits_per_file": {
+    "EV64": 1,
+    "BART74": 1,
+    "IND65": 0,
+    "SENT1117": 1,
+    "SENT1124": 0,
+    "COMP1116": 0,
+    "COMP1123": 0,
+    "HB9": 1
+   },
+   "note": "Hits reviewed: unrelated uses of \"counted\". Only estimates exist (EV-11)."
+  },
+  {
+   "id": "F-13",
+   "looked_for": "The torch-lit evening of 18 Nov, bands and alcohol in the streets (S-088)",
+   "regex": "(?i)(torch|bonfire|intoxicat|drunk|liquor)",
+   "hits_per_file": {
+    "EV64": 0,
+    "BART74": 2,
+    "IND65": 0,
+    "SENT1117": 7,
+    "SENT1124": 11,
+    "COMP1116": 2,
+    "COMP1123": 0,
+    "HB9": 0
+   },
+   "note": "Hits reviewed: a poem (torch in hand, July), temperance and patent-medicine text, a Little Rock story. No torch-lit evening, bands in the streets or alcohol on 18 Nov in the held texts; S-088 (EWH alone) stays lead-only. The Sentinel does say the President was serenaded (EV-23)."
+  },
+  {
+   "id": "F-12",
+   "looked_for": "Civilian dress of the crowd (bonnets, shawls, widows' weeds, boys)",
+   "regex": "(?i)(widows?.{0,20}(weeds|veil|black)|bonnets?|shawls?)",
+   "hits_per_file": {
+    "EV64": 0,
+    "BART74": 0,
+    "IND65": 0,
+    "SENT1117": 7,
+    "SENT1124": 4,
+    "COMP1116": 1,
+    "COMP1123": 0,
+    "HB9": 0
+   },
+   "note": "Hits reviewed: drapers' advertisements and a fashion column (bonnets, shawls). No dress description of the 19 Nov crowd, of widows or of boys in any held text."
+  }
+ ]
+}

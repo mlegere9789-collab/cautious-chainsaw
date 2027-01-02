@@ -207,8 +207,8 @@ export class Stage {
     }
     return (this.segs[i] = out);
   }
-  // the men who fall in unit i: { t (seconds), agent, fate (0 killed, 1 wounded), anim } sorted by time; missing men are listed with anim 0 (they do not fall in the picture)
-  // the detachment of piece g of battery i is made of the battery's last 9 x guns figures (agent >= its own count): { ui: the crew group's world index, k: the man's post }, or null
+  // the men who fall in unit i: { t (seconds), figure index, fate (0 killed, 1 wounded), anim } sorted by time; missing men are listed with anim 0 (they do not fall in the picture)
+  // the detachment of piece g of battery i is made of the battery's last 9 x guns figures (figure index >= its own count): { ui: the crew group's world index, k: the man's post }, or null
   _crewFigure(i, agent) {
     const w = this.w.units[i], cpg = this.w.crewPerGun || 9, c = agent - w.count, g = Math.floor(c / cpg); if (!(c >= 0) || g >= w.guns) return null;
     if (!this.crewUi) { this.crewUi = new Map(); this.extra.forEach((e, j) => this.crewUi.set(e.parent * 1000 + e.k, this.nL + j)); }
