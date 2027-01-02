@@ -1,0 +1,804 @@
+{
+ "schema": "horse-artillery-staged-proposals-v1",
+ "date": "2027-01-02",
+ "decision": "DEC-HORSE-ARTY-1",
+ "note": "Staged only: nothing here is entered in kit/, app/, history/ or render/. Tiers are proposals; pages are OCR running heads (leaf images not viewed). Every quote was re-found by this script (whitespace collapsed, hyphens joined) or by or27_find.py --verify.",
+ "sources": {
+  "INST1863": {
+   "path": "src-new/cu31924030759330_djvu.txt",
+   "description": "Instruction for Field Artillery, prepared by a Board of Artillery Officers (Lippincott, Philadelphia, 1863 on the title leaf; entered 1860); the US regulation manual of light and horse artillery",
+   "sha256": "0972bf8d2012529f34343a2d2df89d07a8ff20c3cf8d60856b274a970b088b92"
+  },
+  "REGS1863": {
+   "path": "src-new/revisedunitedsta00unitrich_djvu.txt",
+   "description": "Revised United States Army Regulations of 1861 with an appendix to 25 June 1863 (Government Printing Office 1863); Ordnance Department forms",
+   "sha256": "39cec096426bab4e49dd6102a7f822f42a1792eefea990095ae2e39d328066a2"
+  },
+  "GIBBON1859": {
+   "path": "library/misc/bub_gb_8FEkwTZd9FMC_djvu.txt",
+   "description": "John Gibbon, The Artillerist's Manual (1859 copyright on the title leaf; Google scan, Harvard copy)",
+   "sha256": "da0b459001a0a3d0a525e373649178f82d520e1c975b8e187abc14878c799504"
+  },
+  "WISE1": {
+   "path": "src-new/longarmofleeorhi01wise.txt",
+   "description": "J. C. Wise, The Long Arm of Lee, vol. I (J. P. Bell, Lynchburg 1915)",
+   "sha256": "509732dbac81b312cb720110cbf255dcf830aedf8a473adfe24799f48a3bd866"
+  },
+  "WISE2": {
+   "path": "src-new/longarmlee02wiserich.txt",
+   "description": "J. C. Wise, The Long Arm of Lee, vol. II (J. P. Bell, Lynchburg 1915)",
+   "sha256": "d1d9170a017d5d242ec6bfbb96a9b7b45c3e84deefa89116f3b5d9e515313f6c"
+  },
+  "MCCLELLAN": {
+   "path": "src-txt/lifecampaignsofm00mccl.txt",
+   "description": "H. B. McClellan, The Life and Campaigns of Major-General J. E. B. Stuart (Houghton, Mifflin; Richmond 1885)",
+   "sha256": "93e2d398b1e973a0d514a1cb94820dbb22e3d20fe183e3ddcac793d069452374"
+  },
+  "LAUREL": {
+   "path": "src-txt/historyoflaurelb00mcdo.txt",
+   "description": "A History of the Laurel Brigade (held text layer historyoflaurelb00mcdo; author and year not read from the layer)",
+   "sha256": "c815331dc8f25461e89e0b9da4b4472d66efbdfab5ce073cbd53896073a49ff8"
+  },
+  "CV27": {
+   "path": "src-new2/confederateveter27cunn_djvu.txt",
+   "description": "Confederate Veteran vol. XXVII (1919; January 1919 number on the first leaf), Broadfoot reprint scan; acquired 2027-01-02 (DEC-SOURCES-4)",
+   "sha256": "8c4c36b06270815a4fc29df94a7b0d1a617c67bdfc5a3cb985e475e410ad102a"
+  },
+  "NY9CAV": {
+   "path": "src-txt/historyofninthre00chen.txt",
+   "description": "History of the Ninth New York Cavalry (held text layer historyofninthre00chen)",
+   "sha256": "d25994dc907ff69427674e38ea57094173c5230ca0dbfb7f0a4296f834fcfc62"
+  },
+  "MASS5": {
+   "path": "src-txt/historyoffifthma00massrich.txt",
+   "description": "History of the Fifth Massachusetts Battery (held text layer historyoffifthma00massrich)",
+   "sha256": "38a1c163a71cfa4422fbcd0c143789e1e9f327f53de3c86b86ccb9471a022364"
+  },
+  "MASS1CAV": {
+   "path": "src-txt/historyoffirstre00crow.txt",
+   "description": "History of the First Massachusetts Cavalry (held text layer historyoffirstre00crow)",
+   "sha256": "cb2e9a0a5d5d06e6df0cbe17514c48fb0239a503ca2e6315a0e772eb0a8237bc"
+  },
+  "PA3CAV": {
+   "path": "src-txt/cu31924030915171.txt",
+   "description": "History of the Third Pennsylvania Cavalry (held text layer cu31924030915171; running head \"history of the third pennsylvania cavalry\")",
+   "sha256": "913be947a8fd3b782e018a723a3691c5bbfbbb4bcb4f559c64cbfa2a4c564547"
+  },
+  "OR27": {
+   "path": "tmp/library/or27 via tools/bt/or27_find.py",
+   "description": "OR Ser. I vol. 27 parts 1-3 (held)"
+  }
+ },
+ "proposals": [
+  {
+   "id": "HORSE-001",
+   "units": [
+    "us-cav-art-1useg",
+    "us-cav-art-1usk",
+    "us-cav-art-2usa",
+    "us-cav-art-2usbl",
+    "us-cav-art-2usm",
+    "us-cav-art-4use",
+    "us-cav-art-6ny",
+    "us-cav-art-9mi"
+   ],
+   "field": "mounting",
+   "claim": "The cannoneers of a US horse-artillery detachment are mounted, with two additional men as horse-holders (numbered 9 and 10), the saddle horses for a detachment numbering 12 including spares (72 for a six-gun battery).",
+   "lines": [
+    {
+     "src": "INST1863",
+     "quote": "It is told off as in mounted artillery, excepting that two additional men, required as horse holders, and numbered 9 and 10, are posted.",
+     "page": "p. 174 (School of the Piece, Art. VI, The Detachment, Horse Artillery, para. 231)",
+     "page_basis": "OCR running head",
+     "verified": true
+    },
+    {
+     "src": "INST1863",
+     "quote": "In horse artillery, the number of saddle horses required for the gun detachment, including spare ones, is 12 for each detachment, or 72 for a six-gun battery.",
+     "page": "p. 36 (Equipment of field batteries)",
+     "page_basis": "OCR running head",
+     "verified": true
+    },
+    {
+     "src": "INST1863",
+     "quote": "it becomes equally applicable to horse artillery, by inserting the proper intervals and distances with the",
+     "page": "about p. 273-274 (School of the Battery, general remarks; head \"(274)\")",
+     "page_basis": "OCR running head",
+     "verified": true
+    },
+    {
+     "src": "GIBBON1859",
+     "quote": "In horse-artillery, the cannoneers, of which there are 11 to each piece, are mounted on horses, from which they have to dismount before attending on the piece, the 2 extra men holding the horses of the rest.",
+     "page": "about p. 388 (running head HORSE ARTILLERY 389 follows; head before not recovered)",
+     "page_basis": "OCR running head",
+     "verified": true
+    }
+   ],
+   "tier": "documented",
+   "tier_scope": "documented that the US regulation and the 1859 manual prescribe it; applying it to each named battery on 1-3 July 1863 is inferred (no battery-level return held)",
+   "rows": {
+    "Q20_4": "supports the premise (every cannoneer and horse-holder mounted)",
+    "Q20_3": "none"
+   },
+   "caveat": "The regulation says nothing of the drivers beyond the team; the mounted share of artificers and wagon drivers is not stated."
+  },
+  {
+   "id": "HORSE-002",
+   "units": [
+    "us-cav-art-1useg",
+    "us-cav-art-1usk",
+    "us-cav-art-2usa",
+    "us-cav-art-2usbl",
+    "us-cav-art-2usm",
+    "us-cav-art-4use",
+    "us-cav-art-6ny",
+    "us-cav-art-9mi"
+   ],
+   "field": "saddle_bridle",
+   "claim": "Sets of horse equipments correspond with the mounted men of a battery (drivers excluded); cannoneers of horse artillery drill mounted with bridle and snaffle.",
+   "lines": [
+    {
+     "src": "INST1863",
+     "quote": "The number of sets of horse equipments will correspond with the number of mounted men in the battery, exclusive of drivers.",
+     "page": "p. 36",
+     "page_basis": "OCR running head",
+     "verified": true
+    },
+    {
+     "src": "INST1863",
+     "quote": "the cannoneers leap without arms, the instructor causing them to take the snaffle in the right hand.",
+     "page": "about p. 172-173 (School of the Piece, leaping the ditch, para. 228)",
+     "page_basis": "OCR running head",
+     "verified": true
+    }
+   ],
+   "tier": "documented",
+   "tier_scope": "regulation; per-battery application inferred",
+   "rows": {
+    "Q20_3": "supports \"saddle and bridle\" for the eight US batteries at the level of the regulation; the manual does not list the parts of a set in the held text (the gate item is a per-figure product item)",
+    "Q20_4": "supports"
+   },
+   "caveat": "The contents of a \"set of horse equipments\" are not spelled out in the held text: not claimed beyond \"horse equipments\" and the bridle of the drill."
+  },
+  {
+   "id": "HORSE-003",
+   "units": [
+    "us-cav-art-1useg",
+    "us-cav-art-1usk",
+    "us-cav-art-2usa",
+    "us-cav-art-2usbl",
+    "us-cav-art-2usm",
+    "us-cav-art-4use",
+    "us-cav-art-6ny",
+    "us-cav-art-9mi"
+   ],
+   "field": "sabre",
+   "claim": "In horse artillery the cannoneers wear their sabres (in mounted batteries the sabres are carried on the ammunition chests); cannoneers of horse artillery are drilled to draw and return the sabre mounted.",
+   "lines": [
+    {
+     "src": "INST1863",
+     "quote": "the cannoneers also, wear their sabres, unless special directions are given to the contrary.",
+     "page": "p. 249 (School of the Section, para. 442; head \"250\" follows)",
+     "page_basis": "OCR running head",
+     "verified": true
+    },
+    {
+     "src": "INST1863",
+     "quote": "In mounted batteries the cannoneers wear the sabre belts only, the sabres being carried on the ammunition chests.",
+     "page": "p. 249",
+     "page_basis": "OCR running head",
+     "verified": true
+    },
+    {
+     "src": "INST1863",
+     "quote": "The cannoneers will be required to draw, and return sabre whilst marching at a walk in column",
+     "page": "about p. 172 (School of the Piece, para. 226)",
+     "page_basis": "OCR running head",
+     "verified": true
+    }
+   ],
+   "tier": "documented",
+   "tier_scope": "regulation (1863 printing of the 1860 manual); per-battery wearing on 1-3 July 1863 inferred",
+   "rows": {
+    "Q20_3": "supports \"sabre\" for the eight US batteries; does not supply a carbine or a revolver"
+   },
+   "caveat": "A sabre is prescribed; the held text is a drill manual, not an issue return."
+  },
+  {
+   "id": "HORSE-004",
+   "units": [
+    "us-cav-art-1useg",
+    "us-cav-art-1usk",
+    "us-cav-art-2usa",
+    "us-cav-art-2usbl",
+    "us-cav-art-2usm",
+    "us-cav-art-4use",
+    "us-cav-art-6ny",
+    "us-cav-art-9mi"
+   ],
+   "field": "sabre_issue_class",
+   "claim": "The US ordnance property-return form names \"Horse artillery sabres, pattern 1840\" as an issue class beside cavalry sabres (and, in the 1861 Peterson edition, \"Horse artillery sabre belts, black\").",
+   "lines": [
+    {
+     "src": "REGS1863",
+     "quote": "Cavalry sabres, pattern 1840. Horse artillery sabres, pattern 1840.",
+     "page": "p. 410 (Ordnance Department, Forms, Form 1, Arms / Class VII accoutrements)",
+     "page_basis": "OCR running head",
+     "verified": true
+    }
+   ],
+   "tier": "documented",
+   "tier_scope": "existence of the issue class",
+   "rows": {
+    "Q20_3": "supports \"sabre\" (type: horse artillery sabre, pattern 1840) at regulation level for the US batteries"
+   },
+   "caveat": "No battery return is held: the class is not a count for any battery."
+  },
+  {
+   "id": "HORSE-005",
+   "units": [
+    "us-cav-art-6ny"
+   ],
+   "field": "revolver_and_mounted",
+   "claim": "6th New York Independent Battery, 9 June 1863 (Brandy Station): cannoneers dismounted to restore a limber and defended the gun \"with revolvers in hand\"; a hand-to-hand fight with pistol and saber between the enemy and the cannoneers and drivers; a private of the battery was mounted on a horse.",
+   "lines": [
+    {
+     "src": "OR27",
+     "quote": "with revolvers in hand, they defended the gun",
+     "page": "OR27-1-R371 Lieut. J. Wade Wilson, p. 1027 (report dated June 21, 1863; the OCR prints \"June 31\")",
+     "page_basis": "OCR running head",
+     "verified": true,
+     "tool_citation": [
+      "[OR Ser.I vol.27 pt.1, OR27-1-R371 Lieut. J. Wade Wilson, p. 1027]"
+     ]
+    },
+    {
+     "src": "OR27",
+     "quote": "a lame and skittish horse, upon which he was at the time mounted",
+     "page": "OR27-1-R371, p. 1027 (Private [Sylvanus] Currant)",
+     "page_basis": "OCR running head",
+     "verified": true,
+     "tool_citation": [
+      "[OR Ser.I vol.27 pt.1, OR27-1-R371 Lieut. J. Wade Wilson, p. 1027]"
+     ]
+    },
+    {
+     "src": "OR27",
+     "quote": "fight with pistol and saber between the enemy and my cannoneers and drivers",
+     "page": "OR27-1-R370 Capt. Joseph W. Martin, p. 1025 (report dated June 20, 1863)",
+     "page_basis": "OCR running head",
+     "verified": true,
+     "tool_citation": [
+      "[OR Ser.I vol.27 pt.1, OR27-1-R370 Capt. Joseph W. Martin, p. 1025]"
+     ]
+    }
+   ],
+   "tier": "documented",
+   "tier_scope": "6th NY battery on 9 June 1863 only (three weeks before); not 1-3 July, not the other batteries",
+   "rows": {
+    "Q20_3": "revolver: supported for SOME cannoneers of this one battery (not \"every figure\")",
+    "Q20_4": "one mounted cannoneer named"
+   },
+   "caveat": "Martin does not say whose pistols and sabers; Wilson says the cannoneers had revolvers in hand. No carbine is attributed to the battery (Wilson: the rebel cavalry fired carbine and pistol)."
+  },
+  {
+   "id": "HORSE-006",
+   "units": [
+    "cs-cav-horse-art-breathed",
+    "cs-cav-horse-art-chew",
+    "cs-cav-horse-art-griffin",
+    "cs-cav-horse-art-hart",
+    "cs-cav-horse-art-mcgregor",
+    "cs-cav-horse-art-moorman"
+   ],
+   "field": "pistol_sword",
+   "claim": "Stuart Horse Artillery, 9 June 1863: Stuart reports the cannoneers had to fight \"pistol and sword in hand\" in defence of the pieces; Beckham: Lieut. Ford killed one of the enemy with his pistol, Lieut. Hoxton killed one, and Private Sudley of McGregor's battery knocked one off his horse with a sponge-staff; Hart's narrative: a hand-to-hand contest \"from the cannoneers with pistols, spongestaffs\" against the 1st New Jersey Cavalry, striking McGregor's and Hart's batteries.",
+   "lines": [
+    {
+     "src": "OR27",
+     "quote": "pistol and sword in hand in its defense",
+     "page": "OR27-2-R565 Maj. Gen. J. E. B. Stuart, p. 684",
+     "page_basis": "OCR running head",
+     "verified": true,
+     "tool_citation": [
+      "[OR Ser.I vol.27 pt.2, OR27-2-R565 Maj. Gen. J. E. B. Stuart, p. 684]"
+     ]
+    },
+    {
+     "src": "OR27",
+     "quote": "Lieutenant [C. E.] Ford killed one of the enemy with his pistol",
+     "page": "OR27-2-R588 Maj. R. F. Beckham, p. 773",
+     "page_basis": "OCR running head",
+     "verified": true,
+     "tool_citation": [
+      "[OR Ser.I vol.27 pt.2, OR27-2-R588 Maj. R. F. Beckham, p. 773]"
+     ]
+    },
+    {
+     "src": "OR27",
+     "quote": "knocked one off his horse with a sponge-staff",
+     "page": "OR27-2-R588, p. 773 (McGregor's battery)",
+     "page_basis": "OCR running head",
+     "verified": true,
+     "tool_citation": [
+      "[OR Ser.I vol.27 pt.2, OR27-2-R588 Maj. R. F. Beckham, p. 773]"
+     ]
+    },
+    {
+     "src": "MCCLELLAN",
+     "quote": "met by a determined hand to hand contest from the cannoneers with pistols, spongestaffs, and whatever else came handy to fight with.",
+     "page": "p. 278 (Major Hart's narrative; head \"278 MAJOR-GENERAL J. E. B. STUART\")",
+     "page_basis": "OCR running head",
+     "verified": true
+    }
+   ],
+   "tier": "documented",
+   "tier_scope": "Stuart and Beckham (official reports, non-lead) for the battalion on 9 June; Hart's narrative via McClellan 1885 is secondary (inferred for the Hart and McGregor batteries)",
+   "rows": {
+    "Q20_3": "pistol and sword: supported for SOME cannoneers, battalion level, 9 June; no carbine",
+    "Q20_4": "the private of McGregor's battery is on a horse"
+   },
+   "caveat": "The reports give no per-battery count of pistols or swords."
+  },
+  {
+   "id": "HORSE-007",
+   "units": [
+    "cs-cav-horse-art-chew"
+   ],
+   "field": "mounted",
+   "claim": "Chew's battery (the Ashby Horse Artillery) was organised on 11 November 1861 with all its men mounted, the first mounted battery of flying artillery in the Confederate army.",
+   "lines": [
+    {
+     "src": "LAUREL",
+     "quote": "At the suggestion of General Ashby the men were all mounted, and this was the first mounted battery of flying artillery organized in the Confederate Army.",
+     "page": "p. 31 (head \"A History of the Laurel Brigade 31\")",
+     "page_basis": "OCR running head",
+     "verified": true
+    }
+   ],
+   "tier": "inferred",
+   "tier_scope": "a later regimental history (date and author of the layer not read), date 1861, not the battle",
+   "rows": {
+    "Q20_4": "supports the premise for Chew's battery at its formation only"
+   },
+   "caveat": "Says nothing of July 1863."
+  },
+  {
+   "id": "HORSE-008",
+   "units": [
+    "cs-cav-horse-art-griffin",
+    "cs-cav-horse-art-hart",
+    "cs-cav-horse-art-moorman"
+   ],
+   "field": "mounted",
+   "claim": "Griffin's battery was \"fully mounted and thus converted into a horse battery\" for Jones's West Virginia raid (spring 1863); Hart's light battery was converted into a horse battery (autumn 1862); Moorman's light battery was converted on 18 November 1862.",
+   "lines": [
+    {
+     "src": "WISE1",
+     "quote": "It was for the purpose of this expedition that Griffin's Battery was fully mounted and thus converted into a horse battery.",
+     "page": "p. 446 (between heads 445 and 447)",
+     "page_basis": "OCR running head",
+     "verified": true
+    },
+    {
+     "src": "WISE2",
+     "quote": "light battery of Washington, South Carolina, was con verted into a horse battery",
+     "page": "p. 578",
+     "page_basis": "OCR running head",
+     "verified": true
+    },
+    {
+     "src": "WISE2",
+     "quote": "on November 18 the light battery of Capt. Marcellus N. Moorman, from Lynchburg, was converted.",
+     "page": "p. 578",
+     "page_basis": "OCR running head",
+     "verified": true
+    }
+   ],
+   "tier": "inferred",
+   "tier_scope": "Wise 1915, secondary, cites no return here; battery-level statements for three of the six",
+   "rows": {
+    "Q20_4": "supports mounting of these three batteries as horse batteries (conversion), not a count of horses"
+   },
+   "caveat": "\"Converted\" and \"fully mounted\" mean horses for the cannoneers in the usage of the period (HORSE-001) but Wise does not say \"each cannoneer\"."
+  },
+  {
+   "id": "HORSE-009",
+   "units": [
+    "cs-cav-horse-art-breathed",
+    "cs-cav-horse-art-chew",
+    "cs-cav-horse-art-griffin",
+    "cs-cav-horse-art-hart",
+    "cs-cav-horse-art-mcgregor",
+    "cs-cav-horse-art-moorman"
+   ],
+   "field": "mounted_general_and_horses",
+   "claim": "Stuart Horse Artillery battalion: the horse quota of the battalion was completed by Beckham in spite of scarce horses (May 1863); a 1919 retrospective says the Confederate horse battery differed from the foot or mounted battery in that the cannoneers were all mounted, with two extra men to hold their horses, eleven men to a gun by US regulation.",
+   "lines": [
+    {
+     "src": "WISE2",
+     "quote": "for the sole reason that the additional horses for this increase in armament were not available",
+     "page": "p. 579",
+     "page_basis": "OCR running head",
+     "verified": true
+    },
+    {
+     "src": "CV27",
+     "quote": "the cannoneers were all mounted",
+     "page": "article \"A Horse Battery\" by David Cardwell, begins p. 6 per the number's contents list (page head not recovered; p. 6-7)",
+     "page_basis": "OCR running head",
+     "verified": true
+    },
+    {
+     "src": "CV27",
+     "quote": "the cannoneers rode on the limber chest",
+     "page": "same article: of the ordinary foot or \"mounted artillery\" batteries, in contrast",
+     "page_basis": "OCR running head",
+     "verified": true
+    }
+   ],
+   "tier": "inferred",
+   "tier_scope": "Wise (secondary) and a 1919 recollection (retrospective); general statements for the Army of Northern Virginia's horse batteries",
+   "rows": {
+    "Q20_4": "supports the premise for the battalion in general terms; no battery-level count"
+   },
+   "caveat": "The contrast it draws (limber-chest riding for the ordinary batteries) is the reverse of the horse battery; nothing held says any of the six rode the limbers."
+  },
+  {
+   "id": "HORSE-010",
+   "units": [
+    "cs-cav-horse-art-breathed",
+    "cs-cav-horse-art-chew",
+    "cs-cav-horse-art-griffin",
+    "cs-cav-horse-art-hart",
+    "cs-cav-horse-art-mcgregor",
+    "cs-cav-horse-art-moorman"
+   ],
+   "field": "strength",
+   "claim": "At the end of May 1863 the five Stuart horse batteries with Stuart at Culpeper (Breathed, Chew, Hart, McGregor, Moorman; Griffin was with Jenkins) had 18 officers and 519 men present for duty, a paper aggregate of 701, about 107 effective per battery; 24 pieces (three batteries of four guns, two of six).",
+   "lines": [
+    {
+     "src": "WISE2",
+     "quote": "At the end of May, the strength of the five batteries of horse artillery present with Stuart at Culpeper was 18 officers and 519 men present for duty, with a paper aggregate of 701, or an average effective battery strength of about 107.",
+     "page": "p. 578",
+     "page_basis": "OCR running head",
+     "verified": true
+    }
+   ],
+   "tier": "inferred",
+   "tier_scope": "secondary (1915), the underlying return is not held; a battalion figure, no battery split",
+   "rows": {
+    "Q20_3": "none (strength is Q01/Q14 territory)"
+   },
+   "caveat": "Relevant to the strength reconstruction (EG-RECON-STR-1: the peer figure of 114 for the Confederate batteries lies near 107 to 119 per battery)."
+  },
+  {
+   "id": "HORSE-011",
+   "units": [
+    "cs-cav-horse-art-breathed",
+    "cs-cav-horse-art-chew",
+    "cs-cav-horse-art-griffin",
+    "cs-cav-horse-art-hart",
+    "cs-cav-horse-art-mcgregor",
+    "cs-cav-horse-art-moorman"
+   ],
+   "field": "arms_negative",
+   "claim": "Stuart Horse Artillery, 29 February 1864 (Custer's raid on the camp near Charlottesville): \"There was not a musket or carbine in the outfit, few pistols, and fewer sabers\" (about 200 cannoneers, including sick and dismounted men, 16 guns); Moorman's report: a skirmish line \"unarmed except a few pistols\".",
+   "lines": [
+    {
+     "src": "WISE2",
+     "quote": "There was not a musket or carbine in the outfit, few pistols, and fewer sabers.",
+     "page": "p. 727 (between head 726 and 728)",
+     "page_basis": "OCR running head",
+     "verified": true
+    },
+    {
+     "src": "MCCLELLAN",
+     "quote": "unarmed except a few pistols",
+     "page": "p. 400 (Moorman's report quoted; head \"400 MAJOR-GENERAL J. E. B. STUART\")",
+     "page_basis": "OCR running head",
+     "verified": true
+    }
+   ],
+   "tier": "inferred",
+   "tier_scope": "eight months after the battle; describes a camp surprise with sick and dismounted men; the principal source (Chew's and Moorman's reports, Rebellion Records vol. XXXIII) is not held",
+   "rows": {
+    "Q20_3": "CONTRADICTS the gate's \"carbine, sabre and revolver on every figure\" for the six Stuart batteries: the record says no carbine, few pistols, fewer sabres"
+   },
+   "caveat": "Not proof for July 1863: the arms may have changed; but no held text supports carbines for any horse-artillery cannoneer."
+  },
+  {
+   "id": "HORSE-012",
+   "units": [
+    "us-cav-art-1useg",
+    "us-cav-art-1usk",
+    "us-cav-art-2usa",
+    "us-cav-art-2usbl",
+    "us-cav-art-2usm",
+    "us-cav-art-4use",
+    "us-cav-art-6ny",
+    "us-cav-art-9mi",
+    "cs-cav-horse-art-breathed",
+    "cs-cav-horse-art-chew",
+    "cs-cav-horse-art-griffin",
+    "cs-cav-horse-art-hart",
+    "cs-cav-horse-art-mcgregor",
+    "cs-cav-horse-art-moorman",
+    "cs-cav-jenkins-jacksonbattery"
+   ],
+   "field": "usage_mounted_as_horse_artillery",
+   "claim": "A battery \"mounted as horse artillery\" is one that needs no support but the cavalry itself (Lee to Imboden, 9 July 1863); Robertson, July 1863: light batteries \"ordered to be equipped as horse artillery\" needed horses and equipments, \"equipments could not be obtained\".",
+   "lines": [
+    {
+     "src": "OR27",
+     "quote": "I presume your battery that operates with your cavalry is mounted as horse artillery.",
+     "page": "OR27-3-D1926 R. E. Lee to Imboden, July 9, 1863, p. 988",
+     "page_basis": "OCR running head",
+     "verified": true,
+     "tool_citation": [
+      "[OR Ser.I vol.27 pt.3, OR27-3-D1926 Hdqrs. Army of Northern Virginia, -> Brig.  Gen.  J.  D.  Imboden,  Commanding,  &c., July 9, 1863., p. 988]"
+     ]
+    },
+    {
+     "src": "OR27",
+     "quote": "were assigned to my brigade, and ordered to be equipped as horse artillery",
+     "page": "OR27-1-R368 Capt. J. M. Robertson, p. 1022 (Williston's D 2nd US and King's A 4th US, after Gettysburg)",
+     "page_basis": "OCR running head",
+     "verified": true,
+     "tool_citation": [
+      "[OR Ser.I vol.27 pt.1, OR27-1-R368 Capt. James M. Robertson, p. 1022]"
+     ]
+    },
+    {
+     "src": "OR27",
+     "quote": "equipments could not be obtained at that place",
+     "page": "OR27-1-R368, p. 1022",
+     "page_basis": "OCR running head",
+     "verified": true,
+     "tool_citation": [
+      "[OR Ser.I vol.27 pt.1, OR27-1-R368 Capt. James M. Robertson, p. 1022]"
+     ]
+    }
+   ],
+   "tier": "documented",
+   "tier_scope": "usage of the term on both sides in July 1863",
+   "rows": {
+    "Q20_4": "supports that \"horse artillery\" meant horsed cannoneers on both sides"
+   },
+   "caveat": "Williston's and King's batteries were not at Gettysburg."
+  },
+  {
+   "id": "HORSE-013",
+   "units": [
+    "us-cav-art-2usa",
+    "us-cav-art-2usbl"
+   ],
+   "field": "mounted_1862",
+   "claim": "Hunt's horse batteries of 1862 (Tidball's, Battery B and L and others) were flying artillery, each gun drawn by six horses, each caisson by four, \"the gunners all well mounted\"; a 1862 letter in the 5th Massachusetts Battery history: horse artillery \"has all the cannoneers mounted on horseback\".",
+   "lines": [
+    {
+     "src": "NY9CAV",
+     "quote": "the gunners all well mounted",
+     "page": "p. 30 (head \"30 WITH THE BATTERIES\"; the passage describes March 1862)",
+     "page_basis": "OCR running head",
+     "verified": true
+    },
+    {
+     "src": "MASS5",
+     "quote": "has all the can noneers mounted on horseback",
+     "page": "p. 404 (between heads 403 and 405; letter of Lieut. Phillips, 5 August 1862)",
+     "page_basis": "OCR running head",
+     "verified": true
+    }
+   ],
+   "tier": "inferred",
+   "tier_scope": "1862, regimental histories; the names match Tidball's (A, 2nd US) and B and L only by name",
+   "rows": {
+    "Q20_4": "context for the 2nd US A and B and L"
+   },
+   "caveat": "Not 1863."
+  },
+  {
+   "id": "HORSE-014",
+   "units": [
+    "us-cav-art-6ny"
+   ],
+   "field": "conflict_riders",
+   "claim": "CONFLICT, carried: a regimental history says that at Culpeper on 13 September 1863 Martin's 6th New York battery had \"eight horses and four riders\" to each piece, which does not read as the regulation detachment of eleven mounted cannoneers per gun.",
+   "lines": [
+    {
+     "src": "MASS1CAV",
+     "quote": "each piece had eight horses and four riders",
+     "page": "p. 171 (head \"SUMMER ALONG THE RAPPAHANNOCK 171\"; 13 September 1863)",
+     "page_basis": "OCR running head",
+     "verified": true
+    }
+   ],
+   "tier": "inferred",
+   "tier_scope": "a regimental history written long after; after Gettysburg; may count drivers and men of one gun only",
+   "rows": {
+    "Q20_4": "CONFLICT with HORSE-001 and HORSE-005 for the 6th NY: scenario, no default chosen (Law cl. 6)"
+   },
+   "caveat": "Its own next sentence: \"seven out of eight horses and three out of the four men of one gun were either killed or wounded\"."
+  },
+  {
+   "id": "HORSE-015",
+   "units": [
+    "us-cav-art-2usa",
+    "us-cav-art-6ny",
+    "cs-cav-horse-art-breathed",
+    "cs-cav-horse-art-chew",
+    "cs-cav-horse-art-griffin",
+    "cs-cav-horse-art-hart",
+    "cs-cav-horse-art-mcgregor",
+    "cs-cav-horse-art-moorman"
+   ],
+   "field": "officers",
+   "claim": "Officers of the batteries named in the reports: Lieuts. Calef and Roder (Horse Battery A, 2nd US); Capt. Martin and Lieut. Wilson (6th NY); Lieuts. C. E. Ford and William Hoxton (Stuart Horse Artillery); the printed commanders of the organization tables.",
+   "lines": [
+    {
+     "src": "OR27",
+     "quote": "Lieutenants Calef and Roder, of Horse Battery A",
+     "page": "OR27-1-R372 Capt. J. C. Tidball, p. 1028",
+     "page_basis": "OCR running head",
+     "verified": true,
+     "tool_citation": [
+      "[OR Ser.I vol.27 pt.1, OR27-1-R372 Capt. John C. Tidball, p. 1028]"
+     ]
+    },
+    {
+     "src": "OR27",
+     "quote": "Lieutenants [C. E.] Ford and [William] Hoxton, of the Stuart Horse Artillery",
+     "page": "OR27-2-R565 Maj. Gen. J. E. B. Stuart, p. 684 (report of 9 June 1863)",
+     "page_basis": "OCR running head",
+     "verified": true,
+     "tool_citation": [
+      "[OR Ser.I vol.27 pt.2, OR27-2-R565 Maj. Gen. J. E. B. Stuart, p. 684]"
+     ]
+    }
+   ],
+   "tier": "documented",
+   "tier_scope": "officers present with these batteries, June-July 1863",
+   "rows": {
+    "Q20_3": "the record side of \"an officer\" is supported; the figure with an officer rank is a product item"
+   },
+   "caveat": "-"
+  },
+  {
+   "id": "HORSE-016",
+   "units": [
+    "cs-cav-jenkins-jacksonbattery"
+   ],
+   "field": "label_only",
+   "claim": "Jackson's (Charlottesville) battery of Jenkins' cavalry brigade is called horse artillery (\"Jackson's battery of horse artillery attached to Jenkins' cavalry brigade\"; \"Brigade composed of the 14th, 16th, 17th, 21st and 22d regiments Virginia cavalry and Jackson's Battery of Horse Artillery\"); it was added temporarily to Beckham's battalion after Gettysburg. No held text gives its mounting, arms, saddles or crew strength.",
+   "lines": [
+    {
+     "src": "WISE2",
+     "quote": "with Stuart s Division there were now seven horse batteries",
+     "page": "p. 706 (chapter XXXV opening; head 707 follows)",
+     "page_basis": "OCR running head",
+     "verified": true
+    },
+    {
+     "src": "OR27",
+     "quote": "Capt. Thomas E. Jackson",
+     "page": "OR27-2-R424 organization of the army, p. ~285; OR27-3-D2062 p. ~1061 (listed under STUART HORSE ARTILLERY on 31 July 1863)",
+     "page_basis": "OCR running head",
+     "verified": true,
+     "tool_citation": [
+      "[OR Ser.I vol.27 pt.2, OR27-2-R424  OrganizaticHi of the Army of Northern Vi, p. ~285 (282-285)]",
+      "[OR Ser.I vol.27 pt.3, OR27-3-D2062 Weldon, -> Major-General  Elzey,  Richmond, July 31, 1863., p. ~1061 (1061-1062)]"
+     ]
+    }
+   ],
+   "tier": "inferred",
+   "tier_scope": "a label, no detail",
+   "rows": {
+    "Q20_3": "none",
+    "Q20_4": "none"
+   },
+   "caveat": "Failed lookup for mounting, arms and strength."
+  },
+  {
+   "id": "HORSE-017",
+   "units": [
+    "us-cav-2d-mcintosh-3paheavy-h"
+   ],
+   "field": "negative",
+   "claim": "The section of Battery H, 3rd Pennsylvania Heavy Artillery (Rank's two guns) went with McIntosh and Irvin Gregg's brigades: \"Rank's two guns and the Purnell Troop\". It is a heavy-artillery section, not a horse battery by organization; no held text says its men were mounted or how they were armed.",
+   "lines": [
+    {
+     "src": "PA3CAV",
+     "quote": "together with Rank's two guns and the Purnell Troop",
+     "page": "p. 266 (head \"266 history of the third pennsylvania cavalry\"; 1 and 2 July 1863)",
+     "page_basis": "OCR running head",
+     "verified": true
+    }
+   ],
+   "tier": "inferred",
+   "tier_scope": "presence with the cavalry only",
+   "rows": {
+    "Q20_3": "none",
+    "Q20_4": "none: a failed lookup; the section cannot be mounted by a record"
+   },
+   "caveat": "-"
+  },
+  {
+   "id": "HORSE-018",
+   "units": [
+    "us-cav-art-1useg",
+    "us-cav-art-1usk",
+    "us-cav-art-2usa",
+    "us-cav-art-2usbl",
+    "us-cav-art-2usm",
+    "us-cav-art-4use",
+    "us-cav-art-6ny",
+    "us-cav-art-9mi"
+   ],
+   "field": "context",
+   "claim": "Context, not a claim about arms: Hunt's report counts the horse artillery serving with the cavalry at 44 3-inch guns; Gibbon 1859 argues against arming cannoneers with revolvers or short rifles (\"Let the rifles ... be given to the infantry, and the sabres and revolvers to the cavalry\"): an opinion, and the 6th NY record of June 1863 shows revolvers in hand anyway.",
+   "lines": [
+    {
+     "src": "OR27",
+     "quote": "This table excludes the Horse Artillery, 44 3-inch guns, serving with the cavalry",
+     "page": "OR27-1-R028 Brig. Gen. H. J. Hunt, p. ~241 (240-241)",
+     "page_basis": "OCR running head",
+     "verified": true,
+     "tool_citation": [
+      "[OR Ser.I vol.27 pt.1, OR27-1-R028 Brig. Gen. Henry J. Hunt, p. ~241 (240-241)]"
+     ]
+    },
+    {
+     "src": "GIBBON1859",
+     "quote": "Let the rifles, therefore, be given to the infantry, and the sabres and revolvers to the cavalry",
+     "page": "p. 401 (head \"TACTICS. 401\")",
+     "page_basis": "OCR running head",
+     "verified": true
+    }
+   ],
+   "tier": "inferred",
+   "tier_scope": "context",
+   "rows": {
+    "Q20_3": "negative context for a standard revolver and carbine; not a finding for July 1863"
+   },
+   "caveat": "-"
+  }
+ ],
+ "failed_lookups": [
+  {
+   "id": "FL-01",
+   "what": "carbines issued to or carried by horse-artillery cannoneers of either army in 1863",
+   "result": "failed: no held text says so. Scripted regex over 409 held text layers (about 1.5 GB): cannoneers/artillerymen/gunners/drivers within 150 characters of carbine(s)/sabre/saber/revolver/pistol either order; horse artillery/battery within 350 characters of the same arms words; battery names (Breathed, Chew, Griffin, Hart, McGregor, Moorman, Tidball, Robertson, Calef, Pennington, Randol, Heaton, Elder, Fuller, Daniels, Jackson) within 250 characters of the same. The only carbine-for-cannoneers statements are Wise II p. 727 (none in the outfit, Feb 1864) and a recommendation of 1864 for the Second Corps battalions (Wise II, index \"Carbines, for cannoneers recommended\")."
+  },
+  {
+   "id": "FL-02",
+   "what": "Ordnance returns of the Cavalry Corps horse batteries (arms on hand by battery)",
+   "result": "failed: none held. OR27 parts 1 to 3 (or27_find.py): no return lists arms of a horse battery; Cooke's Brandy Station table (OR27-2-R566, p. ~716-720) counts captured arms by command with a garbled column head and a row \"Stuart Horse Artillery\"; it is not an issue return and was not used."
+  },
+  {
+   "id": "FL-03",
+   "what": "Hunt's report on the organization of the horse artillery (men, horses, arms)",
+   "result": "failed beyond the gun count: OR27-1-R028 p. ~241 prints 44 3-inch guns of horse artillery with the cavalry and names the two brigade commanders (p. 242); no mounting, arms or strength."
+  },
+  {
+   "id": "FL-04",
+   "what": "saddle and bridle of the Confederate horse-artillery cannoneers",
+   "result": "failed: no held text for any of the six batteries or Jackson's. SHSP vol. 25 (a western battery \"made horse artillery, cannoneers being mounted on horse-back and having horse holders\", saddles and bridles taken from a captured pile at Rome) is not a Gettysburg unit and was not used."
+  },
+  {
+   "id": "FL-05",
+   "what": "crew strength of the Union horse batteries at Gettysburg (officers and men by battery)",
+   "result": "failed: no held text prints it (OR27 has losses by brigade and gun counts only; the Instruction's 12 saddle horses per detachment is a regulation, not a return)."
+  },
+  {
+   "id": "FL-06",
+   "what": "battery-level statements of arms or mounting for 2nd US B and L, 2nd US M, 4th US E, 1st US E and G, 1st US K, 9th Michigan",
+   "result": "failed: only the brigade-level (Robertson R368, Tidball R372) and regulation texts above; Calef's \"our carbineers\" (R374 p. 1033) are the cavalry, not the battery."
+  },
+  {
+   "id": "FL-07",
+   "what": "gate list versus the record: Fuller's Battery C, 3rd US and Robertson's batteries",
+   "result": "note: the gate's 15 horse batteries omit Fuller's (C, 3rd US, Tidball's brigade; with Huey's brigade at Manchester on 1-2 July per the 3rd Pennsylvania Cavalry history p. 266) and include the 9th Michigan; \"4th US C\" is not a horse battery (Artillery Reserve, Thomas)."
+  }
+ ]
+}
