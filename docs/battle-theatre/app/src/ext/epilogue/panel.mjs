@@ -43,8 +43,14 @@ export function actorsBlock(S, tm) {
   return `<div data-epi-actors>${S.actors.map(a => card(`data-epi-actor="${esc(a.id)}"`, `<b>${esc(a.name)}</b> <span>${esc(a.role)}</span>`, tm(a.tier), `${esc(a.note)} Appearance: none established. Voice: ${esc(a.voice)}. ${evList(S, a.evidence)} ${regLink(a.appearance_gap)}`)).join('')}</div>`;
 }
 
-export function dressTable(S, tm) {
-  return `<div data-epi-dress>${S.dress_classes.map(d => card('data-epi-dress-row', `<b>${esc(d.label)}</b>`, tm(d.tier), `${esc(d.garments.join('; '))}. ${esc(d.marker || d.note)} ${d.tier === 'documented' ? evList(S, d.sources) : regLink(d.gap)}`)).join('')}</div>`;
+// the dress of a class: the garments the scene names, and (phase C) the items of the person's own kit manifest, each with its tier, the number of persons who wear it in this crowd, what the figure shows of it, and its register entry.
+// `dress` is data/epilogue-dress.json (baked from the kit manifests); absent in the tests that do not load it.
+const itemLine = (it, tm) => `<li data-epi-dress-item="${esc(it.id)}"><b>${esc(it.label)}</b> ${it.item_tier ? tm(it.item_tier) : ''} <span class="mini">${num(it.persons)} persons in the largest crowd; ${esc(it.drawn)}${it.stand_in ? ' [stand-in form: ' + esc(it.stand_in) + ']' : ''}; ${esc(it.from_kit)}${it.evidence && it.evidence.length ? '; kit evidence ' + esc(it.evidence.join(', ')) : ''} ${regLink(it.gap)}${it.marker ? ' <i>' + esc(it.marker) + '</i>' : ''}</span></li>`;
+export function dressTable(S, tm, dress) {
+  return `<div data-epi-dress>${S.dress_classes.map(d => {
+    const u = dress && dress.units && dress.units[d.kit_unit], kit = u ? (u.drawn ? `<details class="epi-kit" data-epi-kit="${esc(d.kit_unit)}"><summary class="mini">kit unit ${esc(d.kit_unit)}: ${num(u.figures)} persons at the largest figure, each with the dress of the manifest of that person; ${u.items.length} items</summary><ul class="mini">${u.items.map(it => itemLine(it, tm)).join('')}</ul></details>` : `<p class="mini" data-epi-kit="${esc(d.kit_unit)}">kit unit ${esc(d.kit_unit)}: ${esc(u.note)}</p>`) : '';
+    return card('data-epi-dress-row', `<b>${esc(d.label)}</b>`, tm(d.tier), `${esc(d.garments.join('; '))}. ${esc(d.marker || d.note)} ${d.tier === 'documented' ? evList(S, d.sources) : regLink(d.gap)}${kit}`);
+  }).join('')}${dress ? `<p class="mini" data-epi-dress-note>${esc(dress.marker)}. ${num(dress.rows)} distinct appearances; every figure is the dress of one person (seed ${dress.seed}, ${esc(dress.date)}); table ${esc(dress.digest)}.</p>` : ''}</div>`;
 }
 
 export function gapsBlock(S) {
@@ -63,7 +69,7 @@ export function jumpCaptions(S, tm) {
 
 // the whole panel
 export function panelHTML(v) {
-  const { S, st, tm, N, rows, layout, pw, now, api, problems, placed, dist } = v, notes = [];
+  const { S, st, tm, N, rows, layout, pw, now, api, problems, placed, dist, dress } = v, notes = [];
   if (api !== 'webgl2') notes.push(`<p class="notice" data-epi-api>The crowd, the platform and the figures are drawn on WebGL2 only. This visit uses ${esc(api)}: the scene is NOT drawn; the programme, the sources and the choices below work. Open the theatre with <code>?api=webgl2</code> to see the scene. (Open gap: a WebGPU drawing of the scene.)</p>`);
   if (!placed) notes.push('<p class="notice" data-epi-placed>The cemetery is not inside the ground the theatre has loaded, so the stand is not placed and nothing is drawn.</p>');
   if (problems.length) notes.push(`<p class="notice" data-epi-problems>The scene data breaks its own rules (${problems.length}): ${esc(problems.slice(0, 3).join('; '))}</p>`);
@@ -76,7 +82,7 @@ export function panelHTML(v) {
   <h3>The crowd: ${num(N)} figures (a range of estimates, 15,000 to 40,000; ${esc(S.crowd.range.basis_text)})</h3>${crowdTable(S, rows, N, tm, layout)}
   <h3>The programme, E-006 to E-013 (the printed order)</h3>${programTable(S, pw, now, tm)}
   <h3>The President and the platform party</h3>${actorsBlock(S, tm)}
-  <h3>Dress classes</h3>${dressTable(S, tm)}
+  <h3>Dress classes</h3>${dressTable(S, tm, dress)}
   <h3>The states S-080 to S-088</h3>${groundTable(S, tm)}
   <h3>The swirl</h3>${jumpCaptions(S, tm)}
   ${gapsBlock(S)}

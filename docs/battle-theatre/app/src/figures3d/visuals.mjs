@@ -93,7 +93,34 @@ const STATE = {
   bayonet_scabbarded: { slot: 'bayonet', state: 'scabbard' }, bayonet_fixed: { slot: 'bayonet', state: 'fixed' }, bayonet_absent: { slot: 'bayonet', state: 'none' }, bayonet_none_not_applicable: { slot: 'bayonet', state: 'none' }, weapon_none_officer_no_long_arm: { slot: 'weapon', none: true },
   sidearm_none: { slot: 'sidearm', none: true }, sash_none: { slot: 'sash', none: true }, cs_pocket_revolver_or_pistol: { slot: 'sidearm', hand: 'revolver_generic' },
 };
-export const ITEM_VISUALS = { ...HEAD, ...COAT, ...TROUSERS, ...SHOES, ...SHIRTS, ...ACCOUT, ...BADGE, ...FLAGS, ...STATE };
+// ---- the 27 items of the epilogue kit (kit/epilogue_kit.json, R22 phase C, DEC-R22-EPILOGUE-DRESS-1): the visual of each, through the same slots and the same garment generators as the battle's items.
+// The kit names WHAT a class is (tier and window come from the kit item); this table says HOW IT IS DRAWN: a generator of garments.mjs that exists (no new part is added to the catalogue), a colour word of palette.mjs, and
+// for the colour a list of alternatives (`opts`; a person's seed picks one: a tuning parameter, F-COLOUR-SHARE). Every colour is plausible-procedural (F-COLOUR-RGB): no dye swatch of the civilians was read.
+// `stand_in` names a garment whose form is not in the generators and is drawn as the nearest one (a bonnet as the straw hat form, a dress as the frock-coat bodice with the long skirt of the crowd figure): marked, never hidden.
+// `shape` is the head form of the epilogue crowd figure (ext/epilogue/gl.mjs: 0 round felt hat, 1 bonnet, 2 bonnet with veil, 3 cap with a peak, 4 kepi, 5 wide-brimmed hat); `skirt` a long skirt; `acc` the drape or aid of an accoutrement.
+const EPI_MARK = 'RECONSTRUCTED, not documented';
+const cloth = (slot, cut, words, extra = {}) => ({ slot, cut, opts: words.map(w => ({ [slot === 'trousers' ? 'TROUSERS' : 'COAT']: w, [slot === 'trousers' ? 'TROUSER_TRIM' : 'COAT_TRIM']: w })), epilogue: true, colour_tier: 'plausible-procedural', colour_marker: EPI_MARK, ...extra });
+const ehat = (kind, pairs, extra = {}) => ({ slot: 'headgear', kind, opts: pairs.map(([a, b]) => ({ HEADGEAR: a, HEAD_TRIM: b ?? a })), epilogue: true, colour_tier: 'plausible-procedural', colour_marker: EPI_MARK, ...extra });
+const eacc = (acc, col, extra = {}) => ({ slot: 'accoutrement', cls: 'none', acc, col, epilogue: true, colour_tier: 'plausible-procedural', colour_marker: EPI_MARK, note: 'drawn on the epilogue crowd figure as a drape or an aid; no accoutrement class of the battle figure', ...extra });
+const eshoe = (kind, extra = {}) => ({ slot: 'shoes', kind, col: { BOOT: 'black_leather', GAITER: 'white_gaiter' }, epilogue: true, colour_tier: 'plausible-procedural', colour_marker: EPI_MARK, ...extra });
+export const EPILOGUE_ITEM_VISUALS = {
+  civ_hat_felt_black: ehat('slouch', [['black_felt'], ['civ_hat_felt_brown'], ['civ_hat_felt_grey']], { shape: 0 }), civ_hat_black_marshal: ehat('slouch', [['black_felt']], { shape: 0 }),
+  civ_bonnet_woman: ehat('straw', [['straw', 'bonnet_ribbon_blue'], ['bonnet_cloth_grey', 'bonnet_ribbon_plum'], ['straw', 'bonnet_ribbon_cream'], ['bonnet_cloth_grey', 'bonnet_ribbon_blue']], { shape: 1, stand_in: 'a bonnet is drawn as the straw hat form (no bonnet generator)' }),
+  civ_bonnet_black_veil: ehat('straw', [['civ_black_cloth']], { shape: 2, stand_in: 'a bonnet with a veil is drawn as the straw hat form, black, without a veil (no bonnet generator)' }),
+  civ_cap_boys: ehat('cap', [['boy_cap_dark'], ['civ_grey_cloth'], ['civ_brown_cloth']], { shape: 3 }),
+  civ_business_coat_dark: cloth('coat', 'sack', ['civ_black_cloth', 'civ_grey_cloth', 'civ_brown_cloth', 'civ_navy_cloth']), civ_frock_coat_dark: cloth('coat', 'frock', ['civ_black_cloth', 'civ_grey_cloth', 'civ_navy_cloth']),
+  civ_frock_coat_black_marshal: cloth('coat', 'frock', ['civ_black_cloth']), civ_suit_black_plain_marshal: cloth('coat', 'sack', ['civ_black_cloth']),
+  civ_dress_long_skirt: cloth('coat', 'frock', ['dress_plum', 'dress_slate', 'dress_brown', 'dress_sage', 'dress_grey'], { skirt: true, stand_in: 'a fitted bodice and a long hooped skirt are drawn as the frock-coat bodice with a long skirt (no dress generator)' }),
+  civ_dress_mourning_black: cloth('coat', 'frock', ['civ_black_cloth'], { skirt: true, stand_in: 'a mourning dress is drawn as the frock-coat bodice with a long skirt, black (no dress generator)' }),
+  civ_jacket_boys: cloth('coat', 'short_jacket', ['boy_jacket_brown', 'boy_jacket_grey', 'civ_navy_cloth']),
+  civ_trousers_dark_cloth: cloth('trousers', 'straight', ['civ_black_cloth', 'civ_grey_cloth', 'civ_brown_cloth']), civ_trousers_black_marshal: cloth('trousers', 'straight', ['civ_black_cloth']), civ_trousers_boys: cloth('trousers', 'straight', ['boy_trousers_grey', 'civ_brown_cloth', 'civ_grey_cloth']),
+  civ_boots_leather: eshoe('brogan', { stand_in: 'boots or shoes are drawn as the brogan form' }), civ_boots_balmoral_ladies: eshoe('brogan', { stand_in: 'laced ankle boots are drawn as the brogan form' }),
+  civ_shawl_wool: eacc('shawl', ['shawl_grey', 'shawl_brown', 'dress_grey']), civ_shawl_black: eacc('shawl', ['shawl_black']), civ_cloak_woman: eacc('cloak', ['cloak_dark', 'cloak_brown']),
+  civ_overcoat_dark: eacc('overcoat', ['overcoat_dark', 'civ_grey_cloth']), civ_gloves_kid: eacc('gloves', ['kid_glove']), civ_gloves_white_marshal: eacc('gloves', ['white_glove']),
+  civ_scarf_white_satin_marshal: eacc('scarf', ['white_satin']), civ_rosette_national_marshal: eacc('rosette', ['flag_red']),
+  arm_sling_linen: eacc('sling', ['linen_sling']), crutch_wooden_hospital: eacc('crutch', ['crutch_wood']),
+};
+export const ITEM_VISUALS = { ...HEAD, ...COAT, ...TROUSERS, ...SHOES, ...SHIRTS, ...ACCOUT, ...BADGE, ...FLAGS, ...STATE, ...EPILOGUE_ITEM_VISUALS };
 
 // ---- weapons: spec for gear.buildLongArm / buildHandgun / buildSword (inches from the weapon records where they exist: dims 'record'; otherwise a marked placeholder: dims 'gap', tier gap G17)
 const LA = (overall, barrel, bore, o = {}) => ({ type: 'long', spec: { overall_in: overall, barrel_in: barrel, bore_in: bore, kind: 'rifle_musket', bands: 3, ...o.spec }, dims: o.dims ?? 'record', notes: o.notes });

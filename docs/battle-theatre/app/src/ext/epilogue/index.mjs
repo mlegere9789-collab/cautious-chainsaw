@@ -2,7 +2,8 @@
 // marked stand-ins, the programme E-006 to E-013 on the clock, the printings of the remarks as selectable alternatives, the swirl that leads here, the front-row camera and the sound delay.
 // The data is data/epilogue-scene.json (every value is a quotation of the evidence ledger or a marked procedural parameter); the logic is the pure ../../epilogue-scene.mjs; the drawing is gl.mjs (WebGL2 only: on
 // WebGPU the panel says so and nothing is drawn). No source conflict has a chosen default: the picture uses each set's display start until the viewer chooses, and says so. ?epi=off keeps it out of a visit.
-import { DAY, validateScene, effectiveChoices, crowdFigure, composition, layoutCrowd, programWindows, programAt, skipTarget, subtitleAt, addressFor, addressWords, standFrame, actorsAt, deckOf, toWorld, frontRowView, lecternWorld, soundRange, kindCode } from '../../epilogue-scene.mjs';
+import { EpilogueDress } from '../../figures3d/epilogue-dress.mjs';
+import { DAY, packCode, SIT, ON_DECK, validateScene, effectiveChoices, crowdFigure, composition, layoutCrowd, programWindows, programAt, skipTarget, subtitleAt, addressFor, addressWords, standFrame, actorsAt, deckOf, toWorld, frontRowView, lecternWorld, soundRange, kindCode } from '../../epilogue-scene.mjs';
 import { EpiGL } from './gl.mjs';
 import { panelHTML, hudHTML, jumpCaptions } from './panel.mjs';
 import { Swirl } from './swirl.mjs';
@@ -17,8 +18,11 @@ export async function init(ctx) {
   const th = ctx.theatre, res = await fetch(ctx.urls.data + 'epilogue-scene.json');
   if (!res.ok) throw new Error(`the epilogue scene data could not be read (HTTP ${res.status})`);
   const scene = await res.json(); if (th.dead) return;
+  const dres = await fetch(ctx.urls.data + 'epilogue-dress.json');             // the dress of every person, baked from the kit manifests (written by the build script of the dress table)
+  if (!dres.ok) throw new Error(`the epilogue dress data could not be read (HTTP ${dres.status})`);
+  const dress = new EpilogueDress(await dres.json()); if (th.dead) return;
   const problems = validateScene(scene);
-  const s = S = { ctx, th, scene, problems, api: ctx.host.api, choices: {}, st: null, N: 0, rows: [], layout: null, pw: null, addr: null, frame: null, anchor: null, toward: null, placed: false, gl: null, hook: null, hud: null, swirl: null, on: true,
+  const s = S = { ctx, th, scene, dress, problems, api: ctx.host.api, choices: {}, st: null, N: 0, rows: [], layout: null, pw: null, addr: null, frame: null, anchor: null, toward: null, placed: false, gl: null, hook: null, hud: null, swirl: null, on: true,
     lastChapter: th.state.chapter, skipped: new Set(), panel: null, toggle: null, key: '', offs: [], now: null, lastT: th.state.t, dist: null, status: '', stats: {}, jumps: 0, view: null };
   await th.ensureGazetteer(); if (th.dead) return;
   s.anchor = th.gazetteerCenter('Evergreen Cemetery gatehouse'); s.toward = th.gazetteerCenter('Cemetery Ridge'); s.placed = !!(s.anchor && s.toward);
@@ -42,11 +46,11 @@ function recompute(s) {
   s.pw = programWindows(sc, st.eff, addressWords(s.addr.version.text).length);
   if (s.placed) s.frame = standFrame(sc, st.eff, s.anchor, s.toward);
   const key = [s.N, st.eff.platform.id, s.pw.drawable ? s.pw.start : 'x', st.eff.reburied.id].join('|');
-  if (key !== s.key) { s.key = key; s.layout = s.placed ? layoutCrowd(sc, s.N, s.frame, s.pw.drawable ? s.pw.start : DAY + 720) : null; if (s.gl) upload(s); }
+  if (key !== s.key) { s.key = key; s.layout = s.placed ? layoutCrowd(sc, s.N, s.frame, s.pw.drawable ? s.pw.start : DAY + 720, { dress: s.dress }) : null; if (s.gl) upload(s); }
 }
 function upload(s) {
   const gl = s.gl, T = s.th.T, sc = s.scene, f = s.frame; if (!gl || !f || !s.layout) return;
-  gl.setCrowd(s.layout.data, s.layout.n);
+  gl.setDress(s.dress.texture()); gl.setCrowd(s.layout.data, s.layout.n);
   const d = deckOf(sc), c = toWorld(f, (d.a0 + d.a1) / 2, (d.b0 + d.b1) / 2), size = [d.a1 - d.a0, d.height, d.b1 - d.b0];
   gl.setDeck(c.x, c.z, f.yaw, size, T.h(c.x, c.z)); const lw = lecternWorld(f); gl.setLectern(lw.x, lw.z - 0 + 0, f.yaw);
   // graves: rows behind the platform when a reburial scenario with a count is chosen (the layout of the plots is not established: RECONSTRUCTED, not documented)
@@ -81,7 +85,7 @@ function distToLectern(s) {
 }
 // ---- the panel
 function view(s) {
-  return { S: s.scene, st: s.st, tm: s.ctx.tierMark, N: s.N, rows: s.rows, layout: s.layout, pw: s.pw, now: s.now, api: s.api, problems: s.problems, placed: s.placed, dist: distToLectern(s), addr: s.addr, sub: null, skip: null };
+  return { S: s.scene, st: s.st, tm: s.ctx.tierMark, N: s.N, rows: s.rows, layout: s.layout, pw: s.pw, now: s.now, api: s.api, problems: s.problems, placed: s.placed, dist: distToLectern(s), addr: s.addr, sub: null, skip: null, dress: s.dress.data };
 }
 function renderPanel(body, th, scope) {
   const s = S; if (!s) { body.textContent = 'The epilogue scene is not running in this visit.'; return; }
@@ -119,7 +123,9 @@ export function update(frame) {
   if (s.gl && ch === 'epilogue') {
     s.gl.setTime(t); s.gl.setEye(groundAt(s, th.cam.x, th.cam.z));
     if (s.pw.drawable && s.frame) {
-      const rows = actorsAt(s.scene, s.pw, t).filter(a => a.visible).map((a, i) => { const w = toWorld(s.frame, a.a, a.b), yaw = s.frame.yaw, sit = a.pose === 'sit' ? 512 : 0, code = kindCode('actor') + 16 * (i % 8) + sit + 1024; return [w.x, w.z, yaw, code, w.x, w.z, -1e9, 0]; });
+      // the platform figures are the generic civilian stand-in (no clothing is established for any of them): person k of EPI.CIV.GENERIC, after the crowd's own persons of that unit, one each in the order of the scene's actors
+      const gku = s.scene.dress_classes.find(d => d.id === 'dc-generic-civilian').kit_unit, gbase = (s.layout && s.layout.dressCount[gku]) || 0, order = s.scene.actors.map(a => a.id);
+      const rows = actorsAt(s.scene, s.pw, t).filter(a => a.visible).map(a => { const w = toWorld(s.frame, a.a, a.b), yaw = s.frame.yaw, code = packCode('actor', s.dress.rowOf(gku, gbase + order.indexOf(a.id)), (a.pose === 'sit' ? SIT : 0) | ON_DECK); return [w.x, w.z, yaw, code, w.x, w.z, -1e9, 0]; });
       s.gl.setActors(rows);
       const seated = actorsAt(s.scene, s.pw, t).filter(a => a.visible && a.pose === 'sit').map(a => { const w = toWorld(s.frame, a.a, a.b - 0.05); return [w.x, w.z, s.frame.yaw, 2]; });
       s.gl.setSeats(seated);
@@ -132,7 +138,7 @@ export function update(frame) {
 
 function api(s) {
   return {
-    scene: s.scene, status: () => ({ on: s.on, api: s.api, status: s.status, problems: s.problems.slice(), figures: s.gl ? s.gl.stats.figures : 0, actors: s.gl ? s.gl.stats.actors : 0, graves: s.gl ? s.gl.stats.graves : 0, trisNearMax: s.gl ? s.gl.stats.trisNearMax : 0, trisFar: s.gl ? s.gl.stats.trisFar : 0, nearR: s.gl ? s.gl.nearR : 0, N: s.N, drawn: s.layout ? s.layout.n : 0,
+    scene: s.scene, status: () => ({ on: s.on, api: s.api, status: s.status, problems: s.problems.slice(), figures: s.gl ? s.gl.stats.figures : 0, dressRows: s.dress.nRows, dressDigest: s.dress.data.digest, actors: s.gl ? s.gl.stats.actors : 0, graves: s.gl ? s.gl.stats.graves : 0, trisNearMax: s.gl ? s.gl.stats.trisNearMax : 0, trisFar: s.gl ? s.gl.stats.trisFar : 0, nearR: s.gl ? s.gl.nearR : 0, N: s.N, drawn: s.layout ? s.layout.n : 0,
       placed: s.placed, choices: { ...s.choices }, eff: Object.fromEntries(Object.entries(s.st.eff).map(([k, v]) => [k, v.id])), displayStart: { ...s.st.displayStart }, jumps: s.jumps, frame: s.frame && { ...s.frame }, counts: s.layout && s.layout.counts, area_m2: s.layout && s.layout.area_m2, radius: s.layout && s.layout.radius }),
     choose: (set, id) => choose(set, id), reset: set => resetChoice(set), frontRow: d => frontRow(s, d), overview: (d, o) => overview(s, d, o), goTo: row => goTo(s, row), windows: () => s.pw, layout: () => s.layout, address: () => s.addr,
     sound: () => (s.frame ? soundRange(s.scene, distToLectern(s)) : null), hudText: () => (s.hud ? s.hud.textContent : ''), swirl: () => s.swirl, setCrowdOn: v => { if (s.gl) s.gl.on.crowd = !!v; },
