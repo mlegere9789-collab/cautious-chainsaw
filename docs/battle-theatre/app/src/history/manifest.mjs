@@ -113,11 +113,15 @@ function colourRule(kit, u, role, spec, ok, owner, date) {
   if (!cols.length) return [spec, [], owner, true];
   const [e, sp, ow] = cols[((n % cols.length) + cols.length) % cols.length]; return [sp, [e], ow, true];
 }
+// R22: a unit of the epilogue (the people of 18 and 19 November 1863) is present on the dates its presence record lists and on no other (the reference generator's presence_allows). A unit of the battle is present
+// on the field (the arrival ledger decides the day); any other status is refused on every date.
+export const EPILOGUE_PRESENCE = 'present_at_dedication_1863_11';
+export function presenceAllows(u, date) { const p = u.presence, st = p.status; return st === 'present_at_gettysburg' ? true : st === EPILOGUE_PRESENCE ? (p.dates || []).includes(date) : false; }
 // -> the manifest of one soldier. Throws (as the reference raises ValueError) for a disputed unit with no variant chosen and for a unit that was not at Gettysburg.
 export function manifestFor(kit, { soldierId, unitId, seed, date = '1863-07-02', rank = 'private', role = 'rifleman', variant = null }) {
   const u = kit.units[unitId]; if (!u) throw new Error('unknown kit unit ' + unitId);
   if (u.variants && !variant) throw new Error(`unit ${unitId} is disputed (${(u.dispute_ids || []).join(',')}): a scenario variant must be selected, no default is chosen: ${Object.keys(u.variants).join(', ')}`);
-  if (u.presence.status !== 'present_at_gettysburg') throw new Error(`unit ${unitId} is ${u.presence.status}: no soldier may be generated`);
+  if (!presenceAllows(u, date)) throw new Error(`unit ${unitId} is ${u.presence.status} on ${date}: no soldier may be generated`);
   const sd = soldierSeed(seed, soldierId), army = u.army;
   const out = { soldier_id: soldierId, seed: sd, project_seed: seed, unit: unitId, army, corps: u.corps ?? null, division: u.division ?? null, brigade: u.brigade ?? null, branch: u.branch, rank, role, date, variant, fields: {}, tier_map: {}, source_ids: [], flags: [], dispute_ids: [...(u.dispute_ids || [])] };
   const sources = new Set(); let sv = null; const svs = u.soldier_variants || [];
