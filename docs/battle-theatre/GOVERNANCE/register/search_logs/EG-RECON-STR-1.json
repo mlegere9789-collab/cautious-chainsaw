@@ -75,5 +75,33 @@
   "date_searched": "2027-01-01",
   "result": "negative",
   "note": "designation (number and state, written out or abbreviated) within 200 characters of a figure of men and a strength word: 59 hits for 26 units, all read. None prints a strength of its unit in July 1863: the hits are another regiment of the same number (Union or Confederate, other campaigns), lists of regiments followed by an aggregate, a division figure (Major Peyton of the 19th Virginia gives 1,287 men and about 140 officers for Pickett's division, not the regiment) or a number from another context. No line added from this search. Not covered: batteries, brigades, designations written in words or without a state, and figures in scanned volumes that have no text layer."
+ },
+ {
+  "source_id": "PA-AT-GETTYSBURG-V2-1914-1904",
+  "locator": "Pennsylvania at Gettysburg vol. II, 1914 edition (held: pennsgettysburg02reynrich) and 1904 edition (new: pennsylvaniaatge01lcpenn, sha256 in horde/src-2027-01-02/acquired_2027-01-02.json): reading of the Adjutant General's letters and monument texts for the table-gap Pennsylvania units (84th PA, 61st PA, 49th PA) and the Pennsylvania battery gap PA E",
+  "date_searched": "2027-01-02",
+  "result": "found (one battery); negative (three regiments)",
+  "note": "PA E (us-12c-art-pae, Knap's Independent Battery E): 'effective strength of Battery \"E,\" ... 4 officers and 135 men' (AG letter 26 June 1888), 'Strength at Gettysburg. Four (4) officers and 135 men' (AG letter 28 January 1890), monument text 'Present at Gettysburg 4 officers and 135 men'; pages by OCR running heads, scan not viewed. 84th PA: 'not engaged' (guarding trains), no strength; 61st PA: no Gettysburg figure; 49th PA: its own history's 'effective men engaged' is Spotsylvania 1864. Staged in horde/src-2027-01-02/staged_proposals.json (SRC4-001)."
+ },
+ {
+  "source_id": "CONFEDERATE-VETERAN-1893-1923-AND-SHSP-28-VOLS",
+  "locator": "Confederate Veteran vols. 1-31 (25 volumes obtained, confederateveter*cunn/conf) and 28 volumes of the Southern Historical Society Papers (new), archive.org /cors/ route: scripted designation search in figures and words for 191 numbered regiments and battalions with a strength gap (window 220 and a wide window 700 with Gettysburg required), every hit read",
+  "date_searched": "2027-01-02",
+  "result": "found (two regiments); negative (the rest)",
+  "note": "11th MS (cs-3c-heth-davis-11ms): Confederate Veteran XXXI (1923), B. M'Farland, 'The ten companies had in battle an aggregate of 350 ... besides field officers' (3 July 1863), tier inferred. 14th VA Cav (cs-cav-jenkins-14va): CV XXXI p. 409, G. W. Wilson, 'numbered about 1,100 men' (May 1863, recollection, high), tier inferred, marked alternative. The 26th North Carolina's 'over 800 men' is printed in CV IV under the number 'Twentieth' (an error; not the 20th NC of Iverson's brigade). SHSP volumes: nothing for a gap regiment at Gettysburg. Staged: SRC4-002, -003."
+ },
+ {
+  "source_id": "NEW-REGIMENTAL-HISTORIES-2027-01-02",
+  "locator": "History of the 121st NY (Best 1921), 49th NY (Bidwell 1916), 49th PA (1898), 7th MA (1890), 33rd MA (Boies 1880), 2nd RI (Woodbury 1875), 8th NY Cav (Norton 1889), 3rd GA reunion 1875, 16th MS sketch 1866, 17th CT 1884, 17th ME, 72nd PA, Vanderslice 1897/1899, Virginia memorial 1917, Illinois monuments 1892, PA Commission report 1914: regex for 'Gettysburg' passages with a figure of men and a strength word, plus the designations of the 191 gap units",
+  "date_searched": "2027-01-02",
+  "result": "negative",
+  "note": "no strength at Gettysburg for the histories' own regiments; 33rd MA 'about 500 men able for duty' is 1864-65; 121st NY and 2nd RI name Spencer rifles of 1864 (not the date); 8th NY Cav 'sabers and old condemned Hall's carbines' is late 1861. Not gap units: 17th ME '350 rifles, 20 officers', 72nd PA '360 engaged', 124th NY '18 officers and 220 men' (printed in held volumes)."
+ },
+ {
+  "source_id": "BRIGADE-SEARCH-2027-01-02",
+  "locator": "horde/src-2027-01-02/brig_search.py over 259 texts for the 36 table-gap brigades",
+  "date_searched": "2027-01-02",
+  "result": "negative",
+  "note": "33 hits read; collective figures only (Jenkins 3,200, four cavalry brigades about 6,000, Davis's brigade losses); no brigade strength for a gap brigade."
  }
 ]
