@@ -73,7 +73,7 @@ export function mountChrome(th) {
     const k = th.stats; if (!k) return; const epi = th.state.chapter === 'epilogue', sig = `${k.soldiers}|${k.guns}|${k.units}|${epi}`; if (sig === cntSig) return; cntSig = sig;
     const stub = th.layer.meta.stub, cn = th.layer.counts;
     el.count.innerHTML = stub ? (k.soldiers ? `<b>${k.soldiers.toLocaleString('en-US')}</b> soldiers · <b>${k.guns}</b> guns · <b>${k.units}</b> units on the field<br>All are Modelled placeholders` : `<b>No units on the field</b> at this time in the placeholder<br>(a unit never appears before its arrival window opens)`)
-      : (k.soldiers ? `<b>${k.soldiers.toLocaleString('en-US')}</b> figures · <b>${k.units}</b> units placed on the field<br>${cn.not_drawn.toLocaleString('en-US')} more units have no place in the record (open gap)` : epi ? `<b>No army unit is drawn in the epilogue</b><br>The armies had left in July and the record puts none of them at Gettysburg on 18 or 19 November, so none is shown (open gap, nothing invented)`
+      : (k.soldiers ? `<b>${k.soldiers.toLocaleString('en-US')}</b> figures · <b>${k.units}</b> units placed on the field<br>${cn.not_drawn.toLocaleString('en-US')} more units have no place in the record (open gap)` : epi ? `<b>The army's July units are not drawn in the epilogue</b><br>The armies had left in July and no held source puts them at Gettysburg on 18 or 19 November. The November escort, cordon and wounded soldiers are drawn as a marked reconstruction (plausible-procedural, not documented)`
       : `<b>No placed unit is on the field</b> at this time<br>${cn.not_drawn.toLocaleString('en-US')} units have no place in the record (open gap)`);
   }
   let chipAt = 0;

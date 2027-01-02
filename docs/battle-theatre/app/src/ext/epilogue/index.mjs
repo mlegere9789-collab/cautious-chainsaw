@@ -101,15 +101,37 @@ function renderPanel(body, th, scope) {
 function mountHud(s) {
   const stage = document.getElementById('bt-canvas')?.parentElement; if (!stage) return;
   const el = s.hud = document.createElement('div'); el.id = 'epi-hud'; el.setAttribute('data-epi-hud', ''); el.setAttribute('aria-live', 'off'); el.hidden = true;
-  el.style.cssText = 'position:absolute;left:50%;transform:translateX(-50%);bottom:104px;max-width:min(640px,64%);max-height:34%;overflow:hidden;background:rgba(16,14,10,.74);color:#f1e6c8;padding:6px 10px;border:1px solid #8a7a52;border-radius:6px;font-size:12px;line-height:1.3;pointer-events:none;z-index:20';
+  el.style.cssText = 'position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--dock-h,118px) + var(--safe-b,0px) + 72px);width:max-content;max-width:min(640px,calc(100% - 2 * (var(--gut,16px) + 380px + 14px)));max-height:34%;overflow:hidden;box-sizing:border-box;background:rgba(16,14,10,.74);color:#f1e6c8;padding:6px 10px;border:1px solid #8a7a52;border-radius:6px;font-size:12px;line-height:1.3;pointer-events:none;z-index:20';
   stage.appendChild(el);
 }
+// The note stands in the clear part of the picture (PDF A.2 / Law clause 7: a mark is never hidden): right of the evidence legend and the left column, left of an open side drawer, above the time dock and the open-gap tray, and in the cinema view above the caption and the notes at the lower right. The boxes are measured, so a window of any width or height gets its own placement; re-measured only when one of them moves.
+const PAD = 8;
+function placeHud(s, force) {
+  const el = s.hud, stage = el.parentElement, sr = stage.getBoundingClientRect(), W = sr.width, H = sr.height; if (!(W > 0 && H > 0)) return;
+  const vis = e => e && !e.hidden && e.getClientRects().length > 0, rect = e => { const r = e.getBoundingClientRect(); return { l: r.left - sr.left, t: r.top - sr.top, r: r.right - sr.left, b: r.bottom - sr.top }; };
+  const root = document.querySelector('.theatre'), cine = !!(root && root.dataset.cinema === 'on'), dr = document.getElementById('bt-drawer'), dock = document.querySelector('.dock'), ov = s.th.overlay;
+  const gut = parseFloat(getComputedStyle(root || document.body).getPropertyValue('--gut')) || 16, wide = W > 760, tray = ov && ov.trayRect ? { l: ov.trayRect[0], t: ov.trayRect[1], r: ov.trayRect[0] + ov.trayRect[2], b: ov.trayRect[1] + ov.trayRect[3] } : null;
+  const drw = !cine && vis(dr) ? rect(dr) : null, side = drw && drw.l > W * 0.4;               // a side drawer (a phone sheet is across the width: the note is then not drawn)
+  const sig = [W, H, cine, drw && [drw.l, drw.t, drw.b].join(), ov && ov.trayRect ? ov.trayRect.join() : '', dock && !cine ? rect(dock).t : 0].join('|'); if (!force && sig === s.hudSig) return; s.hudSig = sig;
+  el.style.visibility = drw && !side ? 'hidden' : '';                                              // a phone's open sheet covers the whole picture: the note is not drawn under it (the panel in the sheet carries the same words and marks)
+  let L = gut, R = W - gut; if (!cine && wide) L = gut + 380 + 14;                                  // the left column (clock face, notes, evidence legend) is 380 wide
+  if (side) R = Math.min(R, drw.l - 14);
+  const w = Math.max(160, Math.min(640, R - L)), cx = Math.min(Math.max(W / 2, L + w / 2), R - w / 2);
+  const x0 = cx - w / 2, x1 = cx + w / 2, hit = b => b.r > x0 && b.l < x1;
+  const lows = [], ups = [];
+  if (cine) { const bar = document.querySelector('.cine-bot'), cap = document.querySelector('.cine-cap'), tb = document.querySelector('.cine-top'); lows.push({ l: 0, r: W, t: bar && vis(bar) ? rect(bar).t : H }); if (vis(cap)) lows.push(rect(cap)); document.querySelectorAll('.leftcol > *').forEach(c => { if (vis(c)) lows.push(rect(c)); }); ups.push(tb && vis(tb) ? rect(tb).b : 0); }
+  else { if (dock && vis(dock)) lows.push(rect(dock)); const rw = document.querySelector('.renderer-warn'); if (vis(rw)) lows.push(rect(rw)); ups.push(0); document.querySelectorAll('.top, .leftcol > *').forEach(c => { if (vis(c)) { const b = rect(c); if (b.t < H * 0.5 && hit(b)) ups.push(b.b); } }); }
+  if (tray) lows.push(tray);
+  let top = H; for (const b of lows) if (b.t > H * 0.3 && (b.t >= H - 1 || hit(b))) top = Math.min(top, b.t);
+  const bottom = Math.max(PAD, H - top + PAD), room = H - bottom - Math.max(...ups) - PAD;   // the room above the obstacles and below the top bar and the clock face
+  el.style.left = cx + 'px'; el.style.bottom = bottom + 'px'; el.style.width = w + 'px'; el.style.maxWidth = w + 'px'; el.style.maxHeight = Math.round(Math.max(60, room)) + 'px';
+}
 function updateHud(s) {
-  const el = s.hud; if (!el) return; const show = s.on && s.th.state.chapter === 'epilogue'; el.hidden = !show; if (!show) return;
+  const el = s.hud; if (!el) return; const show = s.on && s.th.state.chapter === 'epilogue'; el.hidden = !show; if (!show) return; s.hudTick = (s.hudTick || 0) + 1; if (s.hudTick % 6 === 1) placeHud(s, false);
   const t = s.th.state.t, pw = s.pw, now = pw.drawable ? programAt(pw, t) : null, sub = pw.drawable ? subtitleAt(s.scene, pw, s.addr.version.text, t) : null;
   s.now = now;
   const html = hudHTML({ S: s.scene, st: s.st, tm: s.ctx.tierMark, N: s.N, now, sub, skip: now && now.skip ? now.skip.label : null, dist: distToLectern(s), addr: s.addr, early: t < DAY + s.scene.crowd_window.from_min });
-  if (html !== s.hudHtml) { s.hudHtml = html; el.innerHTML = html; }
+  if (html !== s.hudHtml) { s.hudHtml = html; el.innerHTML = html; placeHud(s, true); }
 }
 
 export function update(frame) {
