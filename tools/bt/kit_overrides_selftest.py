@@ -429,7 +429,9 @@ def run_verified(ok):
        cas({'killed': {'officers': 7}, 'wounded': {'total': 20}, 'missing': {'total': 3}, 'total': None}) is None)
     ok('verified casualties: a combined statement of all three kinds (officers and men lost) is the aggregate', cas({'killed': {}, 'wounded': {}, 'missing': {}, 'total': None, 'combined': [{'kinds': ['killed', 'wounded', 'missing'], 'total': 241, 'officers': 14, 'enlisted': 227}]}) == 241)
     ok('verified casualties: a combined statement of two kinds (killed and wounded) is no aggregate, so the aggregate stays unknown', cas({'killed': {}, 'wounded': {}, 'missing': {}, 'total': None, 'combined': [{'kinds': ['killed', 'wounded'], 'total': 37}]}) is None)
-    ok('verified: every unit of groups.json has an entry, counted by status', oob['totals']['units'] == 825 and oob['totals']['verified'] + oob['totals']['partly'] + oob['totals']['unverified'] == 825, oob['totals'])
+    # the number is counted from groups.json itself (it grows with each roster merge; a pinned literal went stale at DEC-RECON-ROSTER-2: 825 -> 833 -> 853)
+    gj_units = [e['unit_id'] for g in json.load(open(os.path.join(K.EV, 'groups.json'), encoding='utf-8'))['groups'] for e in g['units']]
+    ok('verified: every unit of groups.json has an entry, counted by status', len(gj_units) > 0 and set(oob['units']) == set(gj_units) and oob['totals']['units'] == len(gj_units) and oob['totals']['verified'] + oob['totals']['partly'] + oob['totals']['unverified'] == len(gj_units), oob['totals'])
     ok('verified: a line the validator rejected is counted and absent', oob['totals']['rejected_lines'] >= 1 and 'us-1c:0007' not in json.dumps(oob))
     u = U['us-1c-1d-meredith-19in']
     ok('verified: the 19th Indiana has its commander, presence-free roster status partly, and a casualty range with its basis', u['commanders'][0]['name'] == 'Samuel J. Williams' and u['status'] == 'partly' and u['fields']['commander'] == 'verified'

@@ -34,7 +34,7 @@ test('the four Louisiana regiments of Nicholls’ brigade (one troop-map positio
 // every standing regiment: over three days at every hour, the pairs of regiments that stand (10 minutes after arriving, no longer turning) in a place of the layer and whose plates overlap (the stage's own footprints, separating-axis test).
 // Before the rule (the tree of round 8, same sampling): 298 distinct pairs (53 inside one group, 227 between ledger places, the rest between a place and a position); the rule leaves the few that the record's own uncertainty cannot hold apart.
 const MOVING = /march|double|quick|run|trot|gallop|walk/i;
-test('standing regiments do not cross: at most 34 distinct overlapping pairs in 3 days (298 before the rule, 12 after it at round 9, 23 with the regiments placed since, 34 after the ground correction and the strengths of DEC-SOURCES-5), and every one of the units that still overlap sits in a place or position the rule marked unresolved or at an edge of the ground', () => {
+test('standing regiments do not cross: at most 30 distinct overlapping pairs in 3 days (298 before the rule, 12 after it at round 9, 23 with the regiments placed since, 34 after the ground correction and the strengths of DEC-SOURCES-5 counting units still turning, 30 of units that stand), and every pair that still overlaps has a member that sits in a place or position the rule marked unresolved or at an edge of the ground', () => {
   const rep = L.report(SC), stopsBy = new Map(), add = (id, e) => { if (!stopsBy.has(id)) stopsBy.set(id, []); stopsBy.get(id).push(e); };
   for (const d of rep.day_stops) if (d.applied && d.arrive != null) add(d.unit, { kind: 'day', id: d.id, from: d.arrive });
   for (const g of rep.ledger_arrivals) add(g.unit, { kind: 'ledger', id: g.stop, from: g.arrive });
@@ -42,16 +42,19 @@ test('standing regiments do not cross: at most 34 distinct overlapping pairs in 
   const pairs = new Map(), nL = L.units.length;
   for (let day = 1; day <= 3; day++) for (let m = (day === 1 ? 7 * 60 : 4 * 60); m <= 22 * 60; m += 60) {
     const t = (30 + day - 1) * 1440 + m; stage.apply(t); const S = [];
-    for (let i = 0; i < nL; i++) { if (!stage.present[i] || L.units[i].children.length) continue; const act = stage.act[i]; if (act && MOVING.test(act)) continue; const pl = at(L.units[i].id, t); if (!pl || t - pl.from < 10) continue; const s = strip(i); s.i = i; s.pl = pl; S.push(s); }
+    for (let i = 0; i < nL; i++) { if (!stage.present[i] || L.units[i].children.length) continue; const act = stage.act[i]; if (act && MOVING.test(act)) continue; const pl = at(L.units[i].id, t); if (!pl || t - pl.from < 10) continue; const s = strip(i); s.i = i; s.pl = pl; s.ch = stage.ch[i]; S.push(s); }
+    // "no longer turning" (DEC-RED4-1): the turn into the stand heading takes from 25 s up to about 26 minutes for a line or a battery (stage.mjs: the wheel and the edge speed bound it), so 10 minutes after arriving a unit can still be swinging through its neighbour (the 105th, 114th and 141st Pennsylvania at PO-04 at 44460, 11 minutes after arriving: headings 114, 78 and 111 degrees, all 118 degrees 15 minutes later; Cutts' batteries at 45420: 190 and 202, 247 when done). A unit whose heading still changes two minutes later is turning, not standing.
+    if (S.length) { stage.apply(t + 2); for (let k = S.length - 1; k >= 0; k--) if (angDiff(((Math.PI - stage.ch[S[k].i]) * 180) / Math.PI, ((Math.PI - S[k].ch) * 180) / Math.PI) > 0.05) S.splice(k, 1); }
     for (let a = 0; a < S.length; a++) for (let b = a + 1; b < S.length; b++) { const A = S[a], B = S[b]; if (Math.hypot(A.cx - B.cx, A.cy - B.cy) > A.half + B.half + 60 || !stripsOverlap(A, B, 0)) continue; pairs.set([L.units[A.i].id, L.units[B.i].id].sort().join(' x '), [A, B]); }
   }
   // 2026-12-31: 23 pairs (was 12 at round 9, 14 allowed) after the arrivals and ground-extension lanes placed more regiments; 21 of the 23 pairs have a member in a group the rule marked unresolved (the check below, at least 70 percent, still stands)
   // 2027-01-02 (DEC-RED3-1): 34 pairs. Measured at the commits: 22 (d8232a5e) -> 29 with the corrected ground (DEC-GROUND-CORRECT-1/-2, 44443238 and 125761e0: slots and the room of a column changed) -> 34 with the strengths of DEC-SOURCES-5 (8b7f425a: the peer-quartile
   // reconstruction of 156 units changed, so their plates changed). 30 of the 34 pairs have a member in a group the rule marked unresolved (88 percent; the check below, at least 70 percent, still stands); the 4 that are not marked are
   // the three regiments of one place of Graham's brigade (PO-04, present at 22 pairs too) and two batteries of Cutts' battalion against Meredith's 19th Indiana and 24th Michigan (open, see DEC-RED3-1).
-  assert.ok(pairs.size <= 34, 'distinct overlapping pairs: ' + pairs.size);
+  // 2027-01-02 (DEC-RED4-1): units still turning are no longer counted as standing (above): 34 -> 30 pairs, and the 4 pairs that had no unresolved marker (Graham's 105th/114th/141st Pennsylvania at PO-04, Cutts' batteries A and B against the 24th Michigan and 19th Indiana) were exactly the 4 turn transients; at the stand headings none of them overlaps. All 30 left have a member in a group the rule marked unresolved.
+  assert.ok(pairs.size <= 30, 'distinct overlapping pairs: ' + pairs.size);
   let marked = 0; for (const [, [A, B]] of pairs) { const un = [A, B].some(x => { const p = L.plans.get(L.units[x.i].id), r = x.pl.kind === 'day' ? (p.days || []).find(d => d.id === x.pl.id) : (p.stops || []).find(s => s.po === x.pl.id); return r && r.separation && r.separation.unresolved; }); if (un) marked++; }
-  assert.ok(marked >= pairs.size * 0.7, `of ${pairs.size} overlapping pairs, ${marked} have a member in a group the rule marked unresolved`);
+  assert.equal(marked, pairs.size, `of ${pairs.size} overlapping pairs, ${marked} have a member in a group the rule marked unresolved`);
 });
 test('a moved ledger place says so (how far, inside its uncertainty) and a place that could not be cleared says that too; the rule moves at most 90 percent of the place’s sigma', () => {
   let moved = 0, unresolved = 0;
