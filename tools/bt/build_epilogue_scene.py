@@ -143,7 +143,7 @@ def groups():
         return dict(id=id, label=label, kind=kind, dress_class=dress, count=count, basis=basis, tier=tier, strength=strength, rule=rule, marker=marker, rows=rows, gap=gap,
                     instancing='one-to-one up to the figure; never capped', image_check_owed=image_checked, note=note)
     return [
-        g('G-WOUNDED-YORK', 'Wounded soldiers of the Army of the Potomac from the York Hospital', 'wounded', 'dc-soldier', z(50), ['EV-17'], 'documented', 'in the procession and on the grounds (EV-17); drawn at the front on the left of the stand: the space of the military (EV-06)',
+        g('G-WOUNDED-YORK', 'Wounded soldiers of the Army of the Potomac from the York Hospital', 'wounded', 'dc-wounded', z(50), ['EV-17'], 'documented', 'in the procession and on the grounds (EV-17); drawn at the front on the left of the stand: the space of the military (EV-06)',
           'count "about fifty" documented; dress not stated: ' + RECON, ['S-087', 'E-005'], 'r22-2027-eg-01', note='"about fifty": drawn as 50'),
         g('G-CAV-20PA', 'Twentieth Pennsylvania Cavalry', 'soldier', 'dc-soldier', z(120), ['EV-09'], 'documented', 'the military close up on the left of the stand (EV-06); drawn on foot: mounted or on foot is not stated',
           '"one hundred and twenty in number" in the OCR of the 1863 Sentinel (page-image read owed); dress and mount: ' + RECON, ['S-087', 'E-004'], 'r22-2027-eg-01', image_checked=True),
@@ -177,13 +177,16 @@ def residual():
 
 
 def dress():
-    d = lambda id, label, garments, tier, src, gap, note='': dict(id=id, label=label, garments=garments, tier=tier, sources=src, gap=gap, note=note, marker=(RECON if tier == P else note), palette=None)
+    KU = {'dc-civ-man': 'EPI.CIV.MAN', 'dc-civ-woman': 'EPI.CIV.WOMAN', 'dc-widow': 'EPI.CIV.WIDOW', 'dc-boy': 'EPI.CIV.BOY', 'dc-soldier': 'EPI.SOLDIER', 'dc-wounded': 'EPI.WOUNDED', 'dc-marshal': 'EPI.MARSHAL', 'dc-generic-civilian': 'EPI.CIV.GENERIC'}
+    # kit_unit: the kit unit (kit/epilogue_kit.json, tools/bt/build_epilogue_kit.py) whose manifests dress a person of the class (R22 phase B, DEC-R22-EPILOGUE-KIT-1)
+    d = lambda id, label, garments, tier, src, gap, note='': dict(id=id, label=label, garments=garments, tier=tier, sources=src, gap=gap, note=note, marker=(RECON if tier == P else note), palette=None, kit_unit=KU[id])
     r = [
         d('dc-civ-man', 'Civilian man', ['dark frock or sack coat', 'trousers', 'soft or tall hat'], P, [], 'r22-2027-eg-01', 'no held text describes what the crowd wore (F-12)'),
         d('dc-civ-woman', 'Civilian woman', ['bonnet', 'shawl', 'long full skirt'], P, [], 'r22-2027-eg-01', 'no held text (F-12)'),
         d('dc-widow', 'Widow', ['black dress', 'black bonnet with a veil'], P, [], 'r22-2027-eg-01', 'the plan names widows (lead); no held text describes their dress (F-12)'),
         d('dc-boy', 'Boy', ['short jacket', 'cap'], P, [], 'r22-2027-eg-01', 'no held text (F-12)'),
         d('dc-soldier', 'Soldier of November 1863', ['dark blue coat', 'forage cap'], P, ['EV-09'], 'EG-0953', 'the kit has no November dress record for the escort units (EG-0953)'),
+        d('dc-wounded', 'Wounded soldier of the York Hospital delegation', ['dark blue coat', 'forage cap', 'a crutch or an arm in a sling'], P, ['EV-17'], 'EG-0953', 'the delegation and its count are documented (EV-17); its dress and aids are not (EG-0953)'),
         d('dc-marshal', 'Marshal of a State', ['plain black suit, frock coat preferable', 'black hat', 'white gloves', 'white satin scarf five inches wide over the right shoulder', 'national rosette'], 'documented', ['EV-30'], None, 'the PRESCRIBED dress of the marshals (circular of 10 November); whether each marshal wore it is not stated'),
         d('dc-generic-civilian', 'Generic period civilian (fallback for a person whose dress is not established)', ['dark coat', 'trousers', 'plain hat'], P, [], 'r22-2027-eg-03', "used for Lincoln: his clothing is NOT ESTABLISHED in any held source (F-02); the commonly cited costume is not used until two sources are read"),
     ]
