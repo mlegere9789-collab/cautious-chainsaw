@@ -31,5 +31,18 @@ test('over a rising ground the height is the terrain’s: the ray is measured ov
 });
 test('the theatre\u2019s lens uses it: the centre-ray distance is focusDistance over the footprints of the units near the camera, and the floor is FOCUS_MIN_M (no 8 m floor)', async () => {
   const src = (await import('node:fs')).readFileSync(new URL('../src/theatre.mjs', import.meta.url), 'utf8');
-  assert.ok(/target = focusDistance\(c, this\.T\.h\.bind\(this\.T\), this\.nearFootprints\(c, 400\)\)/.test(src)); assert.ok(!/R\.focus = Math\.max\(8,/.test(src)); assert.equal((src.match(/Math\.max\(FOCUS_MIN_M,/g) || []).length, 3); assert.ok(/if \(this\.focusOverrideM != null\) \{ this\._focus = this\.focusOverrideM;/.test(src), 'a scripted camera names its own focus');
+  assert.ok(/target = focusDistance\(c, this\.T\.h\.bind\(this\.T\), this\.nearFootprints\(c, 400\)(, \{ fov: c\.fov, aspect: [^}]*\})?\)/.test(src)); assert.ok(!/R\.focus = Math\.max\(8,/.test(src)); assert.equal((src.match(/Math\.max\(FOCUS_MIN_M,/g) || []).length, 3); assert.ok(/if \(this\.focusOverrideM != null\) \{ this\._focus = this\.focusOverrideM;/.test(src), 'a scripted camera names its own focus');
+});
+// Round 17 (DEC-CIN17-1): with no man on the centre ray, a present unit that stands in the picture nearer than the ground the ray meets is the subject of the lens.
+test('round 17: a level camera whose centre ray meets only the far ground focuses on a unit in the lower part of the picture, not on the horizon', () => {
+  const u = fp(0, 120, 1, 0, [-40, 40, -4, 4]), c = cam(0, 12, 0, 0, -0.04), view = { fov: 0.9, aspect: 1.78 };
+  const old = focusDistance(c, flat, [u]); assert.ok(old > 250, 'the old rule: the ground far off ' + old);
+  const d = focusDistance(c, flat, [u], view); assert.ok(d > 115 && d < 135, 'the unit: ' + d);
+  assert.equal(focusDistance(c, flat, [], view), old, 'no unit: the old rule'); assert.equal(focusDistance(c, flat, [fp(0, 120, 1, 0, [-40, 40, -4, 4])].map(f => ({ ...f, x: 900 })), view), old, 'a unit far to the side, outside the picture: the old rule');
+});
+test('round 17: a man on the centre ray still wins; a unit behind the ground point is not the subject; a unit behind the camera is ignored', () => {
+  const ray = fp(0, 30, 1, 0, [-30, 30, -4, 4]), other = fp(10, 120, 1, 0, [-40, 40, -4, 4]), view = { fov: 0.9, aspect: 1.78 }, c = cam(0, 1.5, 0, 0, -0.02);
+  const d = focusDistance(c, flat, [ray, other], view); assert.ok(d > 25 && d < 27, 'the first rank on the ray: ' + d);
+  const behind = fp(0, -50, 1, 0, [-30, 30, -4, 4]); const steep = cam(0, 30, 0, 0, -0.9), g = focusDistance(steep, flat, [behind], view); assert.ok(g < 60, 'ground near: ' + g);
+  const near = fp(0, 20, 1, 0, [-30, 30, -2, 2]); assert.equal(focusDistance(steep, flat, [near], view) <= focusDistance(steep, flat, [], view), true);
 });

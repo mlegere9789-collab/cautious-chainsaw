@@ -112,7 +112,7 @@ Explains what you are seeing, how a unit comes to be placed, the tier definition
 | Close-up and mid detail distance | how far from the camera the detailed and middle-detail soldier drawings reach |
 | Show works | fences and earthworks on or off |
 | Reduce motion | no flights, no rain streaks; follows your system setting until you change it |
-| Cinema view: depth of field, motion blur | a soft distance behind the subject, and blur from the camera's own moves. Cinema view only; off under Reduce motion |
+| Cinema view: depth of field, motion blur | a soft distance behind the subject, and blur from the camera's own moves. The lens focuses on the first rank of men in the middle of the picture; when none stands there it now focuses on the nearest unit in the picture, so the men you are looking at stay sharp and the far ground and sky soften. Cinema view only; off under Reduce motion |
 | Cinema view: handheld drift | a very slight sway of the camera, as if held. Repeats exactly when you scrub back to the same minute. Off at faster than real time and under Reduce motion. A director's effect, not a measurement |
 | Cinema view: sun lens flare | a soft glare and a few ghosts when the sun is in the picture and not hidden by the ground; weaker under cloud. Off under Reduce motion. A director's effect, not a measurement |
 | Cinema view: colour fringe | a faint red and blue-green tint at the edge of the frame, like a lens. Off under Reduce motion. A director's effect, not a measurement |
