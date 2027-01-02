@@ -77,7 +77,74 @@ def audit_pdf(path):
     for f in sorted(fonts):
         if BAD.search(f):
             out.append(('font-name', f))
-    return out, {'pages': len(r.pages), 'bytes': len(raw), 'sha256': sha(raw), 'fonts': sorted(fonts), 'info': info}
+    acc, ameta = audit_access(r)
+    out += acc
+    return out, {**ameta, 'pages': len(r.pages), 'bytes': len(raw), 'sha256': sha(raw), 'fonts': sorted(fonts), 'info': info}
+
+
+def audit_access(r):
+    """Accessibility: document language, marked content, a structure tree with headings, lists and table headers, and alt text on every figure (one figure for every image of the source)."""
+    from pypdf.generic import IndirectObject
+    out = []; root = r.trailer['/Root']; meta = {}
+    lang = str(root.get('/Lang') or '')
+    if not lang.strip():
+        out.append(('no-language', 'the catalog has no /Lang'))
+    mi = root.get('/MarkInfo')
+    if not (mi and mi.get_object().get('/Marked')):
+        out.append(('not-marked', '/MarkInfo /Marked is not true'))
+    vp = root.get('/ViewerPreferences')
+    if not (vp and vp.get_object().get('/DisplayDocTitle')):
+        out.append(('no-title-display', '/ViewerPreferences /DisplayDocTitle is not true'))
+    if not root.get('/Outlines'):
+        out.append(('no-outline', 'no bookmarks (outline)'))
+    st = root.get('/StructTreeRoot')
+    tags = {}; figs = []
+    def walk(o, seen=set()):
+        if isinstance(o, IndirectObject):
+            if o.idnum in seen:
+                return
+            seen.add(o.idnum)
+        o = o.get_object()
+        if isinstance(o, list):
+            for x in o:
+                walk(x, seen)
+        elif hasattr(o, 'get'):
+            t = o.get('/S')
+            if t is not None:
+                tags[str(t)] = tags.get(str(t), 0) + 1
+                if str(t) == '/Figure':
+                    figs.append(str(o.get('/Alt') or ''))
+            k = o.get('/K')
+            if k is not None:
+                walk(k, seen)
+    if st is None:
+        out.append(('no-structure-tree', 'no /StructTreeRoot: the file has no accessibility tags'))
+    else:
+        walk(st)
+        for need in ('/H1', '/H2', '/P', '/L', '/LI', '/Table', '/TH'):
+            if not tags.get(need):
+                out.append(('missing-tag', f'no {need} element in the structure tree'))
+    src = open(SRC, encoding='utf8').read() if os.path.exists(SRC) else ''
+    want = len(re.findall(r'^!\[', src, re.M))
+    if len(figs) != want:
+        out.append(('figure-count', f'{len(figs)} Figure elements in the tags, {want} images in TUTORIAL.md'))
+    for i, a in enumerate(figs, 1):
+        if len(a.strip()) < 40:
+            out.append(('figure-alt', f'figure {i} has alt text {a!r} (too short to describe a screenshot)'))
+        for m in BAD.finditer(a):
+            out.append(('figure-alt-wording', f'figure {i}: {m.group(0)!r}'))
+    # every image drawn on a page (XObject /Image) is a tagged figure
+    imgs = 0
+    for p in r.pages:
+        res = p.get('/Resources'); xo = res.get_object().get('/XObject') if res else None
+        if xo:
+            for k, v in xo.get_object().items():
+                if v.get_object().get('/Subtype') == '/Image':
+                    imgs += 1
+    if imgs < want:
+        out.append(('images', f'{imgs} image objects on the pages, {want} images in TUTORIAL.md'))
+    meta.update({'lang': lang, 'tags': tags, 'figures': len(figs), 'image_objects': imgs})
+    return out, meta
 
 
 def audit_source():
