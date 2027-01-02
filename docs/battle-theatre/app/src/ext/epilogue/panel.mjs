@@ -46,11 +46,13 @@ export function actorsBlock(S, tm) {
 // the dress of a class: the garments the scene names, and (phase C) the items of the person's own kit manifest, each with its tier, the number of persons who wear it in this crowd, what the figure shows of it, and its register entry.
 // `dress` is data/epilogue-dress.json (baked from the kit manifests); absent in the tests that do not load it.
 const itemLine = (it, tm) => `<li data-epi-dress-item="${esc(it.id)}"><b>${esc(it.label)}</b> ${it.item_tier ? tm(it.item_tier) : ''} <span class="mini">${num(it.persons)} persons in the largest crowd; ${esc(it.drawn)}${it.stand_in ? ' [stand-in form: ' + esc(it.stand_in) + ']' : ''}; ${esc(it.from_kit)}${it.evidence && it.evidence.length ? '; kit evidence ' + esc(it.evidence.join(', ')) : ''} ${regLink(it.gap)}${it.marker ? ' <i>' + esc(it.marker) + '</i>' : ''}</span></li>`;
+// what the figure shows that no garment of the kit says (phase D of R22): procedural parts, drawn the same way for everyone; none of it is documented and none claims a likeness of anyone
+export const LOOK = '<p class="mini" data-epi-look>The figure\'s hair, hands, face (eyes, brows, a nose, a mouth, and for some men a moustache or beard), the head bandage of some of the wounded and the ground shadow of every person are procedural parts, drawn the same way for everyone from the person\'s own deterministic variation (hair and skin shades are a spread of natural shades, no statement about any person; no face is a likeness, Lincoln\'s included). A wounded man with a bandage is drawn without his hat. The hand is a mitten-shaped block (no fingers), coloured as the glove of the person\'s dress row or as skin. RECONSTRUCTED, not documented (register EG-1001).</p>';
 export function dressTable(S, tm, dress) {
   return `<div data-epi-dress>${S.dress_classes.map(d => {
     const u = dress && dress.units && dress.units[d.kit_unit], kit = u ? (u.drawn ? `<details class="epi-kit" data-epi-kit="${esc(d.kit_unit)}"><summary class="mini">kit unit ${esc(d.kit_unit)}: ${num(u.figures)} persons at the largest figure, each with the dress of the manifest of that person; ${u.items.length} items</summary><ul class="mini">${u.items.map(it => itemLine(it, tm)).join('')}</ul></details>` : `<p class="mini" data-epi-kit="${esc(d.kit_unit)}">kit unit ${esc(d.kit_unit)}: ${esc(u.note)}</p>`) : '';
     return card('data-epi-dress-row', `<b>${esc(d.label)}</b>`, tm(d.tier), `${esc(d.garments.join('; '))}. ${esc(d.marker || d.note)} ${d.tier === 'documented' ? evList(S, d.sources) : regLink(d.gap)}${kit}`);
-  }).join('')}${dress ? `<p class="mini" data-epi-dress-note>${esc(dress.marker)}. ${num(dress.rows)} distinct appearances; every figure is the dress of one person (seed ${dress.seed}, ${esc(dress.date)}); table ${esc(dress.digest)}.</p>` : ''}</div>`;
+  }).join('')}${LOOK}${dress ? `<p class="mini" data-epi-dress-note>${esc(dress.marker)}. ${num(dress.rows)} distinct appearances; every figure is the dress of one person (seed ${dress.seed}, ${esc(dress.date)}); table ${esc(dress.digest)}.</p>` : ''}</div>`;
 }
 
 export function gapsBlock(S) {
@@ -86,7 +88,7 @@ export function panelHTML(v) {
   <h3>The states S-080 to S-088</h3>${groundTable(S, tm)}
   <h3>The swirl</h3>${jumpCaptions(S, tm)}
   ${gapsBlock(S)}
-  <p class="mini">Sound: ${esc(S.sound.intelligibility)}. The crowd receives shadows; it does not cast them (a shadow pass over tens of thousands of figures is not drawn).</p></div>`;
+  <p class="mini">Sound: ${esc(S.sound.intelligibility)}. The crowd receives the cascaded shadows; it does not cast them into the shadow maps (a map pass over tens of thousands of figures is not drawn). Every person has a soft ground shadow instead, laid away from the sun and as long as the person over the tangent of the sun's height: a baked blob shadow, a procedural stand-in (RECONSTRUCTED, not documented), which does not fall on the bodies of others.</p></div>`;
 }
 
 // the note that stays on the picture while the scene is in view: short; the rest is in the panel

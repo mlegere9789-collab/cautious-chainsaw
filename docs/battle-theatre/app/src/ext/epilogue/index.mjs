@@ -18,7 +18,7 @@ export async function init(ctx) {
   const th = ctx.theatre, res = await fetch(ctx.urls.data + 'epilogue-scene.json');
   if (!res.ok) throw new Error(`the epilogue scene data could not be read (HTTP ${res.status})`);
   const scene = await res.json(); if (th.dead) return;
-  const dres = await fetch(ctx.urls.data + 'epilogue-dress.json');             // the dress of every person, baked from the kit manifests (written by the build script of the dress table)
+  const dres = await fetch(ctx.urls.data + 'epilogue-dress.json');             // the dress of every person, baked from the kit manifests
   if (!dres.ok) throw new Error(`the epilogue dress data could not be read (HTTP ${dres.status})`);
   const dress = new EpilogueDress(await dres.json()); if (th.dead) return;
   const problems = validateScene(scene);
