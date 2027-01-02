@@ -10,7 +10,7 @@
   "strength_by_as_of": "by_as_of: each as_of of the lines of one kind with its own low, high and number of lines (undated lines under \"undated\"); spans_dates is true when there is more than one"
  },
  "inputs": {
-  "groups_json_sha256_16": "ca989081750e06d3",
+  "groups_json_sha256_16": "e3cc377efbb5ae00",
   "evidence_files": {
    "us-1c": "88e68fcbb3e09037",
    "us-2c-1d": "36000e34b6cf746d",
@@ -21,7 +21,7 @@
    "us-6c": "7cd687350cf4dd1f",
    "us-11c": "3614b8870a2dd6a3",
    "us-12c": "9aa6c04570f17c83",
-   "us-art-corps": "8fbee33c156d3691",
+   "us-art-corps": "aec89edc4a8620eb",
    "us-art-reserve-horse": "b9e838e28ca0b2eb",
    "us-cav": "2c7410c7168c4bf1",
    "army-hq": "fad64a773bd8ace0",
@@ -32,22 +32,22 @@
    "cs-johnson": "729eec00ef04c594",
    "cs-rodes": "d48b873cb2b625db",
    "cs-anderson": "4f7318ed68d21ad2",
-   "cs-heth": "b2f25dad922e3892",
+   "cs-heth": "54774bd2f67fc576",
    "cs-pender": "4f6d483d517f1eb2",
    "cs-art-1c": "40b2d5d2f5414903",
    "cs-art-2c": "9148bf84e6f880b2",
    "cs-art-3c": "8bad70d8ff43548e",
-   "cs-cav": "514d200564c8d44d"
+   "cs-cav": "5c70154d2bbb56bd"
   }
  },
  "totals": {
   "units": 853,
-  "evidence_lines_used": 6663,
+  "evidence_lines_used": 6670,
   "rejected_lines": 35,
   "entries": 3,
   "shared_entries": 11,
-  "verified": 191,
-  "partly": 646,
+  "verified": 192,
+  "partly": 645,
   "unverified": 16
  },
  "entries": [
@@ -284530,12 +284530,12 @@
     "roster": "verified",
     "commander": "verified",
     "guns": "inferred",
-    "strength": "gap",
+    "strength": "verified",
     "casualties": "conflict",
     "horses": "gap",
     "dress": "inferred"
    },
-   "status": "partly",
+   "status": "verified",
    "presence": {
     "engaged": "not_stated",
     "designations": [
@@ -284577,6 +284577,105 @@
      "role": "commanding the battery"
     }
    ],
+   "strength": {
+    "figures": [
+     {
+      "basis": "aggregate_present",
+      "men": "officers_and_men",
+      "low": 139,
+      "high": 139,
+      "as_of": "1863-07-01/1863-07-03",
+      "tier": "documented",
+      "evidence_ids": [
+       "us-art-corps:0373"
+      ],
+      "cite": {
+       "id": "us-art-corps:0373",
+       "source_id": "PA-GB-1914-v2",
+       "report_id": "PA2-S036",
+       "printed_page": 1049,
+       "offset": 1543506
+      },
+      "officers": 4,
+      "enlisted": 135,
+      "scope": "battery, present at Gettysburg (monument inscription)"
+     },
+     {
+      "basis": "aggregate_present",
+      "men": "officers_and_men",
+      "low": 139,
+      "high": 139,
+      "as_of": "1863-07-01/1863-07-03",
+      "tier": "inferred",
+      "evidence_ids": [
+       "us-art-corps:0374"
+      ],
+      "cite": {
+       "id": "us-art-corps:0374",
+       "source_id": "PA-GB-1914-v2",
+       "report_id": "PA2-S036",
+       "printed_page": 1158,
+       "offset": 1781568
+      },
+      "officers": 4,
+      "enlisted": 135,
+      "scope": "battery, strength at Gettysburg (the kind of count is not stated)"
+     },
+     {
+      "basis": "effective_total",
+      "men": "officers_and_men",
+      "low": 139,
+      "high": 139,
+      "as_of": "1863-07-01/1863-07-03",
+      "tier": "documented",
+      "evidence_ids": [
+       "us-art-corps:0372"
+      ],
+      "cite": {
+       "id": "us-art-corps:0372",
+       "source_id": "PA-GB-1914-v2",
+       "report_id": "PA2-S036",
+       "printed_page": 1062,
+       "offset": 1564363
+      },
+      "officers": 4,
+      "enlisted": 135,
+      "scope": "battery"
+     }
+    ],
+    "ranges": {
+     "aggregate_present|officers_and_men": {
+      "low": 139,
+      "high": 139,
+      "tier": "documented",
+      "lines": 1,
+      "basis": "aggregate present of a return; officers and men; as of 1863-07-01/1863-07-03; 1 line (PA2-S036)",
+      "by_as_of": {
+       "1863-07-01/1863-07-03": {
+        "low": 139,
+        "high": 139,
+        "lines": 1
+       }
+      },
+      "spans_dates": false
+     },
+     "effective_total|officers_and_men": {
+      "low": 139,
+      "high": 139,
+      "tier": "documented",
+      "lines": 1,
+      "basis": "effective total of a return; officers and men; as of 1863-07-01/1863-07-03; 1 line (PA2-S036)",
+      "by_as_of": {
+       "1863-07-01/1863-07-03": {
+        "low": 139,
+        "high": 139,
+        "lines": 1
+       }
+      },
+      "spans_dates": false
+     }
+    }
+   },
    "casualties": {
     "figures": [
      {
@@ -471905,7 +472004,7 @@
    "fields": {
     "roster": "verified",
     "commander": "verified",
-    "strength": "gap",
+    "strength": "inferred",
     "casualties": "verified",
     "arms": "inferred",
     "dress": "gap"
@@ -471951,6 +472050,45 @@
      "rank_printed": "Col."
     }
    ],
+   "strength": {
+    "figures": [
+     {
+      "basis": "taken_into_action",
+      "men": "not_stated",
+      "low": 350,
+      "high": 352,
+      "as_of": "1863-07-03",
+      "tier": "inferred",
+      "evidence_ids": [
+       "cs-heth:0211"
+      ],
+      "cite": {
+       "id": "cs-heth:0211",
+       "source_id": "cs-heth:0210",
+       "printed_page": 260,
+       "offset": 1953695
+      },
+      "scope": "ten companies in the charge of 3 July, besides the field officers"
+     }
+    ],
+    "ranges": {
+     "taken_into_action|not_stated": {
+      "low": 350,
+      "high": 352,
+      "tier": "inferred",
+      "lines": 1,
+      "basis": "the report says the unit went into action with N; not stated; as of 1863-07-03; 1 line",
+      "by_as_of": {
+       "1863-07-03": {
+        "low": 350,
+        "high": 352,
+        "lines": 1
+       }
+      },
+      "spans_dates": false
+     }
+    }
+   },
    "casualties": {
     "figures": [
      {
@@ -501079,6 +501217,24 @@
      {
       "basis": "estimate_in_report",
       "men": "not_stated",
+      "low": 250,
+      "high": 250,
+      "as_of": "1863-06-26/1863-06-30",
+      "tier": "inferred",
+      "evidence_ids": [
+       "cs-cav:0307"
+      ],
+      "cite": {
+       "id": "cs-cav:0307",
+       "source_id": "cs-cav:0303",
+       "printed_page": 156,
+       "offset": 336785
+      },
+      "scope": "the writer's own command"
+     },
+     {
+      "basis": "estimate_in_report",
+      "men": "not_stated",
       "low": 200,
       "high": 200,
       "as_of": "1863-07-01/1863-07-03",
@@ -501098,18 +501254,23 @@
     "ranges": {
      "estimate_in_report|not_stated": {
       "low": 200,
-      "high": 200,
+      "high": 250,
       "tier": "inferred",
-      "lines": 1,
-      "basis": "an estimate or round figure given in a report (\"about\", \"less than\"); not stated; as of 1863-07-01/1863-07-03; 1 line",
+      "lines": 2,
+      "basis": "an estimate or round figure given in a report (\"about\", \"less than\"); not stated; as of 1863-06-26/1863-06-30 to 1863-07-01/1863-07-03; 2 lines",
       "by_as_of": {
+       "1863-06-26/1863-06-30": {
+        "low": 250,
+        "high": 250,
+        "lines": 1
+       },
        "1863-07-01/1863-07-03": {
         "low": 200,
         "high": 200,
         "lines": 1
        }
       },
-      "spans_dates": false
+      "spans_dates": true
      }
     }
    },
@@ -510005,6 +510166,38 @@
     }
    ],
    "arms": {
+    "sidearm_sword": [
+     {
+      "items": [
+       {
+        "printed": "pistols",
+        "weapon_id": null,
+        "share": null,
+        "companies": "Capt. J. A. Wilson's company",
+        "note": "the pattern is not stated"
+       },
+       {
+        "printed": "sabers",
+        "weapon_id": null,
+        "share": null,
+        "companies": "Capt. J. A. Wilson's company",
+        "note": "the pattern is not stated"
+       }
+      ],
+      "basis": "regimental_history",
+      "as_of": "1863-06-22",
+      "tier": "inferred",
+      "evidence_ids": [
+       "cs-cav:0306"
+      ],
+      "cite": {
+       "id": "cs-cav:0306",
+       "source_id": "cs-cav:0302",
+       "printed_page": 409,
+       "offset": 3049593
+      }
+     }
+    ],
     "weapon": [
      {
       "items": [
@@ -510028,6 +510221,29 @@
        "report_id": "OR27-2-R565",
        "printed_page": 697,
        "offset": 2600238
+      }
+     },
+     {
+      "items": [
+       {
+        "printed": "a short Enfield rifle",
+        "weapon_id": null,
+        "share": null,
+        "companies": "Capt. J. A. Wilson's company",
+        "note": "each man of the detail of twenty or thirty men (Churchville Cavalry) at Greencastle; the pattern is not stated"
+       }
+      ],
+      "basis": "regimental_history",
+      "as_of": "1863-06-22",
+      "tier": "inferred",
+      "evidence_ids": [
+       "cs-cav:0305"
+      ],
+      "cite": {
+       "id": "cs-cav:0305",
+       "source_id": "cs-cav:0302",
+       "printed_page": 409,
+       "offset": 3049593
       }
      }
     ]

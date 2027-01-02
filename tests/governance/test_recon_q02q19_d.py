@@ -149,7 +149,7 @@ class Strengths(unittest.TestCase):
             if sv.get('status') == 'adopted' and sv.get('tier') == 'documented':
                 n += 1
                 self.assertTrue(sv['sources'], u['id'])
-        self.assertEqual(n, 97)                              # the 97 documented members of layer.unit.strength (gate Q02.2), each with a source id
+        self.assertEqual(n, 98)                              # the 98 documented members of layer.unit.strength (gate Q02.2), each with a source id; was 97: DEC-SOURCES-5 enters the Adjutant General's effective strength of Battery E (Knap's) Pennsylvania, 139, documented (us-art-corps:0372, Pennsylvania at Gettysburg II p. 1062)
         for k in ('us-5c:0215', 'cs-pickett:0001'):
             self.assertIn(k, src)
 
