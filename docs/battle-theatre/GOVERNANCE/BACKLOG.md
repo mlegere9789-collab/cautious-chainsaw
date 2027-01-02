@@ -1,15 +1,15 @@
 # Backlog (the open work; read by the hourly self-wake; update as lanes land)
 Rule: a turn does not end while this list has open items and no lane is running. Human-only items never block the rest.
+State at 2027-01-02 00:35 UTC, tip d9b58d0a: the final gate pipeline (warm -> Q06 -> Q03 -> Q23 -> Q05 -> Q04 -> Q10) runs from /home/user/runs/run-final.sh on /home/user/wt-gates3 (idempotent: relaunch it if `pgrep -f run-final.sh` is empty and /home/user/runs/gates/final-pipeline.log lacks ALL DONE; chunks of Q05/Q04 run in parallel through /home/user/runs/chunk_only.py). Any change under app/src or kit data invalidates the warm (~2.5 h) and the long gates (Q05 ~4 h, Q04 ~6 h in parallel): batch such changes.
 
 ## Open, doable by lanes
-1. Q20 (35 FAIL), read again 2027-01-01 (DEC-RECON-Q20-4): US.CAV.3WV: tried 2027-01-01 (DEC-RECON-Q20-5), blocked: removing it from both KEEP_STRAY sets also breaks six gap lines (us-cav:0214, 0216 to 0220) that only the gap-search `apply` stage may re-stamp, and its plan and dispositions files (tmp/) are not held; after that, `kit_verified.py build` and the chain; the 16 horse batteries need invented arms or mounted-crew product work (no held text gives carbines/sabres); the 35th Virginia needs a two-visit arrival model (26 June raid documented by Early R470 p. 465 and Ewell R467 p. 443; left 27 June, sent back 30 June); Q20.6 is a constant in the gate dump (`q20_layer.mjs` line 55): a gate-side correction, not product work.
-2. Q14 (7 FAIL) and Q01 (126 FAIL), Q02 (154, DEC-RECON-Q02Q19-4), Q19 (113): every source or reconstruction route that is legitimate; the 70 lowered batteries could be lifted by a hand check of the listed OR27 lines.
-3. Q05.5: search the held sources for a DOCUMENTED range of movement of limbers, caissons, wagons and gun pieces (not the horse gallop); if found, stage the patch with the source; if not, record the failed lookup. Never lower the bound without a source.
-4. Q03.4 ground audit (`GOVERNANCE/ground_audit/audit.json` does not exist): what can be built legitimately from held data (classification of the terrain and aerial layers, record of modern features), through the sanctioned acquisition route only for anything new.
-5. Gate-side corrections (each judged a non-loosening correction): Q03.6 skip `never_on_field` rows; Q04 restriction check: leave the grid-dependent `samples` out of the comparison. Try once each; record the classifier's answer. (Editing Q04's .mjs changes the scan: the chunk 0 of Q04 must be re-run afterwards.)
-6. Q03.1 5th Michigan: the shell re-dress by scene day (crowd/data.mjs, figures3d/index.mjs) is a large keyed change; plan it with the gate premise.
-7. Cinematic polish that needs no GPU; tutorial PDF at release; site regression vs published build (deploy 6abd6d62); FINAL-ACCEPTANCE (8 clean passes) when the verdicts allow.
-8. After any keyed change (app/src, kit data): the downstream chain, then warm (~3 h), Q06/Q03/Q23, and the resumable Q05/Q04 (chunks in parallel; Q05 ~8 h, Q04 ~10 h).
+1. Q20 (35 FAIL): US.CAV.3WV needs the us-cav gap-search re-apply (DEC-RECON-Q20-5); 16 horse batteries (no held text gives cannoneers' arms; Q20.4 mounting conflicts with crews drawn from the same strength); 35th Virginia two-visit arrival model; G-ANIM-07 (gate writes a constant: gate-side).
+2. Q01 (126), Q02 (155), Q19 (113), Q14 (7): see DEC-RECON-Q02Q19-4 for the groups no legitimate route reduces (source conflicts carried as scenarios; gate loaders that cannot read `procedural`/`weak_source`).
+3. Q05.5: four vehicle classes have no documented range except Gibbon p. 393 (march convoy); staged patches in round16/staging/q055-*; no loosening applied.
+4. Q03.1 5th Michigan dress: shell re-dress by scene day (crowd/data.mjs, figures3d/index.mjs) is large and keyed; the gate judges the kit data.
+5. Acceptance: browser lane (hygiene, input matrix, soak, visual QA) and 8 consecutive clean passes; Safari/Firefox/devices/real GPU are human-only.
+6. Cinema: near-field tree crowns, smoke banks (G3), muzzle flash need a real-GPU look; the film lens fix is in (DEC-CIN17-1).
+7. Regenerate the claim ledger on a machine with the complete tmp/library (`python3 -I tools/bt/build_claim_ledger.py --force`; do NOT run it here: it degrades the ledger) and restore the recorded hash of dickert-1899-gutenberg-13124.txt.
 
 ## Human-only (report once, never block)
-Real-GPU run; human ear for audio; licensed scans (Busey & Martin, Freeman vol. 3); publishing the zips.
+Real-GPU run; human ear for audio; licensed scans (Busey & Martin, Freeman vol. 3); publishing the zips; Safari/Firefox/real devices.
