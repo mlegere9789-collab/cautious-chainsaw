@@ -11,6 +11,8 @@ import { speedOfSound } from '../src/audio3d/physics.mjs';
 
 const ROOT = path.resolve(BT, '../..'), SCENE = JSON.parse(fs.readFileSync(path.join(BT, 'app/data/epilogue-scene.json'), 'utf8'));
 const LEDGER = JSON.parse(fs.readFileSync(path.join(BT, 'GOVERNANCE/horde/r22-2027-01-02/evidence.json'), 'utf8'));
+const READS = JSON.parse(fs.readFileSync(path.join(BT, 'GOVERNANCE/horde/r22-2027-01-02/page-image-reads.json'), 'utf8')), PAGE_READS = new Set(READS.reads.map(r => r.id));
+const FULLY_READ = new Set(['EV-09', 'EV-10', 'EV-11', 'EV-13', 'EV-14', 'EV-16', 'EV-21', 'EV-28', 'EV-29', 'EV-34']); // every quotation read on the page image; EV-30 and EV-32 were read in part
 const clone = o => JSON.parse(JSON.stringify(o)), tm = t => `<span class="pill" data-tier="${t}">${t}</span>`;
 const FRAME = { x: 1000, z: -2000, yaw: 0.7 };
 
@@ -21,7 +23,7 @@ test('the data file is what the builder writes now, and every quotation and prin
 test('every evidence item of the scene is the ledger item, verbatim: id, source, quotes, printed page', () => {
   const L = new Map(LEDGER.evidence.map(e => [e.id, e]));
   assert.equal(SCENE.evidence.length, LEDGER.evidence.length);
-  for (const e of SCENE.evidence) { const l = L.get(e.id); assert.ok(l, e.id); assert.equal(e.source, l.source); assert.deepEqual(e.quotes, l.quotes); assert.equal(e.printed_page, l.printed_page); assert.equal(e.image_checked, false, e.id + ': no page image was read'); }
+  for (const e of SCENE.evidence) { const l = L.get(e.id); assert.ok(l, e.id); assert.equal(e.source, l.source); assert.deepEqual(e.quotes, l.quotes); assert.equal(e.printed_page, l.printed_page); assert.equal(e.image_checked, FULLY_READ.has(e.id), e.id + ': image_checked is true exactly where every quotation was read on the page (DEC-R22-EPILOGUE-PAGEREAD-1)'); for (const r of e.page_image_reads) assert.ok(PAGE_READS.has(r), e.id + ': unknown read ' + r); }
   assert.equal(SCENE.failed_lookups.length, 13);
 });
 test('no option of any set is a default; every set has a display start that can be drawn; leads are never documented', () => {
@@ -203,7 +205,10 @@ test('the counts of the named groups are the numbers in the quotations of the le
   assert.match(Q('EV-09'), /one hundred and twenty/); assert.equal(by['G-CAV-20PA'].count.min, 120);
   assert.match(Q('EV-10'), /two hundred and fifty men/); assert.equal(by['G-ODD-GBG'].count.min, 250);
   assert.match(Q('EV-09'), /one\s*\]?\s*hundred stroag/); assert.equal(by['G-ODD-HANOVER'].count.min, 100);
-  for (const id of ['G-CAV-20PA', 'G-ODD-GBG', 'G-ODD-HANOVER', 'G-5NYHA']) assert.equal(by[id].image_check_owed, true, id + ': an OCR figure is carried as owed a page-image read');
+  for (const id of ['G-CAV-20PA', 'G-ODD-GBG', 'G-ODD-HANOVER', 'G-5NYHA']) { assert.equal(by[id].image_check_owed, false, id + ': the figure was read on the page image'); assert.match(by[id].marker, /page image read, PR-\d\d/, id); assert.doesNotMatch(by[id].marker, /page-image read owed/, id); }
+  const rd = Object.fromEntries(READS.reads.map(r => [r.id, r])); assert.deepEqual(rd['PR-01'].numbers, ['120']); assert.deepEqual(rd['PR-04'].numbers, ['250', '100']); assert.equal(rd['PR-04'].verdict, 'confirmed'); assert.deepEqual(rd['PR-06'].numbers, ['20,000', '40,000']);
+  // the corrected reading of the hymn's author: the page prints B. B., so the C. B. option is carried as withdrawn by the read and is no longer documented
+  const hy = SCENE.scenarios.hymn.options.find(o => o.id === 'hymn-cb'); assert.notEqual(hy.tier, 'documented'); assert.match(hy.note, /WITHDRAWN BY THE PAGE READ/); assert.match(rd['PR-10'].printed_reading, /B\. B\. French/);
   for (const g of SCENE.crowd.named) if (g.count == null) assert.ok(g.gap, g.id);
 });
 test('the crowd groups stay inside their documented places: the wounded and the cavalry on the left of the stand, the Odd Fellows in front (EV-06)', () => {

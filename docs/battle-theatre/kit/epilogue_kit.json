@@ -9,7 +9,7 @@
    "evidence": 21,
    "sources": 5
   },
-  "rule": "no item is documented: a held advertisement shows a class on sale on a date (inferred, OCR, page image not read); that a person wore it is in no held source (F-12); an item without a source is plausible-procedural, RECONSTRUCTED, not documented, with a window equal to the two scene days",
+  "rule": "no item is documented: a held advertisement shows a class on sale on a date (inferred; the page image was read on 2027-01-02 and several advertisements are standing ones that carry their own older insertion date); that a person wore it is in no held source (F-12); an item without a source is plausible-procedural, RECONSTRUCTED, not documented, with a window equal to the two scene days",
   "presence_status": "present_at_dedication_1863_11",
   "scene_days": [
    "1863-11-18",
@@ -73,137 +73,311 @@
    "source": "EPK-COMP-1863-11-16",
    "quote": "FROCK COAT3 AND BUSINESS COATS",
    "printed_page": null,
-   "page_status": "page not marked in the text layer of the issue (a four-page newspaper, OCR of the scan); page-image read owed (EG-0998)",
+   "page_status": "page image read (DEC-R22-EPILOGUE-PAGEREAD-1): PR-20: leaf 3 of 4 of the archive.org scan gettysburg-compiler-1863-11-16, ocr_corrected, box [3600, 540, 4260, 860] of the 300 dpi render, crop PR-20.png",
    "ocr_quality": "noisy",
-   "shows": "an advertisement of a clothing store: frock coats and business coats on sale in Gettysburg on 16 November 1863 (the digit 3 is the text layer's)"
+   "shows": "an advertisement of a clothing store (Picking's Clothing Store, Baltimore Street): frock coats and business coats on sale in Gettysburg on 16 November 1863 (the page prints COATS: the 3 is the text layer's misreading of S)",
+   "page_locator": "leaf 3 of 4 (no printed page number)",
+   "page_image_read": {
+    "reads": [
+     "PR-20"
+    ],
+    "verdicts": [
+     "ocr_corrected"
+    ],
+    "printed_reading": "OVERCOATS AND DRESS COATS  FROCK COATS AND BUSINESS COATS"
+   }
   },
   "EPK-02": {
    "source": "EPK-COMP-1863-11-16",
    "quote": "OVERCOATS AND",
    "printed_page": null,
-   "page_status": "page not marked in the text layer of the issue (a four-page newspaper, OCR of the scan); page-image read owed (EG-0998)",
+   "page_status": "page image read (DEC-R22-EPILOGUE-PAGEREAD-1): PR-20: leaf 3 of 4 of the archive.org scan gettysburg-compiler-1863-11-16, ocr_corrected, box [3600, 540, 4260, 860] of the 300 dpi render, crop PR-20.png",
    "ocr_quality": "noisy",
-   "shows": "the same advertisement: overcoats on sale on 16 November 1863"
+   "shows": "the same advertisement: overcoats on sale on 16 November 1863",
+   "page_locator": "leaf 3 of 4 (no printed page number)",
+   "page_image_read": {
+    "reads": [
+     "PR-20"
+    ],
+    "verdicts": [
+     "ocr_corrected"
+    ],
+    "printed_reading": "OVERCOATS AND DRESS COATS  FROCK COATS AND BUSINESS COATS"
+   }
   },
   "EPK-03": {
    "source": "EPK-COMP-1863-11-16",
    "quote": "Pants, Pantaloons, Vests.",
    "printed_page": null,
-   "page_status": "page not marked in the text layer of the issue (a four-page newspaper, OCR of the scan); page-image read owed (EG-0998)",
+   "page_status": "page image read (DEC-R22-EPILOGUE-PAGEREAD-1): PR-21: leaf 3 of 4 of the archive.org scan gettysburg-compiler-1863-11-16, confirmed, box [2970, 5820, 3620, 6170] of the 300 dpi render, crop PR-21.png",
    "ocr_quality": "noisy",
-   "shows": "a dry-goods advertisement: pants and pantaloons on sale on 16 November 1863"
+   "shows": "a dry-goods advertisement: pants and pantaloons on sale on 16 November 1863 (page read: the advertisement is George Arnold's, it lists over coats, dress coats, business coats, military blouses and pants, pantaloons and vests, and is dated Sept. 28, 1863 on the page: a standing advertisement)",
+   "page_locator": "leaf 3 of 4 (no printed page number)",
+   "page_image_read": {
+    "reads": [
+     "PR-21"
+    ],
+    "verdicts": [
+     "confirmed"
+    ],
+    "printed_reading": "Military Blouses and Pants, Pantaloons, Vests,  ...  Sept. 28, 1863."
+   }
   },
   "EPK-04": {
    "source": "EPK-SENT-1863-11-17",
    "quote": "Hats, Caps, Boots and Shoes.",
    "printed_page": null,
-   "page_status": "page not marked in the text layer of the issue (a four-page newspaper, OCR of the scan); page-image read owed (EG-0998)",
+   "page_status": "page image read (DEC-R22-EPILOGUE-PAGEREAD-1): PR-23: leaf 4 of 4 of the archive.org scan adams-sentinel-1863-11-17, ocr_corrected, box [140, 3660, 960, 4060] of the 300 dpi render, crop PR-23.png; PR-34: leaf 4 of 4 of the archive.org scan gettysburg-compiler-1863-11-16, confirmed, box [2950, 5230, 3620, 5960] of the 300 dpi render, crop PR-34.png",
    "ocr_quality": "noisy",
-   "shows": "a shop advertisement: hats, caps, boots and shoes on sale on 17 November 1863 (the advertisement also speaks of spring and summer hats: it may be a standing one)"
+   "shows": "a shop advertisement: hats, caps, boots and shoes on sale on 17 November 1863 (page read: the advertisement of John Culp and Alex. Cobean, Big Boot, Chambersburg street; it speaks of spring and summer hats, is dated June 10 in the Sentinel and June 9, 1862 in the Compiler: a STANDING advertisement, not a sign of the stock of November 1863)",
+   "page_locator": "leaf 4 of 4 (no printed page number); leaf 4 of 4 (no printed page number)",
+   "page_image_read": {
+    "reads": [
+     "PR-23",
+     "PR-34"
+    ],
+    "verdicts": [
+     "confirmed",
+     "ocr_corrected"
+    ],
+    "printed_reading": "Hats, Caps, Boots and Shoes.  We have every style of Spring and Summer Hats ... Boy's and Men's Hats and Caps of every description ... JOHN CULP, ALEX. COBEAN, June 10.  tf. | Fresh Reinforcements. STRENGTHENING OUR POSITION. ... HATS, CAPS, BOOTS AND SHOES. We have every style of Spring and Summer Hats ... Boy's and Men's Hats and Caps of every description ... JOHN CULP, ALEX. COBEAN. June 9, 1862."
+   }
   },
   "EPK-05": {
    "source": "EPK-SENT-1863-11-17",
    "quote": "Balmoral Boots, Gaiters",
    "printed_page": null,
-   "page_status": "page not marked in the text layer of the issue (a four-page newspaper, OCR of the scan); page-image read owed (EG-0998)",
+   "page_status": "page image read (DEC-R22-EPILOGUE-PAGEREAD-1): PR-24: leaf 4 of 4 of the archive.org scan adams-sentinel-1863-11-17, confirmed, box [100, 5200, 960, 5730] of the 300 dpi render, crop PR-24.png",
    "ocr_quality": "noisy",
-   "shows": "a shop advertisement (the text layer reads the preceding word as Moroeco: Morocco): ladies' Balmoral boots and gaiters on sale on 17 November 1863"
+   "shows": "a shop advertisement (the page prints Morocco where the text layer reads Moroeco): ladies' Morocco Balmoral boots and gaiters on sale on 17 November 1863 (page read: the advertisement is R. F. McIlheny's and is dated April 14: a standing advertisement)",
+   "page_locator": "leaf 4 of 4 (no printed page number)",
+   "page_image_read": {
+    "reads": [
+     "PR-24"
+    ],
+    "verdicts": [
+     "confirmed"
+    ],
+    "printed_reading": "Men's Balmorals ... Ladies' Morocco Balmoral Boots, Gaiters, fine kid Slippers ...  April 14.  R. F. McILHENY."
+   }
   },
   "EPK-06": {
    "source": "EPK-SENT-1863-11-17",
    "quote": "Kid Gloves. Thread Gloves, Comforters",
    "printed_page": null,
-   "page_status": "page not marked in the text layer of the issue (a four-page newspaper, OCR of the scan); page-image read owed (EG-0998)",
+   "page_status": "page image read (DEC-R22-EPILOGUE-PAGEREAD-1): PR-25: leaf 4 of 4 of the archive.org scan adams-sentinel-1863-11-17, ocr_corrected, box [2450, 2740, 3300, 2940] of the 300 dpi render, crop PR-25.png",
    "ocr_quality": "noisy",
-   "shows": "an advertisement: kid and thread gloves and comforters on sale on 17 November 1863"
+   "shows": "an advertisement (a clothing store whose refrain is \"Go to Picking\"): kid and thread gloves and comforters on sale on 17 November 1863 (page read: the stock list also has buckskin and cassimere gloves, shirts and suspenders)",
+   "page_locator": "leaf 4 of 4 (no printed page number)",
+   "page_image_read": {
+    "reads": [
+     "PR-25"
+    ],
+    "verdicts": [
+     "ocr_corrected"
+    ],
+    "printed_reading": "Kid Gloves, Thread Gloves, Comforters,"
+   }
   },
   "EPK-07": {
    "source": "EPK-SENT-1863-11-17",
    "quote": "Also, Shawls. Cloaking Clo'hs. Globes and Hosiery, Bonnets",
    "printed_page": null,
-   "page_status": "page not marked in the text layer of the issue (a four-page newspaper, OCR of the scan); page-image read owed (EG-0998)",
+   "page_status": "page image read (DEC-R22-EPILOGUE-PAGEREAD-1): PR-26: leaf 4 of 4 of the archive.org scan adams-sentinel-1863-11-17, ocr_corrected, box [1700, 1760, 2460, 2040] of the 300 dpi render, crop PR-26.png",
    "ocr_quality": "noisy",
-   "shows": "a dry-goods advertisement (the text layer reads Clo'hs for Cloths and Globes for Gloves): shawls and bonnets on sale on 17 November 1863"
+   "shows": "a dry-goods advertisement (page read: the text layer's Globes is Gloves, its Clo'hs is Cloths, the letters of the last being damaged in the print): shawls and bonnets on sale on 17 November 1863",
+   "page_locator": "leaf 4 of 4 (no printed page number)",
+   "page_image_read": {
+    "reads": [
+     "PR-26"
+    ],
+    "verdicts": [
+     "ocr_corrected"
+    ],
+    "printed_reading": "Also, Shawls, Cloaking Clo'lis [Cloths], Gloves and Hosiery, Bonnets"
+   }
   },
   "EPK-08": {
    "source": "EPK-SENT-1863-11-17",
    "quote": "fine Cloaks and furs",
    "printed_page": null,
-   "page_status": "page not marked in the text layer of the issue (a four-page newspaper, OCR of the scan); page-image read owed (EG-0998)",
+   "page_status": "page image read (DEC-R22-EPILOGUE-PAGEREAD-1): PR-27: leaf 4 of 4 of the archive.org scan adams-sentinel-1863-11-17, confirmed, box [180, 1450, 960, 1780] of the 300 dpi render, crop PR-27.png",
    "ocr_quality": "noisy",
-   "shows": "a Philadelphia house's advertisement in the Gettysburg paper: cloaks and furs on sale on 17 November 1863"
+   "shows": "a Philadelphia house's advertisement in the Gettysburg paper: cloaks and furs on sale on 17 November 1863",
+   "page_locator": "leaf 4 of 4 (no printed page number)",
+   "page_image_read": {
+    "reads": [
+     "PR-27"
+    ],
+    "verdicts": [
+     "confirmed"
+    ],
+    "printed_reading": "fine Cloaks and Furs"
+   }
   },
   "EPK-09": {
    "source": "EPK-COMP-1863-11-16",
    "quote": "LADIES' DRESS GOODS",
    "printed_page": null,
-   "page_status": "page not marked in the text layer of the issue (a four-page newspaper, OCR of the scan); page-image read owed (EG-0998)",
+   "page_status": "page image read (DEC-R22-EPILOGUE-PAGEREAD-1): PR-22: leaf 4 of 4 of the archive.org scan gettysburg-compiler-1863-11-16, ocr_corrected, box [2320, 5200, 2960, 5540] of the 300 dpi render, crop PR-22.png",
    "ocr_quality": "noisy",
-   "shows": "a dry-goods advertisement: cloth for ladies' dresses on sale on 16 November 1863 (the cloth, not the made dress)"
+   "shows": "a dry-goods advertisement: cloth for ladies' dresses on sale on 16 November 1863 (the cloth, not the made dress; page read: A. Scott & Son's Spring Goods advertisement, dated May 18, 1863 on the page: a standing advertisement)",
+   "page_locator": "leaf 4 of 4 (no printed page number)",
+   "page_image_read": {
+    "reads": [
+     "PR-22"
+    ],
+    "verdicts": [
+     "ocr_corrected"
+    ],
+    "printed_reading": "LADIES' DRESS GOODS,  Shawls, Cloaking Cloths, etc., etc. For Men's and Boys' wear we have Cloths, Cassimeres ...  May 18, 1863."
+   }
   },
   "EPK-10": {
    "source": "EPK-SENT-1863-11-17",
    "quote": "though hoop? are plenty there",
    "printed_page": null,
-   "page_status": "page not marked in the text layer of the issue (a four-page newspaper, OCR of the scan); page-image read owed (EG-0998)",
+   "page_status": "page image read (DEC-R22-EPILOGUE-PAGEREAD-1): PR-28: leaf 1 of 4 of the archive.org scan adams-sentinel-1863-11-17, ocr_corrected, box [3800, 4790, 4560, 5060] of the 300 dpi render, crop PR-28.png",
    "ocr_quality": "noisy",
-   "shows": "a newspaper paragraph about the ladies of Memphis: hoops (hooped skirts) were in fashion in the United States in November 1863; it does not speak of Gettysburg"
+   "shows": "a newspaper paragraph, Yankee-tism of Petticoat, about the ladies of Memphis (page read): hoops are \"plenty there\" but the ladies have agreed among themselves not to wear them, as a sign of Union feeling; it shows hooped skirts as a known fashion that can be bought, it does not show them worn, and it does not speak of Gettysburg",
+   "page_locator": "leaf 1 of 4 (no printed page number)",
+   "page_image_read": {
+    "reads": [
+     "PR-28"
+    ],
+    "verdicts": [
+     "ocr_corrected"
+    ],
+    "printed_reading": "though hoops are plenty there, the ladies have agreed among themselves not to wear them"
+   }
   },
   "EPK-11": {
    "source": "EPK-SENT-1863-11-17",
    "quote": "Boy's and Men's Usits and Caps ol every description",
    "printed_page": null,
-   "page_status": "page not marked in the text layer of the issue (a four-page newspaper, OCR of the scan); page-image read owed (EG-0998)",
+   "page_status": "page image read (DEC-R22-EPILOGUE-PAGEREAD-1): PR-23: leaf 4 of 4 of the archive.org scan adams-sentinel-1863-11-17, ocr_corrected, box [140, 3660, 960, 4060] of the 300 dpi render, crop PR-23.png; PR-34: leaf 4 of 4 of the archive.org scan gettysburg-compiler-1863-11-16, confirmed, box [2950, 5230, 3620, 5960] of the 300 dpi render, crop PR-34.png",
    "ocr_quality": "noisy",
-   "shows": "a shop advertisement (the text layer reads Usits for Hats): boys' and men's hats and caps on sale on 17 November 1863"
+   "shows": "a shop advertisement (page read: the text layer's Usits is Hats and its ol is of; the same standing Culp and Cobean advertisement as EPK-04): boys' and men's hats and caps on sale on 17 November 1863",
+   "page_locator": "leaf 4 of 4 (no printed page number); leaf 4 of 4 (no printed page number)",
+   "page_image_read": {
+    "reads": [
+     "PR-23",
+     "PR-34"
+    ],
+    "verdicts": [
+     "confirmed",
+     "ocr_corrected"
+    ],
+    "printed_reading": "Hats, Caps, Boots and Shoes.  We have every style of Spring and Summer Hats ... Boy's and Men's Hats and Caps of every description ... JOHN CULP, ALEX. COBEAN, June 10.  tf. | Fresh Reinforcements. STRENGTHENING OUR POSITION. ... HATS, CAPS, BOOTS AND SHOES. We have every style of Spring and Summer Hats ... Boy's and Men's Hats and Caps of every description ... JOHN CULP, ALEX. COBEAN. June 9, 1862."
+   }
   },
   "EPK-12": {
    "source": "EPK-COMP-1863-11-16",
    "quote": "For Men’s and Boys’ w ear",
    "printed_page": null,
-   "page_status": "page not marked in the text layer of the issue (a four-page newspaper, OCR of the scan); page-image read owed (EG-0998)",
+   "page_status": "page image read (DEC-R22-EPILOGUE-PAGEREAD-1): PR-22: leaf 4 of 4 of the archive.org scan gettysburg-compiler-1863-11-16, ocr_corrected, box [2320, 5200, 2960, 5540] of the 300 dpi render, crop PR-22.png",
    "ocr_quality": "noisy",
-   "shows": "a dry-goods advertisement: cloth for men's and boys' wear on sale on 16 November 1863"
+   "shows": "a dry-goods advertisement: cloth for men's and boys' wear on sale on 16 November 1863 (page read: the same Scott & Son advertisement as EPK-09, dated May 18, 1863)",
+   "page_locator": "leaf 4 of 4 (no printed page number)",
+   "page_image_read": {
+    "reads": [
+     "PR-22"
+    ],
+    "verdicts": [
+     "ocr_corrected"
+    ],
+    "printed_reading": "LADIES' DRESS GOODS,  Shawls, Cloaking Cloths, etc., etc. For Men's and Boys' wear we have Cloths, Cassimeres ...  May 18, 1863."
+   }
   },
   "EPK-13": {
    "source": "EPK-SENT-1863-11-17",
    "quote": "preferable,) black hat, a ;'d white gloves.",
    "printed_page": null,
-   "page_status": "page not marked in the text layer of the issue (a four-page newspaper, OCR of the scan); page-image read owed (EG-0998)",
+   "page_status": "page image read (DEC-R22-EPILOGUE-PAGEREAD-1): PR-29: leaf 2 of 4 of the archive.org scan adams-sentinel-1863-11-17, ocr_corrected, box [1740, 5810, 2480, 5960] of the 300 dpi render, crop PR-29.png",
    "ocr_quality": "noisy",
-   "shows": "the Chief Marshal's circular of 10 November, printed on 17 November: the prescribed dress of the State marshals (a plain black suit, a frock coat preferable, a black hat and white gloves; the text layer garbles the words between)"
+   "shows": "the Chief Marshal's circular of 10 November, printed on 17 November: the prescribed dress of the State marshals (a plain black suit, a frock coat preferable, a black hat and white gloves; the text layer garbles the words between)",
+   "page_locator": "leaf 2 of 4 (no printed page number)",
+   "page_image_read": {
+    "reads": [
+     "PR-29"
+    ],
+    "verdicts": [
+     "ocr_corrected"
+    ],
+    "printed_reading": "(frock coat being preferable,) black hat, and white gloves."
+   }
   },
   "EPK-14": {
    "source": "EPK-SENT-1863-11-17",
    "quote": "five inches wide",
    "printed_page": null,
-   "page_status": "page not marked in the text layer of the issue (a four-page newspaper, OCR of the scan); page-image read owed (EG-0998)",
+   "page_status": "page image read (DEC-R22-EPILOGUE-PAGEREAD-1): PR-30: leaf 2 of 4 of the archive.org scan adams-sentinel-1863-11-17, ocr_corrected, box [1740, 5950, 2480, 6150] of the 300 dpi render, crop PR-30.png",
    "ocr_quality": "noisy",
-   "shows": "the same circular: the white satin scarf, five inches wide, worn over the right shoulder (the words white satin sc are garbled in the text layer)"
+   "shows": "the same circular: the white satin scarf, five inches wide, worn over the right shoulder (the words white satin sc are garbled in the text layer)",
+   "page_locator": "leaf 2 of 4 (no printed page number)",
+   "page_image_read": {
+    "reads": [
+     "PR-30"
+    ],
+    "verdicts": [
+     "ocr_corrected"
+    ],
+    "printed_reading": "A white satin scarf, five inches wide, to be worn over the right shoulder"
+   }
   },
   "EPK-15": {
    "source": "EPK-SENT-1863-11-17",
    "quote": "upon the left breast a national rosette of",
    "printed_page": null,
-   "page_status": "page not marked in the text layer of the issue (a four-page newspaper, OCR of the scan); page-image read owed (EG-0998)",
+   "page_status": "page image read (DEC-R22-EPILOGUE-PAGEREAD-1): PR-31: leaf 2 of 4 of the archive.org scan adams-sentinel-1863-11-17, confirmed, box [1740, 6440, 2480, 6600] of the 300 dpi render, crop PR-31.png",
    "ocr_quality": "noisy",
-   "shows": "the same circular: each State marshal wears a national rosette of red, white and blue ribbon on the left breast"
+   "shows": "the same circular: each State marshal wears a national rosette of red, white and blue ribbon on the left breast",
+   "page_locator": "leaf 2 of 4 (no printed page number)",
+   "page_image_read": {
+    "reads": [
+     "PR-31"
+    ],
+    "verdicts": [
+     "confirmed"
+    ],
+    "printed_reading": "upon the left breast a national rosette of \"red, white, and blue\" ribbon"
+   }
   },
   "EPK-16": {
    "source": "EPK-SENT-1863-11-17",
    "quote": "a uniform dress and badge to be worn by them upon the occasion of the inauguration of the National Cemetery, at Gettysburg, on the 19th instant",
    "printed_page": null,
-   "page_status": "page not marked in the text layer of the issue (a four-page newspaper, OCR of the scan); page-image read owed (EG-0998)",
+   "page_status": "page image read (DEC-R22-EPILOGUE-PAGEREAD-1): PR-32: leaf 2 of 4 of the archive.org scan adams-sentinel-1863-11-17, confirmed, box [1740, 5420, 2480, 5740] of the 300 dpi render, crop PR-32.png",
    "ocr_quality": "noisy",
-   "shows": "the same circular: it PROPOSES a uniform dress and badge to the marshals appointed by the Governors as a guide, with the hope that it will be complied with as nearly as possible: a prescription, not a record of what each man wore"
+   "shows": "the same circular: it PROPOSES a uniform dress and badge to the marshals appointed by the Governors as a guide, with the hope that it will be complied with as nearly as possible: a prescription, not a record of what each man wore",
+   "page_locator": "leaf 2 of 4 (no printed page number)",
+   "page_image_read": {
+    "reads": [
+     "PR-32"
+    ],
+    "verdicts": [
+     "confirmed"
+    ],
+    "printed_reading": "the propriety of adopting a uniform dress and badge to be worn by them upon the occasion of the inauguration of the National Cemetery, at Gettysburg, on the 19th instant, and to that end he would submit the following as a guide"
+   }
   },
   "EPK-17": {
    "source": "EPK-SENT-1863-11-24",
    "quote": "influx of strangers commenced",
    "printed_page": null,
-   "page_status": "page not marked in the text layer of the issue (a four-page newspaper, OCR of the scan); page-image read owed (EG-0998)",
+   "page_status": "page image read (DEC-R22-EPILOGUE-PAGEREAD-1): PR-08: leaf 2 of 4 of the archive.org scan adams-sentinel-1863-11-24, confirmed, box [0, 1100, 1000, 1390] of the 300 dpi render, crop PR-08.png",
    "ocr_quality": "noisy",
-   "shows": "the Sentinel of 24 November: strangers flowed into the town from the Monday; trains arrived every few hours on Wednesday (18 November), Wednesday night and Thursday morning: civilians of the crowd were in the town on 18 November"
+   "shows": "the Sentinel of 24 November: strangers flowed into the town from the Monday; trains arrived every few hours on Wednesday (18 November), Wednesday night and Thursday morning: civilians of the crowd were in the town on 18 November",
+   "page_locator": "leaf 2 of 4 (no printed page number)",
+   "page_image_read": {
+    "reads": [
+     "PR-08"
+    ],
+    "verdicts": [
+     "confirmed"
+    ],
+    "printed_reading": "influx of strangers commenced on Monday, and the trains became heavier and heavier as the day of consecration approached. On Wednesday, Wednesday night and Thursday morning, trains arrived every few hours"
+   }
   },
   "EPK-18": {
    "source": "EPK-HB9-1962",
@@ -217,25 +391,55 @@
    "source": "EPK-BART-1874",
    "quote": "a delegation of about fifty wounded soldiers of the Army of the Potomac, from the York Hospital",
    "printed_page": null,
-   "page_status": "page not marked in the text layer of the issue (a four-page newspaper, OCR of the scan); page-image read owed (EG-0998)",
+   "page_status": "page image read (DEC-R22-EPILOGUE-PAGEREAD-1): PR-33: leaf 39 of 136 of the archive.org scan soldiersnational00bart, confirmed, box [380, 5150, 4100, 5540] of the 300 dpi render, crop PR-33.png",
    "ocr_quality": "clean",
-   "shows": "Bartlett: about fifty wounded soldiers of the Army of the Potomac from the York Hospital were in the procession (dress and aids not stated)"
+   "shows": "Bartlett: about fifty wounded soldiers of the Army of the Potomac from the York Hospital were in the procession (dress and aids not stated)",
+   "page_locator": "leaf 39 of 136 (no printed folio on the page)",
+   "page_image_read": {
+    "reads": [
+     "PR-33"
+    ],
+    "verdicts": [
+     "confirmed"
+    ],
+    "printed_reading": "a delegation of about fifty wounded soldiers of the Army of the Potomac, from the York Hospital."
+   }
   },
   "EPK-20": {
    "source": "EPK-SENT-1863-11-24",
    "quote": "the glit- tering bayonets of the troops, their flags and banners draped in mourning",
    "printed_page": null,
-   "page_status": "page not marked in the text layer of the issue (a four-page newspaper, OCR of the scan); page-image read owed (EG-0998)",
+   "page_status": "page image read (DEC-R22-EPILOGUE-PAGEREAD-1): PR-09: leaf 2 of 4 of the archive.org scan adams-sentinel-1863-11-24, ocr_corrected, box [880, 4500, 1800, 5200] of the 300 dpi render, crop PR-09.png",
    "ocr_quality": "noisy",
-   "shows": "the Sentinel of 24 November: troops with bayonets stood round the stand on 19 November (their dress and arms are not stated)"
+   "shows": "the Sentinel of 24 November: troops with bayonets stood round the stand on 19 November (their dress and arms are not stated)",
+   "page_locator": "leaf 2 of 4 (no printed page number)",
+   "page_image_read": {
+    "reads": [
+     "PR-09"
+    ],
+    "verdicts": [
+     "ocr_corrected"
+    ],
+    "printed_reading": "dimly seen through the November mists  the glit- tering bayonets of the troops, their flags and banners draped in mourning  grand old hymn of Luther's \"Old Hundred.\""
+   }
   },
   "EPK-21": {
    "source": "EPK-SENT-1863-11-24",
    "quote": "A cordon of soldiers",
    "printed_page": null,
-   "page_status": "page not marked in the text layer of the issue (a four-page newspaper, OCR of the scan); page-image read owed (EG-0998)",
+   "page_status": "page image read (DEC-R22-EPILOGUE-PAGEREAD-1): PR-07: leaf 2 of 4 of the archive.org scan adams-sentinel-1863-11-24, ocr_corrected, box [0, 4200, 1000, 4440] of the 300 dpi render, crop PR-07.png",
    "ocr_quality": "noisy",
-   "shows": "the Sentinel of 24 November: a cordon of soldiers surrounded the crowd at the stand"
+   "shows": "the Sentinel of 24 November: a cordon of soldiers surrounded the crowd at the stand",
+   "page_locator": "leaf 2 of 4 (no printed page number)",
+   "page_image_read": {
+    "reads": [
+     "PR-07"
+    ],
+    "verdicts": [
+     "ocr_corrected"
+    ],
+    "printed_reading": "A cordon of soldiers was placed in the form of a circle outside of the crowd congregated near the stand and entirely surrounding it"
+   }
   }
  },
  "items": {
@@ -284,7 +488,7 @@
    "valid_to": "open",
    "validity_rule": "RX-EPI",
    "validity_tier": "inferred",
-   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image is not read (EPK-07)",
+   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image was read (DEC-R22-EPILOGUE-PAGEREAD-1) and the advertisement's own printed insertion date, where the page has one, is on the evidence line and does not move valid_from (EPK-07)",
    "evidence": [
     "EPK-07"
    ],
@@ -302,7 +506,7 @@
    "valid_to": "open",
    "validity_rule": "RX-EPI",
    "validity_tier": "inferred",
-   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image is not read (EPK-05)",
+   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image was read (DEC-R22-EPILOGUE-PAGEREAD-1) and the advertisement's own printed insertion date, where the page has one, is on the evidence line and does not move valid_from (EPK-05)",
    "evidence": [
     "EPK-05"
    ],
@@ -320,7 +524,7 @@
    "valid_to": "open",
    "validity_rule": "RX-EPI",
    "validity_tier": "inferred",
-   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image is not read (EPK-04)",
+   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image was read (DEC-R22-EPILOGUE-PAGEREAD-1) and the advertisement's own printed insertion date, where the page has one, is on the evidence line and does not move valid_from (EPK-04)",
    "evidence": [
     "EPK-04"
    ],
@@ -339,7 +543,7 @@
    "valid_to": "open",
    "validity_rule": "RX-EPI",
    "validity_tier": "inferred",
-   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-16); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image is not read (EPK-01)",
+   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-16); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image was read (DEC-R22-EPILOGUE-PAGEREAD-1) and the advertisement's own printed insertion date, where the page has one, is on the evidence line and does not move valid_from (EPK-01)",
    "evidence": [
     "EPK-01"
    ],
@@ -357,7 +561,7 @@
    "valid_to": "open",
    "validity_rule": "RX-EPI",
    "validity_tier": "inferred",
-   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image is not read (EPK-11)",
+   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image was read (DEC-R22-EPILOGUE-PAGEREAD-1) and the advertisement's own printed insertion date, where the page has one, is on the evidence line and does not move valid_from (EPK-11)",
    "evidence": [
     "EPK-11"
    ],
@@ -376,7 +580,7 @@
    "valid_to": "open",
    "validity_rule": "RX-EPI",
    "validity_tier": "inferred",
-   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image is not read (EPK-08)",
+   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image was read (DEC-R22-EPILOGUE-PAGEREAD-1) and the advertisement's own printed insertion date, where the page has one, is on the evidence line and does not move valid_from (EPK-08)",
    "evidence": [
     "EPK-08"
    ],
@@ -395,7 +599,7 @@
    "valid_to": "open",
    "validity_rule": "RX-EPI",
    "validity_tier": "inferred",
-   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-16); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image is not read (EPK-09, EPK-10)",
+   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-16); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image was read (DEC-R22-EPILOGUE-PAGEREAD-1) and the advertisement's own printed insertion date, where the page has one, is on the evidence line and does not move valid_from (EPK-09, EPK-10)",
    "evidence": [
     "EPK-09",
     "EPK-10"
@@ -434,7 +638,7 @@
    "valid_to": "open",
    "validity_rule": "RX-EPI",
    "validity_tier": "inferred",
-   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image is not read (EPK-13)",
+   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image was read (DEC-R22-EPILOGUE-PAGEREAD-1) and the advertisement's own printed insertion date, where the page has one, is on the evidence line and does not move valid_from (EPK-13)",
    "evidence": [
     "EPK-13"
    ],
@@ -453,7 +657,7 @@
    "valid_to": "open",
    "validity_rule": "RX-EPI",
    "validity_tier": "inferred",
-   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-16); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image is not read (EPK-01)",
+   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-16); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image was read (DEC-R22-EPILOGUE-PAGEREAD-1) and the advertisement's own printed insertion date, where the page has one, is on the evidence line and does not move valid_from (EPK-01)",
    "evidence": [
     "EPK-01"
    ],
@@ -472,7 +676,7 @@
    "valid_to": "open",
    "validity_rule": "RX-EPI",
    "validity_tier": "inferred",
-   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image is not read (EPK-06)",
+   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image was read (DEC-R22-EPILOGUE-PAGEREAD-1) and the advertisement's own printed insertion date, where the page has one, is on the evidence line and does not move valid_from (EPK-06)",
    "evidence": [
     "EPK-06"
    ],
@@ -492,7 +696,7 @@
    "valid_to": "open",
    "validity_rule": "RX-EPI",
    "validity_tier": "inferred",
-   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image is not read (EPK-13)",
+   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image was read (DEC-R22-EPILOGUE-PAGEREAD-1) and the advertisement's own printed insertion date, where the page has one, is on the evidence line and does not move valid_from (EPK-13)",
    "evidence": [
     "EPK-13"
    ],
@@ -511,7 +715,7 @@
    "valid_to": "open",
    "validity_rule": "RX-EPI",
    "validity_tier": "inferred",
-   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image is not read (EPK-13)",
+   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image was read (DEC-R22-EPILOGUE-PAGEREAD-1) and the advertisement's own printed insertion date, where the page has one, is on the evidence line and does not move valid_from (EPK-13)",
    "evidence": [
     "EPK-13"
    ],
@@ -529,7 +733,7 @@
    "valid_to": "open",
    "validity_rule": "RX-EPI",
    "validity_tier": "inferred",
-   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image is not read (EPK-04)",
+   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image was read (DEC-R22-EPILOGUE-PAGEREAD-1) and the advertisement's own printed insertion date, where the page has one, is on the evidence line and does not move valid_from (EPK-04)",
    "evidence": [
     "EPK-04"
    ],
@@ -548,7 +752,7 @@
    "valid_to": "open",
    "validity_rule": "RX-EPI",
    "validity_tier": "inferred",
-   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-16); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image is not read (EPK-12)",
+   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-16); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image was read (DEC-R22-EPILOGUE-PAGEREAD-1) and the advertisement's own printed insertion date, where the page has one, is on the evidence line and does not move valid_from (EPK-12)",
    "evidence": [
     "EPK-12"
    ],
@@ -567,7 +771,7 @@
    "valid_to": "open",
    "validity_rule": "RX-EPI",
    "validity_tier": "inferred",
-   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-16); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image is not read (EPK-02)",
+   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-16); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image was read (DEC-R22-EPILOGUE-PAGEREAD-1) and the advertisement's own printed insertion date, where the page has one, is on the evidence line and does not move valid_from (EPK-02)",
    "evidence": [
     "EPK-02"
    ],
@@ -586,7 +790,7 @@
    "valid_to": "open",
    "validity_rule": "RX-EPI",
    "validity_tier": "inferred",
-   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image is not read (EPK-15)",
+   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image was read (DEC-R22-EPILOGUE-PAGEREAD-1) and the advertisement's own printed insertion date, where the page has one, is on the evidence line and does not move valid_from (EPK-15)",
    "evidence": [
     "EPK-15"
    ],
@@ -606,7 +810,7 @@
    "valid_to": "open",
    "validity_rule": "RX-EPI",
    "validity_tier": "inferred",
-   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image is not read (EPK-14)",
+   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image was read (DEC-R22-EPILOGUE-PAGEREAD-1) and the advertisement's own printed insertion date, where the page has one, is on the evidence line and does not move valid_from (EPK-14)",
    "evidence": [
     "EPK-14"
    ],
@@ -643,7 +847,7 @@
    "valid_to": "open",
    "validity_rule": "RX-EPI",
    "validity_tier": "inferred",
-   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image is not read (EPK-07)",
+   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image was read (DEC-R22-EPILOGUE-PAGEREAD-1) and the advertisement's own printed insertion date, where the page has one, is on the evidence line and does not move valid_from (EPK-07)",
    "evidence": [
     "EPK-07"
    ],
@@ -663,7 +867,7 @@
    "valid_to": "open",
    "validity_rule": "RX-EPI",
    "validity_tier": "inferred",
-   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image is not read (EPK-13)",
+   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image was read (DEC-R22-EPILOGUE-PAGEREAD-1) and the advertisement's own printed insertion date, where the page has one, is on the evidence line and does not move valid_from (EPK-13)",
    "evidence": [
     "EPK-13"
    ],
@@ -682,7 +886,7 @@
    "valid_to": "open",
    "validity_rule": "RX-EPI",
    "validity_tier": "inferred",
-   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image is not read (EPK-13)",
+   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-17); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image was read (DEC-R22-EPILOGUE-PAGEREAD-1) and the advertisement's own printed insertion date, where the page has one, is on the evidence line and does not move valid_from (EPK-13)",
    "evidence": [
     "EPK-13"
    ],
@@ -700,7 +904,7 @@
    "valid_to": "open",
    "validity_rule": "RX-EPI",
    "validity_tier": "inferred",
-   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-16); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image is not read (EPK-12)",
+   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-16); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image was read (DEC-R22-EPILOGUE-PAGEREAD-1) and the advertisement's own printed insertion date, where the page has one, is on the evidence line and does not move valid_from (EPK-12)",
    "evidence": [
     "EPK-12"
    ],
@@ -718,7 +922,7 @@
    "valid_to": "open",
    "validity_rule": "RX-EPI",
    "validity_tier": "inferred",
-   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-16); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image is not read (EPK-03)",
+   "validity_basis": "first day the held 1863 newspapers print the class on sale in the town (1863-11-16); nothing earlier is claimed; valid_to open: no held source ends it inside the scene; the text layer is OCR and its page image was read (DEC-R22-EPILOGUE-PAGEREAD-1) and the advertisement's own printed insertion date, where the page has one, is on the evidence line and does not move valid_from (EPK-03)",
    "evidence": [
     "EPK-03"
    ],
