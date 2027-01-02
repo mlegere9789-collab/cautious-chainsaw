@@ -12,7 +12,7 @@
 //  * a departure, an activity or a formation exists only where a clause prints it.
 import { ArrivalModel } from './arrivals.mjs';
 import { allocateStrengths, isLeafLevel, isStaffLeaf, onField, entryShare, presentPart } from './strength.mjs';
-import { Gazetteer, bearingDegLL, polylineLength, distM, nearestOnLine, simplify } from './gazetteer.mjs';
+import { Gazetteer, bearingDegLL, polylineLength, distM, nearestOnLine, simplify, sliceLine } from './gazetteer.mjs';
 import { Placement, planTracks, legRoute, PLAN, ROAD_CONFLICT_LABEL, RECON_LABEL } from './placement.mjs';
 import { DayPositions, itemsOf, STATE_RULE, EVENING_BASIS, eveningOf } from './daypos.mjs';
 import { depthOf, slotKind } from '../layout.mjs';
@@ -513,7 +513,8 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
   const infantryFireNotes = choices => { infantryFireWindows(choices); return ifCache.get(JSON.stringify(choices || {})).notes; };
   const infGaps = new Map(((infRec && infRec.gaps) || []).map(g => [g.unit, g])), infantryGapOf = id => infGaps.get(id) || null;
   // the end of presence of a unit with no documented departure (DEC-UI-LEAVE-1, EG-UI-0003, open gap OG-UI-1): printed on the unit's leave event and on its card
-  const UNDOCUMENTED_END = { register: 'EG-UI-0003', basis: 'Departure not documented; drawn to the end of the July chapter (15 July 00:00). RECONSTRUCTED end, plausible-procedural: the record states no time at which this unit left the field.' };
+  const UNDOCUMENTED_END = { register: 'EG-UI-0003', basis: 'Departure not documented; drawn to the end of the July chapter (15 July 00:00). RECONSTRUCTED end, plausible-procedural: the record states no time at which this unit left the field. So that it does not vanish where it stands, it is drawn marching off along its road of approach, timed to leave the loaded ground at that minute: the hour it set out is the reconstruction\'s.',
+    basis_no_route: 'Departure not documented; drawn to the end of the July chapter (15 July 00:00). RECONSTRUCTED end, plausible-procedural: the record states no time at which this unit left the field, and its road of approach gives no way out from where it stood, so it is drawn standing to that minute.' };
   function eventsFor(scenario, report) {
     const fwAll = fireWindows(scenario && scenario.choices), fwNotes = fireNotes(scenario && scenario.choices), ifAll = infantryFireWindows(scenario && scenario.choices), ifNotes = infantryFireNotes(scenario && scenario.choices);
     const ev = [], defects = [], offsets = [], stateOffsets = [], actNotes = [], gaitSplits = [], casReport = [], dayReport = [], ledgerArr = [], finalSlots = {}; let seq = 0; const push = e => { e._o = seq++; ev.push(e); };
@@ -594,7 +595,24 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
       }
       // DEC-UI-LEAVE-1: a unit with no documented departure is drawn to the end of the campaign chapter (the last minute the record covers) and not beyond it. The layer prints that end, so the event list and the stage agree;
       // it is a RECONSTRUCTED end (departure not documented), plausible-procedural, open gap OG-UI-1, register entry EG-UI-0003. `leaveAt` stays null: no activity or loss is moved by this end.
-      if (leaveAt == null) push({ t: BATTLE.to, unit: id, type: 'leave', reconstructed: true, end_kind: 'chapter_end', basis: UNDOCUMENTED_END.basis, register: UNDOCUMENTED_END.register, tier: 'plausible-procedural', sources: ['PLACEMENT'] });
+      // DEC-UI-LEAVE-2: the unit does not vanish where it stands at that minute. Its way out is the way every documented departure has: from where it last stood, along its road of approach to the place where that road leaves the
+      // loaded ground (placement.exitRoute), at the march rate, timed to END at the chapter end (so the leave, and the stage's presence window, stay at BATTLE.to). The hour of starting is the reconstruction's (EG-UI-0003); the march itself
+      // is a leg like any other (tier plausible-procedural; its only source is the road's own geometry, GAZETTEER: no ledger clause puts it there). `leaveAt` and `stood` stay as they were: no activity, formation or loss of any unit moves.
+      if (leaveAt == null) {
+        const x = lastSlot && plan.road ? placement.exitRoute(plan.road, lastSlot, PLAN.outsideM + (plan.depth || 0)) : null;
+        // a road whose mapped line has no outward crossing beyond the unit (it ends inside the ground): the way out is the way in, reversed, back to where the unit entered
+        let route = x ? simplify(x.route, PLAN.simplifyM) : null;
+        if (!route && lastSlot && plan.line && plan.start && Number.isFinite(plan.sAtStart)) { const sN = nearestOnLine(plan.line, lastSlot).s, seg = sN > plan.sAtStart ? sliceLine(plan.line, plan.sAtStart, sN).reverse() : []; if (seg.length) route = simplify([{ ...lastSlot }, ...seg.slice(1), { ...plan.start }], PLAN.simplifyM); }
+        const D = route ? polylineLength(route) : 0;
+        let endAt = BATTLE.to;
+        if (route && D > 0) {
+          const dur = D / SPEED.march / 60, depart = Math.max(t, BATTLE.to - dur); let cum = 0; const wp = [wpOf(depart, route[0], sigma)];
+          for (let i = 1; i < route.length; i++) { cum += distM(route[i - 1], route[i]); wp.push(wpOf(depart + cum / SPEED.march / 60, route[i], sigma)); }
+          push({ t: depart, unit: id, type: 'activity', activity: 'march', heading_deg: bearingDegLL(route[0], route[Math.min(1, route.length - 1)]), ...tag });
+          push({ t: depart, unit: id, type: 'path', wp, tier: tag.tier, sources: ['GAZETTEER'] }); legs.push([depart, wp.at(-1).t]); endAt = Math.max(BATTLE.to, wp.at(-1).t);
+        }
+        push({ t: endAt, unit: id, type: 'leave', reconstructed: true, end_kind: 'chapter_end', basis: route && D > 0 ? UNDOCUMENTED_END.basis : UNDOCUMENTED_END.basis_no_route, register: UNDOCUMENTED_END.register, tier: 'plausible-procedural', sources: ['PLACEMENT'] });
+      }
       // activities: only where a clause names one; applied when the unit stands still (a clause that falls inside a march waits for its end), after it is on the field and before it leaves
       const stopIds = new Set([...plan.stops.map(x => x.po), ...(plan.skipped || []).filter(x => x.reason === 'already at this place').map(x => x.entry)]);
       // the battery's own windows of fire from the reports (gun-fire-record.json): they decide when it serves its guns; a placement clause that opens fire without an end does not (the record holds the end)
