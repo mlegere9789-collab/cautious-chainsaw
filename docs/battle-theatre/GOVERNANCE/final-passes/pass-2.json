@@ -1,0 +1,146 @@
+{
+ "baseline": "baseline/dist",
+ "browser_pass": {
+  "file": "docs/battle-theatre/GOVERNANCE/final-passes/browser-lane-pass-2.json",
+  "verdict": "DEFECTS"
+ },
+ "candidate": "deliver/gettysburg-R1h-69b0ea3c-copyfix-PRODUCTION.zip",
+ "candidate_sha256": "7e9d668d5f935b9dd4ddf12f644cb1b74044ed36abfc8c92d29a0d749137ed6f",
+ "consecutive_clean_after": 0,
+ "items": [
+  {
+   "defects": [],
+   "id": "P0",
+   "not_run_parts": [],
+   "notes": [
+    "gate verdicts themselves are not judged here: a FAIL in gate_results is the project state, listed in REQUIREMENTS-STATUS.md; the Section Z milestone claim needs the gates run"
+   ],
+   "status": "PASS",
+   "title": "Governance integrity (gates never edited or lowered)"
+  },
+  {
+   "defects": [
+    {
+     "code": "hash-changed",
+     "detail": "0e53784e2607f15ca4f6527d64ef149ee4b020d392353256cccc840aab9b22a5 in the previous pass, 7e9d668d5f935b9dd4ddf12f644cb1b74044ed36abfc8c92d29a0d749137ed6f now",
+     "where": "/home/user/wt-browser/deliver/gettysburg-R1h-69b0ea3c-copyfix-PRODUCTION.zip"
+    }
+   ],
+   "id": "1",
+   "not_run_parts": [],
+   "notes": [],
+   "status": "DEFECT",
+   "title": "Candidate identity"
+  },
+  {
+   "defects": [
+    {
+     "code": "browser-check",
+     "detail": "8 defects in docs/battle-theatre/GOVERNANCE/final-passes/browser-lane-pass-2.json",
+     "where": "check 2"
+    }
+   ],
+   "id": "2",
+   "not_run_parts": [],
+   "notes": [
+    "26 html pages parsed"
+   ],
+   "status": "DEFECT",
+   "title": "Static hygiene (local half)"
+  },
+  {
+   "defects": [],
+   "id": "3",
+   "not_run_parts": [],
+   "notes": [
+    "190 waived by tools/accept/regression_waivers.json (read only); 1897 files only in the candidate"
+   ],
+   "status": "PASS",
+   "title": "Regression vs published build (static half)"
+  },
+  {
+   "defects": [
+    {
+     "code": "browser-check",
+     "detail": "188 defects in docs/battle-theatre/GOVERNANCE/final-passes/browser-lane-pass-2.json",
+     "where": "check 4"
+    }
+   ],
+   "id": "4",
+   "not_run_parts": [],
+   "notes": [],
+   "status": "DEFECT",
+   "title": "Input matrix, desktop and phone"
+  },
+  {
+   "defects": [
+    {
+     "code": "browser-check",
+     "detail": "96 defects in docs/battle-theatre/GOVERNANCE/final-passes/browser-lane-pass-2.json",
+     "where": "check 5"
+    }
+   ],
+   "id": "5",
+   "not_run_parts": [],
+   "notes": [],
+   "status": "DEFECT",
+   "title": "Performance and 10-minute soak"
+  },
+  {
+   "defects": [
+    {
+     "code": "browser-check",
+     "detail": "16 defects in docs/battle-theatre/GOVERNANCE/final-passes/browser-lane-pass-2.json",
+     "where": "check 6"
+    }
+   ],
+   "id": "6",
+   "not_run_parts": [],
+   "notes": [],
+   "status": "DEFECT",
+   "title": "Accuracy (data checks, suites, clock oracle)"
+  },
+  {
+   "defects": [
+    {
+     "code": "browser-check",
+     "detail": "18 defects in docs/battle-theatre/GOVERNANCE/final-passes/browser-lane-pass-2.json",
+     "where": "check 7"
+    }
+   ],
+   "id": "7",
+   "not_run_parts": [],
+   "notes": [],
+   "status": "DEFECT",
+   "title": "Visual QA at 360-1920"
+  },
+  {
+   "defects": [],
+   "id": "8",
+   "not_run_parts": [],
+   "notes": [],
+   "status": "PASS",
+   "title": "Copy audit (local half)"
+  },
+  {
+   "defects": [],
+   "id": "T",
+   "not_run_parts": [
+    "that the tutorial text matches every changed control, screen and feature of the candidate (page-by-page read against the shipped UI, current screenshots, links click-tested, accessibility tags) needs a person or the browser lane"
+   ],
+   "notes": [
+    "9 pages, sha256 def07763e9fed8341da97161a7b3679b18dada44f4754a75e7cecb6a37984d26"
+   ],
+   "status": "NOT-RUN",
+   "title": "Tutorial PDF built, byte-stable and metadata-clean"
+  }
+ ],
+ "not_covered": [
+  "real devices",
+  "Safari and Firefox unless a browser pass states them",
+  "human ear (audio), historian review"
+ ],
+ "pass": 2,
+ "schema": "accept-pass/1",
+ "verdict": "DEFECTS"
+}

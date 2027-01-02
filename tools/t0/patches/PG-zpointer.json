@@ -1,0 +1,15 @@
+{
+ "group": "PG-zpointer",
+ "description": "Acceptance pass 2 (visual QA, check 7) fix for train R1h: two controls of the desktop layout were below the 24 px pointer-target floor (pointerTargetMinPx, WCAG 2.5.8): the tile-set attribution link 'Sources and licences' (121x16 px) and the invisible hit layer of the 'Battle time' scrubber (4 px high, standing on a 20 px track). Stylesheet only, in the inline block of index.html; the phone layout and the touch rules (44 px) are untouched, the scrubber rule is scoped to the desktop layout so that the phone's own 44 px range rule keeps winning.",
+ "train": "R1h",
+ "patches": [
+  {
+   "id": "PTR-target-floor",
+   "target": "index.html",
+   "find": "    /* <<< panel targets */",
+   "repl": "    /* <<< panel targets */\n    /* pointer-target floor (24 px) for two desktop controls: the tile attribution link, and the invisible range input that sits on the timeline track (its visible track is 20 px high; the input was 4 px) */\n    a.gtb63-link { display: inline-flex; align-items: center; min-height: 24px; box-sizing: border-box; }\n    html:not([data-layout=\"mobile\"]) #gt-timeline input[type=\"range\"][aria-label=\"Battle time\"] { height: 24px !important; }\n    @media (pointer: coarse) { html:not([data-layout=\"mobile\"]) #gt-timeline input[type=\"range\"][aria-label=\"Battle time\"] { height: 44px !important; } }",
+   "expect": 1,
+   "note": "acceptance pass 2 check 7: small-tap-target x2 at 1440 and 1920 px"
+  }
+ ]
+}
