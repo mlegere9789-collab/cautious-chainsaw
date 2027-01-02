@@ -13,5 +13,9 @@ State at 2027-01-02 00:35 UTC, tip d9b58d0a: the final gate pipeline (warm -> Q0
 
 8. Turn on arrival (DEC-TURN-1): units that arrive at double-quick turn while standing for up to 58 minutes (252 arrival turns over 300 s). Staged fix pair in GOVERNANCE/horde/turn-staging/: stage.mjs (keyed, 3 lines) AND the one-line q05_speed.mjs `speedAt` end-exclusive correction must be applied together in one commit (the stage patch alone turns Q05.3 PASS into FAIL). The auto-mode classifier refused `git apply` of the gate half (2027-01-02 06:30 UTC); needs the user's exact-command permission or another legitimate route. 110 mid-leg double-quick turns over 300 s remain open after it.
 
+9. State at 2027-01-02 14:45 UTC: the final gate pipeline runs on tip 6be83083 (warm-up ends ~16:30, then Q06/Q03/Q23, then Q05 and Q04 in parallel chunks); keyed pushes are paused until it finishes (any app/src or kit data change restarts it). Findings so far: Q06 regression fixed (DEC-UI-LEAVE-2), Q03 FAIL 1 (5th Michigan, gate premise), static regression 0, copy audits 0 blocking.
+10. Horse batteries (Q20.3/Q20.4): staged evidence in horde/horse-2027-01-02 (US: mounted cannoneers, sabres, saddle horses documented; Stuart: inferred; no carbine in any held text). Not buildable coherently: Q20.4 counts only the unit's own figures while the US crews are separate groups; Q20.3 needs a carbine nobody documents. Needs a gate premise decision or a mounted-crew clip + train reconciliation (large).
+11. After the gate verdicts: fix what they show, ONE keyed batch, final rerun; then acceptance passes on an idle machine (software-GL driver warnings and load-induced map errors are environment defects of the lane, see DEC-ACCEPT-GRM-1).
+
 ## Human-only (report once, never block)
 Real-GPU run; human ear for audio; licensed scans (Busey & Martin, Freeman vol. 3); publishing the zips; Safari/Firefox/real devices.
