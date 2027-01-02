@@ -10,6 +10,8 @@ import { infantryWindowAt, piecesOf } from '../history/fire-windows.mjs';
 import { lossSection, lossLive, gunsRows, sharedEntryRows, formationRows, formationLive, figuresSection, provenanceSection, daySection, horseSection } from './card-sections.mjs';
 
 const ACT = { march: 'Marching', double_quick: 'Double-quick', halt: 'Halted', stand: 'Standing', rest: 'Resting', fire: 'Firing', serve_guns: 'Serving the guns', gallop: 'Galloping', build_works: 'Building works', camp: 'In camp' };
+// the end of the unit's presence where the layer prints one: a reconstructed end (no documented departure) is marked as such on the card, with its register entry (DEC-UI-LEAVE-1)
+const endRow = (th, u) => { const e = th.layer.presenceEnd ? th.layer.presenceEnd(u.id) : null; return e && e.reconstructed ? `<div class="row"><dt>Leaves the field</dt><dd>${pill('plausible-procedural')} ${esc(fmtShort(e.t))}: ${esc(e.basis)}${e.register ? ` <span class="mini">(open gap, register entry ${esc(e.register)})</span>` : ''}</dd></div>` : ''; };
 const dms = (v, pos, neg) => `${Math.abs(v).toFixed(5)}° ${v >= 0 ? pos : neg}`;
 
 export function mountCard(th) {
@@ -30,6 +32,7 @@ export function mountCard(th) {
           <div class="row"><dt>Arrival window</dt><dd>${a ? `opens ${fmtShort(a.earliest)}<br>default ${fmtShort(a.default)}${a.latest > a.default ? `<br>latest ${fmtShort(a.latest)}` : ''}${a.conflict ? `<br>follows ${esc(a.conflict)}` : ''}` : 'not on the field (no arrival)'}</dd></div>
           ${a && a.entry_status ? `<div class="row"><dt>Entry</dt><dd>${esc(a.entry_status)}</dd></div>` : ''}
           <div class="row"><dt>On the field</dt><dd id="cd-on"></dd></div>
+          ${u.stub ? '' : endRow(th, u)}
           ${u.stub ? '' : formationRows(th, u)}${u.stub ? '' : gunsRows(u)}${u.stub ? '' : sharedEntryRows(u, id => (th.layer.units.find(x => x.id === id) || {}).name || id)}
         </dl>
         <p class="mini">Strength basis: ${u.strength.tier === 'inferred' ? pill('inferred') + ' ' : ''}${esc(u.strength.basis)}</p>${a && a.note ? `<p class="mini">Arrival: ${esc(a.note)}</p>` : ''}

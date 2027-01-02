@@ -16,7 +16,7 @@ import { Gazetteer, bearingDegLL, polylineLength, distM, nearestOnLine, simplify
 import { Placement, planTracks, legRoute, PLAN, ROAD_CONFLICT_LABEL, RECON_LABEL } from './placement.mjs';
 import { DayPositions, itemsOf, STATE_RULE, EVENING_BASIS, eveningOf } from './daypos.mjs';
 import { depthOf, slotKind } from '../layout.mjs';
-import { isoToMin, fmtShort } from '../clock.mjs';
+import { isoToMin, fmtShort, BATTLE } from '../clock.mjs';
 import { buildKit } from './kit.mjs';
 import { buildObjects } from './objects.mjs';
 import { fateModel, describeLoss, lossPools, windowIndex, windowsOf, solvePlan, runningState, CAS_TIER, BASIS_LOSS_PRINTED, BASIS_LOSS_PROCEDURAL, FATE_BASIS } from './casualties.mjs';
@@ -512,6 +512,8 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
   const infantryFireWindows = choices => { const k = JSON.stringify(choices || {}); if (!ifCache.has(k)) { if (ifCache.size > 8) ifCache.clear(); ifCache.set(k, resolveFireWindows(infRec, choices || {}, helpers)); } return ifCache.get(k).windows; };
   const infantryFireNotes = choices => { infantryFireWindows(choices); return ifCache.get(JSON.stringify(choices || {})).notes; };
   const infGaps = new Map(((infRec && infRec.gaps) || []).map(g => [g.unit, g])), infantryGapOf = id => infGaps.get(id) || null;
+  // the end of presence of a unit with no documented departure (DEC-UI-LEAVE-1, EG-UI-0003, open gap OG-UI-1): printed on the unit's leave event and on its card
+  const UNDOCUMENTED_END = { register: 'EG-UI-0003', basis: 'Departure not documented; drawn to the end of the July chapter (15 July 00:00). RECONSTRUCTED end, plausible-procedural: the record states no time at which this unit left the field.' };
   function eventsFor(scenario, report) {
     const fwAll = fireWindows(scenario && scenario.choices), fwNotes = fireNotes(scenario && scenario.choices), ifAll = infantryFireWindows(scenario && scenario.choices), ifNotes = infantryFireNotes(scenario && scenario.choices);
     const ev = [], defects = [], offsets = [], stateOffsets = [], actNotes = [], gaitSplits = [], casReport = [], dayReport = [], ledgerArr = [], finalSlots = {}; let seq = 0; const push = e => { e._o = seq++; ev.push(e); };
@@ -590,6 +592,9 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
         if (D > 0) { push({ t: depart, unit: id, type: 'path', wp, ...tag }); legs.push([depart, wp.at(-1).t]); }
         if (stood.length) stood[stood.length - 1].to = depart; leaveAt = wp.at(-1).t; push({ t: leaveAt, unit: id, type: 'leave', ...tag }); break;
       }
+      // DEC-UI-LEAVE-1: a unit with no documented departure is drawn to the end of the campaign chapter (the last minute the record covers) and not beyond it. The layer prints that end, so the event list and the stage agree;
+      // it is a RECONSTRUCTED end (departure not documented), plausible-procedural, open gap OG-UI-1, register entry EG-UI-0003. `leaveAt` stays null: no activity or loss is moved by this end.
+      if (leaveAt == null) push({ t: BATTLE.to, unit: id, type: 'leave', reconstructed: true, end_kind: 'chapter_end', basis: UNDOCUMENTED_END.basis, register: UNDOCUMENTED_END.register, tier: 'plausible-procedural', sources: ['PLACEMENT'] });
       // activities: only where a clause names one; applied when the unit stands still (a clause that falls inside a march waits for its end), after it is on the field and before it leaves
       const stopIds = new Set([...plan.stops.map(x => x.po), ...(plan.skipped || []).filter(x => x.reason === 'already at this place').map(x => x.entry)]);
       // the battery's own windows of fire from the reports (gun-fire-record.json): they decide when it serves its guns; a placement clause that opens fire without an end does not (the record holds the end)
@@ -686,6 +691,7 @@ export function createRealHistory({ raw, T, helpers = {} }) {          // T: any
     meta: { id: 'real-1', contract: '1.5', stub: false, label: 'Ledger-derived history layer, v1', scenarioAware: true, linkedConflicts: [...linked].sort(),
       note: 'Units, arrival windows and conflict scenarios come from the PDF ledger; positions only where a road of approach and a dated place are printed and resolve in the gazetteer. Everything else is an open gap, marked as such.' },
     units, sources, objects: ob.list, arrivals: s => both(s).arrivals, events: s => both(s).events, both,
+    presenceEnd: id => { const e = both({}).events.find(x => x.unit === id && x.type === 'leave'); return e ? { t: e.t, reconstructed: !!e.reconstructed, basis: e.basis || null, register: e.register || null, tier: e.tier } : null; },
     kit: id => kit(id), objectProgress: ob.progress, objectsSkipped: ob.skipped, slotOf, dayPositions: dayPos, dayClaims: dayPos ? dayPos.claims : null,
     gunRecord: raw.gunRecord || null, fireWindows, infantryRecord: infRec, infantryFireWindows, infantryGapOf,
     engagements: new Map(((raw.engagements || {}).clauses || []).map(c => [c.id, c])), figureValidation: id => ((raw.figuresValidation || {}).units || {})[id] || null,
