@@ -1,0 +1,44 @@
+// DEC-TURN-1: a unit that has ARRIVED (the last instant of its leg) turns on the spot, standing. Before, the stage gave the turn the speed of the leg it had just stopped
+// (the gate's edge-speed rule with no room left at a double-quick leg), so a line or a battery swung through its neighbours for up to 58 minutes (Graham's 105th, 114th and 141st
+// Pennsylvania at PO-04: 1269 s and more; Cutts' batteries A, B and C: 1277 to 1894 s). Standing, the turn is bound by the wheel alone (Hardee para 382: the wheeling flank takes the full step,
+// 28 in. at 110 a minute, WHEEL_FLANK_MS) and by the urgent double quick for the edge (MAX_TURN_EDGE_MS), never by a leg that has ended.
+// Heavy (builds the layer):  node --test docs/battle-theatre/app/tests/turn-on-arrival.test.mjs
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { nodeWorld } from './node-world.mjs';
+import { makeGeo } from '../src/geo.mjs';
+import { loadRawFromDisk, terrainMeta } from '../tools/history-report.mjs';
+import { createRealHistory } from '../src/history/real.mjs';
+import { worldFromUnits } from '../src/world-from-units.mjs';
+import { Stage, WHEEL_FLANK_MS, MAX_TURN_EDGE_MS, TURN_S } from '../src/stage.mjs';
+import { stripsOverlap } from '../src/history/separate.mjs';
+const DAWN = m => m + 4 * 60 + 3, TM = terrainMeta(), { T } = await nodeWorld(), geo = makeGeo(T);
+const raw = loadRawFromDisk(), L = createRealHistory({ raw, T: TM, helpers: { civilDawn: DAWN } }), world = worldFromUnits(T, geo, L), stage = new Stage({ layer: L, world, T, geo });
+stage.loadScenario({ id: 'pdf-recommended', choices: {}, optionText: {} });
+const idx = new Map(L.units.map((u, i) => [u.id, i]));
+const strip = i => { const f = stage.footprint(i, { x: 0, z: 0, c: 1, s: 0, b: null }), b = f.b; return { cx: f.x + f.s * (b[2] + b[3]) / 2, cy: f.z + f.c * (b[2] + b[3]) / 2, ux: f.s, uy: f.c, half: (b[3] - b[2]) / 2, thick: (b[1] - b[0]) / 2 }; };
+// every turn dated at the end of a path leg (an arrival): [unit index, event, record after it]
+function arrivalTurns() {
+  const out = [];
+  L.units.forEach((u, i) => { const tr = stage.track[i] || []; let end = -1; const starts = tr.filter(x => x.type === 'path').map(x => x.path.t[0]); for (const e of tr) { if (e.type === 'path') { end = Math.max(end, e.path.t[e.path.t.length - 1]); continue; } if (e.type !== 'activity' || e.head == null || Math.abs(e.t - end) > 1e-3 || starts.some(t0 => t0 >= e.t - 1e-3 && t0 < e.t + 1)) continue;      /* a leg that starts at once: the unit steps off, its turn is a turn under way, not on arrival */ const r = stage._replay(i, e.t); if (r) out.push({ i, id: u.id, t: e.t, turnS: r.turnS, tier: r.turnTier, from: r.headFrom, to: r.head }); } });
+  return out;
+}
+const AT = arrivalTurns();
+test('a turn on arrival never takes more than the wheel and the standing edge bound give (every arrival of every unit)', () => {
+  assert.ok(AT.length > 400, 'arrivals with a heading: ' + AT.length);
+  let worst = null;
+  for (const a of AT) { const dA = Math.abs(((a.to - a.from + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI), ext = stage.turnR[a.i] || 0, bb = stage.bbox[a.i] || [-1, 1, -1, 1];
+    const r = Math.max(ext, Math.hypot(Math.max(Math.abs(bb[0]), Math.abs(bb[1])), Math.max(Math.abs(bb[2]), Math.abs(bb[3]))) - 1.5), wheel = dA * r / WHEEL_FLANK_MS, edge = 1.5 * dA * r / MAX_TURN_EDGE_MS;
+    // the corner-speed refinement (_turnPeak, v = 0) may lengthen the turn beyond max(wheel, edge) for a wide front (the corner swings out of the block's mean radius); a factor 2 bounds it
+    const lim = Math.max(TURN_S, wheel, edge) * 2 + 1; if (a.turnS > lim) worst = worst && worst.turnS > a.turnS ? worst : { ...a, lim };
+  }
+  assert.equal(worst, null, worst && `${worst.id} turns ${worst.turnS.toFixed(0)} s, limit ${worst.lim.toFixed(0)} s`);
+  assert.ok(Math.max(...AT.map(a => a.turnS)) < 600, 'longest turn on arrival ' + Math.max(...AT.map(a => a.turnS)));
+});
+test('Graham’s 105th, 114th and 141st Pennsylvania (PO-04) and Cutts’ batteries A, B, C have finished turning within five minutes of arriving and do not overlap then', () => {
+  const ids = ['us-3c-1d-graham-105pa', 'us-3c-1d-graham-114pa', 'us-3c-1d-graham-141pa', 'cs-3c-anderson-cutts-coa', 'cs-3c-anderson-cutts-cob', 'cs-3c-anderson-cutts-coc'];
+  for (const id of ids) { const a = AT.filter(x => x.id === id).sort((p, q) => p.t - q.t); assert.ok(a.length, id + ' has an arrival turn'); const first = a.find(x => x.t > 44400 * 60 - 1 && x.t < 46000 * 60) || a[0]; assert.ok(first.turnS <= 300, `${id} turns ${first.turnS.toFixed(0)} s`); }
+  for (const [grp, t] of [[ids.slice(0, 3), 44449], [ids.slice(3), 45403.2]]) {
+    stage.apply(t + 5 + 1 / 60); const S = grp.map(id => strip(idx.get(id))), h0 = grp.map(id => stage.ch[idx.get(id)]); stage.apply(t + 6 + 1 / 60); grp.forEach((id, k) => assert.ok(Math.abs(stage.ch[idx.get(id)] - h0[k]) < 1e-3, id + ' is still turning 5 to 6 minutes after arriving'));
+    for (let a = 0; a < S.length; a++) for (let b = a + 1; b < S.length; b++) assert.ok(!stripsOverlap(S[a], S[b], 0), `${grp[a]} overlaps ${grp[b]} when standing`);
+  }
+});

@@ -13,6 +13,16 @@ import kit_evidence_rules as RU
 FX = json.load(open(os.path.join(ROOT, 'tests', 'governance', 'fixtures', 'fp7p_defect_lines.json'), encoding='utf-8'))
 FIX = os.path.join(ROOT, 'docs', 'battle-theatre', 'GOVERNANCE', 'horde', 'ws-kit', 'fp7', 'fix')
 
+# The fixture lines are kept as they were before the fixes, with the unit ids of that day. The roster merge (DEC-RECON-ROSTER-1) re-keyed the kit records that are units of the roster
+# (tools/bt/roster_rekey_evidence.py); the rule reads the plan's record of the unit through the id, so each fixture line names the unit by its id today. Only the unit id token is mapped.
+import roster_rekey_evidence as _RK
+_REKEY = _RK.mapping()
+for _grp in ('lines', 'controls'):
+    for _ls in FX.get(_grp, {}).values():
+        for _l in _ls:
+            if _l.get('unit_id') in _REKEY:
+                _l['unit_id'] = _REKEY[_l['unit_id']]
+
 
 def codes(found):
     return sorted({c for c, _m in found})

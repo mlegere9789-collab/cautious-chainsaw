@@ -1,0 +1,11 @@
+--- a/tools/bt/gates/q05_speed.mjs
++++ b/tools/bt/gates/q05_speed.mjs
+@@ -59,7 +59,7 @@
+   });
+   return { legs, enter: enter ? { t: enter.t, xz: geo.xz(enter.at.lng, enter.at.lat).map(r6) } : null };
+ }
+-const speedAt = (legs, t) => { for (const l of legs) if (t >= l.t0 - 1e-9 && t <= l.t1 + 1e-9) return l.max_seg_ms; return 0; };
++const speedAt = (legs, t) => { for (const l of legs) if (t >= l.t0 - 1e-9 && t < l.t1 - 1e-9) return l.max_seg_ms; return 0; };
+ 
+ function turnsOf(i, legs) {
+   const tr = st.track[i]; if (!tr) return [];

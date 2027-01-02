@@ -11,5 +11,7 @@ State at 2027-01-02 00:35 UTC, tip d9b58d0a: the final gate pipeline (warm -> Q0
 6. Cinema: near-field tree crowns, smoke banks (G3), muzzle flash need a real-GPU look; the film lens fix is in (DEC-CIN17-1).
 7. Regenerate the claim ledger on a machine with the complete tmp/library (`python3 -I tools/bt/build_claim_ledger.py --force`; do NOT run it here: it degrades the ledger) and restore the recorded hash of dickert-1899-gutenberg-13124.txt.
 
+8. Turn on arrival (DEC-TURN-1): units that arrive at double-quick turn while standing for up to 58 minutes (252 arrival turns over 300 s). Staged fix pair in GOVERNANCE/horde/turn-staging/: stage.mjs (keyed, 3 lines) AND the one-line q05_speed.mjs `speedAt` end-exclusive correction must be applied together in one commit (the stage patch alone turns Q05.3 PASS into FAIL). The auto-mode classifier refused `git apply` of the gate half (2027-01-02 06:30 UTC); needs the user's exact-command permission or another legitimate route. 110 mid-leg double-quick turns over 300 s remain open after it.
+
 ## Human-only (report once, never block)
 Real-GPU run; human ear for audio; licensed scans (Busey & Martin, Freeman vol. 3); publishing the zips; Safari/Firefox/real devices.
