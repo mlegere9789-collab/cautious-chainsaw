@@ -126,17 +126,22 @@ class Kit:
         self.wp = ld("weapons.json")
         self.ab = ld("artillery_batteries.json")
         self.cu = ld("cavalry_units.json")
+        # R22 (DEC-R22-EPILOGUE-KIT-1): the units, items and sources of the epilogue (18 and 19 November 1863), a file of their own beside the battle's tables; absent file = no epilogue unit
+        self.ep = ld("epilogue_kit.json") if os.path.exists(os.path.join(kit_dir, "epilogue_kit.json")) else {"units": {}, "items": {}, "sources": {}, "evidence": {}}
         self.units = {}
-        for src in (self.ks["units"], self.ab["units"], self.cu["units"]):
+        for src in (self.ks["units"], self.ab["units"], self.cu["units"], self.ep["units"]):
             for k, v in src.items():
                 assert k not in self.units, "duplicate unit id " + k
                 self.units[k] = v
         self.defaults = self.ks["defaults"]
-        self.items = self.ks["items"]
+        self.items = dict(self.ks["items"])
+        for k, v in self.ep["items"].items():
+            assert k not in self.items, "duplicate item id " + k
+            self.items[k] = v
         self.weapons = self.wp["weapons"]
         self.assign = self.wp["assignments"]
         self.sources = dict(self.ks["sources"])
-        for t in (self.wp, self.ab, self.cu):
+        for t in (self.wp, self.ab, self.cu, self.ep):
             self.sources.update(t.get("sources", {}))
         self.disputes = self.ks["disputes"]
 
@@ -169,7 +174,8 @@ class Kit:
         return out
 
     def officer_default(self, army):
-        return self.defaults["default.%s.officers" % army]
+        # a civilian unit has no officers' default (the gate walks every rank on every unit: the officer ranks then draw the unit's own fields)
+        return self.defaults.get("default.%s.officers" % army) or {"id": "default.%s.officers" % army, "fields": {}}
 
 
 def valid_entry(e, date, kit):
@@ -579,6 +585,11 @@ def validate_manifest(m, presence_fn=None, kit=None):
         # 3. wrong-unit / army ------------------------------------------------------------------------------
         if army == "union" and c["army"] == "confederate":
             _fail(out, "WRONG_ARMY_UNION_HAS_CS_ITEM", "Union soldier carries Confederate item %s" % iid, fld, iid)
+        # R22: army 'civilian' (the people of the epilogue). A civilian carries no item of either army (a soldier's dress on a civilian is the mistake this rule catches), a soldier no item that is civilian-only
+        if army == "civilian" and c["army"] in ("union", "confederate"):
+            _fail(out, "WRONG_ARMY_CIVILIAN_HAS_MILITARY_ITEM", "civilian carries %s item %s" % (c["army"], iid), fld, iid)
+        if army in ("union", "confederate") and c["army"] == "civilian":
+            _fail(out, "WRONG_ARMY_SOLDIER_HAS_CIVILIAN_ITEM", "%s soldier carries civilian-only item %s" % (army, iid), fld, iid)
         if army == "confederate" and c["army"] == "union":
             captured = iid in (fields.get(fld, {}).get("captured") or [])
             spec_cap = False
@@ -768,6 +779,10 @@ def data_checks(kit):
                 E("CS_UNIT_ALLOWS_UNCAPTURED_UNION_ITEM", "%s.%s allows Union item %s not marked captured" % (uid, where, iid))
             if c["army"] == "confederate" and u["army"] == "union":
                 E("UNION_UNIT_ALLOWS_CS_ITEM", "%s.%s allows Confederate item %s" % (uid, where, iid))
+            if u["army"] == "civilian" and c["army"] in ("union", "confederate"):
+                E("CIVILIAN_UNIT_ALLOWS_MILITARY_ITEM", "%s.%s allows %s item %s" % (uid, where, c["army"], iid))
+            if u["army"] in ("union", "confederate") and c["army"] == "civilian":
+                E("MILITARY_UNIT_ALLOWS_CIVILIAN_ITEM", "%s.%s allows civilian-only item %s" % (uid, where, iid))
             if "kepi" in tags and u["army"] == "confederate" and "officer" not in uid and e.get("flagged_exception") != "private_purchase":
                 E("CS_KEPI_NOT_FLAGGED", "%s.%s allows a kepi on Confederate enlisted men without the private-purchase flag" % (uid, where))
             if "artillery_red" in tags and u["branch"] != "artillery" and u["id"] not in kit.defaults:

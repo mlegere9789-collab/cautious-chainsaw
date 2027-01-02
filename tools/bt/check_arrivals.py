@@ -85,8 +85,31 @@ def gate_time(uid, scenario='default'):
     return None, None
 
 
+SCENE = os.path.join(ROOT, 'docs', 'battle-theatre', 'app', 'data', 'epilogue-scene.json')
+EPI_DAY = '1863-11-19'
+_E = {}      # the epilogue's own cache (load() above fills _D once, when it is empty)
+
+
+def epilogue_units():
+    """R22 phase B: {kit unit id: first drawn minute, ISO} of the people the epilogue scene draws (app/data/epilogue-scene.json: the dress classes' kit units, the crowd gathers from crowd_window.from_min on 19 November:
+    each person walks in from the edge, nobody is drawn before). The battle's arrival ledger (PDF B.2.4) has no row for them: their arrival is the scene's own gather time."""
+    if 'epi' not in _E:
+        try:
+            S = json.load(open(SCENE, encoding='utf-8'))
+            m = int(S['crowd_window']['from_min'])
+            t0 = '%sT%02d:%02d' % (EPI_DAY, m // 60, m % 60)
+            _E['epi'] = {d['kit_unit']: t0 for d in S['dress_classes'] if d.get('kit_unit')}
+        except (OSError, KeyError, ValueError):
+            _E['epi'] = {}
+    return _E['epi']
+
+
 def presence_ok(unit_id, time_iso, scenario='default', location=None):
     D = load()
+    epi = epilogue_units()
+    if unit_id in epi and unit_id not in D['u']:
+        when = _t(time_iso)
+        return _t(epi[unit_id]) <= when <= _t(EPI_DAY + 'T23:59:59')      # an epilogue unit is on the grounds from the gather time of 19 November to the end of that day; never before, never on a day of the battle
     if unit_id not in D['u']:
         return False
     when = _t(time_iso)

@@ -24,10 +24,12 @@ export const wearLevel = seed => pyRound6(rand(seed, 99, 0, 1));
 
 // ---- the kit data: kit_specs.json + artillery_batteries.json + cavalry_units.json (units), weapons.json (weapons); plus, optionally, synthetic default units (see defaultUnitId)
 export class Kit {
-  constructor({ specs, weapons, artillery, cavalry }) {
+  constructor({ specs, weapons, artillery, cavalry, epilogue }) {
     this.ks = specs; this.units = {};
-    for (const src of [specs.units, artillery ? artillery.units : {}, cavalry ? cavalry.units : {}]) for (const [k, v] of Object.entries(src)) { if (has(this.units, k)) throw new Error('duplicate unit id ' + k); this.units[k] = v; }
+    // R22 (DEC-R22-EPILOGUE-KIT-1): the units and items of the epilogue (kit/epilogue_kit.json) beside the battle's tables; absent = none
+    for (const src of [specs.units, artillery ? artillery.units : {}, cavalry ? cavalry.units : {}, epilogue ? epilogue.units : {}]) for (const [k, v] of Object.entries(src)) { if (has(this.units, k)) throw new Error('duplicate unit id ' + k); this.units[k] = v; }
     this.defaults = specs.defaults; this.items = specs.items; this.weapons = weapons ? weapons.weapons : {};
+    if (epilogue) { this.items = { ...specs.items }; for (const [k, v] of Object.entries(epilogue.items)) { if (has(this.items, k)) throw new Error('duplicate item id ' + k); this.items[k] = v; } }
     // a unit with no record of its own is drawn from the default of its army and arm: a synthetic unit that inherits it (tier of every field is the default's)
     for (const side of ['union', 'confederate']) for (const arm of ['infantry', 'artillery', 'cavalry']) {
       const id = `DEFAULT.${side}.${arm}`; if (has(this.defaults, `default.${side}.${arm}`)) this.units[id] = { id, name: `default for ${side} ${arm}`, army: side, scope: 'default', branch: arm, group: 'default', corps: null, division: null, brigade: null, presence: { status: 'present_at_gettysburg' }, inherits: `default.${side}.${arm}`, fields: {}, dispute_ids: [] };
@@ -39,7 +41,7 @@ export class Kit {
     return null;
   }
   chain(unitId) { const u = this.units[unitId], out = [u]; let nxt = u.inherits, guard = 0; while (nxt) { const d = this.defaults[nxt]; out.push(d); nxt = d.inherits; if (++guard >= 10) throw new Error('inherits chain too long'); } return out; }
-  officerDefault(army) { return this.defaults[`default.${army}.officers`]; }
+  officerDefault(army) { return this.defaults[`default.${army}.officers`] || { id: `default.${army}.officers`, fields: {} }; }      // a civilian unit has no officers' default: the officer ranks then draw the unit's own fields (as the reference does)
 }
 export const defaultUnitId = (side, arm) => `DEFAULT.${side}.${arm}`;
 

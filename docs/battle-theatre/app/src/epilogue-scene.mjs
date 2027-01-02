@@ -67,6 +67,7 @@ export function validateScene(S) {
   if (!C.remainder || C.remainder.tier !== 'plausible-procedural' || !/RECONSTRUCTED, not documented/.test(C.remainder.marker || '')) push('the unnamed remainder is not marked plausible-procedural and RECONSTRUCTED');
   const dcIds = new Set((S.dress_classes || []).map(d => d.id));
   for (const d of S.dress_classes || []) { if (d.tier !== 'documented' && !/RECONSTRUCTED, not documented/.test(d.marker || '')) push(`${d.id}: a class that is not documented lacks the marker`); if (d.tier !== 'documented' && !d.gap) push(`${d.id}: no register entry`); }
+  for (const d of S.dress_classes || []) if (typeof d.kit_unit !== 'string' || !/^EPI\./.test(d.kit_unit)) push(`${d.id}: no kit unit (kit/epilogue_kit.json): a class without a kit unit has no manifests and no validated dress`);      // R22 phase B
   for (const g of C.named || []) if (!dcIds.has(g.dress_class)) push(`${g.id}: dress class ${g.dress_class} does not exist`);
   for (const s of C.remainder?.shares || []) if (!dcIds.has(s.dress_class)) push(`remainder ${s.kind}: dress class ${s.dress_class} does not exist`);
   // Lincoln and the other actors: no appearance from memory, clothing not established, fallback class, no voice
