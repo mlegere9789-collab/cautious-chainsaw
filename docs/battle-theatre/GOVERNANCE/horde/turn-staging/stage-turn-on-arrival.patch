@@ -1,0 +1,26 @@
+diff --git a/docs/battle-theatre/app/src/stage.mjs b/docs/battle-theatre/app/src/stage.mjs
+index 8f569e95..7d16f80d 100644
+--- a/docs/battle-theatre/app/src/stage.mjs
++++ b/docs/battle-theatre/app/src/stage.mjs
+@@ -27,10 +27,10 @@ const UNIT_STRIDE = 12;
+ export const WHEEL_FLANK_MS = 1.303867, MAX_TURN_S = 7200;      // WHEEL_FLANK_MS: the wheeling flank takes the full step, 28 in. at 110 a minute (Hardee 382, drill-timing.json wheel_flank_quick, documented): a block of radius r wheels through dA in no less than dA r / WHEEL_FLANK_MS; MAX_TURN_S: a stated ceiling (two hours) on any turn; the exact far-end rule (turnTimeFor, below) needs up to about 66 min for a wide front on a sharp bend at double-quick speed, so a lower ceiling would break the documented far-end bound (a gun piece at 36 m out reached 2.6 m/s at 600 s), which is never moved: those turns are tier plausible-procedural
+ export const TURN_S = 25, MAX_TURN_EDGE_MS = 2.5146;      // TURN_S: the shortest turn; MAX_TURN_EDGE_MS: the fastest the outer edge of a formation may move while it turns = the documented urgent double quick, 180 steps a minute of 33 in. (Hardee para 114; app/data/anim3d/drill-timing.json double_quick_urgent): a block cannot turn faster than a man can move (a train turned in 25 s moved its far end at 30 m/s; the earlier 4.4 m/s was an undocumented tuning value, gate Q05.3)
+ const NEVER = { from: Infinity, to: null };      // a unit with no arrival record (not on the field, or no gate) is never present
+-// the speed of the fastest segment of a path leg (seconds, metres) while t lies inside the leg; 0 outside it (the unit is not moving on that leg)
++// the speed of the fastest segment of a path leg (seconds, metres) while t lies inside the leg (its last instant excluded); 0 outside it (the unit is not moving on that leg)
+ const PATH_VMAX = new WeakMap();
+ function pathSpeedAt(p, t) {
+-  if (!p || !p.t || p.t.length < 2 || t < p.t[0] - 1e-9 || t > p.t[p.t.length - 1] + 1e-9) return 0;
++  if (!p || !p.t || p.t.length < 2 || t < p.t[0] - 1e-9 || t >= p.t[p.t.length - 1] - 1e-9) return 0;      // end-exclusive (DEC-TURN-1): at the last instant of a leg the unit has arrived and stands; the turn on arrival is made standing, not at the speed of the leg just ended
+   let v = PATH_VMAX.get(p); if (v === undefined) { v = 0; for (let k = 0; k + 1 < p.t.length; k++) { const dt = p.t[k + 1] - p.t[k]; if (dt > 0) v = Math.max(v, Math.hypot(p.x[k + 1] - p.x[k], p.z[k + 1] - p.z[k]) / dt); } PATH_VMAX.set(p, v); }
+   return v;
+ }
+@@ -152,7 +152,7 @@ export class Stage {
+       const i = this.index.get(e.unit), ev = { t: e.t * 60, unit: e.unit, type: e.type };
+       if (e.type === 'enter') { const [x, z] = geo.xz(e.at.lng, e.at.lat); ev.x = x; ev.z = z; }
+       if (e.type === 'path') { ev.path = { t: e.wp.map(w => w.t * 60), x: [], z: [], s: e.wp.map(w => w.sigma_m) }; for (const w of e.wp) { const [x, z] = geo.xz(w.lng, w.lat); ev.path.x.push(x); ev.path.z.push(z); } }
+-      if (e.type === 'activity') { ev.activity = e.activity; if (e.pieces) ev.pieces = e.pieces; if (e.heading_deg != null) ev.head = bearingToH(e.heading_deg); const lg = (legsBy.get(e.unit) || []).filter(l => ev.t >= l.t0 - 1e-6 && ev.t <= l.t1 + 1e-6); if (lg.length) ev.vHint = Math.max(...lg.map(l => l.v)); }
++      if (e.type === 'activity') { ev.activity = e.activity; if (e.pieces) ev.pieces = e.pieces; if (e.heading_deg != null) ev.head = bearingToH(e.heading_deg); const lg = (legsBy.get(e.unit) || []).filter(l => ev.t >= l.t0 - 1e-6 && ev.t < l.t1 - 1e-6);      /* DEC-TURN-1: a turn dated at or after the END of a leg is a turn on arrival: the unit stands, v = 0 (it took the speed of the leg it had just stopped: 25 s to about 58 min) */ if (lg.length) ev.vHint = Math.max(...lg.map(l => l.v)); }
+       if (e.type === 'formation') {
+         const w = W.units[i], target = w && w.alt ? (e.formation === w.altFormation ? 1 : e.formation === w.baseFormation ? 0 : null) : null;
+         if (target == null) { this.unsupported.push({ unit: e.unit, formation: e.formation, t: e.t, reason: w && w.alt ? `the unit has the layouts ${w.baseFormation} and ${w.altFormation} only` : 'the renderer has one slot layout for this unit (no second layout was built: the unit has no printed change of formation, or it is mounted)' }); continue; }
