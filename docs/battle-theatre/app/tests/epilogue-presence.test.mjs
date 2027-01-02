@@ -1,4 +1,4 @@
-// The epilogue chapter (18-19 Nov 1863) draws no army unit: the record puts none at Gettysburg then (the armies left in July), and a unit with no documented leave is no longer kept on the field for ever.
+// The epilogue chapter (18-19 Nov 1863) draws no July army unit: the record puts none at Gettysburg then (the armies left in July), and a unit with no documented leave is no longer kept on the field for ever. (The November escort, cordon and wounded-soldier figures are scene figures, not units of the order of battle: they are drawn by the epilogue scene, not by the stage, so stage.apply reports 0 units.)
 // Measured before the change: 625 placed units, 5 with a documented leave (the last on 5 Jul 17:49), 620 kept on the field on 19 Nov (168,856 figures).
 //   node --test docs/battle-theatre/app/tests/epilogue-presence.test.mjs
 import test from 'node:test'; import assert from 'node:assert/strict';

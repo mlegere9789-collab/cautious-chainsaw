@@ -141,7 +141,7 @@ export class Overlay {
     }
     if (this.show && this.cueQueue.length) this.flushCues(c, tMin);          // round 10 (DEC-CIN10-5): the words of the cues, planned, nearest first
     if (opts.objects) this.drawObjects(c, opts);
-    this._trayGaps = null; if (this.show && opts.gaps && (opts.gaps.units > 0 || opts.gaps.works > 0)) { this.drawGapTray(c, opts.gaps); this._trayGaps = opts.gaps; }
+    this._trayGaps = null; this.trayRect = null; if (this.show && opts.gaps && (opts.gaps.units > 0 || opts.gaps.works > 0)) { this.drawGapTray(c, opts.gaps); this._trayGaps = opts.gaps; }
     if (this.hover >= 0 && this.hover !== this.selected && st.present[this.hover]) this.ring(c, this.hover, '#ffffff', 1.4, false);
     if (this.selected >= 0 && st.present[this.selected]) this.ring(c, this.selected, '#e8d5a3', 2.2, true);
   }
@@ -240,13 +240,13 @@ export class Overlay {
       const t3 = t1 + ' ' + (this.dockExtra > 0 ? 'Marked in the strip above the time controls and listed in Views, Units.' : 'Listed in Views, Units.'); c.font = '11.5px system-ui, sans-serif'; const w3 = Math.min(W - 2 * x, c.measureText(t3).width + 44), L = wrap2(t3, w3 - 44), h3 = 10 + 15 * L.length, bx3 = Math.max(x, W - w3 - x), by3 = by;
       c.globalAlpha = 1; c.fillStyle = FILM_GAP_FILL; c.fillRect(bx3, by3, w3, h3); c.globalAlpha = .82; c.strokeStyle = S.color; c.lineWidth = 1; c.setLineDash(S.dash); c.strokeRect(bx3, by3, w3, h3); c.setLineDash([]); c.globalAlpha = 1;
       GLYPH.square(c, bx3 + 15, by3 + h3 / 2, 6); c.fillStyle = S.color + '55'; c.fill(); c.strokeStyle = S.color; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]);
-      c.fillStyle = '#ecebe6'; L.forEach((l, q) => c.fillText(l, bx3 + 30, by3 + 15 + 15 * q)); c.lineWidth = 1.4; this.gapTray = { units: g.units, works: g.works }; this.gapTrayCompact = true; if (this.placer) this.placer.boxes.push([bx3, by3, w3, h3]); return;
+      c.fillStyle = '#ecebe6'; L.forEach((l, q) => c.fillText(l, bx3 + 30, by3 + 15 + 15 * q)); c.lineWidth = 1.4; this.gapTray = { units: g.units, works: g.works }; this.trayRect = [bx3, by3, w3, h3]; this.gapTrayCompact = true; if (this.placer) this.placer.boxes.push([bx3, by3, w3, h3]); return;
     }
     const L1 = wrap(t1), L2 = wrap(t2), nl = L1.length + L2.length, bh = Math.max(44, 12 + 16 * nl); let by2 = this.cinema ? by : Math.max(8, Math.min(by, H - 190 - this.dockExtra - (bh - 44)));
     const av = this.avoid; if (!this.cinema && av && bx < av.right + 8 && by2 + bh > av.top - 8) by2 = Math.max(8, av.top - 8 - bh);        // a window too narrow to keep the tray right of the evidence legend (a tablet): the tray stands on top of the legend, never over its text
     c.fillStyle = 'rgba(14,14,25,.82)'; c.fillRect(bx, by2, bw, bh); c.strokeStyle = S.color; c.lineWidth = 1.2; c.setLineDash(S.dash); c.strokeRect(bx, by2, bw, bh); c.setLineDash([]);
     GLYPH.square(c, bx + 16, by2 + bh / 2, 7); c.fillStyle = S.color + '55'; c.fill(); c.strokeStyle = S.color; c.setLineDash(S.dash); c.stroke(); c.setLineDash([]);
-    c.fillStyle = '#ecebe6'; L1.forEach((l, q) => c.fillText(l, bx + 32, by2 + 18 + 16 * q)); c.fillStyle = '#c9c7bd'; L2.forEach((l, q) => c.fillText(l, bx + 32, by2 + 18 + 16 * (L1.length + q))); c.lineWidth = 1.4; this.gapTray = { units: g.units, works: g.works };
+    c.fillStyle = '#ecebe6'; L1.forEach((l, q) => c.fillText(l, bx + 32, by2 + 18 + 16 * q)); c.fillStyle = '#c9c7bd'; L2.forEach((l, q) => c.fillText(l, bx + 32, by2 + 18 + 16 * (L1.length + q))); c.lineWidth = 1.4; this.gapTray = { units: g.units, works: g.works }; this.trayRect = [bx, by2, bw, bh];       // the box, for the epilogue note to stand clear of it
   }
   ring(c, i, color, lw, label) {
     const p = this.proj, st = this.stage;
