@@ -306,14 +306,29 @@ def colour_rule(kit, u, role, spec, ok, owner, date):
     return sp, [e], ow, True
 
 
+EPILOGUE_PRESENCE = "present_at_dedication_1863_11"        # R22: a unit of the epilogue (the people of 18 and 19 November 1863), present on the dates it lists and on no other
+
+
+def presence_allows(u, date):
+    """May a soldier of this kit unit exist on this date?  present_at_gettysburg: the unit is on the battle field (the arrival ledger, B.2.4, decides the day: presence_fn).
+    EPILOGUE_PRESENCE: only on the dates the unit's presence record lists (presence.dates, ISO days of 18 and 19 November 1863); a unit of the epilogue on a day of the battle, or of the battle on a day
+    of the epilogue, is refused.  Any other status (absent_from_gettysburg, ...) is refused on every date.  Widens what the generator and the validator accept for one new status; no check is lowered."""
+    p = u["presence"]; st = p["status"]
+    if st == "present_at_gettysburg":
+        return True
+    if st == EPILOGUE_PRESENCE:
+        return date in (p.get("dates") or ())
+    return False
+
+
 def manifest_for(soldier_id, unit_id, seed, date="1863-07-02", rank="private", role="rifleman", variant=None, kit=None, flags_in=()):
     """Deterministic kit manifest.  Same (soldier_id, unit_id, seed, date, rank, role, variant) -> identical manifest."""
     kit = kit or get_kit()
     u = kit.units[unit_id]
     if u.get("variants") and not variant:
         raise ValueError("unit %s is disputed (%s): a scenario variant must be selected, no default is chosen: %s" % (unit_id, ",".join(u["dispute_ids"]), ", ".join(u["variants"])))
-    if u["presence"]["status"] != "present_at_gettysburg":
-        raise ValueError("unit %s is %s: no soldier may be generated" % (unit_id, u["presence"]["status"]))
+    if not presence_allows(u, date):
+        raise ValueError("unit %s is %s on %s: no soldier may be generated" % (unit_id, u["presence"]["status"], date))
     sd = soldier_seed(seed, soldier_id)
     army = u["army"]
     out = {"soldier_id": soldier_id, "seed": sd, "project_seed": seed, "unit": unit_id, "army": army, "corps": u.get("corps"), "division": u.get("division"), "brigade": u.get("brigade"),
@@ -461,8 +476,8 @@ def validate_manifest(m, presence_fn=None, kit=None):
     variant = m.get("variant")
 
     # 1. presence (data-checkable part)
-    if u["presence"]["status"] != "present_at_gettysburg":
-        _fail(out, "PRESENCE_ABSENT_UNIT", "unit %s is %s: no soldier may exist (%s)" % (uid, u["presence"]["status"], u["presence"].get("note", "")))
+    if not presence_allows(u, date):
+        _fail(out, "PRESENCE_ABSENT_UNIT", "unit %s is %s on %s: no soldier may exist (%s)" % (uid, u["presence"]["status"], date, u["presence"].get("note", "")))
     if presence_fn is not None and not presence_fn(uid, date):
         _fail(out, "PRESENCE_TIME", "unit %s is not on the field at %s (B.2.4)" % (uid, date))
     if u.get("variants") and not variant:

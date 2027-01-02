@@ -1,0 +1,555 @@
+{
+ "_doc": "The conflicts of the epilogue (EG-0120, PDF B.12). They are kept beside, not inside, conflict_register.json, which is the 47 conflicts of PDF B.2.5 (tools/bt/check_governance.py requires exactly 47). Every value stays selectable; no default is chosen. Generated from app/data/epilogue-scene.json by tools/bt/build_epilogue_scene.py.",
+ "decision": "DEC-R22-EPILOGUE-IMPL-1",
+ "conflicts": [
+  {
+   "id": "EC-01",
+   "key": "arrival",
+   "topic": "Arrival of the President's train on 18 November",
+   "rows": [
+    "E-001"
+   ],
+   "register": "EG-0127",
+   "values": [
+    {
+     "id": "arr-afternoon",
+     "label": "In the afternoon",
+     "value": "afternoon (no hour printed)",
+     "sources": [
+      "EV-03",
+      "EV-04"
+     ],
+     "tier": "documented",
+     "strength": "non-lead source read",
+     "note": "the official statement prints no hour (F-01)"
+    },
+    {
+     "id": "arr-dusk",
+     "label": "At dusk",
+     "value": "dusk",
+     "sources": [
+      "EV-05"
+     ],
+     "tier": "documented",
+     "strength": "non-lead source read",
+     "note": "NPS Handbook 9 (1962)"
+    },
+    {
+     "id": "arr-1800",
+     "label": "About 18:00",
+     "value": "18:00",
+     "sources": [
+      "PDF B.12.2 E-001"
+     ],
+     "tier": "plausible-procedural",
+     "strength": "lead only",
+     "note": "the plan row, whose sources are leads"
+    }
+   ],
+   "pdf_recommended_default": null,
+   "owner_decision": null,
+   "status": "OPEN_PENDING_OWNER",
+   "display_start": "arr-afternoon",
+   "selectable": true
+  },
+  {
+   "id": "EC-02",
+   "key": "lodging",
+   "topic": "Lodging on the evening of 18 November",
+   "rows": [
+    "E-001",
+    "E-002"
+   ],
+   "register": "EG-0127",
+   "values": [
+    {
+     "id": "lod-wills",
+     "label": "The Wills house on Center Square",
+     "value": "Wills house",
+     "sources": [
+      "EV-05"
+     ],
+     "tier": "documented",
+     "strength": "non-lead source read",
+     "note": "NPS Handbook 9 (1962); the plan says the Wikipedia page marks this as failing verification"
+    },
+    {
+     "id": "lod-dwills",
+     "label": "Serenaded at D. Wills'",
+     "value": "D. Wills'",
+     "sources": [
+      "EV-24"
+     ],
+     "tier": "documented",
+     "strength": "non-lead source read",
+     "note": "the Compiler text layer is OCR-ambiguous about whom the serenade was for"
+    },
+    {
+     "id": "lod-seward",
+     "label": "Seward serenaded at his lodgings in the Square",
+     "value": "Seward's lodgings in the Square",
+     "sources": [
+      "EV-23"
+     ],
+     "tier": "documented",
+     "strength": "non-lead source read",
+     "note": "names Seward, not the President"
+    }
+   ],
+   "pdf_recommended_default": null,
+   "owner_decision": null,
+   "status": "OPEN_PENDING_OWNER",
+   "display_start": "lod-wills",
+   "selectable": true
+  },
+  {
+   "id": "EC-03",
+   "key": "start",
+   "topic": "Start of the exercises at the cemetery",
+   "rows": [
+    "E-006",
+    "E-004"
+   ],
+   "register": "EG-0022",
+   "values": [
+    {
+     "id": "start-planned",
+     "label": "As the programme planned (no hour printed)",
+     "value": null,
+     "sources": [
+      "EV-06"
+     ],
+     "tier": "documented",
+     "strength": "non-lead source read",
+     "note": "the programme prints the march (head of the column at 10:00) and \"as soon as the military and civic bodies are in position\", no hour for the exercises: not placeable on the clock"
+    },
+    {
+     "id": "start-noon",
+     "label": "At noon, after an hour of delay",
+     "value": 720,
+     "sources": [
+      "EV-05"
+     ],
+     "tier": "documented",
+     "strength": "non-lead source read",
+     "note": "NPS Handbook 9: \"At high noon ... the ceremonies were begun\""
+    },
+    {
+     "id": "start-1100",
+     "label": "About 11:00",
+     "value": 660,
+     "sources": [
+      "PDF B.12.2 E-005"
+     ],
+     "tier": "plausible-procedural",
+     "strength": "lead only",
+     "note": "the plan row E-005 (about 11:00 to noon), whose sources are leads"
+    }
+   ],
+   "pdf_recommended_default": null,
+   "owner_decision": null,
+   "status": "OPEN_PENDING_OWNER",
+   "display_start": "start-noon",
+   "selectable": true
+  },
+  {
+   "id": "EC-04",
+   "key": "dirge-order",
+   "topic": "Where the dirge falls in the programme",
+   "rows": [
+    "E-007",
+    "E-012"
+   ],
+   "register": "EG-0022",
+   "values": [
+    {
+     "id": "dirge-programme",
+     "label": "As printed: no dirge before the oration, a dirge after the President",
+     "value": "programme",
+     "sources": [
+      "EV-07"
+     ],
+     "tier": "documented",
+     "strength": "non-lead source read",
+     "note": "the printed programme is a plan, not an account"
+    },
+    {
+     "id": "dirge-first",
+     "label": "A dirge opens the ceremonies (then the prayer)",
+     "value": "dirge-prayer",
+     "sources": [
+      "EV-05"
+     ],
+     "tier": "documented",
+     "strength": "non-lead source read",
+     "note": "NPS Handbook 9"
+    },
+    {
+     "id": "dirge-after-prayer",
+     "label": "The prayer, then a dirge",
+     "value": "prayer-dirge",
+     "sources": [
+      "EV-15"
+     ],
+     "tier": "documented",
+     "strength": "non-lead source read",
+     "note": "the 1863 Compiler, OCR"
+    }
+   ],
+   "pdf_recommended_default": null,
+   "owner_decision": null,
+   "status": "OPEN_PENDING_OWNER",
+   "display_start": "dirge-programme",
+   "selectable": true
+  },
+  {
+   "id": "EC-05",
+   "key": "platform",
+   "topic": "Position of the platform",
+   "rows": [
+    "E-011"
+   ],
+   "register": "EG-0022",
+   "values": [
+    {
+     "id": "plat-centre",
+     "label": "In the centre of the cemetery grounds",
+     "value": "centre",
+     "sources": [
+      "EV-13"
+     ],
+     "tier": "documented",
+     "strength": "non-lead source read",
+     "note": "the 1863 Adams Sentinel, OCR"
+    },
+    {
+     "id": "plat-evergreen",
+     "label": "On the Evergreen Cemetery side of the dividing fence",
+     "value": "evergreen",
+     "sources": [
+      "PDF B.12.3 S-083"
+     ],
+     "tier": "plausible-procedural",
+     "strength": "lead only",
+     "note": "Wills (1992) and Frassanito (1995) as the plan cites them; neither is held"
+    }
+   ],
+   "pdf_recommended_default": null,
+   "owner_decision": null,
+   "status": "OPEN_PENDING_OWNER",
+   "display_start": "plat-centre",
+   "selectable": true
+  },
+  {
+   "id": "EC-06",
+   "key": "weather",
+   "topic": "Weather on 19 November",
+   "rows": [
+    "E-007"
+   ],
+   "register": "EG-0022",
+   "values": [
+    {
+     "id": "wx-clear",
+     "label": "A clear sky at dawn, hills dim in November mists",
+     "value": "clear",
+     "sources": [
+      "EV-14",
+      "EV-32"
+     ],
+     "tier": "documented",
+     "strength": "non-lead source read",
+     "note": "the 1863 Adams Sentinel, OCR"
+    },
+    {
+     "id": "wx-cloudy",
+     "label": "Cloudy, clearing at the prayer",
+     "value": "cloudy-clearing",
+     "sources": [
+      "PDF B.12.2 E-007"
+     ],
+     "tier": "plausible-procedural",
+     "strength": "lead only",
+     "note": "Wikipedia via the plan"
+    },
+    {
+     "id": "wx-perfect",
+     "label": "A \"perfect\" morning",
+     "value": "perfect",
+     "sources": [
+      "PDF B.12.2 E-007"
+     ],
+     "tier": "plausible-procedural",
+     "strength": "lead only",
+     "note": "the student blog post of the plan"
+    }
+   ],
+   "pdf_recommended_default": null,
+   "owner_decision": null,
+   "status": "OPEN_PENDING_OWNER",
+   "display_start": "wx-clear",
+   "selectable": true
+  },
+  {
+   "id": "EC-07",
+   "key": "reaction",
+   "topic": "Reaction to the President's remarks",
+   "rows": [
+    "E-011"
+   ],
+   "register": "EG-0022",
+   "values": [
+    {
+     "id": "rx-applause",
+     "label": "Applause marked in the report of the day",
+     "value": "applause",
+     "sources": [
+      "EV-21"
+     ],
+     "tier": "documented",
+     "strength": "non-lead source read",
+     "note": "the 1863 Adams Sentinel prints [Applause] marks; a report, not a measurement of volume"
+    },
+    {
+     "id": "rx-muted",
+     "label": "A muted reaction",
+     "value": "muted",
+     "sources": [
+      "PDF B.12.2 E-011"
+     ],
+     "tier": "plausible-procedural",
+     "strength": "lead only",
+     "note": "Eyewitness to History via the plan"
+    }
+   ],
+   "pdf_recommended_default": null,
+   "owner_decision": null,
+   "status": "OPEN_PENDING_OWNER",
+   "display_start": "rx-applause",
+   "selectable": true
+  },
+  {
+   "id": "EC-08",
+   "key": "crowd",
+   "topic": "Size of the crowd at the stand",
+   "rows": [
+    "E-011"
+   ],
+   "register": "EG-0919",
+   "values": [
+    {
+     "id": "crowd-15000",
+     "label": "15,000",
+     "value": 15000,
+     "sources": [
+      "EV-12"
+     ],
+     "tier": "documented",
+     "strength": "non-lead source read",
+     "note": "NPS Handbook 9, caption of the Bachrach photograph: the audience \"estimated at 15,000\" (an estimate, not a count)"
+    },
+    {
+     "id": "crowd-20000",
+     "label": "At least 20,000",
+     "value": 20000,
+     "sources": [
+      "EV-11"
+     ],
+     "tier": "documented",
+     "strength": "non-lead source read",
+     "note": "the 1863 Adams Sentinel: \"at least twenty thousand citizens\" round the stand (an editor's estimate)"
+    },
+    {
+     "id": "crowd-40000",
+     "label": "Up to 40,000 (the town crowd)",
+     "value": 40000,
+     "sources": [
+      "EV-11"
+     ],
+     "tier": "documented",
+     "strength": "non-lead source read",
+     "note": "the 1863 Adams Sentinel: the number \"variously estimated at from twenty to forty thousand\" is the town crowd, not the crowd at the stand"
+    }
+   ],
+   "pdf_recommended_default": null,
+   "owner_decision": null,
+   "status": "OPEN_PENDING_OWNER",
+   "display_start": "crowd-15000",
+   "selectable": true
+  },
+  {
+   "id": "EC-09",
+   "key": "hymn",
+   "topic": "Initials of the hymn's author",
+   "rows": [
+    "E-010"
+   ],
+   "register": "EG-0022",
+   "values": [
+    {
+     "id": "hymn-bb",
+     "label": "B. B. French",
+     "value": "B. B. French",
+     "sources": [
+      "EV-07"
+     ],
+     "tier": "documented",
+     "strength": "non-lead source read",
+     "note": "the printed programme"
+    },
+    {
+     "id": "hymn-cb",
+     "label": "C. B. French",
+     "value": "C. B. French",
+     "sources": [
+      "EV-16"
+     ],
+     "tier": "documented",
+     "strength": "non-lead source read",
+     "note": "the 1863 Adams Sentinel, OCR"
+    }
+   ],
+   "pdf_recommended_default": null,
+   "owner_decision": null,
+   "status": "OPEN_PENDING_OWNER",
+   "display_start": "hymn-bb",
+   "selectable": true
+  },
+  {
+   "id": "EC-10",
+   "key": "stockton",
+   "topic": "Stockton's office",
+   "rows": [
+    "E-007"
+   ],
+   "register": "EG-0022",
+   "values": [
+    {
+     "id": "stk-senate",
+     "label": "Chaplain of the Senate",
+     "value": "Senate",
+     "sources": [
+      "EV-34"
+     ],
+     "tier": "documented",
+     "strength": "non-lead source read",
+     "note": "the 1863 Adams Sentinel, OCR"
+    },
+    {
+     "id": "stk-house",
+     "label": "Chaplain of the House of Representatives",
+     "value": "House",
+     "sources": [
+      "EV-35"
+     ],
+     "tier": "documented",
+     "strength": "non-lead source read",
+     "note": "NPS Handbook 9"
+    }
+   ],
+   "pdf_recommended_default": null,
+   "owner_decision": null,
+   "status": "OPEN_PENDING_OWNER",
+   "display_start": "stk-senate",
+   "selectable": true
+  },
+  {
+   "id": "EC-11",
+   "key": "address",
+   "topic": "Wording of the remarks shown",
+   "rows": [
+    "E-011"
+   ],
+   "register": "EG-0022",
+   "values": [
+    {
+     "id": "addr-ev64",
+     "label": "Everett 1864, p. 84",
+     "value": "ADDR-EV64",
+     "sources": [
+      "EV-18"
+     ],
+     "tier": "documented",
+     "strength": "non-lead source read",
+     "note": "identical, word for word, to Bartlett 1874 p. 59"
+    },
+    {
+     "id": "addr-bart74",
+     "label": "Bartlett 1874, p. 59",
+     "value": "ADDR-BART74",
+     "sources": [
+      "EV-19"
+     ],
+     "tier": "documented",
+     "strength": "non-lead source read",
+     "note": "identical, word for word, to Everett 1864 p. 84"
+    },
+    {
+     "id": "addr-hb9",
+     "label": "NPS Handbook 9, 1962, pp. 41-42",
+     "value": "ADDR-HB9",
+     "sources": [
+      "EV-20"
+     ],
+     "tier": "documented",
+     "strength": "non-lead source read",
+     "note": "a later wording"
+    },
+    {
+     "id": "addr-sent1863",
+     "label": "The 1863 Adams Sentinel",
+     "value": "ADDR-SENT1863",
+     "sources": [
+      "EV-21"
+     ],
+     "tier": "documented",
+     "strength": "non-lead source read",
+     "note": "not selectable yet: the page image has to be transcribed"
+    }
+   ],
+   "pdf_recommended_default": "the text reporters printed on the day",
+   "owner_decision": null,
+   "status": "OPEN_PENDING_OWNER",
+   "display_start": "addr-ev64",
+   "selectable": true
+  },
+  {
+   "id": "EC-12",
+   "key": "reburied",
+   "topic": "Graves open or filled on 19 November",
+   "rows": [
+    "S-081"
+   ],
+   "register": "EG-0918",
+   "values": [
+    {
+     "id": "rb-1258",
+     "label": "1,258 reburied by 19 November",
+     "value": 1258,
+     "sources": [
+      "PDF B.12.3 S-081"
+     ],
+     "tier": "plausible-procedural",
+     "strength": "lead only",
+     "note": "the plan row; the number is in no held source (F-06); the final total, 3,512, is documented (EV-27) and is not the count of the day"
+    },
+    {
+     "id": "rb-none",
+     "label": "No graves drawn (count not established)",
+     "value": 0,
+     "sources": [
+      "F-06"
+     ],
+     "tier": "open gap",
+     "strength": "non-lead source read",
+     "note": "the gap shown as a gap"
+    }
+   ],
+   "pdf_recommended_default": null,
+   "owner_decision": null,
+   "status": "OPEN_PENDING_OWNER",
+   "display_start": "rb-none",
+   "selectable": true
+  }
+ ]
+}
