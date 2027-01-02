@@ -166,9 +166,8 @@ def _total_sum_findings(o, src, lines):
     labels = [(r.get('value') or {}).get('label_read') for r in rows.values()]
     if len(set(labels)) != len(labels):
         return []                                           # two units share one printed row (3d United States, Batteries F and K): the rows are not independent
-    leaves = [k for k in child_ids if idx.get(k) and idx[k][1].get('leaf', True)]
-    if len(rows) < 3 or len(rows) != len(leaves):
-        return []
+    if len(rows) < 3 or set(rows) != child_ids:
+        return []                                           # the premise is that EVERY child of the total's unit has its row (a brigade of regiments); a child without a row of this table (the artillery brigade of the Fifth Corps, us-5c-art, printed as its own columns, or a detachment added by the roster merge) means the rows are not the whole table: no sum is read
     offs = [r['offset'] for r in rows.values() if isinstance(r.get('offset'), int)] + [o['offset']]
     if re.search(r'\bSta[fl]{1,2}\b', src.raw[min(offs) - 500:max(offs) + 300]):
         return []

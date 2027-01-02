@@ -100,7 +100,9 @@ def build():
         files[os.path.join(SL, e['id'] + '.json')] = json.dumps(log, indent=1, ensure_ascii=False) + '\n'
         row = {'id': e['id'], 'title': e['title'], 'rids': e['rids'], 'cat': e['cat'], 'desc': e['desc'], 'why': e['why'], 'searched': e['searched'], 'subst': e['subst'], 'recon': e['recon'], 'tier': e['tier'],
                'competing': e['competing'], 'marking': e['marking'], 'impact': e['impact'], 'owner_q': e['owner_q'], 'rec': e['rec'], 'status': e['status'], 'source_file': 'tools/bt/register_recon_q20b.py'}
-        idx = [x for x in idx if x.get('id') != e['id']] + [row]
+        # a row already in the index keeps its place (other tools append after these rows; moving them made --check stale on every later append)
+        at = next((i for i, x in enumerate(idx) if x.get('id') == e['id']), None)
+        idx = idx + [row] if at is None else idx[:at] + [row] + idx[at + 1:]
     for eid, field, text, *mk in NOTES:
         row = next(x for x in idx if x['id'] == eid)
         key = FIELD[field]
