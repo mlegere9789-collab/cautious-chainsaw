@@ -92,6 +92,19 @@ class StrictWords(unittest.TestCase):
         for ok in ('the stools/of the room', 'a tmp of data', 'attmp/'):
             self.assertEqual(rules('x.txt', ok), [], ok)
 
+    def test_source_file_names_and_code_constants_in_words_a_visitor_reads(self):
+        # scoped rule ui-source-name: html text and the prose of a string or template of a shipped program, never comments, data keys or import paths
+        bad_js = "const note = 'The shadow lift (grade.mjs) is part of it';"
+        self.assertEqual(rules('app/x.mjs', bad_js), ['ui-source-name'])
+        self.assertEqual(rules('app/x.mjs', "const n = `Low light: see ${a} (grade.mjs) for the amount`;"), ['ui-source-name'])
+        self.assertEqual(rules('app/x.mjs', "const fs = `precision highp float; uniform vec3 uC; // the cross-fade (lod.mjs): the fourth word`;"), [], 'comments of shader source are code comments')
+        self.assertEqual(rules('app/x.html', '<p>The amount is set in grade.mjs.</p>'), ['ui-source-name'])
+        for ok in ("import { g } from './grade.mjs';", "const INDEX = 'index.mjs';", "// the amount is set in grade.mjs", "const n = 'Only the darkest minutes are lifted, at most 12 of 255 levels';",
+                   "const k = 'NOT_DRAWN';", "const u = new URL('../grade.mjs', import.meta.url);"):
+            self.assertEqual(rules('app/x.mjs', ok), [], ok)
+        self.assertEqual(rules('app/x.json', json.dumps({'note': 'set in grade.mjs'})), [], 'data files are not in this rule\'s scope')
+        self.assertIn('ui-source-name', A.STRICT_IDS)
+
     def test_process_words_but_not_the_session_of_a_page_or_congress(self):
         for t in ('in this round', 'during this round', 'a research session', 'the earlier sessions', 'a coding session'):
             self.assertIn('process-word', rules('x.txt', t), t)

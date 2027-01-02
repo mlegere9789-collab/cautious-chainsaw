@@ -3,7 +3,7 @@ import { Scope } from '../scope.mjs';
 import { TIERS, TIER_STYLE, SPEEDS, DEFAULTS, GROUND_NOTE, LABEL_PLACEHOLDER, API_NOTE } from '../config.mjs';
 import { BATTLE, EPILOGUE, fmtDate, fmtTime, fmtShort, parts, minOf } from '../clock.mjs';
 import { scenarioIsDefault, scenarioLabel, timelineWindowsHref } from '../data.mjs';
-import { DELEGATED_KEY, PDF_KEY, DELEGATED_NOTE, hasDefaults, currentKey, optionLabel, setChoice, resetToDelegated, switchToPdf, scenarioKind, classChip, selectedLabel } from '../scenario-defaults.mjs';
+import { DELEGATED_KEY, PDF_KEY, DELEGATED_NOTE, hasDefaults, currentKey, optionLabel, setChoice, resetToDelegated, switchToPdf, scenarioKind, classChip, selectedLabel, sourcesIntro } from '../scenario-defaults.mjs';
 import { STUB_LINKS } from '../history/stub.mjs';
 import { glyphSVG } from '../overlay.mjs';
 import { esc, ic, pill, regLink, fmtN, debounce } from './util.mjs';
@@ -11,6 +11,7 @@ import { isUnplaced } from './holding-strip.mjs';
 import { catalogOf, tlConflictsOf, tlChoice, eventMarks as eventMarksOf, isUnverified, NO_DEFAULT, EVERY } from '../timeline-overlay.mjs';
 import { strengthDrawn } from '../history/contract.mjs';
 import { NIGHT_ADAPT } from '../environment.mjs';
+import { SHADOW_LIFT } from '../grade.mjs';
 import { mountLayersBlock, mountStructScenarios } from './structures-ui.mjs';
 import { soundPanel, mountSoundBlock } from './sound-panel.mjs';
 import { mountExtToggles } from './ext-panel.mjs';
@@ -173,7 +174,7 @@ PANELS.scenario = {
       const sc = th.state.scenario; let q = ''; const C = th.conflicts, hasDef = hasDefaults(C);
       const linked = new Set([...(th.layer.meta.linkedConflicts || Object.keys(STUB_LINKS)), 'CF-WIND-SPEED', 'CF-JUL4-RAIN-TIMING', 'CF-JUL2-SKY', 'CF-JUL2-CLOUD-2PM']);
       body.innerHTML = `<p class="mini" style="margin-bottom:12px">${hasDef
-        ? `Each entry is a place where the sources give different values. Every entry opens on a <b style="color:var(--text)">default chosen under delegated authority, reversible by the owner</b>, shown with its tier. Every other value, including the plan's own recommended value, stays selectable. Pick any value to see the theatre follow it where it can; entries marked "Used in this preview" change what you see, the rest are carried and listed.`
+        ? esc(sourcesIntro(C).text)
         : `Each entry is a place where the sources give different values. The delegated defaults were not read, so the default is the plan's recommended value, <b style="color:var(--text)">pending the owner's decision</b>.`}</p>
         <div style="display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap"><span class="pill" id="sc-label"></span><span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn-s" id="sc-reset">${hasDef ? 'Back to the delegated defaults' : 'Reset'}</button>${hasDef ? `<button type="button" class="btn-s" id="sc-pdf">Switch to the PDF's recommended values</button>` : ''}</span></div>
         <input class="field" type="search" placeholder="Search ${C.length} conflicts" aria-label="Search conflicts" id="sc-q" data-autofocus><p class="mini" id="sc-count" style="margin-top:6px" aria-live="polite"></p><div id="sc-list"></div><div id="sc-tl"></div><div id="sc-cat"></div>`;
@@ -273,7 +274,7 @@ PANELS.settings = {
         ${rng('st-floor', 'Night floor (never black)', 0.15, 0.6, 0.01, S.nightFloor, v => Math.round(v * 100) + '%')}
         <p class="mini">The darkest the picture is allowed to get. Lower is darker; the sky is always dimmed at night, never blackened.</p>
         <label class="check"><input type="checkbox" id="st-adapt" ${S.nightAdapt !== false ? 'checked' : ''}> Low-light adaptation ${pill(NIGHT_ADAPT.tier)}</label>
-        <p class="mini" id="st-adapt-note">${esc(NIGHT_ADAPT.label)}. Only the darkest minutes are lifted (a low moon, starlight alone); bright nights, twilight and day are unchanged, and the colour stays blue. (The night key light itself blends between the fixed high key and the moon with the moon\'s altitude, whatever this switch says, so nothing jumps at a moonrise.) ${esc(NIGHT_ADAPT.basis)}</p>
+        <p class="mini" id="st-adapt-note">${esc(NIGHT_ADAPT.label)}. Only the darkest minutes are lifted (a low moon, starlight alone); bright nights, twilight and day are unchanged, and the colour stays blue. (The night key light itself blends between the fixed high key and the moon with the moon\'s altitude, whatever this switch says, so nothing jumps at a moonrise.) ${esc(NIGHT_ADAPT.note)} The shadow lift is part of it: at most ${SHADOW_LIFT} of 255 levels, in the colour of the night sky, in proportion to the brightening in play.</p>
         <h3>Picture</h3>
         ${rng('st-scale', 'Resolution', 0.5, 1, 0.05, S.renderScale, v => Math.round(v * 100) + '%')}
         ${rng('st-near', 'Close-up detail distance', 20, 90, 5, S.nearR, v => v + ' m')}
